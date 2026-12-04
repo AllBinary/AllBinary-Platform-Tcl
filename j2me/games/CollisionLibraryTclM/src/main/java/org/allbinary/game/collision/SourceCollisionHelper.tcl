@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CollisionHelper}
 
+if {[info object isa class ::SourceCollisionHelper]} {
+    oo::define ::SourceCollisionHelper superclass ::CollisionHelper
+} else {
 oo::class create ::SourceCollisionHelper {
     superclass ::CollisionHelper
+}
 }
 
 oo::define ::SourceCollisionHelper {

@@ -10,34 +10,51 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CompositeSound}
 
-package org::allbinary::media::audio::BuildingSound;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::audio::CompositeSound';
-
-tie our $soundInterface, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio::BuildingSound'->new() };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new("resource:/wav/building.wav");
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::BuildingSound]} {
+    oo::define ::BuildingSound superclass ::CompositeSound
+} else {
+oo::class create ::BuildingSound {
+    superclass ::CompositeSound
+}
 }
 
+oo::define ::BuildingSound {
+    method initFields_BuildingSound {} {
+        return
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::audio::BuildingSound::soundInterface;
+    constructor {} {
+        next "resource:/wav/building.wav"
+        my initFields_BuildingSound
+    }
+    
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::media::audio::CompositeSound ();
-use org::allbinary::media::audio::Sound ();
+namespace eval ::BuildingSound {
+    variable soundInterfaceValue {}
+    variable soundInterfaceSet 0
+    proc staticGet_soundInterface {} {
+        variable soundInterfaceValue
+        variable soundInterfaceSet
+        if {!$soundInterfaceSet} {
+            set soundInterfaceSet 1
+            set soundInterfaceValue [::BuildingSound new]
+        }
+        return $soundInterfaceValue
+    }
+    proc staticSet_soundInterface {value} {
+        variable soundInterfaceValue
+        variable soundInterfaceSet
+        set soundInterfaceSet 1
+        set soundInterfaceValue $value
+    }
+    proc getInstance {} {
+        return [::BuildingSound::staticGet_soundInterface]
+    }
+}
 
-1;
 

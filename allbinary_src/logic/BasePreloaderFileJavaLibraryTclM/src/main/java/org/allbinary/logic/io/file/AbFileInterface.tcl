@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
 
+if {[info object isa class ::AbFileInterface]} {
+    oo::define ::AbFileInterface superclass ::JObject
+} else {
 oo::class create ::AbFileInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::AbFileInterface {

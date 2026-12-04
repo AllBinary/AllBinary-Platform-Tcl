@@ -11,39 +11,54 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::SensorActionFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::SensorActionFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ATTACK} = 'org::allbinary::game::layer::SensorAction'->new("Attack");
-    $self->{EVADE} = 'org::allbinary::game::layer::SensorAction'->new("Evade");
+if {[info object isa class ::SensorActionFactory]} {
+    oo::define ::SensorActionFactory superclass ::JObject
+} else {
+oo::class create ::SensorActionFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::SensorActionFactory {
+    method initFields_SensorActionFactory {} {
+        my jset ATTACK {}
+        my jset EVADE {}
+        my jset ATTACK [::SensorAction new "Attack"]
+        my jset EVADE [::SensorAction new "Evade"]
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::SensorActionFactory::instance;
+    constructor {} {
+        next
+        my initFields_SensorActionFactory
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::SensorActionFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::SensorActionFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::SensorActionFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::SensorAction ();
-
-1;
 

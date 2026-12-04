@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.bounds
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LayerBounds}
 
+if {[info object isa class ::RectangleLayerBounds]} {
+    oo::define ::RectangleLayerBounds superclass ::LayerBounds
+} else {
 oo::class create ::RectangleLayerBounds {
     superclass ::LayerBounds
+}
 }
 
 oo::define ::RectangleLayerBounds {

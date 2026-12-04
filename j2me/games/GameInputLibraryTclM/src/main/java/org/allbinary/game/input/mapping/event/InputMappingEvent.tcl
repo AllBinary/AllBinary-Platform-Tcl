@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.mapping.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
+if {[info object isa class ::InputMappingEvent]} {
+    oo::define ::InputMappingEvent superclass ::AllBinaryEventObject
+} else {
 oo::class create ::InputMappingEvent {
     superclass ::AllBinaryEventObject
+}
 }
 
 oo::define ::InputMappingEvent {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.string
 
+if {[info object isa class ::CommonStateStrings]} {
+    oo::define ::CommonStateStrings superclass ::JObject
+} else {
 oo::class create ::CommonStateStrings {
     superclass ::JObject
+}
 }
 
 oo::define ::CommonStateStrings {

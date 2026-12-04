@@ -2,8 +2,12 @@
 # package org.allbinary.util
 
 #This is a very fast and simple resizable list.
+if {[info object isa class ::BasicArrayList]} {
+    oo::define ::BasicArrayList superclass ::JObject
+} else {
 oo::class create ::BasicArrayList {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicArrayList {

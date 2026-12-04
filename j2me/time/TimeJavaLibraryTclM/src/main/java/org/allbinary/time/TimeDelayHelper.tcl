@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.time
 
+if {[info object isa class ::TimeDelayHelper]} {
+    oo::define ::TimeDelayHelper superclass ::JObject
+} else {
 oo::class create ::TimeDelayHelper {
     superclass ::JObject
+}
 }
 
 oo::define ::TimeDelayHelper {

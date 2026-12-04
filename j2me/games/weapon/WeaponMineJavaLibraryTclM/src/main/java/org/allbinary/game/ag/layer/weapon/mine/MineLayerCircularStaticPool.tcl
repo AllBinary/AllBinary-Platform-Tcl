@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.weapon.mine
 
+if {[info object isa class ::MineLayerCircularStaticPool]} {
+    oo::define ::MineLayerCircularStaticPool superclass ::JObject
+} else {
 oo::class create ::MineLayerCircularStaticPool {
     superclass ::JObject
+}
 }
 
 oo::define ::MineLayerCircularStaticPool {

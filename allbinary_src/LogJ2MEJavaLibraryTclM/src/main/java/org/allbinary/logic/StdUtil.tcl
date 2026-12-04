@@ -14,8 +14,12 @@
 # package org.allbinary.logic
 
 #ActualPlatform
+if {[info object isa class ::StdUtil]} {
+    oo::define ::StdUtil superclass ::JObject
+} else {
 oo::class create ::StdUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::StdUtil {

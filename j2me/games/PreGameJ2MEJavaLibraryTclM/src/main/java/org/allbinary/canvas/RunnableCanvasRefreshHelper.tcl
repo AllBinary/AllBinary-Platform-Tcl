@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Processor}
 
+if {[info object isa class ::RunnableCanvasRefreshHelper]} {
+    oo::define ::RunnableCanvasRefreshHelper superclass ::Processor
+} else {
 oo::class create ::RunnableCanvasRefreshHelper {
     superclass ::Processor
+}
 }
 
 oo::define ::RunnableCanvasRefreshHelper {

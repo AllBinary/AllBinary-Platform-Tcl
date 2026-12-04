@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thread
 
+if {[info object isa class ::ThreadUtil]} {
+    oo::define ::ThreadUtil superclass ::JObject
+} else {
 oo::class create ::ThreadUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ThreadUtil {

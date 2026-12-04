@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.score
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::NumberStringHud}
 
+if {[info object isa class ::ScoreHudWidget]} {
+    oo::define ::ScoreHudWidget superclass ::NumberStringHud
+} else {
 oo::class create ::ScoreHudWidget {
     superclass ::NumberStringHud
+}
 }
 
 oo::define ::ScoreHudWidget {

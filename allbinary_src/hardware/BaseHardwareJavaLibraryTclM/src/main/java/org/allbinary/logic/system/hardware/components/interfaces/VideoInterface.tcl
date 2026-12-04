@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.interfaces
 
+if {[info object isa class ::VideoInterface]} {
+    oo::define ::VideoInterface superclass ::JObject
+} else {
 oo::class create ::VideoInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::VideoInterface {

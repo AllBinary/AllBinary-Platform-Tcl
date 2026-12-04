@@ -11,31 +11,50 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::OpenGLVUtilBase}
 
-package org::allbinary::graphics::opengles::OpenGLVUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::opengles::OpenGLVUtilBase';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::opengles::OpenGLVUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::OpenGLVUtil]} {
+    oo::define ::OpenGLVUtil superclass ::OpenGLVUtilBase
+} else {
+oo::class create ::OpenGLVUtil {
+    superclass ::OpenGLVUtilBase
+}
 }
 
+oo::define ::OpenGLVUtil {
+    method initFields_OpenGLVUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::opengles::OpenGLVUtil::instance;
+    constructor {} {
+        next
+        my initFields_OpenGLVUtil
+    }
+    
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::graphics::opengles::OpenGLVUtilBase ();
+namespace eval ::OpenGLVUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLVUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLVUtil::staticGet_instance]
+    }
+}
 
-1;
 

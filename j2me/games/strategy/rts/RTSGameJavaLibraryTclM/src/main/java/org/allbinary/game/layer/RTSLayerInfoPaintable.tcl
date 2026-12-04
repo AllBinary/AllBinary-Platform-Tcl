@@ -11,57 +11,53 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InitUpdatePaintable}
 
-package org::allbinary::game::layer::RTSLayerInfoPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::paint::InitUpdatePaintable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{initUpdatePaintable} = 'org::allbinary::graphics::paint::NullInitUpdatePaintable'->getInstance();
+if {[info object isa class ::RTSLayerInfoPaintable]} {
+    oo::define ::RTSLayerInfoPaintable superclass ::InitUpdatePaintable
+} else {
+oo::class create ::RTSLayerInfoPaintable {
+    superclass ::InitUpdatePaintable
+}
 }
 
+oo::define ::RTSLayerInfoPaintable {
+    method initFields_RTSLayerInfoPaintable {} {
+        my jset initUpdatePaintable {}
+        my jset initUpdatePaintable [::NullInitUpdatePaintable::getInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
+    constructor {} {
+        next
+        my initFields_RTSLayerInfoPaintable
+    }
+    
+
+    method update {} {
+        [my jget initUpdatePaintable] update
+    }
+    
+
+    method paint {graphics} {
+        [my jget initUpdatePaintable] paint $graphics
+    }
+    
+
+    method updateRTSLayerInfoInit {hudPaintable} {
+        my jset initUpdatePaintable $hudPaintable
+    }
+    
+
+    method updateRTSLayerInfoSelection {hudPaintable} {
+        $hudPaintable updateSelectionInfo
+        my jset initUpdatePaintable $hudPaintable
+    }
 }
 
-
-sub update {
-    my ($self) = @_;
-        $self->{initUpdatePaintable}->update();
+namespace eval ::RTSLayerInfoPaintable {
 }
 
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->{initUpdatePaintable}->paint($graphics);
-}
-
-
-sub updateRTSLayerInfoInit {
-    my ($self, $hudPaintable) = @_;
-        $self->{initUpdatePaintable} = $hudPaintable;
-}
-
-
-sub updateRTSLayerInfoSelection {
-    my ($self, $hudPaintable) = @_;
-        $hudPaintable->updateSelectionInfo();
-        $self->{initUpdatePaintable} = $hudPaintable;
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::paint::InitUpdatePaintable ();
-use org::allbinary::graphics::paint::NullInitUpdatePaintable ();
-
-1;
 

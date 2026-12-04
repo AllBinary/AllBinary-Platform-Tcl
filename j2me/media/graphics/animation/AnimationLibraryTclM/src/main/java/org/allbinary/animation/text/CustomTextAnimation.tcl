@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.animation.text
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TextAnimation}
 
+if {[info object isa class ::CustomTextAnimation]} {
+    oo::define ::CustomTextAnimation superclass ::TextAnimation
+} else {
 oo::class create ::CustomTextAnimation {
     superclass ::TextAnimation
+}
 }
 
 oo::define ::CustomTextAnimation {

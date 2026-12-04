@@ -11,41 +11,56 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint.event
 
-package org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $eventHandlerArray, 'java::lang::LazyStatic', sub { ['org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new(), 'org::allbinary::game::layer::waypoint::event::WaypointEventHandler'->new()] };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::WaypointEventHandlerFactory]} {
+    oo::define ::WaypointEventHandlerFactory superclass ::JObject
+} else {
+oo::class create ::WaypointEventHandlerFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::WaypointEventHandlerFactory {
+    method initFields_WaypointEventHandlerFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class, $groupInterface) = @_;
-        my $groupId = int($groupInterface->getGroupId());
-        return $org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory::eventHandlerArray->[$groupId];
+    constructor {} {
+        next
+        my initFields_WaypointEventHandlerFactory
+    }
+    
+    
 }
 
-
-sub removeAll {
-    my ($class) = @_;
-        for (my $index = scalar(@{$org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory::eventHandlerArray}) - 1; $index >= 0; $index--) {
-            $org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory::eventHandlerArray->[$index]->removeAllListeners();
+namespace eval ::WaypointEventHandlerFactory {
+    variable eventHandlerArrayValue {}
+    variable eventHandlerArraySet 0
+    proc staticGet_eventHandlerArray {} {
+        variable eventHandlerArrayValue
+        variable eventHandlerArraySet
+        if {!$eventHandlerArraySet} {
+            set eventHandlerArraySet 1
+            set eventHandlerArrayValue [jarrayfrom [list [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new]]]
         }
+        return $eventHandlerArrayValue
+    }
+    proc staticSet_eventHandlerArray {value} {
+        variable eventHandlerArrayValue
+        variable eventHandlerArraySet
+        set eventHandlerArraySet 1
+        set eventHandlerArrayValue $value
+    }
+    proc getInstance {groupInterface} {
+        set groupId [jint [$groupInterface getGroupId]]
+        return [[::WaypointEventHandlerFactory::staticGet_eventHandlerArray] get $groupId]
+    }
+    proc removeAll {} {
+        for {set index [jint [expr {[[::WaypointEventHandlerFactory::staticGet_eventHandlerArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            [[::WaypointEventHandlerFactory::staticGet_eventHandlerArray] get $index] removeAllListeners
+        }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::waypoint::event::WaypointEventHandler ();
-
-1;
 

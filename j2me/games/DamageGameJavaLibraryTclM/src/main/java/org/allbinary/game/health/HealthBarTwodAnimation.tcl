@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.health
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HealthBarAnimation}
 
+if {[info object isa class ::HealthBarTwodAnimation]} {
+    oo::define ::HealthBarTwodAnimation superclass ::HealthBarAnimation
+} else {
 oo::class create ::HealthBarTwodAnimation {
     superclass ::HealthBarAnimation
+}
 }
 
 oo::define ::HealthBarTwodAnimation {

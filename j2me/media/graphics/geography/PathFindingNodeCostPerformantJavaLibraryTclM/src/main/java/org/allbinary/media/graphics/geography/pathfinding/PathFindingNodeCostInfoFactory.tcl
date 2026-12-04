@@ -11,45 +11,43 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PathFindingNodeCostInfoFactoryBase}
 
-package org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase';
-
-
-
-sub new {
-    my ($class, $max) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::PathFindingNodeCostInfoFactory]} {
+    oo::define ::PathFindingNodeCostInfoFactory superclass ::PathFindingNodeCostInfoFactoryBase
+} else {
+oo::class create ::PathFindingNodeCostInfoFactory {
+    superclass ::PathFindingNodeCostInfoFactoryBase
+}
 }
 
+oo::define ::PathFindingNodeCostInfoFactory {
+    method initFields_PathFindingNodeCostInfoFactory {} {
+        return
+    }
+    
 
-# throws Exception
-sub create {
-    my ($self, $geographicMapInterface, $goingToGeographicMapCellPosition, $geographicMapCellPosition, $costFromStart, $costToEnd) = @_;
+    constructor {max} {
+        next
+        my initFields_PathFindingNodeCostInfoFactory
+    }
+    
+
+    method create {geographicMapInterface goingToGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd} {
+    }
+    
+
+    method getTotalCost {geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition} {
+        set geographicMapCellType [$geographicMapInterface getCellTypeAt $comingFromGeographicMapCellPosition]
+        set geographicMapCellType2 [$geographicMapInterface getCellTypeAt $geographicMapCellPosition]
+        set raceTrackGeographicMapCellType $geographicMapCellType
+        set raceTrackGeographicMapCellType2 $geographicMapCellType2
+        return [expr {[$raceTrackGeographicMapCellType getTravelCost] + [$raceTrackGeographicMapCellType2 getTravelCost]}]
+    }
 }
 
-
-# throws Exception
-sub getTotalCost {
-    my ($self, $geographicMapInterface, $comingFromGeographicMapCellPosition, $geographicMapCellPosition) = @_;
-        my $geographicMapCellType = $geographicMapInterface->getCellTypeAt($comingFromGeographicMapCellPosition);
-        my $geographicMapCellType2 = $geographicMapInterface->getCellTypeAt($geographicMapCellPosition);
-        my $raceTrackGeographicMapCellType = $geographicMapCellType;
-        my $raceTrackGeographicMapCellType2 = $geographicMapCellType2;
-        return int($raceTrackGeographicMapCellType->getTravelCost()) + $raceTrackGeographicMapCellType2->getTravelCost();
+namespace eval ::PathFindingNodeCostInfoFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase ();
-
-1;
 

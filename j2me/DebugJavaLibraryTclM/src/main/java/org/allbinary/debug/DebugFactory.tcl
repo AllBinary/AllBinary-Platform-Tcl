@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.debug
 
+if {[info object isa class ::DebugFactory]} {
+    oo::define ::DebugFactory superclass ::JObject
+} else {
 oo::class create ::DebugFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::DebugFactory {

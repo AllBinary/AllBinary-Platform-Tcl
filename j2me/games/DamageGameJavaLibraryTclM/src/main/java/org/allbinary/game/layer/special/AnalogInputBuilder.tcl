@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
 
+if {[info object isa class ::AnalogInputBuilder]} {
+    oo::define ::AnalogInputBuilder superclass ::JObject
+} else {
 oo::class create ::AnalogInputBuilder {
     superclass ::JObject
+}
 }
 
 oo::define ::AnalogInputBuilder {

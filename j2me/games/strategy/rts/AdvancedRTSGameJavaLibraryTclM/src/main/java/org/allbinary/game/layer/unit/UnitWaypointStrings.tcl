@@ -11,54 +11,85 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
 
-package org::allbinary::game::layer::unit::UnitWaypointStrings;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::unit::UnitWaypointStrings'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{PATHING} = "Pathing";
-    $self->{WANDERING} = "Order?";
-    $self->{THINKING} = "Thinking";
-    $self->{THINKING_ABOUT_TARGET} = "Hmmm";
-    $self->{TARGET} = "Target";
-    $self->{KILL} = "Kill!";
-    $self->{STOP} = "Stop";
-    $self->{WAYPOINT_DESTROYED_SHORT} = "Uh Oh";
-    $self->{WAYPOINT_DESTROYED} = "Waypoint Destroyed";
-    $self->{ALL_VISITED_SHORT} = "Arrived";
-    $self->{ALL_VISITED} = "All Visited";
-    $self->{ALREADY_THERE_SHORT} = "Again?";
-    $self->{ALREADY_THERE} = "Already There";
-    $self->{NEXT_PATH_NODE} = 'org::allbinary::string::CommonLabels'->getInstance()->{NEXT} . " Path Node";
-    $self->{_ALL_VISITED_SHORT} = " Arrived";
-    $self->{_ALREADY_THERE_SHORT} = " Again?";
-    $self->{VISITED_MOST_OF_THE_PATH} = " visited most of the path";
-    $self->{RETURNING_AS_WAYPOINT_PATH_LIST} = " returning as waypointPathsList was runningWaypointPathList";
+if {[info object isa class ::UnitWaypointStrings]} {
+    oo::define ::UnitWaypointStrings superclass ::JObject
+} else {
+oo::class create ::UnitWaypointStrings {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::UnitWaypointStrings {
+    method initFields_UnitWaypointStrings {} {
+        my jset PATHING {}
+        my jset WANDERING {}
+        my jset THINKING {}
+        my jset THINKING_ABOUT_TARGET {}
+        my jset TARGET {}
+        my jset KILL {}
+        my jset STOP {}
+        my jset WAYPOINT_DESTROYED_SHORT {}
+        my jset WAYPOINT_DESTROYED {}
+        my jset ALL_VISITED_SHORT {}
+        my jset ALL_VISITED {}
+        my jset ALREADY_THERE_SHORT {}
+        my jset ALREADY_THERE {}
+        my jset NEXT_PATH_NODE {}
+        my jset _ALL_VISITED_SHORT {}
+        my jset _ALREADY_THERE_SHORT {}
+        my jset VISITED_MOST_OF_THE_PATH {}
+        my jset RETURNING_AS_WAYPOINT_PATH_LIST {}
+        my jset PATHING "Pathing"
+        my jset WANDERING "Order?"
+        my jset THINKING "Thinking"
+        my jset THINKING_ABOUT_TARGET "Hmmm"
+        my jset TARGET "Target"
+        my jset KILL "Kill!"
+        my jset STOP "Stop"
+        my jset WAYPOINT_DESTROYED_SHORT "Uh Oh"
+        my jset WAYPOINT_DESTROYED "Waypoint Destroyed"
+        my jset ALL_VISITED_SHORT "Arrived"
+        my jset ALL_VISITED "All Visited"
+        my jset ALREADY_THERE_SHORT "Again?"
+        my jset ALREADY_THERE "Already There"
+        my jset NEXT_PATH_NODE [string cat [jstr [[::CommonLabels::getInstance] jget NEXT]] " Path Node"]
+        my jset _ALL_VISITED_SHORT " Arrived"
+        my jset _ALREADY_THERE_SHORT " Again?"
+        my jset VISITED_MOST_OF_THE_PATH " visited most of the path"
+        my jset RETURNING_AS_WAYPOINT_PATH_LIST " returning as waypointPathsList was runningWaypointPathList"
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_UnitWaypointStrings
+    }
+    
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::unit::UnitWaypointStrings::instance;
+namespace eval ::UnitWaypointStrings {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::UnitWaypointStrings new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::UnitWaypointStrings::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::string::CommonLabels ();
-
-1;
 

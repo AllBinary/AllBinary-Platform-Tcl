@@ -11,296 +11,291 @@
 # Created By: Travis Berthelot 
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Waypoint2LogHelper}
 
-package org::allbinary::game::layer::waypoint::Waypoint2SelectedLogHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::waypoint::Waypoint2LogHelper';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::waypoint::Waypoint2SelectedLogHelper'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{positionStrings} = 'org::allbinary::math::PositionStrings'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{ENEMY_POSSIBLE_TARGET} = " Enemy Possible Target: ";
-    $self->{CLOSE_RANGE} = "closeRange: ";
-    $self->{SENSOR_RANGE} = " sensorRange: ";
-    $self->{ONLY_TARGETS} = " Only Targets: ";
-    $self->{SHORTER_THAN_CURRENT_TARGET_DISTANCE} = " isShorterThanCurrentTargetDistance: ";
-    $self->{CURRENT_TARGET_DESTROYED} = " isCurrentTargetDestroyed: ";
-    $self->{CURRENT_TARGET_NOT_AVAILABLE} = " isCurrentTargetNotAvailable: ";
-    $self->{PROCESS_POSSIBLE_TARGET} = "selected: processPossibleTarget1";
+if {[info object isa class ::Waypoint2SelectedLogHelper]} {
+    oo::define ::Waypoint2SelectedLogHelper superclass ::Waypoint2LogHelper
+} else {
+oo::class create ::Waypoint2SelectedLogHelper {
+    superclass ::Waypoint2LogHelper
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::Waypoint2SelectedLogHelper {
+    method initFields_Waypoint2SelectedLogHelper {} {
+        my jset logUtil {}
+        my jset commonSeps {}
+        my jset positionStrings {}
+        my jset stringUtil {}
+        my jset ENEMY_POSSIBLE_TARGET {}
+        my jset CLOSE_RANGE {}
+        my jset SENSOR_RANGE {}
+        my jset ONLY_TARGETS {}
+        my jset SHORTER_THAN_CURRENT_TARGET_DISTANCE {}
+        my jset CURRENT_TARGET_DESTROYED {}
+        my jset CURRENT_TARGET_NOT_AVAILABLE {}
+        my jset PROCESS_POSSIBLE_TARGET {}
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonSeps [::CommonSeps::getInstance]
+        my jset positionStrings [::PositionStrings::getInstance]
+        my jset stringUtil [::StringUtil::getInstance]
+        my jset ENEMY_POSSIBLE_TARGET " Enemy Possible Target: "
+        my jset CLOSE_RANGE "closeRange: "
+        my jset SENSOR_RANGE " sensorRange: "
+        my jset ONLY_TARGETS " Only Targets: "
+        my jset SHORTER_THAN_CURRENT_TARGET_DISTANCE " isShorterThanCurrentTargetDistance: "
+        my jset CURRENT_TARGET_DESTROYED " isCurrentTargetDestroyed: "
+        my jset CURRENT_TARGET_NOT_AVAILABLE " isCurrentTargetNotAvailable: "
+        my jset PROCESS_POSSIBLE_TARGET "selected: processPossibleTarget1"
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_Waypoint2SelectedLogHelper
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::waypoint::Waypoint2SelectedLogHelper::instanceC;
-}
+    method initRange {associatedAdvancedRTSGameLayer closeRange sensorRange} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [my jget CLOSE_RANGE]
+        $stringBuffer appendint $closeRange
+        $stringBuffer append [my jget SENSOR_RANGE]
+        $stringBuffer appendint $sensorRange
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: initRange"
+    }
+    
 
-
-sub initRange {
-    my ($self, $associatedAdvancedRTSGameLayer, $closeRange, $sensorRange) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{CLOSE_RANGE});
-        $stringBuffer->appendint($closeRange);
-        $stringBuffer->append($self->{SENSOR_RANGE});
-        $stringBuffer->appendint($sensorRange);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: initRange");
-}
-
-
-sub processPossibleTarget {
-    my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase, $layerInterface, $anotherTargetDistance, $isShorterThanCurrentTargetDistance, $isCurrentTargetDestroyed) = @_;
-        if ($waypointBehaviorBase->isWaypointListEmptyOrOnlyTargets() && $waypointBehaviorBase->isInSensorRange($layerInterface, $anotherTargetDistance)) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-            $stringBuffer->append($self->{ONLY_TARGETS});
-            $stringBuffer->appendboolean($waypointBehaviorBase->isWaypointListEmptyOrOnlyTargets());
-            $stringBuffer->append($self->{SHORTER_THAN_CURRENT_TARGET_DISTANCE});
-            $stringBuffer->appendboolean($isShorterThanCurrentTargetDistance);
-            $stringBuffer->append($self->{CURRENT_TARGET_DESTROYED});
-            $stringBuffer->appendboolean($isCurrentTargetDestroyed);
-            $stringBuffer->append($self->{CURRENT_TARGET_NOT_AVAILABLE});
-            $stringBuffer->appendboolean((!defined($waypointBehaviorBase->getCurrentTargetLayerInterface())));
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{PROCESS_POSSIBLE_TARGET});
+    method processPossibleTarget {associatedAdvancedRTSGameLayer waypointBehaviorBase layerInterface anotherTargetDistance isShorterThanCurrentTargetDistance isCurrentTargetDestroyed} {
+        if {[expr {[$waypointBehaviorBase isWaypointListEmptyOrOnlyTargets] && [$waypointBehaviorBase isInSensorRange $layerInterface $anotherTargetDistance]}]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+            $stringBuffer append [my jget ONLY_TARGETS]
+            $stringBuffer appendboolean [$waypointBehaviorBase isWaypointListEmptyOrOnlyTargets]
+            $stringBuffer append [my jget SHORTER_THAN_CURRENT_TARGET_DISTANCE]
+            $stringBuffer appendboolean $isShorterThanCurrentTargetDistance
+            $stringBuffer append [my jget CURRENT_TARGET_DESTROYED]
+            $stringBuffer appendboolean $isCurrentTargetDestroyed
+            $stringBuffer append [my jget CURRENT_TARGET_NOT_AVAILABLE]
+            $stringBuffer appendboolean ([expr {[$waypointBehaviorBase getCurrentTargetLayerInterface] eq {}}])
+            [my jget logUtil] putF [$stringBuffer toString] [self] [my jget PROCESS_POSSIBLE_TARGET]
         }
-}
+    }
+    
 
+    method processSetTarget {associatedAdvancedRTSGameLayer waypointBehaviorBase layerInterface anotherTargetDistance} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [$waypointBehaviorBase getCurrentTargetingStateString]
+        $stringBuffer append [my jget ENEMY_POSSIBLE_TARGET]
+        $stringBuffer append [$layerInterface getName]
+        $stringBuffer append " anotherTargetDistance: "
+        $stringBuffer appendint $anotherTargetDistance
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processPossibleTarget2"
+    }
+    
 
-sub processSetTarget {
-    my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase, $layerInterface, $anotherTargetDistance) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($waypointBehaviorBase->getCurrentTargetingStateString());
-        $stringBuffer->append($self->{ENEMY_POSSIBLE_TARGET});
-        $stringBuffer->append($layerInterface->getName());
-        $stringBuffer->append(" anotherTargetDistance: ");
-        $stringBuffer->appendint($anotherTargetDistance);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: processPossibleTarget2");
-}
+    method processPossibleTargetCloser {associatedAdvancedRTSGameLayer waypointBehaviorBase layerInterface anotherTargetDistance} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [$waypointBehaviorBase getCurrentTargetingStateString]
+        $stringBuffer append [my jget ENEMY_POSSIBLE_TARGET]
+        $stringBuffer append [$layerInterface getName]
+        $stringBuffer append " anotherTargetDistance: "
+        $stringBuffer appendint $anotherTargetDistance
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processPossibleTarget3"
+    }
+    
 
+    method setTarget {associatedAdvancedRTSGameLayer waypointBehaviorBase layerInterface anotherTargetDistance} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [$waypointBehaviorBase getName]
+        $stringBuffer append " targeting: "
+        $stringBuffer append [$layerInterface getName]
+        $stringBuffer append " at: "
+        $stringBuffer appendint $anotherTargetDistance
+        $stringBuffer append " instead of: "
+        $stringBuffer append [$waypointBehaviorBase getCurrentTargetingStateString]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: setTarget"
+    }
+    
 
-sub processPossibleTargetCloser {
-    my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase, $layerInterface, $anotherTargetDistance) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($waypointBehaviorBase->getCurrentTargetingStateString());
-        $stringBuffer->append($self->{ENEMY_POSSIBLE_TARGET});
-        $stringBuffer->append($layerInterface->getName());
-        $stringBuffer->append(" anotherTargetDistance: ");
-        $stringBuffer->appendint($anotherTargetDistance);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: processPossibleTarget3");
-}
+    method setTargetPath {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF "Target Destroyed" [self] "selected: setTargetPath"
+    }
+    
 
+    method setTargetPathIgnoreNewPath {associatedAdvancedRTSGameLayer waypointBehaviorBase} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append " Set Path To Target: "
+        $stringBuffer append [[$waypointBehaviorBase getCurrentTargetLayerInterface] getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [[my jget stringUtil] toString1 [$waypointBehaviorBase getCurrentTargetLayerInterface]]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: setTargetPath"
+    }
+    
 
-sub setTarget {
-    my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase, $layerInterface, $anotherTargetDistance) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($waypointBehaviorBase->getName());
-        $stringBuffer->append(" targeting: ");
-        $stringBuffer->append($layerInterface->getName());
-        $stringBuffer->append(" at: ");
-        $stringBuffer->appendint($anotherTargetDistance);
-        $stringBuffer->append(" instead of: ");
-        $stringBuffer->append($waypointBehaviorBase->getCurrentTargetingStateString());
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: setTarget");
-}
+    method processWaypoint {associatedAdvancedRTSGameLayer waypointBehaviorBase targetLayer size} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append " Size: "
+        $stringBuffer appendint $size
+        $stringBuffer append " Waypoint: "
+        $stringBuffer append [$targetLayer getName]
+        $stringBuffer append " Target: "
+        $stringBuffer append [[my jget stringUtil] toString1 [$waypointBehaviorBase getCurrentTargetLayerInterface]]
+        $stringBuffer append " isTrackingWaypoint: "
+        $stringBuffer appendboolean [$waypointBehaviorBase isTrackingWaypoint]
+        $stringBuffer append " WaypointOverridesAttacking: "
+        $stringBuffer appendboolean [$waypointBehaviorBase isWaypointOverridesAttacking]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processWaypoint"
+    }
+    
 
+    method processWaypointTracked {associatedAdvancedRTSGameLayer waypointBehaviorBase} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append " currentPathGeographicMapCellPosition: "
+        $stringBuffer append [[my jget stringUtil] toString1 [$waypointBehaviorBase getCurrentPathGeographicMapCellPosition]]
+        $stringBuffer append " nextUnvisitedPathGeographicMapCellPosition: "
+        $stringBuffer append [[my jget stringUtil] toString1 [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]]
+        $stringBuffer append " Tracked: "
+        $stringBuffer append [[my jget stringUtil] toString1 [[$waypointBehaviorBase getCurrentGeographicMapCellHistory] getTracked]]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processWaypoint"
+    }
+    
 
-sub setTargetPath {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF("Target Destroyed", $self, "selected: setTargetPath");
-}
+    method processWaypointTrackedVisit {associatedAdvancedRTSGameLayer geographicMapCellPosition} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append " Visited: "
+        $stringBuffer append [[my jget stringUtil] toString1 $geographicMapCellPosition]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processWaypoint"
+    }
+    
 
+    method processWaypointTrackedWithoutProgress {associatedAdvancedRTSGameLayer reason} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append $reason] toString] [self] "turnTo"
+    }
+    
 
-sub setTargetPathIgnoreNewPath {
-    my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append(" Set Path To Target: ");
-        $stringBuffer->append($waypointBehaviorBase->getCurrentTargetLayerInterface()->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($self->{stringUtil}->toString($waypointBehaviorBase->getCurrentTargetLayerInterface()));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: setTargetPath");
-}
+    method wander {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [$associatedAdvancedRTSGameLayer getName] [self] "wander"
+    }
+    
 
+    method targetDestroyed {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Target Destroyed"] toString] [self] "selected: processTargeting"
+    }
+    
 
-sub processWaypoint {
-    my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase, $targetLayer, $size) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append(" Size: ");
-        $stringBuffer->appendint($size);
-        $stringBuffer->append(" Waypoint: ");
-        $stringBuffer->append($targetLayer->getName());
-        $stringBuffer->append(" Target: ");
-        $stringBuffer->append($self->{stringUtil}->toString($waypointBehaviorBase->getCurrentTargetLayerInterface()));
-        $stringBuffer->append(" isTrackingWaypoint: ");
-        $stringBuffer->appendboolean($waypointBehaviorBase->isTrackingWaypoint());
-        $stringBuffer->append(" WaypointOverridesAttacking: ");
-        $stringBuffer->appendboolean($waypointBehaviorBase->isWaypointOverridesAttacking());
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: processWaypoint");
-}
+    method processTargeting {associatedAdvancedRTSGameLayer dx dy} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [[my jget positionStrings] jget DX_LABEL]
+        $stringBuffer appendint $dx
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [[my jget positionStrings] jget DY_LABEL]
+        $stringBuffer appendint $dy
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processTargeting"
+    }
+    
 
+    method processTargetingNonWayPoint {associatedAdvancedRTSGameLayer dx dy} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append " Targeting Non Waypoint "
+        $stringBuffer append [[my jget positionStrings] jget DX_LABEL]
+        $stringBuffer appendint $dx
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [[my jget positionStrings] jget DY_LABEL]
+        $stringBuffer appendint $dy
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processTargeting"
+    }
+    
 
-sub processWaypointTracked {
-    my ($self, $associatedAdvancedRTSGameLayer, $waypointBehaviorBase) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append(" currentPathGeographicMapCellPosition: ");
-        $stringBuffer->append($self->{stringUtil}->toString($waypointBehaviorBase->getCurrentPathGeographicMapCellPosition()));
-        $stringBuffer->append(" nextUnvisitedPathGeographicMapCellPosition: ");
-        $stringBuffer->append($self->{stringUtil}->toString($waypointBehaviorBase->getNextUnvisitedPathGeographicMapCellPosition()));
-        $stringBuffer->append(" Tracked: ");
-        $stringBuffer->append($self->{stringUtil}->toString($waypointBehaviorBase->getCurrentGeographicMapCellHistory()->getTracked()));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: processWaypoint");
-}
+    method removeWaypoint {associatedAdvancedRTSGameLayer unitWaypointBehavior2 waypointLayer reason} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [$unitWaypointBehavior2 getName]
+        $stringBuffer append " remove: "
+        $stringBuffer append [$waypointLayer getName]
+        $stringBuffer append " because: "
+        $stringBuffer append $reason
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: removeWaypoint"
+    }
+    
 
+    method removeWaypointList {associatedAdvancedRTSGameLayer unitWaypointBehavior2 list} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [$unitWaypointBehavior2 getName]
+        $stringBuffer append " Waypoints: "
+        $stringBuffer append [[my jget stringUtil] toString1 $list]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: removeWaypoint"
+    }
+    
 
-sub processWaypointTrackedVisit {
-    my ($self, $associatedAdvancedRTSGameLayer, $geographicMapCellPosition) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append(" Visited: ");
-        $stringBuffer->append($self->{stringUtil}->toString($geographicMapCellPosition));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: processWaypoint");
-}
+    method removeWaypointClear {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Clearing removed waypoint"] toString] [self] "selected: removeWaypoint"
+    }
+    
 
+    method clearTarget {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Cleared Target"] toString] [self] "selected: clearTarget"
+    }
+    
 
-sub processWaypointTrackedWithoutProgress {
-    my ($self, $associatedAdvancedRTSGameLayer, $reason) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append($reason)->toString(), $self, "turnTo");
-}
-
-
-sub wander {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF($associatedAdvancedRTSGameLayer->getName(), $self, "wander");
-}
-
-
-sub targetDestroyed {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Target Destroyed")->toString(), $self, "selected: processTargeting");
-}
-
-
-sub processTargeting {
-    my ($self, $associatedAdvancedRTSGameLayer, $dx, $dy) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($self->{positionStrings}->{DX_LABEL});
-        $stringBuffer->appendint($dx);
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($self->{positionStrings}->{DY_LABEL});
-        $stringBuffer->appendint($dy);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: processTargeting");
-}
-
-
-sub processTargetingNonWayPoint {
-    my ($self, $associatedAdvancedRTSGameLayer, $dx, $dy) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append(" Targeting Non Waypoint ");
-        $stringBuffer->append($self->{positionStrings}->{DX_LABEL});
-        $stringBuffer->appendint($dx);
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($self->{positionStrings}->{DY_LABEL});
-        $stringBuffer->appendint($dy);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: processTargeting");
-}
-
-
-sub removeWaypoint {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2, $waypointLayer, $reason) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($unitWaypointBehavior2->getName());
-        $stringBuffer->append(" remove: ");
-        $stringBuffer->append($waypointLayer->getName());
-        $stringBuffer->append(" because: ");
-        $stringBuffer->append($reason);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: removeWaypoint");
-}
-
-
-sub removeWaypointList {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2, $list) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($unitWaypointBehavior2->getName());
-        $stringBuffer->append(" Waypoints: ");
-        $stringBuffer->append($self->{stringUtil}->toString($list));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: removeWaypoint");
-}
-
-
-sub removeWaypointClear {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Clearing removed waypoint")->toString(), $self, "selected: removeWaypoint");
-}
-
-
-sub clearTarget {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Cleared Target")->toString(), $self, "selected: clearTarget");
-}
-
-
-sub addWaypointFromUser {
-    my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append(" Adding Waypoint to Selected: ");
-        $stringBuffer->append($advancedRTSGameLayer->getName());
-        if (defined($advancedRTSGameLayer->getParentLayer())) {
-            $stringBuffer->append(" With Parent: ");
-            $stringBuffer->append($advancedRTSGameLayer->getParentLayer()->getName());
+    method addWaypointFromUser {associatedAdvancedRTSGameLayer advancedRTSGameLayer} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append " Adding Waypoint to Selected: "
+        $stringBuffer append [$advancedRTSGameLayer getName]
+        if {[expr {[$advancedRTSGameLayer getParentLayer] ne {}}]} {
+            $stringBuffer append " With Parent: "
+            $stringBuffer append [[$advancedRTSGameLayer getParentLayer] getName]
         }
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: onWaypointEvent");
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: onWaypointEvent"
+    }
+    
+
+    method targetMovedSoRetarget {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " - target moved so retargeting"] toString] [self] "turnTo"
+    }
 }
 
-
-sub targetMovedSoRetarget {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" - target moved so retargeting")->toString(), $self, "turnTo");
+namespace eval ::Waypoint2SelectedLogHelper {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::Waypoint2SelectedLogHelper new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::Waypoint2SelectedLogHelper::staticGet_instanceC]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::layer::waypoint::Waypoint2LogHelper ();
-
-1;
 

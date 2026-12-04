@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::ResizableEmptyListener]} {
+    oo::define ::ResizableEmptyListener superclass ::JObject
+} else {
 oo::class create ::ResizableEmptyListener {
     superclass ::JObject
+}
 }
 
 oo::define ::ResizableEmptyListener {

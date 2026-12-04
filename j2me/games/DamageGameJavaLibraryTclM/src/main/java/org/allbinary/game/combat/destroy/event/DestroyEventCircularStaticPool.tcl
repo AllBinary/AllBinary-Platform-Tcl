@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy.event
 
+if {[info object isa class ::DestroyEventCircularStaticPool]} {
+    oo::define ::DestroyEventCircularStaticPool superclass ::JObject
+} else {
 oo::class create ::DestroyEventCircularStaticPool {
     superclass ::JObject
+}
 }
 
 oo::define ::DestroyEventCircularStaticPool {

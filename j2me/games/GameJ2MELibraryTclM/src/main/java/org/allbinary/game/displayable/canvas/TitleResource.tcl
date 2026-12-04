@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::TitleResource]} {
+    oo::define ::TitleResource superclass ::JObject
+} else {
 oo::class create ::TitleResource {
     superclass ::JObject
+}
 }
 
 oo::define ::TitleResource {

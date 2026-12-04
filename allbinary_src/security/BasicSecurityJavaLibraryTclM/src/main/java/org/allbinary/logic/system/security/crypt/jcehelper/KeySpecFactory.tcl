@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
+if {[info object isa class ::KeySpecFactory]} {
+    oo::define ::KeySpecFactory superclass ::JObject
+} else {
 oo::class create ::KeySpecFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::KeySpecFactory {

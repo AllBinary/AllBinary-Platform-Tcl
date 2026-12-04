@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.transition.shake
 
+if {[info object isa class ::ShakeAnimationListenerFactory]} {
+    oo::define ::ShakeAnimationListenerFactory superclass ::JObject
+} else {
 oo::class create ::ShakeAnimationListenerFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ShakeAnimationListenerFactory {

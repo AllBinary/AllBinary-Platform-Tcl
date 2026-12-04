@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
 
+if {[info object isa class ::ReleaseControlledMotionGestureListener]} {
+    oo::define ::ReleaseControlledMotionGestureListener superclass ::JObject
+} else {
 oo::class create ::ReleaseControlledMotionGestureListener {
     superclass ::JObject
+}
 }
 
 oo::define ::ReleaseControlledMotionGestureListener {

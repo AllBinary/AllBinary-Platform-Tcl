@@ -10,24 +10,28 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital.event
 
-# Java interface
-package org::allbinary::game::layer::capital::event::CapitalEventListenerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterface';
-
-
-
-# throws Exception
-sub onCapitalChangeEvent {
-    my ($self, $event) = @_;
-    die "abstract method onCapitalChangeEvent";
+if {[info object isa class ::CapitalEventListenerInterface]} {
+    oo::define ::CapitalEventListenerInterface superclass ::JObject
+} else {
+oo::class create ::CapitalEventListenerInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::logic::util::event::EventListenerInterface ();
+oo::define ::CapitalEventListenerInterface {
+    method initFields_CapitalEventListenerInterface {} {
+        return
+    }
+    
 
-1;
+    method onCapitalChangeEvent {event} {
+        error [jexception AbstractMethodError onCapitalChangeEvent]
+    }
+}
+
+namespace eval ::CapitalEventListenerInterface {
+}
+
 

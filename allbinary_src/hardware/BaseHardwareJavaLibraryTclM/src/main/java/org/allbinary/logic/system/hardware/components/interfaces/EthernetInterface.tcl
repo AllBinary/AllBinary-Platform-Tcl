@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.interfaces
 
+if {[info object isa class ::EthernetInterface]} {
+    oo::define ::EthernetInterface superclass ::JObject
+} else {
 oo::class create ::EthernetInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::EthernetInterface {

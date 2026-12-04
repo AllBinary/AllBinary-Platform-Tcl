@@ -11,52 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::AllBinaryTiledLayerFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geography::map::racetrack::AllBinaryTiledLayerFactoryInterface';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AllBinaryTiledLayerFactory]} {
+    oo::define ::AllBinaryTiledLayerFactory superclass ::JObject
+} else {
+oo::class create ::AllBinaryTiledLayerFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::AllBinaryTiledLayerFactory {
+    method initFields_AllBinaryTiledLayerFactory {} {
+        return
+    }
 
-# throws Exception
-sub getInstance {
-    my ($self, $raceTrackInfo, $raceTrackData) = @_;
-        my $allbinaryTiledLayer = undef;
-        my $tiledLayer = 'org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'->new()->getInstance($raceTrackData);
-        $allbinaryTiledLayer = 'org::allbinary::game::layer::AllBinaryJ2METiledLayer'->new($raceTrackData->getId(), $tiledLayer, $raceTrackData->getMapArray(), int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}));
-        $allbinaryTiledLayer->setCells($raceTrackData->getMapArray());
-        return $allbinaryTiledLayer;
+    constructor {} {
+        next
+        my initFields_AllBinaryTiledLayerFactory
+    }
+    
+
+    method getInstance {raceTrackInfo raceTrackData} {
+        set allbinaryTiledLayer {}
+        set tiledLayer [[::TiledLayerFactory new] getInstance $raceTrackData]
+        set allbinaryTiledLayer [::AllBinaryJ2METiledLayer new [$raceTrackData getId] $tiledLayer [$raceTrackData getMapArray] [[[::BasicColorFactory::getInstance] jget RED] intValue]]
+        $allbinaryTiledLayer setCells [$raceTrackData getMapArray]
+        return $allbinaryTiledLayer
+    }
+    
+
+    method getMiniInstance {raceTrackData} {
+        set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
+        set tiledLayer [[::TiledLayerFactory new] getMiniInstance $raceTrackData]
+        set allbinaryTiledLayer [::AllBinaryJ2METiledLayer new [$smallIntegerSingletonFactory getAt [expr {[expr {[[$raceTrackData getId] intValue] + 100}] + 1}]] $tiledLayer [$raceTrackData getMapArray] [[[::BasicColorFactory::getInstance] jget RED] intValue]]
+        $allbinaryTiledLayer setCells [$raceTrackData getMapArray]
+        return $allbinaryTiledLayer
+    }
 }
 
-
-# throws Exception
-sub getMiniInstance {
-    my ($self, $raceTrackData) = @_;
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
-        my $tiledLayer = 'org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory'->new()->getMiniInstance($raceTrackData);
-        my $allbinaryTiledLayer = 'org::allbinary::game::layer::AllBinaryJ2METiledLayer'->new($smallIntegerSingletonFactory->getAt(int($raceTrackData->getId()) + 100 + 1), $tiledLayer, $raceTrackData->getMapArray(), int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}));
-        $allbinaryTiledLayer->setCells($raceTrackData->getMapArray());
-        return $allbinaryTiledLayer;
+namespace eval ::AllBinaryTiledLayerFactory {
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::game::TiledLayer ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::AllBinaryTiledLayerFactoryInterface ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackInfo ();
-use org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory ();
-use org::allbinary::game::layer::AllBinaryJ2METiledLayer ();
-
-1;
 

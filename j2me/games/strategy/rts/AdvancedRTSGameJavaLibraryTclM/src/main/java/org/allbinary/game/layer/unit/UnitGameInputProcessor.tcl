@@ -11,31 +11,33 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameInputProcessor}
 
-package org::allbinary::game::layer::unit::UnitGameInputProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::GameInputProcessor';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{unitLayer} = undef;
+if {[info object isa class ::UnitGameInputProcessor]} {
+    oo::define ::UnitGameInputProcessor superclass ::GameInputProcessor
+} else {
+oo::class create ::UnitGameInputProcessor {
+    superclass ::GameInputProcessor
+}
 }
 
+oo::define ::UnitGameInputProcessor {
+    method initFields_UnitGameInputProcessor {} {
+        my jset unitLayer {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $unitLayer) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{unitLayer} = $unitLayer;
-    return $self;
+    constructor {unitLayer} {
+        next
+        my initFields_UnitGameInputProcessor
+        my jset unitLayer $unitLayer
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::GameInputProcessor ();
+namespace eval ::UnitGameInputProcessor {
+}
 
-1;
 

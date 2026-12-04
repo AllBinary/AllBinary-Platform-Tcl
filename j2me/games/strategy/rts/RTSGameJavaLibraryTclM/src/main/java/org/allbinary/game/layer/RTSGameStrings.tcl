@@ -11,51 +11,81 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::RTSGameStrings;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::RTSGameStrings'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{DRAG_TO_SPOT} = "Please Drag";
-    $self->{NOT_YOURS} = "Not Yours";
-    $self->{NEW_UNIT} = "New Unit";
-    $self->{NEW_WAYPOINT} = "New Waypoint";
-    $self->{BUILDING} = "Building";
-    $self->{UPGRADE} = "Upgrading";
-    $self->{DOWNGRADE} = "Downgrading";
-    $self->{NO_MONEY} = "Not Enough Money";
-    $self->{SPOT_TAKEN} = "Spot Taken";
-    $self->{BUILDING_COLLISION} = "Building Collision";
-    $self->{STRUCTURE_TO_CLOSE} = "Building To Close";
-    $self->{MAP_EDGE} = "Map Edge";
-    $self->{ROAD_COLLISION} = "Road Collision";
-    $self->{SELECT_BUILD_SPOT} = "Select Build Spot";
-    $self->{BUILD_ON_PATH} = "Not On Path";
-    $self->{DRAGGABLE} = "Draggable";
+if {[info object isa class ::RTSGameStrings]} {
+    oo::define ::RTSGameStrings superclass ::JObject
+} else {
+oo::class create ::RTSGameStrings {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::RTSGameStrings {
+    method initFields_RTSGameStrings {} {
+        my jset DRAG_TO_SPOT {}
+        my jset NOT_YOURS {}
+        my jset NEW_UNIT {}
+        my jset NEW_WAYPOINT {}
+        my jset BUILDING {}
+        my jset UPGRADE {}
+        my jset DOWNGRADE {}
+        my jset NO_MONEY {}
+        my jset SPOT_TAKEN {}
+        my jset BUILDING_COLLISION {}
+        my jset STRUCTURE_TO_CLOSE {}
+        my jset MAP_EDGE {}
+        my jset ROAD_COLLISION {}
+        my jset SELECT_BUILD_SPOT {}
+        my jset BUILD_ON_PATH {}
+        my jset DRAGGABLE {}
+        my jset DRAG_TO_SPOT "Please Drag"
+        my jset NOT_YOURS "Not Yours"
+        my jset NEW_UNIT "New Unit"
+        my jset NEW_WAYPOINT "New Waypoint"
+        my jset BUILDING "Building"
+        my jset UPGRADE "Upgrading"
+        my jset DOWNGRADE "Downgrading"
+        my jset NO_MONEY "Not Enough Money"
+        my jset SPOT_TAKEN "Spot Taken"
+        my jset BUILDING_COLLISION "Building Collision"
+        my jset STRUCTURE_TO_CLOSE "Building To Close"
+        my jset MAP_EDGE "Map Edge"
+        my jset ROAD_COLLISION "Road Collision"
+        my jset SELECT_BUILD_SPOT "Select Build Spot"
+        my jset BUILD_ON_PATH "Not On Path"
+        my jset DRAGGABLE "Draggable"
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_RTSGameStrings
+    }
+    
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::RTSGameStrings::instance;
+namespace eval ::RTSGameStrings {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::RTSGameStrings new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::RTSGameStrings::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

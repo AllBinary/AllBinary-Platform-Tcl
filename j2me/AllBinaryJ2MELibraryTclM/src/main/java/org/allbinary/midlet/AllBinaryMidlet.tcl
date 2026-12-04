@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.midlet
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MIDlet}
 
+if {[info object isa class ::AllBinaryMidlet]} {
+    oo::define ::AllBinaryMidlet superclass ::MIDlet
+} else {
 oo::class create ::AllBinaryMidlet {
     superclass ::MIDlet
+}
 }
 
 oo::define ::AllBinaryMidlet {

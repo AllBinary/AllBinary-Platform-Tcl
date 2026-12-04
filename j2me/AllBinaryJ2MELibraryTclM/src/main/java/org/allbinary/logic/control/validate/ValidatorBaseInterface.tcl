@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.control.validate
 
+if {[info object isa class ::ValidatorBaseInterface]} {
+    oo::define ::ValidatorBaseInterface superclass ::JObject
+} else {
 oo::class create ::ValidatorBaseInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ValidatorBaseInterface {

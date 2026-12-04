@@ -14,8 +14,12 @@
 # package org.allbinary
 
 #import org.allbinary.logic.communication.log.PreLogUtil;
+if {[info object isa class ::AppletUtil]} {
+    oo::define ::AppletUtil superclass ::JObject
+} else {
 oo::class create ::AppletUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::AppletUtil {

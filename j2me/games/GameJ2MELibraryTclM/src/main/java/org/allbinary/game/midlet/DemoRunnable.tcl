@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
 
+if {[info object isa class ::DemoRunnable]} {
+    oo::define ::DemoRunnable superclass ::JObject
+} else {
 oo::class create ::DemoRunnable {
     superclass ::JObject
+}
 }
 
 oo::define ::DemoRunnable {

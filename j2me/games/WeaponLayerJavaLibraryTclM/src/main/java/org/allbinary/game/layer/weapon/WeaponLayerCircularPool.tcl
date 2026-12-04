@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.weapon
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryLayerCircularPool}
 
+if {[info object isa class ::WeaponLayerCircularPool]} {
+    oo::define ::WeaponLayerCircularPool superclass ::AllBinaryLayerCircularPool
+} else {
 oo::class create ::WeaponLayerCircularPool {
     superclass ::AllBinaryLayerCircularPool
+}
 }
 
 oo::define ::WeaponLayerCircularPool {

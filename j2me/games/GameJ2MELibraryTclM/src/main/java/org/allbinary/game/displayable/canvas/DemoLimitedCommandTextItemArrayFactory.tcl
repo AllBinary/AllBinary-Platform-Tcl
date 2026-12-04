@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::DemoLimitedCommandTextItemArrayFactory]} {
+    oo::define ::DemoLimitedCommandTextItemArrayFactory superclass ::JObject
+} else {
 oo::class create ::DemoLimitedCommandTextItemArrayFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::DemoLimitedCommandTextItemArrayFactory {

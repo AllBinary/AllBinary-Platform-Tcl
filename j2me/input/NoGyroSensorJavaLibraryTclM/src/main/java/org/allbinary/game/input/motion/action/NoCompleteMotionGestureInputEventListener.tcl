@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.motion.action
 
+if {[info object isa class ::NoCompleteMotionGestureInputEventListener]} {
+    oo::define ::NoCompleteMotionGestureInputEventListener superclass ::JObject
+} else {
 oo::class create ::NoCompleteMotionGestureInputEventListener {
     superclass ::JObject
+}
 }
 
 oo::define ::NoCompleteMotionGestureInputEventListener {

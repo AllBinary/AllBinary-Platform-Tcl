@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
 
+if {[info object isa class ::NumberInSameGroupSequence]} {
+    oo::define ::NumberInSameGroupSequence superclass ::JObject
+} else {
 oo::class create ::NumberInSameGroupSequence {
     superclass ::JObject
+}
 }
 
 oo::define ::NumberInSameGroupSequence {

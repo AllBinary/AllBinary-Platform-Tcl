@@ -14,8 +14,12 @@
 # package org.allbinary.game.rand
 
 #Do not use in client code for money related things.
+if {[info object isa class ::MyRandomFactory]} {
+    oo::define ::MyRandomFactory superclass ::JObject
+} else {
 oo::class create ::MyRandomFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::MyRandomFactory {

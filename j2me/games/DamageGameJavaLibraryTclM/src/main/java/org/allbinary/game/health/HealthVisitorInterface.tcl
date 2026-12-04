@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.health
 
+if {[info object isa class ::HealthVisitorInterface]} {
+    oo::define ::HealthVisitorInterface superclass ::JObject
+} else {
 oo::class create ::HealthVisitorInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::HealthVisitorInterface {

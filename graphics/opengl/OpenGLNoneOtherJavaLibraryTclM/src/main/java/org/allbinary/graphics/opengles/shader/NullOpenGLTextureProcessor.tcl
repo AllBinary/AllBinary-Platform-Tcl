@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
 
+if {[info object isa class ::NullOpenGLTextureProcessor]} {
+    oo::define ::NullOpenGLTextureProcessor superclass ::JObject
+} else {
 oo::class create ::NullOpenGLTextureProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::NullOpenGLTextureProcessor {

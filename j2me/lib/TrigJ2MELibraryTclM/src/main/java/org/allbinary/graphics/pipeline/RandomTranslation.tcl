@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.pipeline
 
+if {[info object isa class ::RandomTranslation]} {
+    oo::define ::RandomTranslation superclass ::JObject
+} else {
 oo::class create ::RandomTranslation {
     superclass ::JObject
+}
 }
 
 oo::define ::RandomTranslation {

@@ -11,102 +11,97 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.platform
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GeographicMapCellTypeFactory}
 
-package org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellTypeFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{enumerationUtil} = 'org::allbinary::util::EnumerationUtil'->getInstance();
-    $self->{BLOCK_CELL_TYPE} = undef;
-    $self->{JUMP_THRU_CELL_TYPE} = undef;
-    $self->{LADDER_CELL_TYPE} = undef;
-    $self->{maxTileId} = undef;
+if {[info object isa class ::BasicPlatormGeographicMapCellTypeFactory]} {
+    oo::define ::BasicPlatormGeographicMapCellTypeFactory superclass ::GeographicMapCellTypeFactory
+} else {
+oo::class create ::BasicPlatormGeographicMapCellTypeFactory {
+    superclass ::GeographicMapCellTypeFactory
+}
 }
 
+oo::define ::BasicPlatormGeographicMapCellTypeFactory {
+    method initFields_BasicPlatormGeographicMapCellTypeFactory {} {
+        my jset enumerationUtil {}
+        my jset BLOCK_CELL_TYPE {}
+        my jset JUMP_THRU_CELL_TYPE {}
+        my jset LADDER_CELL_TYPE {}
+        my jset maxTileId 0
+        my jset enumerationUtil [::EnumerationUtil::getInstance]
+        
+        
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $tileTypeToTileIdsMap, $maxTileId) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{INIT});
-        $self->{maxTileId} = $maxTileId;
-        'org::allbinary::media::graphics::geography::map::GeographicMapCellType'->new(0, 0);
-        my $BLOCK_CELL_TYPE = 'org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType'->createType(1);
-        my $JUMP_THRU_CELL_TYPE = $BLOCK_CELL_TYPE;
-        my $LADDER_CELL_TYPE = $BLOCK_CELL_TYPE;
-        my $PLATFORM = "Platform";
-        my $JUMP_TRHU = "JumpThru";
-        my $LADDER = "Ladder";
-        my $enumeration = $tileTypeToTileIdsMap->keys();
-        my $idsWithTypeList = undef;
-        my $key = undef;
-        my $basicPlatormGeographicMapCellType = undef;
-        while ($self->{enumerationUtil}->hasMoreElements($enumeration)) {
-            $key = $self->{enumerationUtil}->nextElement($enumeration);
-            $self->{logUtil}->putF($key, $self, $commonStrings->{INIT});
-            $idsWithTypeList = $tileTypeToTileIdsMap->get($key);
-            $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType'->new($idsWithTypeList);
-            if (($key eq $PLATFORM)) {
-                $BLOCK_CELL_TYPE = $basicPlatormGeographicMapCellType;
+    constructor {tileTypeToTileIdsMap maxTileId} {
+        next
+        my initFields_BasicPlatormGeographicMapCellTypeFactory
+        set commonStrings [::CommonStrings::getInstance]
+        [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget INIT]
+        my jset maxTileId $maxTileId
+        ::GeographicMapCellType new 0 0
+        set BLOCK_CELL_TYPE [::BasicPlatormGeographicMapCellType::createType 1]
+        set JUMP_THRU_CELL_TYPE $BLOCK_CELL_TYPE
+        set LADDER_CELL_TYPE $BLOCK_CELL_TYPE
+        set PLATFORM "Platform"
+        set JUMP_TRHU "JumpThru"
+        set LADDER "Ladder"
+        set enumeration [$tileTypeToTileIdsMap keys]
+        set idsWithTypeList {}
+        set key {}
+        set basicPlatormGeographicMapCellType {}
+        while {[[my jget enumerationUtil] hasMoreElements $enumeration]} {
+            set key [[my jget enumerationUtil] nextElement $enumeration]
+            [my jget logUtil] putF $key [self] [$commonStrings jget INIT]
+            set idsWithTypeList [$tileTypeToTileIdsMap get $key]
+            set basicPlatormGeographicMapCellType [::BasicPlatormGeographicMapCellType new $idsWithTypeList]
+            if {[expr {$key eq $PLATFORM}]} {
+                set BLOCK_CELL_TYPE $basicPlatormGeographicMapCellType
             }
-            if (($key eq $JUMP_TRHU)) {
-                $JUMP_THRU_CELL_TYPE = $basicPlatormGeographicMapCellType;
+            if {[expr {$key eq $JUMP_TRHU}]} {
+                set JUMP_THRU_CELL_TYPE $basicPlatormGeographicMapCellType
             }
-            if (($key eq $LADDER)) {
-                $LADDER_CELL_TYPE = $basicPlatormGeographicMapCellType;
+            if {[expr {$key eq $LADDER}]} {
+                set LADDER_CELL_TYPE $basicPlatormGeographicMapCellType
             }
         }
-        $self->{BLOCK_CELL_TYPE} = $BLOCK_CELL_TYPE;
-        $self->{JUMP_THRU_CELL_TYPE} = $JUMP_THRU_CELL_TYPE;
-        $self->{LADDER_CELL_TYPE} = $LADDER_CELL_TYPE;
-        'org::allbinary::media::graphics::geography::map::GeographicMapCellType'->new($self->{maxTileId} - 1, 0);
-        'org::allbinary::media::graphics::geography::map::GeographicMapCellType'->new($self->{maxTileId} - 2, 0);
-    return $self;
-}
+        my jset BLOCK_CELL_TYPE $BLOCK_CELL_TYPE
+        my jset JUMP_THRU_CELL_TYPE $JUMP_THRU_CELL_TYPE
+        my jset LADDER_CELL_TYPE $LADDER_CELL_TYPE
+        ::GeographicMapCellType new [jint [expr {[my jget maxTileId] - 1}]] 0
+        ::GeographicMapCellType new [jint [expr {[my jget maxTileId] - 2}]] 0
+    }
+    
 
+    method getStartType {} {
+        return [jint [expr {[my jget maxTileId] - 1}]]
+    }
+    
 
-sub getStartType {
-    my ($self) = @_;
-        return $self->{maxTileId} - 1;
-}
+    method getEndType {} {
+        return [jint [expr {[my jget maxTileId] - 2}]]
+    }
+    
 
+    method getEmptyType {} {
+        return 0
+    }
+    
 
-sub getEndType {
-    my ($self) = @_;
-        return $self->{maxTileId} - 2;
-}
-
-
-sub getEmptyType {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub isPath {
-    my ($self, $cellType) = @_;
-        if ($cellType->getType() == 0) {
-            return 1;
+    method isPath {cellType} {
+        if {[expr {[$cellType getType] == 0}]} {
+            return true
         }
-        return 0;
+        return false
+    }
 }
 
-use java::lang::Object ();
-use java::util::Enumeration ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::EnumerationUtil ();
-use org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType ();
+namespace eval ::BasicPlatormGeographicMapCellTypeFactory {
+}
 
-1;
 

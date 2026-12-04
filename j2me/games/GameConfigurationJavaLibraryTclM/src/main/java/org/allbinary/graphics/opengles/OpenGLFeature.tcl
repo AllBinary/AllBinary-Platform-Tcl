@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Feature}
 
+if {[info object isa class ::OpenGLFeature]} {
+    oo::define ::OpenGLFeature superclass ::Feature
+} else {
 oo::class create ::OpenGLFeature {
     superclass ::Feature
+}
 }
 
 oo::define ::OpenGLFeature {

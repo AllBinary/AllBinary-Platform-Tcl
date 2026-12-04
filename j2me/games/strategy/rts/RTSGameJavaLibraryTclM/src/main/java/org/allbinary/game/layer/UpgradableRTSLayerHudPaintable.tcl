@@ -11,130 +11,140 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SelectionHudPaintable}
 
-package org::allbinary::game::layer::UpgradableRTSLayerHudPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::SelectionHudPaintable';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::UpgradableRTSLayerHudPaintable'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{PERCENT} = "%";
-    $self->{rtsLayer} = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
-    $self->{costY} = 0;
-    $self->{costY1} = 0;
-    $self->{percentCompleteX2} = 0;
-    $self->{rtsLayerCompositePaintableLateInit} = undef;
-    $self->{charHeight} = 0;
-    $self->{charWidth} = 0;
-    $self->{percentComplete} = 0;
-    $self->{percentCompleteX} = 0;
-    $self->{percentCompleteArray} = 'org::allbinary::logic::java::character::CharArrayFactory'->getInstance()->getZeroCharArray();
-    $self->{currentTotalDigits} = 0;
+if {[info object isa class ::UpgradableRTSLayerHudPaintable]} {
+    oo::define ::UpgradableRTSLayerHudPaintable superclass ::SelectionHudPaintable
+} else {
+oo::class create ::UpgradableRTSLayerHudPaintable {
+    superclass ::SelectionHudPaintable
+}
 }
 
+oo::define ::UpgradableRTSLayerHudPaintable {
+    method initFields_UpgradableRTSLayerHudPaintable {} {
+        my jset PERCENT {}
+        my jset rtsLayer {}
+        my jset costY 0
+        my jset costY1 0
+        my jset percentCompleteX2 0
+        my jset rtsLayerCompositePaintableLateInit {}
+        my jset charHeight 0
+        my jset charWidth 0
+        my jset percentComplete 0
+        my jset percentCompleteX 0
+        my jset percentCompleteArray {}
+        my jset currentTotalDigits 0
+        my jset PERCENT "%"
+        my jset rtsLayer [::CollidableDestroyableDamageableLayer::getNullInstance]
+        my jset costY 0
+        my jset costY1 0
+        my jset percentCompleteX2 0
+        my jset rtsLayerCompositePaintableLateInit {}
+        my jset charHeight 0
+        my jset charWidth 0
+        my jset percentComplete 0
+        my jset percentCompleteX 0
+        my jset percentCompleteArray [[::CharArrayFactory::getInstance] getZeroCharArray]
+        my jset currentTotalDigits 0
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::UpgradableRTSLayerHudPaintable::instance;
-}
+    constructor {} {
+        next
+        my initFields_UpgradableRTSLayerHudPaintable
+    }
+    
 
+    method updateMeasurement {graphics} {
+        next $graphics
+        set font [$graphics getFont]
+        my jset charHeight [$font getHeight]
+        my jset charWidth [::MyFontProcessor::defaultCharWidth $font]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        $self->SUPER::updateMeasurement($graphics);
-        my $font = $graphics->getFont();
-        $self->{charHeight} = $font->getHeight();
-        $self->{charWidth} = 'org::allbinary::graphics::font::MyFontProcessor'->defaultCharWidth($font);
-}
-
-
-sub update {
-    my ($self) = @_;
-        $self->SUPER::update();
-        my $commonButtons = 'org::allbinary::input::motion::button::CommonButtons'->getInstance();
-        $self->{costY} = ($self->{y} + $commonButtons->{STANDARD_BUTTON_SIZE});
-        $self->{costY1} = ($self->{y} + $commonButtons->{STANDARD_BUTTON_SIZE} - $self->{charHeight});
-        $self->{percentCompleteX2} = $self->{imageX} + $commonButtons->{STANDARD_BUTTON_SIZE} - $self->{charWidth};
-        my $displayInfoSingleton = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        if ($displayInfoSingleton->getLastWidth() > 320) {
-            $self->{rtsLayerCompositePaintableLateInit} = 'org::allbinary::game::layer::UpgradableWideRTSLayerPaintable'->new($self);
+    method update {} {
+        next
+        set commonButtons [::CommonButtons::getInstance]
+        my jset costY ([expr {[my jget y] + [$commonButtons jget STANDARD_BUTTON_SIZE]}])
+        my jset costY1 ([expr {[expr {[my jget y] + [$commonButtons jget STANDARD_BUTTON_SIZE]}] - [my jget charHeight]}])
+        my jset percentCompleteX2 [expr {[expr {[my jget imageX] + [$commonButtons jget STANDARD_BUTTON_SIZE]}] - [my jget charWidth]}]
+        set displayInfoSingleton [::DisplayInfoSingleton::getInstance]
+        if {[expr {[$displayInfoSingleton getLastWidth] > 320}]} {
+            my jset rtsLayerCompositePaintableLateInit [::UpgradableWideRTSLayerPaintable new [self]]
         } else {
-            $self->{rtsLayerCompositePaintableLateInit} = 'org::allbinary::game::layer::RTSLayerCompositePaintable'->new($self);
+            my jset rtsLayerCompositePaintableLateInit [::RTSLayerCompositePaintable new [self]]
         }
-}
+    }
+    
 
+    method updateSelectionInfo {} {
+        set rtsLayer [my getRtsLayer]
+        [my jget rtsLayerCompositePaintableLateInit] update $rtsLayer
+        my setAnimationInterface [$rtsLayer getVerticleBuildAnimationInterface]
+        my setName [$rtsLayer getName]
+    }
+    
 
-sub updateSelectionInfo {
-    my ($self) = @_;
-        my $rtsLayer = $self->getRtsLayer();
-        $self->{rtsLayerCompositePaintableLateInit}->update($rtsLayer);
-        $self->setAnimationInterface($rtsLayer->getVerticleBuildAnimationInterface());
-        $self->setName($rtsLayer->getName());
-}
-
-
-sub updateInfo {
-    my ($self) = @_;
-        my $rtsLayer = $self->getRtsLayer();
-        $self->{percentComplete} = $rtsLayer->getPercentComplete();
-        if ($self->{percentComplete} < 10) {
-            $self->{percentCompleteX} = 32;
-        } elsif ($self->{percentComplete} < 100) {
-            $self->{percentCompleteX} = 24;
+    method updateInfo {} {
+        set rtsLayer [my getRtsLayer]
+        my jset percentComplete [$rtsLayer getPercentComplete]
+        if {[expr {[my jget percentComplete] < 10}]} {
+            my jset percentCompleteX 32
+        } elseif {[expr {[my jget percentComplete] < 100}]} {
+            my jset percentCompleteX 24
         } else {
-            $self->{percentCompleteX} = 16;
+            my jset percentCompleteX 16
         }
-        $self->{percentCompleteArray} = $self->getPrimitiveLongUtil()->getCharArray($self->{percentComplete});
-        $self->{currentTotalDigits} = $self->getPrimitiveLongUtil()->getCurrentTotalDigits();
+        my jset percentCompleteArray [[my getPrimitiveLongUtil] getCharArray [my jget percentComplete]]
+        my jset currentTotalDigits [[my getPrimitiveLongUtil] getCurrentTotalDigits]
+    }
+    
+
+    method paint {graphics} {
+        next $graphics
+        [my jget rtsLayerCompositePaintableLateInit] paint $graphics
+        $graphics drawChars [my jget percentCompleteArray] 0 [my jget currentTotalDigits] [expr {[my jget imageX] + [my jget percentCompleteX]}] [my jget costY] 0
+        $graphics drawString [my jget PERCENT] [my jget percentCompleteX2] [my jget costY] 0
+        [my getAnimationInterface] paintXY $graphics [my jget imageX] [my jget y]
+    }
+    
+
+    method setRtsLayer {rtsLayer} {
+        my jset rtsLayer $rtsLayer
+    }
+    
+
+    method getRtsLayer {} {
+        return [my jget rtsLayer]
+    }
 }
 
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->SUPER::paint($graphics);
-        $self->{rtsLayerCompositePaintableLateInit}->paint($graphics);
-        $graphics->drawChars($self->{percentCompleteArray}, 0, $self->{currentTotalDigits}, $self->{imageX} + $self->{percentCompleteX}, $self->{costY}, 0);
-        $graphics->drawString($self->{PERCENT}, $self->{percentCompleteX2}, $self->{costY}, 0);
-        $self->getAnimationInterface()->paintXY($graphics, $self->{imageX}, $self->{y});
+namespace eval ::UpgradableRTSLayerHudPaintable {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::UpgradableRTSLayerHudPaintable new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::UpgradableRTSLayerHudPaintable::staticGet_instance]
+    }
 }
 
-
-sub setRtsLayer {
-    my ($self, $rtsLayer) = @_;
-        $self->{rtsLayer} = $rtsLayer;
-}
-
-
-sub getRtsLayer {
-    my ($self) = @_;
-        return $self->{rtsLayer};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::logic::java::character::CharArrayFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::font::MyFontProcessor ();
-use org::allbinary::input::motion::button::CommonButtons ();
-use org::allbinary::game::layer::SelectionHudPaintable ();
-use org::allbinary::game::layer::RTSLayerCompositePaintable ();
-use org::allbinary::game::layer::UpgradableWideRTSLayerPaintable ();
-
-1;
 

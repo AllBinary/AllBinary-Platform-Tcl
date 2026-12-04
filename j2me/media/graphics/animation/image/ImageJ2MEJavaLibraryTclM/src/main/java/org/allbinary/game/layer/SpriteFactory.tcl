@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
+if {[info object isa class ::SpriteFactory]} {
+    oo::define ::SpriteFactory superclass ::JObject
+} else {
 oo::class create ::SpriteFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::SpriteFactory {

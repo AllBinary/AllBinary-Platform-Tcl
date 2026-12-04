@@ -14,8 +14,12 @@
 # package org.allbinary
 
 #like microemu-playn, so the languages without overloading can be generated. J2ME uses the MIDP overloads.
+if {[info object isa class ::MIDPUtil]} {
+    oo::define ::MIDPUtil superclass ::JObject
+} else {
 oo::class create ::MIDPUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::MIDPUtil {

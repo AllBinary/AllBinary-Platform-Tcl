@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game
 
+if {[info object isa class ::GameStrings]} {
+    oo::define ::GameStrings superclass ::JObject
+} else {
 oo::class create ::GameStrings {
     superclass ::JObject
+}
 }
 
 oo::define ::GameStrings {

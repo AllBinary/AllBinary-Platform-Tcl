@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.identification
 
+if {[info object isa class ::GroupInterface]} {
+    oo::define ::GroupInterface superclass ::JObject
+} else {
 oo::class create ::GroupInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::GroupInterface {

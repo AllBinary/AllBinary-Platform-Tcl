@@ -11,53 +11,49 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
 
-package org::allbinary::game::behavior::topview::TopViewCharacterBehavior;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TopViewCharacterBehavior]} {
+    oo::define ::TopViewCharacterBehavior superclass ::JObject
+} else {
+oo::class create ::TopViewCharacterBehavior {
+    superclass ::JObject
+}
 }
 
+oo::define ::TopViewCharacterBehavior {
+    method initFields_TopViewCharacterBehavior {} {
+        return
+    }
 
-# throws Exception
-sub terrainEvent {
-    my ($self, $layer, $direction, $x, $y, $geographicMapInterfaceArray, $geographicMapCellPosition) = @_;
-}
+    constructor {} {
+        next
+        my initFields_TopViewCharacterBehavior
+    }
+    
 
+    method terrainEvent {layer direction x y geographicMapInterfaceArray geographicMapCellPosition} {
+    }
+    
 
-sub terrainMove {
-    my ($self, $layer, $geographicMapInterfaceArray, $x, $y) = @_;
-}
+    method terrainMove {layer geographicMapInterfaceArray x y} {
+    }
+    
 
-
-sub hasSolidBlock {
-    my ($self, $geographicMapInterfaceArray, $geographicMapCellTypeArray) = @_;
-        my $size = scalar(@{$geographicMapInterfaceArray});
-        my $basicTopViewGeographicMapCellTypeFactory = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $basicTopViewGeographicMapCellTypeFactory = $geographicMapInterfaceArray->[$index]->getGeographicMapCellTypeFactory();
-            if ($basicTopViewGeographicMapCellTypeFactory->{BLOCK_CELL_TYPE}->isType($geographicMapCellTypeArray->[$index])) {
-                return 1;
+    method hasSolidBlock {geographicMapInterfaceArray geographicMapCellTypeArray} {
+        set size [$geographicMapInterfaceArray length]
+        set basicTopViewGeographicMapCellTypeFactory {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set basicTopViewGeographicMapCellTypeFactory [[$geographicMapInterfaceArray get $index] getGeographicMapCellTypeFactory]
+            if {[[$basicTopViewGeographicMapCellTypeFactory jget BLOCK_CELL_TYPE] isType [$geographicMapCellTypeArray get $index]]} {
+                return true
             }
         }
-        return 0;
+        return false
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellTypeFactory ();
+namespace eval ::TopViewCharacterBehavior {
+}
 
-1;
 

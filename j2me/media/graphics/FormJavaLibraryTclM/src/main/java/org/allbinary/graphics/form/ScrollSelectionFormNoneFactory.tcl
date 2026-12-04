@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
 
+if {[info object isa class ::ScrollSelectionFormNoneFactory]} {
+    oo::define ::ScrollSelectionFormNoneFactory superclass ::JObject
+} else {
 oo::class create ::ScrollSelectionFormNoneFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ScrollSelectionFormNoneFactory {

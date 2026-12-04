@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media
 
+if {[info object isa class ::ScaleProperties]} {
+    oo::define ::ScaleProperties superclass ::JObject
+} else {
 oo::class create ::ScaleProperties {
     superclass ::JObject
+}
 }
 
 oo::define ::ScaleProperties {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
 
+if {[info object isa class ::CommandTextItemArrayFactory]} {
+    oo::define ::CommandTextItemArrayFactory superclass ::JObject
+} else {
 oo::class create ::CommandTextItemArrayFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::CommandTextItemArrayFactory {

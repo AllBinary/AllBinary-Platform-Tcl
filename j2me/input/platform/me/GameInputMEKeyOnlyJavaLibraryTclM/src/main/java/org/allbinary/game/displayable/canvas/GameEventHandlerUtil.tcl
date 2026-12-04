@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::GameEventHandlerUtil]} {
+    oo::define ::GameEventHandlerUtil superclass ::JObject
+} else {
 oo::class create ::GameEventHandlerUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::GameEventHandlerUtil {

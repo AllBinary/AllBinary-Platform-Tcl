@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.multiplayer.client
 
+if {[info object isa class ::PingInfoCompositeInterface]} {
+    oo::define ::PingInfoCompositeInterface superclass ::JObject
+} else {
 oo::class create ::PingInfoCompositeInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::PingInfoCompositeInterface {

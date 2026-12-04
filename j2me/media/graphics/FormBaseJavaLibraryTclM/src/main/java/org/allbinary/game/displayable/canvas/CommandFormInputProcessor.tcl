@@ -12,10 +12,15 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicMenuInputProcessor}
 
 #In general allow scrolling of the menu and selection the center item
+if {[info object isa class ::CommandFormInputProcessor]} {
+    oo::define ::CommandFormInputProcessor superclass ::BasicMenuInputProcessor
+} else {
 oo::class create ::CommandFormInputProcessor {
     superclass ::BasicMenuInputProcessor
+}
 }
 
 oo::define ::CommandFormInputProcessor {

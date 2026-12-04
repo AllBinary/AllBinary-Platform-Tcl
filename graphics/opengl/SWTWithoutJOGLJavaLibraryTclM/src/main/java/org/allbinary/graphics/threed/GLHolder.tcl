@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.threed
 
+if {[info object isa class ::GLHolder]} {
+    oo::define ::GLHolder superclass ::JObject
+} else {
 oo::class create ::GLHolder {
     superclass ::JObject
+}
 }
 
 oo::define ::GLHolder {

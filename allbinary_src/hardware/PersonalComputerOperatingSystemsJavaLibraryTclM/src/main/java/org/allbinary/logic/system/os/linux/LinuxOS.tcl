@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.linux
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GenericOperatingSystem}
 
+if {[info object isa class ::LinuxOS]} {
+    oo::define ::LinuxOS superclass ::GenericOperatingSystem
+} else {
 oo::class create ::LinuxOS {
     superclass ::GenericOperatingSystem
+}
 }
 
 oo::define ::LinuxOS {

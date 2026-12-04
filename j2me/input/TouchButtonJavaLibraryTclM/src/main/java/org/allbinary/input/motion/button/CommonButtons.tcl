@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
 
+if {[info object isa class ::CommonButtons]} {
+    oo::define ::CommonButtons superclass ::JObject
+} else {
 oo::class create ::CommonButtons {
     superclass ::JObject
+}
 }
 
 oo::define ::CommonButtons {

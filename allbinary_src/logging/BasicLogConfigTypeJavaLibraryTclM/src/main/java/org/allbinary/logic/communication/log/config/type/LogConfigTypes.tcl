@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log.config.type
 
+if {[info object isa class ::LogConfigTypes]} {
+    oo::define ::LogConfigTypes superclass ::JObject
+} else {
 oo::class create ::LogConfigTypes {
     superclass ::JObject
+}
 }
 
 oo::define ::LogConfigTypes {

@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.analog
 
+if {[info object isa class ::AnalogLocationInput]} {
+    oo::define ::AnalogLocationInput superclass ::JObject
+} else {
 oo::class create ::AnalogLocationInput {
     superclass ::JObject
+}
 }
 
 oo::define ::AnalogLocationInput {

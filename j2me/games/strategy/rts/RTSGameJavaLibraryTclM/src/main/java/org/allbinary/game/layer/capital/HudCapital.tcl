@@ -11,52 +11,50 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Capital}
 
-package org::allbinary::game::layer::capital::HudCapital;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::capital::Capital';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{capitalGraphic} = undef;
+if {[info object isa class ::HudCapital]} {
+    oo::define ::HudCapital superclass ::Capital
+} else {
+oo::class create ::HudCapital {
+    superclass ::Capital
+}
 }
 
+oo::define ::HudCapital {
+    method initFields_HudCapital {} {
+        my jset capitalGraphic {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $moneyGraphic) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{capitalGraphic} = $moneyGraphic;
-    return $self;
+    constructor {moneyGraphic} {
+        next
+        my initFields_HudCapital
+        my jset capitalGraphic $moneyGraphic
+    }
+    
+
+    method removeMoney {points} {
+        next $points
+        [my jget capitalGraphic] reduce $points
+    }
+    
+
+    method getTotalMoney {} {
+        return [[my jget capitalGraphic] get]
+    }
+    
+
+    method addMoney {points} {
+        next $points
+        [my jget capitalGraphic] add $points
+    }
 }
 
-
-sub removeMoney {
-    my ($self, $points) = @_;
-        $self->SUPER::removeMoney($points);
-        $self->{capitalGraphic}->reduce($points);
+namespace eval ::HudCapital {
 }
 
-
-sub getTotalMoney {
-    my ($self) = @_;
-        return $self->{capitalGraphic}->get();
-}
-
-
-sub addMoney {
-    my ($self, $points) = @_;
-        $self->SUPER::addMoney($points);
-        $self->{capitalGraphic}->add($points);
-}
-
-use java::lang::Object ();
-use org::allbinary::game::ag::layer::hud::basic::NumberStringHud ();
-use org::allbinary::game::layer::capital::Capital ();
-
-1;
 

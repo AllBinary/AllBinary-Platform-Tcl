@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.view
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GPoint}
 
+if {[info object isa class ::ViewPositionBase]} {
+    oo::define ::ViewPositionBase superclass ::GPoint
+} else {
 oo::class create ::ViewPositionBase {
     superclass ::GPoint
+}
 }
 
 oo::define ::ViewPositionBase {

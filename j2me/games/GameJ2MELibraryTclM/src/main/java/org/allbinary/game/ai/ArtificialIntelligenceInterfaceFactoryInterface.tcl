@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ai
 
+if {[info object isa class ::ArtificialIntelligenceInterfaceFactoryInterface]} {
+    oo::define ::ArtificialIntelligenceInterfaceFactoryInterface superclass ::JObject
+} else {
 oo::class create ::ArtificialIntelligenceInterfaceFactoryInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ArtificialIntelligenceInterfaceFactoryInterface {

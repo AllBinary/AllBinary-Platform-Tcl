@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
 
+if {[info object isa class ::GameConfigurationSingleton]} {
+    oo::define ::GameConfigurationSingleton superclass ::JObject
+} else {
 oo::class create ::GameConfigurationSingleton {
     superclass ::JObject
+}
 }
 
 oo::define ::GameConfigurationSingleton {

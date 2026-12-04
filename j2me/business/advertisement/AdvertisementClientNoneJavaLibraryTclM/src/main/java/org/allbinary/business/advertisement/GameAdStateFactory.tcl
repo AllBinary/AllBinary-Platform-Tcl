@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
 
+if {[info object isa class ::GameAdStateFactory]} {
+    oo::define ::GameAdStateFactory superclass ::JObject
+} else {
 oo::class create ::GameAdStateFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::GameAdStateFactory {

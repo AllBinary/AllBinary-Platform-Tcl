@@ -11,207 +11,181 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{IIOIMAGE_POOL_NAME} = "IIOIMAGE_POOL_NAME";
-    $self->{CREATE_BUFFERED_IMAGE} = "createBufferedImage";
+if {[info object isa class ::ImageUtil]} {
+    oo::define ::ImageUtil superclass ::JObject
+} else {
+oo::class create ::ImageUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageUtil {
+    method initFields_ImageUtil {} {
+        my jset logUtil {}
+        my jset commonStrings {}
+        my jset commonSeps {}
+        my jset IIOIMAGE_POOL_NAME {}
+        my jset CREATE_BUFFERED_IMAGE {}
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset commonSeps [::CommonSeps::getInstance]
+        my jset IIOIMAGE_POOL_NAME "IIOIMAGE_POOL_NAME"
+        my jset CREATE_BUFFERED_IMAGE "createBufferedImage"
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
+    constructor {} {
+        next
+        my initFields_ImageUtil
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
         }
-    return $self;
-}
+    }
+    
 
+    method create {width height} {
+        set display [[::BareMain::staticGet_shell] getDisplay]
+        return [::Image new $display $width $height]
+    }
+    
 
-sub create {
-    my ($self, $width, $height) = @_;
-        my $display = $org::microemu::app::BareMain::shell->getDisplay();
-        return 'org::eclipse::swt::graphics::Image'->new($display, $width, $height);
-}
-
-
-# throws Exception
-sub createBufferedImage {
-    my ($self, $bufferedImageArray, $percent, $scale) = @_;
-        my $size = scalar(@{$bufferedImageArray});
-        my $scaledBufferedImageArray = [(undef) x ($size)];
-        my $bufferedImage = undef;
-        my $imageData = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $bufferedImage = $bufferedImageArray->[$index];
-            $imageData = $bufferedImage->getImageData();
-            my $newWidth = int(($imageData->{width} * $percent / 100));
-            my $newHeight = int(($imageData->{height} * $percent / 100));
-            $scaledBufferedImageArray->[$index] = $self->createBufferedImage5($bufferedImage, $newWidth, $newHeight, $scale);
+    method createBufferedImage {bufferedImageArray percent scale} {
+        set size [$bufferedImageArray length]
+        set scaledBufferedImageArray [jarray $size {}]
+        set bufferedImage {}
+        set imageData {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set bufferedImage [$bufferedImageArray get $index]
+            set imageData [$bufferedImage getImageData]
+            set newWidth [jint ([expr {[expr {[$imageData jget width] * $percent}] / 100}])]
+            set newHeight [jint ([expr {[expr {[$imageData jget height] * $percent}] / 100}])]
+            $scaledBufferedImageArray set $index [my createBufferedImage5 $bufferedImage $newWidth $newHeight $scale]
         }
-        return $scaledBufferedImageArray;
-}
+        return $scaledBufferedImageArray
+    }
+    
 
-
-# throws Exception
-sub createBufferedImage2 {
-    my ($self, $bufferedImageArray, $percent, $scale) = @_;
-        my $size = scalar(@{$bufferedImageArray});
-        my $scaledBufferedImageArray = [(undef) x ($size)];
-        my $bufferedImage = undef;
-        my $imageData = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $bufferedImage = $bufferedImageArray->[$index];
-            $imageData = $bufferedImage->getImageData();
-            my $newWidth = int(($imageData->{width} * $percent));
-            my $newHeight = int(($imageData->{height} * $percent));
-            $scaledBufferedImageArray->[$index] = $self->createBufferedImage5($bufferedImage, $newWidth, $newHeight, $scale);
+    method createBufferedImage2 {bufferedImageArray percent scale} {
+        set size [$bufferedImageArray length]
+        set scaledBufferedImageArray [jarray $size {}]
+        set bufferedImage {}
+        set imageData {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set bufferedImage [$bufferedImageArray get $index]
+            set imageData [$bufferedImage getImageData]
+            set newWidth [jint ([expr {[$imageData jget width] * $percent}])]
+            set newHeight [jint ([expr {[$imageData jget height] * $percent}])]
+            $scaledBufferedImageArray set $index [my createBufferedImage5 $bufferedImage $newWidth $newHeight $scale]
         }
-        return $scaledBufferedImageArray;
-}
+        return $scaledBufferedImageArray
+    }
+    
 
-
-# throws Exception
-sub createBufferedImage3 {
-    my ($self, $bufferedImageArray, $width, $height, $scale) = @_;
-        my $size = scalar(@{$bufferedImageArray});
-        my $scaledBufferedImageArray = [(undef) x ($size)];
-        for (my $index = 0; $index < $size; $index++) {
-            $scaledBufferedImageArray->[$index] = $self->createBufferedImage5($bufferedImageArray->[$index], $width, $height, $scale);
+    method createBufferedImage3 {bufferedImageArray width height scale} {
+        set size [$bufferedImageArray length]
+        set scaledBufferedImageArray [jarray $size {}]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            $scaledBufferedImageArray set $index [my createBufferedImage5 [$bufferedImageArray get $index] $width $height $scale]
         }
-        return $scaledBufferedImageArray;
-}
+        return $scaledBufferedImageArray
+    }
+    
 
+    method createBufferedImage4 {bufferedImage newWidth newHeight} {
+        return [my createBufferedImage5 $bufferedImage $newWidth $newHeight true]
+    }
+    
 
-# throws Exception
-sub createBufferedImage4 {
-    my ($self, $bufferedImage, $newWidth, $newHeight) = @_;
-        return $self->createBufferedImage5($bufferedImage, $newWidth, $newHeight, 1);
-}
+    method createBufferedImage5 {bufferedImage newWidth newHeight scale} {
+        return [my createBufferedImage6 $bufferedImage $newWidth $newHeight $scale false]
+    }
+    
 
-
-# throws Exception
-sub createBufferedImage5 {
-    my ($self, $bufferedImage, $newWidth, $newHeight, $scale) = @_;
-        return $self->createBufferedImage6($bufferedImage, $newWidth, $newHeight, $scale, 0);
-}
-
-
-# throws Exception
-sub createBufferedImage6 {
-    my ($self, $bufferedImage, $newWidth, $newHeight, $scale, $allowTranslate) = @_;
-        my $imageData = $bufferedImage->getImageData();
-        my $width = $imageData->{width};
-        my $height = $imageData->{height};
-        my $d_newWidth = $newWidth;
-        my $d_newHeight = $newHeight;
-        my $widthRatio = $d_newWidth / $width;
-        my $heightRatio = $d_newHeight / $height;
-        my $ratioX = 1.0;
-        my $ratioY = 1.0;
-        if ($scale) {
-            $ratioX = $widthRatio;
-            $ratioY = $heightRatio;
+    method createBufferedImage6 {bufferedImage newWidth newHeight scale allowTranslate} {
+        set imageData [$bufferedImage getImageData]
+        set width [$imageData jget width]
+        set height [$imageData jget height]
+        set d_newWidth [expr {double($newWidth)}]
+        set d_newHeight [expr {double($newHeight)}]
+        set widthRatio [expr {$d_newWidth / $width}]
+        set heightRatio [expr {$d_newHeight / $height}]
+        set ratioX 1.0
+        set ratioY 1.0
+        if {$scale} {
+            set ratioX $widthRatio
+            set ratioY $heightRatio
         }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->appendfloat($width)->append($self->{commonSeps}->{FORWARD_SLASH})->appendfloat($height)->append($self->{commonSeps}->{COLON})->appendint($newWidth)->append($self->{commonSeps}->{FORWARD_SLASH})->appendint($newHeight)->append($self->{commonSeps}->{COLON})->appendfloat($widthRatio)->append($self->{commonSeps}->{FORWARD_SLASH})->appendfloat($heightRatio)->toString(), $self, $self->{CREATE_BUFFERED_IMAGE});
-        my $dx = 0.0;
-        my $dy = 0.0;
-        if (!$scale && $allowTranslate) {
-            $dx = ($newWidth - $width) / 2.0;
-            $dy = ($newHeight - $height) / 2.0;
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Translate dx: ")->appendfloat($dx)->append(" dy: ")->appendfloat($dy)->toString(), $self, $self->{CREATE_BUFFERED_IMAGE});
+        [my jget logUtil] putF [[[[[[[[[[[[[::StringMaker new] appendfloat $width] append [[my jget commonSeps] jget FORWARD_SLASH]] appendfloat $height] append [[my jget commonSeps] jget COLON]] appendint $newWidth] append [[my jget commonSeps] jget FORWARD_SLASH]] appendint $newHeight] append [[my jget commonSeps] jget COLON]] appendfloat $widthRatio] append [[my jget commonSeps] jget FORWARD_SLASH]] appendfloat $heightRatio] toString] [self] [my jget CREATE_BUFFERED_IMAGE]
+        set dx 0.0
+        set dy 0.0
+        if {[expr {[expr {!$scale}] && $allowTranslate}]} {
+            set dx [expr {([expr {[expr {double($newWidth)}] - $width}]) / 2.0}]
+            set dy [expr {([expr {[expr {double($newHeight)}] - $height}]) / 2.0}]
+            [my jget logUtil] putF [[[[[[::StringMaker new] append "Translate dx: "] appendfloat $dx] append " dy: "] appendfloat $dy] toString] [self] [my jget CREATE_BUFFERED_IMAGE]
         }
-        my $newBufferedImage = 'org::eclipse::swt::graphics::Image'->new($org::microemu::app::BareMain::shell->getDisplay(), $newWidth, $newHeight);
-        my $gc = 'org::eclipse::swt::graphics::GC'->new($newBufferedImage);
-        my $affineTransform = 'org::eclipse::swt::graphics::Transform'->new($gc->getDevice());
-        $affineTransform->scale($ratioX, $ratioY);
-        $affineTransform->translate($dx, $dy);
-        $gc->setTransform($affineTransform);
-        $gc->setAntialias($org::eclipse::swt::SWT::ON);
-        $gc->setInterpolation($org::eclipse::swt::SWT::HIGH);
-        $gc->drawImage($bufferedImage, 0, 0, $bufferedImage->getBounds()->{width}, $bufferedImage->getBounds()->{height}, 0, 0, $newWidth, $newHeight);
-        $gc->dispose();
-        return $newBufferedImage;
+        set newBufferedImage [::Image new [[::BareMain::staticGet_shell] getDisplay] $newWidth $newHeight]
+        set gc [::GC new $newBufferedImage]
+        set affineTransform [::Transform new [$gc getDevice]]
+        $affineTransform scale $ratioX $ratioY
+        $affineTransform translate $dx $dy
+        $gc setTransform $affineTransform
+        $gc setAntialias [::SWT::staticGet_ON]
+        $gc setInterpolation [::SWT::staticGet_HIGH]
+        $gc drawImage $bufferedImage 0 0 [[$bufferedImage getBounds] jget width] [[$bufferedImage getBounds] jget height] 0 0 $newWidth $newHeight
+        $gc dispose
+        return $newBufferedImage
+    }
+    
+
+    method drawTransformedImage {image parent dx dy width height} {
+        set imageCanvas [::Canvas new $parent [::SWT::staticGet_NONE]]
+        $imageCanvas addPaintListener [::PaintListener new]
+        return $imageCanvas
+    }
+    
+
+    method toString1 {bufferedImage} {
+        set commonLabels [::CommonLabels::getInstance]
+        set stringBuffer [::StringMaker new]
+        set imageData [$bufferedImage getImageData]
+        $stringBuffer append " org.eclipse.swt.graphics.Image: "
+        $stringBuffer append [$commonLabels jget WIDTH_LABEL]
+        $stringBuffer appendint [jint [$imageData jget width]]
+        $stringBuffer append [$commonLabels jget HEIGHT_LABEL]
+        $stringBuffer appendint [jint [$imageData jget height]]
+        $stringBuffer append " Type: "
+        $stringBuffer appendint [jint [$imageData jget type]]
+        return [$stringBuffer toString]
+    }
 }
 
-
-sub drawTransformedImage {
-    my ($self, $image, $parent, $dx, $dy, $width, $height) = @_;
-        my $imageCanvas = 'org::eclipse::swt::widgets::Canvas'->new($parent, $org::eclipse::swt::SWT::NONE);
-        $imageCanvas->addPaintListener(do {
-            package org::eclipse::swt::events::PaintListener::AnonymousN71455 { our @ISA = ('org::eclipse::swt::events::PaintListener', 'java::lang::Object');
-            
-
-            sub paintControl {
-                my ($self, $event) = @_;
-                my $gc = $event->{gc};
-                my $affineTransform = 'org::eclipse::swt::graphics::Transform'->new($gc->getDevice());
-                $affineTransform->translate($dx, $dy);
-                $gc->setAntialias($org::eclipse::swt::SWT::ON);
-                $gc->setInterpolation($org::eclipse::swt::SWT::HIGH);
-                $gc->drawImage($image, 0, 0, $image->getBounds()->{width}, $image->getBounds()->{height}, 0, 0, $width, $height);
-            }
-            }
-            'org::eclipse::swt::events::PaintListener::AnonymousN71455'->can('new') ? 'org::eclipse::swt::events::PaintListener::AnonymousN71455'->new() : bless({}, 'org::eclipse::swt::events::PaintListener::AnonymousN71455')
-        });
-        return $imageCanvas;
+namespace eval ::ImageUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageUtil::staticGet_instance]
+    }
 }
 
-
-sub toString {
-    my ($self, $bufferedImage) = @_;
-        my $commonLabels = 'org::allbinary::string::CommonLabels'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        my $imageData = $bufferedImage->getImageData();
-        $stringBuffer->append(" org.eclipse.swt.graphics.Image: ");
-        $stringBuffer->append($commonLabels->{WIDTH_LABEL});
-        $stringBuffer->appendint(int($imageData->{width}));
-        $stringBuffer->append($commonLabels->{HEIGHT_LABEL});
-        $stringBuffer->appendint(int($imageData->{height}));
-        $stringBuffer->append(" Type: ");
-        $stringBuffer->appendint(int($imageData->{type}));
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use org::eclipse::swt::SWT ();
-# use org::eclipse::swt::widgets::Canvas ();
-# use org::eclipse::swt::widgets::Composite ();
-# use org::eclipse::swt::graphics::GC ();
-# use org::eclipse::swt::graphics::ImageData ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-# use org::eclipse::swt::events::PaintEvent ();
-# use org::eclipse::swt::events::PaintListener ();
-# use org::eclipse::swt::graphics::Transform ();
-use org::eclipse::swt::widgets::Display ();
-use org::microemu::app::BareMain ();
-
-1;
 

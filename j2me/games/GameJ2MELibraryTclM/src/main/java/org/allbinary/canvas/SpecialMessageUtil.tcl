@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
 
+if {[info object isa class ::SpecialMessageUtil]} {
+    oo::define ::SpecialMessageUtil superclass ::JObject
+} else {
 oo::class create ::SpecialMessageUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::SpecialMessageUtil {

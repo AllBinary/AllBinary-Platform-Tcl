@@ -11,111 +11,116 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.opengles
 
-package org::allbinary::opengles::GLUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use List::Util ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::opengles::GLUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{BYTES_PER_FLOAT} = 4;
-    $self->{NULL_FLOAT_BUFFER} = 'java::nio::ByteBuffer'->allocateDirect(0)->asFloatBuffer();
+if {[info object isa class ::GLUtil]} {
+    oo::define ::GLUtil superclass ::JObject
+} else {
+oo::class create ::GLUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::GLUtil {
+    method initFields_GLUtil {} {
+        my jset BYTES_PER_FLOAT 0
+        my jset NULL_FLOAT_BUFFER {}
+        my jset BYTES_PER_FLOAT 4
+        my jset NULL_FLOAT_BUFFER [[::ByteBuffer::allocateDirect 0] asFloatBuffer]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_GLUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::opengles::GLUtil::instance;
-}
+    method makeFloatBuffer3 {p_a p_b p_c} {
+        set b [::ByteBuffer::allocateDirect [jint [expr {3 * [my jget BYTES_PER_FLOAT]}]]]
+        $b order [::ByteOrder::nativeOrder]
+        set buffer [$b asFloatBuffer]
+        $buffer put $p_a
+        $buffer put $p_b
+        $buffer put $p_c
+        my position $buffer 0
+        return $buffer
+    }
+    
 
+    method makeFloatBuffer4 {p_a p_b p_c p_d} {
+        set b [::ByteBuffer::allocateDirect [jint [expr {4 * [my jget BYTES_PER_FLOAT]}]]]
+        $b order [::ByteOrder::nativeOrder]
+        set buffer [$b asFloatBuffer]
+        $buffer put $p_a
+        $buffer put $p_b
+        $buffer put $p_c
+        $buffer put $p_d
+        my position $buffer 0
+        return $buffer
+    }
+    
 
-sub makeFloatBuffer3 {
-    my ($self, $p_a, $p_b, $p_c) = @_;
-        my $b = 'java::nio::ByteBuffer'->allocateDirect(3 * $self->{BYTES_PER_FLOAT});
-        $b->order('java::nio::ByteOrder'->nativeOrder());
-        my $buffer = $b->asFloatBuffer();
-        $buffer->put($p_a);
-        $buffer->put($p_b);
-        $buffer->put($p_c);
-        $self->position($buffer, 0);
-        return $buffer;
-}
-
-
-sub makeFloatBuffer4 {
-    my ($self, $p_a, $p_b, $p_c, $p_d) = @_;
-        my $b = 'java::nio::ByteBuffer'->allocateDirect(4 * $self->{BYTES_PER_FLOAT});
-        $b->order('java::nio::ByteOrder'->nativeOrder());
-        my $buffer = $b->asFloatBuffer();
-        $buffer->put($p_a);
-        $buffer->put($p_b);
-        $buffer->put($p_c);
-        $buffer->put($p_d);
-        $self->position($buffer, 0);
-        return $buffer;
-}
-
-
-sub makeFloatBuffer {
-    my ($self, $byteBuffer) = @_;
-        my $b = 'java::nio::ByteBuffer'->allocateDirect($byteBuffer->limit() * $self->{BYTES_PER_FLOAT});
-        $b->order('java::nio::ByteOrder'->nativeOrder());
-        my $buffer = $b->asFloatBuffer();
-        my $unsigned = 0;
-        my $v = 0.0;
-        while ($byteBuffer->hasRemaining()) {
-            $unsigned = (int($byteBuffer->get())) & 0xFF;
-            $v = ($unsigned) / 255;
-            $buffer->put($v);
+    method makeFloatBuffer {byteBuffer} {
+        set b [::ByteBuffer::allocateDirect [expr {[$byteBuffer limit] * [my jget BYTES_PER_FLOAT]}]]
+        $b order [::ByteOrder::nativeOrder]
+        set buffer [$b asFloatBuffer]
+        set unsigned 0
+        set v 0.0
+        while {[$byteBuffer hasRemaining]} {
+            set unsigned [expr {([jint [$byteBuffer get]]) & 0xFF}]
+            set v [expr {([expr {double($unsigned)}]) / 255.0}]
+            $buffer put $v
         }
-        $self->position($buffer, 0);
-        return $buffer;
-}
+        my position $buffer 0
+        return $buffer
+    }
+    
 
+    method position {buffer newPosition} {
+        return [$buffer position $newPosition]
+    }
+    
 
-sub position {
-    my ($self, $buffer, $newPosition) = @_;
-        return $buffer->position($newPosition);
-}
-
-
-sub rotateUVs {
-    my ($self, $uvs, $angleDegrees, $pivotU, $pivotV) = @_;
-        my $angleRad = (($angleDegrees) * 3.14159265358979 / 180);
-        my $cosA = cos($angleRad);
-        my $sinA = sin($angleRad);
-        for (my $i = 0; $i < scalar(@{$uvs}); $i += 2) {
-            my $u = $uvs->[$i];
-            my $v = $uvs->[$i + 1];
-            my $du = $u - $pivotU;
-            my $dv = $v - $pivotV;
-            my $ru = ($du * $cosA - $dv * $sinA) + $pivotU;
-            my $rv = ($du * $sinA + $dv * $cosA) + $pivotV;
-            $uvs->[$i] = $ru;
-            $uvs->[$i + 1] = $rv;
+    method rotateUVs {uvs angleDegrees pivotU pivotV} {
+        set angleRad [expr {toRadians([expr {double($angleDegrees)}])}]
+        set cosA [expr {cos($angleRad)}]
+        set sinA [expr {sin($angleRad)}]
+        for {set i 0} {[expr {$i < [$uvs length]}]} {set i [jint [expr {$i + 2}]]} {
+            set u [$uvs get $i]
+            set v [$uvs get [jint [expr {$i + 1}]]]
+            set du [expr {$u - $pivotU}]
+            set dv [expr {$v - $pivotV}]
+            set ru [expr {[expr {double(([expr {[expr {[expr {double($du)}] * $cosA}] - [expr {[expr {double($dv)}] * $sinA}]}]))}] + $pivotU}]
+            set rv [expr {[expr {double(([expr {[expr {[expr {double($du)}] * $sinA}] + [expr {[expr {double($dv)}] * $cosA}]}]))}] + $pivotV}]
+            $uvs set $i $ru
+            $uvs set [jint [expr {$i + 1}]] $rv
         }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::nio::Buffer ();
-# use java::nio::ByteBuffer ();
-# use java::nio::ByteOrder ();
-# use java::nio::FloatBuffer ();
+namespace eval ::GLUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::GLUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::GLUtil::staticGet_instance]
+    }
+}
 
-1;
 

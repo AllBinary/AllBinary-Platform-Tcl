@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
 
+if {[info object isa class ::FileFactory]} {
+    oo::define ::FileFactory superclass ::JObject
+} else {
 oo::class create ::FileFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::FileFactory {

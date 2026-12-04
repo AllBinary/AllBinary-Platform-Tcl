@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.http
 
+if {[info object isa class ::HttpData]} {
+    oo::define ::HttpData superclass ::JObject
+} else {
 oo::class create ::HttpData {
     superclass ::JObject
+}
 }
 
 oo::define ::HttpData {

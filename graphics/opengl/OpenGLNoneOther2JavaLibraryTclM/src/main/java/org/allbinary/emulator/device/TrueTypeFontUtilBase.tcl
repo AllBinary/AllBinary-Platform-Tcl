@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.emulator.device
 
+if {[info object isa class ::TrueTypeFontUtilBase]} {
+    oo::define ::TrueTypeFontUtilBase superclass ::JObject
+} else {
 oo::class create ::TrueTypeFontUtilBase {
     superclass ::JObject
+}
 }
 
 oo::define ::TrueTypeFontUtilBase {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::PopupMenuInterface]} {
+    oo::define ::PopupMenuInterface superclass ::JObject
+} else {
 oo::class create ::PopupMenuInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::PopupMenuInterface {

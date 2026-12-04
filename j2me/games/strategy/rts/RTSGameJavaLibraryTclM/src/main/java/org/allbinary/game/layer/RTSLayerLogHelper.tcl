@@ -11,115 +11,113 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::RTSLayerLogHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::RTSLayerLogHelper'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::RTSLayerLogHelper]} {
+    oo::define ::RTSLayerLogHelper superclass ::JObject
+} else {
+oo::class create ::RTSLayerLogHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::RTSLayerLogHelper {
+    method initFields_RTSLayerLogHelper {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::RTSLayerLogHelper::instance;
+    constructor {} {
+        next
+        my initFields_RTSLayerLogHelper
+    }
+    
+    
+
+    method setClosestGeographicMapCellHistory {associatedAdvancedRTSGameLayer pathsList} {
+    }
+    
+
+    method trackTo {associatedAdvancedRTSGameLayer nextUnvisitedPathGeographicMapCellPosition dx dy reason} {
+    }
+    
+
+    method turnTo {associatedAdvancedRTSGameLayer dx dy angleInfo angle movementAngle evading targetAngle} {
+    }
+    
+
+    method doneMoving {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method closeEnough {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method movingLeft {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method movingRight {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method movingUp {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method movingDown {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method currentMoveEnded {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method evade {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method rotateLeft {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method rotateRight {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method handle {associatedAdvancedRTSGameLayer movementAngle} {
+    }
+    
+
+    method noRotation {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method notOnPath {associatedAdvancedRTSGameLayer geographicMapCellHistory currentGeographicMapCellPosition pathList} {
+    }
 }
 
-
-sub setClosestGeographicMapCellHistory {
-    my ($self, $associatedAdvancedRTSGameLayer, $pathsList) = @_;
+namespace eval ::RTSLayerLogHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::RTSLayerLogHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::RTSLayerLogHelper::staticGet_instance]
+    }
 }
 
-
-sub trackTo {
-    my ($self, $associatedAdvancedRTSGameLayer, $nextUnvisitedPathGeographicMapCellPosition, $dx, $dy, $reason) = @_;
-}
-
-
-sub turnTo {
-    my ($self, $associatedAdvancedRTSGameLayer, $dx, $dy, $angleInfo, $angle, $movementAngle, $evading, $targetAngle) = @_;
-}
-
-
-sub doneMoving {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub closeEnough {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub movingLeft {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub movingRight {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub movingUp {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub movingDown {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub currentMoveEnded {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub evade {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub rotateLeft {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub rotateRight {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub handle {
-    my ($self, $associatedAdvancedRTSGameLayer, $movementAngle) = @_;
-}
-
-
-sub noRotation {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub notOnPath {
-    my ($self, $associatedAdvancedRTSGameLayer, $geographicMapCellHistory, $currentGeographicMapCellPosition, $pathList) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::math::NamedAngle ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

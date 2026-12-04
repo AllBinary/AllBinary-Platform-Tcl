@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.points
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryLayerCircularPool}
 
+if {[info object isa class ::PointsLayerCircularStaticPool]} {
+    oo::define ::PointsLayerCircularStaticPool superclass ::AllBinaryLayerCircularPool
+} else {
 oo::class create ::PointsLayerCircularStaticPool {
     superclass ::AllBinaryLayerCircularPool
+}
 }
 
 oo::define ::PointsLayerCircularStaticPool {

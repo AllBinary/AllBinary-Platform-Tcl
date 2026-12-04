@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::OpenGLESImageProcessor}
 
+if {[info object isa class ::ModifierOpenGLESImageProcessor]} {
+    oo::define ::ModifierOpenGLESImageProcessor superclass ::OpenGLESImageProcessor
+} else {
 oo::class create ::ModifierOpenGLESImageProcessor {
     superclass ::OpenGLESImageProcessor
+}
 }
 
 oo::define ::ModifierOpenGLESImageProcessor {

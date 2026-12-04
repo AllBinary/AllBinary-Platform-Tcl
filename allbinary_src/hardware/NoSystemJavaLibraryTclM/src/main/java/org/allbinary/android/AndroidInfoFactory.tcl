@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.android
 
+if {[info object isa class ::AndroidInfoFactory]} {
+    oo::define ::AndroidInfoFactory superclass ::JObject
+} else {
 oo::class create ::AndroidInfoFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::AndroidInfoFactory {

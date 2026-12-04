@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
+if {[info object isa class ::ABKeyEventWrapper]} {
+    oo::define ::ABKeyEventWrapper superclass ::JObject
+} else {
 oo::class create ::ABKeyEventWrapper {
     superclass ::JObject
+}
 }
 
 oo::define ::ABKeyEventWrapper {

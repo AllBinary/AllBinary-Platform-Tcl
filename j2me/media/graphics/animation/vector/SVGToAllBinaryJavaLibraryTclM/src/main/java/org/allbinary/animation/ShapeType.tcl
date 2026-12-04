@@ -11,36 +11,37 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.animation
 
-package org::allbinary::animation::ShapeType;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
+if {[info object isa class ::ShapeType]} {
+    oo::define ::ShapeType superclass ::JObject
+} else {
+oo::class create ::ShapeType {
+    superclass ::JObject
+}
 }
 
+oo::define ::ShapeType {
+    method initFields_ShapeType {} {
+        my jset name {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $name) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-    return $self;
+    constructor {name} {
+        next
+        my initFields_ShapeType
+        my jset name $name
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
 }
 
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
+namespace eval ::ShapeType {
 }
 
-use java::lang::Object ();
-
-1;
 

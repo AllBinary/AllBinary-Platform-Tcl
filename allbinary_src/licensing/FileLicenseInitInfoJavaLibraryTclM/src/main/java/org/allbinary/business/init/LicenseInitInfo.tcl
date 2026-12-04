@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.business.init
 
+if {[info object isa class ::LicenseInitInfo]} {
+    oo::define ::LicenseInitInfo superclass ::JObject
+} else {
 oo::class create ::LicenseInitInfo {
     superclass ::JObject
+}
 }
 
 oo::define ::LicenseInitInfo {

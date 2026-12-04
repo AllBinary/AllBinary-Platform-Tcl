@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.math
 
+if {[info object isa class ::AngleFactory]} {
+    oo::define ::AngleFactory superclass ::JObject
+} else {
 oo::class create ::AngleFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::AngleFactory {

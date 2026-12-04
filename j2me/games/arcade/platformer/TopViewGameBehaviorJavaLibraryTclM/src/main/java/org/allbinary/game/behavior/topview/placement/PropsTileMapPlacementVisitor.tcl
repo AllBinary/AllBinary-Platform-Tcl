@@ -11,121 +11,117 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview.placement
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TileMapPlacementVisitor}
 
-package org::allbinary::game::behavior::topview::placement::PropsTileMapPlacementVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::behavior::topview::placement::TileMapPlacementVisitor';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{randomFactory} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
+if {[info object isa class ::PropsTileMapPlacementVisitor]} {
+    oo::define ::PropsTileMapPlacementVisitor superclass ::TileMapPlacementVisitor
+} else {
+oo::class create ::PropsTileMapPlacementVisitor {
+    superclass ::TileMapPlacementVisitor
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::PropsTileMapPlacementVisitor {
+    method initFields_PropsTileMapPlacementVisitor {} {
+        my jset logUtil {}
+        my jset randomFactory {}
+        my jset logUtil [::LogUtil::getInstance]
+        my jset randomFactory [::MyRandomFactory::getInstance]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_PropsTileMapPlacementVisitor
+    }
+    
 
-sub visit {
-    my ($self, $lastMap, $mapData) = @_;
-        my $layerIndex = 0;
-        my $tileLayer = ($lastMap->getLayer($layerIndex));
-        my $mapArray = $tileLayer->getMapArray();
-        my $size = scalar(@{$mapData});
-        my $size2 = scalar(@{$mapData->[0]});
-        for (my $index = 0; $index < $size; $index++) {
-            for (my $index2 = 0; $index2 < $size2; $index2++) {
-                if ($mapArray->[$index]->[$index2] == 14) {
+    method visit {lastMap mapData} {
+        set layerIndex 0
+        set tileLayer ([$lastMap getLayer $layerIndex])
+        set mapArray [$tileLayer getMapArray]
+        set size [$mapData length]
+        set size2 [[$mapData get 0] length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            for {set index2 0} {[expr {$index2 < $size2}]} {jpostincr index2 1} {
+                if {[expr {[[$mapArray get $index] get $index2] == 14}]} {
                 } else {
-                    $self->visit2($mapArray, $mapData, $index, $index2);
+                    my visit2 $mapArray $mapData $index $index2
                 }
-                if ($index % 7 == 0) {
-                    if ($mapArray->[$index]->[$index2] == 19) {
-                        my $randomInt = $self->{randomFactory}->getAbsoluteNextIntAllowZero(3);
-                        if ($randomInt == 0) {
-                            $mapData->[$index]->[$index2] = 1;
-                        } elsif ($randomInt == 1) {
-                            $mapData->[$index]->[$index2] = 81;
-                        } elsif ($randomInt == 2) {
-                            $mapData->[$index]->[$index2] = 97;
+                if {[expr {[jrem $index 7] == 0}]} {
+                    if {[expr {[[$mapArray get $index] get $index2] == 19}]} {
+                        set randomInt [[my jget randomFactory] getAbsoluteNextIntAllowZero 3]
+                        if {[expr {$randomInt == 0}]} {
+                            [$mapData get $index] set $index2 1
+                        } elseif {[expr {$randomInt == 1}]} {
+                            [$mapData get $index] set $index2 81
+                        } elseif {[expr {$randomInt == 2}]} {
+                            [$mapData get $index] set $index2 97
                         }
-                    } elsif ($mapArray->[$index]->[$index2] == 17) {
-                        my $randomInt = $self->{randomFactory}->getAbsoluteNextIntAllowZero(3);
-                        if ($randomInt == 0) {
-                            $mapData->[$index]->[$index2] = 17;
-                        } elsif ($randomInt == 1) {
-                            $mapData->[$index]->[$index2] = 81;
-                        } elsif ($randomInt == 2) {
-                            $mapData->[$index]->[$index2] = 97;
+                    } elseif {[expr {[[$mapArray get $index] get $index2] == 17}]} {
+                        set randomInt [[my jget randomFactory] getAbsoluteNextIntAllowZero 3]
+                        if {[expr {$randomInt == 0}]} {
+                            [$mapData get $index] set $index2 17
+                        } elseif {[expr {$randomInt == 1}]} {
+                            [$mapData get $index] set $index2 81
+                        } elseif {[expr {$randomInt == 2}]} {
+                            [$mapData get $index] set $index2 97
                         }
                     }
                 }
-                if ($index2 % 7 == 0) {
-                    if ($mapArray->[$index]->[$index2] == 34) {
-                        my $randomInt = $self->{randomFactory}->getAbsoluteNextIntAllowZero(4);
-                        if ($randomInt == 0) {
-                            $mapData->[$index]->[$index2] = 33;
-                        } elsif ($randomInt == 1) {
-                            $mapData->[$index]->[$index2] = 65;
-                        } elsif ($randomInt == 2) {
-                            $mapData->[$index]->[$index2] = 81;
-                        } elsif ($randomInt == 3) {
-                            $mapData->[$index]->[$index2] = 97;
+                if {[expr {[jrem $index2 7] == 0}]} {
+                    if {[expr {[[$mapArray get $index] get $index2] == 34}]} {
+                        set randomInt [[my jget randomFactory] getAbsoluteNextIntAllowZero 4]
+                        if {[expr {$randomInt == 0}]} {
+                            [$mapData get $index] set $index2 33
+                        } elseif {[expr {$randomInt == 1}]} {
+                            [$mapData get $index] set $index2 65
+                        } elseif {[expr {$randomInt == 2}]} {
+                            [$mapData get $index] set $index2 81
+                        } elseif {[expr {$randomInt == 3}]} {
+                            [$mapData get $index] set $index2 97
                         }
                     }
                 }
             }
         }
-}
+    }
+    
 
-
-sub visit2 {
-    my ($self, $mapArray, $mapData, $index, $index2) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $countX = 0;
-        my $countY = 0;
-        my $index3 = $index - 1;
-        for (my $index4 = $index2 - 1; $index4 > 0; $index4--) {
-            $index3--;
-            if ($index3 < 0 || $index4 < 0) {
-                return;
+    method visit2 {mapArray mapData index index2} {
+        set commonStrings [::CommonStrings::getInstance]
+        set countX 0
+        set countY 0
+        set index3 [jint [expr {$index - 1}]]
+        for {set index4 [jint [expr {$index2 - 1}]]} {[expr {$index4 > 0}]} {jpostincr index4 -1} {
+            jpostincr index3 -1
+            if {[expr {[expr {$index3 < 0}] || [expr {$index4 < 0}]}]} {
+                return
             }
-            if ($mapArray->[$index3]->[$index4] != 14 || $mapData->[$index3]->[$index4] != 0) {
-                if ($countX > 10 && $countY > 10) {
-                    for (my $index5 = $index3 + 1; $index5 < $index - 1; $index5++) {
-                        for (my $index6 = $index4 + 1; $index6 < $index2 - 1; $index6++) {
-                            if ($mapArray->[$index5]->[$index6] != 14 || $mapData->[$index5]->[$index6] != 0) {
-                                return;
+            if {[expr {[expr {[[$mapArray get $index3] get $index4] != 14}] || [expr {[[$mapData get $index3] get $index4] != 0}]}]} {
+                if {[expr {[expr {$countX > 10}] && [expr {$countY > 10}]}]} {
+                    for {set index5 [jint [expr {$index3 + 1}]]} {[expr {$index5 < [jint [expr {$index - 1}]]}]} {jpostincr index5 1} {
+                        for {set index6 [jint [expr {$index4 + 1}]]} {[expr {$index6 < [jint [expr {$index2 - 1}]]}]} {jpostincr index6 1} {
+                            if {[expr {[expr {[[$mapArray get $index5] get $index6] != 14}] || [expr {[[$mapData get $index5] get $index6] != 0}]}]} {
+                                return
                             }
                         }
                     }
-                    my $x = $index - (int($countX / 2));
-                    my $y = $index2 - (int($countY / 2));
-                    if ($x >= 0 && $y >= 0 && $x < scalar(@{$mapData}) && $y < scalar(@{$mapData->[0]})) {
+                    set x [jint [expr {$index - ([jdiv $countX 2])}]]
+                    set y [jint [expr {$index2 - ([jdiv $countY 2])}]]
+                    if {[expr {[expr {[expr {[expr {$x >= 0}] && [expr {$y >= 0}]}] && [expr {$x < [$mapData length]}]}] && [expr {$y < [[$mapData get 0] length]}]}]} {
                     }
                 }
-                return;
+                return
             }
-            $countY++;
-            $countX++;
+            jpostincr countY 1
+            jpostincr countX 1
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::mapeditor::core::TileLayer ();
-use org::mapeditor::core::TiledMap ();
-use org::allbinary::game::behavior::topview::placement::TileMapPlacementVisitor ();
+namespace eval ::PropsTileMapPlacementVisitor {
+}
 
-1;
 

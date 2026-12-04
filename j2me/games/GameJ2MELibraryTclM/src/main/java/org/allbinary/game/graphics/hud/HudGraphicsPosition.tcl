@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.graphics.hud
 
+if {[info object isa class ::HudGraphicsPosition]} {
+    oo::define ::HudGraphicsPosition superclass ::JObject
+} else {
 oo::class create ::HudGraphicsPosition {
     superclass ::JObject
+}
 }
 
 oo::define ::HudGraphicsPosition {

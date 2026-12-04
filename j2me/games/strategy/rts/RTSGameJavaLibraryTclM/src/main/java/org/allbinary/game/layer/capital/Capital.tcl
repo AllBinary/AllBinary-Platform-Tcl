@@ -11,47 +11,46 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital
 
-package org::allbinary::game::layer::capital::Capital;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{value} = 0;
+if {[info object isa class ::Capital]} {
+    oo::define ::Capital superclass ::JObject
+} else {
+oo::class create ::Capital {
+    superclass ::JObject
+}
 }
 
+oo::define ::Capital {
+    method initFields_Capital {} {
+        my jset value 0
+        my jset value 0
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    constructor {} {
+        next
+        my initFields_Capital
+    }
+    
+
+    method getTotalMoney {} {
+        return [my jget value]
+    }
+    
+
+    method removeMoney {points} {
+        my jset value [jint [expr {[my jget value] - $points}]]
+    }
+    
+
+    method addMoney {points} {
+        my jset value [jint [expr {[my jget value] + $points}]]
+    }
 }
 
-
-sub getTotalMoney {
-    my ($self) = @_;
-        return $self->{value};
+namespace eval ::Capital {
 }
 
-
-sub removeMoney {
-    my ($self, $points) = @_;
-        $self->{value} -= $points;
-}
-
-
-sub addMoney {
-    my ($self, $points) = @_;
-        $self->{value} += $points;
-}
-
-use java::lang::Object ();
-
-1;
 

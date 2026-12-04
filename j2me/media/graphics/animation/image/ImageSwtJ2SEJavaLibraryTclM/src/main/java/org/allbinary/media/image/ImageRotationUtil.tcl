@@ -11,80 +11,84 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageRotationUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageRotationUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageSwtRotationUtil} = 'org::allbinary::media::image::ImageSwtRotationUtil'->getInstance();
-    $self->{features} = 'org::allbinary::game::configuration::feature::Features'->getInstance();
+if {[info object isa class ::ImageRotationUtil]} {
+    oo::define ::ImageRotationUtil superclass ::JObject
+} else {
+oo::class create ::ImageRotationUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageRotationUtil {
+    method initFields_ImageRotationUtil {} {
+        my jset imageSwtRotationUtil {}
+        my jset features {}
+        my jset imageSwtRotationUtil [::ImageSwtRotationUtil::getInstance]
+        my jset features [::Features::getInstance]
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageRotationUtil::instance;
-}
+    constructor {} {
+        next
+        my initFields_ImageRotationUtil
+    }
+    
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-sub rotateImage {
-    my ($self, $originalImage, $image, $totalAngle) = @_;
-        my $originalImage2 = $originalImage;
-        if ($self->{features}->isFeature('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-            if ($image->getType() >= $org::allbinary::image::opengles::OpenGLESImage::TYPE) {
-                my $openGLESImage = ($image);
-                $openGLESImage->{openGLESImageProperties}->{angle} = $totalAngle;
-                return;
+    method rotateImage {originalImage image totalAngle} {
+        set originalImage2 $originalImage
+        if {[[my jget features] isFeature [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]} {
+            if {[expr {[$image getType] >= [::OpenGLESImage::staticGet_TYPE]}]} {
+                set openGLESImage [::SwtOpenGLESImageBridge::getOpenGLESImage $image]
+                [$openGLESImage jget openGLESImageProperties] jset angle $totalAngle
+                return
             } else {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put("OpenGL but image is: " . $image . " type: " . $image->getType(), $self, "rotateImage");
+                ::PreLogUtil::put [string cat [string cat [string cat "OpenGL but image is: " [jstr $image]] " type: "] [jstr [$image getType]]] [self] "rotateImage"
             }
         }
-        my $originalSwtImage = ($originalImage2->getImage());
-        my $gc = undef;
-        my $copySwtImage = undef;
-        if ($image->isMutable()) {
-            my $swtImage = $image;
-            $copySwtImage = $swtImage->getImage();
-            $gc = $swtImage->getGc();
-            $self->{imageSwtRotationUtil}->rotateImage($originalSwtImage, $copySwtImage, $gc, $totalAngle);
+        set originalSwtImage ([$originalImage2 getImage])
+        set gc {}
+        set copySwtImage {}
+        if {[$image isMutable]} {
+            set swtImage $image
+            set copySwtImage [$swtImage getImage]
+            set gc [$swtImage getGc]
+            [my jget imageSwtRotationUtil] rotateImage $originalSwtImage $copySwtImage $gc $totalAngle
         } else {
-            'org::allbinary::logic::communication::log::PreLogUtil'->put("No rotation for: " . $image->toString(), $self, "rotateImage");
+            ::PreLogUtil::put [string cat "No rotation for: " [$image toString]] [self] "rotateImage"
         }
+    }
+    
+
+    method createRotatedImage {originalImage rotationInDegrees} {
+        return $originalImage
+    }
 }
 
-
-# throws Exception
-sub createRotatedImage {
-    my ($self, $originalImage, $rotationInDegrees) = @_;
-        return $originalImage;
+namespace eval ::ImageRotationUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageRotationUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageRotationUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::image::opengles::OpenGLESImage ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-# use org::eclipse::swt::graphics::GC ();
-use org::microemu::device::swt::SwtImmutableImage ();
-use org::microemu::device::swt::SwtMutableImage ();
-use org::allbinary::media::image::ImageSwtRotationUtil ();
-
-1;
 

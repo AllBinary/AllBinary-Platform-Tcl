@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.renderer
 
+if {[info object isa class ::AllBinaryRendererBase3]} {
+    oo::define ::AllBinaryRendererBase3 superclass ::JObject
+} else {
 oo::class create ::AllBinaryRendererBase3 {
     superclass ::JObject
+}
 }
 
 oo::define ::AllBinaryRendererBase3 {

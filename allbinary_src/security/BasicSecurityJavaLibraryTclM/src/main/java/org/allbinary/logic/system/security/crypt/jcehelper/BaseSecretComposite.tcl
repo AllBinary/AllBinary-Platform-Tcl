@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
+if {[info object isa class ::BaseSecretComposite]} {
+    oo::define ::BaseSecretComposite superclass ::JObject
+} else {
 oo::class create ::BaseSecretComposite {
     superclass ::JObject
+}
 }
 
 oo::define ::BaseSecretComposite {

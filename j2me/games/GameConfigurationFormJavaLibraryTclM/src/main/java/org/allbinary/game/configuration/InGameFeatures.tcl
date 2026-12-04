@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Init}
 
+if {[info object isa class ::InGameFeatures]} {
+    oo::define ::InGameFeatures superclass ::Init
+} else {
 oo::class create ::InGameFeatures {
     superclass ::Init
+}
 }
 
 oo::define ::InGameFeatures {

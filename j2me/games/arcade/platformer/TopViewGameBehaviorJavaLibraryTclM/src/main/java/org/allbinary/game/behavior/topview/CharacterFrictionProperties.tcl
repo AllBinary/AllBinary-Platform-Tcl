@@ -11,54 +11,54 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::FrictionProperties}
 
-package org::allbinary::game::behavior::topview::CharacterFrictionProperties;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::physics::FrictionProperties';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{WATER_FRICTION_NOMINATOR} = undef;
-    $self->{AIR_FRICTION_NOMINATOR} = undef;
-    $self->{COLLISION_FRICTION_NOMINATOR} = undef;
+if {[info object isa class ::CharacterFrictionProperties]} {
+    oo::define ::CharacterFrictionProperties superclass ::FrictionProperties
+} else {
+oo::class create ::CharacterFrictionProperties {
+    superclass ::FrictionProperties
+}
 }
 
+oo::define ::CharacterFrictionProperties {
+    method initFields_CharacterFrictionProperties {} {
+        my jset WATER_FRICTION_NOMINATOR 0
+        my jset AIR_FRICTION_NOMINATOR 0
+        my jset COLLISION_FRICTION_NOMINATOR 0
+        
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $airFriction, $waterFriction, $collisionFriction) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{AIR_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $airFriction;
-        $self->{COLLISION_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $collisionFriction;
-        $self->{WATER_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $waterFriction;
-    return $self;
+    constructor {airFriction waterFriction collisionFriction} {
+        next
+        my initFields_CharacterFrictionProperties
+        my jset AIR_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $airFriction}]
+        my jset COLLISION_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $collisionFriction}]
+        my jset WATER_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $waterFriction}]
+    }
+    
+
+    method getWATER_FRICTION_NOMINATOR {} {
+        return [my jget WATER_FRICTION_NOMINATOR]
+    }
+    
+
+    method getAIR_FRICTION_NOMINATOR {} {
+        return [my jget AIR_FRICTION_NOMINATOR]
+    }
+    
+
+    method getCOLLISION_FRICTION_NOMINATOR {} {
+        return [my jget COLLISION_FRICTION_NOMINATOR]
+    }
 }
 
-
-sub getWATER_FRICTION_NOMINATOR {
-    my ($self) = @_;
-        return $self->{WATER_FRICTION_NOMINATOR};
+namespace eval ::CharacterFrictionProperties {
 }
 
-
-sub getAIR_FRICTION_NOMINATOR {
-    my ($self) = @_;
-        return $self->{AIR_FRICTION_NOMINATOR};
-}
-
-
-sub getCOLLISION_FRICTION_NOMINATOR {
-    my ($self) = @_;
-        return $self->{COLLISION_FRICTION_NOMINATOR};
-}
-
-use java::lang::Object ();
-use org::allbinary::game::physics::FrictionProperties ();
-use org::allbinary::game::physics::friction::FrictionData ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.compound
 
+if {[info object isa class ::CompoundAnimationInterface]} {
+    oo::define ::CompoundAnimationInterface superclass ::JObject
+} else {
 oo::class create ::CompoundAnimationInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::CompoundAnimationInterface {

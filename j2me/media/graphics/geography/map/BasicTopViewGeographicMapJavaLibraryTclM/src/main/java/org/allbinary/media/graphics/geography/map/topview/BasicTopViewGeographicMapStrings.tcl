@@ -11,43 +11,65 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.topview
 
-package org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapStrings;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapStrings'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{DEFAULT} = "Default";
-    $self->{OTHER} = "Other";
-    $self->{WALL} = "Wall";
-    $self->{OFF_MAP} = "OffMap";
-    $self->{FLOOR} = "Floor";
-    $self->{DOOR} = "Door";
-    $self->{STAIRS_UP} = "StairsUp";
-    $self->{STAIRS_DOWN} = "StairsDown";
+if {[info object isa class ::BasicTopViewGeographicMapStrings]} {
+    oo::define ::BasicTopViewGeographicMapStrings superclass ::JObject
+} else {
+oo::class create ::BasicTopViewGeographicMapStrings {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::BasicTopViewGeographicMapStrings {
+    method initFields_BasicTopViewGeographicMapStrings {} {
+        my jset DEFAULT {}
+        my jset OTHER {}
+        my jset WALL {}
+        my jset OFF_MAP {}
+        my jset FLOOR {}
+        my jset DOOR {}
+        my jset STAIRS_UP {}
+        my jset STAIRS_DOWN {}
+        my jset DEFAULT "Default"
+        my jset OTHER "Other"
+        my jset WALL "Wall"
+        my jset OFF_MAP "OffMap"
+        my jset FLOOR "Floor"
+        my jset DOOR "Door"
+        my jset STAIRS_UP "StairsUp"
+        my jset STAIRS_DOWN "StairsDown"
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_BasicTopViewGeographicMapStrings
+    }
+    
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapStrings::instance;
+namespace eval ::BasicTopViewGeographicMapStrings {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::BasicTopViewGeographicMapStrings new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::BasicTopViewGeographicMapStrings::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

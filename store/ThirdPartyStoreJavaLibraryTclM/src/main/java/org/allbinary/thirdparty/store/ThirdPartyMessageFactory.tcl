@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thirdparty.store
 
+if {[info object isa class ::ThirdPartyMessageFactory]} {
+    oo::define ::ThirdPartyMessageFactory superclass ::JObject
+} else {
 oo::class create ::ThirdPartyMessageFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ThirdPartyMessageFactory {

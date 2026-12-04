@@ -11,50 +11,61 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
-package org::allbinary::graphics::opengles::OpenGLFeatureUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::opengles::OpenGLFeatureUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{anyThreed} = undef;
+if {[info object isa class ::OpenGLFeatureUtil]} {
+    oo::define ::OpenGLFeatureUtil superclass ::JObject
+} else {
+oo::class create ::OpenGLFeatureUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLFeatureUtil {
+    method initFields_OpenGLFeatureUtil {} {
+        my jset anyThreed false
+        
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::opengles::OpenGLFeatureUtil::instance;
+    constructor {} {
+        next
+        my initFields_OpenGLFeatureUtil
+        set openGLConfiguration [::OpenGLConfiguration::getInstance]
+        set features [::Features::getInstance]
+        set openGLFeatureFactory [::OpenGLFeatureFactory::getInstance]
+        my jset anyThreed [expr {[$openGLConfiguration isOpenGL] && ([expr {[$features isFeature [$openGLFeatureFactory jget OPENGL_2D_AND_3D]] || [$features isFeature [$openGLFeatureFactory jget OPENGL_3D]]}])}]
+    }
+    
+
+    method isAnyThreed {} {
+        return [my jget anyThreed]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $openGLConfiguration = 'org::allbinary::graphics::opengles::OpenGLConfiguration'->getInstance();
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
-        $self->{anyThreed} = $openGLConfiguration->isOpenGL() && ($features->isFeature($openGLFeatureFactory->{OPENGL_2D_AND_3D}) || $features->isFeature($openGLFeatureFactory->{OPENGL_3D}));
-    return $self;
+namespace eval ::OpenGLFeatureUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLFeatureUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLFeatureUtil::staticGet_instance]
+    }
 }
 
-
-sub isAnyThreed {
-    my ($self) = @_;
-        return $self->{anyThreed};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::graphics::opengles::OpenGLConfiguration ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-
-1;
 

@@ -12,10 +12,15 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ClientInformation}
 
 # This is the information sent to the license server
+if {[info object isa class ::AbeClientInformation]} {
+    oo::define ::AbeClientInformation superclass ::ClientInformation
+} else {
 oo::class create ::AbeClientInformation {
     superclass ::ClientInformation
+}
 }
 
 oo::define ::AbeClientInformation {

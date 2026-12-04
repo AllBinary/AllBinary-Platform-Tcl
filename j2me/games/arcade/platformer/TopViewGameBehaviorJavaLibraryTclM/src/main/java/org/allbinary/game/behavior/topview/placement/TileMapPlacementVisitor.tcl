@@ -11,28 +11,32 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview.placement
 
-package org::allbinary::game::behavior::topview::placement::TileMapPlacementVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TileMapPlacementVisitor]} {
+    oo::define ::TileMapPlacementVisitor superclass ::JObject
+} else {
+oo::class create ::TileMapPlacementVisitor {
+    superclass ::JObject
+}
 }
 
+oo::define ::TileMapPlacementVisitor {
+    method initFields_TileMapPlacementVisitor {} {
+        return
+    }
 
-sub visit {
-    my ($self, $lastMap, $mapData) = @_;
+    constructor {} {
+        next
+        my initFields_TileMapPlacementVisitor
+    }
+    
+
+    method visit {lastMap mapData} {
+    }
 }
 
-use java::lang::Object ();
-use org::mapeditor::core::TiledMap ();
+namespace eval ::TileMapPlacementVisitor {
+}
 
-1;
 

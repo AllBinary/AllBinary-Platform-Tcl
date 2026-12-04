@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.audio
 
+if {[info object isa class ::AudioContentTypeData]} {
+    oo::define ::AudioContentTypeData superclass ::JObject
+} else {
 oo::class create ::AudioContentTypeData {
     superclass ::JObject
+}
 }
 
 oo::define ::AudioContentTypeData {

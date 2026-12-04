@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinarySensor}
 
+if {[info object isa class ::NoAllBinarySensor]} {
+    oo::define ::NoAllBinarySensor superclass ::AllBinarySensor
+} else {
 oo::class create ::NoAllBinarySensor {
     superclass ::AllBinarySensor
+}
 }
 
 oo::define ::NoAllBinarySensor {

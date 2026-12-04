@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CommandForm}
 
+if {[info object isa class ::LoadGameForm]} {
+    oo::define ::LoadGameForm superclass ::CommandForm
+} else {
 oo::class create ::LoadGameForm {
     superclass ::CommandForm
+}
 }
 
 oo::define ::LoadGameForm {

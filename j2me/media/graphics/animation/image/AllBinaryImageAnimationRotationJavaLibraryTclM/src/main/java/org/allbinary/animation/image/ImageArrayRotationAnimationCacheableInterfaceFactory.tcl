@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
+if {[info object isa class ::ImageArrayRotationAnimationCacheableInterfaceFactory]} {
+    oo::define ::ImageArrayRotationAnimationCacheableInterfaceFactory superclass ::JObject
+} else {
 oo::class create ::ImageArrayRotationAnimationCacheableInterfaceFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageArrayRotationAnimationCacheableInterfaceFactory {

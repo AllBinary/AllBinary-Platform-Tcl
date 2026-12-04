@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
+if {[info object isa class ::PartnerIdentifierFileUtil]} {
+    oo::define ::PartnerIdentifierFileUtil superclass ::JObject
+} else {
 oo::class create ::PartnerIdentifierFileUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::PartnerIdentifierFileUtil {

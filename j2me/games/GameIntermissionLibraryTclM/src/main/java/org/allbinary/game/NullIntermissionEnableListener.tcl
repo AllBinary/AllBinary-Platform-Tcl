@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game
 
+if {[info object isa class ::NullIntermissionEnableListener]} {
+    oo::define ::NullIntermissionEnableListener superclass ::JObject
+} else {
 oo::class create ::NullIntermissionEnableListener {
     superclass ::JObject
+}
 }
 
 oo::define ::NullIntermissionEnableListener {

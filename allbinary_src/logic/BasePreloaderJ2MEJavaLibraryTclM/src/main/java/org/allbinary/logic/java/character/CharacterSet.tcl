@@ -14,8 +14,12 @@
 # package org.allbinary.logic.java.character
 
 #import java.nio.charset.Charset;
+if {[info object isa class ::CharacterSet]} {
+    oo::define ::CharacterSet superclass ::JObject
+} else {
 oo::class create ::CharacterSet {
     superclass ::JObject
+}
 }
 
 oo::define ::CharacterSet {

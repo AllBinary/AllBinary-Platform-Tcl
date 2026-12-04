@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
 
+if {[info object isa class ::ColorChangeListener]} {
+    oo::define ::ColorChangeListener superclass ::JObject
+} else {
 oo::class create ::ColorChangeListener {
     superclass ::JObject
+}
 }
 
 oo::define ::ColorChangeListener {

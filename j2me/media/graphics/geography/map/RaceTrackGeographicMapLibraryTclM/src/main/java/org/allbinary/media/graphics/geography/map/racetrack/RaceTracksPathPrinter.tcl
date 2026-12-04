@@ -11,47 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::RaceTracksPathPrinter;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::RaceTracksPathPrinter]} {
+    oo::define ::RaceTracksPathPrinter superclass ::JObject
+} else {
+oo::class create ::RaceTracksPathPrinter {
+    superclass ::JObject
+}
 }
 
+oo::define ::RaceTracksPathPrinter {
+    method initFields_RaceTracksPathPrinter {} {
+        return
+    }
 
-sub printPath {
-    my ($self, $list) = @_;
-        my $size = $list->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $anyType = $list->get($index);
-            'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("pathList.add(cellPositionFactory.getInstance")->append($anyType->toString())->append(");")->toString(), $self, "printPath");
+    constructor {} {
+        next
+        my initFields_RaceTracksPathPrinter
+    }
+    
+
+    method printPath {list} {
+        set size [$list size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set anyType [$list get $index]
+            ::PreLogUtil::put [[[[[::StringMaker new] append "pathList.add(cellPositionFactory.getInstance"] append [$anyType toString]] append ");"] toString] [self] "printPath"
         }
-}
+    }
+    
 
-
-sub printPaths {
-    my ($self, $list) = @_;
-        my $size = $list->size();
-        for (my $index = 0; $index < $size; $index++) {
-            print('org::allbinary::logic::string::StringMaker'->new()->append(" Path ")->appendint($index)->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP})->toString(), "\n");
-            $self->printPath($list->get($index));
+    method printPaths {list} {
+        set size [$list size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            puts [jstr [[[[[::StringMaker new] append " Path "] appendint $index] append [[::CommonLabels::getInstance] jget COLON_SEP]] toString]]
+            my printPath [$list get $index]
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonLabels ();
-use java::lang::System ();
+namespace eval ::RaceTracksPathPrinter {
+}
 
-1;
 

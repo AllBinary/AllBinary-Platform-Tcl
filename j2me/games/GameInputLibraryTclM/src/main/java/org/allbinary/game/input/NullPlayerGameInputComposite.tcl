@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
+if {[info object isa class ::NullPlayerGameInputComposite]} {
+    oo::define ::NullPlayerGameInputComposite superclass ::JObject
+} else {
 oo::class create ::NullPlayerGameInputComposite {
     superclass ::JObject
+}
 }
 
 oo::define ::NullPlayerGameInputComposite {

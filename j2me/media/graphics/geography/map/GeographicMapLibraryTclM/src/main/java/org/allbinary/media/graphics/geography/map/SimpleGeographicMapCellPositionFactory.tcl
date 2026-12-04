@@ -11,32 +11,50 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-package org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface';
-
-tie our $NULL_GEOGRAPHIC_MAP_CELL_POSITION, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'->new(-1, -1, -1, -1, -1, -1) };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::SimpleGeographicMapCellPositionFactory]} {
+    oo::define ::SimpleGeographicMapCellPositionFactory superclass ::JObject
+} else {
+oo::class create ::SimpleGeographicMapCellPositionFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::SimpleGeographicMapCellPositionFactory {
+    method initFields_SimpleGeographicMapCellPositionFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($self, $geographicMapInterface, $i_column, $i_row, $columns, $rows, $width, $height) = @_;
-        return 'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition'->new($i_column, $i_row, $columns, $rows, $width, $height);
+    constructor {} {
+        next
+        my initFields_SimpleGeographicMapCellPositionFactory
+    }
+    
+
+    method getInstance {geographicMapInterface i_column i_row columns rows width height} {
+        return [::GeographicMapCellPosition new $i_column $i_row $columns $rows $width $height]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+namespace eval ::SimpleGeographicMapCellPositionFactory {
+    variable NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue {}
+    variable NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet 0
+    proc staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION {} {
+        variable NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue
+        variable NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet
+        if {!$NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet} {
+            set NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet 1
+            set NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue [::GeographicMapCellPosition new [expr {-1}] [expr {-1}] [expr {-1}] [expr {-1}] [expr {-1}] [expr {-1}]]
+        }
+        return $NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue
+    }
+    proc staticSet_NULL_GEOGRAPHIC_MAP_CELL_POSITION {value} {
+        variable NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue
+        variable NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet
+        set NULL_GEOGRAPHIC_MAP_CELL_POSITIONSet 1
+        set NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue $value
+    }
+}
 
-1;
 

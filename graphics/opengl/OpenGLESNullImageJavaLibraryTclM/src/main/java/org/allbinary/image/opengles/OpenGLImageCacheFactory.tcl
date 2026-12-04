@@ -14,8 +14,12 @@
 # package org.allbinary.image.opengles
 
 #OpenGLESNullImageJavaLibrary
+if {[info object isa class ::OpenGLImageCacheFactory]} {
+    oo::define ::OpenGLImageCacheFactory superclass ::JObject
+} else {
 oo::class create ::OpenGLImageCacheFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLImageCacheFactory {

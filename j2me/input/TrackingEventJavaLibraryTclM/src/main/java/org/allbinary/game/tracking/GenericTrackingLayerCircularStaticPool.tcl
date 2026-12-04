@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.tracking
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryLayerCircularPool}
 
+if {[info object isa class ::GenericTrackingLayerCircularStaticPool]} {
+    oo::define ::GenericTrackingLayerCircularStaticPool superclass ::AllBinaryLayerCircularPool
+} else {
 oo::class create ::GenericTrackingLayerCircularStaticPool {
     superclass ::AllBinaryLayerCircularPool
+}
 }
 
 oo::define ::GenericTrackingLayerCircularStaticPool {

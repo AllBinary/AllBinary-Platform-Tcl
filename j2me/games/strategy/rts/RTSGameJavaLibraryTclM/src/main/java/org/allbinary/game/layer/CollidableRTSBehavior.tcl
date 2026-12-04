@@ -11,65 +11,63 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CollidableDestroyableDamageableBehavior}
 
-package org::allbinary::game::layer::CollidableRTSBehavior;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior';
-
-
-
-sub new {
-    my ($class, $collidable) = @_;
-    my $self = $class->SUPER::new($collidable);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::CollidableRTSBehavior]} {
+    oo::define ::CollidableRTSBehavior superclass ::CollidableDestroyableDamageableBehavior
+} else {
+oo::class create ::CollidableRTSBehavior {
+    superclass ::CollidableDestroyableDamageableBehavior
+}
 }
 
+oo::define ::CollidableRTSBehavior {
+    method initFields_CollidableRTSBehavior {} {
+        return
+    }
+    
 
-sub isCollision {
-    my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
-        my $collisionTypeFactory = 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance();
-        my $collisionType = $collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith($ownerLayer);
-        if ($collisionType == $collisionTypeFactory->{PICKUP}) {
-        } elsif ($collisionType == $collisionTypeFactory->{COLLISION}) {
-            return $self->SUPER::isCollision($ownerLayer, $collidableInterfaceCompositeInterface);
+    constructor {collidable} {
+        next $collidable
+        my initFields_CollidableRTSBehavior
+    }
+    
+
+    method isCollision {ownerLayer collidableInterfaceCompositeInterface} {
+        set collisionTypeFactory [::CollisionTypeFactory::getInstance]
+        set collisionType [[$collidableInterfaceCompositeInterface getCollidableInferface] getCollisionTypeWith $ownerLayer]
+        if {[expr {$collisionType eq [$collisionTypeFactory jget PICKUP]}]} {
+        } elseif {[expr {$collisionType eq [$collisionTypeFactory jget COLLISION]}]} {
+            return [next $ownerLayer $collidableInterfaceCompositeInterface]
         } else {
-            if ($collidableInterfaceCompositeInterface->getX2() <= $ownerLayer->getXP() || $collidableInterfaceCompositeInterface->getY2() <= $ownerLayer->getYP() || $collidableInterfaceCompositeInterface->getYP() >= $ownerLayer->getY2() || $collidableInterfaceCompositeInterface->getXP() >= $ownerLayer->getX2()) {
-                return 0;
+            if {[expr {[expr {[expr {[expr {[$collidableInterfaceCompositeInterface getX2] <= [$ownerLayer getXP]}] || [expr {[$collidableInterfaceCompositeInterface getY2] <= [$ownerLayer getYP]}]}] || [expr {[$collidableInterfaceCompositeInterface getYP] >= [$ownerLayer getY2]}]}] || [expr {[$collidableInterfaceCompositeInterface getXP] >= [$ownerLayer getX2]}]}]} {
+                return false
             } else {
-                return 1;
+                return true
             }
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-# throws Exception
-sub collide {
-    my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
-        my $collisionTypeFactory = 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance();
-        my $collisionType = $collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith($ownerLayer);
-        if ($collisionType == $collisionTypeFactory->{PICKUP}) {
-        } elsif ($collisionType == $collisionTypeFactory->{COLLISION}) {
-            $self->SUPER::collide($ownerLayer, $collidableInterfaceCompositeInterface);
+    method collide {ownerLayer collidableInterfaceCompositeInterface} {
+        set collisionTypeFactory [::CollisionTypeFactory::getInstance]
+        set collisionType [[$collidableInterfaceCompositeInterface getCollidableInferface] getCollisionTypeWith $ownerLayer]
+        if {[expr {$collisionType eq [$collisionTypeFactory jget PICKUP]}]} {
+        } elseif {[expr {$collisionType eq [$collisionTypeFactory jget COLLISION]}]} {
+            next $ownerLayer $collidableInterfaceCompositeInterface
         } else {
-            $self->collideNone($ownerLayer, $collidableInterfaceCompositeInterface);
+            my collideNone $ownerLayer $collidableInterfaceCompositeInterface
         }
+    }
+    
+
+    method collideNone {ownerLayer collidableInterface} {
+    }
 }
 
-
-# throws Exception
-sub collideNone {
-    my ($self, $ownerLayer, $collidableInterface) = @_;
+namespace eval ::CollidableRTSBehavior {
 }
 
-use java::lang::Object ();
-use org::allbinary::game::collision::CollisionType ();
-use org::allbinary::game::collision::CollisionTypeFactory ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior ();
-
-1;
 

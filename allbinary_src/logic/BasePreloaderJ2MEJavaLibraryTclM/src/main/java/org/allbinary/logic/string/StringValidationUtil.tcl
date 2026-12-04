@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string
 
+if {[info object isa class ::StringValidationUtil]} {
+    oo::define ::StringValidationUtil superclass ::JObject
+} else {
 oo::class create ::StringValidationUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::StringValidationUtil {

@@ -11,51 +11,48 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CollidableRTSBehavior}
 
-package org::allbinary::game::layer::waypoint::CollidableWaypointBehavior;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::CollidableRTSBehavior';
-
-
-
-sub new {
-    my ($class, $collidable) = @_;
-    my $self = $class->SUPER::new($collidable);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::CollidableWaypointBehavior]} {
+    oo::define ::CollidableWaypointBehavior superclass ::CollidableRTSBehavior
+} else {
+oo::class create ::CollidableWaypointBehavior {
+    superclass ::CollidableRTSBehavior
+}
 }
 
+oo::define ::CollidableWaypointBehavior {
+    method initFields_CollidableWaypointBehavior {} {
+        return
+    }
+    
 
-sub isCollision {
-    my ($self, $ownerLayer, $collisionLayer) = @_;
-        return 0;
+    constructor {collidable} {
+        next $collidable
+        my initFields_CollidableWaypointBehavior
+    }
+    
+
+    method isCollision {ownerLayer collisionLayer} {
+        return false
+    }
+    
+
+    method collide {ownerLayer collisionLayer} {
+    }
+    
+
+    method isCollisionInterface {ownerLayer collidableInterface} {
+        return false
+    }
+    
+
+    method collideInterface {ownerLayer collidableInterface} {
+    }
 }
 
-
-# throws Exception
-sub collide {
-    my ($self, $ownerLayer, $collisionLayer) = @_;
+namespace eval ::CollidableWaypointBehavior {
 }
 
-
-sub isCollisionInterface {
-    my ($self, $ownerLayer, $collidableInterface) = @_;
-        return 0;
-}
-
-
-# throws Exception
-sub collideInterface {
-    my ($self, $ownerLayer, $collidableInterface) = @_;
-}
-
-use java::lang::Object ();
-use org::allbinary::game::layer::CollidableCompositeLayer ();
-use org::allbinary::game::layer::CollidableRTSBehavior ();
-use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
-
-1;
 

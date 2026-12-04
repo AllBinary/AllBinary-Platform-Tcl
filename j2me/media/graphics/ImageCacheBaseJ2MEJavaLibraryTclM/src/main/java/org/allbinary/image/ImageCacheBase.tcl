@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image
 
+if {[info object isa class ::ImageCacheBase]} {
+    oo::define ::ImageCacheBase superclass ::JObject
+} else {
 oo::class create ::ImageCacheBase {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageCacheBase {

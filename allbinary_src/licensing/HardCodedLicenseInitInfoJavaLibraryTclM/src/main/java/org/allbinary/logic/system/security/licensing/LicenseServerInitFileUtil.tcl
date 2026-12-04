@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
+if {[info object isa class ::LicenseServerInitFileUtil]} {
+    oo::define ::LicenseServerInitFileUtil superclass ::JObject
+} else {
 oo::class create ::LicenseServerInitFileUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::LicenseServerInitFileUtil {

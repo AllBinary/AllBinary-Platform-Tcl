@@ -11,97 +11,91 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
 
-package org::allbinary::game::layer::unit::UnitItemArrayFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::graphics::form::item::ItemArraySingletonFactoryInterface';
-
-tie our $ITEMS, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::form::item::CustomItemUtil'->getInstance()->{CUSTOM_ITEM_ARRAY} };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE};
-    $self->{resources} = undef;
+if {[info object isa class ::UnitItemArrayFactory]} {
+    oo::define ::UnitItemArrayFactory superclass ::JObject
+} else {
+oo::class create ::UnitItemArrayFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::UnitItemArrayFactory {
+    method initFields_UnitItemArrayFactory {} {
+        my jset commonSeps {}
+        my jset basicColor {}
+        my jset resources {}
+        my jset commonSeps [::CommonSeps::getInstance]
+        my jset basicColor [[::BasicColorFactory::getInstance] jget WHITE]
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $resources) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{resources} = $resources;
-    return $self;
-}
+    constructor {resources} {
+        next
+        my initFields_UnitItemArrayFactory
+        my jset resources $resources
+    }
+    
 
-
-# throws Exception
-sub createFlagItem {
-    my ($self, $flagResources, $layerInterfaceFactoryInterface) = @_;
-        my $name = $flagResources->{NAME};
-        my $index = index($name, $self->{commonSeps}->{SPACE});
-        if ($index >= 0) {
-            $name = substr($name, $index);
+    method createFlagItem {flagResources layerInterfaceFactoryInterface} {
+        set name [$flagResources jget NAME]
+        set index [string first [[my jget commonSeps] jget SPACE] $name]
+        if {[expr {$index >= 0}]} {
+            set name [jsubstring $name $index]
         }
-        return $self->createNamedFlagItem($flagResources, $name, $layerInterfaceFactoryInterface);
-}
+        return [my createNamedFlagItem $flagResources $name $layerInterfaceFactoryInterface]
+    }
+    
 
+    method createNamedFlagItem {flagResources name layerInterfaceFactoryInterface} {
+        set IMAGE_CACHE [::GameFeatureImageCacheFactory::getInstance]
+        set image [$IMAGE_CACHE getWithKey [$flagResources jget RESOURCE_ICON]]
+        set item [::LayerInterfaceFactoryImageItem new $name $image [::ImageItem::staticGet_LAYOUT_DEFAULT] [$flagResources jget NAME] [my jget basicColor] [jarrayfrom [list [::RTSLayerTextAnimation new [[::RTSGameStrings::getInstance] jget DRAGGABLE] $image]]] $layerInterfaceFactoryInterface]
+        return $item
+    }
+    
 
-# throws Exception
-sub createNamedFlagItem {
-    my ($self, $flagResources, $name, $layerInterfaceFactoryInterface) = @_;
-        my $IMAGE_CACHE = 'org::allbinary::image::GameFeatureImageCacheFactory'->getInstance();
-        my $image = $IMAGE_CACHE->getWithKey($flagResources->{RESOURCE_ICON});
-        my $item = 'org::allbinary::game::layer::item::LayerInterfaceFactoryImageItem'->new($name, $image, $javax::microedition::lcdui::ImageItem::LAYOUT_DEFAULT, $flagResources->{NAME}, $self->{basicColor}, ['org::allbinary::game::layer::item::RTSLayerTextAnimation'->new('org::allbinary::game::layer::RTSGameStrings'->getInstance()->{DRAGGABLE}, $image)], $layerInterfaceFactoryInterface);
-        return $item;
-}
+    method getItems {} {
+        return [::UnitItemArrayFactory::staticGet_ITEMS]
+    }
+    
 
+    method getResources {} {
+        return [my jget resources]
+    }
+    
 
-# throws Exception
-sub getItems {
-    my ($self) = @_;
-        return $org::allbinary::game::layer::unit::UnitItemArrayFactory::ITEMS;
-}
-
-
-sub getResources {
-    my ($self) = @_;
-        return $self->{resources};
-}
-
-
-sub indexOf {
-    my ($self, $basicGameResources) = @_;
-        for (my $index = scalar(@{$self->{resources}}) - 1; $index >= 0; $index--) {
-            if ($self->{resources}->[$index] == $basicGameResources) {
-                return $index;
+    method indexOf {basicGameResources} {
+        for {set index [jint [expr {[[my jget resources] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            if {[expr {[[my jget resources] get $index] eq $basicGameResources}]} {
+                return $index
             }
         }
-        return -1;
+        return [expr {-1}]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::ImageItem ();
-use org::allbinary::game::layer::RTSGameStrings ();
-use org::allbinary::game::layer::item::LayerInterfaceFactoryImageItem ();
-use org::allbinary::game::layer::item::RTSLayerTextAnimation ();
-use org::allbinary::game::layer::resources::BasicGameResources ();
-use org::allbinary::game::layer::waypoint::FlagGameResources ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::image::GameFeatureImageCacheFactory ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::form::item::CustomItemUtil ();
-use org::allbinary::graphics::form::item::ItemArraySingletonFactoryInterface ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::layer::LayerInterfaceFactoryInterface ();
+namespace eval ::UnitItemArrayFactory {
+    variable ITEMSValue {}
+    variable ITEMSSet 0
+    proc staticGet_ITEMS {} {
+        variable ITEMSValue
+        variable ITEMSSet
+        if {!$ITEMSSet} {
+            set ITEMSSet 1
+            set ITEMSValue [[::CustomItemUtil::getInstance] jget CUSTOM_ITEM_ARRAY]
+        }
+        return $ITEMSValue
+    }
+    proc staticSet_ITEMS {value} {
+        variable ITEMSValue
+        variable ITEMSSet
+        set ITEMSSet 1
+        set ITEMSValue $value
+    }
+}
 
-1;
 

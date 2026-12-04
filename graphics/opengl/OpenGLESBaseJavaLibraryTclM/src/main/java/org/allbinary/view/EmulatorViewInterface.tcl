@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.view
 
+if {[info object isa class ::EmulatorViewInterface]} {
+    oo::define ::EmulatorViewInterface superclass ::JObject
+} else {
 oo::class create ::EmulatorViewInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::EmulatorViewInterface {

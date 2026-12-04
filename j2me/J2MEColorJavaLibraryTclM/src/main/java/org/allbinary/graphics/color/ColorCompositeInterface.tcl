@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
 
+if {[info object isa class ::ColorCompositeInterface]} {
+    oo::define ::ColorCompositeInterface superclass ::JObject
+} else {
 oo::class create ::ColorCompositeInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ColorCompositeInterface {

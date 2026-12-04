@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.view
 
+if {[info object isa class ::NullEmulatorView]} {
+    oo::define ::NullEmulatorView superclass ::JObject
+} else {
 oo::class create ::NullEmulatorView {
     superclass ::JObject
+}
 }
 
 oo::define ::NullEmulatorView {

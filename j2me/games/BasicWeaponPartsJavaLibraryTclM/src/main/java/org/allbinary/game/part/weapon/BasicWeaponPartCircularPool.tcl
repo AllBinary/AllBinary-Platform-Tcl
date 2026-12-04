@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.part.weapon
 
+if {[info object isa class ::BasicWeaponPartCircularPool]} {
+    oo::define ::BasicWeaponPartCircularPool superclass ::JObject
+} else {
 oo::class create ::BasicWeaponPartCircularPool {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicWeaponPartCircularPool {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.command
 
+if {[info object isa class ::MyCommandsFactory]} {
+    oo::define ::MyCommandsFactory superclass ::JObject
+} else {
 oo::class create ::MyCommandsFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::MyCommandsFactory {

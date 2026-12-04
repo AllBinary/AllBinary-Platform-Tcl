@@ -11,31 +11,33 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-# Java interface
-package org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBaseInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub create {
-    my ($self, $geographicMapInterface, $comingFromGeographicMapCellPosition, $geographicMapCellPosition, $costFromStart, $costToEnd) = @_;
-    die "abstract method create";
+if {[info object isa class ::PathFindingNodeCostInfoFactoryBaseInterface]} {
+    oo::define ::PathFindingNodeCostInfoFactoryBaseInterface superclass ::JObject
+} else {
+oo::class create ::PathFindingNodeCostInfoFactoryBaseInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathFindingNodeCostInfoFactoryBaseInterface {
+    method initFields_PathFindingNodeCostInfoFactoryBaseInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub getTotalCost {
-    my ($self, $geographicMapInterface, $comingFromGeographicMapCellPosition, $geographicMapCellPosition) = @_;
-    die "abstract method getTotalCost";
+    method create {geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd} {
+        error [jexception AbstractMethodError create]
+    }
+    
+
+    method getTotalCost {geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition} {
+        error [jexception AbstractMethodError getTotalCost]
+    }
 }
 
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+namespace eval ::PathFindingNodeCostInfoFactoryBaseInterface {
+}
 
-1;
 

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation.vector
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RectangleFilledAnimation}
 
+if {[info object isa class ::RectangleFilledAdjustedAnimation]} {
+    oo::define ::RectangleFilledAdjustedAnimation superclass ::RectangleFilledAnimation
+} else {
 oo::class create ::RectangleFilledAdjustedAnimation {
     superclass ::RectangleFilledAnimation
+}
 }
 
 oo::define ::RectangleFilledAdjustedAnimation {

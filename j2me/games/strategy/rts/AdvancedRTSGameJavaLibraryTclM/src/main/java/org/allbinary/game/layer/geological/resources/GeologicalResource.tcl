@@ -11,71 +11,69 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.geological.resources
 
-package org::allbinary::game::layer::geological::resources::GeologicalResource;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{total} = 0;
-    $self->{initTotal} = undef;
+if {[info object isa class ::GeologicalResource]} {
+    oo::define ::GeologicalResource superclass ::JObject
+} else {
+oo::class create ::GeologicalResource {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeologicalResource {
+    method initFields_GeologicalResource {} {
+        my jset total 0
+        my jset initTotal 0
+        my jset total 0
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $initTotal) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{initTotal} = $initTotal;
-        $self->init();
-    return $self;
-}
+    constructor {initTotal} {
+        next
+        my initFields_GeologicalResource
+        my jset initTotal $initTotal
+        my init
+    }
+    
 
+    method init {} {
+        my setTotal [my jget initTotal]
+    }
+    
 
-sub init {
-    my ($self) = @_;
-        $self->setTotal($self->{initTotal});
-}
-
-
-sub add {
-    my ($self, $value) = @_;
-        my $max = 2147483647;
-        if ($self->getTotal() + $value > $max) {
-            $self->setTotal($max);
+    method add {value} {
+        set max [::Integer::staticGet_MAX_VALUE]
+        if {[expr {[jint [expr {[my getTotal] + $value}]] > $max}]} {
+            my setTotal $max
         } else {
-            $self->setTotal($self->getTotal() + $value);
+            my setTotal [jint [expr {[my getTotal] + $value}]]
         }
-}
+    }
+    
 
-
-sub remove {
-    my ($self, $value) = @_;
-        if ($self->getTotal() - $value < 0) {
-            $self->setTotal(0);
+    method remove {value} {
+        if {[expr {[jint [expr {[my getTotal] - $value}]] < 0}]} {
+            my setTotal 0
         } else {
-            $self->setTotal($self->getTotal() - $value);
+            my setTotal [jint [expr {[my getTotal] - $value}]]
         }
+    }
+    
+
+    method getTotal {} {
+        return [my jget total]
+    }
+    
+
+    method setTotal {total} {
+        my jset total $total
+    }
 }
 
-
-sub getTotal {
-    my ($self) = @_;
-        return $self->{total};
+namespace eval ::GeologicalResource {
 }
 
-
-sub setTotal {
-    my ($self, $total) = @_;
-        $self->{total} = $total;
-}
-
-use java::lang::Object ();
-
-1;
 

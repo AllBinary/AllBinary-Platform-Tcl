@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.init
 
+if {[info object isa class ::GameInitializationUtil]} {
+    oo::define ::GameInitializationUtil superclass ::JObject
+} else {
 oo::class create ::GameInitializationUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::GameInitializationUtil {

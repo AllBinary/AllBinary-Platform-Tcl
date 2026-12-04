@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.characters
 
+if {[info object isa class ::CharacterSetData]} {
+    oo::define ::CharacterSetData superclass ::JObject
+} else {
 oo::class create ::CharacterSetData {
     superclass ::JObject
+}
 }
 
 oo::define ::CharacterSetData {

@@ -11,23 +11,28 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-# Java interface
-package org::allbinary::game::layer::DemoLockedWithCostLayerInterfaceFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::CostLayerInterfaceFactoryInterface';
-
-
-
-sub isDemoLocked {
-    my ($self) = @_;
-    die "abstract method isDemoLocked";
+if {[info object isa class ::DemoLockedWithCostLayerInterfaceFactoryInterface]} {
+    oo::define ::DemoLockedWithCostLayerInterfaceFactoryInterface superclass ::JObject
+} else {
+oo::class create ::DemoLockedWithCostLayerInterfaceFactoryInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::game::layer::CostLayerInterfaceFactoryInterface ();
+oo::define ::DemoLockedWithCostLayerInterfaceFactoryInterface {
+    method initFields_DemoLockedWithCostLayerInterfaceFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method isDemoLocked {} {
+        error [jexception AbstractMethodError isDemoLocked]
+    }
+}
+
+namespace eval ::DemoLockedWithCostLayerInterfaceFactoryInterface {
+}
+
 

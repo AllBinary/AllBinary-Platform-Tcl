@@ -11,29 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-package org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorFactoryBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PathFinderGraphVisitorFactoryBase]} {
+    oo::define ::PathFinderGraphVisitorFactoryBase superclass ::JObject
+} else {
+oo::class create ::PathFinderGraphVisitorFactoryBase {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathFinderGraphVisitorFactoryBase {
+    method initFields_PathFinderGraphVisitorFactoryBase {} {
+        return
+    }
 
-sub getInstance {
-    my ($self, $geographicMapInterface) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+        my initFields_PathFinderGraphVisitorFactoryBase
+    }
+    
+
+    method getInstance {geographicMapInterface} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
+namespace eval ::PathFinderGraphVisitorFactoryBase {
+}
 
-1;
 

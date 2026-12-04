@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
+if {[info object isa class ::PlayerStateUtil]} {
+    oo::define ::PlayerStateUtil superclass ::JObject
+} else {
 oo::class create ::PlayerStateUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::PlayerStateUtil {

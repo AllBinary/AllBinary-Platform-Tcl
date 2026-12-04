@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.scroller
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicAI}
 
+if {[info object isa class ::BasePatrolAI]} {
+    oo::define ::BasePatrolAI superclass ::BasicAI
+} else {
 oo::class create ::BasePatrolAI {
     superclass ::BasicAI
+}
 }
 
 oo::define ::BasePatrolAI {

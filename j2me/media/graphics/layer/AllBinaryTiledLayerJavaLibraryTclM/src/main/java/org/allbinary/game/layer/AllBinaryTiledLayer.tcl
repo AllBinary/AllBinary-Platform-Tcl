@@ -11,206 +11,185 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Layer}
 
-package org::allbinary::game::layer::AllBinaryTiledLayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use parent -norequire,'org::allbinary::layer::Layer','org::allbinary::layer::NamedInterface','org::allbinary::graphics::paint::PaintableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{cellWidth} = undef;
-    $self->{cellHeight} = undef;
-    $self->{halfWidth} = undef;
-    $self->{halfHeight} = undef;
-    $self->{halfCellWidth} = undef;
-    $self->{halfCellHeight} = undef;
-    $self->{dataId} = undef;
+if {[info object isa class ::AllBinaryTiledLayer]} {
+    oo::define ::AllBinaryTiledLayer superclass ::Layer
+} else {
+oo::class create ::AllBinaryTiledLayer {
+    superclass ::Layer
+}
 }
 
+oo::define ::AllBinaryTiledLayer {
+    method initFields_AllBinaryTiledLayer {} {
+        my jset cellWidth 0
+        my jset cellHeight 0
+        my jset halfWidth 0
+        my jset halfHeight 0
+        my jset halfCellWidth 0
+        my jset halfCellHeight 0
+        my jset dataId {}
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $dataId, $width, $height, $cellWidth, $cellHeight) = @_;
-    my $self = $class->SUPER::new(0, 0);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{dataId} = $dataId;
-        $self->setLayerWidth($width);
-        $self->setLayerHeight($height);
-        $self->SUPER::setPosition(0, 0, 0);
-        $self->{cellWidth} = $cellWidth;
-        $self->{cellHeight} = $cellHeight;
-        $self->{halfWidth} = (POSIX::floor(($self->getWidth()) / (2 ** (1))));
-        $self->{halfHeight} = (POSIX::floor(($self->getHeight()) / (2 ** (1))));
-        $self->{halfCellWidth} = (POSIX::floor(($cellWidth) / (2 ** (1))));
-        $self->{halfCellHeight} = (POSIX::floor(($cellHeight) / (2 ** (1))));
-    return $self;
-}
+    constructor {dataId width height cellWidth cellHeight} {
+        next 0 0
+        my initFields_AllBinaryTiledLayer
+        my jset dataId $dataId
+        my setLayerWidth $width
+        my setLayerHeight $height
+        next 0 0 0
+        my jset cellWidth $cellWidth
+        my jset cellHeight $cellHeight
+        my jset halfWidth ([expr {[my getWidth] >> 1}])
+        my jset halfHeight ([expr {[my getHeight] >> 1}])
+        my jset halfCellWidth ([expr {$cellWidth >> 1}])
+        my jset halfCellHeight ([expr {$cellHeight >> 1}])
+    }
+    
 
-
-sub setCells {
-    my ($self, $mapTwoDArray) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("Start: r: ");
-        $stringBuffer->appendint(scalar(@{$mapTwoDArray}));
-        $stringBuffer->append(" c: ");
-        $stringBuffer->appendint(scalar(@{$mapTwoDArray->[0]}));
-        $stringBuffer->append(" rows: ");
-        $stringBuffer->appendint($self->getRows());
-        $stringBuffer->append(" columns: ");
-        $stringBuffer->appendint($self->getColumns());
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "setCells");
-        my $rows = $self->getRows();
-        my $columns = $self->getColumns();
-        for (my $col = 0; $col < $columns; $col++) {
-            for (my $row = 0; $row < $rows; $row++) {
-                $self->setCell($col, $row, $mapTwoDArray->[$row]->[$col]);
+    method setCells {mapTwoDArray} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "Start: r: "
+        $stringBuffer appendint [$mapTwoDArray length]
+        $stringBuffer append " c: "
+        $stringBuffer appendint [[$mapTwoDArray get 0] length]
+        $stringBuffer append " rows: "
+        $stringBuffer appendint [my getRows]
+        $stringBuffer append " columns: "
+        $stringBuffer appendint [my getColumns]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "setCells"
+        set rows [my getRows]
+        set columns [my getColumns]
+        for {set col 0} {[expr {$col < $columns}]} {jpostincr col 1} {
+            for {set row 0} {[expr {$row < $rows}]} {jpostincr row 1} {
+                my setCell $col $row [[$mapTwoDArray get $row] get $col]
             }
         }
-}
+    }
+    
 
-
-sub updateCells {
-    my ($self, $mapTwoDArray, $fromTileId, $toTileId) = @_;
-        my $rows = $self->getRows();
-        my $columns = $self->getColumns();
-        for (my $col = 0; $col < $columns; $col++) {
-            for (my $row = 0; $row < $rows; $row++) {
-                if ($fromTileId == $mapTwoDArray->[$row]->[$col]) {
-                    $mapTwoDArray->[$row]->[$col] = $toTileId;
-                    $self->setCell($col, $row, $mapTwoDArray->[$row]->[$col]);
+    method updateCells {mapTwoDArray fromTileId toTileId} {
+        set rows [my getRows]
+        set columns [my getColumns]
+        for {set col 0} {[expr {$col < $columns}]} {jpostincr col 1} {
+            for {set row 0} {[expr {$row < $rows}]} {jpostincr row 1} {
+                if {[expr {$fromTileId == [[$mapTwoDArray get $row] get $col]}]} {
+                    [$mapTwoDArray get $row] set $col $toTileId
+                    my setCell $col $row [[$mapTwoDArray get $row] get $col]
                 }
             }
         }
-}
+    }
+    
 
+    method getName {} {
+        return [jclassname [self]]
+    }
+    
 
-sub getName {
-    my ($self) = @_;
-        return ref($self);
-}
+    method paint {graphics} {
+    }
+    
 
+    method paintThreed {graphics} {
+    }
+    
 
-sub paint {
-    my ($self, $graphics) = @_;
-}
+    method getX2 {} {
+        return [expr {[my jget x] + [my getWidth]}]
+    }
+    
 
+    method getY2 {} {
+        return [expr {[my jget y] + [my getHeight]}]
+    }
+    
 
-sub paintThreed {
-    my ($self, $graphics) = @_;
-}
+    method getZ2 {} {
+        return [jint ([expr {[my jget z] + [my getDepth]}])]
+    }
+    
 
+    method getCellWidth {} {
+        return [my jget cellWidth]
+    }
+    
 
-sub getX2 {
-    my ($self) = @_;
-        return $self->{x} + $self->getWidth();
-}
+    method getCellHeight {} {
+        return [my jget cellHeight]
+    }
+    
 
+    method getCell {col row} {
+        return [expr {-1}]
+    }
+    
 
-sub getY2 {
-    my ($self) = @_;
-        return $self->{y} + $self->getHeight();
-}
+    method getColumns {} {
+        return [expr {-1}]
+    }
+    
 
+    method getRows {} {
+        return [expr {-1}]
+    }
+    
 
-sub getZ2 {
-    my ($self) = @_;
-        return int(($self->{z} + $self->getDepth()));
-}
+    method setCell {col row tileIndex} {
+    }
+    
 
+    method getHalfWidth {} {
+        return [my jget halfWidth]
+    }
+    
 
-sub getCellWidth {
-    my ($self) = @_;
-        return $self->{cellWidth};
-}
+    method getHalfHeight {} {
+        return [my jget halfHeight]
+    }
+    
 
+    method getDataId {} {
+        return [my jget dataId]
+    }
+    
 
-sub getCellHeight {
-    my ($self) = @_;
-        return $self->{cellHeight};
-}
+    method getHalfCellWidth {} {
+        return [my jget halfCellWidth]
+    }
+    
 
+    method getHalfCellHeight {} {
+        return [my jget halfCellHeight]
+    }
+    
 
-sub getCell {
-    my ($self, $col, $row) = @_;
-        return -1;
-}
-
-
-sub getColumns {
-    my ($self) = @_;
-        return -1;
-}
-
-
-sub getRows {
-    my ($self) = @_;
-        return -1;
-}
-
-
-sub setCell {
-    my ($self, $col, $row, $tileIndex) = @_;
-}
-
-
-sub getHalfWidth {
-    my ($self) = @_;
-        return $self->{halfWidth};
-}
-
-
-sub getHalfHeight {
-    my ($self) = @_;
-        return $self->{halfHeight};
-}
-
-
-sub getDataId {
-    my ($self) = @_;
-        return $self->{dataId};
-}
-
-
-sub getHalfCellWidth {
-    my ($self) = @_;
-        return $self->{halfCellWidth};
-}
-
-
-sub getHalfCellHeight {
-    my ($self) = @_;
-        return $self->{halfCellHeight};
-}
-
-
-sub isOnTileLayer {
-    my ($self, $column, $row) = @_;
-        if ($self->getColumns() > $column && $self->getRows() > $row && $row >= 0 && $column >= 0) {
-            return 1;
+    method isOnTileLayer {column row} {
+        if {[expr {[expr {[expr {[expr {[my getColumns] > $column}] && [expr {[my getRows] > $row}]}] && [expr {$row >= 0}]}] && [expr {$column >= 0}]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
+    
+
+    method getAnimatedTile {animationTileIndex} {
+        return $animationTileIndex
+    }
 }
 
-
-sub getAnimatedTile {
-    my ($self, $animationTileIndex) = @_;
-        return $animationTileIndex;
+namespace eval ::AllBinaryTiledLayer {
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::graphics::paint::PaintableInterface ();
-use org::allbinary::layer::Layer ();
-use org::allbinary::layer::NamedInterface ();
-use org::allbinary::string::CommonStrings ();
-
-1;
 

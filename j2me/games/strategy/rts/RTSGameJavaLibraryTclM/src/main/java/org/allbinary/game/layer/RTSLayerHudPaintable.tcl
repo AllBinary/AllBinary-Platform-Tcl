@@ -11,94 +11,101 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SelectionHudPaintable}
 
-package org::allbinary::game::layer::RTSLayerHudPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::SelectionHudPaintable','org::allbinary::graphics::font::UpdateMyFontInterface';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::RTSLayerHudPaintable'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{weaponProperties} = 'org::allbinary::logic::string::StringUtil'->getInstance()->getArrayInstance();
-    $self->{rtsLayer} = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
-    $self->{costY} = 0;
-    $self->{costY1} = 0;
-    $self->{fontHeight} = 0;
+if {[info object isa class ::RTSLayerHudPaintable]} {
+    oo::define ::RTSLayerHudPaintable superclass ::SelectionHudPaintable
+} else {
+oo::class create ::RTSLayerHudPaintable {
+    superclass ::SelectionHudPaintable
+}
 }
 
+oo::define ::RTSLayerHudPaintable {
+    method initFields_RTSLayerHudPaintable {} {
+        my jset weaponProperties {}
+        my jset rtsLayer {}
+        my jset costY 0
+        my jset costY1 0
+        my jset fontHeight 0
+        my jset weaponProperties [[::StringUtil::getInstance] getArrayInstance]
+        my jset rtsLayer [::CollidableDestroyableDamageableLayer::getNullInstance]
+        my jset costY 0
+        my jset costY1 0
+        my jset fontHeight 0
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::RTSLayerHudPaintable::instance;
-}
+    constructor {} {
+        next
+        my initFields_RTSLayerHudPaintable
+    }
+    
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        $self->SUPER::updateMeasurement($graphics);
-        my $font = $graphics->getFont();
-        $self->{fontHeight} = $font->getHeight();
-        $self->{costY1} = ($self->{y} + ((scalar(@{$self->{weaponProperties}}) + 1) * $self->{fontHeight}));
-        if (!'org::allbinary::AndroidUtil'->isAndroid()) {
-            $self->{costY} = $self->{costY1};
+    method updateMeasurement {graphics} {
+        next $graphics
+        set font [$graphics getFont]
+        my jset fontHeight [$font getHeight]
+        my jset costY1 ([expr {[my jget y] + ([jint [expr {([jint [expr {[[my jget weaponProperties] length] + 1}]]) * [my jget fontHeight]}]])}])
+        if {[expr {![::AndroidUtil::isAndroid]}]} {
+            my jset costY [my jget costY1]
         } else {
-            $self->{costY} = ($self->{y} + ((scalar(@{$self->{weaponProperties}}) + 2) * $self->{fontHeight}));
+            my jset costY ([expr {[my jget y] + ([jint [expr {([jint [expr {[[my jget weaponProperties] length] + 2}]]) * [my jget fontHeight]}]])}])
         }
-}
+    }
+    
 
+    method updateSelectionInfo {} {
+        my setName [[my getRtsLayer] getName]
+        set partInterface [[[my getRtsLayer] getPartInterfaceArray] get 0]
+        my jset weaponProperties [[$partInterface getWeaponProperties] toStringArray]
+        my jset myFontProcessor [my jget updateMyFontProcessor]
+    }
+    
 
-sub updateSelectionInfo {
-    my ($self) = @_;
-        $self->setName($self->getRtsLayer()->getName());
-        my $partInterface = $self->getRtsLayer()->getPartInterfaceArray()->[0];
-        $self->{weaponProperties} = $partInterface->getWeaponProperties()->toStringArray();
-        $self->{myFontProcessor} = $self->{updateMyFontProcessor};
-}
-
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->SUPER::paint($graphics);
-        my $size = scalar(@{$self->{weaponProperties}});
-        for (my $index = 0; $index < $size; $index++) {
-            $graphics->drawString($self->{weaponProperties}->[$index], $self->{textX}, $self->{y} + (($index + 1) * $self->{fontHeight}), 0);
+    method paint {graphics} {
+        next $graphics
+        set size [[my jget weaponProperties] length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            $graphics drawString [[my jget weaponProperties] get $index] [my jget textX] [expr {[my jget y] + ([jint [expr {([jint [expr {$index + 1}]]) * [my jget fontHeight]}]])}] 0
         }
+    }
+    
+
+    method setRtsLayer {rtsLayer} {
+        my jset rtsLayer $rtsLayer
+    }
+    
+
+    method getRtsLayer {} {
+        return [my jget rtsLayer]
+    }
 }
 
-
-sub setRtsLayer {
-    my ($self, $rtsLayer) = @_;
-        $self->{rtsLayer} = $rtsLayer;
+namespace eval ::RTSLayerHudPaintable {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::RTSLayerHudPaintable new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::RTSLayerHudPaintable::staticGet_instance]
+    }
 }
 
-
-sub getRtsLayer {
-    my ($self) = @_;
-        return $self->{rtsLayer};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::AndroidUtil ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::game::part::weapon::BasicWeaponPart ();
-use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::game::layer::SelectionHudPaintable ();
-
-1;
 

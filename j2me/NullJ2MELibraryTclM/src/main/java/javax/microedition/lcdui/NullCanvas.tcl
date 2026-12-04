@@ -1,8 +1,13 @@
 # Generated Code Do Not Modify
 # package javax.microedition.lcdui
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Canvas}
 
+if {[info object isa class ::NullCanvas]} {
+    oo::define ::NullCanvas superclass ::Canvas
+} else {
 oo::class create ::NullCanvas {
     superclass ::Canvas
+}
 }
 
 oo::define ::NullCanvas {

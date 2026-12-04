@@ -11,64 +11,51 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TopViewCharacterBehavior}
 
-package org::allbinary::game::behavior::topview::PlayerTopViewCharacterBehavior;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::behavior::topview::TopViewCharacterBehavior';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::PlayerTopViewCharacterBehavior]} {
+    oo::define ::PlayerTopViewCharacterBehavior superclass ::TopViewCharacterBehavior
+} else {
+oo::class create ::PlayerTopViewCharacterBehavior {
+    superclass ::TopViewCharacterBehavior
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
+oo::define ::PlayerTopViewCharacterBehavior {
+    method initFields_PlayerTopViewCharacterBehavior {} {
+        my jset logUtil {}
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_PlayerTopViewCharacterBehavior
+    }
+    
+
+    method terrainEvent {layer direction x y geographicMapInterfaceArray geographicMapCellPosition} {
+        [::TrackingEventHandler::getInstance] fireEvent [[::TrackingEventCircularStaticPool::getInstance] getNextInstance $layer]
+    }
+    
+
+    method terrainMove {layer geographicMapInterfaceArray x y} {
+        set basicGeographicMapUtil [::BasicGeographicMapUtil::getInstance]
+        $basicGeographicMapUtil setPosition $geographicMapInterfaceArray $x $y
+    }
+    
+
+    method moveIfOnScreen {layer ax ay} {
+    }
+    
+
+    method isTiledLayerMoveable {terrainTiledLayer x y} {
+        return [expr {([expr {[expr {[expr {[$terrainTiledLayer getXP] + [[::DisplayInfoSingleton::getInstance] getLastWidth]}] < [$terrainTiledLayer getWidth]}] || [expr {$x < 0}]}]) && ([expr {[expr {[$terrainTiledLayer getXP] > 0}] || [expr {$x > 0}]}])}]
+    }
 }
 
-
-# throws Exception
-sub terrainEvent {
-    my ($self, $layer, $direction, $x, $y, $geographicMapInterfaceArray, $geographicMapCellPosition) = @_;
-        'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->fireEvent('org::allbinary::game::tracking::TrackingEventCircularStaticPool'->getInstance()->getNextInstance($layer));
+namespace eval ::PlayerTopViewCharacterBehavior {
 }
 
-
-sub terrainMove {
-    my ($self, $layer, $geographicMapInterfaceArray, $x, $y) = @_;
-        my $basicGeographicMapUtil = 'org::allbinary::media::graphics::geography::map::BasicGeographicMapUtil'->getInstance();
-        $basicGeographicMapUtil->setPosition($geographicMapInterfaceArray, $x, $y);
-}
-
-
-sub moveIfOnScreen {
-    my ($self, $layer, $ax, $ay) = @_;
-}
-
-
-sub isTiledLayerMoveable {
-    my ($self, $terrainTiledLayer, $x, $y) = @_;
-        return ($terrainTiledLayer->getXP() + 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->getLastWidth() < $terrainTiledLayer->getWidth() || $x < 0) && ($terrainTiledLayer->getXP() > 0 || $x > 0);
-}
-
-use java::lang::Object ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::game::tracking::TrackingEventCircularStaticPool ();
-use org::allbinary::game::tracking::TrackingEventHandler ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapUtil ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::game::behavior::topview::TopViewCharacterBehavior ();
-
-1;
 

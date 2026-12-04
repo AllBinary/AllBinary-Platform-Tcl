@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.emulator
 
+if {[info object isa class ::InitEmulatorFactory]} {
+    oo::define ::InitEmulatorFactory superclass ::JObject
+} else {
 oo::class create ::InitEmulatorFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::InitEmulatorFactory {

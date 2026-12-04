@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
 
+if {[info object isa class ::BaseGameStatistics]} {
+    oo::define ::BaseGameStatistics superclass ::JObject
+} else {
 oo::class create ::BaseGameStatistics {
     superclass ::JObject
+}
 }
 
 oo::define ::BaseGameStatistics {

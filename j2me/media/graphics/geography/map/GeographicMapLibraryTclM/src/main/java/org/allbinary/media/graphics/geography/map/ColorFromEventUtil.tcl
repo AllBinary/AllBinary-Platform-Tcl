@@ -11,53 +11,65 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-package org::allbinary::media::graphics::geography::map::ColorFromEventUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::ColorFromEventUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{YELLOW} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{YELLOW};
-    $self->{COLOR_INT} = int($self->{YELLOW});
+if {[info object isa class ::ColorFromEventUtil]} {
+    oo::define ::ColorFromEventUtil superclass ::JObject
+} else {
+oo::class create ::ColorFromEventUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::ColorFromEventUtil {
+    method initFields_ColorFromEventUtil {} {
+        my jset YELLOW {}
+        my jset COLOR_INT 0
+        my jset YELLOW [[::BasicColorFactory::getInstance] jget YELLOW]
+        my jset COLOR_INT [[my jget YELLOW] intValue]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_ColorFromEventUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::ColorFromEventUtil::instance;
-}
-
-
-sub getForegroundColor {
-    my ($self, $gameCanvasInterface) = @_;
-        my $color = $self->{YELLOW};
-        my $geographicMapCompositeInterface = $gameCanvasInterface->getLayerManager();
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        if (defined($geographicMapInterface)) {
-            my $foregroundBasicColor = $geographicMapInterface->getForegroundBasicColor();
-            $color = $foregroundBasicColor;
+    method getForegroundColor {gameCanvasInterface} {
+        set color [my jget YELLOW]
+        set geographicMapCompositeInterface [$gameCanvasInterface getLayerManager]
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        if {[expr {$geographicMapInterface ne {}}]} {
+            set foregroundBasicColor [$geographicMapInterface getForegroundBasicColor]
+            set color $foregroundBasicColor
         }
-        return $color;
+        return $color
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+namespace eval ::ColorFromEventUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ColorFromEventUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ColorFromEventUtil::staticGet_instance]
+    }
+}
 
-1;
 

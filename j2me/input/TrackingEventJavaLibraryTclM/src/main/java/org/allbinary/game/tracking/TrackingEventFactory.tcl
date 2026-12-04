@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.tracking
 
+if {[info object isa class ::TrackingEventFactory]} {
+    oo::define ::TrackingEventFactory superclass ::JObject
+} else {
 oo::class create ::TrackingEventFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::TrackingEventFactory {

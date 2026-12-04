@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.trackball.action
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameKeyCompleteMotionGestureInputEvent}
 
+if {[info object isa class ::DownTrackballInputToGameKeyEventAction]} {
+    oo::define ::DownTrackballInputToGameKeyEventAction superclass ::GameKeyCompleteMotionGestureInputEvent
+} else {
 oo::class create ::DownTrackballInputToGameKeyEventAction {
     superclass ::GameKeyCompleteMotionGestureInputEvent
+}
 }
 
 oo::define ::DownTrackballInputToGameKeyEventAction {

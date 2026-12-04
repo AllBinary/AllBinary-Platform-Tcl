@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.thirdparty.store
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ThirdPartyStore}
 
+if {[info object isa class ::NoThirdPartyStore]} {
+    oo::define ::NoThirdPartyStore superclass ::ThirdPartyStore
+} else {
 oo::class create ::NoThirdPartyStore {
     superclass ::ThirdPartyStore
+}
 }
 
 oo::define ::NoThirdPartyStore {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
 
+if {[info object isa class ::Shader]} {
+    oo::define ::Shader superclass ::JObject
+} else {
 oo::class create ::Shader {
     superclass ::JObject
+}
 }
 
 oo::define ::Shader {

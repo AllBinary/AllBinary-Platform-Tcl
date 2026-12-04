@@ -11,72 +11,67 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PathFinderGraphVisitorBase}
 
 #1.4.2
-package org::allbinary::game::media::graphics::geography::map::racetrack::BasePathFinderGraphVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorBase';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{geographicMapInterface} = undef;
-    $self->{edgeMinimum} = undef;
-    $self->{minPathWeight} = undef;
-    $self->{maxPathWeight} = undef;
+if {[info object isa class ::BasePathFinderGraphVisitor]} {
+    oo::define ::BasePathFinderGraphVisitor superclass ::PathFinderGraphVisitorBase
+} else {
+oo::class create ::BasePathFinderGraphVisitor {
+    superclass ::PathFinderGraphVisitorBase
+}
 }
 
+oo::define ::BasePathFinderGraphVisitor {
+    method initFields_BasePathFinderGraphVisitor {} {
+        my jset geographicMapInterface {}
+        my jset edgeMinimum 0
+        my jset minPathWeight 0
+        my jset maxPathWeight 0
+        
+        
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $geographicMapInterface, $edgeMinimum, $minPathWeight, $maxPathWeight) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{geographicMapInterface} = $geographicMapInterface;
-        $self->{edgeMinimum} = $edgeMinimum;
-        $self->{minPathWeight} = $minPathWeight;
-        $self->{maxPathWeight} = $maxPathWeight;
-    return $self;
-}
+    constructor {geographicMapInterface edgeMinimum minPathWeight maxPathWeight} {
+        next
+        my initFields_BasePathFinderGraphVisitor
+        my jset geographicMapInterface $geographicMapInterface
+        my jset edgeMinimum $edgeMinimum
+        my jset minPathWeight $minPathWeight
+        my jset maxPathWeight $maxPathWeight
+    }
+    
 
+    method visit {graph startPathFindingNodeList endPathFindingNodeList} {
+    }
+    
 
-# throws Exception
-sub visit {
-    my ($self, $graph, $startPathFindingNodeList, $endPathFindingNodeList) = @_;
-}
-
-
-# throws Exception
-sub fixPath {
-    my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $pathList) = @_;
-        my $startPathFindingNode = undef;
-        for (my $index = $startPathFindingNodeList->size() - 1; $index >= 0; $index--) {
-            $startPathFindingNode = $startPathFindingNodeList->get($index);
-            $pathList->remove($startPathFindingNode->{geographicMapCellPosition});
-            $pathList->addAt(0, $startPathFindingNode->{geographicMapCellPosition});
+    method fixPath {startPathFindingNodeList endPathFindingNodeList pathList} {
+        set startPathFindingNode {}
+        for {set index [jint [expr {[$startPathFindingNodeList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set startPathFindingNode [$startPathFindingNodeList get $index]
+            $pathList remove [$startPathFindingNode jget geographicMapCellPosition]
+            $pathList addAt 0 [$startPathFindingNode jget geographicMapCellPosition]
         }
+    }
+    
+
+    method isValid {graphPath} {
+        return false
+    }
+    
+
+    method getInvalidReason {graphPath} {
+        return [[::StringUtil::getInstance] jget EMPTY_STRING]
+    }
 }
 
-
-sub isValid {
-    my ($self, $graphPath) = @_;
-        return 0;
+namespace eval ::BasePathFinderGraphVisitor {
 }
 
-
-sub getInvalidReason {
-    my ($self, $graphPath) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorBase ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNode ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

@@ -11,31 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.event
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventListenerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterface';
-
-
-
-# throws Exception
-sub onGeographicMapCellPositionEvent {
-    my ($self, $geographicMapCellPositionEvent) = @_;
-    die "abstract method onGeographicMapCellPositionEvent";
+if {[info object isa class ::GeographicMapCellPositionEventListenerInterface]} {
+    oo::define ::GeographicMapCellPositionEventListenerInterface superclass ::JObject
+} else {
+oo::class create ::GeographicMapCellPositionEventListenerInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeographicMapCellPositionEventListenerInterface {
+    method initFields_GeographicMapCellPositionEventListenerInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub onRemoveGeographicMapCellPositionEvent {
-    my ($self, $geographicMapCellPositionEvent) = @_;
-    die "abstract method onRemoveGeographicMapCellPositionEvent";
+    method onGeographicMapCellPositionEvent {geographicMapCellPositionEvent} {
+        error [jexception AbstractMethodError onGeographicMapCellPositionEvent]
+    }
+    
+
+    method onRemoveGeographicMapCellPositionEvent {geographicMapCellPositionEvent} {
+        error [jexception AbstractMethodError onRemoveGeographicMapCellPositionEvent]
+    }
 }
 
-use org::allbinary::logic::util::event::EventListenerInterface ();
+namespace eval ::GeographicMapCellPositionEventListenerInterface {
+}
 
-1;
 

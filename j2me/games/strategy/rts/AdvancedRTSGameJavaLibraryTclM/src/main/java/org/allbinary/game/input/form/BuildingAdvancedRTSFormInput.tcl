@@ -10,104 +10,78 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.input.form
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BuildingRTSFormInput}
 
-package org::allbinary::game::input::form::BuildingAdvancedRTSFormInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::form::BuildingRTSFormInput';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{atLeastOneHouseGameNotificationEvent} = undef;
-    $self->{BUILD_BUILDING_RTS_LAYER_EVENT} = 'org::allbinary::game::layer::RTSLayerEvent'->new($org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER);
+if {[info object isa class ::BuildingAdvancedRTSFormInput]} {
+    oo::define ::BuildingAdvancedRTSFormInput superclass ::BuildingRTSFormInput
+} else {
+oo::class create ::BuildingAdvancedRTSFormInput {
+    superclass ::BuildingRTSFormInput
+}
 }
 
+oo::define ::BuildingAdvancedRTSFormInput {
+    method initFields_BuildingAdvancedRTSFormInput {} {
+        my jset atLeastOneHouseGameNotificationEvent {}
+        my jset BUILD_BUILDING_RTS_LAYER_EVENT {}
+        
+        my jset BUILD_BUILDING_RTS_LAYER_EVENT [::RTSLayerEvent new [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]]
+        return
+    }
+    
 
-sub new {
-    my ($class, $groupInterface, $isUnitProducer) = @_;
-    my $self = $class->SUPER::new($groupInterface, $isUnitProducer);
-    _init_fields($self);
-        # super(...) made $self above
-        my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-        $self->{atLeastOneHouseGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, "Build At Least One House First", 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(2), $basicColorFactory->{WHITE}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-    return $self;
-}
+    constructor {groupInterface isUnitProducer} {
+        next $groupInterface $isUnitProducer
+        my initFields_BuildingAdvancedRTSFormInput
+        set basicColorFactory [::BasicColorFactory::getInstance]
+        my jset atLeastOneHouseGameNotificationEvent [::GameNotificationEvent new [self] "Build At Least One House First" [[::SmallIntegerSingletonFactory::getInstance] getAt 2] [$basicColorFactory jget WHITE] [[::BooleanFactory::getInstance] jget FALSE]]
+    }
+    
 
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        next $allBinaryGameLayerManager
+        set geographicMapCompositeInterface $allBinaryGameLayerManager
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        [my jget atLeastOneHouseGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+    }
+    
 
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-        $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
-        my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        $self->{atLeastOneHouseGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-}
-
-
-sub isPositionBlocked {
-    my ($self) = @_;
-        if ('org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance()->isCellPositionWithDrop($self->getSelectedGeographicCellPosition()) || 'org::allbinary::game::layer::waypoint::WaypointCellPositionHistory'->getInstance()->isCellPositionWithDrop($self->getSelectedGeographicCellPosition())) {
-            return 1;
+    method isPositionBlocked {} {
+        if {[expr {[[::DropCellPositionHistory::getInstance] isCellPositionWithDrop [my getSelectedGeographicCellPosition]] || [[::WaypointCellPositionHistory::getInstance] isCellPositionWithDrop [my getSelectedGeographicCellPosition]]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-# throws Exception
-sub isBuildAttemptValid {
-    my ($self, $rtsPlayerLayerInterface, $layerInterface) = @_;
-        my $advancedRTSPlayerLayerInterface = $rtsPlayerLayerInterface;
-        my $advancedPlayerOwnedRTSLayers = $advancedRTSPlayerLayerInterface->getAdvancedPlayerOwnedRTSLayers();
-        my $totalHouses = $advancedPlayerOwnedRTSLayers->getHouseList()->size();
-        if ($totalHouses < 1 && $layerInterface->getName()->indexOf(" House") < 0) {
-            $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{atLeastOneHouseGameNotificationEvent});
+    method isBuildAttemptValid {rtsPlayerLayerInterface layerInterface} {
+        set advancedRTSPlayerLayerInterface $rtsPlayerLayerInterface
+        set advancedPlayerOwnedRTSLayers [$advancedRTSPlayerLayerInterface getAdvancedPlayerOwnedRTSLayers]
+        set totalHouses [[$advancedPlayerOwnedRTSLayers getHouseList] size]
+        if {[expr {[expr {$totalHouses < 1}] && [expr {[[$layerInterface getName] indexOf " House"] < 0}]}]} {
+            $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+            if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                [::GameNotificationEventHandler::getInstance] fireEvent [my jget atLeastOneHouseGameNotificationEvent]
             }
-            return 0;
+            return false
         }
-        return $self->SUPER::isBuildAttemptValid($rtsPlayerLayerInterface, $layerInterface);
+        return [next $rtsPlayerLayerInterface $layerInterface]
+    }
+    
+
+    method add {rtsPlayerLayerInterface layerManager layerInterface} {
+        [my jget BUILD_BUILDING_RTS_LAYER_EVENT] setRtsLayer $layerInterface
+        [::BuildingEventHandler::getInstance] fireEvent [my jget BUILD_BUILDING_RTS_LAYER_EVENT]
+        if {[($rtsPlayerLayerInterface) isLocalPlayer]} {
+            [::LocalPlayerBuildingEventHandler::getInstance] fireEvent [my jget BUILD_BUILDING_RTS_LAYER_EVENT]
+        }
+        next $rtsPlayerLayerInterface $layerManager $layerInterface
+    }
 }
 
-
-# throws Exception
-sub add {
-    my ($self, $rtsPlayerLayerInterface, $layerManager, $layerInterface) = @_;
-        $self->{BUILD_BUILDING_RTS_LAYER_EVENT}->setRtsLayer($layerInterface);
-        'org::allbinary::game::layer::building::event::BuildingEventHandler'->getInstance()->fireEvent($self->{BUILD_BUILDING_RTS_LAYER_EVENT});
-        if (($rtsPlayerLayerInterface)->isLocalPlayer()) {
-            'org::allbinary::game::layer::building::event::LocalPlayerBuildingEventHandler'->getInstance()->fireEvent($self->{BUILD_BUILDING_RTS_LAYER_EVENT});
-        }
-        $self->SUPER::add($rtsPlayerLayerInterface, $layerManager, $layerInterface);
+namespace eval ::BuildingAdvancedRTSFormInput {
 }
 
-use java::lang::Object ();
-use org::allbinary::game::layer::AdvancedPlayerOwnedRTSLayers ();
-use org::allbinary::game::layer::AdvancedRTSPlayerLayerInterface ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::RTSLayerEvent ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::layer::building::event::BuildingEventHandler ();
-use org::allbinary::game::layer::building::event::LocalPlayerBuildingEventHandler ();
-use org::allbinary::game::layer::waypoint::WaypointCellPositionHistory ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::NullPathFindingLayer ();
-use org::allbinary::game::layer::hud::event::GameNotificationEvent ();
-use org::allbinary::game::layer::hud::event::GameNotificationEventHandler ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::audio::ErrorSound ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
-use org::allbinary::game::input::form::BuildingRTSFormInput ();
-
-1;
 

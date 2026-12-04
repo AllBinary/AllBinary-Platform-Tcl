@@ -11,32 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.pickup
 
-package org::allbinary::game::layer::pickup::RaceTrackPickupLayerFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::layer::AllBinaryLayerFactoryInterface';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::RaceTrackPickupLayerFactory]} {
+    oo::define ::RaceTrackPickupLayerFactory superclass ::JObject
+} else {
+oo::class create ::RaceTrackPickupLayerFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::RaceTrackPickupLayerFactory {
+    method initFields_RaceTrackPickupLayerFactory {} {
+        return
+    }
 
-# throws Exception
-sub getInstance {
-    my ($self) = @_;
-        return 'org::allbinary::game::layer::pickup::RaceTrackPickupLayer'->new();
+    constructor {} {
+        next
+        my initFields_RaceTrackPickupLayerFactory
+    }
+    
+
+    method getInstance {} {
+        return [::RaceTrackPickupLayer new]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerFactoryInterface ();
-use org::allbinary::game::layer::pickup::RaceTrackPickupLayer ();
+namespace eval ::RaceTrackPickupLayerFactory {
+}
 
-1;
 

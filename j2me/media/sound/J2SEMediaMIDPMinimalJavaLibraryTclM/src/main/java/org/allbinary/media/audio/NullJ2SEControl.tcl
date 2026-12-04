@@ -11,25 +11,30 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Control}
 
-package org::allbinary::media::audio::NullJ2SEControl;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-
-sub new {
-    my ($class, $type) = @_;
-    my $self = $class->SUPER::new($type);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::NullJ2SEControl]} {
+    oo::define ::NullJ2SEControl superclass ::Control
+} else {
+oo::class create ::NullJ2SEControl {
+    superclass ::Control
+}
 }
 
-use java::lang::Object ();
-# use javax::sound::sampled::Control ();
+oo::define ::NullJ2SEControl {
+    method initFields_NullJ2SEControl {} {
+        return
+    }
+    
 
-1;
+    constructor {type} {
+        next $type
+        my initFields_NullJ2SEControl
+    }
+}
+
+namespace eval ::NullJ2SEControl {
+}
+
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.part
 
+if {[info object isa class ::PartInterfaceUtil]} {
+    oo::define ::PartInterfaceUtil superclass ::JObject
+} else {
 oo::class create ::PartInterfaceUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::PartInterfaceUtil {

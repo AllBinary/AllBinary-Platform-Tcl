@@ -14,8 +14,12 @@
 # package org.allbinary.util
 
 #ArkTs does not have this.  So this is for the ArkTs build.
+if {[info object isa class ::EnumerationUtil]} {
+    oo::define ::EnumerationUtil superclass ::JObject
+} else {
 oo::class create ::EnumerationUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::EnumerationUtil {

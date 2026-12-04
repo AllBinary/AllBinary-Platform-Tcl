@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system
 
+if {[info object isa class ::PlatformAssetManager]} {
+    oo::define ::PlatformAssetManager superclass ::JObject
+} else {
 oo::class create ::PlatformAssetManager {
     superclass ::JObject
+}
 }
 
 oo::define ::PlatformAssetManager {

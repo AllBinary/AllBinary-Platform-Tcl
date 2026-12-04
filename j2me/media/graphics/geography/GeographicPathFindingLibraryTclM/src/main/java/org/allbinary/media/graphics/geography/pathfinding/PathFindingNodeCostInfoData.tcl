@@ -11,38 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-package org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{MAX_TOTAL_COST} = 2147483647;
-    $self->{MAX_NODE_COST} = 2147483647 / 10000;
+if {[info object isa class ::PathFindingNodeCostInfoData]} {
+    oo::define ::PathFindingNodeCostInfoData superclass ::JObject
+} else {
+oo::class create ::PathFindingNodeCostInfoData {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathFindingNodeCostInfoData {
+    method initFields_PathFindingNodeCostInfoData {} {
+        my jset MAX_TOTAL_COST 0
+        my jset MAX_NODE_COST 0
+        my jset MAX_TOTAL_COST [::Integer::staticGet_MAX_VALUE]
+        my jset MAX_NODE_COST [jdiv [::Integer::staticGet_MAX_VALUE] 10000]
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData::instance;
+    constructor {} {
+        next
+        my initFields_PathFindingNodeCostInfoData
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::PathFindingNodeCostInfoData {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PathFindingNodeCostInfoData new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PathFindingNodeCostInfoData::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

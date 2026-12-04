@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.feature
 
+if {[info object isa class ::InGameFeatureChoiceGroups]} {
+    oo::define ::InGameFeatureChoiceGroups superclass ::JObject
+} else {
 oo::class create ::InGameFeatureChoiceGroups {
     superclass ::JObject
+}
 }
 
 oo::define ::InGameFeatureChoiceGroups {

@@ -11,49 +11,44 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.geological.resources
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WaypointLayer}
 
-package org::allbinary::game::layer::geological::resources::ResourceWaypointLayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::waypoint::WaypointLayer';
-
-
-
-sub new {
-    my ($class, $remoteInfo, $parentLayer, $groupInterface, $rootName, $name, $animationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y) = @_;
-    my $self = $class->SUPER::new($remoteInfo, $parentLayer, $groupInterface, $rootName, $name, $animationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::ResourceWaypointLayer]} {
+    oo::define ::ResourceWaypointLayer superclass ::WaypointLayer
+} else {
+oo::class create ::ResourceWaypointLayer {
+    superclass ::WaypointLayer
+}
 }
 
+oo::define ::ResourceWaypointLayer {
+    method initFields_ResourceWaypointLayer {} {
+        return
+    }
+    
 
-sub createHudPaintable {
-    my ($self) = @_;
-        my $rtsLayerHudPaintable = 'org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintableSingleton'->getInstance();
-        $rtsLayerHudPaintable->setBasicColorP($self->{allBinaryGameLayerManagerP}->getForegroundBasicColor());
-        $rtsLayerHudPaintable->setRtsLayer($self);
-        return $rtsLayerHudPaintable;
+    constructor {remoteInfo parentLayer groupInterface rootName name animationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y} {
+        next $remoteInfo $parentLayer $groupInterface $rootName $name $animationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y
+        my initFields_ResourceWaypointLayer
+    }
+    
+
+    method createHudPaintable {} {
+        set rtsLayerHudPaintable [::GeologicalResourceInfoHudPaintableSingleton::getInstance]
+        $rtsLayerHudPaintable setBasicColorP [[my jget allBinaryGameLayerManagerP] getForegroundBasicColor]
+        $rtsLayerHudPaintable setRtsLayer [self]
+        return $rtsLayerHudPaintable
+    }
+    
+
+    method getHudPaintable {} {
+        set rtsLayerHudPaintable [::GeologicalResourceInfoHudPaintableSingleton::getInstance]
+        return $rtsLayerHudPaintable
+    }
 }
 
-
-sub getHudPaintable {
-    my ($self) = @_;
-        my $rtsLayerHudPaintable = 'org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintableSingleton'->getInstance();
-        return $rtsLayerHudPaintable;
+namespace eval ::ResourceWaypointLayer {
 }
 
-use java::lang::Object ();
-use org::allbinary::game::layer::SelectionHudPaintable ();
-use org::allbinary::game::layer::waypoint::WaypointLayer ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintableSingleton ();
-
-1;
 

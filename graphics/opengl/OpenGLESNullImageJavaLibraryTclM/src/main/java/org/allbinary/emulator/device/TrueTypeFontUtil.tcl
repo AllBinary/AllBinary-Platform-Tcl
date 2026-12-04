@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.emulator.device
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TrueTypeFontUtilBase}
 
+if {[info object isa class ::TrueTypeFontUtil]} {
+    oo::define ::TrueTypeFontUtil superclass ::TrueTypeFontUtilBase
+} else {
 oo::class create ::TrueTypeFontUtil {
     superclass ::TrueTypeFontUtilBase
+}
 }
 
 oo::define ::TrueTypeFontUtil {

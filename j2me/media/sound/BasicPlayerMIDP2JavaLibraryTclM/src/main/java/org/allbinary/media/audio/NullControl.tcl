@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
+if {[info object isa class ::NullControl]} {
+    oo::define ::NullControl superclass ::JObject
+} else {
 oo::class create ::NullControl {
     superclass ::JObject
+}
 }
 
 oo::define ::NullControl {

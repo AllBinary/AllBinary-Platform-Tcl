@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.time
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TimeDelayHelper}
 
+if {[info object isa class ::NoTimeDelayHelper]} {
+    oo::define ::NoTimeDelayHelper superclass ::TimeDelayHelper
+} else {
 oo::class create ::NoTimeDelayHelper {
     superclass ::TimeDelayHelper
+}
 }
 
 oo::define ::NoTimeDelayHelper {

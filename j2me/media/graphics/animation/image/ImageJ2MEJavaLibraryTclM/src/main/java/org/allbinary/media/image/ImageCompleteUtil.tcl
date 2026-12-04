@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
+if {[info object isa class ::ImageCompleteUtil]} {
+    oo::define ::ImageCompleteUtil superclass ::JObject
+} else {
 oo::class create ::ImageCompleteUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageCompleteUtil {

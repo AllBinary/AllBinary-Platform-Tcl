@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics.acceleration
 
+if {[info object isa class ::GravityUtil]} {
+    oo::define ::GravityUtil superclass ::JObject
+} else {
 oo::class create ::GravityUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::GravityUtil {

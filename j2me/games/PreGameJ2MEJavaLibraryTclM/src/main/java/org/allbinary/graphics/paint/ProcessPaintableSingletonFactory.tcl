@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.paint
 
+if {[info object isa class ::ProcessPaintableSingletonFactory]} {
+    oo::define ::ProcessPaintableSingletonFactory superclass ::JObject
+} else {
 oo::class create ::ProcessPaintableSingletonFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ProcessPaintableSingletonFactory {

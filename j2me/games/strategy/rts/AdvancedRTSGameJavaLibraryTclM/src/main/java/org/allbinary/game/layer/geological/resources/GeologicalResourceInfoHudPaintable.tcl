@@ -11,67 +11,78 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.geological.resources
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WaypointInfoHudPaintable}
 
-package org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable';
-
-our $RESOURCES = "Resources: ";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{keyvalueDrawString} = undef;
-    $self->{fontHeight} = 0;
+if {[info object isa class ::GeologicalResourceInfoHudPaintable]} {
+    oo::define ::GeologicalResourceInfoHudPaintable superclass ::WaypointInfoHudPaintable
+} else {
+oo::class create ::GeologicalResourceInfoHudPaintable {
+    superclass ::WaypointInfoHudPaintable
+}
 }
 
+oo::define ::GeologicalResourceInfoHudPaintable {
+    method initFields_GeologicalResourceInfoHudPaintable {} {
+        my jset keyvalueDrawString {}
+        my jset fontHeight 0
+        
+        my jset fontHeight 0
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{keyvalueDrawString} = 'org::allbinary::graphics::draw::KeyValueDrawCharArray'->new($org::allbinary::game::layer::geological::resources::GeologicalResourceInfoHudPaintable::RESOURCES, $self->{textX});
-    return $self;
-}
+    constructor {} {
+        next
+        my initFields_GeologicalResourceInfoHudPaintable
+        my jset keyvalueDrawString [::KeyValueDrawCharArray new [::GeologicalResourceInfoHudPaintable::staticGet_RESOURCES] [my jget textX]]
+    }
+    
 
+    method updateMeasurement {graphics} {
+        next $graphics
+        set font [$graphics getFont]
+        my jset fontHeight ([expr {2 * [$font getHeight]}])
+    }
+    
 
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        $self->SUPER::updateMeasurement($graphics);
-        my $font = $graphics->getFont();
-        $self->{fontHeight} = (2 * $font->getHeight());
-}
-
-
-sub updateSelectionInfo {
-    my ($self) = @_;
-        $self->SUPER::updateSelectionInfo();
-        my $rtsLayer = $self->{rtsLayerP};
-        my $list = $rtsLayer->{geographicMapCellPositionAreaBase}->getOccupyingGeographicMapCellPositionList();
-        my $total = 0;
-        for (my $index = $list->size(); --$index >= 0; ) {
-            my $geographicMapCellPosition = $list->get($index);
-            $total += $geographicMapCellPosition->getGeologicalResource()->getTotal();
+    method updateSelectionInfo {} {
+        next
+        set rtsLayer [my jget rtsLayerP]
+        set list [[$rtsLayer jget geographicMapCellPositionAreaBase] getOccupyingGeographicMapCellPositionList]
+        set total 0
+        for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set geographicMapCellPosition [$list get $index]
+            set total [jint [expr {$total + [[$geographicMapCellPosition getGeologicalResource] getTotal]}]]
         }
-        $self->{keyvalueDrawString}->update($self->getPrimitiveLongUtil()->getCharArray($total), $self->getPrimitiveLongUtil()->getCurrentTotalDigits());
+        [my jget keyvalueDrawString] update [[my getPrimitiveLongUtil] getCharArray $total] [[my getPrimitiveLongUtil] getCurrentTotalDigits]
+    }
+    
+
+    method paint {graphics} {
+        next $graphics
+        [my jget keyvalueDrawString] paint $graphics ([expr {[my jget y] + [my jget fontHeight]}])
+    }
 }
 
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->SUPER::paint($graphics);
-        $self->{keyvalueDrawString}->paint($graphics, ($self->{y} + $self->{fontHeight}));
+namespace eval ::GeologicalResourceInfoHudPaintable {
+    variable RESOURCESValue {}
+    variable RESOURCESSet 0
+    proc staticGet_RESOURCES {} {
+        variable RESOURCESValue
+        variable RESOURCESSet
+        if {!$RESOURCESSet} {
+            set RESOURCESSet 1
+            set RESOURCESValue "Resources: "
+        }
+        return $RESOURCESValue
+    }
+    proc staticSet_RESOURCES {value} {
+        variable RESOURCESValue
+        variable RESOURCESSet
+        set RESOURCESSet 1
+        set RESOURCESValue $value
+    }
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::graphics::draw::KeyValueDrawCharArray ();
-
-1;
 

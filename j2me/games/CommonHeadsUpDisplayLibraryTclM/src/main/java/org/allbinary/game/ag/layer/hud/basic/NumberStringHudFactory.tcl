@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic
 
+if {[info object isa class ::NumberStringHudFactory]} {
+    oo::define ::NumberStringHudFactory superclass ::JObject
+} else {
 oo::class create ::NumberStringHudFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::NumberStringHudFactory {

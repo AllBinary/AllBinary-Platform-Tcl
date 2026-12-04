@@ -11,41 +11,41 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GeographicMapCellType}
 
-package org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::GeographicMapCellType';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
-    $self->{travelCost} = undef;
+if {[info object isa class ::RaceTrackGeographicMapCellType]} {
+    oo::define ::RaceTrackGeographicMapCellType superclass ::GeographicMapCellType
+} else {
+oo::class create ::RaceTrackGeographicMapCellType {
+    superclass ::GeographicMapCellType
+}
 }
 
+oo::define ::RaceTrackGeographicMapCellType {
+    method initFields_RaceTrackGeographicMapCellType {} {
+        my jset name {}
+        my jset travelCost 0
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $name, $type, $travelCost, $reset) = @_;
-    my $self = $class->SUPER::new($type, $reset);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{name} = $name;
-        $self->{travelCost} = $travelCost;
-    return $self;
+    constructor {name type travelCost reset} {
+        next $type $reset
+        my initFields_RaceTrackGeographicMapCellType
+        my jset name $name
+        my jset travelCost $travelCost
+    }
+    
+
+    method getTravelCost {} {
+        return [my jget travelCost]
+    }
 }
 
-
-sub getTravelCost {
-    my ($self) = @_;
-        return $self->{travelCost};
+namespace eval ::RaceTrackGeographicMapCellType {
 }
 
-use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
 
+if {[info object isa class ::ReverseVelocityBoundsVisitor]} {
+    oo::define ::ReverseVelocityBoundsVisitor superclass ::JObject
+} else {
 oo::class create ::ReverseVelocityBoundsVisitor {
     superclass ::JObject
+}
 }
 
 oo::define ::ReverseVelocityBoundsVisitor {

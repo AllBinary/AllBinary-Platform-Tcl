@@ -11,51 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.event
 
-package org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{geographicMapCellPositionEvent} = undef;
-    $self->{geographicMapCellPositionEventHandler} = 'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler'->getInstance();
+if {[info object isa class ::GeographicMapCellPositionEventUtil]} {
+    oo::define ::GeographicMapCellPositionEventUtil superclass ::JObject
+} else {
+oo::class create ::GeographicMapCellPositionEventUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeographicMapCellPositionEventUtil {
+    method initFields_GeographicMapCellPositionEventUtil {} {
+        my jset geographicMapCellPositionEvent {}
+        my jset geographicMapCellPositionEventHandler {}
+        
+        my jset geographicMapCellPositionEventHandler [::GeographicMapCellPositionEventHandler::getInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class, $anyType) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{geographicMapCellPositionEvent} = 'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent'->new($anyType, 'org::allbinary::graphics::CellPositionFactory'->getInstance()->{NONE});
-    return $self;
+    constructor {anyType} {
+        next
+        my initFields_GeographicMapCellPositionEventUtil
+        my jset geographicMapCellPositionEvent [::GeographicMapCellPositionEvent new $anyType [[::CellPositionFactory::getInstance] jget NONE]]
+    }
+    
+
+    method update {geographicMapCellPositionTracking} {
+        [my jget geographicMapCellPositionEvent] setGeographicMapCellPosition [$geographicMapCellPositionTracking getCurrentGeographicMapCellPosition]
+        [my jget geographicMapCellPositionEventHandler] fireEvent [my jget geographicMapCellPositionEvent]
+    }
+    
+
+    method remove {geographicMapCellPositionTracking} {
+        [my jget geographicMapCellPositionEvent] setGeographicMapCellPosition [$geographicMapCellPositionTracking getCurrentGeographicMapCellPosition]
+        [my jget geographicMapCellPositionEventHandler] fireRemoveEvent [my jget geographicMapCellPositionEvent]
+    }
 }
 
-
-# throws Exception
-sub update {
-    my ($self, $geographicMapCellPositionTracking) = @_;
-        $self->{geographicMapCellPositionEvent}->setGeographicMapCellPosition($geographicMapCellPositionTracking->getCurrentGeographicMapCellPosition());
-        $self->{geographicMapCellPositionEventHandler}->fireEvent($self->{geographicMapCellPositionEvent});
+namespace eval ::GeographicMapCellPositionEventUtil {
 }
 
-
-# throws Exception
-sub remove {
-    my ($self, $geographicMapCellPositionTracking) = @_;
-        $self->{geographicMapCellPositionEvent}->setGeographicMapCellPosition($geographicMapCellPositionTracking->getCurrentGeographicMapCellPosition());
-        $self->{geographicMapCellPositionEventHandler}->fireRemoveEvent($self->{geographicMapCellPositionEvent});
-}
-
-use java::lang::Object ();
-use org::allbinary::graphics::CellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionTracking ();
-use org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler ();
-use org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent ();
-
-1;
 

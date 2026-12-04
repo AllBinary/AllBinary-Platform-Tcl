@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.linux
 
+if {[info object isa class ::LinuxOperatingSystemFactory]} {
+    oo::define ::LinuxOperatingSystemFactory superclass ::JObject
+} else {
 oo::class create ::LinuxOperatingSystemFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::LinuxOperatingSystemFactory {

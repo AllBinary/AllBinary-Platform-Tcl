@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.configuration
 
+if {[info object isa class ::MotionGestureConfiguration]} {
+    oo::define ::MotionGestureConfiguration superclass ::JObject
+} else {
 oo::class create ::MotionGestureConfiguration {
     superclass ::JObject
+}
 }
 
 oo::define ::MotionGestureConfiguration {

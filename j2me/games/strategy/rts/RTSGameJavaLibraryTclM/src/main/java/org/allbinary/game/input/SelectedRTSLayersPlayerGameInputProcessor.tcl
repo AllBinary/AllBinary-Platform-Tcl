@@ -11,31 +11,33 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameInputProcessor}
 
-package org::allbinary::game::input::SelectedRTSLayersPlayerGameInputProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::GameInputProcessor';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{selectedRTSLayersPlayerGameInput} = undef;
+if {[info object isa class ::SelectedRTSLayersPlayerGameInputProcessor]} {
+    oo::define ::SelectedRTSLayersPlayerGameInputProcessor superclass ::GameInputProcessor
+} else {
+oo::class create ::SelectedRTSLayersPlayerGameInputProcessor {
+    superclass ::GameInputProcessor
+}
 }
 
+oo::define ::SelectedRTSLayersPlayerGameInputProcessor {
+    method initFields_SelectedRTSLayersPlayerGameInputProcessor {} {
+        my jset selectedRTSLayersPlayerGameInput {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $selectedRTSLayersPlayerGameInput) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{selectedRTSLayersPlayerGameInput} = $selectedRTSLayersPlayerGameInput;
-    return $self;
+    constructor {selectedRTSLayersPlayerGameInput} {
+        next
+        my initFields_SelectedRTSLayersPlayerGameInputProcessor
+        my jset selectedRTSLayersPlayerGameInput $selectedRTSLayersPlayerGameInput
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::GameInputProcessor ();
+namespace eval ::SelectedRTSLayersPlayerGameInputProcessor {
+}
 
-1;
 

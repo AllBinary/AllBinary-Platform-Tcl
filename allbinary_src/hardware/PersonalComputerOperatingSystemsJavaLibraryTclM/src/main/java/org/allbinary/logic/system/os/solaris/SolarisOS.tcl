@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.solaris
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GenericOperatingSystem}
 
+if {[info object isa class ::SolarisOS]} {
+    oo::define ::SolarisOS superclass ::GenericOperatingSystem
+} else {
 oo::class create ::SolarisOS {
     superclass ::GenericOperatingSystem
+}
 }
 
 oo::define ::SolarisOS {

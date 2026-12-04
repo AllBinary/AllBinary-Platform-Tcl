@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
+if {[info object isa class ::VectorMirrorGenerator]} {
+    oo::define ::VectorMirrorGenerator superclass ::JObject
+} else {
 oo::class create ::VectorMirrorGenerator {
     superclass ::JObject
+}
 }
 
 oo::define ::VectorMirrorGenerator {

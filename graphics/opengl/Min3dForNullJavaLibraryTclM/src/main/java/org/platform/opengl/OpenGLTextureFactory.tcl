@@ -1,45 +1,56 @@
 # Generated Code Do Not Modify
+# package org.platform.opengl
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PlatformTextureBaseFactory}
 
-package org::platform::opengl::OpenGLTextureFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::platform::opengles::PlatformTextureBaseFactory';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::platform::opengl::OpenGLTextureFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{gluUtils} = 'org::platform::opengl::OpenGLGLUUtils'->getInstance();
+if {[info object isa class ::OpenGLTextureFactory]} {
+    oo::define ::OpenGLTextureFactory superclass ::PlatformTextureBaseFactory
+} else {
+oo::class create ::OpenGLTextureFactory {
+    superclass ::PlatformTextureBaseFactory
+}
 }
 
+oo::define ::OpenGLTextureFactory {
+    method initFields_OpenGLTextureFactory {} {
+        my jset gluUtils {}
+        my jset gluUtils [::OpenGLGLUUtils::getInstance]
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::platform::opengl::OpenGLTextureFactory::instance;
+    constructor {} {
+        next
+        my initFields_OpenGLTextureFactory
+    }
+    
+
+    method load {gl target level image border flip} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
+namespace eval ::OpenGLTextureFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLTextureFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLTextureFactory::staticGet_instance]
+    }
 }
 
-
-sub load {
-    my ($self, $gl, $target, $level, $image, $border, $flip) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
-use org::platform::opengl::OpenGLGLUUtils ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
 
+if {[info object isa class ::HighScoresFactoryInterface]} {
+    oo::define ::HighScoresFactoryInterface superclass ::JObject
+} else {
 oo::class create ::HighScoresFactoryInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::HighScoresFactoryInterface {

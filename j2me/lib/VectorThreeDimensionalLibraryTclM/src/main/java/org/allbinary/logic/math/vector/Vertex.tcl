@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math.vector
 
+if {[info object isa class ::Vertex]} {
+    oo::define ::Vertex superclass ::JObject
+} else {
 oo::class create ::Vertex {
     superclass ::JObject
+}
 }
 
 oo::define ::Vertex {

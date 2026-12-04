@@ -11,60 +11,53 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RTSLayerCompositePaintable}
 
-package org::allbinary::game::layer::UpgradableWideRTSLayerPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::RTSLayerCompositePaintable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{cost} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+if {[info object isa class ::UpgradableWideRTSLayerPaintable]} {
+    oo::define ::UpgradableWideRTSLayerPaintable superclass ::RTSLayerCompositePaintable
+} else {
+oo::class create ::UpgradableWideRTSLayerPaintable {
+    superclass ::RTSLayerCompositePaintable
+}
 }
 
+oo::define ::UpgradableWideRTSLayerPaintable {
+    method initFields_UpgradableWideRTSLayerPaintable {} {
+        my jset cost {}
+        my jset cost [[::StringUtil::getInstance] jget EMPTY_STRING]
+        return
+    }
+    
 
-sub new {
-    my ($class, $upgradableRTSLayerHudPaintable) = @_;
-    my $self = $class->SUPER::new($upgradableRTSLayerHudPaintable);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+    constructor {upgradableRTSLayerHudPaintable} {
+        next $upgradableRTSLayerHudPaintable
+        my initFields_UpgradableWideRTSLayerPaintable
+    }
+    
+
+    method update {rtsLayer} {
+        next $rtsLayer
+        my setCost [[[[[::StringMaker new] append [my getUpgradeCost]] append [[::CommonSeps::getInstance] jget SPACE]] append [my getDownGradeCost]] toString]
+    }
+    
+
+    method paint {graphics} {
+        $graphics drawString [my getCost] [[my jget upgradableRTSLayerHudPaintable] jget textX] [[my jget upgradableRTSLayerHudPaintable] jget costY] 0
+    }
+    
+
+    method setCost {cost} {
+        my jset cost $cost
+    }
+    
+
+    method getCost {} {
+        return [my jget cost]
+    }
 }
 
-
-sub update {
-    my ($self, $rtsLayer) = @_;
-        $self->SUPER::update($rtsLayer);
-        $self->setCost('org::allbinary::logic::string::StringMaker'->new()->append($self->getUpgradeCost())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($self->getDownGradeCost())->toString());
+namespace eval ::UpgradableWideRTSLayerPaintable {
 }
 
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $graphics->drawString($self->getCost(), $self->{upgradableRTSLayerHudPaintable}->{textX}, $self->{upgradableRTSLayerHudPaintable}->{costY}, 0);
-}
-
-
-sub setCost {
-    my ($self, $cost) = @_;
-        $self->{cost} = $cost;
-}
-
-
-sub getCost {
-    my ($self) = @_;
-        return $self->{cost};
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::game::layer::RTSLayerCompositePaintable ();
-
-1;
 

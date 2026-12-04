@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.accelerometer
 
+if {[info object isa class ::AccelerometerSensorFactory]} {
+    oo::define ::AccelerometerSensorFactory superclass ::JObject
+} else {
 oo::class create ::AccelerometerSensorFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::AccelerometerSensorFactory {

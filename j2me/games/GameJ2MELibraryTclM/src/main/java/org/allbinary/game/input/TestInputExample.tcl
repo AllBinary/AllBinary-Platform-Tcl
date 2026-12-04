@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
+if {[info object isa class ::TestInputExample]} {
+    oo::define ::TestInputExample superclass ::JObject
+} else {
 oo::class create ::TestInputExample {
     superclass ::JObject
+}
 }
 
 oo::define ::TestInputExample {

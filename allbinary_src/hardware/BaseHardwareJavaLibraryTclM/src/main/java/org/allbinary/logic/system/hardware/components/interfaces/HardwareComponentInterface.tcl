@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.interfaces
 
+if {[info object isa class ::HardwareComponentInterface]} {
+    oo::define ::HardwareComponentInterface superclass ::JObject
+} else {
 oo::class create ::HardwareComponentInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::HardwareComponentInterface {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InputProcessor}
 
+if {[info object isa class ::GameCanvasInputProcessor]} {
+    oo::define ::GameCanvasInputProcessor superclass ::InputProcessor
+} else {
 oo::class create ::GameCanvasInputProcessor {
     superclass ::InputProcessor
+}
 }
 
 oo::define ::GameCanvasInputProcessor {

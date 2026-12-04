@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.init
 
+if {[info object isa class ::BasicBuildGameInitializerFactory]} {
+    oo::define ::BasicBuildGameInitializerFactory superclass ::JObject
+} else {
 oo::class create ::BasicBuildGameInitializerFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicBuildGameInitializerFactory {

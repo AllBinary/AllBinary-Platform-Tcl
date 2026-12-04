@@ -12,10 +12,15 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Image}
 
 #OpenGLESNullImageJavaLibrary
+if {[info object isa class ::OpenGLESImage]} {
+    oo::define ::OpenGLESImage superclass ::Image
+} else {
 oo::class create ::OpenGLESImage {
     superclass ::Image
+}
 }
 
 oo::define ::OpenGLESImage {

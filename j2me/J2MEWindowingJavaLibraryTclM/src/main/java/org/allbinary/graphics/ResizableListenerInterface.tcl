@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::ResizableListenerInterface]} {
+    oo::define ::ResizableListenerInterface superclass ::JObject
+} else {
 oo::class create ::ResizableListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ResizableListenerInterface {

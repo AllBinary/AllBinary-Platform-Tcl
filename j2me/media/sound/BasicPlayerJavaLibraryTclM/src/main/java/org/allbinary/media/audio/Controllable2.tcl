@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
+if {[info object isa class ::Controllable2]} {
+    oo::define ::Controllable2 superclass ::JObject
+} else {
 oo::class create ::Controllable2 {
     superclass ::JObject
+}
 }
 
 oo::define ::Controllable2 {

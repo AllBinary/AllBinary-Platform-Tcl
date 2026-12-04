@@ -11,68 +11,63 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.paint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Paintable}
 
 #SwtToJ2ME
-package org::allbinary::game::paint::FullScreenPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use parent -norequire,'org::allbinary::graphics::paint::Paintable','org::allbinary::graphics::font::UpdateMyFontInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{displayInfo} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
-    $self->{FULLSCREEN_TEXT} = "F11 - Toggle Fullscreen";
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
-    $self->{Y} = 0;
-    $self->{beginWidth} = 0;
+if {[info object isa class ::FullScreenPaintable]} {
+    oo::define ::FullScreenPaintable superclass ::Paintable
+} else {
+oo::class create ::FullScreenPaintable {
+    superclass ::Paintable
+}
 }
 
+oo::define ::FullScreenPaintable {
+    method initFields_FullScreenPaintable {} {
+        my jset displayInfo {}
+        my jset myFontProcessor {}
+        my jset FULLSCREEN_TEXT {}
+        my jset anchor 0
+        my jset Y 0
+        my jset beginWidth 0
+        my jset displayInfo [::DisplayInfoSingleton::getInstance]
+        my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
+        my jset FULLSCREEN_TEXT "F11 - Toggle Fullscreen"
+        my jset anchor [::Anchor::staticGet_TOP_LEFT]
+        my jset Y 0
+        my jset beginWidth 0
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return 'org::allbinary::game::paint::FullScreenPaintable'->new();
+    constructor {} {
+        next
+        my initFields_FullScreenPaintable
+    }
+    
+
+    method updateMeasurement {graphics} {
+        set font [$graphics getFont]
+        my jset Y [expr {4 * [$font getHeight]}]
+        my jset beginWidth ([expr {[$font stringWidth [my jget FULLSCREEN_TEXT]] >> 1}])
+        my jset myFontProcessor [::MyFontProcessor::getInstance]
+    }
+    
+
+    method paint {graphics} {
+        [my jget myFontProcessor] process $graphics
+        set halfWidth [[my jget displayInfo] getLastHalfWidth]
+        set height [[my jget displayInfo] getLastHeight]
+        $graphics drawString [my jget FULLSCREEN_TEXT] [jint [expr {$halfWidth - [my jget beginWidth]}]] [jint [expr {$height - [my jget Y]}]] [my jget anchor]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
+namespace eval ::FullScreenPaintable {
+    proc getInstance {} {
+        return [::FullScreenPaintable new]
+    }
 }
 
-
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        my $font = $graphics->getFont();
-        $self->{Y} = 4 * $font->getHeight();
-        $self->{beginWidth} = (POSIX::floor(($font->stringWidth($self->{FULLSCREEN_TEXT})) / (2 ** (1))));
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
-}
-
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->{myFontProcessor}->process($graphics);
-        my $halfWidth = $self->{displayInfo}->getLastHalfWidth();
-        my $height = $self->{displayInfo}->getLastHeight();
-        $graphics->drawString($self->{FULLSCREEN_TEXT}, $halfWidth - $self->{beginWidth}, $height - $self->{Y}, $self->{anchor});
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::Anchor ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::font::MyFontProcessor ();
-use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::graphics::paint::Paintable ();
-
-1;
 

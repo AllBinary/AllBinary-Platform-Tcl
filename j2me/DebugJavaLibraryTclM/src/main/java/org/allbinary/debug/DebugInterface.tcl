@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.debug
 
+if {[info object isa class ::DebugInterface]} {
+    oo::define ::DebugInterface superclass ::JObject
+} else {
 oo::class create ::DebugInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::DebugInterface {

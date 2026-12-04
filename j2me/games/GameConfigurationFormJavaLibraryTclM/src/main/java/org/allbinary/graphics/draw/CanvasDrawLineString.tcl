@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.draw
 
+if {[info object isa class ::CanvasDrawLineString]} {
+    oo::define ::CanvasDrawLineString superclass ::JObject
+} else {
 oo::class create ::CanvasDrawLineString {
     superclass ::JObject
+}
 }
 
 oo::define ::CanvasDrawLineString {

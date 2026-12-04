@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.multiplayer.layer
 
+if {[info object isa class ::MultiplayerBehavior]} {
+    oo::define ::MultiplayerBehavior superclass ::JObject
+} else {
 oo::class create ::MultiplayerBehavior {
     superclass ::JObject
+}
 }
 
 oo::define ::MultiplayerBehavior {

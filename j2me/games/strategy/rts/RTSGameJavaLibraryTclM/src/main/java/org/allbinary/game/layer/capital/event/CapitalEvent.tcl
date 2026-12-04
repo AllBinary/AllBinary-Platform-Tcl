@@ -10,53 +10,50 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
-package org::allbinary::game::layer::capital::event::CapitalEvent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{value} = 0;
+if {[info object isa class ::CapitalEvent]} {
+    oo::define ::CapitalEvent superclass ::AllBinaryEventObject
+} else {
+oo::class create ::CapitalEvent {
+    superclass ::AllBinaryEventObject
+}
 }
 
+oo::define ::CapitalEvent {
+    method initFields_CapitalEvent {} {
+        my jset value 0
+        my jset value 0
+        return
+    }
+    
 
-sub new {
-    my ($class, $anyType) = @_;
-    my $self = $class->SUPER::new($anyType);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+    constructor {anyType} {
+        next $anyType
+        my initFields_CapitalEvent
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "CapitalEvent: Value: \n"
+        $stringBuffer appendint [my getValue]
+        return [$stringBuffer toString]
+    }
+    
+
+    method getValue {} {
+        return [my jget value]
+    }
+    
+
+    method setValue {value} {
+        my jset value $value
+    }
 }
 
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("CapitalEvent: Value: \n");
-        $stringBuffer->appendint($self->getValue());
-        return $stringBuffer->toString();
+namespace eval ::CapitalEvent {
 }
 
-
-sub getValue {
-    my ($self) = @_;
-        return $self->{value};
-}
-
-
-sub setValue {
-    my ($self, $value) = @_;
-        $self->{value} = $value;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-
-1;
 

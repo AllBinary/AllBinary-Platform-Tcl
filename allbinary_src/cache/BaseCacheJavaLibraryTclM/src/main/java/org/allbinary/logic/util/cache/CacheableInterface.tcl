@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
 
+if {[info object isa class ::CacheableInterface]} {
+    oo::define ::CacheableInterface superclass ::JObject
+} else {
 oo::class create ::CacheableInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::CacheableInterface {

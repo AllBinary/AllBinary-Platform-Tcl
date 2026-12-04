@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.identification
 
+if {[info object isa class ::GroupCommonFactory]} {
+    oo::define ::GroupCommonFactory superclass ::JObject
+} else {
 oo::class create ::GroupCommonFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::GroupCommonFactory {

@@ -11,25 +11,45 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio
 
-package org::allbinary::media::audio::NullAudioFormat;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $NULL_AUDIO_FORMAT, 'java::lang::LazyStatic', sub { 'javax::sound::sampled::AudioFormat'->new($javax::sound::sampled::AudioFormat::Encoding->{PCM_UNSIGNED}, 0.0, 0, 0, 0, 0.0, 0) };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullAudioFormat]} {
+    oo::define ::NullAudioFormat superclass ::JObject
+} else {
+oo::class create ::NullAudioFormat {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use javax::sound::sampled::AudioFormat ();
+oo::define ::NullAudioFormat {
+    method initFields_NullAudioFormat {} {
+        return
+    }
 
-1;
+    constructor {} {
+        next
+        my initFields_NullAudioFormat
+    }
+}
+
+namespace eval ::NullAudioFormat {
+    variable NULL_AUDIO_FORMATValue {}
+    variable NULL_AUDIO_FORMATSet 0
+    proc staticGet_NULL_AUDIO_FORMAT {} {
+        variable NULL_AUDIO_FORMATValue
+        variable NULL_AUDIO_FORMATSet
+        if {!$NULL_AUDIO_FORMATSet} {
+            set NULL_AUDIO_FORMATSet 1
+            set NULL_AUDIO_FORMATValue [::AudioFormat new [[::AudioFormat::staticGet_Encoding] jget PCM_UNSIGNED] 0.0 0 0 0 0.0 false]
+        }
+        return $NULL_AUDIO_FORMATValue
+    }
+    proc staticSet_NULL_AUDIO_FORMAT {value} {
+        variable NULL_AUDIO_FORMATValue
+        variable NULL_AUDIO_FORMATSet
+        set NULL_AUDIO_FORMATSet 1
+        set NULL_AUDIO_FORMATValue $value
+    }
+}
+
 

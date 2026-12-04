@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.tick
 
+if {[info object isa class ::TickableInterface]} {
+    oo::define ::TickableInterface superclass ::JObject
+} else {
 oo::class create ::TickableInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::TickableInterface {

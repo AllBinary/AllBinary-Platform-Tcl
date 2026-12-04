@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
+if {[info object isa class ::AnalogControllerConfigurationEvent]} {
+    oo::define ::AnalogControllerConfigurationEvent superclass ::AllBinaryEventObject
+} else {
 oo::class create ::AnalogControllerConfigurationEvent {
     superclass ::AllBinaryEventObject
+}
 }
 
 oo::define ::AnalogControllerConfigurationEvent {

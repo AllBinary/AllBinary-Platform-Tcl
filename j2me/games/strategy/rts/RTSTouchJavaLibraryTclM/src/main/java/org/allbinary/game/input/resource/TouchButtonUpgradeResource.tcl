@@ -11,33 +11,51 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input.resource
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TouchButtonResource}
 
-package org::allbinary::game::input::resource::TouchButtonUpgradeResource;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::motion::button::TouchButtonResource';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::resource::TouchButtonUpgradeResource'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::input::resource::TouchButtonUpgradeResource::instance;
+if {[info object isa class ::TouchButtonUpgradeResource]} {
+    oo::define ::TouchButtonUpgradeResource superclass ::TouchButtonResource
+} else {
+oo::class create ::TouchButtonUpgradeResource {
+    superclass ::TouchButtonResource
+}
 }
 
+oo::define ::TouchButtonUpgradeResource {
+    method initFields_TouchButtonUpgradeResource {} {
+        return
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new("/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png");
-        # super(...) made $self above
-    return $self;
+    constructor {} {
+        next "/touch_button_upgrade_64_by_64.png" "/touch_button_upgrade_hint_64_by_64.png"
+        my initFields_TouchButtonUpgradeResource
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::input::motion::button::TouchButtonResource ();
+namespace eval ::TouchButtonUpgradeResource {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TouchButtonUpgradeResource new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TouchButtonUpgradeResource::staticGet_instance]
+    }
+}
 
-1;
 

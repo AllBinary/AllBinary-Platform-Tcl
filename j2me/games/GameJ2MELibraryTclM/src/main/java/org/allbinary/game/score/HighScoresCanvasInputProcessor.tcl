@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PlayerGameInput}
 
+if {[info object isa class ::HighScoresCanvasInputProcessor]} {
+    oo::define ::HighScoresCanvasInputProcessor superclass ::PlayerGameInput
+} else {
 oo::class create ::HighScoresCanvasInputProcessor {
     superclass ::PlayerGameInput
+}
 }
 
 oo::define ::HighScoresCanvasInputProcessor {

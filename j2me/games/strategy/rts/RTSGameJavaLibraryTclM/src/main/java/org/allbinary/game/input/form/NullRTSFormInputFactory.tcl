@@ -11,32 +11,49 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
-package org::allbinary::game::input::form::NullRTSFormInputFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::form::RTSFormInput'->new('org::allbinary::game::identification::BasicGroupFactory'->getInstance()->{NONE_ARRAY}) };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullRTSFormInputFactory]} {
+    oo::define ::NullRTSFormInputFactory superclass ::JObject
+} else {
+oo::class create ::NullRTSFormInputFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::NullRTSFormInputFactory {
+    method initFields_NullRTSFormInputFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::input::form::NullRTSFormInputFactory::SINGLETON;
+    constructor {} {
+        next
+        my initFields_NullRTSFormInputFactory
+    }
+    
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::identification::BasicGroupFactory ();
-use org::allbinary::game::input::form::RTSFormInput ();
+namespace eval ::NullRTSFormInputFactory {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::RTSFormInput new [[::BasicGroupFactory::getInstance] jget NONE_ARRAY]]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::NullRTSFormInputFactory::staticGet_SINGLETON]
+    }
+}
 
-1;
 

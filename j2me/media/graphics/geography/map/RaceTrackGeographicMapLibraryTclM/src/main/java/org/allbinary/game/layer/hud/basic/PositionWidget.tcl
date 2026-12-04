@@ -11,75 +11,68 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.hud.basic
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicHud}
 
 #super.paint(graphics, positionString, currentPostString, offset2, offset);
-package org::allbinary::game::layer::hud::basic::PositionWidget;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::graphics::hud::BasicHud';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{position} = 0;
-    $self->{positionString} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+if {[info object isa class ::PositionWidget]} {
+    oo::define ::PositionWidget superclass ::BasicHud
+} else {
+oo::class create ::PositionWidget {
+    superclass ::BasicHud
+}
 }
 
+oo::define ::PositionWidget {
+    method initFields_PositionWidget {} {
+        my jset position 0
+        my jset positionString {}
+        my jset position 0
+        my jset positionString [[::StringUtil::getInstance] jget EMPTY_STRING]
+        return
+    }
+    
 
-sub new {
-    my ($class, $position, $location, $direction, $basicColor) = @_;
-    my $self = $class->SUPER::new($location, $direction, 2, $basicColor);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{updateMaxHeight} = 10;
-        $self->{updateMaxWidth} = 40;
-    return $self;
+    constructor {position location direction basicColor} {
+        next $location $direction 2 $basicColor
+        my initFields_PositionWidget
+        my jset updateMaxHeight 10
+        my jset updateMaxWidth 40
+    }
+    
+
+    method get {} {
+        return [my jget position]
+    }
+    
+
+    method set {position} {
+        my jset position $position
+        my jset positionString [::PositionWidget::toString1 [my get]]
+    }
+    
+
+    method paint {graphics} {
+        next $graphics [my jget positionString]
+    }
+    
 }
 
-
-sub get {
-    my ($self) = @_;
-        return $self->{position};
-}
-
-
-sub set {
-    my ($self, $position) = @_;
-        $self->{position} = $position;
-        $self->{positionString} = 'org::allbinary::game::layer::hud::basic::PositionWidget'->toString($self->get());
-}
-
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->SUPER::paintString($graphics, $self->{positionString});
-}
-
-
-sub toString {
-    my ($class, $position) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(("" . ($position)));
-        if ($position == 1) {
-            $stringBuffer->append("st");
-        } elsif ($position == 2) {
-            $stringBuffer->append("nd");
-        } elsif ($position == 3) {
-            $stringBuffer->append("rd");
+namespace eval ::PositionWidget {
+    proc toString {position} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jstr $position]
+        if {[expr {$position == 1}]} {
+            $stringBuffer append "st"
+        } elseif {[expr {$position == 2}]} {
+            $stringBuffer append "nd"
+        } elseif {[expr {$position == 3}]} {
+            $stringBuffer append "rd"
         } else {
-            $stringBuffer->append("th");
+            $stringBuffer append "th"
         }
-        return $stringBuffer->toString();
+        return [$stringBuffer toString]
+    }
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::game::graphics::hud::BasicHud ();
-use org::allbinary::graphics::color::BasicColor ();
-
-1;
 

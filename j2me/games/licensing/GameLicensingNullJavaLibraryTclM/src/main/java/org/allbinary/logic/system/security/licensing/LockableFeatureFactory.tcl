@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
+if {[info object isa class ::LockableFeatureFactory]} {
+    oo::define ::LockableFeatureFactory superclass ::JObject
+} else {
 oo::class create ::LockableFeatureFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::LockableFeatureFactory {

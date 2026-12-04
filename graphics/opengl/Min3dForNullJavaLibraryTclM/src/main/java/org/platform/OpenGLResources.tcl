@@ -1,73 +1,81 @@
 # Generated Code Do Not Modify
+# package org.platform
 
-package org::platform::OpenGLResources;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::platform::OpenGLResources'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OpenGLResources]} {
+    oo::define ::OpenGLResources superclass ::JObject
+} else {
+oo::class create ::OpenGLResources {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLResources {
+    method initFields_OpenGLResources {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::platform::OpenGLResources::instance;
+    constructor {} {
+        next
+        my initFields_OpenGLResources
+    }
+    
+    
+
+    method init {} {
+    }
+    
+
+    method isExcluded {name} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getIdentifier {name defType defPackage} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method openRawResource {id} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method openRawResourceFromName {resourceName} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getResourceAsStream {resourceName} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getPackageName {} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-sub init {
-    my ($self) = @_;
+namespace eval ::OpenGLResources {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLResources new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLResources::staticGet_instance]
+    }
 }
 
-
-sub isExcluded {
-    my ($self, $name) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getIdentifier {
-    my ($self, $name, $defType, $defPackage) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub openRawResource {
-    my ($self, $id) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub openRawResourceFromName {
-    my ($self, $resourceName) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getResourceAsStream {
-    my ($self, $resourceName) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getPackageName {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::InputStream ();
-
-1;
 

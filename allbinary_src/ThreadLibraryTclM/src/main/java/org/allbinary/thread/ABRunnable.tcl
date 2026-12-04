@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thread
 
+if {[info object isa class ::ABRunnable]} {
+    oo::define ::ABRunnable superclass ::JObject
+} else {
 oo::class create ::ABRunnable {
     superclass ::JObject
+}
 }
 
 oo::define ::ABRunnable {

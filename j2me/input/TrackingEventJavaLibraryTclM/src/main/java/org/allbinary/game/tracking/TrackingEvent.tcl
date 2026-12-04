@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.tracking
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
+if {[info object isa class ::TrackingEvent]} {
+    oo::define ::TrackingEvent superclass ::AllBinaryEventObject
+} else {
 oo::class create ::TrackingEvent {
     superclass ::AllBinaryEventObject
+}
 }
 
 oo::define ::TrackingEvent {

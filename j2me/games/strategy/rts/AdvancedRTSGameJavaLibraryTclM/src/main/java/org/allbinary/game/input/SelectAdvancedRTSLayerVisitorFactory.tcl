@@ -11,40 +11,55 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-package org::allbinary::game::input::SelectAdvancedRTSLayerVisitorFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::game::input::SelectRTSLayerVisitorFactoryInterface';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::SelectAdvancedRTSLayerVisitorFactory'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::input::SelectAdvancedRTSLayerVisitorFactory::instance;
+if {[info object isa class ::SelectAdvancedRTSLayerVisitorFactory]} {
+    oo::define ::SelectAdvancedRTSLayerVisitorFactory superclass ::JObject
+} else {
+oo::class create ::SelectAdvancedRTSLayerVisitorFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::SelectAdvancedRTSLayerVisitorFactory {
+    method initFields_SelectAdvancedRTSLayerVisitorFactory {} {
+        return
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+    constructor {} {
+        next
+        my initFields_SelectAdvancedRTSLayerVisitorFactory
+    }
+    
+
+    method create {selectedRTSLayersPlayerGameInput} {
+        return [::SelectAdvancedRTSLayerVisitor new $selectedRTSLayersPlayerGameInput]
+    }
 }
 
-
-sub create {
-    my ($self, $selectedRTSLayersPlayerGameInput) = @_;
-        return 'org::allbinary::game::input::SelectAdvancedRTSLayerVisitor'->new($selectedRTSLayersPlayerGameInput);
+namespace eval ::SelectAdvancedRTSLayerVisitorFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::SelectAdvancedRTSLayerVisitorFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::SelectAdvancedRTSLayerVisitorFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::util::visitor::Visitor ();
-use org::allbinary::game::input::SelectRTSLayerVisitorFactoryInterface ();
-use org::allbinary::game::input::SelectAdvancedRTSLayerVisitor ();
-
-1;
 

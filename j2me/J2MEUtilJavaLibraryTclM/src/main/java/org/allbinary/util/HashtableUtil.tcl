@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.util
 
+if {[info object isa class ::HashtableUtil]} {
+    oo::define ::HashtableUtil superclass ::JObject
+} else {
 oo::class create ::HashtableUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::HashtableUtil {

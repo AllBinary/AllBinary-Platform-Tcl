@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
 
+if {[info object isa class ::ScreenInfo]} {
+    oo::define ::ScreenInfo superclass ::JObject
+} else {
 oo::class create ::ScreenInfo {
     superclass ::JObject
+}
 }
 
 oo::define ::ScreenInfo {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.font
 
+if {[info object isa class ::FontDebugFactory]} {
+    oo::define ::FontDebugFactory superclass ::JObject
+} else {
 oo::class create ::FontDebugFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::FontDebugFactory {

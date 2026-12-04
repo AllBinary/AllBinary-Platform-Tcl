@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
 
+if {[info object isa class ::FilePathData]} {
+    oo::define ::FilePathData superclass ::JObject
+} else {
 oo::class create ::FilePathData {
     superclass ::JObject
+}
 }
 
 oo::define ::FilePathData {

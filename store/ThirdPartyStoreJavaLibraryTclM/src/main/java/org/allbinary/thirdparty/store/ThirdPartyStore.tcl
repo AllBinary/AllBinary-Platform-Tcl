@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thirdparty.store
 
+if {[info object isa class ::ThirdPartyStore]} {
+    oo::define ::ThirdPartyStore superclass ::JObject
+} else {
 oo::class create ::ThirdPartyStore {
     superclass ::JObject
+}
 }
 
 oo::define ::ThirdPartyStore {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
+if {[info object isa class ::LayerPlacementInterface]} {
+    oo::define ::LayerPlacementInterface superclass ::JObject
+} else {
 oo::class create ::LayerPlacementInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::LayerPlacementInterface {

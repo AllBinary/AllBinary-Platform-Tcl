@@ -11,41 +11,57 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
-package org::allbinary::image::opengles::OpenGLESImageDraw;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::image::opengles::OpenGLESImageDraw'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OpenGLESImageDraw]} {
+    oo::define ::OpenGLESImageDraw superclass ::JObject
+} else {
+oo::class create ::OpenGLESImageDraw {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLESImageDraw {
+    method initFields_OpenGLESImageDraw {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::image::opengles::OpenGLESImageDraw::instance;
+    constructor {} {
+        next
+        my initFields_OpenGLESImageDraw
+    }
+    
+    
+
+    method drawRegion {gl viewHeight x_src y_src width height x y z} {
+    }
+    
+
+    method draw {gl x y z} {
+    }
 }
 
-
-sub drawRegion {
-    my ($self, $gl, $viewHeight, $x_src, $y_src, $width, $height, $x, $y, $z) = @_;
+namespace eval ::OpenGLESImageDraw {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLESImageDraw new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLESImageDraw::staticGet_instance]
+    }
 }
 
-
-sub draw {
-    my ($self, $gl, $x, $y, $z) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-
-1;
 

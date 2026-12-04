@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.debug
 
+if {[info object isa class ::NoDebug]} {
+    oo::define ::NoDebug superclass ::JObject
+} else {
 oo::class create ::NoDebug {
     superclass ::JObject
+}
 }
 
 oo::define ::NoDebug {

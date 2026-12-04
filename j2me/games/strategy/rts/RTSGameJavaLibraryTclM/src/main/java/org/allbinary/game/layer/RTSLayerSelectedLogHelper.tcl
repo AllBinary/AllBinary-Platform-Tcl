@@ -11,187 +11,178 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RTSLayerLogHelper}
 
-package org::allbinary::game::layer::RTSLayerSelectedLogHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::RTSLayerLogHelper';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::RTSLayerSelectedLogHelper'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{positionStrings} = 'org::allbinary::math::PositionStrings'->getInstance();
-    $self->{TRACKTO_TURNTO} = "trackTo:turnTo";
+if {[info object isa class ::RTSLayerSelectedLogHelper]} {
+    oo::define ::RTSLayerSelectedLogHelper superclass ::RTSLayerLogHelper
+} else {
+oo::class create ::RTSLayerSelectedLogHelper {
+    superclass ::RTSLayerLogHelper
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::RTSLayerSelectedLogHelper {
+    method initFields_RTSLayerSelectedLogHelper {} {
+        my jset logUtil {}
+        my jset commonSeps {}
+        my jset positionStrings {}
+        my jset TRACKTO_TURNTO {}
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonSeps [::CommonSeps::getInstance]
+        my jset positionStrings [::PositionStrings::getInstance]
+        my jset TRACKTO_TURNTO "trackTo:turnTo"
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_RTSLayerSelectedLogHelper
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::RTSLayerSelectedLogHelper::instanceC;
-}
+    method setClosestGeographicMapCellHistory {associatedAdvancedRTSGameLayer pathsList} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [[::CommonLabels::getInstance] jget START]
+        $stringBuffer appendint [$pathsList size]
+        $stringBuffer append " -> "
+        $stringBuffer append [[::StringUtil::getInstance] toString1 $pathsList]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: setClosestGeographicMapCellHistory"
+    }
+    
 
+    method trackTo {associatedAdvancedRTSGameLayer nextUnvisitedPathGeographicMapCellPosition dx dy reason} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [[::StringUtil::getInstance] toString1 $nextUnvisitedPathGeographicMapCellPosition]
+        $stringBuffer append [[my jget positionStrings] jget DX_LABEL]
+        $stringBuffer appendint $dx
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [[my jget positionStrings] jget DY_LABEL]
+        $stringBuffer appendint $dy
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append $reason
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: trackTo"
+    }
+    
 
-sub setClosestGeographicMapCellHistory {
-    my ($self, $associatedAdvancedRTSGameLayer, $pathsList) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{START});
-        $stringBuffer->appendint($pathsList->size());
-        $stringBuffer->append(" -> ");
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($pathsList));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: setClosestGeographicMapCellHistory");
-}
-
-
-sub trackTo {
-    my ($self, $associatedAdvancedRTSGameLayer, $nextUnvisitedPathGeographicMapCellPosition, $dx, $dy, $reason) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($nextUnvisitedPathGeographicMapCellPosition));
-        $stringBuffer->append($self->{positionStrings}->{DX_LABEL});
-        $stringBuffer->appendint($dx);
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($self->{positionStrings}->{DY_LABEL});
-        $stringBuffer->appendint($dy);
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($reason);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: trackTo");
-}
-
-
-sub turnTo {
-    my ($self, $associatedAdvancedRTSGameLayer, $dx, $dy, $angleInfo, $angle, $movementAngle, $evading, $targetAngle) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append(" steering - ");
-        $stringBuffer->append($self->{positionStrings}->{DX_LABEL});
-        $stringBuffer->appendint($dx);
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($self->{positionStrings}->{DY_LABEL});
-        $stringBuffer->appendint($dy);
-        $stringBuffer->append(" angle: ");
-        $stringBuffer->appendint($angle);
-        $stringBuffer->append(" movementAngle: ");
-        $stringBuffer->append($movementAngle->{name});
-        $stringBuffer->append($self->{commonSeps}->{FORWARD_SLASH});
-        $stringBuffer->appendshort(((int($movementAngle->getValue()) + 32768) % 65536 - 32768));
-        if (defined($angleInfo)) {
-            my $angleIncrement = $angleInfo->getAngleIncrementInfo()->getAngleIncrement();
-            $stringBuffer->append(" angleIncrement: ");
-            $stringBuffer->appendshort($angleIncrement);
+    method turnTo {associatedAdvancedRTSGameLayer dx dy angleInfo angle movementAngle evading targetAngle} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append " steering - "
+        $stringBuffer append [[my jget positionStrings] jget DX_LABEL]
+        $stringBuffer appendint $dx
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [[my jget positionStrings] jget DY_LABEL]
+        $stringBuffer appendint $dy
+        $stringBuffer append " angle: "
+        $stringBuffer appendint $angle
+        $stringBuffer append " movementAngle: "
+        $stringBuffer append [$movementAngle jget name]
+        $stringBuffer append [[my jget commonSeps] jget FORWARD_SLASH]
+        $stringBuffer appendshort [jshort [$movementAngle getValue]]
+        if {[expr {$angleInfo ne {}}]} {
+            set angleIncrement [[$angleInfo getAngleIncrementInfo] getAngleIncrement]
+            $stringBuffer append " angleIncrement: "
+            $stringBuffer appendshort $angleIncrement
         }
-        $stringBuffer->append(" Evading: ");
-        $stringBuffer->appendboolean($evading);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{TRACKTO_TURNTO});
+        $stringBuffer append " Evading: "
+        $stringBuffer appendboolean $evading
+        [my jget logUtil] putF [$stringBuffer toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method doneMoving {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - done moving 0,0"] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method closeEnough {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - close enough"] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method movingLeft {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - allow movingLeft"] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method movingRight {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - allow movingRight"] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method movingUp {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - allow movingUp"] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method movingDown {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - allow movingDown"] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method currentMoveEnded {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - correct angle, but movement not needed for current deltas so reseting movement angle"] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method evade {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - evade"] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method rotateLeft {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - rotating left"] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method rotateRight {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - rotating right"] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method handle {associatedAdvancedRTSGameLayer movementAngle} {
+        [my jget logUtil] putF [[[[[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - movementAngle: "] append [$movementAngle jget name]] append [[my jget commonSeps] jget FORWARD_SLASH]] appendshort [jshort [$movementAngle getValue]]] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method noRotation {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " steering - Do not rotate"] toString] [self] [my jget TRACKTO_TURNTO]
+    }
+    
+
+    method notOnPath {associatedAdvancedRTSGameLayer geographicMapCellHistory currentGeographicMapCellPosition pathList} {
+        set stringUtil [::StringUtil::getInstance]
+        [my jget logUtil] putF [[[[[[[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append [[::CommonSeps::getInstance] jget SPACE]] appendint [jint [$geographicMapCellHistory getTotalVisited]]] append [[::CommonSeps::getInstance] jget SPACE]] append [$stringUtil toString1 $currentGeographicMapCellPosition]] append " - trying to move but not on path: "] append [$stringUtil toString1 $pathList]] toString] [self] "turnTo"
+    }
 }
 
-
-sub doneMoving {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - done moving 0,0")->toString(), $self, $self->{TRACKTO_TURNTO});
+namespace eval ::RTSLayerSelectedLogHelper {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::RTSLayerSelectedLogHelper new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::RTSLayerSelectedLogHelper::staticGet_instanceC]
+    }
 }
 
-
-sub closeEnough {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - close enough")->toString(), $self, $self->{TRACKTO_TURNTO});
-}
-
-
-sub movingLeft {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - allow movingLeft")->toString(), $self, $self->{TRACKTO_TURNTO});
-}
-
-
-sub movingRight {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - allow movingRight")->toString(), $self, $self->{TRACKTO_TURNTO});
-}
-
-
-sub movingUp {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - allow movingUp")->toString(), $self, $self->{TRACKTO_TURNTO});
-}
-
-
-sub movingDown {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - allow movingDown")->toString(), $self, $self->{TRACKTO_TURNTO});
-}
-
-
-sub currentMoveEnded {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - correct angle, but movement not needed for current deltas so reseting movement angle")->toString(), $self, $self->{TRACKTO_TURNTO});
-}
-
-
-sub evade {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - evade")->toString(), $self, $self->{TRACKTO_TURNTO});
-}
-
-
-sub rotateLeft {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - rotating left")->toString(), $self, $self->{TRACKTO_TURNTO});
-}
-
-
-sub rotateRight {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - rotating right")->toString(), $self, $self->{TRACKTO_TURNTO});
-}
-
-
-sub handle {
-    my ($self, $associatedAdvancedRTSGameLayer, $movementAngle) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - movementAngle: ")->append($movementAngle->{name})->append($self->{commonSeps}->{FORWARD_SLASH})->appendshort(((int($movementAngle->getValue()) + 32768) % 65536 - 32768))->toString(), $self, $self->{TRACKTO_TURNTO});
-}
-
-
-sub noRotation {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" steering - Do not rotate")->toString(), $self, $self->{TRACKTO_TURNTO});
-}
-
-
-sub notOnPath {
-    my ($self, $associatedAdvancedRTSGameLayer, $geographicMapCellHistory, $currentGeographicMapCellPosition, $pathList) = @_;
-        my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->appendint(int($geographicMapCellHistory->getTotalVisited()))->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE})->append($stringUtil->toString($currentGeographicMapCellPosition))->append(" - trying to move but not on path: ")->append($stringUtil->toString($pathList))->toString(), $self, "turnTo");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::math::NamedAngle ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::layer::RTSLayerLogHelper ();
-
-1;
 

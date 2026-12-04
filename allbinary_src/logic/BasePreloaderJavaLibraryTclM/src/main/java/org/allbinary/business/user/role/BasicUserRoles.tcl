@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.business.user.role
 
+if {[info object isa class ::BasicUserRoles]} {
+    oo::define ::BasicUserRoles superclass ::JObject
+} else {
 oo::class create ::BasicUserRoles {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicUserRoles {

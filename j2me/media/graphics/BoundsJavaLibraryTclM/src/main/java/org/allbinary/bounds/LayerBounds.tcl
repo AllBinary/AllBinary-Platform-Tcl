@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.bounds
 
+if {[info object isa class ::LayerBounds]} {
+    oo::define ::LayerBounds superclass ::JObject
+} else {
 oo::class create ::LayerBounds {
     superclass ::JObject
+}
 }
 
 oo::define ::LayerBounds {

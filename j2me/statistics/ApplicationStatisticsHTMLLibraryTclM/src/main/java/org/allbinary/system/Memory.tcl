@@ -14,8 +14,12 @@
 # package org.allbinary.system
 
 #ActualPlatform
+if {[info object isa class ::Memory]} {
+    oo::define ::Memory superclass ::JObject
+} else {
 oo::class create ::Memory {
     superclass ::JObject
+}
 }
 
 oo::define ::Memory {

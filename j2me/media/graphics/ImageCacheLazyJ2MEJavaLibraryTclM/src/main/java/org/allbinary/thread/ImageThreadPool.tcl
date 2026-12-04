@@ -11,60 +11,67 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.thread
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ThreadPool}
 
 #This is mainly for network communications.
-package org::allbinary::thread::ImageThreadPool;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::thread::ThreadPool';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::thread::ImageThreadPool'->new("ImageLoader", 1, $org::allbinary::thread::ThreadPool::NORMAL_PRIORITY) };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::ImageThreadPool]} {
+    oo::define ::ImageThreadPool superclass ::ThreadPool
+} else {
+oo::class create ::ImageThreadPool {
+    superclass ::ThreadPool
+}
 }
 
+oo::define ::ImageThreadPool {
+    method initFields_ImageThreadPool {} {
+        my jset logUtil {}
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::thread::ImageThreadPool::instance;
+    constructor {poolName numThreads priority} {
+        next $poolName $numThreads $priority
+        my initFields_ImageThreadPool
+    }
+    
+
+    method runTask {task} {
+        next $task
+    }
+    
+
+    method startTask {task} {
+    }
+    
+
+    method completedTask {task} {
+    }
 }
 
-
-sub new {
-    my ($class, $poolName, $numThreads, $priority) = @_;
-    my $self = $class->SUPER::new($poolName, $numThreads, $priority);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+namespace eval ::ImageThreadPool {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageThreadPool new "ImageLoader" 1 [::ThreadPool::staticGet_NORMAL_PRIORITY]]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageThreadPool::staticGet_instance]
+    }
 }
 
-
-sub runTask {
-    my ($self, $task) = @_;
-        $self->SUPER::runTask($task);
-}
-
-
-sub startTask {
-    my ($self, $task) = @_;
-}
-
-
-sub completedTask {
-    my ($self, $task) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::thread::ThreadPool ();
-
-1;
 

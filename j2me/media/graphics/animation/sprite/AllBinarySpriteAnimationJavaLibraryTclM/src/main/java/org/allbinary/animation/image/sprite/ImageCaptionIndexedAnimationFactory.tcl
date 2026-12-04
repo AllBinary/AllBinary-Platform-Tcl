@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image.sprite
 
+if {[info object isa class ::ImageCaptionIndexedAnimationFactory]} {
+    oo::define ::ImageCaptionIndexedAnimationFactory superclass ::JObject
+} else {
 oo::class create ::ImageCaptionIndexedAnimationFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageCaptionIndexedAnimationFactory {

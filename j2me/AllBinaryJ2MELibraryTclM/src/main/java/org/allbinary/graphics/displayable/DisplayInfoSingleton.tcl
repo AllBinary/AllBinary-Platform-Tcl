@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable
 
+if {[info object isa class ::DisplayInfoSingleton]} {
+    oo::define ::DisplayInfoSingleton superclass ::JObject
+} else {
 oo::class create ::DisplayInfoSingleton {
     superclass ::JObject
+}
 }
 
 oo::define ::DisplayInfoSingleton {

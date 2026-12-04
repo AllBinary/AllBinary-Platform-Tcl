@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
 
+if {[info object isa class ::GameGlobalsFactory]} {
+    oo::define ::GameGlobalsFactory superclass ::JObject
+} else {
 oo::class create ::GameGlobalsFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::GameGlobalsFactory {

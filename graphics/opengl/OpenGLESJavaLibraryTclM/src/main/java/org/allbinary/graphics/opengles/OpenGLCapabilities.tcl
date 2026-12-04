@@ -11,326 +11,337 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
-package org::allbinary::graphics::opengles::OpenGLCapabilities;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Scalar::Util ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::opengles::OpenGLCapabilities'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{CUSTOM_GL_SURFACE_VIEW} = 1;
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
-    $self->{initialized} = 0;
-    $self->{glVersionString} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{glShaderVersionString} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{shaderVersion} = 0;
-    $self->{glRenderer} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{glVendor} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{glExtensions} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{possiblyAccelerated} = 0;
-    $self->{acceleratedString} = $self->{stringUtil}->{EMPTY_STRING};
-    $self->{maxTextureSize} = 64;
-    $self->{VERSION_1_0} = "1.0";
-    $self->{VERSION_1_1} = "1.1";
-    $self->{VERSION_2_0} = "2.0";
-    $self->{VERSION_3_0} = "3.0";
-    $self->{VERSION_3_1} = "3.1";
-    $self->{VERSION_3_2} = "3.2";
-    $self->{VERSION_HIGHER_THAN_EXISTS} = "999.999";
-    $self->{VERSION_UNK} = "Unk";
-    $self->{GL_EXT_GPU_SHADER_100} = "GL_ARB_shading_language_100";
-    $self->{GL_EXT_GPU_SHADER4} = "GL_EXT_gpu_shader4";
-    $self->{glVersion} = $self->{glVersionString};
-    $self->{glInstanceVersion} = $self->{VERSION_UNK};
-    $self->{glExtensionDrawTexture} = 0;
-    $self->{glThreedDrawTexture} = 0;
-    $self->{glExtensionGPUShader4} = 0;
-    $self->{glExtensionGPUShader100} = 0;
-    $self->{vertexBufferObjectSupport} = 0;
+if {[info object isa class ::OpenGLCapabilities]} {
+    oo::define ::OpenGLCapabilities superclass ::JObject
+} else {
+oo::class create ::OpenGLCapabilities {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLCapabilities {
+    method initFields_OpenGLCapabilities {} {
+        my jset logUtil {}
+        my jset CUSTOM_GL_SURFACE_VIEW false
+        my jset stringUtil {}
+        my jset initialized false
+        my jset glVersionString {}
+        my jset glShaderVersionString {}
+        my jset shaderVersion 0
+        my jset glRenderer {}
+        my jset glVendor {}
+        my jset glExtensions {}
+        my jset possiblyAccelerated false
+        my jset acceleratedString {}
+        my jset maxTextureSize 0
+        my jset VERSION_1_0 {}
+        my jset VERSION_1_1 {}
+        my jset VERSION_2_0 {}
+        my jset VERSION_3_0 {}
+        my jset VERSION_3_1 {}
+        my jset VERSION_3_2 {}
+        my jset VERSION_HIGHER_THAN_EXISTS {}
+        my jset VERSION_UNK {}
+        my jset GL_EXT_GPU_SHADER_100 {}
+        my jset GL_EXT_GPU_SHADER4 {}
+        my jset glVersion {}
+        my jset glInstanceVersion {}
+        my jset glExtensionDrawTexture false
+        my jset glThreedDrawTexture false
+        my jset glExtensionGPUShader4 false
+        my jset glExtensionGPUShader100 false
+        my jset vertexBufferObjectSupport false
+        my jset logUtil [::LogUtil::getInstance]
+        my jset CUSTOM_GL_SURFACE_VIEW true
+        my jset stringUtil [::StringUtil::getInstance]
+        my jset initialized false
+        my jset glVersionString [[my jget stringUtil] jget EMPTY_STRING]
+        my jset glShaderVersionString [[my jget stringUtil] jget EMPTY_STRING]
+        my jset shaderVersion 0
+        my jset glRenderer [[my jget stringUtil] jget EMPTY_STRING]
+        my jset glVendor [[my jget stringUtil] jget EMPTY_STRING]
+        my jset glExtensions [[my jget stringUtil] jget EMPTY_STRING]
+        my jset possiblyAccelerated false
+        my jset acceleratedString [[my jget stringUtil] jget EMPTY_STRING]
+        my jset maxTextureSize 64
+        my jset VERSION_1_0 "1.0"
+        my jset VERSION_1_1 "1.1"
+        my jset VERSION_2_0 "2.0"
+        my jset VERSION_3_0 "3.0"
+        my jset VERSION_3_1 "3.1"
+        my jset VERSION_3_2 "3.2"
+        my jset VERSION_HIGHER_THAN_EXISTS "999.999"
+        my jset VERSION_UNK "Unk"
+        my jset GL_EXT_GPU_SHADER_100 "GL_ARB_shading_language_100"
+        my jset GL_EXT_GPU_SHADER4 "GL_EXT_gpu_shader4"
+        my jset glVersion [my jget glVersionString]
+        my jset glInstanceVersion [my jget VERSION_UNK]
+        my jset glExtensionDrawTexture false
+        my jset glThreedDrawTexture false
+        my jset glExtensionGPUShader4 false
+        my jset glExtensionGPUShader100 false
+        my jset vertexBufferObjectSupport false
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::opengles::OpenGLCapabilities::instance;
-}
+    constructor {} {
+        next
+        my initFields_OpenGLCapabilities
+    }
+    
 
+    method isInitialized {} {
+        return [my jget initialized]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+    method requireInitialization {} {
+    }
+    
 
-
-sub isInitialized {
-    my ($self) = @_;
-        return $self->{initialized};
-}
-
-
-sub requireInitialization {
-    my ($self) = @_;
-}
-
-
-sub initCapabilities {
-    my ($self, $gl) = @_;
-        my $METHOD_NAME = "initGLCapabilities";
+    method initCapabilities {gl} {
+        set METHOD_NAME "initGLCapabilities"
         try {
-            my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-            my $openGLFeatureFactory = 'org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance();
-            my $openGLImageSpecificFactory = 'org::allbinary::image::opengles::OpenGLImageSpecificFactory'->getInstance();
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $self->{glVersionString} = $gl->glGetString($javax::microedition::khronos::opengles::GL10::GL_VERSION);
-            my $GL_SHADING_LANGUAGE_VERSION = 0x8b8c;
-            $self->{glShaderVersionString} = $gl->glGetString($GL_SHADING_LANGUAGE_VERSION);
-            if (!defined($self->{glShaderVersionString})) {
-                $self->{glShaderVersionString} = $self->{stringUtil}->{EMPTY_STRING};
+            set features [::Features::getInstance]
+            set openGLFeatureFactory [::OpenGLFeatureFactory::getInstance]
+            set openGLImageSpecificFactory [::OpenGLImageSpecificFactory::getInstance]
+            set stringBuffer [::StringMaker new]
+            my jset glVersionString [$gl glGetString [::GL10::staticGet_GL_VERSION]]
+            set GL_SHADING_LANGUAGE_VERSION 0x8b8c
+            my jset glShaderVersionString [$gl glGetString $GL_SHADING_LANGUAGE_VERSION]
+            if {[expr {[my jget glShaderVersionString] eq {}}]} {
+                my jset glShaderVersionString [[my jget stringUtil] jget EMPTY_STRING]
             }
             try {
-                if (defined($self->{glShaderVersionString}) && index($self->{glShaderVersionString}, ".") >= 0) {
-                    my $startIndex = rindex($self->{glShaderVersionString}, " ");
-                    if ($startIndex >= 0) {
-                        $self->{glShaderVersionString} = substr($self->{glShaderVersionString}, $startIndex + 1);
+                if {[expr {[expr {[my jget glShaderVersionString] ne {}}] && [expr {[string first [scan "." %c] [my jget glShaderVersionString]] >= 0}]}]} {
+                    set startIndex [jlastindexof [my jget glShaderVersionString] [scan " " %c]]
+                    if {[expr {$startIndex >= 0}]} {
+                        my jset glShaderVersionString [jsubstring [my jget glShaderVersionString] [jint [expr {$startIndex + 1}]]]
                     }
-                    $self->{shaderVersion} = int(join('org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, split(quotemeta('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD}), $self->{glShaderVersionString}, -1)));
+                    my jset shaderVersion [string trim [jreplace [my jget glShaderVersionString] [[::CommonSeps::getInstance] jget PERIOD] [[::StringUtil::getInstance] jget EMPTY_STRING]]]
                 }
-            } catch ($e) {
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $METHOD_NAME, $e);
+            } on error {e} {
+                set commonStrings [::CommonStrings::getInstance]
+                [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] $METHOD_NAME $e
             }
-            $self->{glRenderer} = $gl->glGetString($javax::microedition::khronos::opengles::GL10::GL_RENDERER);
-            $self->{glVendor} = $gl->glGetString($javax::microedition::khronos::opengles::GL10::GL_VENDOR);
-            $self->{glExtensions} = $gl->glGetString($javax::microedition::khronos::opengles::GL10::GL_EXTENSIONS);
-            if (index($self->{glExtensions}, $self->{GL_EXT_GPU_SHADER_100}) >= 0) {
-                $self->{glExtensionGPUShader100} = 1;
+            my jset glRenderer [$gl glGetString [::GL10::staticGet_GL_RENDERER]]
+            my jset glVendor [$gl glGetString [::GL10::staticGet_GL_VENDOR]]
+            my jset glExtensions [$gl glGetString [::GL10::staticGet_GL_EXTENSIONS]]
+            if {[expr {[string first [my jget GL_EXT_GPU_SHADER_100] [my jget glExtensions]] >= 0}]} {
+                my jset glExtensionGPUShader100 true
             } else {
-                $self->{glExtensionGPUShader100} = 0;
+                my jset glExtensionGPUShader100 false
             }
-            if (index($self->{glExtensions}, $self->{GL_EXT_GPU_SHADER4}) >= 0) {
-                $self->{glExtensionGPUShader4} = 1;
+            if {[expr {[string first [my jget GL_EXT_GPU_SHADER4] [my jget glExtensions]] >= 0}]} {
+                my jset glExtensionGPUShader4 true
             } else {
-                $self->{glExtensionGPUShader4} = 0;
+                my jset glExtensionGPUShader4 false
             }
-            if (!defined($self->{glRenderer})) {
-                $self->{glRenderer} = $self->{stringUtil}->{EMPTY_STRING};
+            if {[expr {[my jget glRenderer] eq {}}]} {
+                my jset glRenderer [[my jget stringUtil] jget EMPTY_STRING]
             }
-            if (index(lc($self->{glRenderer}), "pixelflinger") >= 0) {
-                $self->{acceleratedString} = "Probably Not for " . $self->{glRenderer};
-                $self->{possiblyAccelerated} = 0;
+            if {[expr {[string first "pixelflinger" [string tolower [my jget glRenderer]]] >= 0}]} {
+                my jset acceleratedString [string cat "Probably Not for " [my jget glRenderer]]
+                my jset possiblyAccelerated false
             } else {
-                $self->{acceleratedString} = "Probably for " . $self->{glRenderer};
-                $self->{possiblyAccelerated} = 1;
+                my jset acceleratedString [string cat "Probably for " [my jget glRenderer]]
+                my jset possiblyAccelerated true
             }
-            $self->{glExtensionDrawTexture} = 0;
-            if (!defined($self->{glVersionString})) {
-                $self->{glVersionString} = $self->{stringUtil}->{EMPTY_STRING};
-                $self->{glVersion} = $self->{VERSION_UNK};
-            } elsif (index($self->{glVersionString}, " 1.0") >= 0) {
-                $self->{glVersion} = $self->{VERSION_1_0};
-            } elsif (index($self->{glVersionString}, " 1.1") >= 0) {
-                $self->{glVersion} = $self->{VERSION_1_1};
+            my jset glExtensionDrawTexture false
+            if {[expr {[my jget glVersionString] eq {}}]} {
+                my jset glVersionString [[my jget stringUtil] jget EMPTY_STRING]
+                my jset glVersion [my jget VERSION_UNK]
+            } elseif {[expr {[string first " 1.0" [my jget glVersionString]] >= 0}]} {
+                my jset glVersion [my jget VERSION_1_0]
+            } elseif {[expr {[string first " 1.1" [my jget glVersionString]] >= 0}]} {
+                my jset glVersion [my jget VERSION_1_1]
             } else {
-                $self->{glVersion} = $self->{VERSION_UNK};
+                my jset glVersion [my jget VERSION_UNK]
             }
-            if ((Scalar::Util::blessed($gl) && $gl->isa('javax::microedition::khronos::opengles::GL11'))) {
-                $self->{glInstanceVersion} = $self->{VERSION_1_1};
-            } elsif ((Scalar::Util::blessed($gl) && $gl->isa('javax::microedition::khronos::opengles::GL10'))) {
-                $self->{glInstanceVersion} = $self->{VERSION_1_0};
+            if {[jinstanceof $gl ::GL11]} {
+                my jset glInstanceVersion [my jget VERSION_1_1]
+            } elseif {[jinstanceof $gl ::GL10]} {
+                my jset glInstanceVersion [my jget VERSION_1_0]
             }
-            if (!defined($self->{glVendor})) {
-                $self->{glVendor} = $self->{stringUtil}->{EMPTY_STRING};
+            if {[expr {[my jget glVendor] eq {}}]} {
+                my jset glVendor [[my jget stringUtil] jget EMPTY_STRING]
             }
-            if (!defined($self->{glExtensions})) {
-                $self->{glExtensions} = $self->{stringUtil}->{EMPTY_STRING};
+            if {[expr {[my jget glExtensions] eq {}}]} {
+                my jset glExtensions [[my jget stringUtil] jget EMPTY_STRING]
             }
-            if ($self->{possiblyAccelerated}) {
-                'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::logic::string::StringMaker'->new()->append("VBO:?")->appendboolean(($self->{glInstanceVersion} eq $self->{VERSION_1_1}))->append("||")->appendboolean($self->isExtension($openGLFeatureFactory->{OPENGL_VERTEX_BUFFER_OBJECT}))->toString(), $self, $METHOD_NAME);
-                if (($self->{glInstanceVersion} eq $self->{VERSION_1_1} || $self->isExtension($openGLFeatureFactory->{OPENGL_VERTEX_BUFFER_OBJECT}))) {
-                    if ('org::allbinary::AndroidUtil'->isAndroid()) {
-                        'org::allbinary::logic::communication::log::PreLogUtil'->put("VBO implementation was detected, but disabled by default for Android", $self, $METHOD_NAME);
+            if {[my jget possiblyAccelerated]} {
+                ::PreLogUtil::put [[[[[[::StringMaker new] append "VBO:?"] appendboolean ([expr {[my jget glInstanceVersion] eq [my jget VERSION_1_1]}])] append "||"] appendboolean [my isExtension [$openGLFeatureFactory jget OPENGL_VERTEX_BUFFER_OBJECT]]] toString] [self] $METHOD_NAME
+                if {([expr {[expr {[my jget glInstanceVersion] eq [my jget VERSION_1_1]}] || [my isExtension [$openGLFeatureFactory jget OPENGL_VERTEX_BUFFER_OBJECT]]}])} {
+                    if {[::AndroidUtil::isAndroid]} {
+                        ::PreLogUtil::put "VBO implementation was detected, but disabled by default for Android" [self] $METHOD_NAME
                     } else {
-                        'org::allbinary::logic::communication::log::PreLogUtil'->put("VBO implementation was detected, but disabled for now", $self, $METHOD_NAME);
+                        ::PreLogUtil::put "VBO implementation was detected, but disabled for now" [self] $METHOD_NAME
                     }
                 }
             }
-            my $stringUtil = 'org::allbinary::logic::string::StringUtil'->getInstance();
-            if ($features->isDefault($openGLFeatureFactory->{OPENGL_AUTO_SELECT})) {
-                if ($self->{vertexBufferObjectSupport}) {
-                    $openGLImageSpecificFactory->setImageFactory('org::allbinary::image::opengles::OpenGLESGL11VBOImageFactory'->new());
+            set stringUtil [::StringUtil::getInstance]
+            if {[$features isDefault [$openGLFeatureFactory jget OPENGL_AUTO_SELECT]]} {
+                if {[my jget vertexBufferObjectSupport]} {
+                    $openGLImageSpecificFactory setImageFactory [::OpenGLESGL11VBOImageFactory new]
                 } else {
-                    $stringBuffer->append("OpenGL is on but ");
-                    $stringBuffer->append($stringUtil->toString($openGLFeatureFactory->{OPENGL_DRAW_TEXTURE}));
-                    $stringBuffer->append(" was not available");
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->toString(), $self, $METHOD_NAME);
-                    $openGLImageSpecificFactory->setImageFactory('org::allbinary::image::opengles::OpenGLESGL10ImageFactory'->new());
+                    $stringBuffer append "OpenGL is on but "
+                    $stringBuffer append [$stringUtil toString1 [$openGLFeatureFactory jget OPENGL_DRAW_TEXTURE]]
+                    $stringBuffer append " was not available"
+                    ::PreLogUtil::put [$stringBuffer toString] [self] $METHOD_NAME
+                    $openGLImageSpecificFactory setImageFactory [::OpenGLESGL10ImageFactory new]
                 }
             } else {
-                $stringBuffer->append($stringUtil->toString($openGLFeatureFactory->{OPENGL_AUTO_SELECT}));
-                $stringBuffer->append(" is not on");
-                'org::allbinary::logic::communication::log::PreLogUtil'->put($stringBuffer->toString(), $self, $METHOD_NAME);
-                $openGLImageSpecificFactory->setImageFactory('org::allbinary::image::opengles::OpenGLESGL10ImageFactory'->new());
+                $stringBuffer append [$stringUtil toString1 [$openGLFeatureFactory jget OPENGL_AUTO_SELECT]]
+                $stringBuffer append " is not on"
+                ::PreLogUtil::put [$stringBuffer toString] [self] $METHOD_NAME
+                $openGLImageSpecificFactory setImageFactory [::OpenGLESGL10ImageFactory new]
             }
-            my $maxTextureSizeArray = [(0) x (1)];
-            $gl->glGetIntegerv($javax::microedition::khronos::opengles::GL10::GL_MAX_TEXTURE_SIZE, $maxTextureSizeArray, 0);
-            $self->{maxTextureSize} = $maxTextureSizeArray->[0];
-            $self->{initialized} = 1;
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $METHOD_NAME, $e);
+            set maxTextureSizeArray [jarray 1 0]
+            $gl glGetIntegerv [::GL10::staticGet_GL_MAX_TEXTURE_SIZE] $maxTextureSizeArray 0
+            my jset maxTextureSize [$maxTextureSizeArray get 0]
+            my jset initialized true
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] $METHOD_NAME $e
         }
-}
+    }
+    
 
-
-sub isExtension {
-    my ($self, $gameFeature) = @_;
-        my $index = index($self->{glExtensions}, $gameFeature->getName());
-        if ($index >= 0) {
-            return 1;
+    method isExtension {gameFeature} {
+        set index [string first [$gameFeature getName] [my jget glExtensions]]
+        if {[expr {$index >= 0}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
+    method isGlExtensionDrawTexture {} {
+        my requireInitialization
+        return [my jget glExtensionDrawTexture]
+    }
+    
 
-sub isGlExtensionDrawTexture {
-    my ($self) = @_;
-        $self->requireInitialization();
-        return $self->{glExtensionDrawTexture};
-}
+    method isGlExtensionGPUShader100 {} {
+        return [my jget glExtensionGPUShader100]
+    }
+    
 
+    method isGlExtensionGPUShader4 {} {
+        my requireInitialization
+        return [my jget glExtensionGPUShader4]
+    }
+    
 
-sub isGlExtensionGPUShader100 {
-    my ($self) = @_;
-        return $self->{glExtensionGPUShader100};
-}
+    method getGlVersion {} {
+        my requireInitialization
+        return [my jget glVersion]
+    }
+    
 
+    method getGlVersionString {} {
+        my requireInitialization
+        return [my jget glVersionString]
+    }
+    
 
-sub isGlExtensionGPUShader4 {
-    my ($self) = @_;
-        $self->requireInitialization();
-        return $self->{glExtensionGPUShader4};
-}
+    method getGlShaderVersion {} {
+        my requireInitialization
+        return [my jget glShaderVersionString]
+    }
+    
 
+    method isGlThreedDrawTexture {} {
+        my requireInitialization
+        return [my jget glThreedDrawTexture]
+    }
+    
 
-sub getGlVersion {
-    my ($self) = @_;
-        $self->requireInitialization();
-        return $self->{glVersion};
-}
+    method getGlRenderer {} {
+        my requireInitialization
+        return [my jget glRenderer]
+    }
+    
 
+    method isVertexBufferObjectSupport {} {
+        my requireInitialization
+        return [my jget vertexBufferObjectSupport]
+    }
+    
 
-sub getGlVersionString {
-    my ($self) = @_;
-        $self->requireInitialization();
-        return $self->{glVersionString};
-}
-
-
-sub getGlShaderVersion {
-    my ($self) = @_;
-        $self->requireInitialization();
-        return $self->{glShaderVersionString};
-}
-
-
-sub isGlThreedDrawTexture {
-    my ($self) = @_;
-        $self->requireInitialization();
-        return $self->{glThreedDrawTexture};
-}
-
-
-sub getGlRenderer {
-    my ($self) = @_;
-        $self->requireInitialization();
-        return $self->{glRenderer};
-}
-
-
-sub isVertexBufferObjectSupport {
-    my ($self) = @_;
-        $self->requireInitialization();
-        return $self->{vertexBufferObjectSupport};
-}
-
-
-sub isTextureSizeValid {
-    my ($self, $widthAndHeight) = @_;
-        $self->requireInitialization();
-        if ($self->{maxTextureSize} >= $widthAndHeight) {
-            return 1;
+    method isTextureSizeValid {widthAndHeight} {
+        my requireInitialization
+        if {[expr {[my jget maxTextureSize] >= $widthAndHeight}]} {
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub toString {
-    my ($self) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("GL_VERSION: ");
-        $stringBuffer->append($self->{glVersionString});
-        $stringBuffer->append(" GL_SHADING_LANGUAGE_VERSION: ");
-        $stringBuffer->append($self->{glShaderVersionString});
-        $stringBuffer->append(" GL_RENDERER: ");
-        $stringBuffer->append($self->{glRenderer});
-        $stringBuffer->append(" GL_VENDOR: ");
-        $stringBuffer->append($self->{glVendor});
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append(" Is Accelerated: ");
-        $stringBuffer->append($self->{acceleratedString});
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append(" VBO Support: ");
-        $stringBuffer->appendboolean($self->isVertexBufferObjectSupport());
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append(" Max Texture Size: ");
-        $stringBuffer->appendint($self->{maxTextureSize});
-        $stringBuffer->append($commonSeps->{NEW_LINE});
-        $stringBuffer->append(" GL_EXTENSIONS: ");
+    method toString {} {
+        set commonSeps [::CommonSeps::getInstance]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "GL_VERSION: "
+        $stringBuffer append [my jget glVersionString]
+        $stringBuffer append " GL_SHADING_LANGUAGE_VERSION: "
+        $stringBuffer append [my jget glShaderVersionString]
+        $stringBuffer append " GL_RENDERER: "
+        $stringBuffer append [my jget glRenderer]
+        $stringBuffer append " GL_VENDOR: "
+        $stringBuffer append [my jget glVendor]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append " Is Accelerated: "
+        $stringBuffer append [my jget acceleratedString]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append " VBO Support: "
+        $stringBuffer appendboolean [my isVertexBufferObjectSupport]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append " Max Texture Size: "
+        $stringBuffer appendint [my jget maxTextureSize]
+        $stringBuffer append [$commonSeps jget NEW_LINE]
+        $stringBuffer append " GL_EXTENSIONS: "
         try {
-            my $tokenizer = 'org::allbinary::logic::string::tokens::Tokenizer'->new($commonSeps->{SPACE});
-            my $list = $tokenizer->getTokensFromString($self->{glExtensions}, 'org::allbinary::util::BasicArrayListD'->new());
-            my $size = $list->size();
-            for (my $index = 0; $index < $size; $index++) {
-                $stringBuffer->append($commonSeps->{NEW_LINE});
-                $stringBuffer->append($self->{stringUtil}->toString($list->{objectArray}->[$index]));
+            set tokenizer [::Tokenizer new [$commonSeps jget SPACE]]
+            set list [$tokenizer getTokensFromString [my jget glExtensions] [::BasicArrayListD new]]
+            set size [$list size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                $stringBuffer append [$commonSeps jget NEW_LINE]
+                $stringBuffer append [[my jget stringUtil] toString1 [[$list jget objectArray] get $index]]
             }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{TOSTRING}, $e);
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] [self] [$commonStrings jget TOSTRING] $e
         }
-        return $stringBuffer->toString();
+        return [$stringBuffer toString]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::khronos::opengles::GL11 ();
-use org::allbinary::AndroidUtil ();
-use org::allbinary::image::opengles::OpenGLESGL10ImageFactory ();
-use org::allbinary::image::opengles::OpenGLESGL11VBOImageFactory ();
-use org::allbinary::image::opengles::OpenGLImageSpecificFactory ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::string::tokens::Tokenizer ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
+namespace eval ::OpenGLCapabilities {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLCapabilities new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLCapabilities::staticGet_instance]
+    }
+}
 
-1;
 

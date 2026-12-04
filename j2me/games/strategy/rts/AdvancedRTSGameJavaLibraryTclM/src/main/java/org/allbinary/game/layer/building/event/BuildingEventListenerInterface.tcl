@@ -10,25 +10,28 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.building.event
 
-# Java interface
-package org::allbinary::game::layer::building::event::BuildingEventListenerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterface';
-
-
-
-# throws Exception
-sub onBuildingEvent {
-    my ($self, $event) = @_;
-    die "abstract method onBuildingEvent";
+if {[info object isa class ::BuildingEventListenerInterface]} {
+    oo::define ::BuildingEventListenerInterface superclass ::JObject
+} else {
+oo::class create ::BuildingEventListenerInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::game::layer::RTSLayerEvent ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
+oo::define ::BuildingEventListenerInterface {
+    method initFields_BuildingEventListenerInterface {} {
+        return
+    }
+    
 
-1;
+    method onBuildingEvent {event} {
+        error [jexception AbstractMethodError onBuildingEvent]
+    }
+}
+
+namespace eval ::BuildingEventListenerInterface {
+}
+
 

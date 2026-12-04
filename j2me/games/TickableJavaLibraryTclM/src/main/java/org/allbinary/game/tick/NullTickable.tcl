@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.tick
 
+if {[info object isa class ::NullTickable]} {
+    oo::define ::NullTickable superclass ::JObject
+} else {
 oo::class create ::NullTickable {
     superclass ::JObject
+}
 }
 
 oo::define ::NullTickable {

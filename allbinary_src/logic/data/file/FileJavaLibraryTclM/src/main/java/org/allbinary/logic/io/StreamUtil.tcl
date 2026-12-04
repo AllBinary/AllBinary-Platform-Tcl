@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
+if {[info object isa class ::StreamUtil]} {
+    oo::define ::StreamUtil superclass ::JObject
+} else {
 oo::class create ::StreamUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::StreamUtil {

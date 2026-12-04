@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
+if {[info object isa class ::VirtualKeyboardEvent]} {
+    oo::define ::VirtualKeyboardEvent superclass ::AllBinaryEventObject
+} else {
 oo::class create ::VirtualKeyboardEvent {
     superclass ::AllBinaryEventObject
+}
 }
 
 oo::define ::VirtualKeyboardEvent {

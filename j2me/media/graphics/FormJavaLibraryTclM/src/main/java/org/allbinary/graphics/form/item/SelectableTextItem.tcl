@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ABTextItem}
 
+if {[info object isa class ::SelectableTextItem]} {
+    oo::define ::SelectableTextItem superclass ::ABTextItem
+} else {
 oo::class create ::SelectableTextItem {
     superclass ::ABTextItem
+}
 }
 
 oo::define ::SelectableTextItem {

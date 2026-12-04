@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RunnableCanvas}
 
+if {[info object isa class ::ProgressCanvas]} {
+    oo::define ::ProgressCanvas superclass ::RunnableCanvas
+} else {
 oo::class create ::ProgressCanvas {
     superclass ::RunnableCanvas
+}
 }
 
 oo::define ::ProgressCanvas {

@@ -11,52 +11,48 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RTSLayerFormFactory}
 
-package org::allbinary::game::layer::AdvancedRTSLayerFormFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::RTSLayerFormFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{scrollSelectionForm} = undef;
+if {[info object isa class ::AdvancedRTSLayerFormFactory]} {
+    oo::define ::AdvancedRTSLayerFormFactory superclass ::RTSLayerFormFactory
+} else {
+oo::class create ::AdvancedRTSLayerFormFactory {
+    superclass ::RTSLayerFormFactory
+}
 }
 
+oo::define ::AdvancedRTSLayerFormFactory {
+    method initFields_AdvancedRTSLayerFormFactory {} {
+        my jset logUtil {}
+        my jset scrollSelectionForm {}
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $label, $itemArrayFactoryInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $scrollSelectionForm = 'org::allbinary::graphics::form::ScrollSelectionForm'->getNullScrollSelectionForm();
+    constructor {label itemArrayFactoryInterface} {
+        next
+        my initFields_AdvancedRTSLayerFormFactory
+        set scrollSelectionForm [::ScrollSelectionForm::getNullScrollSelectionForm]
         try {
-            my $items = $itemArrayFactoryInterface->getItems();
-            $scrollSelectionForm = 'org::allbinary::game::layer::RTSScrollSelectionFormFactory'->getInstance($label, $items);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
+            set items [$itemArrayFactoryInterface getItems]
+            set scrollSelectionForm [::RTSScrollSelectionFormFactory::getInstance $label $items]
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
-        $self->{scrollSelectionForm} = $scrollSelectionForm;
-    return $self;
+        my jset scrollSelectionForm $scrollSelectionForm
+    }
+    
+
+    method getInstance {rtsLayer} {
+        return [my jget scrollSelectionForm]
+    }
 }
 
-
-sub getInstance {
-    my ($self, $rtsLayer) = @_;
-        return $self->{scrollSelectionForm};
+namespace eval ::AdvancedRTSLayerFormFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::RTSLayerFormFactory ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::graphics::form::item::ItemArraySingletonFactoryInterface ();
-use org::allbinary::game::layer::RTSScrollSelectionFormFactory ();
-
-1;
 

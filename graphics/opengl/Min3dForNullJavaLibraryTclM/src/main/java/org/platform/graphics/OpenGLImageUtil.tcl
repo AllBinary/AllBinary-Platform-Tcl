@@ -1,29 +1,48 @@
 # Generated Code Do Not Modify
+# package org.platform.graphics
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::OpenGLImageUtilBase}
 
-package org::platform::graphics::OpenGLImageUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::image::opengles::OpenGLImageUtilBase';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::platform::graphics::OpenGLImageUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::OpenGLImageUtil]} {
+    oo::define ::OpenGLImageUtil superclass ::OpenGLImageUtilBase
+} else {
+oo::class create ::OpenGLImageUtil {
+    superclass ::OpenGLImageUtilBase
+}
 }
 
+oo::define ::OpenGLImageUtil {
+    method initFields_OpenGLImageUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::platform::graphics::OpenGLImageUtil::instance;
+    constructor {} {
+        next
+        my initFields_OpenGLImageUtil
+    }
+    
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::image::opengles::OpenGLImageUtilBase ();
+namespace eval ::OpenGLImageUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLImageUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLImageUtil::staticGet_instance]
+    }
+}
 
-1;
 

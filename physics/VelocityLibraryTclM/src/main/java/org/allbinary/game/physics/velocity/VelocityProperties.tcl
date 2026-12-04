@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics.velocity
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicVelocityProperties}
 
+if {[info object isa class ::VelocityProperties]} {
+    oo::define ::VelocityProperties superclass ::BasicVelocityProperties
+} else {
 oo::class create ::VelocityProperties {
     superclass ::BasicVelocityProperties
+}
 }
 
 oo::define ::VelocityProperties {

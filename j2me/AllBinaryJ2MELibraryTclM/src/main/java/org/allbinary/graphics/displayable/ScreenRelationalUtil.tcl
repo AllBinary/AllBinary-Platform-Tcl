@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable
 
+if {[info object isa class ::ScreenRelationalUtil]} {
+    oo::define ::ScreenRelationalUtil superclass ::JObject
+} else {
 oo::class create ::ScreenRelationalUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ScreenRelationalUtil {

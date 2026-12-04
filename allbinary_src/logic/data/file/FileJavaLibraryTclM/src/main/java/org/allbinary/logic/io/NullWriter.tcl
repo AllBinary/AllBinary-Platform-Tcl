@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Writer}
 
+if {[info object isa class ::NullWriter]} {
+    oo::define ::NullWriter superclass ::Writer
+} else {
 oo::class create ::NullWriter {
     superclass ::Writer
+}
 }
 
 oo::define ::NullWriter {

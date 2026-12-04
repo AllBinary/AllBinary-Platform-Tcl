@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.part
 
+if {[info object isa class ::MakeCountedPartsSingletonArrayFactory]} {
+    oo::define ::MakeCountedPartsSingletonArrayFactory superclass ::JObject
+} else {
 oo::class create ::MakeCountedPartsSingletonArrayFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::MakeCountedPartsSingletonArrayFactory {

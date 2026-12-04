@@ -14,8 +14,12 @@
 # package org.allbinary.logic.communication.log
 
 #NoPlatform
+if {[info object isa class ::PreLogUtil]} {
+    oo::define ::PreLogUtil superclass ::JObject
+} else {
 oo::class create ::PreLogUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::PreLogUtil {

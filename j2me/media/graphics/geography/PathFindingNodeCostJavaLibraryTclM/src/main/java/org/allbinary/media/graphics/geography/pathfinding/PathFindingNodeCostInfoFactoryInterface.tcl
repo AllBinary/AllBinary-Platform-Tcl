@@ -11,38 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-# Java interface
-package org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBaseInterface';
-
-
-
-# throws Exception
-sub getInstance {
-    my ($self, $comingFromGeographicMapCellPosition, $geographicMapCellPosition, $costFromStart, $costToEnd) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::PathFindingNodeCostInfoFactoryInterface]} {
+    oo::define ::PathFindingNodeCostInfoFactoryInterface superclass ::JObject
+} else {
+oo::class create ::PathFindingNodeCostInfoFactoryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathFindingNodeCostInfoFactoryInterface {
+    method initFields_PathFindingNodeCostInfoFactoryInterface {} {
+        return
+    }
+    
 
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $comingFromGeographicMapCellPosition, $geographicMapCellPosition) = @_;
-    die "abstract method getInstance";
+    method getInstance {comingFromGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd} {
+        error [jexception AbstractMethodError getInstance]
+    }
+    
+
+    method getInstance {comingFromGeographicMapCellPosition geographicMapCellPosition} {
+        error [jexception AbstractMethodError getInstance]
+    }
+    
+
+    method getTotalCost {comingFromGeographicMapCellPosition geographicMapCellPosition} {
+        error [jexception AbstractMethodError getTotalCost]
+    }
 }
 
-
-sub getTotalCost {
-    my ($self, $comingFromGeographicMapCellPosition, $geographicMapCellPosition) = @_;
-    die "abstract method getTotalCost";
+namespace eval ::PathFindingNodeCostInfoFactoryInterface {
 }
 
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBaseInterface ();
-
-1;
 

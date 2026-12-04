@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
 
+if {[info object isa class ::GameKeyEventHandler]} {
+    oo::define ::GameKeyEventHandler superclass ::JObject
+} else {
 oo::class create ::GameKeyEventHandler {
     superclass ::JObject
+}
 }
 
 oo::define ::GameKeyEventHandler {

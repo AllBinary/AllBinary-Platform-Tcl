@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
 
+if {[info object isa class ::OpenGLObject3dProcessor]} {
+    oo::define ::OpenGLObject3dProcessor superclass ::JObject
+} else {
 oo::class create ::OpenGLObject3dProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLObject3dProcessor {

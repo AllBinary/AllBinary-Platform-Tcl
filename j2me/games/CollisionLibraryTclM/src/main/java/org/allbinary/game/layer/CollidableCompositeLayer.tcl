@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryGameLayer}
 
+if {[info object isa class ::CollidableCompositeLayer]} {
+    oo::define ::CollidableCompositeLayer superclass ::AllBinaryGameLayer
+} else {
 oo::class create ::CollidableCompositeLayer {
     superclass ::AllBinaryGameLayer
+}
 }
 
 oo::define ::CollidableCompositeLayer {

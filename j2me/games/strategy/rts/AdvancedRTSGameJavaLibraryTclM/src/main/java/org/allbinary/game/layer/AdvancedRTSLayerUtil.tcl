@@ -10,43 +10,56 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::AdvancedRTSLayerUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::AdvancedRTSLayerUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::AdvancedRTSLayerUtil]} {
+    oo::define ::AdvancedRTSLayerUtil superclass ::JObject
+} else {
+oo::class create ::AdvancedRTSLayerUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvancedRTSLayerUtil {
+    method initFields_AdvancedRTSLayerUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::AdvancedRTSLayerUtil::instance;
+    constructor {} {
+        next
+        my initFields_AdvancedRTSLayerUtil
+    }
+    
+    
+
+    method createFakeRTSLayerHashtable {baseRaceTrackGeographicMap} {
+        set hashtable [[::RTSLayerUtil::getInstance] createFakeRTSLayerHashtable $baseRaceTrackGeographicMap]
+        $hashtable put [::WorkWaypoint::staticGet_ID] [[::SmallIntegerSingletonFactory::getInstance] getAt 50]
+        return $hashtable
+    }
 }
 
-
-sub createFakeRTSLayerHashtable {
-    my ($self, $baseRaceTrackGeographicMap) = @_;
-        my $hashtable = 'org::allbinary::game::layer::RTSLayerUtil'->getInstance()->createFakeRTSLayerHashtable($baseRaceTrackGeographicMap);
-        $hashtable->put($org::allbinary::game::layer::waypoint::WorkWaypoint::ID, 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(50));
-        return $hashtable;
+namespace eval ::AdvancedRTSLayerUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AdvancedRTSLayerUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AdvancedRTSLayerUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::waypoint::WorkWaypoint ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::layer::RTSLayerUtil ();
-
-1;
 

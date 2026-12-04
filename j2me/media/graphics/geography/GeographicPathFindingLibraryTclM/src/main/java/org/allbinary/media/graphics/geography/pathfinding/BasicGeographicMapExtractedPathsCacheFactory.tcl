@@ -1,72 +1,82 @@
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseBasicArrayListCache}
 
-package org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapExtractedPathsCacheFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::cache::BaseBasicArrayListCache';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapExtractedPathsCacheFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{maxConcurrentPaths} = 0;
-    $self->{maxPaths} = 0;
+if {[info object isa class ::BasicGeographicMapExtractedPathsCacheFactory]} {
+    oo::define ::BasicGeographicMapExtractedPathsCacheFactory superclass ::BaseBasicArrayListCache
+} else {
+oo::class create ::BasicGeographicMapExtractedPathsCacheFactory {
+    superclass ::BaseBasicArrayListCache
+}
 }
 
+oo::define ::BasicGeographicMapExtractedPathsCacheFactory {
+    method initFields_BasicGeographicMapExtractedPathsCacheFactory {} {
+        my jset maxConcurrentPaths 0
+        my jset maxPaths 0
+        my jset maxConcurrentPaths 0
+        my jset maxPaths 0
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapExtractedPathsCacheFactory::instance;
-}
+    constructor {} {
+        next
+        my initFields_BasicGeographicMapExtractedPathsCacheFactory
+    }
+    
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub init {
-    my ($self, $maxConcurrentPaths, $maxPaths) = @_;
-        if ($maxConcurrentPaths != $self->{maxConcurrentPaths}) {
-            for (my $index = $maxConcurrentPaths; $index >= $self->{maxConcurrentPaths}; $index--) {
-                $self->{list}->add('org::allbinary::util::BasicArrayListS'->new($maxPaths));
+    method init {maxConcurrentPaths maxPaths} {
+        if {[expr {$maxConcurrentPaths != [my jget maxConcurrentPaths]}]} {
+            for {set index $maxConcurrentPaths} {[expr {$index >= [my jget maxConcurrentPaths]}]} {jpostincr index -1} {
+                [my jget list] add [::BasicArrayListS new $maxPaths]
             }
-            $self->{maxConcurrentPaths} = $maxConcurrentPaths;
+            my jset maxConcurrentPaths $maxConcurrentPaths
         }
-        $self->{maxPaths} = $maxPaths;
-}
+        my jset maxPaths $maxPaths
+    }
+    
 
-
-sub getPaths {
-    my ($self) = @_;
-        if ($self->{list}->size() > 0) {
-            return $self->{list}->removeAt(0);
+    method getPaths {} {
+        if {[expr {[[my jget list] size] > 0}]} {
+            return [[my jget list] removeAt 0]
         } else {
-            return 'org::allbinary::util::BasicArrayListS'->new($self->{maxPaths});
+            return [::BasicArrayListS new [my jget maxPaths]]
         }
+    }
+    
+
+    method release {list} {
+        for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            [::BasicGeographicMapExtractedPathCacheFactory::getInstance] release [$list get $index]
+        }
+        $list clear
+        [my jget list] add $list
+    }
 }
 
-
-sub release {
-    my ($self, $list) = @_;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
-            'org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapExtractedPathCacheFactory'->getInstance()->release($list->get($index));
+namespace eval ::BasicGeographicMapExtractedPathsCacheFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::BasicGeographicMapExtractedPathsCacheFactory new]
         }
-        $list->clear();
-        $self->{list}->add($list);
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::BasicGeographicMapExtractedPathsCacheFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::util::cache::BaseBasicArrayListCache ();
-use org::allbinary::util::BasicArrayListS ();
-use org::allbinary::media::graphics::geography::pathfinding::BasicGeographicMapExtractedPathCacheFactory ();
-
-1;
 

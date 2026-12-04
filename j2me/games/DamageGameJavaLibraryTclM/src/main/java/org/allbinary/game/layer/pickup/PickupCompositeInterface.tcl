@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
 
+if {[info object isa class ::PickupCompositeInterface]} {
+    oo::define ::PickupCompositeInterface superclass ::JObject
+} else {
 oo::class create ::PickupCompositeInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::PickupCompositeInterface {

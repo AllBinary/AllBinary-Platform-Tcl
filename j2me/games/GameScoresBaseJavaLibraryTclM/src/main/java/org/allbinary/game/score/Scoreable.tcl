@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
 
+if {[info object isa class ::Scoreable]} {
+    oo::define ::Scoreable superclass ::JObject
+} else {
 oo::class create ::Scoreable {
     superclass ::JObject
+}
 }
 
 oo::define ::Scoreable {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SpecialGameInputProcessor}
 
+if {[info object isa class ::Special2GameInputProcessor]} {
+    oo::define ::Special2GameInputProcessor superclass ::SpecialGameInputProcessor
+} else {
 oo::class create ::Special2GameInputProcessor {
     superclass ::SpecialGameInputProcessor
+}
 }
 
 oo::define ::Special2GameInputProcessor {

@@ -11,31 +11,33 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-package org::allbinary::game::input::RTSLayerFormFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::game::input::RTSLayerFormFactoryInterface';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::RTSLayerFormFactory]} {
+    oo::define ::RTSLayerFormFactory superclass ::JObject
+} else {
+oo::class create ::RTSLayerFormFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::RTSLayerFormFactory {
+    method initFields_RTSLayerFormFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($self, $rtsLayer) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+        my initFields_RTSLayerFormFactory
+    }
+    
+
+    method getInstance {rtsLayer} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::game::input::RTSLayerFormFactoryInterface ();
+namespace eval ::RTSLayerFormFactory {
+}
 
-1;
 

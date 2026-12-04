@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Processor}
 
+if {[info object isa class ::AccelerometerSensorUpdateProcessor]} {
+    oo::define ::AccelerometerSensorUpdateProcessor superclass ::Processor
+} else {
 oo::class create ::AccelerometerSensorUpdateProcessor {
     superclass ::Processor
+}
 }
 
 oo::define ::AccelerometerSensorUpdateProcessor {

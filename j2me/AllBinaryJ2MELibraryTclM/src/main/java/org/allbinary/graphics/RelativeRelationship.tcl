@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::RelativeRelationship]} {
+    oo::define ::RelativeRelationship superclass ::JObject
+} else {
 oo::class create ::RelativeRelationship {
     superclass ::JObject
+}
 }
 
 oo::define ::RelativeRelationship {

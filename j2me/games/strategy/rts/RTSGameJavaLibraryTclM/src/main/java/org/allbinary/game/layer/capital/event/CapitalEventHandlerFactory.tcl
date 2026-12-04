@@ -11,48 +11,63 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital.event
 
-package org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $capitalEventHandlerArray = [(undef) x (10)];
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CapitalEventHandlerFactory]} {
+    oo::define ::CapitalEventHandlerFactory superclass ::JObject
+} else {
+oo::class create ::CapitalEventHandlerFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::CapitalEventHandlerFactory {
+    method initFields_CapitalEventHandlerFactory {} {
+        return
+    }
 
-{ # Java static initializer
-        for (my $index = scalar(@{$org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray}) - 1; $index >= 0; $index--) {
-            $org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray->[$index] = 'org::allbinary::game::layer::capital::event::CapitalEventHandler'->new();
+    constructor {} {
+        next
+        my initFields_CapitalEventHandlerFactory
+    }
+    
+    # Java initializer
+    method staticInitializer {} {
+        for {set index [jint [expr {[[::CapitalEventHandlerFactory::staticGet_capitalEventHandlerArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            [::CapitalEventHandlerFactory::staticGet_capitalEventHandlerArray] set $index [::CapitalEventHandler new]
         }
+    }
+    
+    
 }
 
-
-sub getInstance {
-    my ($class, $groupInterface) = @_;
-        my $groupId = int($groupInterface->getGroupId());
-        return $org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray->[$groupId];
-}
-
-
-sub removeAll {
-    my ($class) = @_;
-        for (my $index = scalar(@{$org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray}) - 1; $index >= 0; $index--) {
-            $org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory::capitalEventHandlerArray->[$index]->removeAllListeners();
+namespace eval ::CapitalEventHandlerFactory {
+    variable capitalEventHandlerArrayValue {}
+    variable capitalEventHandlerArraySet 0
+    proc staticGet_capitalEventHandlerArray {} {
+        variable capitalEventHandlerArrayValue
+        variable capitalEventHandlerArraySet
+        if {!$capitalEventHandlerArraySet} {
+            set capitalEventHandlerArraySet 1
+            set capitalEventHandlerArrayValue [jarray 10 {}]
         }
+        return $capitalEventHandlerArrayValue
+    }
+    proc staticSet_capitalEventHandlerArray {value} {
+        variable capitalEventHandlerArrayValue
+        variable capitalEventHandlerArraySet
+        set capitalEventHandlerArraySet 1
+        set capitalEventHandlerArrayValue $value
+    }
+    proc getInstance {groupInterface} {
+        set groupId [jint [$groupInterface getGroupId]]
+        return [[::CapitalEventHandlerFactory::staticGet_capitalEventHandlerArray] get $groupId]
+    }
+    proc removeAll {} {
+        for {set index [jint [expr {[[::CapitalEventHandlerFactory::staticGet_capitalEventHandlerArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            [[::CapitalEventHandlerFactory::staticGet_capitalEventHandlerArray] get $index] removeAllListeners
+        }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::capital::event::CapitalEventHandler ();
-
-1;
 

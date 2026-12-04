@@ -11,46 +11,57 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-package org::allbinary::media::graphics::geography::pathfinding::GeographicPathFinderBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $NULL_GEOGRAPHIC_PATH_FINDER_BASE, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::pathfinding::GeographicPathFinderBase'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::GeographicPathFinderBase]} {
+    oo::define ::GeographicPathFinderBase superclass ::JObject
+} else {
+oo::class create ::GeographicPathFinderBase {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::GeographicPathFinderBase {
+    method initFields_GeographicPathFinderBase {} {
+        my jset commonStrings {}
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_GeographicPathFinderBase
+    }
+    
+
+    method searchTotalPath {startPathFindingNodeList endPathFindingNodeList totalPaths} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method searchTotalPathN {startPathFindingNodeList endPathFindingNodeList totalPaths multipassState} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-# throws Exception
-sub searchTotalPath {
-    my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $totalPaths) = @_;
-        die ("RuntimeException");
+namespace eval ::GeographicPathFinderBase {
+    variable NULL_GEOGRAPHIC_PATH_FINDER_BASEValue {}
+    variable NULL_GEOGRAPHIC_PATH_FINDER_BASESet 0
+    proc staticGet_NULL_GEOGRAPHIC_PATH_FINDER_BASE {} {
+        variable NULL_GEOGRAPHIC_PATH_FINDER_BASEValue
+        variable NULL_GEOGRAPHIC_PATH_FINDER_BASESet
+        if {!$NULL_GEOGRAPHIC_PATH_FINDER_BASESet} {
+            set NULL_GEOGRAPHIC_PATH_FINDER_BASESet 1
+            set NULL_GEOGRAPHIC_PATH_FINDER_BASEValue [::GeographicPathFinderBase new]
+        }
+        return $NULL_GEOGRAPHIC_PATH_FINDER_BASEValue
+    }
+    proc staticSet_NULL_GEOGRAPHIC_PATH_FINDER_BASE {value} {
+        variable NULL_GEOGRAPHIC_PATH_FINDER_BASEValue
+        variable NULL_GEOGRAPHIC_PATH_FINDER_BASESet
+        set NULL_GEOGRAPHIC_PATH_FINDER_BASESet 1
+        set NULL_GEOGRAPHIC_PATH_FINDER_BASEValue $value
+    }
 }
 
-
-# throws Exception
-sub searchTotalPathN {
-    my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $totalPaths, $multipassState) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

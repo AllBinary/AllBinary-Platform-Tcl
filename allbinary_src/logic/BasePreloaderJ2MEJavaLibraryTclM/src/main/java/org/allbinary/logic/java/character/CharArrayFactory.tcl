@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.character
 
+if {[info object isa class ::CharArrayFactory]} {
+    oo::define ::CharArrayFactory superclass ::JObject
+} else {
 oo::class create ::CharArrayFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::CharArrayFactory {

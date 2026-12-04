@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
 
+if {[info object isa class ::DiveAndDirectionalTrackingAIFactory]} {
+    oo::define ::DiveAndDirectionalTrackingAIFactory superclass ::JObject
+} else {
 oo::class create ::DiveAndDirectionalTrackingAIFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::DiveAndDirectionalTrackingAIFactory {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HighScoresHelperBase}
 
+if {[info object isa class ::HighScoresHelper2]} {
+    oo::define ::HighScoresHelper2 superclass ::HighScoresHelperBase
+} else {
 oo::class create ::HighScoresHelper2 {
     superclass ::HighScoresHelperBase
+}
 }
 
 oo::define ::HighScoresHelper2 {

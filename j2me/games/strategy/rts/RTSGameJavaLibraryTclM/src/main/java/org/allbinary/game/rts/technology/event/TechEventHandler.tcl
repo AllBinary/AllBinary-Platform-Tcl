@@ -10,42 +10,57 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.rts.technology.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
-package org::allbinary::game::rts::technology::event::TechEventHandler;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::handler::BasicEventHandler';
-
-tie our $eventHandler, 'java::lang::LazyStatic', sub { 'org::allbinary::game::rts::technology::event::TechEventHandler'->new() };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::TechEventHandler]} {
+    oo::define ::TechEventHandler superclass ::BasicEventHandler
+} else {
+oo::class create ::TechEventHandler {
+    superclass ::BasicEventHandler
+}
 }
 
+oo::define ::TechEventHandler {
+    method initFields_TechEventHandler {} {
+        return
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::rts::technology::event::TechEventHandler::eventHandler;
+    constructor {} {
+        next
+        my initFields_TechEventHandler
+    }
+    
+    
+
+    method process {eventObject eventListenerInterface} {
+        set techEventListenerInterface ($eventListenerInterface)
+        $techEventListenerInterface onTechEvent $eventObject
+    }
 }
 
-
-# throws Exception
-sub process {
-    my ($self, $eventObject, $eventListenerInterface) = @_;
-        my $techEventListenerInterface = ($eventListenerInterface);
-        $techEventListenerInterface->onTechEvent($eventObject);
+namespace eval ::TechEventHandler {
+    variable eventHandlerValue {}
+    variable eventHandlerSet 0
+    proc staticGet_eventHandler {} {
+        variable eventHandlerValue
+        variable eventHandlerSet
+        if {!$eventHandlerSet} {
+            set eventHandlerSet 1
+            set eventHandlerValue [::TechEventHandler new]
+        }
+        return $eventHandlerValue
+    }
+    proc staticSet_eventHandler {value} {
+        variable eventHandlerValue
+        variable eventHandlerSet
+        set eventHandlerSet 1
+        set eventHandlerValue $value
+    }
+    proc getInstance {} {
+        return [::TechEventHandler::staticGet_eventHandler]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
-use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-
-1;
 

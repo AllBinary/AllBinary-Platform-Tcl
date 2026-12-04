@@ -11,54 +11,49 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.item
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ABCustomImageItem}
 
-package org::allbinary::game::layer::item::LayerInterfaceFactoryImageItem;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::form::item::ABCustomImageItem';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{animationArray} = undef;
-    $self->{layerInterfaceFactoryInterface} = undef;
+if {[info object isa class ::LayerInterfaceFactoryImageItem]} {
+    oo::define ::LayerInterfaceFactoryImageItem superclass ::ABCustomImageItem
+} else {
+oo::class create ::LayerInterfaceFactoryImageItem {
+    superclass ::ABCustomImageItem
+}
 }
 
+oo::define ::LayerInterfaceFactoryImageItem {
+    method initFields_LayerInterfaceFactoryImageItem {} {
+        my jset animationArray {}
+        my jset layerInterfaceFactoryInterface {}
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $label, $img, $layout, $altText, $basicColor, $animationArray, $layerInterfaceFactoryInterface) = @_;
-    my $self = $class->SUPER::new($label, $img, $layout, $altText, $basicColor, 0);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{animationArray} = $animationArray;
-        $self->{layerInterfaceFactoryInterface} = $layerInterfaceFactoryInterface;
-    return $self;
-}
+    constructor {label img layout altText basicColor animationArray layerInterfaceFactoryInterface} {
+        next $label $img $layout $altText $basicColor 0
+        my initFields_LayerInterfaceFactoryImageItem
+        my jset animationArray $animationArray
+        my jset layerInterfaceFactoryInterface $layerInterfaceFactoryInterface
+    }
+    
 
+    method getLayerInterfaceFactoryInterface {} {
+        return [my jget layerInterfaceFactoryInterface]
+    }
+    
 
-sub getLayerInterfaceFactoryInterface {
-    my ($self) = @_;
-        return $self->{layerInterfaceFactoryInterface};
-}
-
-
-sub paintXY {
-    my ($self, $graphics, $x, $y) = @_;
-        $self->SUPER::paintXY($graphics, $x, $y);
-        for (my $index = scalar(@{$self->{animationArray}}); --$index >= 0; ) {
-            $self->{animationArray}->[$index]->paintXY($graphics, $x, $y);
+    method paintXY {graphics x y} {
+        next $graphics $x $y
+        for {set index [[my jget animationArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            [[my jget animationArray] get $index] paintXY $graphics $x $y
         }
+    }
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::form::item::ABCustomImageItem ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::layer::LayerInterfaceFactoryInterface ();
+namespace eval ::LayerInterfaceFactoryImageItem {
+}
 
-1;
 

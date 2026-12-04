@@ -12,10 +12,15 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ThreadPool}
 
 #This is mainly for network communications.
+if {[info object isa class ::PathFindingThreadPool]} {
+    oo::define ::PathFindingThreadPool superclass ::ThreadPool
+} else {
 oo::class create ::PathFindingThreadPool {
     superclass ::ThreadPool
+}
 }
 
 oo::define ::PathFindingThreadPool {

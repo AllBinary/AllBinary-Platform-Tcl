@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.util
 
+if {[info object isa class ::BasicArrayListUtil]} {
+    oo::define ::BasicArrayListUtil superclass ::JObject
+} else {
 oo::class create ::BasicArrayListUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicArrayListUtil {

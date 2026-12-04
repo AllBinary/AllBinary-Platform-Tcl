@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image
 
+if {[info object isa class ::PreResourceImageUtil]} {
+    oo::define ::PreResourceImageUtil superclass ::JObject
+} else {
 oo::class create ::PreResourceImageUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::PreResourceImageUtil {

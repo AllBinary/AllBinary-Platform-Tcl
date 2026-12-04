@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
 
+if {[info object isa class ::PoolTypeFactory]} {
+    oo::define ::PoolTypeFactory superclass ::JObject
+} else {
 oo::class create ::PoolTypeFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::PoolTypeFactory {

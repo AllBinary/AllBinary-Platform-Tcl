@@ -10,49 +10,44 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WaypointLayer}
 
-package org::allbinary::game::layer::waypoint::VisualWaypointLayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::waypoint::WaypointLayer';
-
-
-
-sub new {
-    my ($class, $remoteInfo, $parentLayer, $groupInterface, $rootName, $name, $animationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y) = @_;
-    my $self = $class->SUPER::new($remoteInfo, $parentLayer, $groupInterface, $rootName, $name, $animationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::VisualWaypointLayer]} {
+    oo::define ::VisualWaypointLayer superclass ::WaypointLayer
+} else {
+oo::class create ::VisualWaypointLayer {
+    superclass ::WaypointLayer
+}
 }
 
+oo::define ::VisualWaypointLayer {
+    method initFields_VisualWaypointLayer {} {
+        return
+    }
+    
 
-sub createHudPaintable {
-    my ($self) = @_;
-        my $rtsLayerHudPaintable = 'org::allbinary::game::layer::waypoint::WaypointInfoHudPaintableSingleton'->getInstance();
-        $rtsLayerHudPaintable->setBasicColorP($self->{allBinaryGameLayerManagerP}->getForegroundBasicColor());
-        $rtsLayerHudPaintable->setRtsLayer($self);
-        return $rtsLayerHudPaintable;
+    constructor {remoteInfo parentLayer groupInterface rootName name animationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y} {
+        next $remoteInfo $parentLayer $groupInterface $rootName $name $animationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y
+        my initFields_VisualWaypointLayer
+    }
+    
+
+    method createHudPaintable {} {
+        set rtsLayerHudPaintable [::WaypointInfoHudPaintableSingleton::getInstance]
+        $rtsLayerHudPaintable setBasicColorP [[my jget allBinaryGameLayerManagerP] getForegroundBasicColor]
+        $rtsLayerHudPaintable setRtsLayer [self]
+        return $rtsLayerHudPaintable
+    }
+    
+
+    method getHudPaintable {} {
+        set rtsLayerHudPaintable [::WaypointInfoHudPaintableSingleton::getInstance]
+        return $rtsLayerHudPaintable
+    }
 }
 
-
-sub getHudPaintable {
-    my ($self) = @_;
-        my $rtsLayerHudPaintable = 'org::allbinary::game::layer::waypoint::WaypointInfoHudPaintableSingleton'->getInstance();
-        return $rtsLayerHudPaintable;
+namespace eval ::VisualWaypointLayer {
 }
 
-use java::lang::Object ();
-use org::allbinary::game::layer::SelectionHudPaintable ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::game::layer::waypoint::WaypointLayer ();
-use org::allbinary::game::layer::waypoint::WaypointInfoHudPaintableSingleton ();
-
-1;
 

@@ -10,141 +10,122 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.input.form
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RTSFormInput}
 
-package org::allbinary::game::input::form::UnitRTSFormInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::form::RTSFormInput';
-
-tie our $DECAL_ID, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(23) };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{noMoneyGameNotificationEvent} = undef;
-    $self->{newUnitGameNotificationEvent} = undef;
+if {[info object isa class ::UnitRTSFormInput]} {
+    oo::define ::UnitRTSFormInput superclass ::RTSFormInput
+} else {
+oo::class create ::UnitRTSFormInput {
+    superclass ::RTSFormInput
+}
 }
 
+oo::define ::UnitRTSFormInput {
+    method initFields_UnitRTSFormInput {} {
+        my jset noMoneyGameNotificationEvent {}
+        my jset newUnitGameNotificationEvent {}
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $groupInterface) = @_;
-    my $self = $class->SUPER::new($groupInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
-        my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-        $self->{noMoneyGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{NO_MONEY}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{WHITE}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->{newUnitGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{NEW_UNIT}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{WHITE}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->getHashtable()->put($org::allbinary::game::layer::waypoint::WorkWaypoint::ID, $smallIntegerSingletonFactory->getAt(50));
-    return $self;
-}
+    constructor {groupInterface} {
+        next $groupInterface
+        my initFields_UnitRTSFormInput
+        set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
+        set basicColorFactory [::BasicColorFactory::getInstance]
+        my jset noMoneyGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget NO_MONEY] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget WHITE] [[::BooleanFactory::getInstance] jget FALSE]]
+        my jset newUnitGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget NEW_UNIT] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget WHITE] [[::BooleanFactory::getInstance] jget FALSE]]
+        [my getHashtable] put [::WorkWaypoint::staticGet_ID] [$smallIntegerSingletonFactory getAt 50]
+    }
+    
 
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        next $allBinaryGameLayerManager
+        set geographicMapCompositeInterface $allBinaryGameLayerManager
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        [my jget noMoneyGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+        [my jget newUnitGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+    }
+    
 
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-        $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
-        my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        $self->{noMoneyGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-        $self->{newUnitGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-}
-
-
-# throws Exception
-sub processGameSpecific {
-    my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $itemIndex) = @_;
-        $self->SUPER::process($layerManager);
-        my $associatedRtsLayer2 = $associatedRtsLayer;
-        my $geographicMapCellPositionArea = $associatedRtsLayer2->{geographicMapCellPositionAreaBase};
-        my $geographicMapCellPosition = $geographicMapCellPositionArea->getNextSurroundingGeographicMapCellPosition();
-        $self->getHashtable()->put($org::allbinary::layer::Layer::ID, $associatedRtsLayer);
-        $self->getHashtable()->put($org::allbinary::game::input::form::UnitRTSFormInput::DECAL_ID, ($rtsPlayerLayerInterface)->getDecalBasicColor());
-        if ($self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] == 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
-            $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] = $self->getInstance($layerManager, $item, $geographicMapCellPosition);
+    method processGameSpecific {associatedRtsLayer rtsPlayerLayerInterface layerManager item itemIndex} {
+        next $layerManager
+        set associatedRtsLayer2 $associatedRtsLayer
+        set geographicMapCellPositionArea [$associatedRtsLayer2 jget geographicMapCellPositionAreaBase]
+        set geographicMapCellPosition [$geographicMapCellPositionArea getNextSurroundingGeographicMapCellPosition]
+        [my getHashtable] put [::Layer::staticGet_ID] $associatedRtsLayer
+        [my getHashtable] put [::UnitRTSFormInput::staticGet_DECAL_ID] [($rtsPlayerLayerInterface) getDecalBasicColor]
+        if {[expr {[[my jget newUnconstructedRTSLayerInterfaceArray] get $itemIndex] == [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
+            [my jget newUnconstructedRTSLayerInterfaceArray] set $itemIndex [my getInstance $layerManager $item $geographicMapCellPosition]
         } else {
-            my $cellPoint = $geographicMapCellPosition->getPoint();
-            my $rtsLayer = $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex];
-            $rtsLayer->setPosition($cellPoint->getX(), $cellPoint->getY(), $rtsLayer->getZP());
-            my $geographicMapCompositeInterface = $rtsLayer->{allBinaryGameLayerManagerP};
-            my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-            $rtsLayer->{geographicMapCellPositionAreaBase}->update($geographicMapInterface);
+            set selectedCellPoint [$geographicMapCellPosition getPoint]
+            set positionedLayer [[my jget newUnconstructedRTSLayerInterfaceArray] get $itemIndex]
+            $positionedLayer setPosition [$selectedCellPoint getX] [$selectedCellPoint getY] [$positionedLayer getZP]
+            set geographicMapCompositeInterface [$positionedLayer jget allBinaryGameLayerManagerP]
+            set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+            [$positionedLayer jget geographicMapCellPositionAreaBase] update $geographicMapInterface
         }
-        my $cellPoint = $geographicMapCellPosition->getMidPoint();
-        my $rtsLayer = $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex];
-        $rtsLayer->setPosition($cellPoint->getX() - $rtsLayer->getHalfWidth(), $cellPoint->getY() - $rtsLayer->getHalfHeight(), $rtsLayer->getZP());
-        $self->attemptBuild($associatedRtsLayer2, $rtsPlayerLayerInterface, $layerManager, $rtsLayer, $itemIndex);
-}
+        set cellPoint [$geographicMapCellPosition getMidPoint]
+        set rtsLayer [[my jget newUnconstructedRTSLayerInterfaceArray] get $itemIndex]
+        $rtsLayer setPosition [expr {[$cellPoint getX] - [$rtsLayer getHalfWidth]}] [expr {[$cellPoint getY] - [$rtsLayer getHalfHeight]}] [$rtsLayer getZP]
+        my attemptBuild $associatedRtsLayer2 $rtsPlayerLayerInterface $layerManager $rtsLayer $itemIndex
+    }
+    
 
-
-# throws Exception
-sub attemptBuild {
-    my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $layerInterface, $itemIndex) = @_;
-        my $cost = $layerInterface->getCost();
-        my $capital = $rtsPlayerLayerInterface->getCapital();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("Trying to Build: ");
-        $stringBuffer->append($layerInterface->getName());
-        $stringBuffer->append(" for: \$");
-        $stringBuffer->appendint($cost);
-        $stringBuffer->append(" with ");
-        $stringBuffer->appendint(int($capital->getTotalMoney()));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "attemptBuild");
-        if ($cost <= $capital->getTotalMoney()) {
-            $layerInterface->construct($rtsPlayerLayerInterface);
-            $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
-            $rtsPlayerLayerInterface->add('org::allbinary::media::audio::BuildingSound'->getInstance());
-            $capital->removeMoney($cost);
-            'org::allbinary::game::input::form::AssignWaypointsUtil'->getInstance()->set($layerInterface, $associatedRtsLayer);
-            $layerManager->appendAt($layerInterface, $org::allbinary::game::input::form::PlayersSingletonFactory::total);
-            my $advancedRTSPlayerLayerInterface = $rtsPlayerLayerInterface;
-            my $advancedPlayerOwnedRTSLayers = $advancedRTSPlayerLayerInterface->getAdvancedPlayerOwnedRTSLayers();
-            $advancedPlayerOwnedRTSLayers->addUnit($layerInterface);
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{newUnitGameNotificationEvent});
+    method attemptBuild {associatedRtsLayer rtsPlayerLayerInterface layerManager layerInterface itemIndex} {
+        set cost [$layerInterface getCost]
+        set capital [$rtsPlayerLayerInterface getCapital]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "Trying to Build: "
+        $stringBuffer append [$layerInterface getName]
+        $stringBuffer append " for: \$"
+        $stringBuffer appendint $cost
+        $stringBuffer append " with "
+        $stringBuffer appendint [jint [$capital getTotalMoney]]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "attemptBuild"
+        if {[expr {$cost <= [$capital getTotalMoney]}]} {
+            $layerInterface construct $rtsPlayerLayerInterface
+            [my jget newUnconstructedRTSLayerInterfaceArray] set $itemIndex [::CollidableDestroyableDamageableLayer::getNullInstance]
+            $rtsPlayerLayerInterface add [::BuildingSound::getInstance]
+            $capital removeMoney $cost
+            [::AssignWaypointsUtil::getInstance] set $layerInterface $associatedRtsLayer
+            $layerManager appendAt $layerInterface [::PlayersSingletonFactory::staticGet_total]
+            set advancedRTSPlayerLayerInterface $rtsPlayerLayerInterface
+            set advancedPlayerOwnedRTSLayers [$advancedRTSPlayerLayerInterface getAdvancedPlayerOwnedRTSLayers]
+            $advancedPlayerOwnedRTSLayers addUnit $layerInterface
+            if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                [::GameNotificationEventHandler::getInstance] fireEvent [my jget newUnitGameNotificationEvent]
             }
         } else {
-            $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{noMoneyGameNotificationEvent});
+            $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+            if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                [::GameNotificationEventHandler::getInstance] fireEvent [my jget noMoneyGameNotificationEvent]
             }
         }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::game::layer::AdvancedPlayerOwnedRTSLayers ();
-use org::allbinary::game::layer::AdvancedRTSGameLayer ();
-use org::allbinary::game::layer::AdvancedRTSPlayerLayerInterface ();
-use org::allbinary::game::layer::RTSGameStrings ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::layer::capital::Capital ();
-use org::allbinary::game::layer::unit::UnitLayer ();
-use org::allbinary::game::layer::waypoint::WorkWaypoint ();
-use org::allbinary::media::audio::BuildingSound ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::GeographicMapCellPositionAreaBase ();
-use org::allbinary::game::layer::hud::event::GameNotificationEvent ();
-use org::allbinary::game::layer::hud::event::GameNotificationEventHandler ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::layer::Layer ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::audio::ErrorSound ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::game::input::form::RTSFormInput ();
-use org::allbinary::game::input::form::AssignWaypointsUtil ();
-use org::allbinary::game::input::form::PlayersSingletonFactory ();
+namespace eval ::UnitRTSFormInput {
+    variable DECAL_IDValue {}
+    variable DECAL_IDSet 0
+    proc staticGet_DECAL_ID {} {
+        variable DECAL_IDValue
+        variable DECAL_IDSet
+        if {!$DECAL_IDSet} {
+            set DECAL_IDSet 1
+            set DECAL_IDValue [[::SmallIntegerSingletonFactory::getInstance] getAt 23]
+        }
+        return $DECAL_IDValue
+    }
+    proc staticSet_DECAL_ID {value} {
+        variable DECAL_IDValue
+        variable DECAL_IDSet
+        set DECAL_IDSet 1
+        set DECAL_IDValue $value
+    }
+}
 
-1;
 

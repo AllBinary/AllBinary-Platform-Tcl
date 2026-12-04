@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture
 
+if {[info object isa class ::TrackballMotionGestureFactory]} {
+    oo::define ::TrackballMotionGestureFactory superclass ::JObject
+} else {
 oo::class create ::TrackballMotionGestureFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::TrackballMotionGestureFactory {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.text
 
+if {[info object isa class ::TextInterface]} {
+    oo::define ::TextInterface superclass ::JObject
+} else {
 oo::class create ::TextInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::TextInterface {

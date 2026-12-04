@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.event.handler
 
+if {[info object isa class ::BasicEventHandler]} {
+    oo::define ::BasicEventHandler superclass ::JObject
+} else {
 oo::class create ::BasicEventHandler {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicEventHandler {

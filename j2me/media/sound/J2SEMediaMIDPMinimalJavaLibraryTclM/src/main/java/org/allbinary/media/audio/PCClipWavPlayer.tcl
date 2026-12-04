@@ -11,226 +11,145 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicPlayer}
 
-package org::allbinary::media::audio::PCClipWavPlayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use List::Util ();
-use parent -norequire,'org::allbinary::media::audio::BasicPlayer';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{audioInputStream} = undef;
-    $self->{clip} = undef;
+if {[info object isa class ::PCClipWavPlayer]} {
+    oo::define ::PCClipWavPlayer superclass ::BasicPlayer
+} else {
+oo::class create ::PCClipWavPlayer {
+    superclass ::BasicPlayer
+}
 }
 
+oo::define ::PCClipWavPlayer {
+    method initFields_PCClipWavPlayer {} {
+        my jset logUtil {}
+        my jset audioInputStream {}
+        my jset clip {}
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $inputStream) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $audioInputStream = 'javax::sound::sampled::AudioInputStream'->new('java::io::ByteArrayInputStream'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_BYTE_ARRAY}), $org::allbinary::media::audio::NullAudioFormat::NULL_AUDIO_FORMAT, 0);
-        my $clip = 'org::allbinary::media::audio::NullClip'->new();
+    constructor {inputStream} {
+        next
+        my initFields_PCClipWavPlayer
+        set audioInputStream [::AudioInputStream new [::ByteArrayInputStream new [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY]] [::NullAudioFormat::staticGet_NULL_AUDIO_FORMAT] 0]
+        set clip [::NullClip new]
         try {
-            $audioInputStream = 'javax::sound::sampled::AudioSystem'->getAudioInputStream($inputStream);
-            $clip = $self->create($audioInputStream);
-            if (!defined($clip)) {
-                $self->{logUtil}->put("Clip was null", $self, $self->{commonStrings}->{CONSTRUCTOR}, ("Exception"));
-                die ("RuntimeException");
+            set audioInputStream [::AudioSystem::getAudioInputStream $inputStream]
+            set clip [my create $audioInputStream]
+            if {[expr {$clip eq {}}]} {
+                [my jget logUtil] put "Clip was null" [self] [[my jget commonStrings] jget CONSTRUCTOR] [jexception Exception {}]
+                error [jexception RuntimeException {}]
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
         }
-        $self->{audioInputStream} = $audioInputStream;
-        $self->{clip} = $clip;
-    return $self;
-}
+        my jset audioInputStream $audioInputStream
+        my jset clip $clip
+    }
+    
 
+    method close {} {
+        [::MusicThreadPool::getInstance] runTask [::ARunnable new]
+    }
+    
 
-sub close {
-    my ($self) = @_;
-        'org::allbinary::thread::MusicThreadPool'->getInstance()->runTask(do {
-            package org::allbinary::thread::ARunnable::AnonymousN66744 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
-            
+    method close2 {} {
+        [my jget clip] drain
+        [my jget clip] flush
+        [my jget clip] close
+    }
+    
 
-            sub run {
-                my ($self) = @_;
-                try {
-                    $self->close2();
-                } catch ($e) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-                }
-            }
-            }
-            'org::allbinary::thread::ARunnable::AnonymousN66744'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN66744'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN66744')
-        });
-}
+    method getContentType {} {
+        return [[::StringUtil::getInstance] jget EMPTY_STRING]
+    }
+    
 
+    method start {} {
+        [::MusicThreadPool::getInstance] runTask [::ARunnable new]
+    }
+    
 
-# throws Exception
-sub close2 {
-    my ($self) = @_;
-        $self->{clip}->drain();
-        $self->{clip}->flush();
-        $self->{clip}->close();
-}
+    method start2 {} {
+        [my jget clip] setFramePosition 0
+        [my jget clip] loop [my getLoopCount]
+        [my jget clip] start
+        next
+    }
+    
 
+    method create {audioInputStream} {
+        set clip [::AudioSystem::getClip]
+        $clip addLineListener [self]
+        $clip open $audioInputStream
+        return $clip
+    }
+    
 
-sub getContentType {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-}
+    method stop {} {
+        [::MusicThreadPool::getInstance] runTask [::ARunnable new]
+    }
+    
 
+    method stop2 {} {
+        [my jget clip] stop
+        next
+    }
+    
 
-# throws MediaException
-sub start {
-    my ($self) = @_;
-        'org::allbinary::thread::MusicThreadPool'->getInstance()->runTask(do {
-            package org::allbinary::thread::ARunnable::AnonymousN67156 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
-            
+    method getControl {controlType} {
+        return [::NullControl new]
+    }
+    
 
-            sub run {
-                my ($self) = @_;
-                try {
-                    $self->start2();
-                } catch ($e) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-                }
-            }
-            }
-            'org::allbinary::thread::ARunnable::AnonymousN67156'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN67156'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN67156')
-        });
-}
+    method getControls {} {
+        return [jarray 0 {}]
+    }
+    
 
+    method setVolume {leftVolume rightVolume} {
+        my setVolumeF [expr {([expr {double($leftVolume)}]) / 100.0}]
+    }
+    
 
-# throws Exception
-sub start2 {
-    my ($self) = @_;
-        $self->{clip}->setFramePosition(0);
-        $self->{clip}->loop($self->getLoopCount());
-        $self->{clip}->start();
-        $self->SUPER::start();
-}
+    method getVolume {} {
+        set masterGainFloatControl [[my jget clip] getControl [[::FloatControl::staticGet_Type] jget MASTER_GAIN]]
+        return [expr {double([expr {pow(10.0, [expr {[$masterGainFloatControl getValue] / 20.0}])}])}]
+    }
+    
 
-
-# throws Exception
-sub create {
-    my ($self, $audioInputStream) = @_;
-        my $clip = 'javax::sound::sampled::AudioSystem'->getClip();
-        $clip->addLineListener($self);
-        $clip->open($audioInputStream);
-        return $clip;
-}
-
-
-# throws MediaException
-sub stop {
-    my ($self) = @_;
-        'org::allbinary::thread::MusicThreadPool'->getInstance()->runTask(do {
-            package org::allbinary::thread::ARunnable::AnonymousN67738 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
-            
-
-            sub run {
-                my ($self) = @_;
-                try {
-                    $self->stop2();
-                } catch ($e) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->putOE($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{PROCESS}, $e);
-                }
-            }
-            }
-            'org::allbinary::thread::ARunnable::AnonymousN67738'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN67738'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN67738')
-        });
-}
-
-
-# throws Exception
-sub stop2 {
-    my ($self) = @_;
-        $self->{clip}->stop();
-        $self->SUPER::stop();
-}
-
-
-sub getControl {
-    my ($self, $controlType) = @_;
-        return 'org::allbinary::media::audio::NullControl'->new();
-}
-
-
-sub getControls {
-    my ($self) = @_;
-        return [(undef) x (0)];
-}
-
-
-sub setVolume {
-    my ($self, $leftVolume, $rightVolume) = @_;
-        $self->setVolumeF(($leftVolume) / 100.0);
-}
-
-
-sub getVolume {
-    my ($self) = @_;
-        my $masterGainFloatControl = $self->{clip}->getControl($javax::sound::sampled::FloatControl::Type->{MASTER_GAIN});
-        return ((10) ** ($masterGainFloatControl->getValue() / 20));
-}
-
-
-sub setVolumeF {
-    my ($self, $volume) = @_;
-        if ($volume < 0 || $volume > 1) {
-            die ("Volume: " . $volume);
+    method setVolumeF {volume} {
+        if {[expr {[expr {$volume < 0.0}] || [expr {$volume > 1.0}]}]} {
+            error [jexception IllegalArgumentException [string cat "Volume: " [jstr $volume]]]
         }
-        my $masterGainFloatControl = $self->{clip}->getControl($javax::sound::sampled::FloatControl::Type->{MASTER_GAIN});
-        $masterGainFloatControl->setValue(20 * 'Math'->log10($volume));
-}
+        set masterGainFloatControl [[my jget clip] getControl [[::FloatControl::staticGet_Type] jget MASTER_GAIN]]
+        $masterGainFloatControl setValue [expr {20.0 * [expr {double([expr {log10($volume)}])}]}]
+    }
+    
 
+    method getDuration {} {
+        return [expr {[[my jget clip] getMicrosecondLength] / 1000}]
+    }
+    
 
-sub getDuration {
-    my ($self) = @_;
-        return $self->{clip}->getMicrosecondLength() / 1000;
-}
-
-
-sub update {
-    my ($self, $event) = @_;
-        if ($event->getType()->equals($javax::sound::sampled::LineEvent::Type->{STOP})) {
-            my $size = $self->{listenersList}->size();
-            for (my $index = 0; $index < $size; $index++) {
-                my $listener = $self->{listenersList}->get($size);
-                $listener->playerUpdate($self, $javax::microedition::media::PlayerListener::END_OF_MEDIA, undef);
+    method update {event} {
+        if {[[$event getType] equals [[::LineEvent::staticGet_Type] jget STOP]]} {
+            set size [[my jget listenersList] size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set listener [[my jget listenersList] get $size]
+                $listener playerUpdate [self] [::PlayerListener::staticGet_END_OF_MEDIA] {}
             }
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::thread::ARunnable ();
-# use java::io::ByteArrayInputStream ();
-# use java::io::InputStream ();
-use javax::microedition::media::Control ();
-use javax::microedition::media::MediaException ();
-use javax::microedition::media::PlayerListener ();
-# use javax::sound::sampled::AudioInputStream ();
-# use javax::sound::sampled::AudioSystem ();
-# use javax::sound::sampled::Clip ();
-# use javax::sound::sampled::FloatControl ();
-# use javax::sound::sampled::LineEvent ();
-# use javax::sound::sampled::LineListener ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::thread::MusicThreadPool ();
-use org::allbinary::media::audio::BasicPlayer ();
-use org::allbinary::media::audio::NullAudioFormat ();
-use org::allbinary::media::audio::NullClip ();
-use org::allbinary::media::audio::NullControl ();
+namespace eval ::PCClipWavPlayer {
+}
 
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::DemoPaintableInterface]} {
+    oo::define ::DemoPaintableInterface superclass ::JObject
+} else {
 oo::class create ::DemoPaintableInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::DemoPaintableInterface {

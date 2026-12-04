@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
 
+if {[info object isa class ::GameMidletStateFactory]} {
+    oo::define ::GameMidletStateFactory superclass ::JObject
+} else {
 oo::class create ::GameMidletStateFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::GameMidletStateFactory {

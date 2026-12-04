@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
 
+if {[info object isa class ::J2SEMath]} {
+    oo::define ::J2SEMath superclass ::JObject
+} else {
 oo::class create ::J2SEMath {
     superclass ::JObject
+}
 }
 
 oo::define ::J2SEMath {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy
 
+if {[info object isa class ::DestroyableInterface]} {
+    oo::define ::DestroyableInterface superclass ::JObject
+} else {
 oo::class create ::DestroyableInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::DestroyableInterface {

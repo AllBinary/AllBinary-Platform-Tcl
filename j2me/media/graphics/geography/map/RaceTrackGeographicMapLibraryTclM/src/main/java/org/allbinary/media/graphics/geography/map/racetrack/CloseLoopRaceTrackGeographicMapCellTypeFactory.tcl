@@ -11,36 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RaceTrackGeographicMapCellTypeFactory}
 
-package org::allbinary::media::graphics::geography::map::racetrack::CloseLoopRaceTrackGeographicMapCellTypeFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::racetrack::CloseLoopRaceTrackGeographicMapCellTypeFactory'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::racetrack::CloseLoopRaceTrackGeographicMapCellTypeFactory::instanceC;
+if {[info object isa class ::CloseLoopRaceTrackGeographicMapCellTypeFactory]} {
+    oo::define ::CloseLoopRaceTrackGeographicMapCellTypeFactory superclass ::RaceTrackGeographicMapCellTypeFactory
+} else {
+oo::class create ::CloseLoopRaceTrackGeographicMapCellTypeFactory {
+    superclass ::RaceTrackGeographicMapCellTypeFactory
+}
 }
 
+oo::define ::CloseLoopRaceTrackGeographicMapCellTypeFactory {
+    method initFields_CloseLoopRaceTrackGeographicMapCellTypeFactory {} {
+        return
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        $self->{EMPTY_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::EmptyRaceRaceTrackGeographicMapCellTypeFactory'->getInstance()->{EMPTY_CELL_TYPE};
-        $self->{EASY_CELL_TYPE} = $self->{EMPTY_CELL_TYPE};
-        $self->{FINISH_LINE_ROAD_CELL_TYPE} = $self->{START_LINE_ROAD_CELL_TYPE};
-    return $self;
+    constructor {} {
+        next
+        my initFields_CloseLoopRaceTrackGeographicMapCellTypeFactory
+        my jset EMPTY_CELL_TYPE [[::EmptyRaceRaceTrackGeographicMapCellTypeFactory::getInstance] jget EMPTY_CELL_TYPE]
+        my jset EASY_CELL_TYPE [my jget EMPTY_CELL_TYPE]
+        my jset FINISH_LINE_ROAD_CELL_TYPE [my jget START_LINE_ROAD_CELL_TYPE]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::EmptyRaceRaceTrackGeographicMapCellTypeFactory ();
+namespace eval ::CloseLoopRaceTrackGeographicMapCellTypeFactory {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::CloseLoopRaceTrackGeographicMapCellTypeFactory new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::CloseLoopRaceTrackGeographicMapCellTypeFactory::staticGet_instanceC]
+    }
+}
 
-1;
 

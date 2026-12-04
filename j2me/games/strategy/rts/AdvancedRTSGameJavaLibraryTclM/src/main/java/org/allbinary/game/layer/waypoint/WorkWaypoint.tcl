@@ -11,85 +11,93 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Waypoint}
 
-package org::allbinary::game::layer::waypoint::WorkWaypoint;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::waypoint::Waypoint';
-
-tie our $ID, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(25) };
-
-
-sub new {
-    my ($class, $ownerLayer) = @_;
-    my $self = $class->SUPER::new($ownerLayer, 'org::allbinary::media::audio::WorkSound'->getInstance());
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::WorkWaypoint]} {
+    oo::define ::WorkWaypoint superclass ::Waypoint
+} else {
+oo::class create ::WorkWaypoint {
+    superclass ::Waypoint
+}
 }
 
+oo::define ::WorkWaypoint {
+    method initFields_WorkWaypoint {} {
+        return
+    }
+    
 
-# throws Exception
-sub visit {
-    my ($self, $unitLayer) = @_;
-        if ($unitLayer->getGroupInterface()->[0] != $self->{ownerLayer}->getGroupInterface()->[0]) {
-            return;
+    constructor {ownerLayer} {
+        next $ownerLayer [::WorkSound::getInstance]
+        my initFields_WorkWaypoint
+    }
+    
+
+    method visit {unitLayer} {
+        if {[expr {[[$unitLayer getGroupInterface] get 0] != [[[my jget ownerLayer] getGroupInterface] get 0]}]} {
+            return
         }
-        my $size = $self->getConnectedWaypointList()->size();
-        if ($size > 0) {
-            my $occupyList = $self->{ownerLayer}->getGeographicMapCellPositionArea()->getOccupyingGeographicMapCellPositionList();
-            my $outOfResources = 1;
-            my $geologicalGeographicMapCellPosition = undef;
-            my $geologicalResource = undef;
-            for (my $index = $occupyList->size(); --$index >= 0; ) {
-                $geologicalGeographicMapCellPosition = $occupyList->get($index);
-                $geologicalResource = $geologicalGeographicMapCellPosition->getGeologicalResource();
-                if ($geologicalResource->getTotal() >= 1) {
-                    $outOfResources = 0;
-                    my $maxResourceLoad = int($unitLayer->getMaxResourceLoad());
-                    $geologicalResource->remove($maxResourceLoad);
-                    $unitLayer->setLoad($maxResourceLoad);
+        set size [[my getConnectedWaypointList] size]
+        if {[expr {$size > 0}]} {
+            set occupyList [[[my jget ownerLayer] getGeographicMapCellPositionArea] getOccupyingGeographicMapCellPositionList]
+            set outOfResources true
+            set geologicalGeographicMapCellPosition {}
+            set geologicalResource {}
+            for {set index [$occupyList size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+                set geologicalGeographicMapCellPosition [$occupyList get $index]
+                set geologicalResource [$geologicalGeographicMapCellPosition getGeologicalResource]
+                if {[expr {[$geologicalResource getTotal] >= 1}]} {
+                    set outOfResources false
+                    set maxResourceLoad [jint [$unitLayer getMaxResourceLoad]]
+                    $geologicalResource remove $maxResourceLoad
+                    $unitLayer setLoad $maxResourceLoad
                 }
             }
-            my $waypointInfoHudPaintable = $self->{ownerLayer}->getHudPaintable();
-            if ($self->{ownerLayer} == $waypointInfoHudPaintable->getRtsLayer()) {
-                $waypointInfoHudPaintable->updateSelectionInfo();
+            set waypointInfoHudPaintable [[my jget ownerLayer] getHudPaintable]
+            if {[expr {[my jget ownerLayer] == [$waypointInfoHudPaintable getRtsLayer]}]} {
+                $waypointInfoHudPaintable updateSelectionInfo
             }
-            if (!$outOfResources) {
-                my $unitWaypointBehavior = $unitLayer->getWaypointBehavior();
-                my $rtsLayer = undef;
-                while ($self->getConnectedWaypointList()->size() > 0) {
-                    $rtsLayer = $self->getConnectedWaypointList()->get(0);
-                    if ($rtsLayer->isDestroyed()) {
-                        $self->getConnectedWaypointList()->remove($rtsLayer);
+            if {[expr {!$outOfResources}]} {
+                set unitWaypointBehavior [$unitLayer getWaypointBehavior]
+                set rtsLayer {}
+                while {[expr {[[my getConnectedWaypointList] size] > 0}]} {
+                    set rtsLayer [[my getConnectedWaypointList] get 0]
+                    if {[$rtsLayer isDestroyed]} {
+                        [my getConnectedWaypointList] remove $rtsLayer
                     } else {
-                        $unitWaypointBehavior->insertWaypoint(0, $rtsLayer);
-                        last;
+                        $unitWaypointBehavior insertWaypoint 0 $rtsLayer
+                        break
                     }
                 }
             }
         }
+    }
+    
+
+    method getType {} {
+        return 2
+    }
 }
 
-
-sub getType {
-    my ($self) = @_;
-        return 2;
+namespace eval ::WorkWaypoint {
+    variable IDValue {}
+    variable IDSet 0
+    proc staticGet_ID {} {
+        variable IDValue
+        variable IDSet
+        if {!$IDSet} {
+            set IDSet 1
+            set IDValue [[::SmallIntegerSingletonFactory::getInstance] getAt 25]
+        }
+        return $IDValue
+    }
+    proc staticSet_ID {value} {
+        variable IDValue
+        variable IDSet
+        set IDSet 1
+        set IDValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::geological::resources::GeologicalGeographicMapCellPosition ();
-use org::allbinary::game::layer::geological::resources::GeologicalResource ();
-use org::allbinary::game::layer::unit::UnitLayer ();
-use org::allbinary::game::layer::unit::UnitWaypointBehavior ();
-use org::allbinary::media::audio::WorkSound ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::game::layer::waypoint::Waypoint ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
+if {[info object isa class ::OpenGLFeatureFactory]} {
+    oo::define ::OpenGLFeatureFactory superclass ::JObject
+} else {
 oo::class create ::OpenGLFeatureFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLFeatureFactory {

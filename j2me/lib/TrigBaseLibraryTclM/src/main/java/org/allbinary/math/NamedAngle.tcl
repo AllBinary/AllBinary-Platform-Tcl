@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.math
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Angle}
 
+if {[info object isa class ::NamedAngle]} {
+    oo::define ::NamedAngle superclass ::Angle
+} else {
 oo::class create ::NamedAngle {
     superclass ::Angle
+}
 }
 
 oo::define ::NamedAngle {

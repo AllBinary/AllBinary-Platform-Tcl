@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.terrain
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
+if {[info object isa class ::TerrainEventHandler]} {
+    oo::define ::TerrainEventHandler superclass ::BasicEventHandler
+} else {
 oo::class create ::TerrainEventHandler {
     superclass ::BasicEventHandler
+}
 }
 
 oo::define ::TerrainEventHandler {

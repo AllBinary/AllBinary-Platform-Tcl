@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
+if {[info object isa class ::TimeBaseInterface]} {
+    oo::define ::TimeBaseInterface superclass ::JObject
+} else {
 oo::class create ::TimeBaseInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::TimeBaseInterface {

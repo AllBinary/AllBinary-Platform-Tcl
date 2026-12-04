@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java
 
+if {[info object isa class ::FileExtensionData]} {
+    oo::define ::FileExtensionData superclass ::JObject
+} else {
 oo::class create ::FileExtensionData {
     superclass ::JObject
+}
 }
 
 oo::define ::FileExtensionData {

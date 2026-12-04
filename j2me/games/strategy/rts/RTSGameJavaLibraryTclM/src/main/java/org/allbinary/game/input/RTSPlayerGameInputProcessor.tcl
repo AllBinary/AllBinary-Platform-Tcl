@@ -11,31 +11,33 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameInputProcessor}
 
-package org::allbinary::game::input::RTSPlayerGameInputProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::GameInputProcessor';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{rtsPlayerGameInput} = undef;
+if {[info object isa class ::RTSPlayerGameInputProcessor]} {
+    oo::define ::RTSPlayerGameInputProcessor superclass ::GameInputProcessor
+} else {
+oo::class create ::RTSPlayerGameInputProcessor {
+    superclass ::GameInputProcessor
+}
 }
 
+oo::define ::RTSPlayerGameInputProcessor {
+    method initFields_RTSPlayerGameInputProcessor {} {
+        my jset rtsPlayerGameInput {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $rtsPlayerGameInput) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{rtsPlayerGameInput} = $rtsPlayerGameInput;
-    return $self;
+    constructor {rtsPlayerGameInput} {
+        next
+        my initFields_RTSPlayerGameInputProcessor
+        my jset rtsPlayerGameInput $rtsPlayerGameInput
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::GameInputProcessor ();
+namespace eval ::RTSPlayerGameInputProcessor {
+}
 
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.layer
 
+if {[info object isa class ::LayerManagerLoggingBase]} {
+    oo::define ::LayerManagerLoggingBase superclass ::JObject
+} else {
 oo::class create ::LayerManagerLoggingBase {
     superclass ::JObject
+}
 }
 
 oo::define ::LayerManagerLoggingBase {

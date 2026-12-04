@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseTouchInput}
 
+if {[info object isa class ::BasicNeededTouchButtonsBuilder]} {
+    oo::define ::BasicNeededTouchButtonsBuilder superclass ::BaseTouchInput
+} else {
 oo::class create ::BasicNeededTouchButtonsBuilder {
     superclass ::BaseTouchInput
+}
 }
 
 oo::define ::BasicNeededTouchButtonsBuilder {

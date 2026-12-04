@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.draw
 
+if {[info object isa class ::KeyValueDrawString]} {
+    oo::define ::KeyValueDrawString superclass ::JObject
+} else {
 oo::class create ::KeyValueDrawString {
     superclass ::JObject
+}
 }
 
 oo::define ::KeyValueDrawString {

@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.util
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Stack}
 
+if {[info object isa class ::ABStack]} {
+    oo::define ::ABStack superclass ::Stack
+} else {
 oo::class create ::ABStack {
     superclass ::Stack
+}
 }
 
 oo::define ::ABStack {

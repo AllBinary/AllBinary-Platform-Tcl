@@ -11,55 +11,47 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.geographic.map
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MiniMapLayer}
 
-package org::allbinary::game::layer::geographic::map::ImageMiniMapLayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::geographic::map::MiniMapLayer';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{image} = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
-    $self->{anchor} = $org::allbinary::graphics::Anchor::TOP_LEFT;
+if {[info object isa class ::ImageMiniMapLayer]} {
+    oo::define ::ImageMiniMapLayer superclass ::MiniMapLayer
+} else {
+oo::class create ::ImageMiniMapLayer {
+    superclass ::MiniMapLayer
+}
 }
 
+oo::define ::ImageMiniMapLayer {
+    method initFields_ImageMiniMapLayer {} {
+        my jset image {}
+        my jset anchor 0
+        my jset image [::NullImage::staticGet_NULL_IMAGE]
+        my jset anchor [::Anchor::staticGet_TOP_LEFT]
+        return
+    }
+    
 
-sub new {
-    my ($class, $geographicMapInterface, $viewPosition) = @_;
-    my $self = $class->SUPER::new($geographicMapInterface, $viewPosition);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+    constructor {geographicMapInterface viewPosition} {
+        next $geographicMapInterface $viewPosition
+        my initFields_ImageMiniMapLayer
+    }
+    
+
+    method init {} {
+        set aWidth [[my jget allBinaryTiledLayer] getWidth]
+        set aHeight [[my jget allBinaryTiledLayer] getHeight]
+        my jset image [::PaintableToImageUtil::getImage [my jget allBinaryTiledLayer] $aWidth $aHeight]
+    }
+    
+
+    method paint {graphics} {
+        $graphics drawImage [my jget image] [my jget x] [my jget y] [my jget anchor]
+        my paintDots $graphics
+    }
 }
 
-
-# throws Exception
-sub init {
-    my ($self) = @_;
-        my $aWidth = $self->{allBinaryTiledLayer}->getWidth();
-        my $aHeight = $self->{allBinaryTiledLayer}->getHeight();
-        $self->{image} = 'org::allbinary::image::PaintableToImageUtil'->getImage($self->{allBinaryTiledLayer}, $aWidth, $aHeight);
+namespace eval ::ImageMiniMapLayer {
 }
 
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $graphics->drawImage($self->{image}, $self->{x}, $self->{y}, $self->{anchor});
-        $self->paintDots($graphics);
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::NullImage ();
-use org::allbinary::graphics::Anchor ();
-use org::allbinary::image::PaintableToImageUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::view::ViewPositionBase ();
-use org::allbinary::game::layer::geographic::map::MiniMapLayer ();
-
-1;
 

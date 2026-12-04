@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint.help
 
+if {[info object isa class ::UpdateMyFontProperties]} {
+    oo::define ::UpdateMyFontProperties superclass ::JObject
+} else {
 oo::class create ::UpdateMyFontProperties {
     superclass ::JObject
+}
 }
 
 oo::define ::UpdateMyFontProperties {

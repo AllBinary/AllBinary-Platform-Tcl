@@ -11,135 +11,126 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::NullPathFindingLayer}
 
-package org::allbinary::game::layer::NullRTSLayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::NullPathFindingLayer','org::allbinary::game::layer::RTSPlayerLayerInterface';
-
-tie our $NULL_RTS_LAYER, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::NullRTSLayer'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::NullRTSLayer]} {
+    oo::define ::NullRTSLayer superclass ::NullPathFindingLayer
+} else {
+oo::class create ::NullRTSLayer {
+    superclass ::NullPathFindingLayer
+}
 }
 
+oo::define ::NullRTSLayer {
+    method initFields_NullRTSLayer {} {
+        return
+    }
 
-sub getName {
-    my ($self) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+        my initFields_NullRTSLayer
+    }
+    
+
+    method getName {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method processInput {layerManager} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method initInputProcessors {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getGameNotificationHud {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCurrentScrollSelectionForm {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setCurrentScrollSelectionForm {currentScrollSelectionForm} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getBuildingScrollSelectionForm {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getPlayerGameInput {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method onEvent {eventObject} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method onDestroyed {destroyedEvent} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method processTick {allBinaryLayerManager} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCapital {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getRTSFormInput {} {
+        return [::NullRTSFormInputFactory::getInstance]
+    }
+    
+
+    method add {sound} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getPlayerOwnedRTSLayers {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method implmentsArtificialIntelligenceCompositeInterface {} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-# throws Exception
-sub processInput {
-    my ($self, $layerManager) = @_;
-        die ("RuntimeException");
+namespace eval ::NullRTSLayer {
+    variable NULL_RTS_LAYERValue {}
+    variable NULL_RTS_LAYERSet 0
+    proc staticGet_NULL_RTS_LAYER {} {
+        variable NULL_RTS_LAYERValue
+        variable NULL_RTS_LAYERSet
+        if {!$NULL_RTS_LAYERSet} {
+            set NULL_RTS_LAYERSet 1
+            set NULL_RTS_LAYERValue [::NullRTSLayer new]
+        }
+        return $NULL_RTS_LAYERValue
+    }
+    proc staticSet_NULL_RTS_LAYER {value} {
+        variable NULL_RTS_LAYERValue
+        variable NULL_RTS_LAYERSet
+        set NULL_RTS_LAYERSet 1
+        set NULL_RTS_LAYERValue $value
+    }
 }
 
-
-sub initInputProcessors {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getGameNotificationHud {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getCurrentScrollSelectionForm {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub setCurrentScrollSelectionForm {
-    my ($self, $currentScrollSelectionForm) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getBuildingScrollSelectionForm {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getPlayerGameInput {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub onEvent {
-    my ($self, $eventObject) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub onDestroyed {
-    my ($self, $destroyedEvent) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub processTick {
-    my ($self, $allBinaryLayerManager) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getCapital {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getRTSFormInput {
-    my ($self) = @_;
-        return 'org::allbinary::game::input::form::NullRTSFormInputFactory'->getInstance();
-}
-
-
-sub add {
-    my ($self, $sound) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getPlayerOwnedRTSLayers {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub implmentsArtificialIntelligenceCompositeInterface {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHud ();
-use org::allbinary::game::combat::destroy::event::DestroyedEvent ();
-use org::allbinary::game::input::PlayerGameInput ();
-use org::allbinary::game::input::form::NullRTSFormInputFactory ();
-use org::allbinary::game::input::form::RTSFormInput ();
-use org::allbinary::game::layer::capital::Capital ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::media::audio::Sound ();
-use org::allbinary::game::layer::NullPathFindingLayer ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-
-1;
 

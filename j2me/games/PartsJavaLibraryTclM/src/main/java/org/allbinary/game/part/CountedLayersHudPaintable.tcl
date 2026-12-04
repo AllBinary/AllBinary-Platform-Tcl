@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.part
 
+if {[info object isa class ::CountedLayersHudPaintable]} {
+    oo::define ::CountedLayersHudPaintable superclass ::JObject
+} else {
 oo::class create ::CountedLayersHudPaintable {
     superclass ::JObject
+}
 }
 
 oo::define ::CountedLayersHudPaintable {

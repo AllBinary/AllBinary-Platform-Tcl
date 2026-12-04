@@ -1,8 +1,13 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RotationAnimation}
 
+if {[info object isa class ::NullRotationAnimation]} {
+    oo::define ::NullRotationAnimation superclass ::RotationAnimation
+} else {
 oo::class create ::NullRotationAnimation {
     superclass ::RotationAnimation
+}
 }
 
 oo::define ::NullRotationAnimation {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::V}
 
+if {[info object isa class ::CellPosition]} {
+    oo::define ::CellPosition superclass ::V
+} else {
 oo::class create ::CellPosition {
     superclass ::V
+}
 }
 
 oo::define ::CellPosition {

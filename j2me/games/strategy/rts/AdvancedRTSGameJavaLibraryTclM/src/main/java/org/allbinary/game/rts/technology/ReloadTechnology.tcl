@@ -11,110 +11,99 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.rts.technology
 
-package org::allbinary::game::rts::technology::ReloadTechnology;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::game::layer::RTSInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{level} = 0;
-    $self->{maxLevel} = undef;
+if {[info object isa class ::ReloadTechnology]} {
+    oo::define ::ReloadTechnology superclass ::JObject
+} else {
+oo::class create ::ReloadTechnology {
+    superclass ::JObject
+}
 }
 
+oo::define ::ReloadTechnology {
+    method initFields_ReloadTechnology {} {
+        my jset level 0
+        my jset maxLevel 0
+        my jset level 0
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $maxLevel) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{maxLevel} = $maxLevel;
-    return $self;
-}
+    constructor {maxLevel} {
+        next
+        my initFields_ReloadTechnology
+        my jset maxLevel $maxLevel
+    }
+    
 
+    method isCompleted {} {
+        return false
+    }
+    
 
-sub isCompleted {
-    my ($self) = @_;
-        return 0;
-}
+    method getPercentComplete {} {
+        return 0
+    }
+    
 
+    method getLevel {} {
+        return [my jget level]
+    }
+    
 
-sub getPercentComplete {
-    my ($self) = @_;
-        return 0;
-}
+    method getMaxLevel {} {
+        return [my jget maxLevel]
+    }
+    
 
+    method getCost {} {
+        return 0
+    }
+    
 
-sub getLevel {
-    my ($self) = @_;
-        return $self->{level};
-}
+    method downgrade {} {
+    }
+    
 
+    method getDowngradeCost {} {
+        return 0
+    }
+    
 
-sub getMaxLevel {
-    my ($self) = @_;
-        return $self->{maxLevel};
-}
+    method isDowngradeable {} {
+        return false
+    }
+    
 
+    method getUpgradeCost {} {
+        return [jint [expr {([jint [expr {[my getLevel] * [my getLevel]}]]) * 1000}]]
+    }
+    
 
-sub getCost {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub downgrade {
-    my ($self) = @_;
-}
-
-
-sub getDowngradeCost {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub isDowngradeable {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub getUpgradeCost {
-    my ($self) = @_;
-        return ($self->getLevel() * $self->getLevel()) * 1000;
-}
-
-
-sub isUpgradeable {
-    my ($self) = @_;
-        if ($self->getLevel() < $self->getMaxLevel()) {
-            return 1;
+    method isUpgradeable {} {
+        if {[expr {[my getLevel] < [my getMaxLevel]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
+    
+
+    method upgrade {} {
+        my jpostinc level 1
+        set unitTechnologySingletonFactory [::UnitTechnologySingletonFactory::getInstance]
+        $unitTechnologySingletonFactory setReload [expr {[$unitTechnologySingletonFactory getReload] + ([jint [expr {[my getLevel] * 10}]])}]
+    }
+    
+
+    method isSelfUpgradeable {} {
+        return false
+    }
 }
 
-
-sub upgrade {
-    my ($self) = @_;
-        $self->{level}++;
-        my $unitTechnologySingletonFactory = 'org::allbinary::game::rts::technology::UnitTechnologySingletonFactory'->getInstance();
-        $unitTechnologySingletonFactory->setReload($unitTechnologySingletonFactory->getReload() + ($self->getLevel() * 10));
+namespace eval ::ReloadTechnology {
 }
 
-
-sub isSelfUpgradeable {
-    my ($self) = @_;
-        return 0;
-}
-
-use java::lang::Object ();
-use org::allbinary::game::layer::RTSInterface ();
-use org::allbinary::game::rts::technology::UnitTechnologySingletonFactory ();
-
-1;
 

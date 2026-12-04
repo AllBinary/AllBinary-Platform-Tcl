@@ -14,8 +14,12 @@
 # package org.allbinary.logic.system.security.licensing
 
 # This is the information sent to the license server
+if {[info object isa class ::ClientInformation]} {
+    oo::define ::ClientInformation superclass ::JObject
+} else {
 oo::class create ::ClientInformation {
     superclass ::JObject
+}
 }
 
 oo::define ::ClientInformation {

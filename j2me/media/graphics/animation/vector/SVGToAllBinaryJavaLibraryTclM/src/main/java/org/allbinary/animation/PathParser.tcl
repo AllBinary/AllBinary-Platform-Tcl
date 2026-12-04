@@ -1,164 +1,159 @@
 # Generated Code Do Not Modify
+# package org.allbinary.animation
 
-package org::allbinary::animation::PathParser;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PathParser]} {
+    oo::define ::PathParser superclass ::JObject
+} else {
+oo::class create ::PathParser {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathParser {
+    method initFields_PathParser {} {
+        return
+    }
 
-sub tokenize {
-    my ($class, $d) = @_;
-        my $tokens = 'org::allbinary::util::BasicArrayListD'->new();
-        my $sb = "";
-        for (my $i = 0; $i < length($d); $i++) {
-            my $c = substr($d, $i, 1);
-            if ($c eq " " || $c eq "," || $c eq "\t" || $c eq "\n" || $c eq "\r") {
-                if ($sb->length() > 0) {
-                    $tokens->add($sb->toString());
-                    $sb->setLength(0);
+    constructor {} {
+        next
+        my initFields_PathParser
+    }
+    
+    
+    
+}
+
+namespace eval ::PathParser {
+    proc tokenize {d} {
+        set tokens [::BasicArrayListD new]
+        set sb [::StringBuffer new]
+        for {set i 0} {[expr {$i < [string length $d]}]} {jpostincr i 1} {
+            set c [scan [string index $d $i] %c]
+            if {[expr {[expr {[expr {[expr {[expr {$c == [scan " " %c]}] || [expr {$c == [scan "," %c]}]}] || [expr {$c == [scan "\t" %c]}]}] || [expr {$c == [scan "\n" %c]}]}] || [expr {$c == [scan "\r" %c]}]}]} {
+                if {[expr {[$sb length] > 0}]} {
+                    $tokens add [$sb toString]
+                    $sb setLength 0
                 }
-            } elsif ($c eq "M" || $c eq "m" || $c eq "L" || $c eq "l" || $c eq "V" || $c eq "v" || $c eq "C" || $c eq "c" || $c eq "Z" || $c eq "z") {
-                if ($sb->length() > 0) {
-                    $tokens->add($sb->toString());
-                    $sb->setLength(0);
+            } elseif {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {$c == [scan "M" %c]}] || [expr {$c == [scan "m" %c]}]}] || [expr {$c == [scan "L" %c]}]}] || [expr {$c == [scan "l" %c]}]}] || [expr {$c == [scan "V" %c]}]}] || [expr {$c == [scan "v" %c]}]}] || [expr {$c == [scan "C" %c]}]}] || [expr {$c == [scan "c" %c]}]}] || [expr {$c == [scan "Z" %c]}]}] || [expr {$c == [scan "z" %c]}]}]} {
+                if {[expr {[$sb length] > 0}]} {
+                    $tokens add [$sb toString]
+                    $sb setLength 0
                 }
-                $tokens->add(("" . ($c)));
+                $tokens add [jchar $c]
             } else {
-                $sb->append($c);
+                $sb append $c
             }
         }
-        if ($sb->length() > 0) {
-            $tokens->add($sb->toString());
+        if {[expr {[$sb length] > 0}]} {
+            $tokens add [$sb toString]
         }
-        my $res = [(undef) x ($tokens->size())];
-        $tokens->toArrayType($res);
-        return $res;
-}
-
-
-sub parsePath {
-    my ($class, $d, $outX, $outY, $maxPoints) = @_;
-        my $tokens = __PACKAGE__->tokenize($d);
-        my $count = [0];
-        my $fixedPoint = 'org::allbinary::animation::FixedPoint'->getInstance();
-        my $curX = 0;
-        my $curY = 0;
-        my $startX = 0;
-        my $startY = 0;
-        my $idx = 0;
-        while ($idx < scalar(@{$tokens})) {
-            my $tok = $tokens->[$idx++];
-            my $cmd = substr($tok, 0, 1);
-            if ($cmd eq "M" || $cmd eq "m") {
-                my $x = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                if ($cmd eq "m") {
-                    $x += $curX;
-                    $y += $curY;
+        set res [jarray [$tokens size] {}]
+        $tokens toArrayType $res
+        return $res
+    }
+    proc parsePath {d outX outY maxPoints} {
+        set tokens [::PathParser::tokenize $d]
+        set count [jarrayfrom [list 0]]
+        set fixedPoint [::FixedPoint::getInstance]
+        set curX 0
+        set curY 0
+        set startX 0
+        set startY 0
+        set idx 0
+        while {[expr {$idx < [$tokens length]}]} {
+            set tok [$tokens get [jpostincr idx 1]]
+            set cmd [scan [string index $tok 0] %c]
+            if {[expr {[expr {$cmd == [scan "M" %c]}] || [expr {$cmd == [scan "m" %c]}]}]} {
+                set x [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                set y [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                if {[expr {$cmd == [scan "m" %c]}]} {
+                    set x [jint [expr {$x + $curX}]]
+                    set y [jint [expr {$y + $curY}]]
                 }
-                $curX = $x;
-                $curY = $y;
-                $startX = $x;
-                $startY = $y;
-                $outX->[$count->[0]] = $curX;
-                $outY->[$count->[0]] = $curY;
-                $count->[0]++;
-            } elsif ($cmd eq "L" || $cmd eq "l") {
-                my $x = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                if ($cmd eq "l") {
-                    $x += $curX;
-                    $y += $curY;
+                set curX $x
+                set curY $y
+                set startX $x
+                set startY $y
+                $outX set [$count get 0] $curX
+                $outY set [$count get 0] $curY
+                $count postinc 0 1
+            } elseif {[expr {[expr {$cmd == [scan "L" %c]}] || [expr {$cmd == [scan "l" %c]}]}]} {
+                set x [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                set y [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                if {[expr {$cmd == [scan "l" %c]}]} {
+                    set x [jint [expr {$x + $curX}]]
+                    set y [jint [expr {$y + $curY}]]
                 }
-                $curX = $x;
-                $curY = $y;
-                $outX->[$count->[0]] = $curX;
-                $outY->[$count->[0]] = $curY;
-                $count->[0]++;
-            } elsif ($cmd eq "V" || $cmd eq "v") {
-                my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                if ($cmd eq "v") {
-                    $y += $curY;
+                set curX $x
+                set curY $y
+                $outX set [$count get 0] $curX
+                $outY set [$count get 0] $curY
+                $count postinc 0 1
+            } elseif {[expr {[expr {$cmd == [scan "V" %c]}] || [expr {$cmd == [scan "v" %c]}]}]} {
+                set y [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                if {[expr {$cmd == [scan "v" %c]}]} {
+                    set y [jint [expr {$y + $curY}]]
                 }
-                $curY = $y;
-                $outX->[$count->[0]] = $curX;
-                $outY->[$count->[0]] = $curY;
-                $count->[0]++;
-            } elsif ($cmd eq "C" || $cmd eq "c") {
-                my $x1 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $y1 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $x2 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $y2 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $x3 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                my $y3 = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                if ($cmd eq "c") {
-                    $x1 += $curX;
-                    $y1 += $curY;
-                    $x2 += $curX;
-                    $y2 += $curY;
-                    $x3 += $curX;
-                    $y3 += $curY;
+                set curY $y
+                $outX set [$count get 0] $curX
+                $outY set [$count get 0] $curY
+                $count postinc 0 1
+            } elseif {[expr {[expr {$cmd == [scan "C" %c]}] || [expr {$cmd == [scan "c" %c]}]}]} {
+                set x1 [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                set y1 [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                set x2 [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                set y2 [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                set x3 [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                set y3 [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                if {[expr {$cmd == [scan "c" %c]}]} {
+                    set x1 [jint [expr {$x1 + $curX}]]
+                    set y1 [jint [expr {$y1 + $curY}]]
+                    set x2 [jint [expr {$x2 + $curX}]]
+                    set y2 [jint [expr {$y2 + $curY}]]
+                    set x3 [jint [expr {$x3 + $curX}]]
+                    set y3 [jint [expr {$y3 + $curY}]]
                 }
-                'org::allbinary::animation::PGUtil'->getInstance()->flattenCubicBezier($curX, $curY, $x1, $y1, $x2, $y2, $x3, $y3, $outX, $outY, $count, $maxPoints);
-                $curX = $x3;
-                $curY = $y3;
-            } elsif ($cmd eq "Z" || $cmd eq "z") {
-                $curX = $startX;
-                $curY = $startY;
-                $outX->[$count->[0]] = $curX;
-                $outY->[$count->[0]] = $curY;
-                $count->[0]++;
+                [::PGUtil::getInstance] flattenCubicBezier $curX $curY $x1 $y1 $x2 $y2 $x3 $y3 $outX $outY $count $maxPoints
+                set curX $x3
+                set curY $y3
+            } elseif {[expr {[expr {$cmd == [scan "Z" %c]}] || [expr {$cmd == [scan "z" %c]}]}]} {
+                set curX $startX
+                set curY $startY
+                $outX set [$count get 0] $curX
+                $outY set [$count get 0] $curY
+                $count postinc 0 1
             }
-            while ($idx < scalar(@{$tokens}) && !__PACKAGE__->isCommand($tokens->[$idx])) {
-                if ($cmd eq "M" || $cmd eq "m" || $cmd eq "L" || $cmd eq "l") {
-                    my $x = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                    my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                    if ($cmd eq "m" || $cmd eq "l") {
-                        $x += $curX;
-                        $y += $curY;
+            while {[expr {[expr {$idx < [$tokens length]}] && [expr {![::PathParser::isCommand [$tokens get $idx]]}]}]} {
+                if {[expr {[expr {[expr {[expr {$cmd == [scan "M" %c]}] || [expr {$cmd == [scan "m" %c]}]}] || [expr {$cmd == [scan "L" %c]}]}] || [expr {$cmd == [scan "l" %c]}]}]} {
+                    set x [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                    set y [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                    if {[expr {[expr {$cmd == [scan "m" %c]}] || [expr {$cmd == [scan "l" %c]}]}]} {
+                        set x [jint [expr {$x + $curX}]]
+                        set y [jint [expr {$y + $curY}]]
                     }
-                    $curX = $x;
-                    $curY = $y;
-                    $outX->[$count->[0]] = $curX;
-                    $outY->[$count->[0]] = $curY;
-                    $count->[0]++;
-                } elsif ($cmd eq "V" || $cmd eq "v") {
-                    my $y = $fixedPoint->toFixed(($tokens->[$idx++] + 0));
-                    if ($cmd eq "v") {
-                        $y += $curY;
+                    set curX $x
+                    set curY $y
+                    $outX set [$count get 0] $curX
+                    $outY set [$count get 0] $curY
+                    $count postinc 0 1
+                } elseif {[expr {[expr {$cmd == [scan "V" %c]}] || [expr {$cmd == [scan "v" %c]}]}]} {
+                    set y [$fixedPoint toFixed [string trim [$tokens get [jpostincr idx 1]]]]
+                    if {[expr {$cmd == [scan "v" %c]}]} {
+                        set y [jint [expr {$y + $curY}]]
                     }
-                    $curY = $y;
-                    $outX->[$count->[0]] = $curX;
-                    $outY->[$count->[0]] = $curY;
-                    $count->[0]++;
+                    set curY $y
+                    $outX set [$count get 0] $curX
+                    $outY set [$count get 0] $curY
+                    $count postinc 0 1
                 }
             }
         }
-        return $count->[0];
+        return [$count get 0]
+    }
+    proc isCommand {tok} {
+        set c [scan [string index $tok 0] %c]
+        return [expr {[string first $c "MmLlVvCcZz"] >= 0}]
+    }
 }
 
-
-sub isCommand {
-    my ($class, $tok) = @_;
-        my $c = substr($tok, 0, 1);
-        return index("MmLlVvCcZz", $c) >= 0;
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::animation::FixedPoint ();
-use org::allbinary::animation::PGUtil ();
-
-1;
 

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameAdStateBase}
 
+if {[info object isa class ::GameAdState]} {
+    oo::define ::GameAdState superclass ::GameAdStateBase
+} else {
 oo::class create ::GameAdState {
     superclass ::GameAdStateBase
+}
 }
 
 oo::define ::GameAdState {

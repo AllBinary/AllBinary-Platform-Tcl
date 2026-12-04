@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CollidableNeverCollideBehavior}
 
+if {[info object isa class ::CollidableAlwaysPickupNeverCollideBehavior]} {
+    oo::define ::CollidableAlwaysPickupNeverCollideBehavior superclass ::CollidableNeverCollideBehavior
+} else {
 oo::class create ::CollidableAlwaysPickupNeverCollideBehavior {
     superclass ::CollidableNeverCollideBehavior
+}
 }
 
 oo::define ::CollidableAlwaysPickupNeverCollideBehavior {

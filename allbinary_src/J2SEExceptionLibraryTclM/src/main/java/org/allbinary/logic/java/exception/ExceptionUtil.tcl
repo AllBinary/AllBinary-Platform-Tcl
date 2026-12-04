@@ -14,8 +14,12 @@
 # package org.allbinary.logic.java.exception
 
 #ActualPlatform
+if {[info object isa class ::ExceptionUtil]} {
+    oo::define ::ExceptionUtil superclass ::JObject
+} else {
 oo::class create ::ExceptionUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ExceptionUtil {

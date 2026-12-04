@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
+if {[info object isa class ::MovedMotionGesturesHandler]} {
+    oo::define ::MovedMotionGesturesHandler superclass ::BasicEventHandler
+} else {
 oo::class create ::MovedMotionGesturesHandler {
     superclass ::BasicEventHandler
+}
 }
 
 oo::define ::MovedMotionGesturesHandler {

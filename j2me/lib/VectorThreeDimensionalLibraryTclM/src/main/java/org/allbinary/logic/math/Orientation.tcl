@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
 
+if {[info object isa class ::Orientation]} {
+    oo::define ::Orientation superclass ::JObject
+} else {
 oo::class create ::Orientation {
     superclass ::JObject
+}
 }
 
 oo::define ::Orientation {

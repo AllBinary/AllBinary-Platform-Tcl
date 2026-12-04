@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.sequence
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ArrayAI}
 
+if {[info object isa class ::SequenceAI]} {
+    oo::define ::SequenceAI superclass ::ArrayAI
+} else {
 oo::class create ::SequenceAI {
     superclass ::ArrayAI
+}
 }
 
 oo::define ::SequenceAI {

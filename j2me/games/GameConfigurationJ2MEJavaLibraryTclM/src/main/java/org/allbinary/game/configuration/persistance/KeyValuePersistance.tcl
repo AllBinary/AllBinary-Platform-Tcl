@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.persistance
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicPersitance}
 
+if {[info object isa class ::KeyValuePersistance]} {
+    oo::define ::KeyValuePersistance superclass ::BasicPersitance
+} else {
 oo::class create ::KeyValuePersistance {
     superclass ::BasicPersitance
+}
 }
 
 oo::define ::KeyValuePersistance {

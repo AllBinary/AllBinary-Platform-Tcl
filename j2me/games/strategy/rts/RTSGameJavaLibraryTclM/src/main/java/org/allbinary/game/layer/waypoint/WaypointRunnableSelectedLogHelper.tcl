@@ -11,54 +11,64 @@
 # Created By: Travis Berthelot 
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WaypointRunnableLogHelper}
 
-package org::allbinary::game::layer::waypoint::WaypointRunnableSelectedLogHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::waypoint::WaypointRunnableSelectedLogHelper'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::WaypointRunnableSelectedLogHelper]} {
+    oo::define ::WaypointRunnableSelectedLogHelper superclass ::WaypointRunnableLogHelper
+} else {
+oo::class create ::WaypointRunnableSelectedLogHelper {
+    superclass ::WaypointRunnableLogHelper
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
+oo::define ::WaypointRunnableSelectedLogHelper {
+    method initFields_WaypointRunnableSelectedLogHelper {} {
+        my jset logUtil {}
+        my jset commonStrings {}
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_WaypointRunnableSelectedLogHelper
+    }
+    
+    
+
+    method start {pathFindingLayerInterface} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append [[my jget commonStrings] jget START_RUNNABLE]] toString] [self] [[my jget commonStrings] jget RUN]
+    }
+    
+
+    method end {pathFindingLayerInterface} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append [[my jget commonStrings] jget END_RUNNABLE]] toString] [self] [[my jget commonStrings] jget RUN]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::waypoint::WaypointRunnableSelectedLogHelper::instanceC;
+namespace eval ::WaypointRunnableSelectedLogHelper {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::WaypointRunnableSelectedLogHelper new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::WaypointRunnableSelectedLogHelper::staticGet_instanceC]
+    }
 }
 
-
-sub start {
-    my ($self, $pathFindingLayerInterface) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($pathFindingLayerInterface->getName())->append($self->{commonStrings}->{START_RUNNABLE})->toString(), $self, $self->{commonStrings}->{RUN});
-}
-
-
-sub end {
-    my ($self, $pathFindingLayerInterface) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($pathFindingLayerInterface->getName())->append($self->{commonStrings}->{END_RUNNABLE})->toString(), $self, $self->{commonStrings}->{RUN});
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper ();
-
-1;
 

@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.util
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HashSet}
 
+if {[info object isa class ::ABHashSet]} {
+    oo::define ::ABHashSet superclass ::HashSet
+} else {
 oo::class create ::ABHashSet {
     superclass ::HashSet
+}
 }
 
 oo::define ::ABHashSet {

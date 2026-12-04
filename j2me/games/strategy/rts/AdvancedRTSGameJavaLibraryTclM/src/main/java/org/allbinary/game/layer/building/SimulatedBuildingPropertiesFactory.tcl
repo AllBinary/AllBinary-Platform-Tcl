@@ -11,71 +11,77 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.building
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BuildingPropertiesFactory}
 
-package org::allbinary::game::layer::building::SimulatedBuildingPropertiesFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::building::BuildingPropertiesFactory';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::building::SimulatedBuildingPropertiesFactory'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::SimulatedBuildingPropertiesFactory]} {
+    oo::define ::SimulatedBuildingPropertiesFactory superclass ::BuildingPropertiesFactory
+} else {
+oo::class create ::SimulatedBuildingPropertiesFactory {
+    superclass ::BuildingPropertiesFactory
+}
 }
 
+oo::define ::SimulatedBuildingPropertiesFactory {
+    method initFields_SimulatedBuildingPropertiesFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::building::SimulatedBuildingPropertiesFactory::instanceC;
+    constructor {} {
+        next
+        my initFields_SimulatedBuildingPropertiesFactory
+    }
+    
+    
+
+    method getEfficiencyPerLevel {buildingLayer} {
+        return 0
+    }
+    
+
+    method getDamageFloaters {buildingLayer} {
+        set damageFloaters [::DamageFloaters::getInstance]
+        my jset damageFloatersPaintableInterface $damageFloaters
+        return $damageFloaters
+    }
+    
+
+    method getHealthBar {buildingLayer} {
+        return [::NullPaintable::getInstance]
+    }
+    
+
+    method getHashtable {} {
+        return [[::StdUtil::getInstance] jget NULL_TABLE]
+    }
+    
+
+    method getTrackingEvent {buildingLayer} {
+        return [::TrackingEvent new [::TrackingEventHandler::getInstance]]
+    }
 }
 
-
-sub getEfficiencyPerLevel {
-    my ($self, $buildingLayer) = @_;
-        return 0;
+namespace eval ::SimulatedBuildingPropertiesFactory {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::SimulatedBuildingPropertiesFactory new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::SimulatedBuildingPropertiesFactory::staticGet_instanceC]
+    }
 }
 
-
-sub getDamageFloaters {
-    my ($self, $buildingLayer) = @_;
-        my $damageFloaters = 'org::allbinary::game::combat::damage::DamageFloaters'->getInstance();
-        $self->{damageFloatersPaintableInterface} = $damageFloaters;
-        return $damageFloaters;
-}
-
-
-# throws Exception
-sub getHealthBar {
-    my ($self, $buildingLayer) = @_;
-        return 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
-}
-
-
-sub getHashtable {
-    my ($self) = @_;
-        return 'org::allbinary::logic::StdUtil'->getInstance()->{NULL_TABLE};
-}
-
-
-sub getTrackingEvent {
-    my ($self, $buildingLayer) = @_;
-        return 'org::allbinary::game::tracking::TrackingEvent'->new('org::allbinary::game::tracking::TrackingEventHandler'->getInstance());
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::combat::damage::DamageFloaters ();
-use org::allbinary::game::tracking::TrackingEvent ();
-use org::allbinary::game::tracking::TrackingEventHandler ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::layer::building::BuildingPropertiesFactory ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.terrain
 
+if {[info object isa class ::TerrainEventCircularStaticPool]} {
+    oo::define ::TerrainEventCircularStaticPool superclass ::JObject
+} else {
 oo::class create ::TerrainEventCircularStaticPool {
     superclass ::JObject
+}
 }
 
 oo::define ::TerrainEventCircularStaticPool {

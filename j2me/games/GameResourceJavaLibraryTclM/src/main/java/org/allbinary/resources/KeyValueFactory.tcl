@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.resources
 
+if {[info object isa class ::KeyValueFactory]} {
+    oo::define ::KeyValueFactory superclass ::JObject
+} else {
 oo::class create ::KeyValueFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::KeyValueFactory {

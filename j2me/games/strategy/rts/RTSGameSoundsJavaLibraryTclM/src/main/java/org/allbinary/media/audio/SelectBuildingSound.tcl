@@ -10,34 +10,51 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CompositeSound}
 
-package org::allbinary::media::audio::SelectBuildingSound;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::audio::CompositeSound';
-
-tie our $soundInterface, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio::SelectBuildingSound'->new() };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new("resource:/wav/select_building.wav");
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::SelectBuildingSound]} {
+    oo::define ::SelectBuildingSound superclass ::CompositeSound
+} else {
+oo::class create ::SelectBuildingSound {
+    superclass ::CompositeSound
+}
 }
 
+oo::define ::SelectBuildingSound {
+    method initFields_SelectBuildingSound {} {
+        return
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::audio::SelectBuildingSound::soundInterface;
+    constructor {} {
+        next "resource:/wav/select_building.wav"
+        my initFields_SelectBuildingSound
+    }
+    
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::media::audio::CompositeSound ();
-use org::allbinary::media::audio::Sound ();
+namespace eval ::SelectBuildingSound {
+    variable soundInterfaceValue {}
+    variable soundInterfaceSet 0
+    proc staticGet_soundInterface {} {
+        variable soundInterfaceValue
+        variable soundInterfaceSet
+        if {!$soundInterfaceSet} {
+            set soundInterfaceSet 1
+            set soundInterfaceValue [::SelectBuildingSound new]
+        }
+        return $soundInterfaceValue
+    }
+    proc staticSet_soundInterface {value} {
+        variable soundInterfaceValue
+        variable soundInterfaceSet
+        set soundInterfaceSet 1
+        set soundInterfaceValue $value
+    }
+    proc getInstance {} {
+        return [::SelectBuildingSound::staticGet_soundInterface]
+    }
+}
 
-1;
 

@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.device
 
+if {[info object isa class ::OpenGLESGraphics]} {
+    oo::define ::OpenGLESGraphics superclass ::JObject
+} else {
 oo::class create ::OpenGLESGraphics {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLESGraphics {

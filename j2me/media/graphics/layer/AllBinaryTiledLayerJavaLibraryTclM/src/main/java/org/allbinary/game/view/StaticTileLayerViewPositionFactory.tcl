@@ -11,32 +11,33 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.view
 
-package org::allbinary::game::view::StaticTileLayerViewPositionFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::view::ViewPositionFactoryInterface';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::StaticTileLayerViewPositionFactory]} {
+    oo::define ::StaticTileLayerViewPositionFactory superclass ::JObject
+} else {
+oo::class create ::StaticTileLayerViewPositionFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::StaticTileLayerViewPositionFactory {
+    method initFields_StaticTileLayerViewPositionFactory {} {
+        return
+    }
 
-# throws Exception
-sub getInstance {
-    my ($self) = @_;
-        return 'org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition'->new();
+    constructor {} {
+        next
+        my initFields_StaticTileLayerViewPositionFactory
+    }
+    
+
+    method getInstance {} {
+        return [::StaticTileLayerIntoPositionViewPosition new]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::view::ViewPositionBase ();
-use org::allbinary::view::ViewPositionFactoryInterface ();
-use org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition ();
+namespace eval ::StaticTileLayerViewPositionFactory {
+}
 
-1;
 

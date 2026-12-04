@@ -11,21 +11,28 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-# Java interface
-package org::allbinary::game::layer::DriverCompositeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getDriver {
-    my ($self) = @_;
-    die "abstract method getDriver";
+if {[info object isa class ::DriverCompositeInterface]} {
+    oo::define ::DriverCompositeInterface superclass ::JObject
+} else {
+oo::class create ::DriverCompositeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::DriverCompositeInterface {
+    method initFields_DriverCompositeInterface {} {
+        return
+    }
+    
 
-1;
+    method getDriver {} {
+        error [jexception AbstractMethodError getDriver]
+    }
+}
+
+namespace eval ::DriverCompositeInterface {
+}
+
 

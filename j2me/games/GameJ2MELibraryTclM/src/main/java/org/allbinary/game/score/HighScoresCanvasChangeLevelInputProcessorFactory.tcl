@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
 
+if {[info object isa class ::HighScoresCanvasChangeLevelInputProcessorFactory]} {
+    oo::define ::HighScoresCanvasChangeLevelInputProcessorFactory superclass ::JObject
+} else {
 oo::class create ::HighScoresCanvasChangeLevelInputProcessorFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::HighScoresCanvasChangeLevelInputProcessorFactory {

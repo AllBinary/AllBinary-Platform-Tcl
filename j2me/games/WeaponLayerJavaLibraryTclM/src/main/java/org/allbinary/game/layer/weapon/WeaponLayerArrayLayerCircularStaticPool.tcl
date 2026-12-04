@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.weapon
 
+if {[info object isa class ::WeaponLayerArrayLayerCircularStaticPool]} {
+    oo::define ::WeaponLayerArrayLayerCircularStaticPool superclass ::JObject
+} else {
 oo::class create ::WeaponLayerArrayLayerCircularStaticPool {
     superclass ::JObject
+}
 }
 
 oo::define ::WeaponLayerArrayLayerCircularStaticPool {
@@ -26,9 +30,9 @@ oo::define ::WeaponLayerArrayLayerCircularStaticPool {
         my jset THREE_WEAPONLAYER_ARRAY {}
         my jset MAX 5
         my jset circularIndexUtil [::CircularIndexUtil::createInstance [my jget MAX]]
-        my jset WEAPONLAYER_ARRAY {}
-        my jset TWO_WEAPONLAYER_ARRAY {}
-        my jset THREE_WEAPONLAYER_ARRAY {}
+        my jset WEAPONLAYER_ARRAY [jarray [jint [expr {[my jget MAX] * 2}]] {}]
+        my jset TWO_WEAPONLAYER_ARRAY [jarray [my jget MAX] {}]
+        my jset THREE_WEAPONLAYER_ARRAY [jarray [my jget MAX] {}]
         return
     }
 
@@ -40,17 +44,14 @@ oo::define ::WeaponLayerArrayLayerCircularStaticPool {
     
 
     method init {} {
-        set WEAPONLAYER_ARRAY [jarray [jint [expr {[my jget MAX] * 2}]] {}]
-        set TWO_WEAPONLAYER_ARRAY [jarray [my jget MAX] {}]
-        set THREE_WEAPONLAYER_ARRAY [jarray [my jget MAX] {}]
         for {set index 0} {[expr {$index < [my jget MAX]}]} {jpostincr index 1} {
-            $WEAPONLAYER_ARRAY set $index [jarray 1 {}]
-            $TWO_WEAPONLAYER_ARRAY set $index [jarray 2 {}]
-            $THREE_WEAPONLAYER_ARRAY set $index [jarray 3 {}]
+            [my jget WEAPONLAYER_ARRAY] set $index [jarray 1 {}]
+            [my jget TWO_WEAPONLAYER_ARRAY] set $index [jarray 2 {}]
+            [my jget THREE_WEAPONLAYER_ARRAY] set $index [jarray 3 {}]
         }
-        my jset WEAPONLAYER_ARRAY $WEAPONLAYER_ARRAY
-        my jset TWO_WEAPONLAYER_ARRAY $TWO_WEAPONLAYER_ARRAY
-        my jset THREE_WEAPONLAYER_ARRAY $THREE_WEAPONLAYER_ARRAY
+        my jset WEAPONLAYER_ARRAY [my jget WEAPONLAYER_ARRAY]
+        my jset TWO_WEAPONLAYER_ARRAY [my jget TWO_WEAPONLAYER_ARRAY]
+        my jset THREE_WEAPONLAYER_ARRAY [my jget THREE_WEAPONLAYER_ARRAY]
     }
     
 

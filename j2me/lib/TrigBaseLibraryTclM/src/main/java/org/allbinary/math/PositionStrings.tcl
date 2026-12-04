@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.math
 
+if {[info object isa class ::PositionStrings]} {
+    oo::define ::PositionStrings superclass ::JObject
+} else {
 oo::class create ::PositionStrings {
     superclass ::JObject
+}
 }
 
 oo::define ::PositionStrings {

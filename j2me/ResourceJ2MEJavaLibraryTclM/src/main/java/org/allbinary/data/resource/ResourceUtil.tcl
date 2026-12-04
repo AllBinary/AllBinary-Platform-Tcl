@@ -14,8 +14,12 @@
 # package org.allbinary.data.resource
 
 #J2ME
+if {[info object isa class ::ResourceUtil]} {
+    oo::define ::ResourceUtil superclass ::JObject
+} else {
 oo::class create ::ResourceUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ResourceUtil {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::Anchor]} {
+    oo::define ::Anchor superclass ::JObject
+} else {
 oo::class create ::Anchor {
     superclass ::JObject
+}
 }
 
 oo::define ::Anchor {

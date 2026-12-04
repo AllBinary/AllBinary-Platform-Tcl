@@ -2,8 +2,12 @@
 # package java.lang
 
 #J2SE to J2ME compatibility
+if {[info object isa class ::Deprecated]} {
+    oo::define ::Deprecated superclass ::JObject
+} else {
 oo::class create ::Deprecated {
     superclass ::JObject
+}
 }
 
 oo::define ::Deprecated {

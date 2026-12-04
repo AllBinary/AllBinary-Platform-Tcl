@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MotionRecognizer}
 
+if {[info object isa class ::GestureOnlyMotionRecognizer]} {
+    oo::define ::GestureOnlyMotionRecognizer superclass ::MotionRecognizer
+} else {
 oo::class create ::GestureOnlyMotionRecognizer {
     superclass ::MotionRecognizer
+}
 }
 
 oo::define ::GestureOnlyMotionRecognizer {

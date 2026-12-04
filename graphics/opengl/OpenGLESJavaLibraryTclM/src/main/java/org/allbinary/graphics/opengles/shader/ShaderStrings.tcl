@@ -11,39 +11,57 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles.shader
 
-package org::allbinary::graphics::opengles::shader::ShaderStrings;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::opengles::shader::ShaderStrings'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{NO_PROGRAM_HANDLE} = "No program handle";
-    $self->{UNIFORM_BLOCK_HANDLE} = "Uniform Block Handle: ";
-    $self->{UNIFORM_HANDLE} = "Uniform Handle: ";
-    $self->{UNIFORM_ATTRIBUTE_HANDLE} = "Uniform Attribute Handle: ";
+if {[info object isa class ::ShaderStrings]} {
+    oo::define ::ShaderStrings superclass ::JObject
+} else {
+oo::class create ::ShaderStrings {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::ShaderStrings {
+    method initFields_ShaderStrings {} {
+        my jset NO_PROGRAM_HANDLE {}
+        my jset UNIFORM_BLOCK_HANDLE {}
+        my jset UNIFORM_HANDLE {}
+        my jset UNIFORM_ATTRIBUTE_HANDLE {}
+        my jset NO_PROGRAM_HANDLE "No program handle"
+        my jset UNIFORM_BLOCK_HANDLE "Uniform Block Handle: "
+        my jset UNIFORM_HANDLE "Uniform Handle: "
+        my jset UNIFORM_ATTRIBUTE_HANDLE "Uniform Attribute Handle: "
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_ShaderStrings
+    }
+    
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::opengles::shader::ShaderStrings::instance;
+namespace eval ::ShaderStrings {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ShaderStrings new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ShaderStrings::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

@@ -11,40 +11,38 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::PlayerOwnedRTSLayers;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{rtsLayerList} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::PlayerOwnedRTSLayers]} {
+    oo::define ::PlayerOwnedRTSLayers superclass ::JObject
+} else {
+oo::class create ::PlayerOwnedRTSLayers {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::PlayerOwnedRTSLayers {
+    method initFields_PlayerOwnedRTSLayers {} {
+        my jset rtsLayerList {}
+        my jset rtsLayerList [::BasicArrayListD new]
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_PlayerOwnedRTSLayers
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "All: "
+        $stringBuffer appendint [[my jget rtsLayerList] size]
+        return [$stringBuffer toString]
+    }
 }
 
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("All: ");
-        $stringBuffer->appendint($self->{rtsLayerList}->size());
-        return $stringBuffer->toString();
+namespace eval ::PlayerOwnedRTSLayers {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-
-1;
 

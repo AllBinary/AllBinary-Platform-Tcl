@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.part.weapon
 
+if {[info object isa class ::SalvoInterface]} {
+    oo::define ::SalvoInterface superclass ::JObject
+} else {
 oo::class create ::SalvoInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::SalvoInterface {

@@ -11,33 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub geographicMapCellTypeArray {
-    my ($self) = @_;
-    die "abstract method geographicMapCellTypeArray";
+if {[info object isa class ::GeographicMapCompositeInterface]} {
+    oo::define ::GeographicMapCompositeInterface superclass ::JObject
+} else {
+oo::class create ::GeographicMapCompositeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeographicMapCompositeInterface {
+    method initFields_GeographicMapCompositeInterface {} {
+        return
+    }
+    
 
-sub getGeographicMapInterface {
-    my ($self) = @_;
-    die "abstract method getGeographicMapInterface";
+    method geographicMapCellTypeArray {} {
+        error [jexception AbstractMethodError geographicMapCellTypeArray]
+    }
+    
+
+    method getGeographicMapInterface {} {
+        error [jexception AbstractMethodError getGeographicMapInterface]
+    }
+    
+
+    method setGeographicMapInterface {geographicMapInterface} {
+        error [jexception AbstractMethodError setGeographicMapInterface]
+    }
 }
 
-
-sub setGeographicMapInterface {
-    my ($self, $geographicMapInterface) = @_;
-    die "abstract method setGeographicMapInterface";
+namespace eval ::GeographicMapCompositeInterface {
 }
 
-
-1;
 

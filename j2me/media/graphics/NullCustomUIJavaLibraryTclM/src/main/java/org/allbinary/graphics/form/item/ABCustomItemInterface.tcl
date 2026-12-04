@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
 
+if {[info object isa class ::ABCustomItemInterface]} {
+    oo::define ::ABCustomItemInterface superclass ::JObject
+} else {
 oo::class create ::ABCustomItemInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ABCustomItemInterface {

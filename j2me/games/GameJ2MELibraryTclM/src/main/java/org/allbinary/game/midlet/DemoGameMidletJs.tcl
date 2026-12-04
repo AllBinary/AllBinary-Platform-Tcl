@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
 
+if {[info object isa class ::DemoGameMidletJs]} {
+    oo::define ::DemoGameMidletJs superclass ::JObject
+} else {
 oo::class create ::DemoGameMidletJs {
     superclass ::JObject
+}
 }
 
 oo::define ::DemoGameMidletJs {

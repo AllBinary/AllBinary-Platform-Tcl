@@ -11,252 +11,215 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::NullPathFindingLayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::game::layer::PathFindingLayerInterface';
-
-tie our $NULL_PATH_FINDING_LAYER, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::NullPathFindingLayer'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullPathFindingLayer]} {
+    oo::define ::NullPathFindingLayer superclass ::JObject
+} else {
+oo::class create ::NullPathFindingLayer {
+    superclass ::JObject
+}
 }
 
+oo::define ::NullPathFindingLayer {
+    method initFields_NullPathFindingLayer {} {
+        return
+    }
 
-sub getName {
-    my ($self) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+        my initFields_NullPathFindingLayer
+    }
+    
+
+    method getName {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getEndGeographicMapCellPositionList {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method shouldHandleStartSameAsEnd {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getGeographicMapCellPositionArea {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getHudPaintable {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method handleCost {ownerLayer} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getParentLayer {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getRTSLayer2LogHelper {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setTarget {targetGameLayer} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method init {geographicMapCellHistory geographicMapCellPositionBasicArrayList} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getMoveOutOfBuildAreaPath {geographicMapCellPosition} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setClosestGeographicMapCellHistory {pathsList} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method teleportTo {geographicMapCellPosition} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setLoad {resource} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getSurroundingGeographicMapCellPositionList {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isSelected {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method shouldAddWaypointFromBuilding {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isShowMoreCaptionStates {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method trackTo {reason} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method trackToDXY {dx dy} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method buildingChase {allbinaryLayer cellPosition} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getTrackingEvent {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method allStop {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isWaypointListEmptyOrOnlyTargets {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCurrentGeographicMapCellPosition {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getTopLeftGeographicMapCellPosition {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCaptionAnimationHelper {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getWaypointBehavior {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getWaypointLogHelper {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getWaypoint2LogHelper {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getWaypointRunnableLogHelper {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getGroupInterface {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isDestroyed {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getSourceId {} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-# throws Exception
-sub getEndGeographicMapCellPositionList {
-    my ($self) = @_;
-        die ("RuntimeException");
+namespace eval ::NullPathFindingLayer {
+    variable NULL_PATH_FINDING_LAYERValue {}
+    variable NULL_PATH_FINDING_LAYERSet 0
+    proc staticGet_NULL_PATH_FINDING_LAYER {} {
+        variable NULL_PATH_FINDING_LAYERValue
+        variable NULL_PATH_FINDING_LAYERSet
+        if {!$NULL_PATH_FINDING_LAYERSet} {
+            set NULL_PATH_FINDING_LAYERSet 1
+            set NULL_PATH_FINDING_LAYERValue [::NullPathFindingLayer new]
+        }
+        return $NULL_PATH_FINDING_LAYERValue
+    }
+    proc staticSet_NULL_PATH_FINDING_LAYER {value} {
+        variable NULL_PATH_FINDING_LAYERValue
+        variable NULL_PATH_FINDING_LAYERSet
+        set NULL_PATH_FINDING_LAYERSet 1
+        set NULL_PATH_FINDING_LAYERValue $value
+    }
 }
 
-
-sub shouldHandleStartSameAsEnd {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getGeographicMapCellPositionArea {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getHudPaintable {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub handleCost {
-    my ($self, $ownerLayer) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getParentLayer {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getRTSLayer2LogHelper {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub setTarget {
-    my ($self, $targetGameLayer) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub init {
-    my ($self, $geographicMapCellHistory, $geographicMapCellPositionBasicArrayList) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getMoveOutOfBuildAreaPath {
-    my ($self, $geographicMapCellPosition) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub setClosestGeographicMapCellHistory {
-    my ($self, $pathsList) = @_;
-        die ("RuntimeException");
-}
-
-
-sub teleportTo {
-    my ($self, $geographicMapCellPosition) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub setLoad {
-    my ($self, $resource) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getSurroundingGeographicMapCellPositionList {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isSelected {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub shouldAddWaypointFromBuilding {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isShowMoreCaptionStates {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub trackTo {
-    my ($self, $reason) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub trackToDXY {
-    my ($self, $dx, $dy) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub buildingChase {
-    my ($self, $allbinaryLayer, $cellPosition) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getTrackingEvent {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub allStop {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isWaypointListEmptyOrOnlyTargets {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getCurrentGeographicMapCellPosition {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getTopLeftGeographicMapCellPosition {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getCaptionAnimationHelper {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getWaypointBehavior {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getWaypointLogHelper {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getWaypoint2LogHelper {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getWaypointRunnableLogHelper {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getGroupInterface {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub isDestroyed {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getSourceId {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::animation::caption::CaptionAnimationHelperBase ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::waypoint::Waypoint2LogHelper ();
-use org::allbinary::game::layer::waypoint::WaypointLogHelper ();
-use org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper ();
-use org::allbinary::game::tracking::TrackingEvent ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-
-1;
 

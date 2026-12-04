@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.time
 
+if {[info object isa class ::LicenseStupidTimerFactory]} {
+    oo::define ::LicenseStupidTimerFactory superclass ::JObject
+} else {
 oo::class create ::LicenseStupidTimerFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::LicenseStupidTimerFactory {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system
 
+if {[info object isa class ::SoftwareInformation]} {
+    oo::define ::SoftwareInformation superclass ::JObject
+} else {
 oo::class create ::SoftwareInformation {
     superclass ::JObject
+}
 }
 
 oo::define ::SoftwareInformation {

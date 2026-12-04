@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
 
+if {[info object isa class ::NumberOnOwnGroupSequenceAIFactory]} {
+    oo::define ::NumberOnOwnGroupSequenceAIFactory superclass ::JObject
+} else {
 oo::class create ::NumberOnOwnGroupSequenceAIFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::NumberOnOwnGroupSequenceAIFactory {

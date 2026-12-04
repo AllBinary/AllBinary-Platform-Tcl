@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
 
+if {[info object isa class ::CommonDataFileStrings]} {
+    oo::define ::CommonDataFileStrings superclass ::JObject
+} else {
 oo::class create ::CommonDataFileStrings {
     superclass ::JObject
+}
 }
 
 oo::define ::CommonDataFileStrings {

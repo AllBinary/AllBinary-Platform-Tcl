@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
 
+if {[info object isa class ::OrientationToGameKeyEvent]} {
+    oo::define ::OrientationToGameKeyEvent superclass ::JObject
+} else {
 oo::class create ::OrientationToGameKeyEvent {
     superclass ::JObject
+}
 }
 
 oo::define ::OrientationToGameKeyEvent {

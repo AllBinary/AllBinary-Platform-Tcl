@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HighScoreCommandsBaseFactory}
 
+if {[info object isa class ::HighScoreCommandsFactory]} {
+    oo::define ::HighScoreCommandsFactory superclass ::HighScoreCommandsBaseFactory
+} else {
 oo::class create ::HighScoreCommandsFactory {
     superclass ::HighScoreCommandsBaseFactory
+}
 }
 
 oo::define ::HighScoreCommandsFactory {

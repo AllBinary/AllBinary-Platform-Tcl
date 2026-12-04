@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
 
+if {[info object isa class ::BaseBasicArrayListCache]} {
+    oo::define ::BaseBasicArrayListCache superclass ::JObject
+} else {
 oo::class create ::BaseBasicArrayListCache {
     superclass ::JObject
+}
 }
 
 oo::define ::BaseBasicArrayListCache {

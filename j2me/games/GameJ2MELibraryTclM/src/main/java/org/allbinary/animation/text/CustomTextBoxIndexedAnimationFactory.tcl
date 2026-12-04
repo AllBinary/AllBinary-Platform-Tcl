@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.text
 
+if {[info object isa class ::CustomTextBoxIndexedAnimationFactory]} {
+    oo::define ::CustomTextBoxIndexedAnimationFactory superclass ::JObject
+} else {
 oo::class create ::CustomTextBoxIndexedAnimationFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::CustomTextBoxIndexedAnimationFactory {

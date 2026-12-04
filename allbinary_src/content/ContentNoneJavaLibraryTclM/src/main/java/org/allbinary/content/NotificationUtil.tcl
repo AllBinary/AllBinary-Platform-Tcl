@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.content
 
+if {[info object isa class ::NotificationUtil]} {
+    oo::define ::NotificationUtil superclass ::JObject
+} else {
 oo::class create ::NotificationUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::NotificationUtil {

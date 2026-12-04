@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
 
+if {[info object isa class ::CustomGameMenuUtil]} {
+    oo::define ::CustomGameMenuUtil superclass ::JObject
+} else {
 oo::class create ::CustomGameMenuUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::CustomGameMenuUtil {

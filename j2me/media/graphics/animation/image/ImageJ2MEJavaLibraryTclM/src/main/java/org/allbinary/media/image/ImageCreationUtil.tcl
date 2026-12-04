@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
+if {[info object isa class ::ImageCreationUtil]} {
+    oo::define ::ImageCreationUtil superclass ::JObject
+} else {
 oo::class create ::ImageCreationUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageCreationUtil {

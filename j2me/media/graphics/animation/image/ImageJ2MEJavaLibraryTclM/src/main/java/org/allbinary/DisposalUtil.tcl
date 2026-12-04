@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary
 
+if {[info object isa class ::DisposalUtil]} {
+    oo::define ::DisposalUtil superclass ::JObject
+} else {
 oo::class create ::DisposalUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::DisposalUtil {

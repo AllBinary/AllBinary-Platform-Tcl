@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
+if {[info object isa class ::OpenGLFeatureUtil]} {
+    oo::define ::OpenGLFeatureUtil superclass ::JObject
+} else {
 oo::class create ::OpenGLFeatureUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLFeatureUtil {

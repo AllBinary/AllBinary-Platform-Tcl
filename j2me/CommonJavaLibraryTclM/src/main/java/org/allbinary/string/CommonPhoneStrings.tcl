@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.string
 
+if {[info object isa class ::CommonPhoneStrings]} {
+    oo::define ::CommonPhoneStrings superclass ::JObject
+} else {
 oo::class create ::CommonPhoneStrings {
     superclass ::JObject
+}
 }
 
 oo::define ::CommonPhoneStrings {

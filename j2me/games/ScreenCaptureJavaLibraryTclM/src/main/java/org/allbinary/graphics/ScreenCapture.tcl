@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::ScreenCapture]} {
+    oo::define ::ScreenCapture superclass ::JObject
+} else {
 oo::class create ::ScreenCapture {
     superclass ::JObject
+}
 }
 
 oo::define ::ScreenCapture {

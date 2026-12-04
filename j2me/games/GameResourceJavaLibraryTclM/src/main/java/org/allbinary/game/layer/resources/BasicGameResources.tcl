@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.resources
 
+if {[info object isa class ::BasicGameResources]} {
+    oo::define ::BasicGameResources superclass ::JObject
+} else {
 oo::class create ::BasicGameResources {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicGameResources {

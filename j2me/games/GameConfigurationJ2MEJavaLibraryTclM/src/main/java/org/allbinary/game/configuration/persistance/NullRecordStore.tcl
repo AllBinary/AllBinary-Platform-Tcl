@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.persistance
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RecordStore}
 
+if {[info object isa class ::NullRecordStore]} {
+    oo::define ::NullRecordStore superclass ::RecordStore
+} else {
 oo::class create ::NullRecordStore {
     superclass ::RecordStore
+}
 }
 
 oo::define ::NullRecordStore {

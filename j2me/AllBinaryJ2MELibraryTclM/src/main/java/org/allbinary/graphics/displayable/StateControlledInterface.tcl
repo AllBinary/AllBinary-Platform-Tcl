@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable
 
+if {[info object isa class ::StateControlledInterface]} {
+    oo::define ::StateControlledInterface superclass ::JObject
+} else {
 oo::class create ::StateControlledInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::StateControlledInterface {

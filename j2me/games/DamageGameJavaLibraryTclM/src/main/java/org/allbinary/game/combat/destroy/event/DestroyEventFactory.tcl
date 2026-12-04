@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy.event
 
+if {[info object isa class ::DestroyEventFactory]} {
+    oo::define ::DestroyEventFactory superclass ::JObject
+} else {
 oo::class create ::DestroyEventFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::DestroyEventFactory {

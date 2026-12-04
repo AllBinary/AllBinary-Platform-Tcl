@@ -11,97 +11,72 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input.form
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RTSFormInput}
 
-package org::allbinary::game::input::form::TechRTSFormInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::form::RTSFormInput';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{EVENT} = 'org::allbinary::logic::util::event::AllBinaryEventObject'->new($self);
-    $self->{noMoneyGameNotificationEvent} = undef;
+if {[info object isa class ::TechRTSFormInput]} {
+    oo::define ::TechRTSFormInput superclass ::RTSFormInput
+} else {
+oo::class create ::TechRTSFormInput {
+    superclass ::RTSFormInput
+}
 }
 
+oo::define ::TechRTSFormInput {
+    method initFields_TechRTSFormInput {} {
+        my jset EVENT {}
+        my jset noMoneyGameNotificationEvent {}
+        my jset EVENT [::AllBinaryEventObject new [self]]
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $groupInterface) = @_;
-    my $self = $class->SUPER::new($groupInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-        $self->{noMoneyGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{NO_MONEY}, 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(2), $basicColorFactory->{WHITE}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-    return $self;
-}
+    constructor {groupInterface} {
+        next $groupInterface
+        my initFields_TechRTSFormInput
+        set basicColorFactory [::BasicColorFactory::getInstance]
+        my jset noMoneyGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget NO_MONEY] [[::SmallIntegerSingletonFactory::getInstance] getAt 2] [$basicColorFactory jget WHITE] [[::BooleanFactory::getInstance] jget FALSE]]
+    }
+    
 
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        next $allBinaryGameLayerManager
+        set geographicMapCompositeInterface $allBinaryGameLayerManager
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        [my jget noMoneyGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+    }
+    
 
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-        $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
-        my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        $self->{noMoneyGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-}
-
-
-# throws Exception
-sub processGameSpecific {
-    my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $itemIndex) = @_;
-        $self->SUPER::process($layerManager);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        my $technologyRTSInterfaceImageItem = $item;
-        my $rtsInterface = $technologyRTSInterfaceImageItem->getRtsInterface();
-        $self->{logUtil}->putF($stringMaker->append("isUpgradeable: ")->appendboolean($rtsInterface->isUpgradeable())->toString(), $self, $commonStrings->{PROCESS});
-        if ($rtsInterface->isUpgradeable()) {
-            my $cost = $rtsInterface->getUpgradeCost();
-            my $capital = $rtsPlayerLayerInterface->getCapital();
-            $stringMaker->delete(0, $stringMaker->length());
-            $self->{logUtil}->putF($stringMaker->appendint($cost)->append("<=")->appendint(int($capital->getTotalMoney()))->toString(), $self, $commonStrings->{PROCESS});
-            if ($cost <= $capital->getTotalMoney()) {
-                $rtsPlayerLayerInterface->add('org::allbinary::media::audio::BuildingSound'->getInstance());
-                $capital->removeMoney($cost);
-                $rtsInterface->upgrade();
-                $technologyRTSInterfaceImageItem->update();
-                'org::allbinary::game::rts::technology::event::TechEventHandler'->getInstance()->fireEvent($self->{EVENT});
+    method processGameSpecific {associatedRtsLayer rtsPlayerLayerInterface layerManager item itemIndex} {
+        next $layerManager
+        set commonStrings [::CommonStrings::getInstance]
+        set stringMaker [::StringMaker new]
+        set technologyRTSInterfaceImageItem $item
+        set rtsInterface [$technologyRTSInterfaceImageItem getRtsInterface]
+        [my jget logUtil] putF [[[$stringMaker append "isUpgradeable: "] appendboolean [$rtsInterface isUpgradeable]] toString] [self] [$commonStrings jget PROCESS]
+        if {[$rtsInterface isUpgradeable]} {
+            set cost [$rtsInterface getUpgradeCost]
+            set capital [$rtsPlayerLayerInterface getCapital]
+            $stringMaker delete 0 [$stringMaker length]
+            [my jget logUtil] putF [[[[$stringMaker appendint $cost] append "<="] appendint [jint [$capital getTotalMoney]]] toString] [self] [$commonStrings jget PROCESS]
+            if {[expr {$cost <= [$capital getTotalMoney]}]} {
+                $rtsPlayerLayerInterface add [::BuildingSound::getInstance]
+                $capital removeMoney $cost
+                $rtsInterface upgrade
+                $technologyRTSInterfaceImageItem update
+                [::TechEventHandler::getInstance] fireEvent [my jget EVENT]
             } else {
-                $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                    'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{noMoneyGameNotificationEvent});
+                $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+                if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                    [::GameNotificationEventHandler::getInstance] fireEvent [my jget noMoneyGameNotificationEvent]
                 }
             }
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::layer::RTSGameStrings ();
-use org::allbinary::game::layer::RTSInterface ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::layer::TechnologyRTSInterfaceImageItem ();
-use org::allbinary::game::layer::capital::Capital ();
-use org::allbinary::game::rts::technology::event::TechEventHandler ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::media::audio::BuildingSound ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::hud::event::GameNotificationEvent ();
-use org::allbinary::game::layer::hud::event::GameNotificationEventHandler ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::audio::ErrorSound ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::game::input::form::RTSFormInput ();
+namespace eval ::TechRTSFormInput {
+}
 
-1;
 

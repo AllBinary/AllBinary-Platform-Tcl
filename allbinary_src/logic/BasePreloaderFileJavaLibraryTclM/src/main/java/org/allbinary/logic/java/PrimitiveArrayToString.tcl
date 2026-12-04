@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java
 
+if {[info object isa class ::PrimitiveArrayToString]} {
+    oo::define ::PrimitiveArrayToString superclass ::JObject
+} else {
 oo::class create ::PrimitiveArrayToString {
     superclass ::JObject
+}
 }
 
 oo::define ::PrimitiveArrayToString {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
 
+if {[info object isa class ::GameMotionGestureListener]} {
+    oo::define ::GameMotionGestureListener superclass ::JObject
+} else {
 oo::class create ::GameMotionGestureListener {
     superclass ::JObject
+}
 }
 
 oo::define ::GameMotionGestureListener {

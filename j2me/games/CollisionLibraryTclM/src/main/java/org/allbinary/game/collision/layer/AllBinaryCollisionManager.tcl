@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision.layer
 
+if {[info object isa class ::AllBinaryCollisionManager]} {
+    oo::define ::AllBinaryCollisionManager superclass ::JObject
+} else {
 oo::class create ::AllBinaryCollisionManager {
     superclass ::JObject
+}
 }
 
 oo::define ::AllBinaryCollisionManager {

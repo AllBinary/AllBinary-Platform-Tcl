@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.windows
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GenericOperatingSystem}
 
+if {[info object isa class ::WindowsOS]} {
+    oo::define ::WindowsOS superclass ::GenericOperatingSystem
+} else {
 oo::class create ::WindowsOS {
     superclass ::GenericOperatingSystem
+}
 }
 
 oo::define ::WindowsOS {

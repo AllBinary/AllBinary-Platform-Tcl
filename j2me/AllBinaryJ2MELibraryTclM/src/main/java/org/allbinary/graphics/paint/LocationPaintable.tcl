@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.paint
 
+if {[info object isa class ::LocationPaintable]} {
+    oo::define ::LocationPaintable superclass ::JObject
+} else {
 oo::class create ::LocationPaintable {
     superclass ::JObject
+}
 }
 
 oo::define ::LocationPaintable {

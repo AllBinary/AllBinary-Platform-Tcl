@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ImageCacheBase}
 
+if {[info object isa class ::ImageCache]} {
+    oo::define ::ImageCache superclass ::ImageCacheBase
+} else {
 oo::class create ::ImageCache {
     superclass ::ImageCacheBase
+}
 }
 
 oo::define ::ImageCache {

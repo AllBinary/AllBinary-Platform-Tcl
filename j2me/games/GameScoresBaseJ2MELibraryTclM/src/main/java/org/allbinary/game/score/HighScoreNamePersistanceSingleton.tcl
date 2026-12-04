@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
 
+if {[info object isa class ::HighScoreNamePersistanceSingleton]} {
+    oo::define ::HighScoreNamePersistanceSingleton superclass ::JObject
+} else {
 oo::class create ::HighScoreNamePersistanceSingleton {
     superclass ::JObject
+}
 }
 
 oo::define ::HighScoreNamePersistanceSingleton {

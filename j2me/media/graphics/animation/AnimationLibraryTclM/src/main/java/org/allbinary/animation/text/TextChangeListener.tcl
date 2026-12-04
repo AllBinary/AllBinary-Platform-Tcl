@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.text
 
+if {[info object isa class ::TextChangeListener]} {
+    oo::define ::TextChangeListener superclass ::JObject
+} else {
 oo::class create ::TextChangeListener {
     superclass ::JObject
+}
 }
 
 oo::define ::TextChangeListener {

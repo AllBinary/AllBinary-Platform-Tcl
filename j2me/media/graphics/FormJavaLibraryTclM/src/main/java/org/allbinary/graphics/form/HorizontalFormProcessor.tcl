@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Processor}
 
+if {[info object isa class ::HorizontalFormProcessor]} {
+    oo::define ::HorizontalFormProcessor superclass ::Processor
+} else {
 oo::class create ::HorizontalFormProcessor {
     superclass ::Processor
+}
 }
 
 oo::define ::HorizontalFormProcessor {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PersistentInputMapping}
 
+if {[info object isa class ::DesktopDefaultGameInputMapping]} {
+    oo::define ::DesktopDefaultGameInputMapping superclass ::PersistentInputMapping
+} else {
 oo::class create ::DesktopDefaultGameInputMapping {
     superclass ::PersistentInputMapping
+}
 }
 
 oo::define ::DesktopDefaultGameInputMapping {

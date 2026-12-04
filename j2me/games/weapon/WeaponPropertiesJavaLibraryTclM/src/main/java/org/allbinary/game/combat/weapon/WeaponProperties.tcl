@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.weapon
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SimpleWeaponProperties}
 
+if {[info object isa class ::WeaponProperties]} {
+    oo::define ::WeaponProperties superclass ::SimpleWeaponProperties
+} else {
 oo::class create ::WeaponProperties {
     superclass ::SimpleWeaponProperties
+}
 }
 
 oo::define ::WeaponProperties {

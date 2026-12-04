@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation.caption
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::IndexedAnimation}
 
+if {[info object isa class ::CaptionIndexedAnimation]} {
+    oo::define ::CaptionIndexedAnimation superclass ::IndexedAnimation
+} else {
 oo::class create ::CaptionIndexedAnimation {
     superclass ::IndexedAnimation
+}
 }
 
 oo::define ::CaptionIndexedAnimation {

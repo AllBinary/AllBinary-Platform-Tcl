@@ -11,28 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameFeature}
 
-package org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGameFeature;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::configuration::feature::GameFeature';
-
-tie our $MINI_MAP, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGameFeature'->new("Mini Map") };
-tie our $AUTO_FINISH_AI, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGameFeature'->new("Auto Finish AI") };
-
-
-sub new {
-    my ($class, $name) = @_;
-    my $self = $class->SUPER::new($name);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::RaceTrackGameFeature]} {
+    oo::define ::RaceTrackGameFeature superclass ::GameFeature
+} else {
+oo::class create ::RaceTrackGameFeature {
+    superclass ::GameFeature
+}
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::configuration::feature::GameFeature ();
+oo::define ::RaceTrackGameFeature {
+    method initFields_RaceTrackGameFeature {} {
+        return
+    }
+    
 
-1;
+    constructor {name} {
+        next $name
+        my initFields_RaceTrackGameFeature
+    }
+}
+
+namespace eval ::RaceTrackGameFeature {
+    variable MINI_MAPValue {}
+    variable MINI_MAPSet 0
+    proc staticGet_MINI_MAP {} {
+        variable MINI_MAPValue
+        variable MINI_MAPSet
+        if {!$MINI_MAPSet} {
+            set MINI_MAPSet 1
+            set MINI_MAPValue [::RaceTrackGameFeature new "Mini Map"]
+        }
+        return $MINI_MAPValue
+    }
+    proc staticSet_MINI_MAP {value} {
+        variable MINI_MAPValue
+        variable MINI_MAPSet
+        set MINI_MAPSet 1
+        set MINI_MAPValue $value
+    }
+    variable AUTO_FINISH_AIValue {}
+    variable AUTO_FINISH_AISet 0
+    proc staticGet_AUTO_FINISH_AI {} {
+        variable AUTO_FINISH_AIValue
+        variable AUTO_FINISH_AISet
+        if {!$AUTO_FINISH_AISet} {
+            set AUTO_FINISH_AISet 1
+            set AUTO_FINISH_AIValue [::RaceTrackGameFeature new "Auto Finish AI"]
+        }
+        return $AUTO_FINISH_AIValue
+    }
+    proc staticSet_AUTO_FINISH_AI {value} {
+        variable AUTO_FINISH_AIValue
+        variable AUTO_FINISH_AISet
+        set AUTO_FINISH_AISet 1
+        set AUTO_FINISH_AIValue $value
+    }
+}
+
 

@@ -11,166 +11,147 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Processor ::ABRunnable}
 
-package org::allbinary::game::input::MapSelectionGameInputProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::canvas::Processor','org::allbinary::game::input::GameInputProcessorInterface','org::allbinary::game::input::PlayerGameInputCompositeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{gameCanvas} = undef;
-    $self->{raceTrackGeographicMapInterfaceFactoryInterface} = undef;
-    $self->{preGameSelectorPaintable} = undef;
-    $self->{inputTimeHelper} = 'org::allbinary::time::TimeDelayHelper'->new(650);
-    $self->{playerGameInput} = undef;
-    $self->{lockedIndex} = undef;
-    $self->{abRunnable} = 'org::allbinary::game::input::MapSelectionRunnable'->new($self);
+if {[info object isa class ::MapSelectionGameInputProcessor]} {
+    oo::define ::MapSelectionGameInputProcessor superclass ::Processor
+} else {
+oo::class create ::MapSelectionGameInputProcessor {
+    superclass ::Processor
+}
 }
 
+oo::define ::MapSelectionGameInputProcessor {
+    method initFields_MapSelectionGameInputProcessor {} {
+        my jset logUtil {}
+        my jset gameCanvas {}
+        my jset raceTrackGeographicMapInterfaceFactoryInterface {}
+        my jset preGameSelectorPaintable {}
+        my jset inputTimeHelper {}
+        my jset playerGameInput {}
+        my jset lockedIndex 0
+        my jset abRunnable {}
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        my jset inputTimeHelper [::TimeDelayHelper new 650]
+        
+        
+        my jset abRunnable [::MapSelectionGameInputProcessor_MapSelectionRunnable new [self]]
+        return
+    }
+    
 
-sub new {
-    my ($class, $gameCanvas, $raceTrackGeographicMapInterfaceFactoryInterface, $mapSelectorPaintable, $lockedIndex) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{gameCanvas} = $gameCanvas;
-        $self->{raceTrackGeographicMapInterfaceFactoryInterface} = $raceTrackGeographicMapInterfaceFactoryInterface;
-        $self->{preGameSelectorPaintable} = $mapSelectorPaintable;
-        $self->{playerGameInput} = 'org::allbinary::game::input::GameInputProcessorComposite'->new("Map Selection", $self);
-        $self->{lockedIndex} = $lockedIndex;
-    return $self;
-}
+    constructor {gameCanvas raceTrackGeographicMapInterfaceFactoryInterface mapSelectorPaintable lockedIndex} {
+        next
+        my initFields_MapSelectionGameInputProcessor
+        my jset gameCanvas $gameCanvas
+        my jset raceTrackGeographicMapInterfaceFactoryInterface $raceTrackGeographicMapInterfaceFactoryInterface
+        my jset preGameSelectorPaintable $mapSelectorPaintable
+        my jset playerGameInput [::GameInputProcessorComposite new "Map Selection" [self]]
+        my jset lockedIndex $lockedIndex
+    }
+    
 
+    method process {} {
+        [my getPlayerGameInput] update
+    }
+    
 
-# throws Exception
-sub process {
-    my ($self) = @_;
-        $self->getPlayerGameInput()->update();
-}
-
-
-# throws Exception
-sub onInput {
-    my ($self, $list) = @_;
-        my $size = $list->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $anyType = $list->get($index);
-            my $key = 'org::allbinary::game::input::event::GameKeyEventUtil'->getKey($anyType);
-            if ($key == $javax::microedition::lcdui::Canvas::LEFT || $key == $javax::microedition::lcdui::Canvas::RIGHT || $key == $javax::microedition::lcdui::Canvas::UP || $key == $javax::microedition::lcdui::Canvas::DOWN) {
-                if ($self->{inputTimeHelper}->isTimeTNT()) {
-                    'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::media::audio::SelectSound'->getInstance());
-                    $self->{preGameSelectorPaintable}->getPreGameSelectionForm()->processInputKey($key);
-                    last;
+    method onInput {list} {
+        set size [$list size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set anyType [$list get $index]
+            set key [::GameKeyEventUtil::getKey $anyType]
+            if {[expr {[expr {[expr {[expr {$key == [::Canvas::staticGet_LEFT]}] || [expr {$key == [::Canvas::staticGet_RIGHT]}]}] || [expr {$key == [::Canvas::staticGet_UP]}]}] || [expr {$key == [::Canvas::staticGet_DOWN]}]}]} {
+                if {[[my jget inputTimeHelper] isTimeTNT]} {
+                    [::SecondaryPlayerQueueFactory::getInstance] add [::SelectSound::getInstance]
+                    [[my jget preGameSelectorPaintable] getPreGameSelectionForm] processInputKey $key
+                    break
                 }
-            } elsif ($key == $javax::microedition::lcdui::Canvas::KEY_NUM0) {
-                my $selectedIndex = $self->{preGameSelectorPaintable}->getPreGameSelectionForm()->getSelectedIndex();
-                if ($selectedIndex < $self->{lockedIndex} || !'org::allbinary::logic::system::security::licensing::LockedUtil'->getInstance()->isLocked()) {
-                    if (!$self->{abRunnable}->isRunning()) {
-                        $self->{abRunnable}->setRunning(1);
-                        'org::allbinary::thread::ThreadObjectUtil'->getInstance()->processThread($self->{abRunnable});
+            } elseif {[expr {$key == [::Canvas::staticGet_KEY_NUM0]}]} {
+                set selectedIndex [[[my jget preGameSelectorPaintable] getPreGameSelectionForm] getSelectedIndex]
+                if {[expr {[expr {$selectedIndex < [my jget lockedIndex]}] || [expr {![[::LockedUtil::getInstance] isLocked]}]}]} {
+                    if {[expr {![[my jget abRunnable] isRunning]}]} {
+                        [my jget abRunnable] setRunning true
+                        [::ThreadObjectUtil::getInstance] processThread [my jget abRunnable]
                     }
-                    last;
+                    break
                 } else {
-                    'org::allbinary::logic::system::security::licensing::LockedFeatureNotificationUtil'->getInstance()->fire();
+                    [::LockedFeatureNotificationUtil::getInstance] fire
                 }
             }
-            $list->clear();
+            $list clear
+        }
+    }
+    
+
+    method processInput {layerManager} {
+    }
+    
+
+    method initInputProcessors {} {
+    }
+    
+
+    method getName {} {
+        return [my toString]
+    }
+    
+
+    method getPlayerGameInput {} {
+        return [my jget playerGameInput]
+    }
+}
+
+namespace eval ::MapSelectionGameInputProcessor {
+}
+
+if {[info object isa class ::MapSelectionGameInputProcessor_MapSelectionRunnable]} {
+    oo::define ::MapSelectionGameInputProcessor_MapSelectionRunnable superclass ::ABRunnable
+} else {
+oo::class create ::MapSelectionGameInputProcessor_MapSelectionRunnable {
+    superclass ::ABRunnable
+}
+}
+
+oo::define ::MapSelectionGameInputProcessor_MapSelectionRunnable {
+    method initFields_MapSelectionGameInputProcessor_MapSelectionRunnable {} {
+        my jset inputProcessor {}
+            
+        return
+    }
+        
+
+        constructor {inputProcessor} {
+        next
+        my initFields_MapSelectionGameInputProcessor_MapSelectionRunnable
+            my jset inputProcessor $inputProcessor
+        }
+        
+
+        method run {} {
+            try {
+                my setRunning true
+                [::SecondaryPlayerQueueFactory::getInstance] add [::SelectSound::getInstance]
+                set track [expr {[[[[my jget inputProcessor] jget preGameSelectorPaintable] getPreGameSelectionForm] getSelectedIndex] + 1}]
+                set wave [[[my jget inputProcessor] jget raceTrackGeographicMapInterfaceFactoryInterface] getFirstWaveWithTrack $track]
+                [[[[my jget inputProcessor] jget gameCanvas] getLayerManager] getGameInfo] setCurrentLevel $wave
+                [[my jget inputProcessor] jget gameCanvas] buildGameInit false
+                [::GameKeyEventHandler::getInstance] removeListener [[my jget inputProcessor] getPlayerGameInput]
+                my setRunning false
+            } on error {e} {
+                my setRunning false
+                set logUtil [::LogUtil::getInstance]
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
+            }
         }
 }
 
-
-# throws Exception
-sub processInput {
-    my ($self, $layerManager) = @_;
+namespace eval ::MapSelectionGameInputProcessor_MapSelectionRunnable {
 }
 
-
-sub initInputProcessors {
-    my ($self) = @_;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->toString();
-}
-
-
-sub getPlayerGameInput {
-    my ($self) = @_;
-        return $self->{playerGameInput};
-}
-{
-    package org::allbinary::game::input::MapSelectionRunnable;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'org::allbinary::thread::ABRunnable';
-    
-
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{inputProcessor} = undef;
-    }
-    
-
-    sub new {
-        my ($class, $inputProcessor) = @_;
-        my $self = $class->SUPER::new();
-        _init_fields($self);
-            $self->{inputProcessor} = $inputProcessor;
-        return $self;
-    }
-    
-
-    sub run {
-        my ($self) = @_;
-            try {
-                $self->setRunning(1);
-                'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::media::audio::SelectSound'->getInstance());
-                my $track = $self->{inputProcessor}->{preGameSelectorPaintable}->getPreGameSelectionForm()->getSelectedIndex() + 1;
-                my $wave = $self->{inputProcessor}->{raceTrackGeographicMapInterfaceFactoryInterface}->getFirstWaveWithTrack($track);
-                $self->{inputProcessor}->{gameCanvas}->getLayerManager()->getGameInfo()->setCurrentLevel($wave);
-                $self->{inputProcessor}->{gameCanvas}->buildGameInit(0);
-                'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->removeListener($self->{inputProcessor}->getPlayerGameInput());
-                $self->setRunning(0);
-            } catch ($e) {
-                $self->setRunning(0);
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            }
-    }
-    }
-
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Canvas ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::system::security::licensing::LockedFeatureNotificationUtil ();
-use org::allbinary::logic::system::security::licensing::LockedUtil ();
-use org::allbinary::canvas::Processor ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::game::displayable::canvas::PreGameSelectorPaintable ();
-use org::allbinary::game::input::event::GameKeyEventHandler ();
-use org::allbinary::game::input::event::GameKeyEventUtil ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
-use org::allbinary::media::audio::SelectSound ();
-use org::allbinary::media::graphics::geography::map::racetrack::MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface ();
-use org::allbinary::thread::ABRunnable ();
-use org::allbinary::thread::ThreadObjectUtil ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::game::input::GameInputProcessorInterface ();
-use org::allbinary::game::input::PlayerGameInputCompositeInterface ();
-use org::allbinary::game::input::GameInputProcessorComposite ();
-
-1;
 

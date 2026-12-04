@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
 
+if {[info object isa class ::AboutCommandProcessor]} {
+    oo::define ::AboutCommandProcessor superclass ::JObject
+} else {
 oo::class create ::AboutCommandProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::AboutCommandProcessor {

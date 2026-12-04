@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture
 
+if {[info object isa class ::MirrorMotionGestureEventUtil]} {
+    oo::define ::MirrorMotionGestureEventUtil superclass ::JObject
+} else {
 oo::class create ::MirrorMotionGestureEventUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::MirrorMotionGestureEventUtil {

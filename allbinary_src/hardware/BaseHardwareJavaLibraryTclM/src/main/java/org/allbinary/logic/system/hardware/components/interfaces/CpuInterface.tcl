@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.interfaces
 
+if {[info object isa class ::CpuInterface]} {
+    oo::define ::CpuInterface superclass ::JObject
+} else {
 oo::class create ::CpuInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::CpuInterface {

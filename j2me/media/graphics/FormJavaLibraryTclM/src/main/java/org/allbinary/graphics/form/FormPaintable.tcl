@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Paintable}
 
+if {[info object isa class ::FormPaintable]} {
+    oo::define ::FormPaintable superclass ::Paintable
+} else {
 oo::class create ::FormPaintable {
     superclass ::Paintable
+}
 }
 
 oo::define ::FormPaintable {

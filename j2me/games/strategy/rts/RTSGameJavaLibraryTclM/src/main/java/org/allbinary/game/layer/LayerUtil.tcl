@@ -11,48 +11,63 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::LayerUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $HASHTABLE = "Hashtable: ";
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LayerUtil]} {
+    oo::define ::LayerUtil superclass ::JObject
+} else {
+oo::class create ::LayerUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::LayerUtil {
+    method initFields_LayerUtil {} {
+        return
+    }
 
-sub toString {
-    my ($class, $hashtable, $x, $y, $z) = @_;
-        my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-        my $positionStrings = 'org::allbinary::math::PositionStrings'->getInstance();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($org::allbinary::game::layer::LayerUtil::HASHTABLE);
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($hashtable));
-        $stringBuffer->append($commonSeps->{SPACE});
-        $stringBuffer->append($positionStrings->{X_LABEL});
-        $stringBuffer->appendint($x);
-        $stringBuffer->append($commonSeps->{SPACE});
-        $stringBuffer->append($positionStrings->{Y_LABEL});
-        $stringBuffer->appendint($y);
-        $stringBuffer->append($commonSeps->{SPACE});
-        $stringBuffer->append($positionStrings->{Z_LABEL});
-        $stringBuffer->appendint($z);
-        return $stringBuffer->toString();
+    constructor {} {
+        next
+        my initFields_LayerUtil
+    }
+    
 }
 
-use java::lang::Object ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::PositionStrings ();
-use org::allbinary::util::ABHashtable ();
+namespace eval ::LayerUtil {
+    variable HASHTABLEValue {}
+    variable HASHTABLESet 0
+    proc staticGet_HASHTABLE {} {
+        variable HASHTABLEValue
+        variable HASHTABLESet
+        if {!$HASHTABLESet} {
+            set HASHTABLESet 1
+            set HASHTABLEValue "Hashtable: "
+        }
+        return $HASHTABLEValue
+    }
+    proc staticSet_HASHTABLE {value} {
+        variable HASHTABLEValue
+        variable HASHTABLESet
+        set HASHTABLESet 1
+        set HASHTABLEValue $value
+    }
+    proc toString {hashtable x y z} {
+        set commonSeps [::CommonSeps::getInstance]
+        set positionStrings [::PositionStrings::getInstance]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [::LayerUtil::staticGet_HASHTABLE]
+        $stringBuffer append [[::StringUtil::getInstance] toString1 $hashtable]
+        $stringBuffer append [$commonSeps jget SPACE]
+        $stringBuffer append [$positionStrings jget X_LABEL]
+        $stringBuffer appendint $x
+        $stringBuffer append [$commonSeps jget SPACE]
+        $stringBuffer append [$positionStrings jget Y_LABEL]
+        $stringBuffer appendint $y
+        $stringBuffer append [$commonSeps jget SPACE]
+        $stringBuffer append [$positionStrings jget Z_LABEL]
+        $stringBuffer appendint $z
+        return [$stringBuffer toString]
+    }
+}
 
-1;
 

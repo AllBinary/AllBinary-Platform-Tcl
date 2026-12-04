@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thirdparty.store
 
+if {[info object isa class ::LongArrayIdentifierInterface]} {
+    oo::define ::LongArrayIdentifierInterface superclass ::JObject
+} else {
 oo::class create ::LongArrayIdentifierInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::LongArrayIdentifierInterface {

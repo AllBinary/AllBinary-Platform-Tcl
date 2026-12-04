@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string
 
+if {[info object isa class ::StringUtil]} {
+    oo::define ::StringUtil superclass ::JObject
+} else {
 oo::class create ::StringUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::StringUtil {

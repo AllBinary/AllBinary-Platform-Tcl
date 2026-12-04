@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Paintable}
 
+if {[info object isa class ::SWTBlackPaintable]} {
+    oo::define ::SWTBlackPaintable superclass ::Paintable
+} else {
 oo::class create ::SWTBlackPaintable {
     superclass ::Paintable
+}
 }
 
 oo::define ::SWTBlackPaintable {

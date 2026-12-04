@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.multiplayer.layer
 
+if {[info object isa class ::MultiPlayerGameLayerInterface]} {
+    oo::define ::MultiPlayerGameLayerInterface superclass ::JObject
+} else {
 oo::class create ::MultiPlayerGameLayerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::MultiPlayerGameLayerInterface {

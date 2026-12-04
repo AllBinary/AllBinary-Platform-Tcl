@@ -14,8 +14,12 @@
 # package org.allbinary
 
 #J2ME
+if {[info object isa class ::TsUtil]} {
+    oo::define ::TsUtil superclass ::JObject
+} else {
 oo::class create ::TsUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::TsUtil {

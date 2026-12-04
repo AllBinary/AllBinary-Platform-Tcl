@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.layer.event
 
+if {[info object isa class ::LayerManagerEventListenerInterface]} {
+    oo::define ::LayerManagerEventListenerInterface superclass ::JObject
+} else {
 oo::class create ::LayerManagerEventListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::LayerManagerEventListenerInterface {

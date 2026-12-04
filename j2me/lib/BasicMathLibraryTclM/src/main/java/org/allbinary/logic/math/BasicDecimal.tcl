@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
 
+if {[info object isa class ::BasicDecimal]} {
+    oo::define ::BasicDecimal superclass ::JObject
+} else {
 oo::class create ::BasicDecimal {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicDecimal {

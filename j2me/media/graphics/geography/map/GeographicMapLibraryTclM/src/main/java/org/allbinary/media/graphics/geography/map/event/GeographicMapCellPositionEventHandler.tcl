@@ -11,116 +11,116 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
-package org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::handler::BasicEventHandler';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::GeographicMapCellPositionEventHandler]} {
+    oo::define ::GeographicMapCellPositionEventHandler superclass ::BasicEventHandler
+} else {
+oo::class create ::GeographicMapCellPositionEventHandler {
+    superclass ::BasicEventHandler
+}
 }
 
+oo::define ::GeographicMapCellPositionEventHandler {
+    method initFields_GeographicMapCellPositionEventHandler {} {
+        my jset list {}
+        my jset list [::BasicArrayListD new]
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEventHandler::instance;
-}
+    constructor {} {
+        next
+        my initFields_GeographicMapCellPositionEventHandler
+    }
+    
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub addListener {
-    my ($self, $miniMapLayer) = @_;
-        if (!$self->{list}->contains($miniMapLayer)) {
-            $self->{list}->add($miniMapLayer);
+    method addListener {miniMapLayer} {
+        if {[expr {![[my jget list] contains $miniMapLayer]}]} {
+            [my jget list] add $miniMapLayer
         }
-}
+    }
+    
 
+    method removeAllListeners {} {
+        [my jget list] clear
+        next
+    }
+    
 
-sub removeAllListeners {
-    my ($self) = @_;
-        $self->{list}->clear();
-        $self->SUPER::removeAllListeners();
-}
+    method removeListener {eventListenerInterface} {
+        [my jget list] remove $eventListenerInterface
+        next $eventListenerInterface
+    }
+    
 
-
-sub removeListener {
-    my ($self, $eventListenerInterface) = @_;
-        $self->{list}->remove($eventListenerInterface);
-        $self->SUPER::removeListener($eventListenerInterface);
-}
-
-
-# throws Exception
-sub fireEvent {
-    my ($self, $eventObject) = @_;
-        for (my $index = $self->{list}->size(); --$index >= 0; ) {
+    method fireEvent {eventObject} {
+        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                my $miniMapLayer = $self->{list}->get($index);
-                $miniMapLayer->onGeographicMapCellPositionEvent($eventObject);
-            } catch ($e) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::logic::util::event::EventStrings'->getInstance()->{FIRE_EVENT}, $e);
+                set miniMapLayer [[my jget list] get $index]
+                $miniMapLayer onGeographicMapCellPositionEvent $eventObject
+            } on error {e} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
-        $self->SUPER::fireEvent($eventObject);
-}
+        next $eventObject
+    }
+    
 
-
-# throws Exception
-sub fireRemoveEvent {
-    my ($self, $eventObject) = @_;
-        my $list = $self->{eventListenerInterfaceList};
-        for (my $index = $self->{list}->size(); --$index >= 0; ) {
+    method fireRemoveEvent {eventObject} {
+        set list [my jget eventListenerInterfaceList]
+        for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
-                my $miniMapLayer = $self->{list}->get($index);
-                $miniMapLayer->onRemoveGeographicMapCellPositionEvent($eventObject);
-            } catch ($e) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::logic::util::event::EventStrings'->getInstance()->{FIRE_EVENT}, $e);
+                set miniMapLayer [[my jget list] get $index]
+                $miniMapLayer onRemoveGeographicMapCellPositionEvent $eventObject
+            } on error {e} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
-        my $eventListenerInterface = undef;
-        my $geographicMapCellPositionEventListenerInterface = undef;
-        my $size = $list->size();
-        for (my $index = 0; $index < $size; $index++) {
+        set eventListenerInterface {}
+        set geographicMapCellPositionEventListenerInterface {}
+        set size [$list size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             try {
-                $eventListenerInterface = $list->get($index);
-                $geographicMapCellPositionEventListenerInterface = ($eventListenerInterface);
-                $geographicMapCellPositionEventListenerInterface->onRemoveGeographicMapCellPositionEvent($eventObject);
-            } catch ($e) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, 'org::allbinary::logic::util::event::EventStrings'->getInstance()->{FIRE_EVENT}, $e);
+                set eventListenerInterface [$list get $index]
+                set geographicMapCellPositionEventListenerInterface ($eventListenerInterface)
+                $geographicMapCellPositionEventListenerInterface onRemoveGeographicMapCellPositionEvent $eventObject
+            } on error {e} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
+    }
+    
+
+    method process {eventObject eventListenerInterface} {
+        set geographicMapCellPositionEventListenerInterface ($eventListenerInterface)
+        $geographicMapCellPositionEventListenerInterface onGeographicMapCellPositionEvent $eventObject
+    }
 }
 
-
-# throws Exception
-sub process {
-    my ($self, $eventObject, $eventListenerInterface) = @_;
-        my $geographicMapCellPositionEventListenerInterface = ($eventListenerInterface);
-        $geographicMapCellPositionEventListenerInterface->onGeographicMapCellPositionEvent($eventObject);
+namespace eval ::GeographicMapCellPositionEventHandler {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::GeographicMapCellPositionEventHandler new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::GeographicMapCellPositionEventHandler::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::game::layer::geographic::map::MiniMapLayer ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-
-1;
 

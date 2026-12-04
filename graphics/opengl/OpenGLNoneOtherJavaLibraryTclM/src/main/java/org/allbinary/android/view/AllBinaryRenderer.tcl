@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.android.view
 
+if {[info object isa class ::AllBinaryRenderer]} {
+    oo::define ::AllBinaryRenderer superclass ::JObject
+} else {
 oo::class create ::AllBinaryRenderer {
     superclass ::JObject
+}
 }
 
 oo::define ::AllBinaryRenderer {

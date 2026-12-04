@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.sequence
 
+if {[info object isa class ::NumberLayersSequenceAIFactory]} {
+    oo::define ::NumberLayersSequenceAIFactory superclass ::JObject
+} else {
 oo::class create ::NumberLayersSequenceAIFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::NumberLayersSequenceAIFactory {

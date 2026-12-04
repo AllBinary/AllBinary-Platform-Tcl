@@ -11,86 +11,101 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::TiledLayerUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::TiledLayerUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TiledLayerUtil]} {
+    oo::define ::TiledLayerUtil superclass ::JObject
+} else {
+oo::class create ::TiledLayerUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::TiledLayerUtil {
+    method initFields_TiledLayerUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::TiledLayerUtil::instance;
+    constructor {} {
+        next
+        my initFields_TiledLayerUtil
+    }
+    
+    
+
+    method keepOnBorderdMapX {terrainTiledLayer x width mapBorderBufferWidth} {
+        set newX $x
+        set maxRight [expr {[expr {[$terrainTiledLayer getWidth] - $width}] - $mapBorderBufferWidth}]
+        if {[expr {[jint [expr {$x + $width}]] > $maxRight}]} {
+            set newX $maxRight
+        }
+        if {[expr {$x < $mapBorderBufferWidth}]} {
+            set newX $mapBorderBufferWidth
+        }
+        return $newX
+    }
+    
+
+    method keepOnBorderdMapY {terrainTiledLayer y height mapBorderBufferHeight} {
+        set newY $y
+        set maxBottom [expr {[expr {[$terrainTiledLayer getHeight] - $height}] - $mapBorderBufferHeight}]
+        if {[expr {[jint [expr {$y + $height}]] > $maxBottom}]} {
+            set newY $maxBottom
+        }
+        if {[expr {$y < $mapBorderBufferHeight}]} {
+            set newY $mapBorderBufferHeight
+        }
+        return $newY
+    }
+    
+
+    method keepOnMapX {terrainTiledLayer x width} {
+        set newX $x
+        set maxRight [expr {[$terrainTiledLayer getWidth] - $width}]
+        if {[expr {$x >= $maxRight}]} {
+            set newX $maxRight
+        }
+        if {[expr {$x < 0}]} {
+            set newX 0
+        }
+        return $newX
+    }
+    
+
+    method keepOnMapY {terrainTiledLayer y height} {
+        set newY $y
+        set maxBottom [expr {[$terrainTiledLayer getHeight] - $height}]
+        if {[expr {$y >= $maxBottom}]} {
+            set newY $maxBottom
+        }
+        if {[expr {$y < 0}]} {
+            set newY 0
+        }
+        return $newY
+    }
 }
 
-
-sub keepOnBorderdMapX {
-    my ($self, $terrainTiledLayer, $x, $width, $mapBorderBufferWidth) = @_;
-        my $newX = $x;
-        my $maxRight = $terrainTiledLayer->getWidth() - $width - $mapBorderBufferWidth;
-        if ($x + $width > $maxRight) {
-            $newX = $maxRight;
+namespace eval ::TiledLayerUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TiledLayerUtil new]
         }
-        if ($x < $mapBorderBufferWidth) {
-            $newX = $mapBorderBufferWidth;
-        }
-        return $newX;
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TiledLayerUtil::staticGet_instance]
+    }
 }
 
-
-sub keepOnBorderdMapY {
-    my ($self, $terrainTiledLayer, $y, $height, $mapBorderBufferHeight) = @_;
-        my $newY = $y;
-        my $maxBottom = $terrainTiledLayer->getHeight() - $height - $mapBorderBufferHeight;
-        if ($y + $height > $maxBottom) {
-            $newY = $maxBottom;
-        }
-        if ($y < $mapBorderBufferHeight) {
-            $newY = $mapBorderBufferHeight;
-        }
-        return $newY;
-}
-
-
-sub keepOnMapX {
-    my ($self, $terrainTiledLayer, $x, $width) = @_;
-        my $newX = $x;
-        my $maxRight = $terrainTiledLayer->getWidth() - $width;
-        if ($x >= $maxRight) {
-            $newX = $maxRight;
-        }
-        if ($x < 0) {
-            $newX = 0;
-        }
-        return $newX;
-}
-
-
-sub keepOnMapY {
-    my ($self, $terrainTiledLayer, $y, $height) = @_;
-        my $newY = $y;
-        my $maxBottom = $terrainTiledLayer->getHeight() - $height;
-        if ($y >= $maxBottom) {
-            $newY = $maxBottom;
-        }
-        if ($y < 0) {
-            $newY = 0;
-        }
-        return $newY;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

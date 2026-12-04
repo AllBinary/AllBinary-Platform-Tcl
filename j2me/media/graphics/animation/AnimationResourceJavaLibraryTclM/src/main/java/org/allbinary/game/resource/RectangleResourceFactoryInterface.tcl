@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
 
+if {[info object isa class ::RectangleResourceFactoryInterface]} {
+    oo::define ::RectangleResourceFactoryInterface superclass ::JObject
+} else {
 oo::class create ::RectangleResourceFactoryInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::RectangleResourceFactoryInterface {

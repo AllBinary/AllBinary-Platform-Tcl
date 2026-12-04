@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.drop
 
+if {[info object isa class ::PlacedLayerFactory]} {
+    oo::define ::PlacedLayerFactory superclass ::JObject
+} else {
 oo::class create ::PlacedLayerFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::PlacedLayerFactory {

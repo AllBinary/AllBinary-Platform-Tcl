@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GPoint}
 
+if {[info object isa class ::CustomGPoint]} {
+    oo::define ::CustomGPoint superclass ::GPoint
+} else {
 oo::class create ::CustomGPoint {
     superclass ::GPoint
+}
 }
 
 oo::define ::CustomGPoint {

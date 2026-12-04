@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InitUpdatePaintable}
 
+if {[info object isa class ::OverlayPaintable]} {
+    oo::define ::OverlayPaintable superclass ::InitUpdatePaintable
+} else {
 oo::class create ::OverlayPaintable {
     superclass ::InitUpdatePaintable
+}
 }
 
 oo::define ::OverlayPaintable {

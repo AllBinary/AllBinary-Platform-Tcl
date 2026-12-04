@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.persistance
 
+if {[info object isa class ::PlatformRecordIdUtil]} {
+    oo::define ::PlatformRecordIdUtil superclass ::JObject
+} else {
 oo::class create ::PlatformRecordIdUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::PlatformRecordIdUtil {

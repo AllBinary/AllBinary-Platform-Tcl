@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
 
+if {[info object isa class ::GameMidletEventListener]} {
+    oo::define ::GameMidletEventListener superclass ::JObject
+} else {
 oo::class create ::GameMidletEventListener {
     superclass ::JObject
+}
 }
 
 oo::define ::GameMidletEventListener {

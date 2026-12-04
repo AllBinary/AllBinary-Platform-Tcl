@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
+if {[info object isa class ::DisplayChangeEvent]} {
+    oo::define ::DisplayChangeEvent superclass ::AllBinaryEventObject
+} else {
 oo::class create ::DisplayChangeEvent {
     superclass ::AllBinaryEventObject
+}
 }
 
 oo::define ::DisplayChangeEvent {

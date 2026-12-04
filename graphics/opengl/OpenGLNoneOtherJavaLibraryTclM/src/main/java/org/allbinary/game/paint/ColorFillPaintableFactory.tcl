@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint
 
+if {[info object isa class ::ColorFillPaintableFactory]} {
+    oo::define ::ColorFillPaintableFactory superclass ::JObject
+} else {
 oo::class create ::ColorFillPaintableFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ColorFillPaintableFactory {

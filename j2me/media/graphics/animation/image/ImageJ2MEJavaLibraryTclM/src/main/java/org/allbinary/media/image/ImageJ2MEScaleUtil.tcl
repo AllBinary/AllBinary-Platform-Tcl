@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
+if {[info object isa class ::ImageJ2MEScaleUtil]} {
+    oo::define ::ImageJ2MEScaleUtil superclass ::JObject
+} else {
 oo::class create ::ImageJ2MEScaleUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageJ2MEScaleUtil {

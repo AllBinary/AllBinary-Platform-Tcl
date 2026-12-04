@@ -11,71 +11,68 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::Aggression;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ram} = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0);
-    $self->{projectile} = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0);
-    $self->{drops} = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0);
+if {[info object isa class ::Aggression]} {
+    oo::define ::Aggression superclass ::JObject
+} else {
+oo::class create ::Aggression {
+    superclass ::JObject
+}
 }
 
+oo::define ::Aggression {
+    method initFields_Aggression {} {
+        my jset ram {}
+        my jset projectile {}
+        my jset drops {}
+        my jset ram [[::SmallIntegerSingletonFactory::getInstance] getAt 0]
+        my jset projectile [[::SmallIntegerSingletonFactory::getInstance] getAt 0]
+        my jset drops [[::SmallIntegerSingletonFactory::getInstance] getAt 0]
+        return
+    }
+    
 
-sub new {
-    my ($class, $ram, $projectile, $drops) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setRam($ram);
-        $self->setProjectile($projectile);
-        $self->setDrops($drops);
-    return $self;
+    constructor {ram projectile drops} {
+        next
+        my initFields_Aggression
+        my setRam $ram
+        my setProjectile $projectile
+        my setDrops $drops
+    }
+    
+
+    method getRam {} {
+        return [my jget ram]
+    }
+    
+
+    method setRam {ram} {
+        my jset ram $ram
+    }
+    
+
+    method getProjectile {} {
+        return [my jget projectile]
+    }
+    
+
+    method setProjectile {projectile} {
+        my jset projectile $projectile
+    }
+    
+
+    method getDrops {} {
+        return [my jget drops]
+    }
+    
+
+    method setDrops {drops} {
+        my jset drops $drops
+    }
 }
 
-
-sub getRam {
-    my ($self) = @_;
-        return $self->{ram};
+namespace eval ::Aggression {
 }
 
-
-sub setRam {
-    my ($self, $ram) = @_;
-        $self->{ram} = $ram;
-}
-
-
-sub getProjectile {
-    my ($self) = @_;
-        return $self->{projectile};
-}
-
-
-sub setProjectile {
-    my ($self, $projectile) = @_;
-        $self->{projectile} = $projectile;
-}
-
-
-sub getDrops {
-    my ($self) = @_;
-        return $self->{drops};
-}
-
-
-sub setDrops {
-    my ($self, $drops) = @_;
-        $self->{drops} = $drops;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-
-1;
 

@@ -1,51 +1,62 @@
 # Generated Code Do Not Modify
+# package org.platform.opengl
 
-package org::platform::opengl::OpenGLGLUUtils;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::platform::opengl::OpenGLGLUUtils'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OpenGLGLUUtils]} {
+    oo::define ::OpenGLGLUUtils superclass ::JObject
+} else {
+oo::class create ::OpenGLGLUUtils {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLGLUUtils {
+    method initFields_OpenGLGLUUtils {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::platform::opengl::OpenGLGLUUtils::instance;
+    constructor {} {
+        next
+        my initFields_OpenGLGLUUtils
+    }
+    
+    
+
+    method makeByteBuffer {bmp flip} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method texImage2D {gl glVersion target level generateMipMap openGLESImage border flip} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method texImage2D {gl glVersion target level generateMipMap bitmap border flip} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-sub makeByteBuffer {
-    my ($self, $bmp, $flip) = @_;
-        die ("RuntimeException");
+namespace eval ::OpenGLGLUUtils {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLGLUUtils new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLGLUUtils::staticGet_instance]
+    }
 }
 
-
-sub texImage2D {
-    my ($self, $gl, $glVersion, $target, $level, $generateMipMap, $openGLESImage, $border, $flip) = @_;
-        die ("RuntimeException");
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub texImage2D {
-    my ($self, $gl, $glVersion, $target, $level, $generateMipMap, $bitmap, $border, $flip) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::nio::ByteBuffer ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::graphics::OpenGLBitmap ();
-use org::allbinary::image::opengles::OpenGLESImage ();
-
-1;
 

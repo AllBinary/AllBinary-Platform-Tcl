@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation.compound
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::IndexedAnimation}
 
+if {[info object isa class ::SimultaneousCompoundIndexedAnimation]} {
+    oo::define ::SimultaneousCompoundIndexedAnimation superclass ::IndexedAnimation
+} else {
 oo::class create ::SimultaneousCompoundIndexedAnimation {
     superclass ::IndexedAnimation
+}
 }
 
 oo::define ::SimultaneousCompoundIndexedAnimation {

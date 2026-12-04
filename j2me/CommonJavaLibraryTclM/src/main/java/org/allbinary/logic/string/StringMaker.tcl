@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string
 
+if {[info object isa class ::StringMaker]} {
+    oo::define ::StringMaker superclass ::JObject
+} else {
 oo::class create ::StringMaker {
     superclass ::JObject
+}
 }
 
 oo::define ::StringMaker {

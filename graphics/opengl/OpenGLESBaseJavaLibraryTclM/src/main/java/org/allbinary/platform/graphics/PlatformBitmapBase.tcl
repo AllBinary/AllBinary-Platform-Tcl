@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.platform.graphics
 
+if {[info object isa class ::PlatformBitmapBase]} {
+    oo::define ::PlatformBitmapBase superclass ::JObject
+} else {
 oo::class create ::PlatformBitmapBase {
     superclass ::JObject
+}
 }
 
 oo::define ::PlatformBitmapBase {

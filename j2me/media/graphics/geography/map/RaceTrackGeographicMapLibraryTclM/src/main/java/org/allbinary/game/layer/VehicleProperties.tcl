@@ -11,51 +11,50 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::VehicleProperties;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{velocityProperties} = undef;
-    $self->{vehicleFrictionProperties} = undef;
+if {[info object isa class ::VehicleProperties]} {
+    oo::define ::VehicleProperties superclass ::JObject
+} else {
+oo::class create ::VehicleProperties {
+    superclass ::JObject
+}
 }
 
+oo::define ::VehicleProperties {
+    method initFields_VehicleProperties {} {
+        my jset velocityProperties {}
+        my jset vehicleFrictionProperties {}
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $velocityProperties, $vehicleFrictionProperties) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{velocityProperties} = $velocityProperties;
-        $self->{vehicleFrictionProperties} = $vehicleFrictionProperties;
-    return $self;
+    constructor {velocityProperties vehicleFrictionProperties} {
+        next
+        my initFields_VehicleProperties
+        my jset velocityProperties $velocityProperties
+        my jset vehicleFrictionProperties $vehicleFrictionProperties
+    }
+    
+
+    method getVehicleFrictionProperties {} {
+        return [my jget vehicleFrictionProperties]
+    }
+    
+
+    method setVehicleFrictionProperties {vehicleFrictionProperties} {
+        my jset vehicleFrictionProperties $vehicleFrictionProperties
+    }
+    
+
+    method getVelocityProperties {} {
+        return [my jget velocityProperties]
+    }
 }
 
-
-sub getVehicleFrictionProperties {
-    my ($self) = @_;
-        return $self->{vehicleFrictionProperties};
+namespace eval ::VehicleProperties {
 }
 
-
-sub setVehicleFrictionProperties {
-    my ($self, $vehicleFrictionProperties) = @_;
-        $self->{vehicleFrictionProperties} = $vehicleFrictionProperties;
-}
-
-
-sub getVelocityProperties {
-    my ($self) = @_;
-        return $self->{velocityProperties};
-}
-
-use java::lang::Object ();
-use org::allbinary::game::physics::velocity::VelocityProperties ();
-
-1;
 

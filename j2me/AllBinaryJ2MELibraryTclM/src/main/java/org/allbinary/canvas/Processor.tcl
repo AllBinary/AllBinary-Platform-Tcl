@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
 
+if {[info object isa class ::Processor]} {
+    oo::define ::Processor superclass ::JObject
+} else {
 oo::class create ::Processor {
     superclass ::JObject
+}
 }
 
 oo::define ::Processor {

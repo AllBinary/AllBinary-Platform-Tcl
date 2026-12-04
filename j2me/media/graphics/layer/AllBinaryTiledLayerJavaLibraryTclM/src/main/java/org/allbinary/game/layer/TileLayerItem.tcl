@@ -11,95 +11,82 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ABCustomItem}
 
-package org::allbinary::game::layer::TileLayerItem;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::form::item::ABCustomItem','org::allbinary::graphics::form::item::ABCustomItemInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{tiledLayer} = undef;
+if {[info object isa class ::TileLayerItem]} {
+    oo::define ::TileLayerItem superclass ::ABCustomItem
+} else {
+oo::class create ::TileLayerItem {
+    superclass ::ABCustomItem
+}
 }
 
+oo::define ::TileLayerItem {
+    method initFields_TileLayerItem {} {
+        my jset tiledLayer {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $label, $tiledLayer, $layout, $altText, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($label, $backgroundBasicColor, $foregroundBasicColor);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{tiledLayer} = $tiledLayer;
-    return $self;
+    constructor {label tiledLayer layout altText backgroundBasicColor foregroundBasicColor} {
+        next $label $backgroundBasicColor $foregroundBasicColor
+        my initFields_TileLayerItem
+        my jset tiledLayer $tiledLayer
+    }
+    
+
+    method setOwner {owner} {
+    }
+    
+
+    method getMinimumWidth {} {
+        return [[my jget tiledLayer] getWidth]
+    }
+    
+
+    method getMinimumHeight {} {
+        return [[my jget tiledLayer] getHeight]
+    }
+    
+
+    method getMinContentHeight {} {
+        return [[my jget tiledLayer] getHeight]
+    }
+    
+
+    method getMinContentWidth {} {
+        return [[my jget tiledLayer] getWidth]
+    }
+    
+
+    method getPrefContentHeight {width} {
+        return [[my jget tiledLayer] getHeight]
+    }
+    
+
+    method getPrefContentWidth {height} {
+        return [[my jget tiledLayer] getWidth]
+    }
+    
+
+    method paintXY {graphics x y} {
+        [my jget tiledLayer] setPosition $x $y [[my jget tiledLayer] getZP]
+        [my jget tiledLayer] paint $graphics
+    }
+    
+
+    method paintUnselected {graphics x y} {
+    }
+    
+
+    method getLabel {} {
+        return [next]
+    }
 }
 
-
-sub setOwner {
-    my ($self, $owner) = @_;
+namespace eval ::TileLayerItem {
 }
 
-
-sub getMinimumWidth {
-    my ($self) = @_;
-        return $self->{tiledLayer}->getWidth();
-}
-
-
-sub getMinimumHeight {
-    my ($self) = @_;
-        return $self->{tiledLayer}->getHeight();
-}
-
-
-sub getMinContentHeight {
-    my ($self) = @_;
-        return $self->{tiledLayer}->getHeight();
-}
-
-
-sub getMinContentWidth {
-    my ($self) = @_;
-        return $self->{tiledLayer}->getWidth();
-}
-
-
-sub getPrefContentHeight {
-    my ($self, $width) = @_;
-        return $self->{tiledLayer}->getHeight();
-}
-
-
-sub getPrefContentWidth {
-    my ($self, $height) = @_;
-        return $self->{tiledLayer}->getWidth();
-}
-
-
-sub paintXY {
-    my ($self, $graphics, $x, $y) = @_;
-        $self->{tiledLayer}->setPosition($x, $y, $self->{tiledLayer}->getZP());
-        $self->{tiledLayer}->paint($graphics);
-}
-
-
-sub paintUnselected {
-    my ($self, $graphics, $x, $y) = @_;
-}
-
-
-sub getLabel {
-    my ($self) = @_;
-        return $self->SUPER::getLabel();
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Screen ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::graphics::form::item::ABCustomItemInterface ();
-use org::allbinary::graphics::color::BasicColor ();
-
-1;
 

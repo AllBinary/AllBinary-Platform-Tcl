@@ -11,92 +11,88 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.thread
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseImageLoadingProcessor ::ABRunnable}
 
-package org::allbinary::thread::ConcurrentImageLoadingProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::thread::BaseImageLoadingProcessor';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{runnable} = undef;
+if {[info object isa class ::ConcurrentImageLoadingProcessor]} {
+    oo::define ::ConcurrentImageLoadingProcessor superclass ::BaseImageLoadingProcessor
+} else {
+oo::class create ::ConcurrentImageLoadingProcessor {
+    superclass ::BaseImageLoadingProcessor
+}
 }
 
+oo::define ::ConcurrentImageLoadingProcessor {
+    method initFields_ConcurrentImageLoadingProcessor {} {
+        my jset logUtil {}
+        my jset runnable {}
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $imageCache) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{runnable} = 'org::allbinary::thread::ImageCacheRunnable'->new($imageCache);
-    return $self;
+    constructor {imageCache} {
+        next
+        my initFields_ConcurrentImageLoadingProcessor
+        my jset runnable [::ConcurrentImageLoadingProcessor_ImageCacheRunnable new $imageCache]
+    }
+    
+
+    method runTask {} {
+        if {[expr {![[my jget runnable] isRunning]}]} {
+            [::ImageThreadPool::getInstance] runTask [my jget runnable]
+        }
+    }
 }
 
+namespace eval ::ConcurrentImageLoadingProcessor {
+}
 
-sub runTask {
-    my ($self) = @_;
-        if (!$self->{runnable}->isRunning()) {
-            'org::allbinary::thread::ImageThreadPool'->getInstance()->runTask($self->{runnable});
+if {[info object isa class ::ConcurrentImageLoadingProcessor_ImageCacheRunnable]} {
+    oo::define ::ConcurrentImageLoadingProcessor_ImageCacheRunnable superclass ::ABRunnable
+} else {
+oo::class create ::ConcurrentImageLoadingProcessor_ImageCacheRunnable {
+    superclass ::ABRunnable
+}
+}
+
+oo::define ::ConcurrentImageLoadingProcessor_ImageCacheRunnable {
+    method initFields_ConcurrentImageLoadingProcessor_ImageCacheRunnable {} {
+        my jset imageCache {}
+            
+        return
+    }
+        
+
+        constructor {imageCache} {
+        next
+        my initFields_ConcurrentImageLoadingProcessor_ImageCacheRunnable
+            my jset imageCache $imageCache
+        }
+        
+
+        method run {} {
+            set logUtil [::LogUtil::getInstance]
+            try {
+                my setRunning true
+                [my jget imageCache] waitForLoadNow
+                [my jget imageCache] loadImages
+                [my jget imageCache] loadRemainingAnimations
+                my setRunning false
+                set progressCanvas [::ProgressCanvasFactory::getInstance]
+                if {[expr {![$progressCanvas jget inProgress]}]} {
+                    $progressCanvas endFromInitialLazyLoadingComplete
+                }
+            } on error {e} {
+                my setRunning false
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
+            }
         }
 }
-{
-    package org::allbinary::thread::ImageCacheRunnable;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'org::allbinary::thread::ABRunnable';
-    
 
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{imageCache} = undef;
-    }
-    
+namespace eval ::ConcurrentImageLoadingProcessor_ImageCacheRunnable {
+}
 
-    sub new {
-        my ($class, $imageCache) = @_;
-        my $self = $class->SUPER::new();
-        _init_fields($self);
-            $self->{imageCache} = $imageCache;
-        return $self;
-    }
-    
-
-    sub run {
-        my ($self) = @_;
-            my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-            try {
-                $self->setRunning(1);
-                $self->{imageCache}->waitForLoadNow();
-                $self->{imageCache}->loadImages();
-                $self->{imageCache}->loadRemainingAnimations();
-                $self->setRunning(0);
-                my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-                if (!$progressCanvas->{inProgress}) {
-                    $progressCanvas->endFromInitialLazyLoadingComplete();
-                }
-            } catch ($e) {
-                $self->setRunning(0);
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            }
-    }
-    }
-
-
-use java::lang::Object ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::thread::BaseImageLoadingProcessor ();
-use org::allbinary::thread::ABRunnable ();
-use org::allbinary::thread::ImageThreadPool ();
-
-1;
 

@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package javax.microedition.lcdui
 
+if {[info object isa class ::NullCommandListener]} {
+    oo::define ::NullCommandListener superclass ::JObject
+} else {
 oo::class create ::NullCommandListener {
     superclass ::JObject
+}
 }
 
 oo::define ::NullCommandListener {

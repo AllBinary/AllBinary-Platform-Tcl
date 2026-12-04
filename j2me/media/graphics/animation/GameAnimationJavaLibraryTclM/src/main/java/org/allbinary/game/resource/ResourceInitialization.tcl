@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Init}
 
+if {[info object isa class ::ResourceInitialization]} {
+    oo::define ::ResourceInitialization superclass ::Init
+} else {
 oo::class create ::ResourceInitialization {
     superclass ::Init
+}
 }
 
 oo::define ::ResourceInitialization {

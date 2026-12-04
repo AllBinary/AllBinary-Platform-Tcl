@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image
 
+if {[info object isa class ::AnimationFactoryImageScaleUtil]} {
+    oo::define ::AnimationFactoryImageScaleUtil superclass ::JObject
+} else {
 oo::class create ::AnimationFactoryImageScaleUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::AnimationFactoryImageScaleUtil {

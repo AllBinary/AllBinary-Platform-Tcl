@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.damage
 
+if {[info object isa class ::DamageableInterface]} {
+    oo::define ::DamageableInterface superclass ::JObject
+} else {
 oo::class create ::DamageableInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::DamageableInterface {

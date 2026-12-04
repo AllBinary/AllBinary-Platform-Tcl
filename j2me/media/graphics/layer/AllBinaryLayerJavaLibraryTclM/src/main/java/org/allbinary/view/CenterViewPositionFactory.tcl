@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.view
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CenterStaticViewPositionFactory}
 
+if {[info object isa class ::CenterViewPositionFactory]} {
+    oo::define ::CenterViewPositionFactory superclass ::CenterStaticViewPositionFactory
+} else {
 oo::class create ::CenterViewPositionFactory {
     superclass ::CenterStaticViewPositionFactory
+}
 }
 
 oo::define ::CenterViewPositionFactory {

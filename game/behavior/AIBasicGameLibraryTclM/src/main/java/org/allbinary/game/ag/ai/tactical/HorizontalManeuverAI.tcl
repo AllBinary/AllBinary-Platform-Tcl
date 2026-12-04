@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.tactical
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicAI}
 
+if {[info object isa class ::HorizontalManeuverAI]} {
+    oo::define ::HorizontalManeuverAI superclass ::BasicAI
+} else {
 oo::class create ::HorizontalManeuverAI {
     superclass ::BasicAI
+}
 }
 
 oo::define ::HorizontalManeuverAI {

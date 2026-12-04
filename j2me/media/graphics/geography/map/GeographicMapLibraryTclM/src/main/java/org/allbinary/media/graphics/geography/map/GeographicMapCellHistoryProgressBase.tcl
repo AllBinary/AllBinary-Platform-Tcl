@@ -11,43 +11,60 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-package org::allbinary::media::graphics::geography::map::GeographicMapCellHistoryProgressBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::GeographicMapCellHistoryProgressBase'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::GeographicMapCellHistoryProgressBase::instance;
+if {[info object isa class ::GeographicMapCellHistoryProgressBase]} {
+    oo::define ::GeographicMapCellHistoryProgressBase superclass ::JObject
+} else {
+oo::class create ::GeographicMapCellHistoryProgressBase {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeographicMapCellHistoryProgressBase {
+    method initFields_GeographicMapCellHistoryProgressBase {} {
+        return
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+    constructor {} {
+        next
+        my initFields_GeographicMapCellHistoryProgressBase
+    }
+    
+
+    method init {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isAnyProgress {} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-sub init {
-    my ($self) = @_;
-        die ("RuntimeException");
+namespace eval ::GeographicMapCellHistoryProgressBase {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::GeographicMapCellHistoryProgressBase new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::GeographicMapCellHistoryProgressBase::staticGet_instance]
+    }
 }
 
-
-sub isAnyProgress {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

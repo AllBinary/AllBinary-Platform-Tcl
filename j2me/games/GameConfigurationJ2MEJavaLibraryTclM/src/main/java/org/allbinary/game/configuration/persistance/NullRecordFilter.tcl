@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.persistance
 
+if {[info object isa class ::NullRecordFilter]} {
+    oo::define ::NullRecordFilter superclass ::JObject
+} else {
 oo::class create ::NullRecordFilter {
     superclass ::JObject
+}
 }
 
 oo::define ::NullRecordFilter {

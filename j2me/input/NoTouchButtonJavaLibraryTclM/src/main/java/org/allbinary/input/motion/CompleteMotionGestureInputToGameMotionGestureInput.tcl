@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion
 
+if {[info object isa class ::CompleteMotionGestureInputToGameMotionGestureInput]} {
+    oo::define ::CompleteMotionGestureInputToGameMotionGestureInput superclass ::JObject
+} else {
 oo::class create ::CompleteMotionGestureInputToGameMotionGestureInput {
     superclass ::JObject
+}
 }
 
 oo::define ::CompleteMotionGestureInputToGameMotionGestureInput {

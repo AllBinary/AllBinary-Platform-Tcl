@@ -1,8 +1,13 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math.permutations
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Visitor}
 
+if {[info object isa class ::IntPermutationVisitor]} {
+    oo::define ::IntPermutationVisitor superclass ::Visitor
+} else {
 oo::class create ::IntPermutationVisitor {
     superclass ::Visitor
+}
 }
 
 oo::define ::IntPermutationVisitor {

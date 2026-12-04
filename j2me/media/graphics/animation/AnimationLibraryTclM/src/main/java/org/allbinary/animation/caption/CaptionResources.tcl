@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.caption
 
+if {[info object isa class ::CaptionResources]} {
+    oo::define ::CaptionResources superclass ::JObject
+} else {
 oo::class create ::CaptionResources {
     superclass ::JObject
+}
 }
 
 oo::define ::CaptionResources {

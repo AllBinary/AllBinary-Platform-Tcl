@@ -14,8 +14,12 @@
 # package org.allbinary.media.audio
 
 #NotDeviceSpecificMIDP2JavaLibrary
+if {[info object isa class ::AllBinaryMediaManager]} {
+    oo::define ::AllBinaryMediaManager superclass ::JObject
+} else {
 oo::class create ::AllBinaryMediaManager {
     superclass ::JObject
+}
 }
 
 oo::define ::AllBinaryMediaManager {

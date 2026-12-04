@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.globals
 
+if {[info object isa class ::Globals]} {
+    oo::define ::Globals superclass ::JObject
+} else {
 oo::class create ::Globals {
     superclass ::JObject
+}
 }
 
 oo::define ::Globals {
@@ -36,7 +40,7 @@ oo::define ::Globals {
         set commonStrings [::CommonStrings::getInstance]
         set appUrlGlobals [::AppUrlGlobals new]
         $appUrlGlobals setWebappPath $pathString
-        [::::staticGet_URLGLOBALS] init $appUrlGlobals
+        ::URLGLOBALS::init $appUrlGlobals
         ::WebappClassLoaderInfo::setLoader $classLoader
         set stringBuffer [::StringMaker new]
         $stringBuffer append "Setting Up AllBinary System Configuration Args: "
@@ -52,12 +56,12 @@ oo::define ::Globals {
             $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
             $stringBuffer append [[::CommonSeps::getInstance] jget EQUALS]
             $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
-            $stringBuffer append [[::::staticGet_URLGLOBALS] getWebappPath]
+            $stringBuffer append [::URLGLOBALS::getWebappPath]
             [my jget logUtil] putF [$stringBuffer toString] [self] [$commonStrings jget INIT]
         }
         $stringBuffer delete 0 [$stringBuffer length]
         $stringBuffer append "Webapp Path Set To: "
-        $stringBuffer append [[::::staticGet_URLGLOBALS] getWebappPath]
+        $stringBuffer append [::URLGLOBALS::getWebappPath]
         [my jget logUtil] putF [$stringBuffer toString] [self] [$commonStrings jget INIT]
     }
 }

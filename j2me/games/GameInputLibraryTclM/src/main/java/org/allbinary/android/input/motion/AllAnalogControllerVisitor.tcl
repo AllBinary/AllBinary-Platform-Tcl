@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AnalogControllerVisitor}
 
+if {[info object isa class ::AllAnalogControllerVisitor]} {
+    oo::define ::AllAnalogControllerVisitor superclass ::AnalogControllerVisitor
+} else {
 oo::class create ::AllAnalogControllerVisitor {
     superclass ::AnalogControllerVisitor
+}
 }
 
 oo::define ::AllAnalogControllerVisitor {

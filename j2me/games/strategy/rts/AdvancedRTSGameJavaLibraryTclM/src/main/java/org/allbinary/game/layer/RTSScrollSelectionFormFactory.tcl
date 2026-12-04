@@ -11,45 +11,38 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::RTSScrollSelectionFormFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::RTSScrollSelectionFormFactory]} {
+    oo::define ::RTSScrollSelectionFormFactory superclass ::JObject
+} else {
+oo::class create ::RTSScrollSelectionFormFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::RTSScrollSelectionFormFactory {
+    method initFields_RTSScrollSelectionFormFactory {} {
+        return
+    }
 
-# throws Exception
-sub getInstance {
-    my ($class, $formLabel, $items) = @_;
-        my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-        my $touchButtonLocationHelper = 'org::allbinary::input::motion::button::TouchButtonLocationHelper'->new();
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        my $menuX = 'org::allbinary::input::motion::button::CommonButtons'->getInstance()->{STANDARD_BUTTON_SIZE} + $touchButtonLocationHelper->getColumnsRemainderHalf();
-        my $width = $displayInfo->getLastWidth() - ($menuX * 2);
-        my $menuRectangle = 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->createXY($menuX, 16), $width, 'org::allbinary::input::motion::button::CommonButtons'->getInstance()->{STANDARD_BUTTON_SIZE});
-        return 'org::allbinary::graphics::form::MultipleScrollSelectionHorizontalForm'->createForm($formLabel, $items, $menuRectangle, 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->{HORIZONTAL_FORM}, 0, $basicColorFactory->{BLACK}, $basicColorFactory->{WHITE});
+    constructor {} {
+        next
+        my initFields_RTSScrollSelectionFormFactory
+    }
+    
 }
 
-use java::lang::Object ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::form::FormTypeFactory ();
-use org::allbinary::graphics::form::MultipleScrollSelectionHorizontalForm ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::input::motion::button::CommonButtons ();
-use org::allbinary::input::motion::button::TouchButtonLocationHelper ();
+namespace eval ::RTSScrollSelectionFormFactory {
+    proc getInstance {formLabel items} {
+        set basicColorFactory [::BasicColorFactory::getInstance]
+        set touchButtonLocationHelper [::TouchButtonLocationHelper new]
+        set displayInfo [::DisplayInfoSingleton::getInstance]
+        set menuX [expr {[[::CommonButtons::getInstance] jget STANDARD_BUTTON_SIZE] + [$touchButtonLocationHelper getColumnsRemainderHalf]}]
+        set width [expr {[$displayInfo getLastWidth] - ([jint [expr {$menuX * 2}]])}]
+        set menuRectangle [::Rectangle new [[::PointFactory::getInstance] createXY $menuX 16] $width [[::CommonButtons::getInstance] jget STANDARD_BUTTON_SIZE]]
+        return [::MultipleScrollSelectionHorizontalForm::createForm $formLabel $items $menuRectangle [[::FormTypeFactory::getInstance] jget HORIZONTAL_FORM] 0 [$basicColorFactory jget BLACK] [$basicColorFactory jget WHITE]]
+    }
+}
 
-1;
 

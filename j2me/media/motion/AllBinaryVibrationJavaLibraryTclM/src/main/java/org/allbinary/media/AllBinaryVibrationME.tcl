@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media
 
+if {[info object isa class ::AllBinaryVibrationME]} {
+    oo::define ::AllBinaryVibrationME superclass ::JObject
+} else {
 oo::class create ::AllBinaryVibrationME {
     superclass ::JObject
+}
 }
 
 oo::define ::AllBinaryVibrationME {

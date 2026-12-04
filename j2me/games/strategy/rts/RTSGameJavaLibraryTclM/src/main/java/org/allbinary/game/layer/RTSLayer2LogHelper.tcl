@@ -11,80 +11,89 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::RTSLayer2LogHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::RTSLayer2LogHelper'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::RTSLayer2LogHelper]} {
+    oo::define ::RTSLayer2LogHelper superclass ::JObject
+} else {
+oo::class create ::RTSLayer2LogHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::RTSLayer2LogHelper {
+    method initFields_RTSLayer2LogHelper {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::RTSLayer2LogHelper::instance;
+    constructor {} {
+        next
+        my initFields_RTSLayer2LogHelper
+    }
+    
+    
+
+    method steeringUp {pathFindingLayerInterface} {
+    }
+    
+
+    method steeringFireOrStop {pathFindingLayerInterface} {
+    }
+    
+
+    method buildingAbove {pathFindingLayerInterface} {
+    }
+    
+
+    method buildingChaseLeft {pathFindingLayerInterface angle} {
+    }
+    
+
+    method buildingChaseRight {pathFindingLayerInterface angle} {
+    }
+    
+
+    method buildingDown {pathFindingLayerInterface} {
+    }
+    
+
+    method buildingChaseDown {pathFindingLayerInterface angle} {
+    }
+    
+
+    method buildingChaseUp {pathFindingLayerInterface angle} {
+    }
+    
+
+    method buildingLeft {} {
+    }
+    
+
+    method buildingRight {} {
+    }
 }
 
-
-sub steeringUp {
-    my ($self, $pathFindingLayerInterface) = @_;
+namespace eval ::RTSLayer2LogHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::RTSLayer2LogHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::RTSLayer2LogHelper::staticGet_instance]
+    }
 }
 
-
-sub steeringFireOrStop {
-    my ($self, $pathFindingLayerInterface) = @_;
-}
-
-
-sub buildingAbove {
-    my ($self, $pathFindingLayerInterface) = @_;
-}
-
-
-sub buildingChaseLeft {
-    my ($self, $pathFindingLayerInterface, $angle) = @_;
-}
-
-
-sub buildingChaseRight {
-    my ($self, $pathFindingLayerInterface, $angle) = @_;
-}
-
-
-sub buildingDown {
-    my ($self, $pathFindingLayerInterface) = @_;
-}
-
-
-sub buildingChaseDown {
-    my ($self, $pathFindingLayerInterface, $angle) = @_;
-}
-
-
-sub buildingChaseUp {
-    my ($self, $pathFindingLayerInterface, $angle) = @_;
-}
-
-
-sub buildingLeft {
-    my ($self) = @_;
-}
-
-
-sub buildingRight {
-    my ($self) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

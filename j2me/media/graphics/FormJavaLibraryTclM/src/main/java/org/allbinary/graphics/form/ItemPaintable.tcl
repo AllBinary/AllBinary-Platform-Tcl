@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
 
+if {[info object isa class ::ItemPaintable]} {
+    oo::define ::ItemPaintable superclass ::JObject
+} else {
 oo::class create ::ItemPaintable {
     superclass ::JObject
+}
 }
 
 oo::define ::ItemPaintable {

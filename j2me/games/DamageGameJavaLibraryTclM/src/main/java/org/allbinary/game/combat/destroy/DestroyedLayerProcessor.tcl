@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicLayerProcessor}
 
+if {[info object isa class ::DestroyedLayerProcessor]} {
+    oo::define ::DestroyedLayerProcessor superclass ::BasicLayerProcessor
+} else {
 oo::class create ::DestroyedLayerProcessor {
     superclass ::BasicLayerProcessor
+}
 }
 
 oo::define ::DestroyedLayerProcessor {

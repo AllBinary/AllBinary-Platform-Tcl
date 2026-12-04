@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CompositeSound}
 
+if {[info object isa class ::ErrorSound]} {
+    oo::define ::ErrorSound superclass ::CompositeSound
+} else {
 oo::class create ::ErrorSound {
     superclass ::CompositeSound
+}
 }
 
 oo::define ::ErrorSound {

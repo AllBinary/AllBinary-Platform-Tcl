@@ -11,57 +11,51 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles.renderer
 
-package org::allbinary::graphics::opengles::renderer::EmulatorCustomRenderer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{renderStrings} = 'org::allbinary::graphics::opengles::renderer::RendererStrings'->getInstance();
+if {[info object isa class ::EmulatorCustomRenderer]} {
+    oo::define ::EmulatorCustomRenderer superclass ::JObject
+} else {
+oo::class create ::EmulatorCustomRenderer {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::EmulatorCustomRenderer {
+    method initFields_EmulatorCustomRenderer {} {
+        my jset logUtil {}
+        my jset commonStrings {}
+        my jset renderStrings {}
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset renderStrings [::RendererStrings::getInstance]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_EmulatorCustomRenderer
+    }
+    
 
-sub onSurfaceCreated {
-    my ($self, $gl, $eglConfig) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{renderStrings}->{ON_SURFACE_CREATED});
-        my $initEmulatorFactory = 'org::allbinary::emulator::InitEmulatorFactory'->getInstance();
-        if (!$initEmulatorFactory->isInitEmulator()) {
+    method onSurfaceCreated {gl eglConfig} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED]
+        set initEmulatorFactory [::InitEmulatorFactory::getInstance]
+        if {[expr {![$initEmulatorFactory isInitEmulator]}]} {
             try {
-                my $WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization";
-                while (!$initEmulatorFactory->isInitEmulator()) {
-                    'org::allbinary::logic::communication::log::PreLogUtil'->put($WAIT_FOR_EMULATOR, $self, $self->{renderStrings}->{ON_SURFACE_CREATED});
-                    Time::HiRes::sleep((180) / 1000);
+                set WAIT_FOR_EMULATOR "Waiting on Emulator Initialization"
+                while {[expr {![$initEmulatorFactory isInitEmulator]}]} {
+                    ::PreLogUtil::put $WAIT_FOR_EMULATOR [self] [[my jget renderStrings] jget ON_SURFACE_CREATED]
+                    ::Thread::sleep 180
                 }
-            } catch ($e) {
-                $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{renderStrings}->{ON_SURFACE_CREATED}, $e);
+            } on error {e} {
+                [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED] $e
             }
         }
+    }
 }
 
-use java::lang::Object ();
-use javax::microedition::khronos::egl::EGLConfig ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::emulator::InitEmulatorFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::graphics::opengles::renderer::RendererStrings ();
-use java::lang::Thread ();
+namespace eval ::EmulatorCustomRenderer {
+}
 
-1;
 

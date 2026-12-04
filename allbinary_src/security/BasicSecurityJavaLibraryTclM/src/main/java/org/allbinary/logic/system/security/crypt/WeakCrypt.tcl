@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt
 
+if {[info object isa class ::WeakCrypt]} {
+    oo::define ::WeakCrypt superclass ::JObject
+} else {
 oo::class create ::WeakCrypt {
     superclass ::JObject
+}
 }
 
 oo::define ::WeakCrypt {

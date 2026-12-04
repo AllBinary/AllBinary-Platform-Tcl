@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
+if {[info object isa class ::GameFeatureEventHandler]} {
+    oo::define ::GameFeatureEventHandler superclass ::BasicEventHandler
+} else {
 oo::class create ::GameFeatureEventHandler {
     superclass ::BasicEventHandler
+}
 }
 
 oo::define ::GameFeatureEventHandler {

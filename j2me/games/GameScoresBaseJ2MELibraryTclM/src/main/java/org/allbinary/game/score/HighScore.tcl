@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
 
+if {[info object isa class ::HighScore]} {
+    oo::define ::HighScore superclass ::JObject
+} else {
 oo::class create ::HighScore {
     superclass ::JObject
+}
 }
 
 oo::define ::HighScore {

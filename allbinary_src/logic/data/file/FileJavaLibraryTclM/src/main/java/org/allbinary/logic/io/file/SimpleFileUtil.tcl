@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
 
+if {[info object isa class ::SimpleFileUtil]} {
+    oo::define ::SimpleFileUtil superclass ::JObject
+} else {
 oo::class create ::SimpleFileUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::SimpleFileUtil {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.util
 
+if {[info object isa class ::CircularIndexUtil]} {
+    oo::define ::CircularIndexUtil superclass ::JObject
+} else {
 oo::class create ::CircularIndexUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::CircularIndexUtil {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.vector
 
+if {[info object isa class ::VectorInfo]} {
+    oo::define ::VectorInfo superclass ::JObject
+} else {
 oo::class create ::VectorInfo {
     superclass ::JObject
+}
 }
 
 oo::define ::VectorInfo {

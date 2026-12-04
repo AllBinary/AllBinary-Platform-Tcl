@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.layer.event
 
+if {[info object isa class ::ScrollMapEventListenerInterface]} {
+    oo::define ::ScrollMapEventListenerInterface superclass ::JObject
+} else {
 oo::class create ::ScrollMapEventListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ScrollMapEventListenerInterface {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.emulator.swt
 
+if {[info object isa class ::SWTProcessor]} {
+    oo::define ::SWTProcessor superclass ::JObject
+} else {
 oo::class create ::SWTProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::SWTProcessor {

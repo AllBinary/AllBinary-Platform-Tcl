@@ -14,8 +14,12 @@
 # package org.allbinary.animation.image
 
 #TWB - Adjustments should be done in the resource creation and not at the animation level
+if {[info object isa class ::PooledImageArrayRotationAnimationFactory]} {
+    oo::define ::PooledImageArrayRotationAnimationFactory superclass ::JObject
+} else {
 oo::class create ::PooledImageArrayRotationAnimationFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::PooledImageArrayRotationAnimationFactory {

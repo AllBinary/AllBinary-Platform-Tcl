@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
+if {[info object isa class ::VectorRotationGenerator]} {
+    oo::define ::VectorRotationGenerator superclass ::JObject
+} else {
 oo::class create ::VectorRotationGenerator {
     superclass ::JObject
+}
 }
 
 oo::define ::VectorRotationGenerator {

@@ -11,162 +11,158 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WaypointLogHelper}
 
-package org::allbinary::game::layer::waypoint::WaypointSelectedLogHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::waypoint::WaypointLogHelper';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::waypoint::WaypointSelectedLogHelper'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{stringUtil} = 'org::allbinary::logic::string::StringUtil'->getInstance();
+if {[info object isa class ::WaypointSelectedLogHelper]} {
+    oo::define ::WaypointSelectedLogHelper superclass ::WaypointLogHelper
+} else {
+oo::class create ::WaypointSelectedLogHelper {
+    superclass ::WaypointLogHelper
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::WaypointSelectedLogHelper {
+    method initFields_WaypointSelectedLogHelper {} {
+        my jset logUtil {}
+        my jset commonSeps {}
+        my jset stringUtil {}
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonSeps [::CommonSeps::getInstance]
+        my jset stringUtil [::StringUtil::getInstance]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_WaypointSelectedLogHelper
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::waypoint::WaypointSelectedLogHelper::instanceC;
-}
-
-
-sub onWaypointEvent {
-    my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append(" onWaypointEvent: ");
-        $stringBuffer->append($advancedRTSGameLayer->getName());
-        if (defined($advancedRTSGameLayer->getParentLayer())) {
-            $stringBuffer->append(" With Parent: ");
-            $stringBuffer->append($advancedRTSGameLayer->getParentLayer()->getName());
+    method onWaypointEvent {associatedAdvancedRTSGameLayer advancedRTSGameLayer} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append " onWaypointEvent: "
+        $stringBuffer append [$advancedRTSGameLayer getName]
+        if {[expr {[$advancedRTSGameLayer getParentLayer] ne {}}]} {
+            $stringBuffer append " With Parent: "
+            $stringBuffer append [[$advancedRTSGameLayer getParentLayer] getName]
         }
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "onWaypointEvent");
-}
+        [my jget logUtil] putF [$stringBuffer toString] [self] "onWaypointEvent"
+    }
+    
 
-
-sub addWaypointFromBuilding {
-    my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append(" Adding Waypoint: ");
-        $stringBuffer->append($advancedRTSGameLayer->getName());
-        if (defined($advancedRTSGameLayer->getParentLayer())) {
-            $stringBuffer->append(" With Parent: ");
-            $stringBuffer->append($advancedRTSGameLayer->getParentLayer()->getName());
+    method addWaypointFromBuilding {associatedAdvancedRTSGameLayer advancedRTSGameLayer} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append " Adding Waypoint: "
+        $stringBuffer append [$advancedRTSGameLayer getName]
+        if {[expr {[$advancedRTSGameLayer getParentLayer] ne {}}]} {
+            $stringBuffer append " With Parent: "
+            $stringBuffer append [[$advancedRTSGameLayer getParentLayer] getName]
         }
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: onWaypointEvent");
-}
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: onWaypointEvent"
+    }
+    
 
+    method addWaypointFromBuildingList {associatedAdvancedRTSGameLayer advancedRTSGameLayer list} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append " Waypoints: "
+        $stringBuffer append [[my jget stringUtil] toString1 $list]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: onWaypointEvent"
+    }
+    
 
-sub addWaypointFromBuildingList {
-    my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer, $list) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append(" Waypoints: ");
-        $stringBuffer->append($self->{stringUtil}->toString($list));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: onWaypointEvent");
-}
+    method insertWaypoint {associatedAdvancedRTSGameLayer index rtsLayer waypointName} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append $waypointName
+        $stringBuffer append " Insert: "
+        $stringBuffer append [$rtsLayer getName]
+        $stringBuffer append " for Waypoint: "
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: insertWaypoint"
+    }
+    
 
+    method insertWaypointList {associatedAdvancedRTSGameLayer index rtsLayer waypointName list} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append $waypointName
+        $stringBuffer append " Insert: "
+        $stringBuffer append [$rtsLayer getName]
+        $stringBuffer append " Waypoints: "
+        $stringBuffer append [[my jget stringUtil] toString1 $list]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: insertWaypoint"
+    }
+    
 
-sub insertWaypoint {
-    my ($self, $associatedAdvancedRTSGameLayer, $index, $rtsLayer, $waypointName) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($waypointName);
-        $stringBuffer->append(" Insert: ");
-        $stringBuffer->append($rtsLayer->getName());
-        $stringBuffer->append(" for Waypoint: ");
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: insertWaypoint");
-}
+    method setRandomGeographicMapCellHistoryList {associatedAdvancedRTSGameLayer pathsList} {
+        set size [$pathsList size]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
+        $stringBuffer append [[my jget commonSeps] jget SPACE]
+        $stringBuffer append [[::CommonLabels::getInstance] jget START]
+        $stringBuffer appendint $size
+        $stringBuffer append " -> "
+        $stringBuffer append [[my jget stringUtil] toString1 $pathsList]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: setRandomGeographicMapCellHistory"
+    }
+    
 
+    method moveAwayFromBuilding {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Trying to move away from building"] toString] [self] "selected: moveAwayFromBuilding"
+    }
+    
 
-sub insertWaypointList {
-    my ($self, $associatedAdvancedRTSGameLayer, $index, $rtsLayer, $waypointName, $list) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append($waypointName);
-        $stringBuffer->append(" Insert: ");
-        $stringBuffer->append($rtsLayer->getName());
-        $stringBuffer->append(" Waypoints: ");
-        $stringBuffer->append($self->{stringUtil}->toString($list));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: insertWaypoint");
-}
+    method needToMove {associatedAdvancedRTSGameLayer unitWaypointBehavior} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append [$unitWaypointBehavior getMovementLogicAsString]] toString] [self] "needToMove"
+    }
+    
 
+    method setRandomGeographicMapCellHistory {associatedAdvancedRTSGameLayer} {
+        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " pathsList is null"] toString] [self] "setRandomGeographicMapCellHistory"
+    }
+    
 
-sub setRandomGeographicMapCellHistoryList {
-    my ($self, $associatedAdvancedRTSGameLayer, $pathsList) = @_;
-        my $size = $pathsList->size();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($associatedAdvancedRTSGameLayer->getName());
-        $stringBuffer->append($self->{commonSeps}->{SPACE});
-        $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{START});
-        $stringBuffer->appendint($size);
-        $stringBuffer->append(" -> ");
-        $stringBuffer->append($self->{stringUtil}->toString($pathsList));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selected: setRandomGeographicMapCellHistory");
-}
-
-
-sub moveAwayFromBuilding {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" Trying to move away from building")->toString(), $self, "selected: moveAwayFromBuilding");
-}
-
-
-sub needToMove {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append($unitWaypointBehavior->getMovementLogicAsString())->toString(), $self, "needToMove");
-}
-
-
-sub setRandomGeographicMapCellHistory {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" pathsList is null")->toString(), $self, "setRandomGeographicMapCellHistory");
-}
-
-
-sub setCurrentPathGeographicMapCellPosition {
-    my ($self, $associatedAdvancedRTSGameLayer, $existingCurrentPathGeographicMapCellPosition, $currentPathGeographicMapCellPosition) = @_;
-        if (!defined($existingCurrentPathGeographicMapCellPosition)) {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" currentPathGeographicMapCellPosition: ")->append($self->{stringUtil}->toString($currentPathGeographicMapCellPosition))->toString(), $self, "setCurrentPathGeographicMapCellPosition");
+    method setCurrentPathGeographicMapCellPosition {associatedAdvancedRTSGameLayer existingCurrentPathGeographicMapCellPosition currentPathGeographicMapCellPosition} {
+        if {[expr {$existingCurrentPathGeographicMapCellPosition eq {}}]} {
+            [my jget logUtil] putF [[[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " currentPathGeographicMapCellPosition: "] append [[my jget stringUtil] toString1 $currentPathGeographicMapCellPosition]] toString] [self] "setCurrentPathGeographicMapCellPosition"
         }
-}
+    }
+    
 
-
-sub setNextUnvisitedPathGeographicMapCellPosition {
-    my ($self, $associatedAdvancedRTSGameLayer, $existingNextUnvisitedPathGeographicMapCellPosition, $nextUnvisitedPathGeographicMapCellPosition) = @_;
-        if ($existingNextUnvisitedPathGeographicMapCellPosition != $nextUnvisitedPathGeographicMapCellPosition) {
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($associatedAdvancedRTSGameLayer->getName())->append(" nextUnvisitedPathGeographicMapCellPosition: ")->append($self->{stringUtil}->toString($nextUnvisitedPathGeographicMapCellPosition))->toString(), $self, "setNextUnvisitedPathGeographicMapCellPosition");
+    method setNextUnvisitedPathGeographicMapCellPosition {associatedAdvancedRTSGameLayer existingNextUnvisitedPathGeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition} {
+        if {[expr {$existingNextUnvisitedPathGeographicMapCellPosition ne $nextUnvisitedPathGeographicMapCellPosition}]} {
+            [my jget logUtil] putF [[[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " nextUnvisitedPathGeographicMapCellPosition: "] append [[my jget stringUtil] toString1 $nextUnvisitedPathGeographicMapCellPosition]] toString] [self] "setNextUnvisitedPathGeographicMapCellPosition"
         }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::layer::waypoint::WaypointLogHelper ();
+namespace eval ::WaypointSelectedLogHelper {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::WaypointSelectedLogHelper new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::WaypointSelectedLogHelper::staticGet_instanceC]
+    }
+}
 
-1;
 

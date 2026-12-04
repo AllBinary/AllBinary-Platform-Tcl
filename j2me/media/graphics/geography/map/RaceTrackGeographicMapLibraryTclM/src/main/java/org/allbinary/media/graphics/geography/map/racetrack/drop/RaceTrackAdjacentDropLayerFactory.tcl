@@ -11,66 +11,74 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack.drop
 
-package org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropLayerFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $DROP_LAYER_FACTORY, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropLayerFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
+if {[info object isa class ::RaceTrackAdjacentDropLayerFactory]} {
+    oo::define ::RaceTrackAdjacentDropLayerFactory superclass ::JObject
+} else {
+oo::class create ::RaceTrackAdjacentDropLayerFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::RaceTrackAdjacentDropLayerFactory {
+    method initFields_RaceTrackAdjacentDropLayerFactory {} {
+        my jset list {}
+        my jset basicArrayListUtil {}
+        my jset list [::BasicArrayListD new]
+        my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+    constructor {} {
+        next
+        my initFields_RaceTrackAdjacentDropLayerFactory
+    }
+    
+
+    method clear {} {
+        [my jget list] clear
+    }
+    
+    
+
+    method getSize {} {
+        return [[my jget list] size]
+    }
+    
+
+    method getRandomInstance {} {
+        return [[my jget basicArrayListUtil] getRandom [my jget list]]
+    }
+    
+
+    method add {layerInterfaceFactoryInterface} {
+        [my jget list] add $layerInterfaceFactoryInterface
+    }
 }
 
-
-sub clear {
-    my ($self) = @_;
-        $self->{list}->clear();
+namespace eval ::RaceTrackAdjacentDropLayerFactory {
+    variable DROP_LAYER_FACTORYValue {}
+    variable DROP_LAYER_FACTORYSet 0
+    proc staticGet_DROP_LAYER_FACTORY {} {
+        variable DROP_LAYER_FACTORYValue
+        variable DROP_LAYER_FACTORYSet
+        if {!$DROP_LAYER_FACTORYSet} {
+            set DROP_LAYER_FACTORYSet 1
+            set DROP_LAYER_FACTORYValue [::RaceTrackAdjacentDropLayerFactory new]
+        }
+        return $DROP_LAYER_FACTORYValue
+    }
+    proc staticSet_DROP_LAYER_FACTORY {value} {
+        variable DROP_LAYER_FACTORYValue
+        variable DROP_LAYER_FACTORYSet
+        set DROP_LAYER_FACTORYSet 1
+        set DROP_LAYER_FACTORYValue $value
+    }
+    proc getInstance {} {
+        return [::RaceTrackAdjacentDropLayerFactory::staticGet_DROP_LAYER_FACTORY]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropLayerFactory::DROP_LAYER_FACTORY;
-}
-
-
-sub getSize {
-    my ($self) = @_;
-        return $self->{list}->size();
-}
-
-
-sub getRandomInstance {
-    my ($self) = @_;
-        return $self->{basicArrayListUtil}->getRandom($self->{list});
-}
-
-
-sub add {
-    my ($self, $layerInterfaceFactoryInterface) = @_;
-        $self->{list}->add($layerInterfaceFactoryInterface);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::layer::LayerInterfaceFactoryInterface ();
-
-1;
 

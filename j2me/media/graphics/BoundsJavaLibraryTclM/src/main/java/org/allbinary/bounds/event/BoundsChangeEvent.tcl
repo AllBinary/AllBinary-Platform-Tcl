@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.bounds.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
+if {[info object isa class ::BoundsChangeEvent]} {
+    oo::define ::BoundsChangeEvent superclass ::AllBinaryEventObject
+} else {
 oo::class create ::BoundsChangeEvent {
     superclass ::AllBinaryEventObject
+}
 }
 
 oo::define ::BoundsChangeEvent {

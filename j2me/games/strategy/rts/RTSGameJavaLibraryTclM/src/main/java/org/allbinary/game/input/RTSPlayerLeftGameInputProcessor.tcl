@@ -11,34 +11,35 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RTSPlayerGameInputProcessor}
 
-package org::allbinary::game::input::RTSPlayerLeftGameInputProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::RTSPlayerGameInputProcessor';
-
-
-
-sub new {
-    my ($class, $rtsPlayerGameInput) = @_;
-    my $self = $class->SUPER::new($rtsPlayerGameInput);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::RTSPlayerLeftGameInputProcessor]} {
+    oo::define ::RTSPlayerLeftGameInputProcessor superclass ::RTSPlayerGameInputProcessor
+} else {
+oo::class create ::RTSPlayerLeftGameInputProcessor {
+    superclass ::RTSPlayerGameInputProcessor
+}
 }
 
+oo::define ::RTSPlayerLeftGameInputProcessor {
+    method initFields_RTSPlayerLeftGameInputProcessor {} {
+        return
+    }
+    
 
-# throws Exception
-sub processEvent {
-    my ($self, $allbinaryLayerManager, $gameKeyEvent) = @_;
-        $self->{rtsPlayerGameInput}->left();
+    constructor {rtsPlayerGameInput} {
+        next $rtsPlayerGameInput
+        my initFields_RTSPlayerLeftGameInputProcessor
+    }
+    
+
+    method processEvent {allbinaryLayerManager gameKeyEvent} {
+        [my jget rtsPlayerGameInput] left
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::game::input::RTSPlayerGameInputProcessor ();
+namespace eval ::RTSPlayerLeftGameInputProcessor {
+}
 
-1;
 

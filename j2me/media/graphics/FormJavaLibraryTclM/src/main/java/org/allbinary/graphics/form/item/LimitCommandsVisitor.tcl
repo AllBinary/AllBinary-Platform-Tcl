@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Visitor}
 
+if {[info object isa class ::LimitCommandsVisitor]} {
+    oo::define ::LimitCommandsVisitor superclass ::Visitor
+} else {
 oo::class create ::LimitCommandsVisitor {
     superclass ::Visitor
+}
 }
 
 oo::define ::LimitCommandsVisitor {

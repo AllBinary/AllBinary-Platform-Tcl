@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseCircularPool}
 
+if {[info object isa class ::AllBinaryLayerCircularPool]} {
+    oo::define ::AllBinaryLayerCircularPool superclass ::BaseCircularPool
+} else {
 oo::class create ::AllBinaryLayerCircularPool {
     superclass ::BaseCircularPool
+}
 }
 
 oo::define ::AllBinaryLayerCircularPool {

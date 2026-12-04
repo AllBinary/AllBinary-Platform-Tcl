@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
 
+if {[info object isa class ::CurrentlyPressedTouchButtonSingleton]} {
+    oo::define ::CurrentlyPressedTouchButtonSingleton superclass ::JObject
+} else {
 oo::class create ::CurrentlyPressedTouchButtonSingleton {
     superclass ::JObject
+}
 }
 
 oo::define ::CurrentlyPressedTouchButtonSingleton {

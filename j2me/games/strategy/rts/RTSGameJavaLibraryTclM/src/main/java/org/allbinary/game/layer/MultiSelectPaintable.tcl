@@ -11,95 +11,90 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SelectionHudPaintable}
 
-package org::allbinary::game::layer::MultiSelectPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::SelectionHudPaintable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{rootNameList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{totalCharArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_CHAR_ARRAY};
-    $self->{rootNamesString} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{TOTAL} = "Total Selected: ";
-    $self->{backgroundColor} = int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREY});
-    $self->{totalWidth} = 0;
-    $self->{textLine2Y} = 0;
+if {[info object isa class ::MultiSelectPaintable]} {
+    oo::define ::MultiSelectPaintable superclass ::SelectionHudPaintable
+} else {
+oo::class create ::MultiSelectPaintable {
+    superclass ::SelectionHudPaintable
+}
 }
 
+oo::define ::MultiSelectPaintable {
+    method initFields_MultiSelectPaintable {} {
+        my jset rootNameList {}
+        my jset totalCharArray {}
+        my jset rootNamesString {}
+        my jset TOTAL {}
+        my jset backgroundColor 0
+        my jset totalWidth 0
+        my jset textLine2Y 0
+        my jset rootNameList [::BasicArrayListD new]
+        my jset totalCharArray [[::NullUtil::getInstance] jget NULL_CHAR_ARRAY]
+        my jset rootNamesString [[::StringUtil::getInstance] jget EMPTY_STRING]
+        my jset TOTAL "Total Selected: "
+        my jset backgroundColor [[[::BasicColorFactory::getInstance] jget GREY] intValue]
+        my jset totalWidth 0
+        my jset textLine2Y 0
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    constructor {} {
+        next
+        my initFields_MultiSelectPaintable
+    }
+    
 
+    method updateMeasurement {graphics} {
+        next $graphics
+        set font [$graphics getFont]
+        my jset totalWidth [$font stringWidth [my jget TOTAL]]
+        my jset textLine2Y ([expr {[my jget y] + [$font getHeight]}])
+    }
+    
 
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        $self->SUPER::updateMeasurement($graphics);
-        my $font = $graphics->getFont();
-        $self->{totalWidth} = $font->stringWidth($self->{TOTAL});
-        $self->{textLine2Y} = ($self->{y} + $font->getHeight());
-}
-
-
-sub update {
-    my ($self, $list) = @_;
-        $self->clear();
-        my $size = $list->size();
-        $self->{totalCharArray} = $self->getPrimitiveLongUtil()->getCharArray($size);
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
-            my $rtsLayer = $list->get($index);
-            if (!$self->{rootNameList}->contains($rtsLayer->getRootName())) {
-                $self->{rootNameList}->add($rtsLayer->getRootName());
+    method update {list} {
+        my clear
+        set size [$list size]
+        my jset totalCharArray [[my getPrimitiveLongUtil] getCharArray $size]
+        for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set rtsLayer [$list get $index]
+            if {[expr {![[my jget rootNameList] contains [$rtsLayer getRootName]]}]} {
+                [my jget rootNameList] add [$rtsLayer getRootName]
             }
         }
-        my $COMMA_SEP = 'org::allbinary::string::CommonSeps'->getInstance()->{COMMA_SEP};
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        for (my $index = $self->{rootNameList}->size() - 1; $index >= 0; $index--) {
-            my $rootName = $self->{rootNameList}->get($index);
-            $stringBuffer->append($rootName);
-            if ($index != 0) {
-                $stringBuffer->append($COMMA_SEP);
+        set COMMA_SEP [[::CommonSeps::getInstance] jget COMMA_SEP]
+        set stringBuffer [::StringMaker new]
+        for {set index [jint [expr {[[my jget rootNameList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set rootName [[my jget rootNameList] get $index]
+            $stringBuffer append $rootName
+            if {[expr {$index != 0}]} {
+                $stringBuffer append $COMMA_SEP
             }
         }
-        $self->{rootNamesString} = $stringBuffer->toString();
+        my jset rootNamesString [$stringBuffer toString]
+    }
+    
+
+    method clear {} {
+        [my jget rootNameList] clear
+    }
+    
+
+    method paint {graphics} {
+        $graphics setColor [my jget backgroundColor]
+        $graphics drawRect [my getX] [my jget y] [my getWidth] [my getHeight]
+        $graphics setColor [my getColor]
+        $graphics drawString [my jget TOTAL] [my jget textX] [my jget y] 0
+        $graphics drawChars [my jget totalCharArray] 0 [[my getPrimitiveLongUtil] getCurrentTotalDigits] [expr {[my jget textX] + [my jget totalWidth]}] [my jget y] 0
+        $graphics drawString [my jget rootNamesString] [my jget textX] [my jget textLine2Y] 0
+    }
 }
 
-
-sub clear {
-    my ($self) = @_;
-        $self->{rootNameList}->clear();
+namespace eval ::MultiSelectPaintable {
 }
 
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $graphics->setColor($self->{backgroundColor});
-        $graphics->drawRect($self->getX(), $self->{y}, $self->getWidth(), $self->getHeight());
-        $graphics->setColor($self->getColor());
-        $graphics->drawString($self->{TOTAL}, $self->{textX}, $self->{y}, 0);
-        $graphics->drawChars($self->{totalCharArray}, 0, $self->getPrimitiveLongUtil()->getCurrentTotalDigits(), $self->{textX} + $self->{totalWidth}, $self->{y}, 0);
-        $graphics->drawString($self->{rootNamesString}, $self->{textX}, $self->{textLine2Y}, 0);
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::game::layer::SelectionHudPaintable ();
-
-1;
 

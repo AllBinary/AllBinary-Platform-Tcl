@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
+if {[info object isa class ::GameInputProcessorUtil]} {
+    oo::define ::GameInputProcessorUtil superclass ::JObject
+} else {
 oo::class create ::GameInputProcessorUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::GameInputProcessorUtil {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::J2MEGameInputMapping}
 
+if {[info object isa class ::MotionJ2MEGameInputMapping]} {
+    oo::define ::MotionJ2MEGameInputMapping superclass ::J2MEGameInputMapping
+} else {
 oo::class create ::MotionJ2MEGameInputMapping {
     superclass ::J2MEGameInputMapping
+}
 }
 
 oo::define ::MotionJ2MEGameInputMapping {

@@ -11,21 +11,28 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-# Java interface
-package org::allbinary::game::layer::VehiclePropertiesCompositeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getVehicleProperties {
-    my ($self) = @_;
-    die "abstract method getVehicleProperties";
+if {[info object isa class ::VehiclePropertiesCompositeInterface]} {
+    oo::define ::VehiclePropertiesCompositeInterface superclass ::JObject
+} else {
+oo::class create ::VehiclePropertiesCompositeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::VehiclePropertiesCompositeInterface {
+    method initFields_VehiclePropertiesCompositeInterface {} {
+        return
+    }
+    
 
-1;
+    method getVehicleProperties {} {
+        error [jexception AbstractMethodError getVehicleProperties]
+    }
+}
+
+namespace eval ::VehiclePropertiesCompositeInterface {
+}
+
 

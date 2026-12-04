@@ -14,8 +14,12 @@
 # package org.allbinary.media.audio
 
 #BasicPlayer
+if {[info object isa class ::PlayerComposite]} {
+    oo::define ::PlayerComposite superclass ::JObject
+} else {
 oo::class create ::PlayerComposite {
     superclass ::JObject
+}
 }
 
 oo::define ::PlayerComposite {

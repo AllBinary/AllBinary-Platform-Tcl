@@ -11,247 +11,223 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::NullVehicleLayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::game::layer::VehicleLayerInterface';
-
-tie our $NULL_VEHICLE_LAYER, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::NullVehicleLayer'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullVehicleLayer]} {
+    oo::define ::NullVehicleLayer superclass ::JObject
+} else {
+oo::class create ::NullVehicleLayer {
+    superclass ::JObject
+}
 }
 
+oo::define ::NullVehicleLayer {
+    method initFields_NullVehicleLayer {} {
+        return
+    }
 
-sub getName {
-    my ($self) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+        my initFields_NullVehicleLayer
+    }
+    
+
+    method getName {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getGroupInterface {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setPosition {x y z} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getHeight {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getWidth {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getHalfHeight {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getHalfWidth {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getXP {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getYP {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getZP {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getX2 {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getY2 {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getZ2 {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isVisible {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method moveDXYZ {dx dy dz} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setVisible {visible} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method implmentsTickableInterface {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method implmentsCollidableInterface {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method implmentsGameInputInterface {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method implmentsArtificialIntelligenceCompositeInterface {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getType {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getVehicleProperties {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getGameKeyEventList {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getSpeedBasicDecimal {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isReadyForExplosion {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getRotationAnimationInterface {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setRotationAnimationInterface {animationInterface} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isDestroyed {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isFinish {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getFinalPosition {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method handleFinish {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getGeographicMapCellPositionTracking {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getGeographicMapCellHistoryArray {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setGeographicMapCellHistoryArray {geographicMapCellHistory} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method paint {graphics} {
+    }
+    
+
+    method paintThreed {graphics} {
+    }
 }
 
-
-sub getGroupInterface {
-    my ($self) = @_;
-        die ("RuntimeException");
+namespace eval ::NullVehicleLayer {
+    variable NULL_VEHICLE_LAYERValue {}
+    variable NULL_VEHICLE_LAYERSet 0
+    proc staticGet_NULL_VEHICLE_LAYER {} {
+        variable NULL_VEHICLE_LAYERValue
+        variable NULL_VEHICLE_LAYERSet
+        if {!$NULL_VEHICLE_LAYERSet} {
+            set NULL_VEHICLE_LAYERSet 1
+            set NULL_VEHICLE_LAYERValue [::NullVehicleLayer new]
+        }
+        return $NULL_VEHICLE_LAYERValue
+    }
+    proc staticSet_NULL_VEHICLE_LAYER {value} {
+        variable NULL_VEHICLE_LAYERValue
+        variable NULL_VEHICLE_LAYERSet
+        set NULL_VEHICLE_LAYERSet 1
+        set NULL_VEHICLE_LAYERValue $value
+    }
 }
 
-
-sub setPosition {
-    my ($self, $x, $y, $z) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getHeight {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getWidth {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getHalfHeight {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getHalfWidth {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getXP {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getYP {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getZP {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getX2 {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getY2 {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getZ2 {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isVisible {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub moveDXYZ {
-    my ($self, $dx, $dy, $dz) = @_;
-        die ("RuntimeException");
-}
-
-
-sub setVisible {
-    my ($self, $visible) = @_;
-        die ("RuntimeException");
-}
-
-
-sub implmentsTickableInterface {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub implmentsCollidableInterface {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub implmentsGameInputInterface {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub implmentsArtificialIntelligenceCompositeInterface {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getType {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getVehicleProperties {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getGameKeyEventList {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getSpeedBasicDecimal {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isReadyForExplosion {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getRotationAnimationInterface {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub setRotationAnimationInterface {
-    my ($self, $animationInterface) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isDestroyed {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isFinish {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getFinalPosition {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub handleFinish {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getGeographicMapCellPositionTracking {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getGeographicMapCellHistoryArray {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub setGeographicMapCellHistoryArray {
-    my ($self, $geographicMapCellHistory) = @_;
-        die ("RuntimeException");
-}
-
-
-sub paint {
-    my ($self, $graphics) = @_;
-}
-
-
-sub paintThreed {
-    my ($self, $graphics) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::RotationAnimation ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::logic::math::BasicDecimal ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionTracking ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::layer::VehicleLayerInterface ();
-
-1;
 

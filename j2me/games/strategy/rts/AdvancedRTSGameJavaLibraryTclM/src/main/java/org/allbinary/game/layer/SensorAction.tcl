@@ -11,30 +11,32 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::SensorAction;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{name} = undef;
+if {[info object isa class ::SensorAction]} {
+    oo::define ::SensorAction superclass ::JObject
+} else {
+oo::class create ::SensorAction {
+    superclass ::JObject
+}
 }
 
+oo::define ::SensorAction {
+    method initFields_SensorAction {} {
+        my jset name {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $name) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{name} = $name;
-    return $self;
+    constructor {name} {
+        next
+        my initFields_SensorAction
+        my jset name $name
+    }
 }
 
-use java::lang::Object ();
+namespace eval ::SensorAction {
+}
 
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game
 
+if {[info object isa class ::BasicHighScoresGameInfoFactory]} {
+    oo::define ::BasicHighScoresGameInfoFactory superclass ::JObject
+} else {
 oo::class create ::BasicHighScoresGameInfoFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicHighScoresGameInfoFactory {

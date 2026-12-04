@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.scroller
 
+if {[info object isa class ::RandomPatrolAIFactory]} {
+    oo::define ::RandomPatrolAIFactory superclass ::JObject
+} else {
 oo::class create ::RandomPatrolAIFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::RandomPatrolAIFactory {

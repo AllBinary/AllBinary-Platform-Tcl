@@ -14,8 +14,12 @@
 # package org.allbinary.logic.system.os
 
 #ActualPlatform
+if {[info object isa class ::SystemProperties]} {
+    oo::define ::SystemProperties superclass ::JObject
+} else {
 oo::class create ::SystemProperties {
     superclass ::JObject
+}
 }
 
 oo::define ::SystemProperties {

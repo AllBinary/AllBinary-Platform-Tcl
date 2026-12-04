@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.score.displayable
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CustomTextBox}
 
+if {[info object isa class ::HighScoreTextBox]} {
+    oo::define ::HighScoreTextBox superclass ::CustomTextBox
+} else {
 oo::class create ::HighScoreTextBox {
     superclass ::CustomTextBox
+}
 }
 
 oo::define ::HighScoreTextBox {

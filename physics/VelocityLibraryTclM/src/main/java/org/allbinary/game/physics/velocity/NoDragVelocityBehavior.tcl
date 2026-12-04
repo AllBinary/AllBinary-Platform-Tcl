@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics.velocity
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::VelocityBehaviorBase}
 
+if {[info object isa class ::NoDragVelocityBehavior]} {
+    oo::define ::NoDragVelocityBehavior superclass ::VelocityBehaviorBase
+} else {
 oo::class create ::NoDragVelocityBehavior {
     superclass ::VelocityBehaviorBase
+}
 }
 
 oo::define ::NoDragVelocityBehavior {

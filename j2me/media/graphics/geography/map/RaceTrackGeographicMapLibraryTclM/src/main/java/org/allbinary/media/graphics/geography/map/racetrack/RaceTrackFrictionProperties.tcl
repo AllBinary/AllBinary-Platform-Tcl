@@ -11,45 +11,45 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::RaceTrackFrictionProperties;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ROAD_FRICTION_NOMINATOR} = undef;
-    $self->{GROUND_FRICTION_NOMINATOR} = undef;
+if {[info object isa class ::RaceTrackFrictionProperties]} {
+    oo::define ::RaceTrackFrictionProperties superclass ::JObject
+} else {
+oo::class create ::RaceTrackFrictionProperties {
+    superclass ::JObject
+}
 }
 
+oo::define ::RaceTrackFrictionProperties {
+    method initFields_RaceTrackFrictionProperties {} {
+        my jset ROAD_FRICTION_NOMINATOR 0
+        my jset GROUND_FRICTION_NOMINATOR 0
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $roadFriction, $groundFriction) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{ROAD_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $roadFriction;
-        $self->{GROUND_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $groundFriction;
-    return $self;
+    constructor {roadFriction groundFriction} {
+        next
+        my initFields_RaceTrackFrictionProperties
+        my jset ROAD_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $roadFriction}]
+        my jset GROUND_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $groundFriction}]
+    }
+    
+
+    method getRoadFrictionNominator {} {
+        return [my jget ROAD_FRICTION_NOMINATOR]
+    }
+    
+
+    method getGroundFrictionNominator {} {
+        return [my jget GROUND_FRICTION_NOMINATOR]
+    }
 }
 
-
-sub getRoadFrictionNominator {
-    my ($self) = @_;
-        return $self->{ROAD_FRICTION_NOMINATOR};
+namespace eval ::RaceTrackFrictionProperties {
 }
 
-
-sub getGroundFrictionNominator {
-    my ($self) = @_;
-        return $self->{GROUND_FRICTION_NOMINATOR};
-}
-
-use java::lang::Object ();
-use org::allbinary::game::physics::friction::FrictionData ();
-
-1;
 

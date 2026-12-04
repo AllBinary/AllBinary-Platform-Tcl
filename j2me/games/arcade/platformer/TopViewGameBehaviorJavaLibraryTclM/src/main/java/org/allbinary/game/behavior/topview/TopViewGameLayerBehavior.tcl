@@ -11,89 +11,88 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameLayerBehavior}
 
-package org::allbinary::game::behavior::topview::TopViewGameLayerBehavior;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::behavior::GameLayerBehavior';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{maxGravityActionIndex} = undef;
-    $self->{isJumpAction} = 1;
-    $self->{isJumpOver} = 0;
-    $self->{isFallingWithoutJumpAttempt} = 0;
-    $self->{gravityActionIndex} = 0;
+if {[info object isa class ::TopViewGameLayerBehavior]} {
+    oo::define ::TopViewGameLayerBehavior superclass ::GameLayerBehavior
+} else {
+oo::class create ::TopViewGameLayerBehavior {
+    superclass ::GameLayerBehavior
+}
 }
 
+oo::define ::TopViewGameLayerBehavior {
+    method initFields_TopViewGameLayerBehavior {} {
+        my jset maxGravityActionIndex 0
+        my jset isJumpAction false
+        my jset isJumpOver false
+        my jset isFallingWithoutJumpAttempt false
+        my jset gravityActionIndex 0
+        
+        my jset isJumpAction true
+        my jset isJumpOver false
+        my jset isFallingWithoutJumpAttempt false
+        my jset gravityActionIndex 0
+        return
+    }
+    
 
-sub new {
-    my ($class, $maxGravityActionIndex) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{maxGravityActionIndex} = $maxGravityActionIndex;
-    return $self;
-}
+    constructor {maxGravityActionIndex} {
+        next
+        my initFields_TopViewGameLayerBehavior
+        my jset maxGravityActionIndex $maxGravityActionIndex
+    }
+    
 
-
-sub gravity {
-    my ($self) = @_;
-        if ($self->{gravityActionIndex} == 0) {
-            $self->{gravityActionIndex}++;
-            $self->{isFallingWithoutJumpAttempt} = 1;
+    method gravity {} {
+        if {[expr {[my jget gravityActionIndex] == 0}]} {
+            my jpostinc gravityActionIndex 1
+            my jset isFallingWithoutJumpAttempt true
         }
-}
+    }
+    
 
+    method land {velocityProperties} {
+        [$velocityProperties getVelocityYBasicDecimalP] setint 0
+        my landReset
+    }
+    
 
-sub land {
-    my ($self, $velocityProperties) = @_;
-        $velocityProperties->getVelocityYBasicDecimalP()->setint(0);
-        $self->landReset();
-}
+    method landReset {} {
+        my jset gravityActionIndex 0
+        my jset isFallingWithoutJumpAttempt false
+        my jset isJumpAction true
+        my jset isJumpOver false
+    }
+    
 
-
-sub landReset {
-    my ($self) = @_;
-        $self->{gravityActionIndex} = 0;
-        $self->{isFallingWithoutJumpAttempt} = 0;
-        $self->{isJumpAction} = 1;
-        $self->{isJumpOver} = 0;
-}
-
-
-sub up {
-    my ($self, $velocityProperties, $acceleration, $jumpBehavior, $accelerationMultiplier) = @_;
-        if (!$self->{isJumpOver}) {
-            if ($self->{gravityActionIndex} < $self->{maxGravityActionIndex}) {
-                my $acceleration2 = -$acceleration->getForward() * $accelerationMultiplier;
-                $velocityProperties->getVelocityYBasicDecimalP()->addint($acceleration2);
-                $velocityProperties->limitXYToForwardAndReverseMaxVelocity();
-                $self->{gravityActionIndex}++;
+    method up {velocityProperties acceleration jumpBehavior accelerationMultiplier} {
+        if {[expr {![my jget isJumpOver]}]} {
+            if {[expr {[my jget gravityActionIndex] < [my jget maxGravityActionIndex]}]} {
+                set acceleration2 [expr {[expr {-[$acceleration getForward]}] * $accelerationMultiplier}]
+                [$velocityProperties getVelocityYBasicDecimalP] addint $acceleration2
+                $velocityProperties limitXYToForwardAndReverseMaxVelocity
+                my jpostinc gravityActionIndex 1
             } else {
             }
         } else {
         }
-        if ($self->{isJumpAction}) {
-            $jumpBehavior->process();
-            $self->{isJumpAction} = 0;
+        if {[my jget isJumpAction]} {
+            $jumpBehavior process
+            my jset isJumpAction false
         }
+    }
+    
+
+    method inputFrames {velocityProperties} {
+        if {[expr {[expr {[my jget gravityActionIndex] > 0}] && [expr {[[$velocityProperties getVelocityYBasicDecimalP] getUnscaled] > 0}]}]} {
+            my jset isJumpOver true
+        }
+    }
 }
 
-
-sub inputFrames {
-    my ($self, $velocityProperties) = @_;
-        if ($self->{gravityActionIndex} > 0 && $velocityProperties->getVelocityYBasicDecimalP()->getUnscaled() > 0) {
-            $self->{isJumpOver} = 1;
-        }
+namespace eval ::TopViewGameLayerBehavior {
 }
 
-use java::lang::Object ();
-use org::allbinary::game::layer::behavior::GameLayerBehavior ();
-use org::allbinary::game::physics::acceleration::BasicAccelerationProperties ();
-use org::allbinary::game::physics::velocity::VelocityProperties ();
-
-1;
 

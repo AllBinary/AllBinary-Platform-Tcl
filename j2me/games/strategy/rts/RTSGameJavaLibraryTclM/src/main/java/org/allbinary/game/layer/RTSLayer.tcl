@@ -11,686 +11,614 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MultiPlayerGameLayer}
 
-package org::allbinary::game::layer::RTSLayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::multiplayer::layer::MultiPlayerGameLayer','org::allbinary::game::tick::TickableInterface','org::allbinary::game::input::GameInputInterface','org::allbinary::game::input::GameKeyEventSourceInterface','org::allbinary::game::layer::RTSInterface','org::allbinary::game::layer::PathFindingLayerInterface';
-
-our $id = 0;
-our $MAIN_INDEX = 0;
-our $SECONDARY_INDEX = 1;
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{debug} = 1;
-    $self->{showMoreCaptionStates} = $self->{debug};
-    $self->{inputProcessorArray} = [(undef) x ('org::allbinary::game::input::InputFactory'->getInstance()->{MAX})];
-    $self->{rtsLayer2LogHelper} = 'org::allbinary::game::layer::RTSLayer2LogHelper'->getInstance();
-    $self->{waypointLogHelperP} = 'org::allbinary::game::layer::waypoint::WaypointLogHelper'->getInstance();
-    $self->{waypoint2LogHelperP} = 'org::allbinary::game::layer::waypoint::Waypoint2LogHelper'->getInstance();
-    $self->{waypointRunnableLogHelperP} = 'org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper'->getInstance();
-    $self->{rtsFormInput} = undef;
-    $self->{verticleBuildAnimationInterface} = undef;
-    $self->{rangeAnimation} = undef;
-    $self->{initRangeAnimation} = undef;
-    $self->{sensorRangeAnimation} = undef;
-    $self->{initSensorRangeAnimation} = undef;
-    $self->{baseAnimationInterface} = undef;
-    $self->{buildFrameTimeHelper} = 'org::allbinary::time::TimeDelayHelper'->new(50);
-    $self->{buildAnimationInterface} = undef;
-    $self->{animationInterface} = undef;
-    $self->{initAnimationInterface} = undef;
-    $self->{indexedButShouldBeRotationAnimationInterface} = undef;
-    $self->{emptyAnimationInterface} = undef;
-    $self->{destroyAnimationInterface} = undef;
-    $self->{fireTimeHelper} = 'org::allbinary::time::TimeDelayHelper'->new(700);
-    $self->{rootName} = undef;
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-    $self->{BUILD_VALUE} = 63;
-    $self->{geographicMapCellPositionAreaBase} = undef;
-    $self->{healthInterface} = $org::allbinary::game::health::Health::NULL_HEALTH;
-    $self->{level} = 1;
-    $self->{maxLevel} = 1;
-    $self->{hackVerticleBuild} = $self->{BUILD_VALUE};
-    $self->{slightAngle} = 0;
-    $self->{percentCompleteP} = 0;
-    $self->{destroyed} = 0;
-    $self->{selected} = 0;
-    $self->{rtsLayerUtil} = 'org::allbinary::game::layer::RTSLayerUtil'->getInstance();
-    $self->{layerDistanceUtil} = 'org::allbinary::math::LayerDistanceUtil'->getInstance();
+if {[info object isa class ::RTSLayer]} {
+    oo::define ::RTSLayer superclass ::MultiPlayerGameLayer
+} else {
+oo::class create ::RTSLayer {
+    superclass ::MultiPlayerGameLayer
+}
 }
 
+oo::define ::RTSLayer {
+    method initFields_RTSLayer {} {
+        my jset debug false
+        my jset showMoreCaptionStates false
+        my jset inputProcessorArray {}
+        my jset rtsLayer2LogHelper {}
+        my jset waypointLogHelperP {}
+        my jset waypoint2LogHelperP {}
+        my jset waypointRunnableLogHelperP {}
+        my jset rtsFormInput {}
+        my jset verticleBuildAnimationInterface {}
+        my jset rangeAnimation {}
+        my jset initRangeAnimation {}
+        my jset sensorRangeAnimation {}
+        my jset initSensorRangeAnimation {}
+        my jset baseAnimationInterface {}
+        my jset buildFrameTimeHelper {}
+        my jset buildAnimationInterface {}
+        my jset animationInterface {}
+        my jset initAnimationInterface {}
+        my jset indexedButShouldBeRotationAnimationInterface {}
+        my jset emptyAnimationInterface {}
+        my jset destroyAnimationInterface {}
+        my jset fireTimeHelper {}
+        my jset rootName {}
+        my jset hashtable {}
+        my jset BUILD_VALUE 0
+        my jset geographicMapCellPositionAreaBase {}
+        my jset healthInterface {}
+        my jset level 0
+        my jset maxLevel 0
+        my jset hackVerticleBuild 0
+        my jset slightAngle 0
+        my jset percentCompleteP 0
+        my jset destroyed false
+        my jset selected false
+        my jset rtsLayerUtil {}
+        my jset layerDistanceUtil {}
+        my jset debug true
+        my jset showMoreCaptionStates [my jget debug]
+        my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {}]
+        my jset rtsLayer2LogHelper [::RTSLayer2LogHelper::getInstance]
+        my jset waypointLogHelperP [::WaypointLogHelper::getInstance]
+        my jset waypoint2LogHelperP [::Waypoint2LogHelper::getInstance]
+        my jset waypointRunnableLogHelperP [::WaypointRunnableLogHelper::getInstance]
+        
+        
+        
+        
+        
+        
+        
+        my jset buildFrameTimeHelper [::TimeDelayHelper new 50]
+        
+        
+        
+        
+        
+        
+        my jset fireTimeHelper [::TimeDelayHelper new 700]
+        
+        my jset hashtable [[::StdUtil::getInstance] createHashtable]
+        my jset BUILD_VALUE 63
+        
+        my jset healthInterface [::Health::staticGet_NULL_HEALTH]
+        my jset level 1
+        my jset maxLevel 1
+        my jset hackVerticleBuild [my jget BUILD_VALUE]
+        my jset slightAngle 0
+        my jset percentCompleteP 0
+        my jset destroyed false
+        my jset selected false
+        my jset rtsLayerUtil [::RTSLayerUtil::getInstance]
+        my jset layerDistanceUtil [::LayerDistanceUtil::getInstance]
+        return
+    }
+    
+    
 
-# throws Exception
-sub createSimulatedInstance {
-    my ($class, $remoteInfo) = @_;
-        my $nullAnimationInterfaceFactoryInterface = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance();
-        my $nullIndexedAnimationInterfaceFactoryInterface = 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance();
-        return 'org::allbinary::game::layer::RTSLayer'->new($org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO, 'org::allbinary::game::identification::GroupFactory'->getInstance()->{NULL_GROUP_ARRAY}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING}, $org::allbinary::game::health::Health::NULL_HEALTH, 'org::allbinary::game::input::form::NullRTSFormInputFactory'->getInstance(), $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullAnimationInterfaceFactoryInterface, $nullIndexedAnimationInterfaceFactoryInterface, 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance(), $org::allbinary::graphics::RectangleFactory::SINGLETON, 0, 0, 'org::allbinary::game::view::TileLayerPositionIntoViewPosition'->new());
-}
+    constructor {remoteInfo groupInterface rootName name healthInterface rtsFormInput animationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y viewPosition} {
+        next $remoteInfo $groupInterface $name $rectangle $viewPosition
+        my initFields_RTSLayer
+        my initInputProcessors
+        my jset rootName $rootName
+        my jset healthInterface $healthInterface
+        my jset rtsFormInput $rtsFormInput
+        my setPosition $x $y [my jget z]
+        my jset verticleBuildAnimationInterface [$verticleBuildAnimationInterfaceFactoryInterface getInstance 0]
+        my jset buildAnimationInterface [$buildAnimationInterfaceFactoryInterface getInstance 0]
+        my jset baseAnimationInterface [$baseAnimationInterfaceFactoryInterface getInstance 0]
+        my jset emptyAnimationInterface [$emptyAnimationInterfaceFactoryInterface getInstance 0]
+        my jset indexedButShouldBeRotationAnimationInterface [$animationInterfaceFactoryInterface getInstance 0]
+        my jset initAnimationInterface [my jget indexedButShouldBeRotationAnimationInterface]
+        my jset destroyAnimationInterface [$proceduralAnimationInterfaceFactoryInterface getInstanceAnimation [my jget indexedButShouldBeRotationAnimationInterface]]
+        set animation [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
+        my jset rangeAnimation $animation
+        my jset initRangeAnimation $animation
+        my jset sensorRangeAnimation $animation
+        my jset initSensorRangeAnimation $animation
+        my jset animationInterface [my jget initAnimationInterface]
+        my jset geographicMapCellPositionAreaBase [::GeographicMapCellPositionArea new [self]]
+    }
+    
 
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        next $allBinaryGameLayerManager
+        set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+        set viewPosition2 [my getViewPosition]
+        $viewPosition2 setTiledLayer $tiledLayer
+        my updateWaypointBehavior $geographicMapInterface
+    }
+    
 
-sub new {
-    my ($class, $remoteInfo, $groupInterface, $rootName, $name, $healthInterface, $rtsFormInput, $animationInterfaceFactoryInterface, $emptyAnimationInterfaceFactoryInterface, $baseAnimationInterfaceFactoryInterface, $buildAnimationInterfaceFactoryInterface, $verticleBuildAnimationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y, $viewPosition) = @_;
-    my $self = $class->SUPER::new($remoteInfo, $groupInterface, $name, $rectangle, $viewPosition);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->initInputProcessors();
-        $self->{rootName} = $rootName;
-        $self->{healthInterface} = $healthInterface;
-        $self->{rtsFormInput} = $rtsFormInput;
-        $self->setPosition($x, $y, $self->{z});
-        $self->{verticleBuildAnimationInterface} = $verticleBuildAnimationInterfaceFactoryInterface->getInstance(0);
-        $self->{buildAnimationInterface} = $buildAnimationInterfaceFactoryInterface->getInstance(0);
-        $self->{baseAnimationInterface} = $baseAnimationInterfaceFactoryInterface->getInstance(0);
-        $self->{emptyAnimationInterface} = $emptyAnimationInterfaceFactoryInterface->getInstance(0);
-        $self->{indexedButShouldBeRotationAnimationInterface} = $animationInterfaceFactoryInterface->getInstance(0);
-        $self->{initAnimationInterface} = $self->{indexedButShouldBeRotationAnimationInterface};
-        $self->{destroyAnimationInterface} = $proceduralAnimationInterfaceFactoryInterface->getInstanceAnimation($self->{indexedButShouldBeRotationAnimationInterface});
-        my $animation = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
-        $self->{rangeAnimation} = $animation;
-        $self->{initRangeAnimation} = $animation;
-        $self->{sensorRangeAnimation} = $animation;
-        $self->{initSensorRangeAnimation} = $animation;
-        $self->{animationInterface} = $self->{initAnimationInterface};
-        $self->{geographicMapCellPositionAreaBase} = 'org::allbinary::game::layer::GeographicMapCellPositionArea'->new($self);
-    return $self;
-}
+    method updateWaypointBehavior {geographicMapInterface} {
+        [my jget geographicMapCellPositionAreaBase] update $geographicMapInterface
+    }
+    
 
+    method construct {rtsPlayerLayerInterface} {
+        [::ViewPositionEventHandler::getInstance] addListener [self]
+        my jset animationInterface [my jget buildAnimationInterface]
+        my jset hackVerticleBuild 0
+    }
+    
 
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-        $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
-        my $geographicMapCompositeInterface = $self->{allBinaryGameLayerManagerP};
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        my $viewPosition2 = $self->getViewPosition();
-        $viewPosition2->setTiledLayer($tiledLayer);
-        $self->updateWaypointBehavior($geographicMapInterface);
-}
+    method select {} {
+        my jset rangeAnimation [my jget initRangeAnimation]
+        my jset sensorRangeAnimation [my jget initSensorRangeAnimation]
+        my setSelected true
+    }
+    
 
+    method deselect {} {
+        set animation [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
+        my jset rangeAnimation $animation
+        my jset sensorRangeAnimation $animation
+        my setSelected false
+    }
+    
 
-# throws Exception
-sub updateWaypointBehavior {
-    my ($self, $geographicMapInterface) = @_;
-        $self->{geographicMapCellPositionAreaBase}->update($geographicMapInterface);
-}
+    method setSelected {selected} {
+        my jset selected $selected
+    }
+    
 
+    method isSelected {} {
+        return [my jget selected]
+    }
+    
 
-# throws Exception
-sub construct {
-    my ($self, $rtsPlayerLayerInterface) = @_;
-        'org::allbinary::view::event::ViewPositionEventHandler'->getInstance()->addListener($self);
-        $self->{animationInterface} = $self->{buildAnimationInterface};
-        $self->{hackVerticleBuild} = 0;
-}
+    method getPercentComplete {} {
+        return [my jget percentCompleteP]
+    }
+    
 
+    method getScrollSelectionForm {} {
+        return [::ScrollSelectionForm::getNullScrollSelectionForm]
+    }
+    
 
-sub select {
-    my ($self) = @_;
-        $self->{rangeAnimation} = $self->{initRangeAnimation};
-        $self->{sensorRangeAnimation} = $self->{initSensorRangeAnimation};
-        $self->setSelected(1);
-}
+    method initInputProcessors {} {
+        ::GameInputProcessorUtil::init [my jget inputProcessorArray]
+    }
+    
 
+    method processBuiltTick {allBinaryLayerManager} {
+        my jset animationInterface [my jget indexedButShouldBeRotationAnimationInterface]
+    }
+    
 
-sub deselect {
-    my ($self) = @_;
-        my $animation = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
-        $self->{rangeAnimation} = $animation;
-        $self->{sensorRangeAnimation} = $animation;
-        $self->setSelected(0);
-}
-
-
-sub setSelected {
-    my ($self, $selected) = @_;
-        $self->{selected} = $selected;
-}
-
-
-sub isSelected {
-    my ($self) = @_;
-        return $self->{selected};
-}
-
-
-sub getPercentComplete {
-    my ($self) = @_;
-        return $self->{percentCompleteP};
-}
-
-
-sub getScrollSelectionForm {
-    my ($self) = @_;
-        return 'org::allbinary::graphics::form::ScrollSelectionForm'->getNullScrollSelectionForm();
-}
-
-
-sub initInputProcessors {
-    my ($self) = @_;
-        'org::allbinary::game::input::GameInputProcessorUtil'->init($self->{inputProcessorArray});
-}
-
-
-# throws Exception
-sub processBuiltTick {
-    my ($self, $allBinaryLayerManager) = @_;
-        $self->{animationInterface} = $self->{indexedButShouldBeRotationAnimationInterface};
-}
-
-
-sub processTick {
-    my ($self, $allBinaryLayerManager) = @_;
+    method processTick {allBinaryLayerManager} {
         try {
-            if ($self->isCompleted()) {
-                $self->processBuiltTick($allBinaryLayerManager);
+            if {[my isCompleted]} {
+                my processBuiltTick $allBinaryLayerManager
             } else {
-                $self->build();
+                my build
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processTick", $e);
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "processTick" $e
         }
-}
+    }
+    
 
+    method processInput {layerManager} {
+    }
+    
 
-# throws Exception
-sub processInput {
-    my ($self, $layerManager) = @_;
-}
+    method reload {} {
+    }
+    
 
+    method onMovement {trackingEvent} {
+    }
+    
 
-sub reload {
-    my ($self) = @_;
-}
+    method onMovementFound {trackingEvent} {
+    }
+    
 
+    method paint {graphics} {
+        next $graphics
+        set viewPosition [my getViewPosition]
+        set viewX [$viewPosition getX]
+        set viewY [$viewPosition getY]
+        [my getAnimationInterface] paintXY $graphics $viewX $viewY
+    }
+    
 
-sub onMovement {
-    my ($self, $trackingEvent) = @_;
-}
+    method damage {damage damageType} {
+    }
+    
 
+    method getSourceId {} {
+        return [::RTSLayer::staticGet_id]
+    }
+    
 
-# throws Exception
-sub onMovementFound {
-    my ($self, $trackingEvent) = @_;
-}
+    method downgrade {} {
+        [my jget rtsLayerUtil] downgrade [self]
+    }
+    
 
+    method upgrade {} {
+        [my jget rtsLayerUtil] upgrade [self]
+    }
+    
 
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->SUPER::paintFirst($graphics);
-        my $viewPosition = $self->getViewPosition();
-        my $viewX = $viewPosition->getX();
-        my $viewY = $viewPosition->getY();
-        $self->getAnimationInterface()->paintXY($graphics, $viewX, $viewY);
-}
-
-
-# throws Exception
-sub damage {
-    my ($self, $damage, $damageType) = @_;
-}
-
-
-sub getSourceId {
-    my ($self) = @_;
-        return $org::allbinary::game::layer::RTSLayer::id;
-}
-
-
-sub downgrade {
-    my ($self) = @_;
-        $self->{rtsLayerUtil}->downgrade($self);
-}
-
-
-sub upgrade {
-    my ($self) = @_;
-        $self->{rtsLayerUtil}->upgrade($self);
-}
-
-
-sub isCompleted {
-    my ($self) = @_;
-        if ($self->{hackVerticleBuild} < $self->{BUILD_VALUE}) {
-            return 0;
+    method isCompleted {} {
+        if {[expr {[my jget hackVerticleBuild] < [my jget BUILD_VALUE]}]} {
+            return false
         } else {
-            return 1;
+            return true
         }
-}
+    }
+    
 
-
-# throws Exception
-sub build {
-    my ($self) = @_;
-        if ($self->{buildFrameTimeHelper}->isTimeTNT()) {
-            $self->{animationInterface} = $self->{buildAnimationInterface};
-            $self->{verticleBuildAnimationInterface}->nextFrame();
-            $self->{hackVerticleBuild}++;
+    method build {} {
+        if {[[my jget buildFrameTimeHelper] isTimeTNT]} {
+            my jset animationInterface [my jget buildAnimationInterface]
+            [my jget verticleBuildAnimationInterface] nextFrame
+            my jpostinc hackVerticleBuild 1
         }
-        $self->{percentCompleteP} = int(100 * $self->{hackVerticleBuild} / $self->{BUILD_VALUE});
-        $self->getHudPaintable()->updateInfo();
-}
+        my jset percentCompleteP [jdiv [jint [expr {100 * [my jget hackVerticleBuild]}]] [my jget BUILD_VALUE]]
+        [my getHudPaintable] updateInfo
+    }
+    
 
+    method isSelfUpgradeable {} {
+        return true
+    }
+    
 
-sub isSelfUpgradeable {
-    my ($self) = @_;
-        return 1;
-}
+    method getCost {} {
+        return [[my jget rtsLayerUtil] getCost [self]]
+    }
+    
 
+    method getDowngradeCost {} {
+        return [[my jget rtsLayerUtil] getDowngradeCost [self]]
+    }
+    
 
-sub getCost {
-    my ($self) = @_;
-        return $self->{rtsLayerUtil}->getCost($self);
-}
+    method getUpgradeCost {} {
+        return [[my jget rtsLayerUtil] getUpgradeCost [self]]
+    }
+    
 
-
-sub getDowngradeCost {
-    my ($self) = @_;
-        return $self->{rtsLayerUtil}->getDowngradeCost($self);
-}
-
-
-sub getUpgradeCost {
-    my ($self) = @_;
-        return $self->{rtsLayerUtil}->getUpgradeCost($self);
-}
-
-
-sub isUpgradeable {
-    my ($self) = @_;
-        if ($self->getLevel() < $self->getMaxLevel()) {
-            return 1;
+    method isUpgradeable {} {
+        if {[expr {[my getLevel] < [my getMaxLevel]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub isDowngradeable {
-    my ($self) = @_;
-        if ($self->getLevel() > 1) {
-            return 1;
+    method isDowngradeable {} {
+        if {[expr {[my getLevel] > 1}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
+    method getLevel {} {
+        return [my jget level]
+    }
+    
 
-sub getLevel {
-    my ($self) = @_;
-        return $self->{level};
-}
+    method setLevel {level} {
+        my jset level $level
+    }
+    
 
+    method getVerticleBuildAnimationInterface {} {
+        return [my jget verticleBuildAnimationInterface]
+    }
+    
 
-sub setLevel {
-    my ($self, $level) = @_;
-        $self->{level} = $level;
-}
+    method getAnimationInterface {} {
+        return [my jget animationInterface]
+    }
+    
 
+    method setAnimationInterface {animationInterface} {
+        my jset animationInterface $animationInterface
+    }
+    
 
-sub getVerticleBuildAnimationInterface {
-    my ($self) = @_;
-        return $self->{verticleBuildAnimationInterface};
-}
+    method setTarget {targetGameLayer} {
+        set anotherTargetDistance [[my jget layerDistanceUtil] getDistance [self] $targetGameLayer]
+        set waypointBehaviorBase [my getWaypointBehavior]
+        $waypointBehaviorBase setTargetWithDistance $targetGameLayer $anotherTargetDistance
+    }
+    
 
+    method createHudPaintable {} {
+        error [jexception RuntimeException {}]
+    }
+    
 
-sub getAnimationInterface {
-    my ($self) = @_;
-        return $self->{animationInterface};
-}
+    method getHudPaintable {} {
+        error [jexception RuntimeException {}]
+    }
+    
 
+    method getMaxLevel {} {
+        return [my jget maxLevel]
+    }
+    
 
-sub setAnimationInterface {
-    my ($self, $animationInterface) = @_;
-        $self->{animationInterface} = $animationInterface;
-}
+    method setMaxLevel {maxLevel} {
+        my jset maxLevel $maxLevel
+    }
+    
 
+    method getHealthInterface {} {
+        return [my jget healthInterface]
+    }
+    
 
-# throws Exception
-sub setTarget {
-    my ($self, $targetGameLayer) = @_;
-        my $anotherTargetDistance = $self->{layerDistanceUtil}->getDistance($self, $targetGameLayer);
-        my $waypointBehaviorBase = $self->getWaypointBehavior();
-        $waypointBehaviorBase->setTargetWithDistance($targetGameLayer, $anotherTargetDistance);
-}
+    method setHealthInterface {healthInterface} {
+        my jset healthInterface $healthInterface
+    }
+    
 
+    method getRTSFormInput {} {
+        return [my jget rtsFormInput]
+    }
+    
 
-sub createHudPaintable {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
+    method isDestroyed {} {
+        return [my jget destroyed]
+    }
+    
 
-
-sub getHudPaintable {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getMaxLevel {
-    my ($self) = @_;
-        return $self->{maxLevel};
-}
-
-
-sub setMaxLevel {
-    my ($self, $maxLevel) = @_;
-        $self->{maxLevel} = $maxLevel;
-}
-
-
-sub getHealthInterface {
-    my ($self) = @_;
-        return $self->{healthInterface};
-}
-
-
-sub setHealthInterface {
-    my ($self, $healthInterface) = @_;
-        $self->{healthInterface} = $healthInterface;
-}
-
-
-sub getRTSFormInput {
-    my ($self) = @_;
-        return $self->{rtsFormInput};
-}
-
-
-# throws Exception
-sub isDestroyed {
-    my ($self) = @_;
-        return $self->{destroyed};
-}
-
-
-# throws Exception
-sub setDestroyed {
-    my ($self, $destroyed) = @_;
-        $self->{destroyed} = $destroyed;
-        if ($self->isDestroyed()) {
-            'org::allbinary::game::combat::destroy::DestroyedLayerProcessor'->getInstance()->add($self);
-            'org::allbinary::view::event::ViewPositionEventHandler'->getInstance()->removeListener($self);
+    method setDestroyed {destroyed} {
+        my jset destroyed $destroyed
+        if {[my isDestroyed]} {
+            [::DestroyedLayerProcessor::getInstance] add [self]
+            [::ViewPositionEventHandler::getInstance] removeListener [self]
         }
+    }
+    
+
+    method getEndGeographicMapCellPositionList {} {
+        return [[my jget geographicMapCellPositionAreaBase] getOccupyingGeographicMapCellPositionList]
+    }
+    
+
+    method getGeographicMapCellPositionArea {} {
+        return [my jget geographicMapCellPositionAreaBase]
+    }
+    
+
+    method shouldHandleStartSameAsEnd {} {
+        return true
+    }
+    
+
+    method handleCost {ownerLayer} {
+    }
+    
+
+    method getWaypointBehavior {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getParentLayer {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getRTSLayer2LogHelper {} {
+        return [my jget rtsLayer2LogHelper]
+    }
+    
+
+    method getWaypointLogHelper {} {
+        return [my jget waypointLogHelperP]
+    }
+    
+
+    method getWaypoint2LogHelper {} {
+        return [my jget waypoint2LogHelperP]
+    }
+    
+
+    method getWaypointRunnableLogHelper {} {
+        return [my jget waypointRunnableLogHelperP]
+    }
+    
+
+    method shouldAddWaypointFromBuilding {} {
+        return false
+    }
+    
+
+    method getCaptionAnimationHelper {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isShowMoreCaptionStates {} {
+        return [my jget showMoreCaptionStates]
+    }
+    
+
+    method init {geographicMapCellHistory geographicMapCellPositionBasicArrayList} {
+    }
+    
+
+    method getCurrentGeographicMapCellPosition {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getTopLeftGeographicMapCellPosition {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getMoveOutOfBuildAreaPath {geographicMapCellPosition} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setClosestGeographicMapCellHistory {pathsList} {
+    }
+    
+
+    method teleportTo {geographicMapCellPosition} {
+    }
+    
+
+    method setLoad {resource} {
+    }
+    
+
+    method getSurroundingGeographicMapCellPositionList {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method trackTo {reason} {
+    }
+    
+
+    method trackToDXY {dx dy} {
+    }
+    
+
+    method isWaypointListEmptyOrOnlyTargets {} {
+        return false
+    }
+    
+
+    method getTrackingEvent {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method buildingChase {allbinaryLayer cellPosition} {
+        return false
+    }
+    
+
+    method allStop {} {
+    }
+    
+    
+    
+    
+
+    method implmentsTickableInterface {} {
+        return true
+    }
+    
+
+    method implmentsGameInputInterface {} {
+        return true
+    }
+    
+
+    method getRootName {} {
+        return [my jget rootName]
+    }
+    
+
+    method getRotationAnimationInterface {} {
+        return [my jget indexedButShouldBeRotationAnimationInterface]
+    }
+    
+
+    method setFrame {index} {
+        [my getRotationAnimationInterface] setFrame $index
+    }
+    
+
+    method setRotationAnimationInterface {rotationAnimationInterface} {
+        my jset indexedButShouldBeRotationAnimationInterface $rotationAnimationInterface
+    }
 }
 
-
-sub getEndGeographicMapCellPositionList {
-    my ($self) = @_;
-        return $self->{geographicMapCellPositionAreaBase}->getOccupyingGeographicMapCellPositionList();
-}
-
-
-sub getGeographicMapCellPositionArea {
-    my ($self) = @_;
-        return $self->{geographicMapCellPositionAreaBase};
-}
-
-
-sub shouldHandleStartSameAsEnd {
-    my ($self) = @_;
-        return 1;
-}
-
-
-# throws Exception
-sub handleCost {
-    my ($self, $ownerLayer) = @_;
-}
-
-
-sub getWaypointBehavior {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getParentLayer {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getRTSLayer2LogHelper {
-    my ($self) = @_;
-        return $self->{rtsLayer2LogHelper};
-}
-
-
-sub getWaypointLogHelper {
-    my ($self) = @_;
-        return $self->{waypointLogHelperP};
-}
-
-
-sub getWaypoint2LogHelper {
-    my ($self) = @_;
-        return $self->{waypoint2LogHelperP};
-}
-
-
-sub getWaypointRunnableLogHelper {
-    my ($self) = @_;
-        return $self->{waypointRunnableLogHelperP};
-}
-
-
-sub shouldAddWaypointFromBuilding {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub getCaptionAnimationHelper {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isShowMoreCaptionStates {
-    my ($self) = @_;
-        return $self->{showMoreCaptionStates};
-}
-
-
-# throws Exception
-sub init {
-    my ($self, $geographicMapCellHistory, $geographicMapCellPositionBasicArrayList) = @_;
-}
-
-
-# throws Exception
-sub getCurrentGeographicMapCellPosition {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getTopLeftGeographicMapCellPosition {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getMoveOutOfBuildAreaPath {
-    my ($self, $geographicMapCellPosition) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub setClosestGeographicMapCellHistory {
-    my ($self, $pathsList) = @_;
-}
-
-
-sub teleportTo {
-    my ($self, $geographicMapCellPosition) = @_;
-}
-
-
-# throws Exception
-sub setLoad {
-    my ($self, $resource) = @_;
-}
-
-
-# throws Exception
-sub getSurroundingGeographicMapCellPositionList {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub trackTo {
-    my ($self, $reason) = @_;
-}
-
-
-# throws Exception
-sub trackToDXY {
-    my ($self, $dx, $dy) = @_;
-}
-
-
-sub isWaypointListEmptyOrOnlyTargets {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub getTrackingEvent {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub buildingChase {
-    my ($self, $allbinaryLayer, $cellPosition) = @_;
-        return 0;
-}
-
-
-sub allStop {
-    my ($self) = @_;
-}
-
-
-sub getMinStaticType {
-    my ($class) = @_;
-        return 1;
-}
-
-
-sub getMaxStaticType {
-    my ($class) = @_;
-        return 4;
-}
-
-
-sub isRTSLayer {
-    my ($class, $layerInterface) = @_;
-        if ($layerInterface->getType() >= 'org::allbinary::game::layer::RTSLayer'->getMinStaticType() && $layerInterface->getType() <= 'org::allbinary::game::layer::RTSLayer'->getMaxStaticType()) {
-            return 1;
+namespace eval ::RTSLayer {
+    variable idValue {}
+    variable idSet 0
+    proc staticGet_id {} {
+        variable idValue
+        variable idSet
+        if {!$idSet} {
+            set idSet 1
+            set idValue 0
         }
-        return 0;
+        return $idValue
+    }
+    proc staticSet_id {value} {
+        variable idValue
+        variable idSet
+        set idSet 1
+        set idValue $value
+    }
+    variable MAIN_INDEXValue {}
+    variable MAIN_INDEXSet 0
+    proc staticGet_MAIN_INDEX {} {
+        variable MAIN_INDEXValue
+        variable MAIN_INDEXSet
+        if {!$MAIN_INDEXSet} {
+            set MAIN_INDEXSet 1
+            set MAIN_INDEXValue 0
+        }
+        return $MAIN_INDEXValue
+    }
+    proc staticSet_MAIN_INDEX {value} {
+        variable MAIN_INDEXValue
+        variable MAIN_INDEXSet
+        set MAIN_INDEXSet 1
+        set MAIN_INDEXValue $value
+    }
+    variable SECONDARY_INDEXValue {}
+    variable SECONDARY_INDEXSet 0
+    proc staticGet_SECONDARY_INDEX {} {
+        variable SECONDARY_INDEXValue
+        variable SECONDARY_INDEXSet
+        if {!$SECONDARY_INDEXSet} {
+            set SECONDARY_INDEXSet 1
+            set SECONDARY_INDEXValue 1
+        }
+        return $SECONDARY_INDEXValue
+    }
+    proc staticSet_SECONDARY_INDEX {value} {
+        variable SECONDARY_INDEXValue
+        variable SECONDARY_INDEXSet
+        set SECONDARY_INDEXSet 1
+        set SECONDARY_INDEXValue $value
+    }
+    proc createSimulatedInstance {remoteInfo} {
+        set nullAnimationInterfaceFactoryInterface [::NullAnimationFactory::getFactoryInstance]
+        set nullIndexedAnimationInterfaceFactoryInterface [::NullIndexedAnimationFactory::getFactoryInstance]
+        return [::RTSLayer new [::RemoteInfo::staticGet_REMOTE_INFO] [[::GroupFactory::getInstance] jget NULL_GROUP_ARRAY] [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING] [::Health::staticGet_NULL_HEALTH] [::NullRTSFormInputFactory::getInstance] $nullAnimationInterfaceFactoryInterface $nullIndexedAnimationInterfaceFactoryInterface $nullAnimationInterfaceFactoryInterface $nullAnimationInterfaceFactoryInterface $nullIndexedAnimationInterfaceFactoryInterface [::NullIndexedAnimationFactory::getFactoryInstance] [::RectangleFactory::staticGet_SINGLETON] 0 0 [::TileLayerPositionIntoViewPosition new]]
+    }
+    proc getMinStaticType {} {
+        return 1
+    }
+    proc getMaxStaticType {} {
+        return 4
+    }
+    proc isRTSLayer {layerInterface} {
+        if {[expr {[expr {[$layerInterface getType] >= [::RTSLayer::getMinStaticType]}] && [expr {[$layerInterface getType] <= [::RTSLayer::getMaxStaticType]}]}]} {
+            return true
+        }
+        return false
+    }
 }
 
-
-sub implmentsTickableInterface {
-    my ($self) = @_;
-        return 1;
-}
-
-
-sub implmentsGameInputInterface {
-    my ($self) = @_;
-        return 1;
-}
-
-
-sub getRootName {
-    my ($self) = @_;
-        return $self->{rootName};
-}
-
-
-sub getRotationAnimationInterface {
-    my ($self) = @_;
-        return $self->{indexedButShouldBeRotationAnimationInterface};
-}
-
-
-sub setFrame {
-    my ($self, $index) = @_;
-        $self->getRotationAnimationInterface()->setFrame($index);
-}
-
-
-sub setRotationAnimationInterface {
-    my ($self, $rotationAnimationInterface) = @_;
-        $self->{indexedButShouldBeRotationAnimationInterface} = $rotationAnimationInterface;
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::input::form::RTSFormInput ();
-use org::allbinary::game::multiplayer::layer::MultiPlayerGameLayer ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::animation::NullIndexedAnimationFactory ();
-use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::RotationAnimation ();
-use org::allbinary::animation::caption::CaptionAnimationHelperBase ();
-use org::allbinary::game::combat::destroy::DestroyedLayerProcessor ();
-use org::allbinary::game::health::Health ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::identification::GroupFactory ();
-use org::allbinary::game::input::GameInputInterface ();
-use org::allbinary::game::input::GameInputProcessor ();
-use org::allbinary::game::input::GameInputProcessorUtil ();
-use org::allbinary::game::input::GameKeyEventSourceInterface ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::game::input::form::NullRTSFormInputFactory ();
-use org::allbinary::game::layer::waypoint::Waypoint2LogHelper ();
-use org::allbinary::game::layer::waypoint::WaypointLogHelper ();
-use org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper ();
-use org::allbinary::game::tick::TickableInterface ();
-use org::allbinary::game::tracking::TrackingEvent ();
-use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::RectangleFactory ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::view::event::ViewPositionEventHandler ();
-use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::LayerDistanceUtil ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::view::ViewPositionBase ();
-use org::allbinary::game::layer::RTSInterface ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::RTSLayer2LogHelper ();
-use org::allbinary::game::layer::GeographicMapCellPositionArea ();
-use org::allbinary::game::layer::RTSLayerUtil ();
-
-1;
 

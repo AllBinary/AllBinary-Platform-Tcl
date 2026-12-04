@@ -11,58 +11,55 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.item
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Animation}
 
-package org::allbinary::game::layer::item::RTSLayerTextAnimation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::Animation','org::allbinary::graphics::font::UpdateMyFontInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{image} = undef;
-    $self->{text} = undef;
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
-    $self->{fontHeight} = 0;
+if {[info object isa class ::RTSLayerTextAnimation]} {
+    oo::define ::RTSLayerTextAnimation superclass ::Animation
+} else {
+oo::class create ::RTSLayerTextAnimation {
+    superclass ::Animation
+}
 }
 
+oo::define ::RTSLayerTextAnimation {
+    method initFields_RTSLayerTextAnimation {} {
+        my jset image {}
+        my jset text {}
+        my jset myFontProcessor {}
+        my jset fontHeight 0
+        
+        
+        my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
+        my jset fontHeight 0
+        return
+    }
+    
 
-sub new {
-    my ($class, $text, $image) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{text} = $text;
-        $self->{image} = $image;
-    return $self;
+    constructor {text image} {
+        next
+        my initFields_RTSLayerTextAnimation
+        my jset text $text
+        my jset image $image
+    }
+    
+
+    method updateMeasurement {graphics} {
+        set font [$graphics getFont]
+        my jset fontHeight [$font getHeight]
+        my jset myFontProcessor [::MyFontProcessor::getInstance]
+    }
+    
+
+    method paintXY {graphics x y} {
+        [my jget myFontProcessor] process $graphics
+        next $graphics $x $y
+        set adjustedCostY [expr {[[my jget image] getHeight] - [my jget fontHeight]}]
+        $graphics drawString [my jget text] $x [jint [expr {$y + $adjustedCostY}]] 0
+    }
 }
 
-
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        my $font = $graphics->getFont();
-        $self->{fontHeight} = $font->getHeight();
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+namespace eval ::RTSLayerTextAnimation {
 }
 
-
-sub paintXY {
-    my ($self, $graphics, $x, $y) = @_;
-        $self->{myFontProcessor}->process($graphics);
-        $self->SUPER::paintXY($graphics, $x, $y);
-        my $adjustedCostY = $self->{image}->getHeight() - $self->{fontHeight};
-        $graphics->drawString($self->{text}, $x, $y + $adjustedCostY, 0);
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::graphics::font::MyFontProcessor ();
-use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-
-1;
 

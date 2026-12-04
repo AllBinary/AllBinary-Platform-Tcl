@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.midlet
 
+if {[info object isa class ::MidletFactoryInterface]} {
+    oo::define ::MidletFactoryInterface superclass ::JObject
+} else {
 oo::class create ::MidletFactoryInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::MidletFactoryInterface {

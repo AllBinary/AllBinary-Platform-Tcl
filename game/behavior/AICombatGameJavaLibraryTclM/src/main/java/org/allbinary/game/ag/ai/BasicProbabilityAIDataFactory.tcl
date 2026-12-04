@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
 
+if {[info object isa class ::BasicProbabilityAIDataFactory]} {
+    oo::define ::BasicProbabilityAIDataFactory superclass ::JObject
+} else {
 oo::class create ::BasicProbabilityAIDataFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicProbabilityAIDataFactory {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.terrain
 
+if {[info object isa class ::TerrainEventListenerInterface]} {
+    oo::define ::TerrainEventListenerInterface superclass ::JObject
+} else {
 oo::class create ::TerrainEventListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::TerrainEventListenerInterface {

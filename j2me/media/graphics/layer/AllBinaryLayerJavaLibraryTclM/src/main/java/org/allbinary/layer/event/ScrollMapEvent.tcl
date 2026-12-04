@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.layer.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
+if {[info object isa class ::ScrollMapEvent]} {
+    oo::define ::ScrollMapEvent superclass ::AllBinaryEventObject
+} else {
 oo::class create ::ScrollMapEvent {
     superclass ::AllBinaryEventObject
+}
 }
 
 oo::define ::ScrollMapEvent {

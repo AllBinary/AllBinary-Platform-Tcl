@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
 
+if {[info object isa class ::RawKeyEventListener]} {
+    oo::define ::RawKeyEventListener superclass ::JObject
+} else {
 oo::class create ::RawKeyEventListener {
     superclass ::JObject
+}
 }
 
 oo::define ::RawKeyEventListener {

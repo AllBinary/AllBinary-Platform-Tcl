@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.gd.resource
 
+if {[info object isa class ::GDResources]} {
+    oo::define ::GDResources superclass ::JObject
+} else {
 oo::class create ::GDResources {
     superclass ::JObject
+}
 }
 
 oo::define ::GDResources {

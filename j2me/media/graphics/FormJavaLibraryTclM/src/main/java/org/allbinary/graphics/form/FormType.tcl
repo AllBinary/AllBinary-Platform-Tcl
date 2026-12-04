@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
 
+if {[info object isa class ::FormType]} {
+    oo::define ::FormType superclass ::JObject
+} else {
 oo::class create ::FormType {
     superclass ::JObject
+}
 }
 
 oo::define ::FormType {

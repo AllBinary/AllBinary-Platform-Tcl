@@ -11,21 +11,28 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::CurrentGeographicMapCellPositionInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getCurrentGeographicMapCellPosition {
-    my ($self) = @_;
-    die "abstract method getCurrentGeographicMapCellPosition";
+if {[info object isa class ::CurrentGeographicMapCellPositionInterface]} {
+    oo::define ::CurrentGeographicMapCellPositionInterface superclass ::JObject
+} else {
+oo::class create ::CurrentGeographicMapCellPositionInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::CurrentGeographicMapCellPositionInterface {
+    method initFields_CurrentGeographicMapCellPositionInterface {} {
+        return
+    }
+    
 
-1;
+    method getCurrentGeographicMapCellPosition {} {
+        error [jexception AbstractMethodError getCurrentGeographicMapCellPosition]
+    }
+}
+
+namespace eval ::CurrentGeographicMapCellPositionInterface {
+}
+
 

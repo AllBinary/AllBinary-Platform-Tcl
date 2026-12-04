@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.event
 
+if {[info object isa class ::EventStrings]} {
+    oo::define ::EventStrings superclass ::JObject
+} else {
 oo::class create ::EventStrings {
     superclass ::JObject
+}
 }
 
 oo::define ::EventStrings {

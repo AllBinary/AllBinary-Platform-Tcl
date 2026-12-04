@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
+if {[info object isa class ::OpenGLUtil]} {
+    oo::define ::OpenGLUtil superclass ::JObject
+} else {
 oo::class create ::OpenGLUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLUtil {

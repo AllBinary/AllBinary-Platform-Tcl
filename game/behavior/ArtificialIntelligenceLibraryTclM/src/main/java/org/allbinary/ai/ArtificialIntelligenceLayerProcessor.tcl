@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.ai
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LayerProcessor}
 
+if {[info object isa class ::ArtificialIntelligenceLayerProcessor]} {
+    oo::define ::ArtificialIntelligenceLayerProcessor superclass ::LayerProcessor
+} else {
 oo::class create ::ArtificialIntelligenceLayerProcessor {
     superclass ::LayerProcessor
+}
 }
 
 oo::define ::ArtificialIntelligenceLayerProcessor {

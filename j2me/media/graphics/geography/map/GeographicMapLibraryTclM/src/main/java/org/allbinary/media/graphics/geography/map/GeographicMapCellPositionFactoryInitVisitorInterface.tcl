@@ -11,23 +11,28 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInitVisitorInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub visit {
-    my ($self, $tiledLayer, $cellPosition) = @_;
-    die "abstract method visit";
+if {[info object isa class ::GeographicMapCellPositionFactoryInitVisitorInterface]} {
+    oo::define ::GeographicMapCellPositionFactoryInitVisitorInterface superclass ::JObject
+} else {
+oo::class create ::GeographicMapCellPositionFactoryInitVisitorInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
+oo::define ::GeographicMapCellPositionFactoryInitVisitorInterface {
+    method initFields_GeographicMapCellPositionFactoryInitVisitorInterface {} {
+        return
+    }
+    
 
-1;
+    method visit {tiledLayer cellPosition} {
+        error [jexception AbstractMethodError visit]
+    }
+}
+
+namespace eval ::GeographicMapCellPositionFactoryInitVisitorInterface {
+}
+
 

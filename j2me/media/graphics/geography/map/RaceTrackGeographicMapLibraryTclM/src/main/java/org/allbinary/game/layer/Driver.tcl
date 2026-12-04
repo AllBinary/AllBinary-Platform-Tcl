@@ -11,74 +11,85 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::Driver;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $NULL_DRIVER, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::Driver'->new('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0), 'org::allbinary::game::layer::Aggression'->new('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0))) };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{turnSpeed} = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0);
-    $self->{trackPathSelectionSkill} = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(0);
-    $self->{aggression} = undef;
+if {[info object isa class ::Driver]} {
+    oo::define ::Driver superclass ::JObject
+} else {
+oo::class create ::Driver {
+    superclass ::JObject
+}
 }
 
+oo::define ::Driver {
+    method initFields_Driver {} {
+        my jset turnSpeed {}
+        my jset trackPathSelectionSkill {}
+        my jset aggression {}
+        my jset turnSpeed [[::SmallIntegerSingletonFactory::getInstance] getAt 0]
+        my jset trackPathSelectionSkill [[::SmallIntegerSingletonFactory::getInstance] getAt 0]
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $turnSpeed, $trackPathSelectionSkill, $aggression) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->setTurnSpeed($turnSpeed);
-        $self->setTrackPathSelectionSkill($trackPathSelectionSkill);
-        $self->{aggression} = $aggression;
-    return $self;
+    constructor {turnSpeed trackPathSelectionSkill aggression} {
+        next
+        my initFields_Driver
+        my setTurnSpeed $turnSpeed
+        my setTrackPathSelectionSkill $trackPathSelectionSkill
+        my jset aggression $aggression
+    }
+    
+
+    method getTurnSpeed {} {
+        return [my jget turnSpeed]
+    }
+    
+
+    method setTurnSpeed {turnSpeed} {
+        my jset turnSpeed $turnSpeed
+    }
+    
+
+    method getTrackPathSelectionSkill {} {
+        return [my jget trackPathSelectionSkill]
+    }
+    
+
+    method setTrackPathSelectionSkill {trackPathSelectionSkill} {
+        my jset trackPathSelectionSkill $trackPathSelectionSkill
+    }
+    
+
+    method getAggression {} {
+        return [my jget aggression]
+    }
+    
+
+    method setAggression {aggression} {
+        my jset aggression $aggression
+    }
 }
 
-
-sub getTurnSpeed {
-    my ($self) = @_;
-        return $self->{turnSpeed};
+namespace eval ::Driver {
+    variable NULL_DRIVERValue {}
+    variable NULL_DRIVERSet 0
+    proc staticGet_NULL_DRIVER {} {
+        variable NULL_DRIVERValue
+        variable NULL_DRIVERSet
+        if {!$NULL_DRIVERSet} {
+            set NULL_DRIVERSet 1
+            set NULL_DRIVERValue [::Driver new [[::SmallIntegerSingletonFactory::getInstance] getAt 0] [[::SmallIntegerSingletonFactory::getInstance] getAt 0] [::Aggression new [[::SmallIntegerSingletonFactory::getInstance] getAt 0] [[::SmallIntegerSingletonFactory::getInstance] getAt 0] [[::SmallIntegerSingletonFactory::getInstance] getAt 0]]]
+        }
+        return $NULL_DRIVERValue
+    }
+    proc staticSet_NULL_DRIVER {value} {
+        variable NULL_DRIVERValue
+        variable NULL_DRIVERSet
+        set NULL_DRIVERSet 1
+        set NULL_DRIVERValue $value
+    }
 }
 
-
-sub setTurnSpeed {
-    my ($self, $turnSpeed) = @_;
-        $self->{turnSpeed} = $turnSpeed;
-}
-
-
-sub getTrackPathSelectionSkill {
-    my ($self) = @_;
-        return $self->{trackPathSelectionSkill};
-}
-
-
-sub setTrackPathSelectionSkill {
-    my ($self, $trackPathSelectionSkill) = @_;
-        $self->{trackPathSelectionSkill} = $trackPathSelectionSkill;
-}
-
-
-sub getAggression {
-    my ($self) = @_;
-        return $self->{aggression};
-}
-
-
-sub setAggression {
-    my ($self, $aggression) = @_;
-        $self->{aggression} = $aggression;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::game::layer::Aggression ();
-
-1;
 

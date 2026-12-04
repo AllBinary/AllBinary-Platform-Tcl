@@ -11,39 +11,55 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RaceTrackGeographicMapCellTypeFactory}
 
-package org::allbinary::media::graphics::geography::map::racetrack::EmptyRaceRaceTrackGeographicMapCellTypeFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::racetrack::EmptyRaceRaceTrackGeographicMapCellTypeFactory'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::racetrack::EmptyRaceRaceTrackGeographicMapCellTypeFactory::instanceC;
+if {[info object isa class ::EmptyRaceRaceTrackGeographicMapCellTypeFactory]} {
+    oo::define ::EmptyRaceRaceTrackGeographicMapCellTypeFactory superclass ::RaceTrackGeographicMapCellTypeFactory
+} else {
+oo::class create ::EmptyRaceRaceTrackGeographicMapCellTypeFactory {
+    superclass ::RaceTrackGeographicMapCellTypeFactory
+}
 }
 
+oo::define ::EmptyRaceRaceTrackGeographicMapCellTypeFactory {
+    method initFields_EmptyRaceRaceTrackGeographicMapCellTypeFactory {} {
+        return
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{EMPTY_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new($commonStrings->{EMPTY}, 0, 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData'->getInstance()->{MAX_NODE_COST}, 1);
-        $self->{EASY_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Easy", 19, 1, 0);
-        $self->{FINISH_LINE_ROAD_CELL_TYPE} = $self->{DEFAULT_FINISH_LINE_ROAD_CELL_TYPE};
-    return $self;
+    constructor {} {
+        next
+        my initFields_EmptyRaceRaceTrackGeographicMapCellTypeFactory
+        set commonStrings [::CommonStrings::getInstance]
+        my jset EMPTY_CELL_TYPE [::RaceTrackGeographicMapCellType new [$commonStrings jget EMPTY] 0 [[::PathFindingNodeCostInfoData::getInstance] jget MAX_NODE_COST] 1]
+        my jset EASY_CELL_TYPE [::RaceTrackGeographicMapCellType new "Easy" 19 1 0]
+        my jset FINISH_LINE_ROAD_CELL_TYPE [my jget DEFAULT_FINISH_LINE_ROAD_CELL_TYPE]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
+namespace eval ::EmptyRaceRaceTrackGeographicMapCellTypeFactory {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::EmptyRaceRaceTrackGeographicMapCellTypeFactory new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::EmptyRaceRaceTrackGeographicMapCellTypeFactory::staticGet_instanceC]
+    }
+}
 
-1;
 

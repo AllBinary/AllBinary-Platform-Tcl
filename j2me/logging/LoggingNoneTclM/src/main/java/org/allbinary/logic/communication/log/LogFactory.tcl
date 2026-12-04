@@ -14,8 +14,12 @@
 # package org.allbinary.logic.communication.log
 
 #ActualPlatform
+if {[info object isa class ::LogFactory]} {
+    oo::define ::LogFactory superclass ::JObject
+} else {
 oo::class create ::LogFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::LogFactory {

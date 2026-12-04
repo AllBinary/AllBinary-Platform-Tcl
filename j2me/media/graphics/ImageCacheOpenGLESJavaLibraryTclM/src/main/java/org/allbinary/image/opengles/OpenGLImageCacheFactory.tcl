@@ -11,38 +11,53 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
 #ImageCacheOpenGLESJavaLibrary
-package org::allbinary::image::opengles::OpenGLImageCacheFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $IMAGE_CACHE, 'java::lang::LazyStatic', sub { 'org::allbinary::image::opengles::OpenGLImageCache'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OpenGLImageCacheFactory]} {
+    oo::define ::OpenGLImageCacheFactory superclass ::JObject
+} else {
+oo::class create ::OpenGLImageCacheFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLImageCacheFactory {
+    method initFields_OpenGLImageCacheFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::image::opengles::OpenGLImageCacheFactory::IMAGE_CACHE;
+    constructor {} {
+        next
+        my initFields_OpenGLImageCacheFactory
+    }
+    
+    
 }
 
-
-sub init {
-    my ($class) = @_;
+namespace eval ::OpenGLImageCacheFactory {
+    variable IMAGE_CACHEValue {}
+    variable IMAGE_CACHESet 0
+    proc staticGet_IMAGE_CACHE {} {
+        variable IMAGE_CACHEValue
+        variable IMAGE_CACHESet
+        if {!$IMAGE_CACHESet} {
+            set IMAGE_CACHESet 1
+            set IMAGE_CACHEValue [::OpenGLImageCache new]
+        }
+        return $IMAGE_CACHEValue
+    }
+    proc staticSet_IMAGE_CACHE {value} {
+        variable IMAGE_CACHEValue
+        variable IMAGE_CACHESet
+        set IMAGE_CACHESet 1
+        set IMAGE_CACHEValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLImageCacheFactory::staticGet_IMAGE_CACHE]
+    }
+    proc init {} {
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::image::opengles::OpenGLImageCache ();
-
-1;
 

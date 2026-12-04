@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.init
 
+if {[info object isa class ::InitInterface]} {
+    oo::define ::InitInterface superclass ::JObject
+} else {
 oo::class create ::InitInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::InitInterface {

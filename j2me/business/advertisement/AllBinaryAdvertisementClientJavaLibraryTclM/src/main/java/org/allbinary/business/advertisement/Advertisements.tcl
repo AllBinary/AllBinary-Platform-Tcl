@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
 
+if {[info object isa class ::Advertisements]} {
+    oo::define ::Advertisements superclass ::JObject
+} else {
 oo::class create ::Advertisements {
     superclass ::JObject
+}
 }
 
 oo::define ::Advertisements {

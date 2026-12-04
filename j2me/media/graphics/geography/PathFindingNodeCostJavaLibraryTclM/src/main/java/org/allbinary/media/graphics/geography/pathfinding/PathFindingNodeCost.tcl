@@ -11,80 +11,90 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PathFindingNode}
 
-package org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCost;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::pathfinding::PathFindingNode';
-
-our $NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = [map { [(undef) x (0)] } 1 .. (0)];
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{pathFindingNodeCostInfoP} = undef;
+if {[info object isa class ::PathFindingNodeCost]} {
+    oo::define ::PathFindingNodeCost superclass ::PathFindingNode
+} else {
+oo::class create ::PathFindingNodeCost {
+    superclass ::PathFindingNode
+}
 }
 
+oo::define ::PathFindingNodeCost {
+    method initFields_PathFindingNodeCost {} {
+        my jset commonSeps {}
+        my jset pathFindingNodeCostInfoP {}
+        my jset commonSeps [::CommonSeps::getInstance]
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $parent, $geographicMapCellPosition, $pathFindingNodeCostInfo) = @_;
-    my $self = $class->SUPER::new($parent, $geographicMapCellPosition);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{pathFindingNodeCostInfoP} = $pathFindingNodeCostInfo;
-        if (!defined($self->{geographicMapCellPosition})) {
-            die ("No GeographicMapCellPosition");
+    constructor {parent geographicMapCellPosition pathFindingNodeCostInfo} {
+        next $parent $geographicMapCellPosition
+        my initFields_PathFindingNodeCost
+        my jset pathFindingNodeCostInfoP $pathFindingNodeCostInfo
+        if {[expr {[my jget geographicMapCellPosition] eq {}}]} {
+            error [jexception Exception "No GeographicMapCellPosition"]
         }
-        if (!defined($self->getPathFindingNodeCostInfo())) {
-            die ("No PathFindingNodeCostInfo");
+        if {[expr {[my getPathFindingNodeCostInfo] eq {}}]} {
+            error [jexception Exception "No PathFindingNodeCostInfo"]
         }
-    return $self;
-}
+    }
+    
 
+    method getPathFindingNodeCostInfo {} {
+        return [my jget pathFindingNodeCostInfoP]
+    }
+    
 
-sub getPathFindingNodeCostInfo {
-    my ($self) = @_;
-        return $self->{pathFindingNodeCostInfoP};
-}
+    method setPathFindingNodeCostInfo {pathFindingNodeCostInfo} {
+        my jset pathFindingNodeCostInfoP $pathFindingNodeCostInfo
+    }
+    
 
+    method compareTo {pathFindingNodeCost} {
+        return [[my jget pathFindingNodeCostInfoP] compareTo [$pathFindingNodeCost jget pathFindingNodeCostInfoP]]
+    }
+    
 
-sub setPathFindingNodeCostInfo {
-    my ($self, $pathFindingNodeCostInfo) = @_;
-        $self->{pathFindingNodeCostInfoP} = $pathFindingNodeCostInfo;
-}
-
-
-sub compareTo {
-    my ($self, $pathFindingNodeCost) = @_;
-        return $self->{pathFindingNodeCostInfoP}->compareTo($pathFindingNodeCost->{pathFindingNodeCostInfoP});
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(ref($self));
-        $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP});
-        $stringBuffer->append($self->getPathFindingNodeCostInfo()->toString());
-        $stringBuffer->append(" Path: ");
-        $stringBuffer->append($self->{geographicMapCellPosition}->toString());
-        my $pathFindingNode = $self->{parent};
-        while (defined($pathFindingNode)) {
-            $stringBuffer->append($pathFindingNode->{geographicMapCellPosition}->toString());
-            $stringBuffer->append($self->{commonSeps}->{SPACE});
-            $pathFindingNode = $pathFindingNode->{parent};
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jclassname [self]]
+        $stringBuffer append [[::CommonLabels::getInstance] jget COLON_SEP]
+        $stringBuffer append [[my getPathFindingNodeCostInfo] toString]
+        $stringBuffer append " Path: "
+        $stringBuffer append [[my jget geographicMapCellPosition] toString]
+        set pathFindingNode [my jget parent]
+        while {[expr {$pathFindingNode ne {}}]} {
+            $stringBuffer append [[$pathFindingNode jget geographicMapCellPosition] toString]
+            $stringBuffer append [[my jget commonSeps] jget SPACE]
+            set pathFindingNode [$pathFindingNode jget parent]
         }
-        return $stringBuffer->toString();
+        return [$stringBuffer toString]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNode ();
+namespace eval ::PathFindingNodeCost {
+    variable NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue {}
+    variable NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet 0
+    proc staticGet_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY {} {
+        variable NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue
+        variable NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet
+        if {!$NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet} {
+            set NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet 1
+            set NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue [jarrayof 0 {jarray 0 {}}]
+        }
+        return $NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue
+    }
+    proc staticSet_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY {value} {
+        variable NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue
+        variable NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet
+        set NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYSet 1
+        set NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue $value
+    }
+}
 
-1;
 

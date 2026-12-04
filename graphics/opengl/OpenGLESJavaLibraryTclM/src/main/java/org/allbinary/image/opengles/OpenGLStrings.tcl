@@ -1,35 +1,51 @@
 # Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
-package org::allbinary::image::opengles::OpenGLStrings;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::image::opengles::OpenGLStrings'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{GL_ERROR_LABEL} = "GLError: ";
-    $self->{SET} = "set(GL10)";
+if {[info object isa class ::OpenGLStrings]} {
+    oo::define ::OpenGLStrings superclass ::JObject
+} else {
+oo::class create ::OpenGLStrings {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::OpenGLStrings {
+    method initFields_OpenGLStrings {} {
+        my jset GL_ERROR_LABEL {}
+        my jset SET {}
+        my jset GL_ERROR_LABEL "GLError: "
+        my jset SET "set(GL10)"
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_OpenGLStrings
+    }
+    
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::image::opengles::OpenGLStrings::instance;
+namespace eval ::OpenGLStrings {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLStrings new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLStrings::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

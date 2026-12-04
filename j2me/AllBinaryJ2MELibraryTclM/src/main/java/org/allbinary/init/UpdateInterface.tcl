@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.init
 
+if {[info object isa class ::UpdateInterface]} {
+    oo::define ::UpdateInterface superclass ::JObject
+} else {
 oo::class create ::UpdateInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::UpdateInterface {

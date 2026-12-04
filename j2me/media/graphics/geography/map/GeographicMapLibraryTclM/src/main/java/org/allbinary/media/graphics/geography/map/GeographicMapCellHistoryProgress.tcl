@@ -11,59 +11,58 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GeographicMapCellHistoryProgressBase}
 
-package org::allbinary::media::graphics::geography::map::GeographicMapCellHistoryProgress;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::GeographicMapCellHistoryProgressBase';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{totalVisitedArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY};
-    $self->{geographicMapCellHistoryArray} = $org::allbinary::media::graphics::geography::map::GeographicMapCellHistory::NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY;
+if {[info object isa class ::GeographicMapCellHistoryProgress]} {
+    oo::define ::GeographicMapCellHistoryProgress superclass ::GeographicMapCellHistoryProgressBase
+} else {
+oo::class create ::GeographicMapCellHistoryProgress {
+    superclass ::GeographicMapCellHistoryProgressBase
+}
 }
 
+oo::define ::GeographicMapCellHistoryProgress {
+    method initFields_GeographicMapCellHistoryProgress {} {
+        my jset totalVisitedArray {}
+        my jset geographicMapCellHistoryArray {}
+        my jset totalVisitedArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY]
+        my jset geographicMapCellHistoryArray [::GeographicMapCellHistory::staticGet_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY]
+        return
+    }
+    
 
-sub new {
-    my ($class, $geographicMapCellHistoryArray) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{geographicMapCellHistoryArray} = $geographicMapCellHistoryArray;
-        $self->init();
-    return $self;
-}
+    constructor {geographicMapCellHistoryArray} {
+        next
+        my initFields_GeographicMapCellHistoryProgress
+        my jset geographicMapCellHistoryArray $geographicMapCellHistoryArray
+        my init
+    }
+    
 
+    method init {} {
+        my jset totalVisitedArray [jarray [[my jget geographicMapCellHistoryArray] length] 0]
+    }
+    
 
-sub init {
-    my ($self) = @_;
-        $self->{totalVisitedArray} = [(0) x (scalar(@{$self->{geographicMapCellHistoryArray}}))];
-}
-
-
-sub isAnyProgress {
-    my ($self) = @_;
-        my $isProgressing = 0;
-        my $size = scalar(@{$self->{geographicMapCellHistoryArray}});
-        my $currentTotalVisited = 0;
-        my $totalVisited = 0;
-        for (my $index = 0; $index < $size; $index++) {
-            $totalVisited = $self->{geographicMapCellHistoryArray}->[$index]->getTotalVisited();
-            $currentTotalVisited = $self->{totalVisitedArray}->[$index];
-            if ($currentTotalVisited < $totalVisited) {
-                $isProgressing = 1;
-                $self->{totalVisitedArray}->[$index] = $totalVisited;
+    method isAnyProgress {} {
+        set isProgressing false
+        set size [[my jget geographicMapCellHistoryArray] length]
+        set currentTotalVisited 0
+        set totalVisited 0
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set totalVisited [[[my jget geographicMapCellHistoryArray] get $index] getTotalVisited]
+            set currentTotalVisited [[my jget totalVisitedArray] get $index]
+            if {[expr {$currentTotalVisited < $totalVisited}]} {
+                set isProgressing true
+                [my jget totalVisitedArray] set $index $totalVisited
             }
         }
-        return $isProgressing;
+        return $isProgressing
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistoryProgressBase ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
+namespace eval ::GeographicMapCellHistoryProgress {
+}
 
-1;
 

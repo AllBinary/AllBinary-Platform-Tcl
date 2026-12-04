@@ -11,77 +11,73 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GeographicMapCellPositionAreaBase}
 
-package org::allbinary::game::layer::GeographicMapCellPositionArea;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::GeographicMapCellPositionAreaBase';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{cellPositionsUtil} = 'org::allbinary::media::graphics::geography::map::CellPositionsUtil'->getInstance();
-    $self->{layerCoveringCellPositionsUtil} = 'org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil'->getInstance();
-    $self->{reusableOccupyingGeographicMapCellPositionList} = 'org::allbinary::util::BasicArrayListS'->new(4);
-    $self->{reusableSurroundingGeographicMapCellPositionList} = 'org::allbinary::util::BasicArrayListS'->new(12);
-    $self->{surroundingCircularIndexUtil} = 'org::allbinary::util::CircularIndexUtil'->createInstance(0);
-    $self->{layerInterface} = undef;
-    $self->{LIST} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
-    $self->{occupyingGeographicMapCellPositionList} = $self->{LIST};
-    $self->{surroundingGeographicMapCellPositionList} = $self->{LIST};
+if {[info object isa class ::GeographicMapCellPositionArea]} {
+    oo::define ::GeographicMapCellPositionArea superclass ::GeographicMapCellPositionAreaBase
+} else {
+oo::class create ::GeographicMapCellPositionArea {
+    superclass ::GeographicMapCellPositionAreaBase
+}
 }
 
+oo::define ::GeographicMapCellPositionArea {
+    method initFields_GeographicMapCellPositionArea {} {
+        my jset cellPositionsUtil {}
+        my jset layerCoveringCellPositionsUtil {}
+        my jset reusableOccupyingGeographicMapCellPositionList {}
+        my jset reusableSurroundingGeographicMapCellPositionList {}
+        my jset surroundingCircularIndexUtil {}
+        my jset layerInterface {}
+        my jset LIST {}
+        my jset occupyingGeographicMapCellPositionList {}
+        my jset surroundingGeographicMapCellPositionList {}
+        my jset cellPositionsUtil [::CellPositionsUtil::getInstance]
+        my jset layerCoveringCellPositionsUtil [::LayerCoveringCellPositionsUtil::getInstance]
+        my jset reusableOccupyingGeographicMapCellPositionList [::BasicArrayListS new 4]
+        my jset reusableSurroundingGeographicMapCellPositionList [::BasicArrayListS new 12]
+        my jset surroundingCircularIndexUtil [::CircularIndexUtil::createInstance 0]
+        
+        my jset LIST [[::BasicArrayListUtil::getInstance] getImmutableInstance]
+        my jset occupyingGeographicMapCellPositionList [my jget LIST]
+        my jset surroundingGeographicMapCellPositionList [my jget LIST]
+        return
+    }
+    
 
-sub new {
-    my ($class, $layerInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{layerInterface} = $layerInterface;
-    return $self;
+    constructor {layerInterface} {
+        next
+        my initFields_GeographicMapCellPositionArea
+        my jset layerInterface $layerInterface
+    }
+    
+
+    method update {geographicMapInterface} {
+        my jset occupyingGeographicMapCellPositionList [[my jget layerCoveringCellPositionsUtil] getAllXY $geographicMapInterface [my jget layerInterface] [[my jget layerInterface] getXP] [[my jget layerInterface] getYP] [my jget reusableOccupyingGeographicMapCellPositionList]]
+        my jset surroundingGeographicMapCellPositionList [[my jget cellPositionsUtil] getAllSurrounding $geographicMapInterface [my jget occupyingGeographicMapCellPositionList] [my jget reusableSurroundingGeographicMapCellPositionList]]
+        [my jget surroundingCircularIndexUtil] setSize [[my jget surroundingGeographicMapCellPositionList] size]
+    }
+    
+
+    method getOccupyingGeographicMapCellPositionList {} {
+        return [my jget occupyingGeographicMapCellPositionList]
+    }
+    
+
+    method getSurroundingGeographicMapCellPositionList {} {
+        return [my jget surroundingGeographicMapCellPositionList]
+    }
+    
+
+    method getNextSurroundingGeographicMapCellPosition {} {
+        set geographicMapCellPosition [[my jget surroundingGeographicMapCellPositionList] get [[my jget surroundingCircularIndexUtil] getIndex]]
+        [my jget surroundingCircularIndexUtil] next
+        return $geographicMapCellPosition
+    }
 }
 
-
-# throws Exception
-sub update {
-    my ($self, $geographicMapInterface) = @_;
-        $self->{occupyingGeographicMapCellPositionList} = $self->{layerCoveringCellPositionsUtil}->getAllXY($geographicMapInterface, $self->{layerInterface}, $self->{layerInterface}->getXP(), $self->{layerInterface}->getYP(), $self->{reusableOccupyingGeographicMapCellPositionList});
-        $self->{surroundingGeographicMapCellPositionList} = $self->{cellPositionsUtil}->getAllSurrounding($geographicMapInterface, $self->{occupyingGeographicMapCellPositionList}, $self->{reusableSurroundingGeographicMapCellPositionList});
-        $self->{surroundingCircularIndexUtil}->setSize($self->{surroundingGeographicMapCellPositionList}->size());
+namespace eval ::GeographicMapCellPositionArea {
 }
 
-
-sub getOccupyingGeographicMapCellPositionList {
-    my ($self) = @_;
-        return $self->{occupyingGeographicMapCellPositionList};
-}
-
-
-sub getSurroundingGeographicMapCellPositionList {
-    my ($self) = @_;
-        return $self->{surroundingGeographicMapCellPositionList};
-}
-
-
-sub getNextSurroundingGeographicMapCellPosition {
-    my ($self) = @_;
-        my $geographicMapCellPosition = $self->{surroundingGeographicMapCellPositionList}->get($self->{surroundingCircularIndexUtil}->getIndex());
-        $self->{surroundingCircularIndexUtil}->next();
-        return $geographicMapCellPosition;
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::CircularIndexUtil ();
-use org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::CellPositionsUtil ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayListS ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::game::layer::GeographicMapCellPositionAreaBase ();
-
-1;
 

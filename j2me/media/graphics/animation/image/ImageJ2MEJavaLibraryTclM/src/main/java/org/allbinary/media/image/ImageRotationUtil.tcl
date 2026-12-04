@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
+if {[info object isa class ::ImageRotationUtil]} {
+    oo::define ::ImageRotationUtil superclass ::JObject
+} else {
 oo::class create ::ImageRotationUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageRotationUtil {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameInput}
 
+if {[info object isa class ::PlayerGameInput]} {
+    oo::define ::PlayerGameInput superclass ::GameInput
+} else {
 oo::class create ::PlayerGameInput {
     superclass ::GameInput
+}
 }
 
 oo::define ::PlayerGameInput {

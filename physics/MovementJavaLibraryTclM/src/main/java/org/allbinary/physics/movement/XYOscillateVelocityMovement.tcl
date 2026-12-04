@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.physics.movement
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicConstantVelocityMovement}
 
+if {[info object isa class ::XYOscillateVelocityMovement]} {
+    oo::define ::XYOscillateVelocityMovement superclass ::BasicConstantVelocityMovement
+} else {
 oo::class create ::XYOscillateVelocityMovement {
     superclass ::BasicConstantVelocityMovement
+}
 }
 
 oo::define ::XYOscillateVelocityMovement {

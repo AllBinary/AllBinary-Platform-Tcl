@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic
 
+if {[info object isa class ::ABSystemWrapper]} {
+    oo::define ::ABSystemWrapper superclass ::JObject
+} else {
 oo::class create ::ABSystemWrapper {
     superclass ::JObject
+}
 }
 
 oo::define ::ABSystemWrapper {

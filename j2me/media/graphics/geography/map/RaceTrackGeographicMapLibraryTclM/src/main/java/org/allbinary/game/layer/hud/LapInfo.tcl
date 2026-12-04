@@ -11,75 +11,87 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.hud
 
-package org::allbinary::game::layer::hud::LapInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $NULL_LAP_INFO, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::hud::LapInfo'->new(-1) };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{numberOfLaps} = undef;
-    $self->{totalLaps} = undef;
+if {[info object isa class ::LapInfo]} {
+    oo::define ::LapInfo superclass ::JObject
+} else {
+oo::class create ::LapInfo {
+    superclass ::JObject
+}
 }
 
+oo::define ::LapInfo {
+    method initFields_LapInfo {} {
+        my jset numberOfLaps 0
+        my jset totalLaps 0
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $totalLaps) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{totalLaps} = $totalLaps;
-        $self->{numberOfLaps} = 1;
-    return $self;
-}
+    constructor {totalLaps} {
+        next
+        my initFields_LapInfo
+        my jset totalLaps $totalLaps
+        my jset numberOfLaps 1
+    }
+    
 
+    method add {} {
+        my jpostinc numberOfLaps 1
+    }
+    
 
-sub add {
-    my ($self) = @_;
-        $self->{numberOfLaps}++;
-}
+    method getCurrentLap {} {
+        return [my jget numberOfLaps]
+    }
+    
 
+    method getTotalLaps {} {
+        return [my jget totalLaps]
+    }
+    
 
-sub getCurrentLap {
-    my ($self) = @_;
-        return $self->{numberOfLaps};
-}
-
-
-sub getTotalLaps {
-    my ($self) = @_;
-        return $self->{totalLaps};
-}
-
-
-sub isDone {
-    my ($self) = @_;
-        if ($self->{numberOfLaps} >= $self->{totalLaps}) {
-            return 1;
+    method isDone {} {
+        if {[expr {[my jget numberOfLaps] >= [my jget totalLaps]}]} {
+            return true
         }
-        return 0;
+        return false
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "isDone: "
+        $stringBuffer appendboolean [my isDone]
+        $stringBuffer append " CurrentLap: "
+        $stringBuffer appendint [my getCurrentLap]
+        $stringBuffer append " Total Laps: "
+        $stringBuffer appendint [my getTotalLaps]
+        return [$stringBuffer toString]
+    }
 }
 
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("isDone: ");
-        $stringBuffer->appendboolean($self->isDone());
-        $stringBuffer->append(" CurrentLap: ");
-        $stringBuffer->appendint($self->getCurrentLap());
-        $stringBuffer->append(" Total Laps: ");
-        $stringBuffer->appendint($self->getTotalLaps());
-        return $stringBuffer->toString();
+namespace eval ::LapInfo {
+    variable NULL_LAP_INFOValue {}
+    variable NULL_LAP_INFOSet 0
+    proc staticGet_NULL_LAP_INFO {} {
+        variable NULL_LAP_INFOValue
+        variable NULL_LAP_INFOSet
+        if {!$NULL_LAP_INFOSet} {
+            set NULL_LAP_INFOSet 1
+            set NULL_LAP_INFOValue [::LapInfo new [expr {-1}]]
+        }
+        return $NULL_LAP_INFOValue
+    }
+    proc staticSet_NULL_LAP_INFO {value} {
+        variable NULL_LAP_INFOValue
+        variable NULL_LAP_INFOSet
+        set NULL_LAP_INFOSet 1
+        set NULL_LAP_INFOValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::string::StringMaker ();
-
-1;
 

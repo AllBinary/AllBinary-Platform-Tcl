@@ -11,24 +11,28 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-# Java interface
-package org::allbinary::game::layer::CostLayerInterfaceFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::layer::LayerInterfaceFactoryInterface';
-
-
-
-# throws Exception
-sub getCost {
-    my ($self) = @_;
-    die "abstract method getCost";
+if {[info object isa class ::CostLayerInterfaceFactoryInterface]} {
+    oo::define ::CostLayerInterfaceFactoryInterface superclass ::JObject
+} else {
+oo::class create ::CostLayerInterfaceFactoryInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::layer::LayerInterfaceFactoryInterface ();
+oo::define ::CostLayerInterfaceFactoryInterface {
+    method initFields_CostLayerInterfaceFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getCost {} {
+        error [jexception AbstractMethodError getCost]
+    }
+}
+
+namespace eval ::CostLayerInterfaceFactoryInterface {
+}
+
 

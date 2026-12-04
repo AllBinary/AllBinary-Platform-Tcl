@@ -11,125 +11,105 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack.drop
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseDropCellPositionGenerator}
 
-package org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackDropCellPositionGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::drop::BaseDropCellPositionGenerator';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{timeDelayHelper} = undef;
-    $self->{STRAIGHTAWAY} = 4;
-    $self->{raceTrackGeographicMap} = $org::allbinary::media::graphics::geography::map::racetrack::NullRaceTrackGeographicMap::NULL_RACE_TRACK_GEOGRAPHIC_MAP;
-    $self->{raceTrackGeographicMapCellTypeFactory} = 'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance();
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
+if {[info object isa class ::RaceTrackDropCellPositionGenerator]} {
+    oo::define ::RaceTrackDropCellPositionGenerator superclass ::BaseDropCellPositionGenerator
+} else {
+oo::class create ::RaceTrackDropCellPositionGenerator {
+    superclass ::BaseDropCellPositionGenerator
+}
 }
 
+oo::define ::RaceTrackDropCellPositionGenerator {
+    method initFields_RaceTrackDropCellPositionGenerator {} {
+        my jset list {}
+        my jset timeDelayHelper {}
+        my jset STRAIGHTAWAY 0
+        my jset raceTrackGeographicMap {}
+        my jset raceTrackGeographicMapCellTypeFactory {}
+        my jset basicArrayListUtil {}
+        my jset list [::BasicArrayListD new]
+        
+        my jset STRAIGHTAWAY 4
+        my jset raceTrackGeographicMap [::NullRaceTrackGeographicMap::staticGet_NULL_RACE_TRACK_GEOGRAPHIC_MAP]
+        my jset raceTrackGeographicMapCellTypeFactory [::GeographicMapCellTypeFactory::getInstance]
+        my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{timeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(10000);
-    return $self;
-}
+    constructor {} {
+        next
+        my initFields_RaceTrackDropCellPositionGenerator
+        my jset timeDelayHelper [::TimeDelayHelper new 10000]
+    }
+    
 
+    method init {} {
+        [my jget list] clear
+    }
+    
 
-sub init {
-    my ($self) = @_;
-        $self->{list}->clear();
-}
-
-
-# throws Exception
-sub isDropAllowedAt {
-    my ($self, $geographicMapCellPosition) = @_;
-        my $raceTrackGeographicMapCellType = $self->{raceTrackGeographicMap}->getCellTypeAt($geographicMapCellPosition);
-        my $raceTrackGeographicMapCellTypeFactory = $self->{raceTrackGeographicMapCellTypeFactory};
-        if ($raceTrackGeographicMapCellType == $raceTrackGeographicMapCellTypeFactory->{HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE} || $raceTrackGeographicMapCellType == $raceTrackGeographicMapCellTypeFactory->{VERTICAL_STRAIGHT_ROAD_CELL_TYPE}) {
-            return 1;
+    method isDropAllowedAt {geographicMapCellPosition} {
+        set raceTrackGeographicMapCellType [[my jget raceTrackGeographicMap] getCellTypeAt $geographicMapCellPosition]
+        set raceTrackGeographicMapCellTypeFactory [my jget raceTrackGeographicMapCellTypeFactory]
+        if {[expr {[expr {$raceTrackGeographicMapCellType eq [$raceTrackGeographicMapCellTypeFactory jget HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE]}] || [expr {$raceTrackGeographicMapCellType eq [$raceTrackGeographicMapCellTypeFactory jget VERTICAL_STRAIGHT_ROAD_CELL_TYPE]}]}]} {
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-# throws Exception
-sub update {
-    my ($self, $allBinaryGameLayerManager, $geographicMapInterface) = @_;
-        $self->init();
-        my $baseRaceTrackGeographicMap = $geographicMapInterface;
-        $self->{raceTrackGeographicMap} = $baseRaceTrackGeographicMap;
-        $self->{raceTrackGeographicMapCellTypeFactory} = $baseRaceTrackGeographicMap->getGeographicMapCellTypeFactory();
-        my $roadGeographicMapCellHistory = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'->getInstance();
-        my $trackedList = $roadGeographicMapCellHistory->getTracked();
-        my $geographicMapCellPosition = undef;
-        my $lastIndex = $trackedList->size() - 1;
-        my $total = 0;
-        my $ahead = 0;
-        for (my $index = $lastIndex; $index > 0; $index--) {
-            $geographicMapCellPosition = $trackedList->get($index);
-            $total = 0;
-            $ahead = $index;
-            while ($self->isDropAllowedAt($trackedList->get($ahead))) {
-                $total++;
-                if ($total > $self->{STRAIGHTAWAY}) {
-                    $self->{list}->add($geographicMapCellPosition);
-                    last;
+    method update {allBinaryGameLayerManager geographicMapInterface} {
+        my init
+        set baseRaceTrackGeographicMap $geographicMapInterface
+        my jset raceTrackGeographicMap $baseRaceTrackGeographicMap
+        my jset raceTrackGeographicMapCellTypeFactory [$baseRaceTrackGeographicMap getGeographicMapCellTypeFactory]
+        set roadGeographicMapCellHistory [::RaceTrackRoadsGeographicMapCellHistoryFactory::getInstance]
+        set trackedList [$roadGeographicMapCellHistory getTracked]
+        set geographicMapCellPosition {}
+        set lastIndex [jint [expr {[$trackedList size] - 1}]]
+        set total 0
+        set ahead 0
+        for {set index $lastIndex} {[expr {$index > 0}]} {jpostincr index -1} {
+            set geographicMapCellPosition [$trackedList get $index]
+            set total 0
+            set ahead $index
+            while {[my isDropAllowedAt [$trackedList get $ahead]]} {
+                jpostincr total 1
+                if {[expr {$total > [my jget STRAIGHTAWAY]}]} {
+                    [my jget list] add $geographicMapCellPosition
+                    break
                 }
-                $ahead++;
-                if ($ahead > $lastIndex) {
-                    last;
+                jpostincr ahead 1
+                if {[expr {$ahead > $lastIndex}]} {
+                    break
                 }
             }
         }
-        my $size = $self->{list}->size();
-        for (my $index = $size - 1; $index >= 0; $index--) {
-            $self->drop($allBinaryGameLayerManager, $index);
+        set size [[my jget list] size]
+        for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            my drop $allBinaryGameLayerManager $index
         }
-}
+    }
+    
 
-
-# throws Exception
-sub processTick {
-    my ($self, $allBinaryLayerManager) = @_;
-        if ($self->{timeDelayHelper}->isTime('org::allbinary::time::GameTickTimeDelayHelperFactory'->getInstance()->{startTime})) {
-            my $index = $self->{basicArrayListUtil}->getRandomIndex($self->{list});
-            $self->drop($allBinaryLayerManager, $index);
+    method processTick {allBinaryLayerManager} {
+        if {[[my jget timeDelayHelper] isTime [[::GameTickTimeDelayHelperFactory::getInstance] jget startTime]]} {
+            set index [[my jget basicArrayListUtil] getRandomIndex [my jget list]]
+            my drop $allBinaryLayerManager $index
         }
+    }
+    
+
+    method drop {allBinaryLayerManager index} {
+        error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
+    }
 }
 
-
-# throws Exception
-sub drop {
-    my ($self, $allBinaryLayerManager, $index) = @_;
-        die ('org::allbinary::string::CommonStrings'->getInstance()->{NOT_IMPLEMENTED});
+namespace eval ::RaceTrackDropCellPositionGenerator {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::drop::BaseDropCellPositionGenerator ();
-use org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap ();
-use org::allbinary::media::graphics::geography::map::racetrack::NullRaceTrackGeographicMap ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterface ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory ();
-use org::allbinary::time::GameTickTimeDelayHelperFactory ();
-use org::allbinary::time::TimeDelayHelper ();
-
-1;
 

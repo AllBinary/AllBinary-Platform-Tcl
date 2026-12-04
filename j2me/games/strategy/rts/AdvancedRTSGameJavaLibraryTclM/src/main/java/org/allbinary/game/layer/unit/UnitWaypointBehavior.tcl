@@ -11,378 +11,330 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WaypointBehaviorBase}
 
-package org::allbinary::game::layer::unit::UnitWaypointBehavior;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::WaypointBehaviorBase','org::allbinary::game::layer::waypoint::event::WaypointEventListenerInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{unitWaypointStrings} = 'org::allbinary::game::layer::unit::UnitWaypointStrings'->getInstance();
-    $self->{longWeaponRange} = 0;
-    $self->{sensorAction} = 'org::allbinary::game::layer::SensorActionFactory'->getInstance()->{ATTACK};
-    $self->{completeTimeDelayHelper} = undef;
-    $self->{currentGeographicMapCellHistoryP} = undef;
-    $self->{lastPathGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    $self->{currentPathGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    $self->{FAKE_WAYPOINT_LAYER} = undef;
-    $self->{targetList} = undef;
-    $self->{possibleTargetList} = undef;
-    $self->{associatedAdvancedRTSGameLayer} = undef;
-    $self->{moving} = 0;
-    $self->{movingFromStopped} = 0;
-    $self->{waypointPathsListP} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
-    $self->{currentTargetDistance} = 2147483647;
-    $self->{currentTargetLayerInterfaceP} = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
-    $self->{trackingWaypoint} = 0;
-    $self->{repeatedToLong} = 'org::allbinary::time::TimeDelayHelper'->new(22000);
+if {[info object isa class ::UnitWaypointBehavior]} {
+    oo::define ::UnitWaypointBehavior superclass ::WaypointBehaviorBase
+} else {
+oo::class create ::UnitWaypointBehavior {
+    superclass ::WaypointBehaviorBase
+}
 }
 
+oo::define ::UnitWaypointBehavior {
+    method initFields_UnitWaypointBehavior {} {
+        my jset commonSeps {}
+        my jset unitWaypointStrings {}
+        my jset longWeaponRange 0
+        my jset sensorAction {}
+        my jset completeTimeDelayHelper {}
+        my jset currentGeographicMapCellHistoryP {}
+        my jset lastPathGeographicMapCellPosition {}
+        my jset currentPathGeographicMapCellPosition {}
+        my jset FAKE_WAYPOINT_LAYER {}
+        my jset targetList {}
+        my jset possibleTargetList {}
+        my jset associatedAdvancedRTSGameLayer {}
+        my jset moving false
+        my jset movingFromStopped false
+        my jset waypointPathsListP {}
+        my jset currentTargetDistance 0
+        my jset currentTargetLayerInterfaceP {}
+        my jset trackingWaypoint false
+        my jset repeatedToLong {}
+        my jset commonSeps [::CommonSeps::getInstance]
+        my jset unitWaypointStrings [::UnitWaypointStrings::getInstance]
+        my jset longWeaponRange 0
+        my jset sensorAction [[::SensorActionFactory::getInstance] jget ATTACK]
+        
+        
+        my jset lastPathGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        my jset currentPathGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        
+        
+        
+        
+        my jset moving false
+        my jset movingFromStopped false
+        my jset waypointPathsListP [[::BasicArrayListUtil::getInstance] getImmutableInstance]
+        my jset currentTargetDistance [::Integer::staticGet_MAX_VALUE]
+        my jset currentTargetLayerInterfaceP [::CollidableDestroyableDamageableLayer::getNullInstance]
+        my jset trackingWaypoint false
+        my jset repeatedToLong [::TimeDelayHelper new 22000]
+        return
+    }
+    
 
-sub new {
-    my ($class, $associatedAdvancedRTSGameLayer, $fakeWaypoint) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{associatedAdvancedRTSGameLayer} = $associatedAdvancedRTSGameLayer;
-        $self->{completeTimeDelayHelper} = 'org::allbinary::time::TimeDelayHelper'->new(30000);
-        $self->{targetList} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->{possibleTargetList} = 'org::allbinary::util::BasicArrayListD'->new();
-        $self->setWaypointPathsList('org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance());
-        $self->{currentGeographicMapCellHistoryP} = 'org::allbinary::media::graphics::geography::map::GeographicMapCellHistory'->new();
-        $self->{FAKE_WAYPOINT_LAYER} = $fakeWaypoint;
-    return $self;
-}
+    constructor {associatedAdvancedRTSGameLayer fakeWaypoint} {
+        next
+        my initFields_UnitWaypointBehavior
+        my jset associatedAdvancedRTSGameLayer $associatedAdvancedRTSGameLayer
+        my jset completeTimeDelayHelper [::TimeDelayHelper new 30000]
+        my jset targetList [::BasicArrayListD new]
+        my jset possibleTargetList [::BasicArrayListD new]
+        my setWaypointPathsList [[::BasicArrayListUtil::getInstance] getImmutableInstance]
+        my jset currentGeographicMapCellHistoryP [::GeographicMapCellHistory new]
+        my jset FAKE_WAYPOINT_LAYER $fakeWaypoint
+    }
+    
 
+    method initRange {weaponRange} {
+        my jset longWeaponRange [jdiv $weaponRange 2]
+    }
+    
 
-sub initRange {
-    my ($self, $weaponRange) = @_;
-        $self->{longWeaponRange} = int($weaponRange / 2);
-}
+    method onEvent {eventObject} {
+        ::ForcedLogUtil::log [[::EventStrings::getInstance] jget PERFORMANCE_MESSAGE] [self]
+    }
+    
 
-
-sub onEvent {
-    my ($self, $eventObject) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
-}
-
-
-# throws Exception
-sub onWaypointEvent {
-    my ($self, $event) = @_;
-        my $advancedRTSGameLayer = $event->getRtsLayer();
-        $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->onWaypointEvent($self->{associatedAdvancedRTSGameLayer}, $advancedRTSGameLayer);
-        if ($self->{associatedAdvancedRTSGameLayer}->isSelected()) {
-            $self->addWaypointFromUser($advancedRTSGameLayer);
-        } elsif ($advancedRTSGameLayer->shouldAddWaypointFromBuilding()) {
-            $self->addWaypointFromBuilding($advancedRTSGameLayer);
+    method onWaypointEvent {event} {
+        set advancedRTSGameLayer [$event getRtsLayer]
+        [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] onWaypointEvent [my jget associatedAdvancedRTSGameLayer] $advancedRTSGameLayer
+        if {[[my jget associatedAdvancedRTSGameLayer] isSelected]} {
+            my addWaypointFromUser $advancedRTSGameLayer
+        } elseif {[$advancedRTSGameLayer shouldAddWaypointFromBuilding]} {
+            my addWaypointFromBuilding $advancedRTSGameLayer
         }
-}
+    }
+    
 
+    method addWaypointFromUser {advancedRTSGameLayer} {
+    }
+    
 
-# throws Exception
-sub addWaypointFromUser {
-    my ($self, $advancedRTSGameLayer) = @_;
-}
-
-
-# throws Exception
-sub addWaypointFromBuilding {
-    my ($self, $advancedRTSGameLayer) = @_;
-        if ($advancedRTSGameLayer == 'org::allbinary::game::input::form::PrimaryWaypointHelper'->getInstance()->getWaypointLayer() || $advancedRTSGameLayer->getParentLayer() == $self->{associatedAdvancedRTSGameLayer}->getParentLayer()) {
-            if (!$self->{targetList}->contains($advancedRTSGameLayer)) {
-                $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->addWaypointFromBuilding($self->{associatedAdvancedRTSGameLayer}, $advancedRTSGameLayer);
-                if ($advancedRTSGameLayer->isDestroyed()) {
-                    die ("Trying to add a dead: " . $advancedRTSGameLayer);
+    method addWaypointFromBuilding {advancedRTSGameLayer} {
+        if {[expr {[expr {$advancedRTSGameLayer eq [[::PrimaryWaypointHelper::getInstance] getWaypointLayer]}] || [expr {[$advancedRTSGameLayer getParentLayer] == [[my jget associatedAdvancedRTSGameLayer] getParentLayer]}]}]} {
+            if {[expr {![[my jget targetList] contains $advancedRTSGameLayer]}]} {
+                [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] addWaypointFromBuilding [my jget associatedAdvancedRTSGameLayer] $advancedRTSGameLayer
+                if {[$advancedRTSGameLayer isDestroyed]} {
+                    error [jexception Exception [string cat "Trying to add a dead: " [jstr $advancedRTSGameLayer]]]
                 }
-                $self->{targetList}->add($advancedRTSGameLayer);
-                $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->addWaypointFromBuildingList($self->{associatedAdvancedRTSGameLayer}, $advancedRTSGameLayer, $self->{targetList});
+                [my jget targetList] add $advancedRTSGameLayer
+                [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] addWaypointFromBuildingList [my jget associatedAdvancedRTSGameLayer] $advancedRTSGameLayer [my jget targetList]
             }
         }
-}
+    }
+    
 
+    method isWaypointListEmptyOrOnlyTargets {} {
+        return false
+    }
+    
 
-sub isWaypointListEmptyOrOnlyTargets {
-    my ($self) = @_;
-        return 0;
-}
-
-
-# throws Exception
-sub insertWaypoint {
-    my ($self, $index, $rtsLayer) = @_;
-        if ($self->canInsertWaypoint($index, $rtsLayer)) {
-            $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->insertWaypoint($self->{associatedAdvancedRTSGameLayer}, $index, $rtsLayer, $self->getName());
-            if ($rtsLayer->isDestroyed()) {
-                die ("Trying to add a dead: " . $rtsLayer);
+    method insertWaypoint {index rtsLayer} {
+        if {[my canInsertWaypoint $index $rtsLayer]} {
+            [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] insertWaypoint [my jget associatedAdvancedRTSGameLayer] $index $rtsLayer [my getName]
+            if {[$rtsLayer isDestroyed]} {
+                error [jexception Exception [string cat "Trying to add a dead: " [jstr $rtsLayer]]]
             }
-            $self->{targetList}->addAt($index, $rtsLayer);
-            $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->insertWaypointList($self->{associatedAdvancedRTSGameLayer}, $index, $rtsLayer, $self->getName(), $self->{targetList});
-            return 1;
+            [my jget targetList] addAt $index $rtsLayer
+            [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] insertWaypointList [my jget associatedAdvancedRTSGameLayer] $index $rtsLayer [my getName] [my jget targetList]
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub move {
-    my ($self) = @_;
-        if ($self->isMoving()) {
-            $self->setMovingFromStopped(0);
+    method move {} {
+        if {[my isMoving]} {
+            my setMovingFromStopped false
         } else {
-            $self->setMovingFromStopped(1);
+            my setMovingFromStopped true
         }
-        $self->setMoving(0);
-}
+        my setMoving false
+    }
+    
 
-
-# throws Exception
-sub setRandomGeographicMapCellHistory {
-    my ($self, $pathsList) = @_;
-        my $size = $pathsList->size();
-        $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->setRandomGeographicMapCellHistoryList($self->{associatedAdvancedRTSGameLayer}, $pathsList);
-        if ($size > 0) {
-            my $geographicMapCellPositionBasicArrayList = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getRandom($pathsList);
-            $self->setGeographicMapCellHistoryPath($geographicMapCellPositionBasicArrayList);
+    method setRandomGeographicMapCellHistory {pathsList} {
+        set size [$pathsList size]
+        [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] setRandomGeographicMapCellHistoryList [my jget associatedAdvancedRTSGameLayer] $pathsList
+        if {[expr {$size > 0}]} {
+            set geographicMapCellPositionBasicArrayList [[::BasicArrayListUtil::getInstance] getRandom $pathsList]
+            my setGeographicMapCellHistoryPath $geographicMapCellPositionBasicArrayList
         }
-}
+    }
+    
 
-
-# throws Exception
-sub setGeographicMapCellHistoryPath {
-    my ($self, $geographicMapCellPositionBasicArrayList) = @_;
-        $self->{lastPathGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-        if ($self->{associatedAdvancedRTSGameLayer}->{showMoreCaptionStates}) {
-            $self->{associatedAdvancedRTSGameLayer}->getCaptionAnimationHelper()->update($self->{unitWaypointStrings}->{PATHING}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREEN});
+    method setGeographicMapCellHistoryPath {geographicMapCellPositionBasicArrayList} {
+        my jset lastPathGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        if {[[my jget associatedAdvancedRTSGameLayer] jget showMoreCaptionStates]} {
+            [[my jget associatedAdvancedRTSGameLayer] getCaptionAnimationHelper] update [[my jget unitWaypointStrings] jget PATHING] [[::BasicColorFactory::getInstance] jget GREEN]
         }
-        $self->{currentGeographicMapCellHistoryP}->init();
-        $self->{associatedAdvancedRTSGameLayer}->init($self->{currentGeographicMapCellHistoryP}, $geographicMapCellPositionBasicArrayList);
-        $self->setTrackingWaypoint(1);
-        $self->getCompleteTimeDelayHelper()->setStartTimeTNT();
-}
+        [my jget currentGeographicMapCellHistoryP] init
+        [my jget associatedAdvancedRTSGameLayer] init [my jget currentGeographicMapCellHistoryP] $geographicMapCellPositionBasicArrayList
+        my setTrackingWaypoint true
+        [my getCompleteTimeDelayHelper] setStartTimeTNT
+    }
+    
 
-
-sub canInsertWaypoint {
-    my ($self, $index, $rtsLayer) = @_;
-        if ($self->{targetList}->size() > 4) {
-        } elsif ($self->{targetList}->contains($rtsLayer)) {
+    method canInsertWaypoint {index rtsLayer} {
+        if {[expr {[[my jget targetList] size] > 4}]} {
+        } elseif {[[my jget targetList] contains $rtsLayer]} {
         } else {
-            return 1;
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
+    method addBuildingChase {allbinaryLayer cellPosition} {
+    }
+    
 
-# throws Exception
-sub addBuildingChase {
-    my ($self, $allbinaryLayer, $cellPosition) = @_;
-}
-
-
-# throws Exception
-sub moveAwayFromBuilding {
-    my ($self, $buildingLayer) = @_;
-        my $geographicMapCellPosition = $self->{associatedAdvancedRTSGameLayer}->getCurrentGeographicMapCellPosition();
-        my $list = $buildingLayer->{geographicMapCellPositionAreaBase}->getOccupyingGeographicMapCellPositionList();
-        if ($list->contains($geographicMapCellPosition)) {
-            if ($self->insertWaypoint(0, $self->{FAKE_WAYPOINT_LAYER})) {
-                $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->moveAwayFromBuilding($self->{associatedAdvancedRTSGameLayer});
-                $self->setCurrentTargetLayerInterface($self->{FAKE_WAYPOINT_LAYER});
-                my $pathsList = $buildingLayer->getMoveOutOfBuildAreaPath($geographicMapCellPosition);
-                $self->{associatedAdvancedRTSGameLayer}->setClosestGeographicMapCellHistory($pathsList);
+    method moveAwayFromBuilding {buildingLayer} {
+        set geographicMapCellPosition [[my jget associatedAdvancedRTSGameLayer] getCurrentGeographicMapCellPosition]
+        set list [[$buildingLayer jget geographicMapCellPositionAreaBase] getOccupyingGeographicMapCellPositionList]
+        if {[$list contains $geographicMapCellPosition]} {
+            if {[my insertWaypoint 0 [my jget FAKE_WAYPOINT_LAYER]]} {
+                [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] moveAwayFromBuilding [my jget associatedAdvancedRTSGameLayer]
+                my setCurrentTargetLayerInterface [my jget FAKE_WAYPOINT_LAYER]
+                set pathsList [$buildingLayer getMoveOutOfBuildAreaPath $geographicMapCellPosition]
+                [my jget associatedAdvancedRTSGameLayer] setClosestGeographicMapCellHistory $pathsList
             }
         }
-}
+    }
+    
 
-
-sub needToMove {
-    my ($self) = @_;
-        $self->{associatedAdvancedRTSGameLayer}->{waypointLogHelperP}->needToMove($self->{associatedAdvancedRTSGameLayer}, $self);
-        if ($self->isTrackingWaypoint() || $self->{sensorAction} == 'org::allbinary::game::layer::SensorActionFactory'->getInstance()->{EVADE} || ($self->{currentTargetLayerInterfaceP} != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance() && $self->getCurrentTargetDistance() >= $self->{longWeaponRange} + $self->{currentTargetLayerInterfaceP}->getHalfHeight())) {
-            $self->{repeatedToLong}->setStartTimeTNT();
-            return 1;
+    method needToMove {} {
+        [[my jget associatedAdvancedRTSGameLayer] jget waypointLogHelperP] needToMove [my jget associatedAdvancedRTSGameLayer] [self]
+        if {[expr {[expr {[my isTrackingWaypoint] || [expr {[my jget sensorAction] eq [[::SensorActionFactory::getInstance] jget EVADE]}]}] || ([expr {[expr {[my jget currentTargetLayerInterfaceP] ne [::CollidableDestroyableDamageableLayer::getNullInstance]}] && [expr {[my getCurrentTargetDistance] >= [expr {[my jget longWeaponRange] + [[my jget currentTargetLayerInterfaceP] getHalfHeight]}]}]}])}]} {
+            [my jget repeatedToLong] setStartTimeTNT
+            return true
         }
-        if ($self->{repeatedToLong}->isTimeTNT()) {
-            my $message = "Repeating too long: " . $self->getMovementLogicAsString();
-            'org::allbinary::logic::communication::log::ForcedLogUtil'->log($message, $self->{associatedAdvancedRTSGameLayer});
+        if {[[my jget repeatedToLong] isTimeTNT]} {
+            set message [string cat "Repeating too long: " [jstr [my getMovementLogicAsString]]]
+            ::ForcedLogUtil::log $message [my jget associatedAdvancedRTSGameLayer]
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub getMovementLogicAsString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("isTrackingWaypoint: ");
-        $stringBuffer->appendboolean($self->isTrackingWaypoint());
-        $stringBuffer->append(" sensorAction: ");
-        $stringBuffer->append($self->{sensorAction}->{name});
-        $stringBuffer->append(" getCurrentTargetLayerInterface: ");
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->{currentTargetLayerInterfaceP}));
-        if ($self->{currentTargetLayerInterfaceP} != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
-            $stringBuffer->append(" Target Range: ");
-            $stringBuffer->appendint($self->getCurrentTargetDistance());
-            $stringBuffer->append(" >= ");
-            $stringBuffer->appendint(int($self->{longWeaponRange} + $self->{currentTargetLayerInterfaceP}->getHalfHeight()));
+    method getMovementLogicAsString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "isTrackingWaypoint: "
+        $stringBuffer appendboolean [my isTrackingWaypoint]
+        $stringBuffer append " sensorAction: "
+        $stringBuffer append [[my jget sensorAction] jget name]
+        $stringBuffer append " getCurrentTargetLayerInterface: "
+        $stringBuffer append [[::StringUtil::getInstance] toString1 [my jget currentTargetLayerInterfaceP]]
+        if {[expr {[my jget currentTargetLayerInterfaceP] ne [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
+            $stringBuffer append " Target Range: "
+            $stringBuffer appendint [my getCurrentTargetDistance]
+            $stringBuffer append " >= "
+            $stringBuffer appendint [jint [expr {[my jget longWeaponRange] + [[my jget currentTargetLayerInterfaceP] getHalfHeight]}]]
         }
-        return $stringBuffer->toString();
+        return [$stringBuffer toString]
+    }
+    
+
+    method isMovingFromStopped {} {
+        return [my jget movingFromStopped]
+    }
+    
+
+    method setMovingFromStopped {movingFromStopped} {
+        my jset movingFromStopped $movingFromStopped
+    }
+    
+
+    method setWaypointPathsList {waypointPathsList} {
+        my jset waypointPathsListP $waypointPathsList
+    }
+    
+
+    method getWaypointPathsList {} {
+        return [my jget waypointPathsListP]
+    }
+    
+
+    method isMoving {} {
+        return [my jget moving]
+    }
+    
+
+    method setMoving {moving} {
+        my jset moving $moving
+    }
+    
+
+    method isTrackingWaypoint {} {
+        return [my jget trackingWaypoint]
+    }
+    
+
+    method getPossibleTargetList {} {
+        return [my jget possibleTargetList]
+    }
+    
+
+    method setLastPathGeographicMapCellPosition {lastPathGeographicMapCellPosition} {
+        my jset lastPathGeographicMapCellPosition $lastPathGeographicMapCellPosition
+    }
+    
+
+    method getLastPathGeographicMapCellPosition {} {
+        return [my jget lastPathGeographicMapCellPosition]
+    }
+    
+
+    method setCurrentPathGeographicMapCellPosition {currentPathGeographicMapCellPosition} {
+        my jset currentPathGeographicMapCellPosition $currentPathGeographicMapCellPosition
+    }
+    
+
+    method getCurrentPathGeographicMapCellPosition {} {
+        return [my jget currentPathGeographicMapCellPosition]
+    }
+    
+
+    method setSensorAction {sensorAction} {
+        my jset sensorAction $sensorAction
+    }
+    
+
+    method getSensorAction {} {
+        return [my jget sensorAction]
+    }
+    
+
+    method setCurrentTargetLayerInterface {currentTargetLayerInterface} {
+        my jset currentTargetLayerInterfaceP $currentTargetLayerInterface
+    }
+    
+
+    method getCurrentTargetLayerInterface {} {
+        return [my jget currentTargetLayerInterfaceP]
+    }
+    
+
+    method setCurrentTargetDistance {currentTargetDistance} {
+        my jset currentTargetDistance $currentTargetDistance
+    }
+    
+
+    method getCurrentTargetDistance {} {
+        return [my jget currentTargetDistance]
+    }
+    
+
+    method getCompleteTimeDelayHelper {} {
+        return [my jget completeTimeDelayHelper]
+    }
+    
+
+    method getCurrentGeographicMapCellHistory {} {
+        return [my jget currentGeographicMapCellHistoryP]
+    }
+    
+
+    method setTrackingWaypoint {trackingWaypoint} {
+        my jset trackingWaypoint $trackingWaypoint
+    }
 }
 
-
-sub isMovingFromStopped {
-    my ($self) = @_;
-        return $self->{movingFromStopped};
+namespace eval ::UnitWaypointBehavior {
 }
 
-
-sub setMovingFromStopped {
-    my ($self, $movingFromStopped) = @_;
-        $self->{movingFromStopped} = $movingFromStopped;
-}
-
-
-sub setWaypointPathsList {
-    my ($self, $waypointPathsList) = @_;
-        $self->{waypointPathsListP} = $waypointPathsList;
-}
-
-
-sub getWaypointPathsList {
-    my ($self) = @_;
-        return $self->{waypointPathsListP};
-}
-
-
-sub isMoving {
-    my ($self) = @_;
-        return $self->{moving};
-}
-
-
-sub setMoving {
-    my ($self, $moving) = @_;
-        $self->{moving} = $moving;
-}
-
-
-sub isTrackingWaypoint {
-    my ($self) = @_;
-        return $self->{trackingWaypoint};
-}
-
-
-sub getPossibleTargetList {
-    my ($self) = @_;
-        return $self->{possibleTargetList};
-}
-
-
-sub setLastPathGeographicMapCellPosition {
-    my ($self, $lastPathGeographicMapCellPosition) = @_;
-        $self->{lastPathGeographicMapCellPosition} = $lastPathGeographicMapCellPosition;
-}
-
-
-sub getLastPathGeographicMapCellPosition {
-    my ($self) = @_;
-        return $self->{lastPathGeographicMapCellPosition};
-}
-
-
-sub setCurrentPathGeographicMapCellPosition {
-    my ($self, $currentPathGeographicMapCellPosition) = @_;
-        $self->{currentPathGeographicMapCellPosition} = $currentPathGeographicMapCellPosition;
-}
-
-
-sub getCurrentPathGeographicMapCellPosition {
-    my ($self) = @_;
-        return $self->{currentPathGeographicMapCellPosition};
-}
-
-
-sub setSensorAction {
-    my ($self, $sensorAction) = @_;
-        $self->{sensorAction} = $sensorAction;
-}
-
-
-sub getSensorAction {
-    my ($self) = @_;
-        return $self->{sensorAction};
-}
-
-
-sub setCurrentTargetLayerInterface {
-    my ($self, $currentTargetLayerInterface) = @_;
-        $self->{currentTargetLayerInterfaceP} = $currentTargetLayerInterface;
-}
-
-
-sub getCurrentTargetLayerInterface {
-    my ($self) = @_;
-        return $self->{currentTargetLayerInterfaceP};
-}
-
-
-sub setCurrentTargetDistance {
-    my ($self, $currentTargetDistance) = @_;
-        $self->{currentTargetDistance} = $currentTargetDistance;
-}
-
-
-sub getCurrentTargetDistance {
-    my ($self) = @_;
-        return $self->{currentTargetDistance};
-}
-
-
-sub getCompleteTimeDelayHelper {
-    my ($self) = @_;
-        return $self->{completeTimeDelayHelper};
-}
-
-
-sub getCurrentGeographicMapCellHistory {
-    my ($self) = @_;
-        return $self->{currentGeographicMapCellHistoryP};
-}
-
-
-sub setTrackingWaypoint {
-    my ($self, $trackingWaypoint) = @_;
-        $self->{trackingWaypoint} = $trackingWaypoint;
-}
-
-use java::lang::Object ();
-use org::allbinary::game::input::form::PrimaryWaypointHelper ();
-use org::allbinary::game::layer::AdvancedRTSGameLayer ();
-use org::allbinary::game::layer::RTSLayerEvent ();
-use org::allbinary::game::layer::SensorAction ();
-use org::allbinary::game::layer::SensorActionFactory ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
-use org::allbinary::game::layer::building::BuildingLayer ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::game::layer::waypoint::event::WaypointEventListenerInterface ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::game::layer::unit::UnitWaypointStrings ();
-
-1;
 

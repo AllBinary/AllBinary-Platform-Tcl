@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
 
+if {[info object isa class ::IconLayerFactory]} {
+    oo::define ::IconLayerFactory superclass ::JObject
+} else {
 oo::class create ::IconLayerFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::IconLayerFactory {

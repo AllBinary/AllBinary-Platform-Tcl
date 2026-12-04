@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
+if {[info object isa class ::OpenGLESImageExclusionUtil]} {
+    oo::define ::OpenGLESImageExclusionUtil superclass ::JObject
+} else {
 oo::class create ::OpenGLESImageExclusionUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLESImageExclusionUtil {

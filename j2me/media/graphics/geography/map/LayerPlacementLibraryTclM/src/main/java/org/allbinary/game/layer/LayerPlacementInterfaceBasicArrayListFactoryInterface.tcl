@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
+if {[info object isa class ::LayerPlacementInterfaceBasicArrayListFactoryInterface]} {
+    oo::define ::LayerPlacementInterfaceBasicArrayListFactoryInterface superclass ::JObject
+} else {
 oo::class create ::LayerPlacementInterfaceBasicArrayListFactoryInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::LayerPlacementInterfaceBasicArrayListFactoryInterface {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
 
+if {[info object isa class ::OrientationMotionGestureFactory]} {
+    oo::define ::OrientationMotionGestureFactory superclass ::JObject
+} else {
 oo::class create ::OrientationMotionGestureFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::OrientationMotionGestureFactory {

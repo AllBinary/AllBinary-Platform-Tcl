@@ -11,211 +11,174 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
-package org::allbinary::game::input::form::RTSFormInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{groupCommonFactory} = 'org::allbinary::game::identification::GroupCommonFactory'->getInstance();
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-    $self->{newUnconstructedRTSLayerInterfaceArray} = [(undef) x (7)];
-    $self->{groupInterfaceArray} = undef;
-    $self->{selectedGeographicCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    $self->{stickyItemSelected} = 0;
-    $self->{selectedStickyItemIndex} = 0;
-    $self->{selectedStickyItem} = 'org::allbinary::graphics::form::item::ABCustomItem'->getNullInstance();
+if {[info object isa class ::RTSFormInput]} {
+    oo::define ::RTSFormInput superclass ::JObject
+} else {
+oo::class create ::RTSFormInput {
+    superclass ::JObject
+}
 }
 
+oo::define ::RTSFormInput {
+    method initFields_RTSFormInput {} {
+        my jset logUtil {}
+        my jset groupCommonFactory {}
+        my jset hashtable {}
+        my jset newUnconstructedRTSLayerInterfaceArray {}
+        my jset groupInterfaceArray {}
+        my jset selectedGeographicCellPosition {}
+        my jset stickyItemSelected false
+        my jset selectedStickyItemIndex 0
+        my jset selectedStickyItem {}
+        my jset logUtil [::LogUtil::getInstance]
+        my jset groupCommonFactory [::GroupCommonFactory::getInstance]
+        my jset hashtable [[::StdUtil::getInstance] createHashtable]
+        my jset newUnconstructedRTSLayerInterfaceArray [jarray 7 {}]
+        
+        my jset selectedGeographicCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        my jset stickyItemSelected false
+        my jset selectedStickyItemIndex 0
+        my jset selectedStickyItem [::ABCustomItem::getNullInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class, $groupInterfaceArray) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $size = scalar(@{$self->{newUnconstructedRTSLayerInterfaceArray}});
-        for (my $index = 0; $index < $size; $index++) {
-            $self->{newUnconstructedRTSLayerInterfaceArray}->[$index] = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
+    constructor {groupInterfaceArray} {
+        next
+        my initFields_RTSFormInput
+        set size [[my jget newUnconstructedRTSLayerInterfaceArray] length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            [my jget newUnconstructedRTSLayerInterfaceArray] set $index [::CollidableDestroyableDamageableLayer::getNullInstance]
         }
-        $self->{groupInterfaceArray} = $groupInterfaceArray;
-        $self->{hashtable}->put('org::allbinary::direction::DirectionFactory'->getInstance()->{NAME}, 'org::allbinary::direction::DirectionFactory'->getInstance()->{DOWN});
-        if (defined($groupInterfaceArray)) {
-            $self->{hashtable}->put($self->{groupCommonFactory}->{ID}, $groupInterfaceArray);
+        my jset groupInterfaceArray $groupInterfaceArray
+        [my jget hashtable] put [[::DirectionFactory::getInstance] jget NAME] [[::DirectionFactory::getInstance] jget DOWN]
+        if {[expr {$groupInterfaceArray ne {}}]} {
+            [my jget hashtable] put [[my jget groupCommonFactory] jget ID] $groupInterfaceArray
         }
-    return $self;
-}
+    }
+    
 
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+    }
+    
 
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-}
-
-
-# throws Exception
-sub processAtPoint {
-    my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $point) = @_;
-        my $index = $self->getIndexAt($rtsPlayerLayerInterface, $point);
-        if ($index < 0) {
-            return;
+    method processAtPoint {associatedRtsLayer rtsPlayerLayerInterface layerManager point} {
+        set index [my getIndexAt $rtsPlayerLayerInterface $point]
+        if {[expr {$index < 0}]} {
+            return
         }
-        my $scrollSelectionForm = $rtsPlayerLayerInterface->getCurrentScrollSelectionForm();
-        my $item = $scrollSelectionForm->get($index);
-        if (!defined($item)) {
-            return;
+        set scrollSelectionForm [$rtsPlayerLayerInterface getCurrentScrollSelectionForm]
+        set item [$scrollSelectionForm get $index]
+        if {[expr {$item eq {}}]} {
+            return
         }
-        $self->processGameSpecific($associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $index);
-}
+        my processGameSpecific $associatedRtsLayer $rtsPlayerLayerInterface $layerManager $item $index
+    }
+    
 
+    method process {layerManager} {
+        my setAllBinaryGameLayerManager $layerManager
+    }
+    
 
-# throws Exception
-sub process {
-    my ($self, $layerManager) = @_;
-        $self->setAllBinaryGameLayerManager($layerManager);
-}
+    method processGameSpecific {associatedRtsLayer rtsPlayerLayerInterface layerManager item index} {
+    }
+    
 
-
-# throws Exception
-sub processGameSpecific {
-    my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $index) = @_;
-}
-
-
-# throws Exception
-sub processSticky {
-    my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $point) = @_;
-        my $index = $self->getIndexAt($rtsPlayerLayerInterface, $point);
-        if ($index < 0) {
-            return 0;
+    method processSticky {associatedRtsLayer rtsPlayerLayerInterface layerManager point} {
+        set index [my getIndexAt $rtsPlayerLayerInterface $point]
+        if {[expr {$index < 0}]} {
+            return false
         }
-        my $scrollSelectionForm = $rtsPlayerLayerInterface->getCurrentScrollSelectionForm();
-        my $item = $scrollSelectionForm->get($index);
-        if (!defined($item)) {
-            return 0;
+        set scrollSelectionForm [$rtsPlayerLayerInterface getCurrentScrollSelectionForm]
+        set item [$scrollSelectionForm get $index]
+        if {[expr {$item eq {}}]} {
+            return false
         }
-        $self->processStickyGameSpecific($associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $index);
-        return 1;
-}
+        my processStickyGameSpecific $associatedRtsLayer $rtsPlayerLayerInterface $layerManager $item $index
+        return true
+    }
+    
 
+    method processStickyGameSpecific {associatedRtsLayer rtsPlayerLayerInterface layerManager item index} {
+    }
+    
 
-# throws Exception
-sub processStickyGameSpecific {
-    my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $index) = @_;
-}
+    method getItemAt {rtsPlayerLayerInterface point} {
+        [my jget logUtil] putF [[[[::StringMaker new] append "Point: "] append [[::StringUtil::getInstance] toString1 $point]] toString] [self] "getItemAt"
+        set scrollSelectionForm [$rtsPlayerLayerInterface getCurrentScrollSelectionForm]
+        return [$scrollSelectionForm getSelectedItem $point]
+    }
+    
 
+    method getIndexAt {rtsPlayerLayerInterface point} {
+        [my jget logUtil] putF [[[[::StringMaker new] append "Point: "] append [[::StringUtil::getInstance] toString1 $point]] toString] [self] "getItemAt"
+        set scrollSelectionForm [$rtsPlayerLayerInterface getCurrentScrollSelectionForm]
+        return [$scrollSelectionForm getSelectedIndexForPoint $point]
+    }
+    
 
-# throws Exception
-sub getItemAt {
-    my ($self, $rtsPlayerLayerInterface, $point) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Point: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($point))->toString(), $self, "getItemAt");
-        my $scrollSelectionForm = $rtsPlayerLayerInterface->getCurrentScrollSelectionForm();
-        return $scrollSelectionForm->getSelectedItem($point);
-}
-
-
-# throws Exception
-sub getIndexAt {
-    my ($self, $rtsPlayerLayerInterface, $point) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Point: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($point))->toString(), $self, "getItemAt");
-        my $scrollSelectionForm = $rtsPlayerLayerInterface->getCurrentScrollSelectionForm();
-        return $scrollSelectionForm->getSelectedIndexForPoint($point);
-}
-
-
-# throws Exception
-sub getInstance {
-    my ($self, $layerManager, $aItem, $geographicMapCellPosition) = @_;
-        my $item = $aItem;
-        my $layerInterfaceFactoryInterface = $item->getLayerInterfaceFactoryInterface();
-        my $cellPoint = $geographicMapCellPosition->getPoint();
-        if (defined($layerInterfaceFactoryInterface)) {
-            $self->{hashtable}->put($org::allbinary::game::layer::AllBinaryGameLayerManager::ID, $layerManager);
-            return $layerInterfaceFactoryInterface->getNextInstance($self->getHashtable(), $cellPoint->getX(), $cellPoint->getY(), $cellPoint->getZ());
+    method getInstance {layerManager aItem geographicMapCellPosition} {
+        set item $aItem
+        set layerInterfaceFactoryInterface [$item getLayerInterfaceFactoryInterface]
+        set cellPoint [$geographicMapCellPosition getPoint]
+        if {[expr {$layerInterfaceFactoryInterface ne {}}]} {
+            [my jget hashtable] put [::AllBinaryGameLayerManager::staticGet_ID] $layerManager
+            return [$layerInterfaceFactoryInterface getNextInstance [my getHashtable] [$cellPoint getX] [$cellPoint getY] [$cellPoint getZ]]
         }
-        return 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
+        return [::CollidableDestroyableDamageableLayer::getNullInstance]
+    }
+    
+
+    method getSelectedGeographicCellPosition {} {
+        return [my jget selectedGeographicCellPosition]
+    }
+    
+
+    method setSelectedGeographicCellPosition {selectedGeographicCellPosition} {
+        [my jget logUtil] putF [[[[::StringMaker new] append "Selected GeographicMapCellPosition: "] append [$selectedGeographicCellPosition toString]] toString] [self] "setSelectedGeographicCellPosition"
+        my jset selectedGeographicCellPosition $selectedGeographicCellPosition
+    }
+    
+
+    method isStickyItemSelected {} {
+        return [my jget stickyItemSelected]
+    }
+    
+
+    method setStickyItemSelected {stickyItemSelected} {
+        my jset stickyItemSelected $stickyItemSelected
+    }
+    
+
+    method getSelectedStickyItem {} {
+        return [my jget selectedStickyItem]
+    }
+    
+
+    method setSelectedStickyItem {selectedStickyItem} {
+        my jset selectedStickyItem $selectedStickyItem
+    }
+    
+
+    method getSelectedStickyItemIndex {} {
+        return [my jget selectedStickyItemIndex]
+    }
+    
+
+    method setSelectedStickyItemIndex {selectedStickyItemIndex} {
+        my jset selectedStickyItemIndex $selectedStickyItemIndex
+    }
+    
+
+    method getHashtable {} {
+        return [my jget hashtable]
+    }
 }
 
-
-sub getSelectedGeographicCellPosition {
-    my ($self) = @_;
-        return $self->{selectedGeographicCellPosition};
+namespace eval ::RTSFormInput {
 }
 
-
-sub setSelectedGeographicCellPosition {
-    my ($self, $selectedGeographicCellPosition) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Selected GeographicMapCellPosition: ")->append($selectedGeographicCellPosition->toString())->toString(), $self, "setSelectedGeographicCellPosition");
-        $self->{selectedGeographicCellPosition} = $selectedGeographicCellPosition;
-}
-
-
-sub isStickyItemSelected {
-    my ($self) = @_;
-        return $self->{stickyItemSelected};
-}
-
-
-sub setStickyItemSelected {
-    my ($self, $stickyItemSelected) = @_;
-        $self->{stickyItemSelected} = $stickyItemSelected;
-}
-
-
-sub getSelectedStickyItem {
-    my ($self) = @_;
-        return $self->{selectedStickyItem};
-}
-
-
-sub setSelectedStickyItem {
-    my ($self, $selectedStickyItem) = @_;
-        $self->{selectedStickyItem} = $selectedStickyItem;
-}
-
-
-sub getSelectedStickyItemIndex {
-    my ($self) = @_;
-        return $self->{selectedStickyItemIndex};
-}
-
-
-sub setSelectedStickyItemIndex {
-    my ($self, $selectedStickyItemIndex) = @_;
-        $self->{selectedStickyItemIndex} = $selectedStickyItemIndex;
-}
-
-
-sub getHashtable {
-    my ($self) = @_;
-        return $self->{hashtable};
-}
-
-use java::lang::Object ();
-use org::allbinary::game::identification::GroupCommonFactory ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::layer::item::LayerInterfaceFactoryImageItem ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::layer::LayerInterfaceFactoryInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::util::ABHashtable ();
-
-1;
 

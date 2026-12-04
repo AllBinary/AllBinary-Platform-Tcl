@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.emulator.swt
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SWTProcessor}
 
+if {[info object isa class ::SWTRunnableProcessor]} {
+    oo::define ::SWTRunnableProcessor superclass ::SWTProcessor
+} else {
 oo::class create ::SWTRunnableProcessor {
     superclass ::SWTProcessor
+}
 }
 
 oo::define ::SWTRunnableProcessor {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.canvas
 
+if {[info object isa class ::ABToGBUtil]} {
+    oo::define ::ABToGBUtil superclass ::JObject
+} else {
 oo::class create ::ABToGBUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ABToGBUtil {

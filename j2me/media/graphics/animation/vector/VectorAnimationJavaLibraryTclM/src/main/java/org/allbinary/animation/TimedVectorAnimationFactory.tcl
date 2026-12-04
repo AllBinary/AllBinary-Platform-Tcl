@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
+if {[info object isa class ::TimedVectorAnimationFactory]} {
+    oo::define ::TimedVectorAnimationFactory superclass ::JObject
+} else {
 oo::class create ::TimedVectorAnimationFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::TimedVectorAnimationFactory {

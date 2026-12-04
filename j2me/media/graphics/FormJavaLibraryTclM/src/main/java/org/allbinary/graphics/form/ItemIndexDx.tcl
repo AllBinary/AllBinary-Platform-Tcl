@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
 
+if {[info object isa class ::ItemIndexDx]} {
+    oo::define ::ItemIndexDx superclass ::JObject
+} else {
 oo::class create ::ItemIndexDx {
     superclass ::JObject
+}
 }
 
 oo::define ::ItemIndexDx {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.multiplayer.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CollidableDestroyableDamageableLayer}
 
+if {[info object isa class ::MultiPlayerGameLayer]} {
+    oo::define ::MultiPlayerGameLayer superclass ::CollidableDestroyableDamageableLayer
+} else {
 oo::class create ::MultiPlayerGameLayer {
     superclass ::CollidableDestroyableDamageableLayer
+}
 }
 
 oo::define ::MultiPlayerGameLayer {

@@ -11,29 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterfaceFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getLevelInstance {
-    my ($self, $id) = @_;
-    die "abstract method getLevelInstance";
+if {[info object isa class ::RaceTrackGeographicMapInterfaceFactoryInterface]} {
+    oo::define ::RaceTrackGeographicMapInterfaceFactoryInterface superclass ::JObject
+} else {
+oo::class create ::RaceTrackGeographicMapInterfaceFactoryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::RaceTrackGeographicMapInterfaceFactoryInterface {
+    method initFields_RaceTrackGeographicMapInterfaceFactoryInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub getTrackInstance {
-    my ($self, $id) = @_;
-    die "abstract method getTrackInstance";
+    method getLevelInstance {id} {
+        error [jexception AbstractMethodError getLevelInstance]
+    }
+    
+
+    method getTrackInstance {id} {
+        error [jexception AbstractMethodError getTrackInstance]
+    }
 }
 
+namespace eval ::RaceTrackGeographicMapInterfaceFactoryInterface {
+}
 
-1;
 

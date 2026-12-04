@@ -11,200 +11,186 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PlayerOwnedRTSLayers}
 
-package org::allbinary::game::layer::AdvancedPlayerOwnedRTSLayers;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::PlayerOwnedRTSLayers';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{unitsList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{waypointsList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{buildingList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{baseList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{garrisonList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{houseList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{labList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{factoryList} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::AdvancedPlayerOwnedRTSLayers]} {
+    oo::define ::AdvancedPlayerOwnedRTSLayers superclass ::PlayerOwnedRTSLayers
+} else {
+oo::class create ::AdvancedPlayerOwnedRTSLayers {
+    superclass ::PlayerOwnedRTSLayers
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::AdvancedPlayerOwnedRTSLayers {
+    method initFields_AdvancedPlayerOwnedRTSLayers {} {
+        my jset unitsList {}
+        my jset waypointsList {}
+        my jset buildingList {}
+        my jset baseList {}
+        my jset garrisonList {}
+        my jset houseList {}
+        my jset labList {}
+        my jset factoryList {}
+        my jset unitsList [::BasicArrayListD new]
+        my jset waypointsList [::BasicArrayListD new]
+        my jset buildingList [::BasicArrayListD new]
+        my jset baseList [::BasicArrayListD new]
+        my jset garrisonList [::BasicArrayListD new]
+        my jset houseList [::BasicArrayListD new]
+        my jset labList [::BasicArrayListD new]
+        my jset factoryList [::BasicArrayListD new]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_AdvancedPlayerOwnedRTSLayers
+    }
+    
 
-sub addUnit {
-    my ($self, $rtsLayer) = @_;
-        $self->{unitsList}->add($rtsLayer);
-        $self->{rtsLayerList}->add($rtsLayer);
-}
+    method addUnit {rtsLayer} {
+        [my jget unitsList] add $rtsLayer
+        [my jget rtsLayerList] add $rtsLayer
+    }
+    
 
+    method addWaypoint {rtsLayer} {
+        [my jget waypointsList] add $rtsLayer
+        [my jget rtsLayerList] add $rtsLayer
+    }
+    
 
-sub addWaypoint {
-    my ($self, $rtsLayer) = @_;
-        $self->{waypointsList}->add($rtsLayer);
-        $self->{rtsLayerList}->add($rtsLayer);
-}
+    method addBase {rtsLayer} {
+        [my jget baseList] add $rtsLayer
+        [my jget buildingList] add $rtsLayer
+        [my jget rtsLayerList] add $rtsLayer
+    }
+    
 
+    method addGarrison {rtsLayer} {
+        [my jget garrisonList] add $rtsLayer
+        [my jget buildingList] add $rtsLayer
+        [my jget rtsLayerList] add $rtsLayer
+    }
+    
 
-sub addBase {
-    my ($self, $rtsLayer) = @_;
-        $self->{baseList}->add($rtsLayer);
-        $self->{buildingList}->add($rtsLayer);
-        $self->{rtsLayerList}->add($rtsLayer);
-}
+    method addHouse {rtsLayer} {
+        [my jget houseList] add $rtsLayer
+        [my jget buildingList] add $rtsLayer
+        [my jget rtsLayerList] add $rtsLayer
+    }
+    
 
+    method addLab {rtsLayer} {
+        [my jget labList] add $rtsLayer
+        [my jget buildingList] add $rtsLayer
+        [my jget rtsLayerList] add $rtsLayer
+    }
+    
 
-sub addGarrison {
-    my ($self, $rtsLayer) = @_;
-        $self->{garrisonList}->add($rtsLayer);
-        $self->{buildingList}->add($rtsLayer);
-        $self->{rtsLayerList}->add($rtsLayer);
-}
+    method addFactory {rtsLayer} {
+        [my jget factoryList] add $rtsLayer
+        [my jget buildingList] add $rtsLayer
+        [my jget rtsLayerList] add $rtsLayer
+    }
+    
 
+    method removeUnit {gameLayer} {
+        [my jget unitsList] remove $gameLayer
+        [my jget rtsLayerList] remove $gameLayer
+    }
+    
 
-sub addHouse {
-    my ($self, $rtsLayer) = @_;
-        $self->{houseList}->add($rtsLayer);
-        $self->{buildingList}->add($rtsLayer);
-        $self->{rtsLayerList}->add($rtsLayer);
-}
+    method removeWaypoint {gameLayer} {
+        [my jget waypointsList] remove $gameLayer
+        [my jget rtsLayerList] remove $gameLayer
+    }
+    
 
+    method getUnitsList {} {
+        return [my jget unitsList]
+    }
+    
 
-sub addLab {
-    my ($self, $rtsLayer) = @_;
-        $self->{labList}->add($rtsLayer);
-        $self->{buildingList}->add($rtsLayer);
-        $self->{rtsLayerList}->add($rtsLayer);
-}
+    method getWaypointsList {} {
+        return [my jget waypointsList]
+    }
+    
 
+    method getBaseList {} {
+        return [my jget baseList]
+    }
+    
 
-sub addFactory {
-    my ($self, $rtsLayer) = @_;
-        $self->{factoryList}->add($rtsLayer);
-        $self->{buildingList}->add($rtsLayer);
-        $self->{rtsLayerList}->add($rtsLayer);
-}
+    method getGarrisonList {} {
+        return [my jget garrisonList]
+    }
+    
 
+    method getHouseList {} {
+        return [my jget houseList]
+    }
+    
 
-sub removeUnit {
-    my ($self, $gameLayer) = @_;
-        $self->{unitsList}->remove($gameLayer);
-        $self->{rtsLayerList}->remove($gameLayer);
-}
+    method getLabList {} {
+        return [my jget labList]
+    }
+    
 
+    method getFactoryList {} {
+        return [my jget factoryList]
+    }
+    
 
-sub removeWaypoint {
-    my ($self, $gameLayer) = @_;
-        $self->{waypointsList}->remove($gameLayer);
-        $self->{rtsLayerList}->remove($gameLayer);
-}
+    method getTotalBuildings {} {
+        return [jint [expr {[jint [expr {[jint [expr {[jint [expr {[[my jget baseList] size] + [[my jget garrisonList] size]}]] + [[my jget houseList] size]}]] + [[my jget labList] size]}]] + [[my jget factoryList] size]}]]
+    }
+    
 
-
-sub getUnitsList {
-    my ($self) = @_;
-        return $self->{unitsList};
-}
-
-
-sub getWaypointsList {
-    my ($self) = @_;
-        return $self->{waypointsList};
-}
-
-
-sub getBaseList {
-    my ($self) = @_;
-        return $self->{baseList};
-}
-
-
-sub getGarrisonList {
-    my ($self) = @_;
-        return $self->{garrisonList};
-}
-
-
-sub getHouseList {
-    my ($self) = @_;
-        return $self->{houseList};
-}
-
-
-sub getLabList {
-    my ($self) = @_;
-        return $self->{labList};
-}
-
-
-sub getFactoryList {
-    my ($self) = @_;
-        return $self->{factoryList};
-}
-
-
-sub getTotalBuildings {
-    my ($self) = @_;
-        return $self->{baseList}->size() + $self->{garrisonList}->size() + $self->{houseList}->size() + $self->{labList}->size() + $self->{factoryList}->size();
-}
-
-
-sub removeBuilding {
-    my ($self, $layerInterface) = @_;
-        $self->{buildingList}->add($layerInterface);
-        if ($self->getBaseList()->remove($layerInterface)) {
-            $self->{rtsLayerList}->remove($layerInterface);
-        } elsif ($self->getFactoryList()->remove($layerInterface)) {
-            $self->{rtsLayerList}->remove($layerInterface);
-        } elsif ($self->getGarrisonList()->remove($layerInterface)) {
-            $self->{rtsLayerList}->remove($layerInterface);
-        } elsif ($self->getLabList()->remove($layerInterface)) {
-            $self->{rtsLayerList}->remove($layerInterface);
-        } elsif ($self->getHouseList()->remove($layerInterface)) {
-            $self->{rtsLayerList}->remove($layerInterface);
+    method removeBuilding {layerInterface} {
+        [my jget buildingList] add $layerInterface
+        if {[[my getBaseList] remove $layerInterface]} {
+            [my jget rtsLayerList] remove $layerInterface
+        } elseif {[[my getFactoryList] remove $layerInterface]} {
+            [my jget rtsLayerList] remove $layerInterface
+        } elseif {[[my getGarrisonList] remove $layerInterface]} {
+            [my jget rtsLayerList] remove $layerInterface
+        } elseif {[[my getLabList] remove $layerInterface]} {
+            [my jget rtsLayerList] remove $layerInterface
+        } elseif {[[my getHouseList] remove $layerInterface]} {
+            [my jget rtsLayerList] remove $layerInterface
         }
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [next]
+        $stringBuffer append " Bases: "
+        $stringBuffer appendint [[my getBaseList] size]
+        $stringBuffer append " Factory: "
+        $stringBuffer appendint [[my getFactoryList] size]
+        $stringBuffer append " Garrison: "
+        $stringBuffer appendint [[my getGarrisonList] size]
+        $stringBuffer append " Labs: "
+        $stringBuffer appendint [[my getLabList] size]
+        $stringBuffer append " Houses: "
+        $stringBuffer appendint [[my getHouseList] size]
+        $stringBuffer append " Waypoints: "
+        $stringBuffer appendint [[my getWaypointsList] size]
+        $stringBuffer append " Units: "
+        $stringBuffer appendint [[my getUnitsList] size]
+        return [$stringBuffer toString]
+    }
+    
+
+    method getBuildingList {} {
+        return [my jget buildingList]
+    }
 }
 
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->SUPER::toString());
-        $stringBuffer->append(" Bases: ");
-        $stringBuffer->appendint($self->getBaseList()->size());
-        $stringBuffer->append(" Factory: ");
-        $stringBuffer->appendint($self->getFactoryList()->size());
-        $stringBuffer->append(" Garrison: ");
-        $stringBuffer->appendint($self->getGarrisonList()->size());
-        $stringBuffer->append(" Labs: ");
-        $stringBuffer->appendint($self->getLabList()->size());
-        $stringBuffer->append(" Houses: ");
-        $stringBuffer->appendint($self->getHouseList()->size());
-        $stringBuffer->append(" Waypoints: ");
-        $stringBuffer->appendint($self->getWaypointsList()->size());
-        $stringBuffer->append(" Units: ");
-        $stringBuffer->appendint($self->getUnitsList()->size());
-        return $stringBuffer->toString();
+namespace eval ::AdvancedPlayerOwnedRTSLayers {
 }
 
-
-sub getBuildingList {
-    my ($self) = @_;
-        return $self->{buildingList};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::game::layer::PlayerOwnedRTSLayers ();
-
-1;
 

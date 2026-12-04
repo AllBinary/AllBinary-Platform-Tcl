@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicArrayListD}
 
+if {[info object isa class ::BasicArrayListCacheable]} {
+    oo::define ::BasicArrayListCacheable superclass ::BasicArrayListD
+} else {
 oo::class create ::BasicArrayListCacheable {
     superclass ::BasicArrayListD
+}
 }
 
 oo::define ::BasicArrayListCacheable {

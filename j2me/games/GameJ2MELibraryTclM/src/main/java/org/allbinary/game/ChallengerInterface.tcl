@@ -5,8 +5,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game
 
+if {[info object isa class ::ChallengerInterface]} {
+    oo::define ::ChallengerInterface superclass ::JObject
+} else {
 oo::class create ::ChallengerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ChallengerInterface {

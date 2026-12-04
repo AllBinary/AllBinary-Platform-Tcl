@@ -11,101 +11,102 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ABCustomImageItem}
 
-package org::allbinary::game::layer::TechnologyRTSInterfaceImageItem;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::form::item::ABCustomImageItem','org::allbinary::graphics::font::UpdateMyFontInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{rtsInterface} = undef;
-    $self->{primitiveLongUtil} = 'org::allbinary::logic::math::PrimitiveLongUtil'->createPowerOfTen(10000);
-    $self->{LEVEL} = "Level";
-    $self->{COST} = "Cost";
-    $self->{DOLLAR} = "\$";
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
-    $self->{costString} = 'org::allbinary::logic::java::character::CharArrayFactory'->getInstance()->getZeroCharArray();
-    $self->{costLength} = 0;
-    $self->{levelString} = 'org::allbinary::logic::java::character::CharArrayFactory'->getInstance()->getZeroCharArray();
-    $self->{levelLength} = 0;
-    $self->{adjustedCostLabelY} = 0;
-    $self->{adjustedCostX} = 0;
-    $self->{adjustedCostY} = 0;
-    $self->{adjustedLevelX} = 0;
-    $self->{adjustedLevelY} = 0;
+if {[info object isa class ::TechnologyRTSInterfaceImageItem]} {
+    oo::define ::TechnologyRTSInterfaceImageItem superclass ::ABCustomImageItem
+} else {
+oo::class create ::TechnologyRTSInterfaceImageItem {
+    superclass ::ABCustomImageItem
+}
 }
 
+oo::define ::TechnologyRTSInterfaceImageItem {
+    method initFields_TechnologyRTSInterfaceImageItem {} {
+        my jset rtsInterface {}
+        my jset primitiveLongUtil {}
+        my jset LEVEL {}
+        my jset COST {}
+        my jset DOLLAR {}
+        my jset myFontProcessor {}
+        my jset costString {}
+        my jset costLength 0
+        my jset levelString {}
+        my jset levelLength 0
+        my jset adjustedCostLabelY 0
+        my jset adjustedCostX 0
+        my jset adjustedCostY 0
+        my jset adjustedLevelX 0
+        my jset adjustedLevelY 0
+        
+        my jset primitiveLongUtil [::PrimitiveLongUtil::createPowerOfTen 10000]
+        my jset LEVEL "Level"
+        my jset COST "Cost"
+        my jset DOLLAR "\$"
+        my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
+        my jset costString [[::CharArrayFactory::getInstance] getZeroCharArray]
+        my jset costLength 0
+        my jset levelString [[::CharArrayFactory::getInstance] getZeroCharArray]
+        my jset levelLength 0
+        my jset adjustedCostLabelY 0
+        my jset adjustedCostX 0
+        my jset adjustedCostY 0
+        my jset adjustedLevelX 0
+        my jset adjustedLevelY 0
+        return
+    }
+    
 
-sub new {
-    my ($class, $label, $img, $layout, $altText, $basicColor, $rtsInterface) = @_;
-    my $self = $class->SUPER::new($label, $img, $layout, $altText, $basicColor, 0);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{rtsInterface} = $rtsInterface;
-        $self->update();
-    return $self;
-}
+    constructor {label img layout altText basicColor rtsInterface} {
+        next $label $img $layout $altText $basicColor 0
+        my initFields_TechnologyRTSInterfaceImageItem
+        my jset rtsInterface $rtsInterface
+        my update
+    }
+    
 
-
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        my $font = $graphics->getFont();
-        my $fontHeight = $font->getHeight();
-        my $imageHeight = 0;
-        my $image = $self->getImage();
-        if ($image != $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
-            $imageHeight = $image->getHeight();
+    method updateMeasurement {graphics} {
+        set font [$graphics getFont]
+        set fontHeight [$font getHeight]
+        set imageHeight 0
+        set image [my getImage]
+        if {[expr {$image ne [::NullImage::staticGet_NULL_IMAGE]}]} {
+            set imageHeight [$image getHeight]
         }
-        $self->{adjustedCostLabelY} = -$self->{yOffset} + $imageHeight - (3 * $fontHeight);
-        $self->{adjustedCostY} = -$self->{yOffset} + $imageHeight - (2 * $fontHeight);
-        $self->{adjustedCostX} = 2 + (length($self->{DOLLAR}) * ($fontHeight - 1));
-        $self->{adjustedLevelY} = -$self->{yOffset} + $imageHeight - $fontHeight;
-        $self->{adjustedLevelX} = 2 + (length($self->{LEVEL}) * ($fontHeight - 1));
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+        my jset adjustedCostLabelY [expr {[expr {[expr {-[my jget yOffset]}] + $imageHeight}] - ([jint [expr {3 * $fontHeight}]])}]
+        my jset adjustedCostY [expr {[expr {[expr {-[my jget yOffset]}] + $imageHeight}] - ([jint [expr {2 * $fontHeight}]])}]
+        my jset adjustedCostX [jint [expr {2 + ([jint [expr {[string length [my jget DOLLAR]] * ([jint [expr {$fontHeight - 1}]])}]])}]]
+        my jset adjustedLevelY [expr {[expr {[expr {-[my jget yOffset]}] + $imageHeight}] - $fontHeight}]
+        my jset adjustedLevelX [jint [expr {2 + ([jint [expr {[string length [my jget LEVEL]] * ([jint [expr {$fontHeight - 1}]])}]])}]]
+        my jset myFontProcessor [::MyFontProcessor::getInstance]
+    }
+    
+
+    method getRtsInterface {} {
+        return [my jget rtsInterface]
+    }
+    
+
+    method update {} {
+        my jset costString [[my jget primitiveLongUtil] getCharArray [[my getRtsInterface] getUpgradeCost]]
+        my jset levelString [[my jget primitiveLongUtil] getCharArray [[my getRtsInterface] getLevel]]
+    }
+    
+
+    method paintXY {graphics x y} {
+        [my jget myFontProcessor] process $graphics
+        next $graphics $x $y
+        set xa [jint [expr {$x + 2}]]
+        $graphics drawString [my jget COST] $xa [jint [expr {$y + [my jget adjustedCostLabelY]}]] 0
+        $graphics drawString [my jget DOLLAR] $xa [jint [expr {$y + [my jget adjustedCostY]}]] 0
+        $graphics drawChars [my jget costString] 0 [my jget costLength] [jint [expr {$x + [my jget adjustedCostX]}]] [jint [expr {$y + [my jget adjustedCostY]}]] 0
+        $graphics drawString [my jget LEVEL] $xa [jint [expr {$y + [my jget adjustedLevelY]}]] 0
+        $graphics drawChars [my jget levelString] 0 [my jget levelLength] [jint [expr {$x + [my jget adjustedLevelX]}]] [jint [expr {$y + [my jget adjustedLevelY]}]] 0
+    }
 }
 
-
-sub getRtsInterface {
-    my ($self) = @_;
-        return $self->{rtsInterface};
+namespace eval ::TechnologyRTSInterfaceImageItem {
 }
 
-
-sub update {
-    my ($self) = @_;
-        $self->{costString} = $self->{primitiveLongUtil}->getCharArray($self->getRtsInterface()->getUpgradeCost());
-        $self->{levelString} = $self->{primitiveLongUtil}->getCharArray($self->getRtsInterface()->getLevel());
-}
-
-
-sub paintXY {
-    my ($self, $graphics, $x, $y) = @_;
-        $self->{myFontProcessor}->process($graphics);
-        $self->SUPER::paintXY($graphics, $x, $y);
-        my $xa = $x + 2;
-        $graphics->drawString($self->{COST}, $xa, $y + $self->{adjustedCostLabelY}, 0);
-        $graphics->drawString($self->{DOLLAR}, $xa, $y + $self->{adjustedCostY}, 0);
-        $graphics->drawChars($self->{costString}, 0, $self->{costLength}, $x + $self->{adjustedCostX}, $y + $self->{adjustedCostY}, 0);
-        $graphics->drawString($self->{LEVEL}, $xa, $y + $self->{adjustedLevelY}, 0);
-        $graphics->drawChars($self->{levelString}, 0, $self->{levelLength}, $x + $self->{adjustedLevelX}, $y + $self->{adjustedLevelY}, 0);
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::NullImage ();
-use org::allbinary::graphics::form::item::ABCustomImageItem ();
-use org::allbinary::logic::java::character::CharArrayFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::font::MyFontProcessor ();
-use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::logic::math::PrimitiveLongUtil ();
-
-1;
 

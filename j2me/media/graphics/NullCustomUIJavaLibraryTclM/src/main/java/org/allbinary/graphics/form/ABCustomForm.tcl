@@ -1,8 +1,13 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CustomScreen}
 
+if {[info object isa class ::ABCustomForm]} {
+    oo::define ::ABCustomForm superclass ::CustomScreen
+} else {
 oo::class create ::ABCustomForm {
     superclass ::CustomScreen
+}
 }
 
 oo::define ::ABCustomForm {

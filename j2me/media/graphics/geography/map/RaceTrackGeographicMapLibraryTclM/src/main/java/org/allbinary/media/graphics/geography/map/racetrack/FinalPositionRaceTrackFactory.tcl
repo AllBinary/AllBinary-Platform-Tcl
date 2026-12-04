@@ -11,38 +11,71 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::FinalPositionRaceTrackFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $FIRST_POSITION = 1;
-tie our $index, 'java::lang::LazyStatic', sub { $org::allbinary::media::graphics::geography::map::racetrack::FinalPositionRaceTrackFactory::FIRST_POSITION };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::FinalPositionRaceTrackFactory]} {
+    oo::define ::FinalPositionRaceTrackFactory superclass ::JObject
+} else {
+oo::class create ::FinalPositionRaceTrackFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::FinalPositionRaceTrackFactory {
+    method initFields_FinalPositionRaceTrackFactory {} {
+        return
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::racetrack::FinalPositionRaceTrackFactory::index++;
+    constructor {} {
+        next
+        my initFields_FinalPositionRaceTrackFactory
+    }
+    
+    
 }
 
-
-sub reset {
-    my ($class) = @_;
-        $org::allbinary::media::graphics::geography::map::racetrack::FinalPositionRaceTrackFactory::index = $org::allbinary::media::graphics::geography::map::racetrack::FinalPositionRaceTrackFactory::FIRST_POSITION;
+namespace eval ::FinalPositionRaceTrackFactory {
+    variable FIRST_POSITIONValue {}
+    variable FIRST_POSITIONSet 0
+    proc staticGet_FIRST_POSITION {} {
+        variable FIRST_POSITIONValue
+        variable FIRST_POSITIONSet
+        if {!$FIRST_POSITIONSet} {
+            set FIRST_POSITIONSet 1
+            set FIRST_POSITIONValue 1
+        }
+        return $FIRST_POSITIONValue
+    }
+    proc staticSet_FIRST_POSITION {value} {
+        variable FIRST_POSITIONValue
+        variable FIRST_POSITIONSet
+        set FIRST_POSITIONSet 1
+        set FIRST_POSITIONValue $value
+    }
+    variable indexValue {}
+    variable indexSet 0
+    proc staticGet_index {} {
+        variable indexValue
+        variable indexSet
+        if {!$indexSet} {
+            set indexSet 1
+            set indexValue [::FinalPositionRaceTrackFactory::staticGet_FIRST_POSITION]
+        }
+        return $indexValue
+    }
+    proc staticSet_index {value} {
+        variable indexValue
+        variable indexSet
+        set indexSet 1
+        set indexValue $value
+    }
+    proc getInstance {} {
+        return [FinalPositionRaceTrackFactory jpostinc index 1]
+    }
+    proc reset {} {
+        ::FinalPositionRaceTrackFactory::staticSet_index [::FinalPositionRaceTrackFactory::staticGet_FIRST_POSITION]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

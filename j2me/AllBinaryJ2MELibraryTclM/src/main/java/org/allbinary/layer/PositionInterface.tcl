@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.layer
 
+if {[info object isa class ::PositionInterface]} {
+    oo::define ::PositionInterface superclass ::JObject
+} else {
 oo::class create ::PositionInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::PositionInterface {

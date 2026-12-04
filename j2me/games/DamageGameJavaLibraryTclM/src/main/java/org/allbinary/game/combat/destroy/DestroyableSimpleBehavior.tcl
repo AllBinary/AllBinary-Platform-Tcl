@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::DestroyableBaseBehavior}
 
+if {[info object isa class ::DestroyableSimpleBehavior]} {
+    oo::define ::DestroyableSimpleBehavior superclass ::DestroyableBaseBehavior
+} else {
 oo::class create ::DestroyableSimpleBehavior {
     superclass ::DestroyableBaseBehavior
+}
 }
 
 oo::define ::DestroyableSimpleBehavior {

@@ -11,86 +11,94 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image
 
-package org::allbinary::image::ChoiceGroupImageUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::image::ChoiceGroupImageUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::ChoiceGroupImageUtil]} {
+    oo::define ::ChoiceGroupImageUtil superclass ::JObject
+} else {
+oo::class create ::ChoiceGroupImageUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ChoiceGroupImageUtil {
+    method initFields_ChoiceGroupImageUtil {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::image::ChoiceGroupImageUtil::instance;
-}
+    constructor {} {
+        next
+        my initFields_ChoiceGroupImageUtil
+    }
+    
+    
 
-
-sub init {
-    my ($self) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $choiceGroupFactory = 'javax::microedition::lcdui::ChoiceGroupImageFactory'->getInstance();
-        my $imageArray = $choiceGroupFactory->getImageArray();
-        if ($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-            my $preResourceImageUtil = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
-            my $size = scalar(@{$imageArray});
-            for (my $index = 0; $index < $size; $index++) {
-                $imageArray->[$index] = $preResourceImageUtil->encapsulate($imageArray->[$index]);
+    method init {} {
+        set features [::Features::getInstance]
+        set choiceGroupFactory [::ChoiceGroupImageFactory::getInstance]
+        set imageArray [$choiceGroupFactory getImageArray]
+        if {[$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]} {
+            set preResourceImageUtil [::PreResourceImageUtil::getInstance]
+            set size [$imageArray length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                $imageArray set $index [$preResourceImageUtil encapsulate [$imageArray get $index]]
             }
-            $choiceGroupFactory->init($imageArray);
+            $choiceGroupFactory init $imageArray
         }
-}
+    }
+    
 
-
-sub update {
-    my ($self, $gl) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $choiceGroupFactory = 'javax::microedition::lcdui::ChoiceGroupImageFactory'->getInstance();
-        my $imageArray = $choiceGroupFactory->getImageArray();
-        if ($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-            my $preResourceImageUtil = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
-            my $size = scalar(@{$imageArray});
-            for (my $index = 0; $index < $size; $index++) {
-                $preResourceImageUtil->updateGL($gl, $imageArray->[$index]);
+    method update {gl} {
+        set features [::Features::getInstance]
+        set choiceGroupFactory [::ChoiceGroupImageFactory::getInstance]
+        set imageArray [$choiceGroupFactory getImageArray]
+        if {[$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]} {
+            set preResourceImageUtil [::PreResourceImageUtil::getInstance]
+            set size [$imageArray length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                $preResourceImageUtil updateGL $gl [$imageArray get $index]
             }
         }
-        $choiceGroupFactory->init($imageArray);
-}
+        $choiceGroupFactory init $imageArray
+    }
+    
 
-
-# Java overloaded method: Perl keeps the last definition
-sub update {
-    my ($self, $graphics) = @_;
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $choiceGroupFactory = 'javax::microedition::lcdui::ChoiceGroupImageFactory'->getInstance();
-        my $imageArray = $choiceGroupFactory->getImageArray();
-        if ($features->isDefault('org::allbinary::graphics::opengles::OpenGLFeatureFactory'->getInstance()->{OPENGL})) {
-            my $preResourceImageUtil = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
-            my $size = scalar(@{$imageArray});
-            for (my $index = 0; $index < $size; $index++) {
-                $preResourceImageUtil->update($graphics, $imageArray->[$index]);
+    method update {graphics} {
+        set features [::Features::getInstance]
+        set choiceGroupFactory [::ChoiceGroupImageFactory::getInstance]
+        set imageArray [$choiceGroupFactory getImageArray]
+        if {[$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]} {
+            set preResourceImageUtil [::PreResourceImageUtil::getInstance]
+            set size [$imageArray length]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                $preResourceImageUtil update $graphics [$imageArray get $index]
             }
         }
-        $choiceGroupFactory->init($imageArray);
+        $choiceGroupFactory init $imageArray
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL ();
-use javax::microedition::lcdui::ChoiceGroupImageFactory ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::opengles::OpenGLFeatureFactory ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::image::PreResourceImageUtil ();
+namespace eval ::ChoiceGroupImageUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ChoiceGroupImageUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ChoiceGroupImageUtil::staticGet_instance]
+    }
+}
 
-1;
 

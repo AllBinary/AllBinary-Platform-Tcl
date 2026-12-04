@@ -11,41 +11,55 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-package org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBaseInterface';
-
-tie our $NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PathFindingNodeCostInfoFactoryBase]} {
+    oo::define ::PathFindingNodeCostInfoFactoryBase superclass ::JObject
+} else {
+oo::class create ::PathFindingNodeCostInfoFactoryBase {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathFindingNodeCostInfoFactoryBase {
+    method initFields_PathFindingNodeCostInfoFactoryBase {} {
+        return
+    }
 
-# throws Exception
-sub create {
-    my ($self, $geographicMapInterface, $comingFromGeographicMapCellPosition, $geographicMapCellPosition, $costFromStart, $costToEnd) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+        my initFields_PathFindingNodeCostInfoFactoryBase
+    }
+    
+
+    method create {geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getTotalCost {geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-# throws Exception
-sub getTotalCost {
-    my ($self, $geographicMapInterface, $comingFromGeographicMapCellPosition, $geographicMapCellPosition) = @_;
-        die ("RuntimeException");
+namespace eval ::PathFindingNodeCostInfoFactoryBase {
+    variable NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue {}
+    variable NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet 0
+    proc staticGet_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE {} {
+        variable NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue
+        variable NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet
+        if {!$NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet} {
+            set NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet 1
+            set NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue [::PathFindingNodeCostInfoFactoryBase new]
+        }
+        return $NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue
+    }
+    proc staticSet_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE {value} {
+        variable NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue
+        variable NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet
+        set NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASESet 1
+        set NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue $value
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBaseInterface ();
-
-1;
 

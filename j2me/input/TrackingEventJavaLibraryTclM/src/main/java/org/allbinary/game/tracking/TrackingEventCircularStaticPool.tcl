@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.tracking
 
+if {[info object isa class ::TrackingEventCircularStaticPool]} {
+    oo::define ::TrackingEventCircularStaticPool superclass ::JObject
+} else {
 oo::class create ::TrackingEventCircularStaticPool {
     superclass ::JObject
+}
 }
 
 oo::define ::TrackingEventCircularStaticPool {

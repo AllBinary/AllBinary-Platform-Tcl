@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image
 
+if {[info object isa class ::PaintableToImageUtil]} {
+    oo::define ::PaintableToImageUtil superclass ::JObject
+} else {
 oo::class create ::PaintableToImageUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::PaintableToImageUtil {

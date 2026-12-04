@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.direction
 
+if {[info object isa class ::DirectionUtil]} {
+    oo::define ::DirectionUtil superclass ::JObject
+} else {
 oo::class create ::DirectionUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::DirectionUtil {

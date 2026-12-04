@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
+if {[info object isa class ::LockedUtilInterface]} {
+    oo::define ::LockedUtilInterface superclass ::JObject
+} else {
 oo::class create ::LockedUtilInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::LockedUtilInterface {

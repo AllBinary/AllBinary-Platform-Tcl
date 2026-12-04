@@ -11,53 +11,74 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypes;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypes'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{BOTTOM_LEFT_TURN_ROAD_CELL_TYPE} = undef;
-    $self->{BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE} = undef;
-    $self->{TOP_LEFT_TURN_ROAD_CELL_TYPE} = undef;
-    $self->{TOP_RIGHT_TURN_ROAD_CELL_TYPE} = undef;
-    $self->{HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE} = undef;
-    $self->{VERTICAL_STRAIGHT_ROAD_CELL_TYPE} = undef;
-    $self->{START_LINE_ROAD_CELL_TYPE} = undef;
-    $self->{DEFAULT_FINISH_LINE_ROAD_CELL_TYPE} = undef;
+if {[info object isa class ::RaceTrackGeographicMapCellTypes]} {
+    oo::define ::RaceTrackGeographicMapCellTypes superclass ::JObject
+} else {
+oo::class create ::RaceTrackGeographicMapCellTypes {
+    superclass ::JObject
+}
 }
 
+oo::define ::RaceTrackGeographicMapCellTypes {
+    method initFields_RaceTrackGeographicMapCellTypes {} {
+        my jset BOTTOM_LEFT_TURN_ROAD_CELL_TYPE {}
+        my jset BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE {}
+        my jset TOP_LEFT_TURN_ROAD_CELL_TYPE {}
+        my jset TOP_RIGHT_TURN_ROAD_CELL_TYPE {}
+        my jset HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE {}
+        my jset VERTICAL_STRAIGHT_ROAD_CELL_TYPE {}
+        my jset START_LINE_ROAD_CELL_TYPE {}
+        my jset DEFAULT_FINISH_LINE_ROAD_CELL_TYPE {}
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypes::instance;
+    constructor {} {
+        next
+        my initFields_RaceTrackGeographicMapCellTypes
+        my jset BOTTOM_LEFT_TURN_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Bottom Left Turn" 1 1 0]
+        my jset BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Bottom Right Turn" 2 1 0]
+        my jset TOP_LEFT_TURN_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Top Left Turn" 3 1 0]
+        my jset TOP_RIGHT_TURN_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Top Right Turne" 4 1 0]
+        my jset HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Horizontal Straight" 5 1 0]
+        my jset VERTICAL_STRAIGHT_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Vertical Straight" 6 1 0]
+        my jset START_LINE_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Start Line" 7 1 0]
+        my jset DEFAULT_FINISH_LINE_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Finish Line" 8 1 0]
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{BOTTOM_LEFT_TURN_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Bottom Left Turn", 1, 1, 0);
-        $self->{BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Bottom Right Turn", 2, 1, 0);
-        $self->{TOP_LEFT_TURN_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Top Left Turn", 3, 1, 0);
-        $self->{TOP_RIGHT_TURN_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Top Right Turne", 4, 1, 0);
-        $self->{HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Horizontal Straight", 5, 1, 0);
-        $self->{VERTICAL_STRAIGHT_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Vertical Straight", 6, 1, 0);
-        $self->{START_LINE_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Start Line", 7, 1, 0);
-        $self->{DEFAULT_FINISH_LINE_ROAD_CELL_TYPE} = 'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new("Finish Line", 8, 1, 0);
-    return $self;
+namespace eval ::RaceTrackGeographicMapCellTypes {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::RaceTrackGeographicMapCellTypes new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::RaceTrackGeographicMapCellTypes::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-
-1;
 

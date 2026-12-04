@@ -12,9 +12,14 @@
 # 
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LayerManager}
 
+if {[info object isa class ::OptimizedAllBinaryCollisionLayerManager]} {
+    oo::define ::OptimizedAllBinaryCollisionLayerManager superclass ::LayerManager
+} else {
 oo::class create ::OptimizedAllBinaryCollisionLayerManager {
     superclass ::LayerManager
+}
 }
 
 oo::define ::OptimizedAllBinaryCollisionLayerManager {

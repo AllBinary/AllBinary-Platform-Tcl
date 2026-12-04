@@ -10,56 +10,50 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryGameLayerManager}
 
-package org::allbinary::game::layer::FakeLayerManager;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::AllBinaryGameLayerManager','org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{geographicMapInterfaceArray} = $org::allbinary::media::graphics::geography::map::BasicGeographicMap::NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
-    $self->{geographicMapCellTypeArray} = $org::allbinary::media::graphics::geography::map::GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
+if {[info object isa class ::FakeLayerManager]} {
+    oo::define ::FakeLayerManager superclass ::AllBinaryGameLayerManager
+} else {
+oo::class create ::FakeLayerManager {
+    superclass ::AllBinaryGameLayerManager
+}
 }
 
+oo::define ::FakeLayerManager {
+    method initFields_FakeLayerManager {} {
+        my jset geographicMapInterfaceArray {}
+        my jset cachedGeographicMapCellTypes {}
+        my jset geographicMapInterfaceArray [::BasicGeographicMap::staticGet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY]
+        my jset cachedGeographicMapCellTypes [::GeographicMapCellType::staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY]
+        return
+    }
+    
 
-sub new {
-    my ($class, $gameInfo) = @_;
-    my $self = $class->SUPER::new('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE}, $gameInfo);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+    constructor {gameInfo} {
+        next [[::BasicColorFactory::getInstance] jget BLACK] [[::BasicColorFactory::getInstance] jget WHITE] $gameInfo
+        my initFields_FakeLayerManager
+    }
+    
+
+    method getGeographicMapInterface {} {
+        return [my jget geographicMapInterfaceArray]
+    }
+    
+
+    method setGeographicMapInterface {geographicMapInterfaceArray} {
+        my jset geographicMapInterfaceArray $geographicMapInterfaceArray
+        my jset cachedGeographicMapCellTypes [jarray [[my jget geographicMapInterfaceArray] length] {}]
+    }
+    
+
+    method geographicMapCellTypeArray {} {
+        return [my jget cachedGeographicMapCellTypes]
+    }
 }
 
-
-sub getGeographicMapInterface {
-    my ($self) = @_;
-        return $self->{geographicMapInterfaceArray};
+namespace eval ::FakeLayerManager {
 }
 
-
-sub setGeographicMapInterface {
-    my ($self, $geographicMapInterfaceArray) = @_;
-        $self->{geographicMapInterfaceArray} = $geographicMapInterfaceArray;
-        $self->{geographicMapCellTypeArray} = [(undef) x (scalar(@{$self->{geographicMapInterfaceArray}}))];
-}
-
-
-sub geographicMapCellTypeArray {
-    my ($self) = @_;
-        return $self->{geographicMapCellTypeArray};
-}
-
-use java::lang::Object ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-
-1;
 

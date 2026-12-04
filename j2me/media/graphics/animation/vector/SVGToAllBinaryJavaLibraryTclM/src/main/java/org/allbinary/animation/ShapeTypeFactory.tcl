@@ -11,43 +11,67 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.animation
 
-package org::allbinary::animation::ShapeTypeFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::ShapeTypeFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{KEY_LINE} = "line";
-    $self->{KEY_CIRCLE} = "circle";
-    $self->{KEY_RECTANGLE} = "rectangle";
-    $self->{KEY_RECT} = "rect";
-    $self->{LINE} = 'org::allbinary::animation::ShapeType'->new($self->{KEY_LINE});
-    $self->{CIRCLE} = 'org::allbinary::animation::ShapeType'->new($self->{KEY_CIRCLE});
-    $self->{RECTANGLE} = 'org::allbinary::animation::ShapeType'->new($self->{KEY_RECTANGLE});
+if {[info object isa class ::ShapeTypeFactory]} {
+    oo::define ::ShapeTypeFactory superclass ::JObject
+} else {
+oo::class create ::ShapeTypeFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::ShapeTypeFactory {
+    method initFields_ShapeTypeFactory {} {
+        my jset KEY_LINE {}
+        my jset KEY_CIRCLE {}
+        my jset KEY_RECTANGLE {}
+        my jset KEY_RECT {}
+        my jset LINE {}
+        my jset CIRCLE {}
+        my jset RECTANGLE {}
+        my jset KEY_LINE "line"
+        my jset KEY_CIRCLE "circle"
+        my jset KEY_RECTANGLE "rectangle"
+        my jset KEY_RECT "rect"
+        
+        
+        
+        return
+    }
+    
+    
+
+    constructor {} {
+        next
+        my initFields_ShapeTypeFactory
+        my jset LINE [::ShapeType new [my jget KEY_LINE]]
+        my jset CIRCLE [::ShapeType new [my jget KEY_CIRCLE]]
+        my jset RECTANGLE [::ShapeType new [my jget KEY_RECTANGLE]]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::animation::ShapeTypeFactory::instance;
+namespace eval ::ShapeTypeFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ShapeTypeFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ShapeTypeFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::animation::ShapeType ();
-
-1;
 

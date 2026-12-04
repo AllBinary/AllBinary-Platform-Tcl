@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
 
+if {[info object isa class ::ScaleFactorFactory]} {
+    oo::define ::ScaleFactorFactory superclass ::JObject
+} else {
 oo::class create ::ScaleFactorFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ScaleFactorFactory {

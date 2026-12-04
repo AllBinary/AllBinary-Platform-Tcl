@@ -11,134 +11,125 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image.opengles
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::OpenGLESImage}
 
 #This is not actually VBO impl
-package org::allbinary::image::opengles::OpenGLESGL11VBOImage;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::image::opengles::OpenGLESImage';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{glUtil} = 'org::allbinary::opengles::GLUtil'->getInstance();
-    $self->{textureVertexFloatBuffer} = 'java::nio::ByteBuffer'->allocateDirect(4 * 4 * 2)->order('java::nio::ByteOrder'->nativeOrder())->asFloatBuffer();
-    $self->{regionRectangleFloatArray} = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-    $self->{regionRectangleVertexFloatBuffer} = 'java::nio::ByteBuffer'->allocateDirect(4 * 4 * 3)->order('java::nio::ByteOrder'->nativeOrder())->asFloatBuffer();
-    $self->{regionTextureRectangleFloatArray} = [(0.0) x (8)];
-    $self->{regionTextureVertexFloatBuffer} = 'java::nio::ByteBuffer'->allocateDirect(4 * 4 * 2)->order('java::nio::ByteOrder'->nativeOrder())->asFloatBuffer();
+if {[info object isa class ::OpenGLESGL11VBOImage]} {
+    oo::define ::OpenGLESGL11VBOImage superclass ::OpenGLESImage
+} else {
+oo::class create ::OpenGLESGL11VBOImage {
+    superclass ::OpenGLESImage
+}
 }
 
+oo::define ::OpenGLESGL11VBOImage {
+    method initFields_OpenGLESGL11VBOImage {} {
+        my jset glUtil {}
+        my jset textureVertexFloatBuffer {}
+        my jset regionRectangleFloatArray {}
+        my jset regionRectangleVertexFloatBuffer {}
+        my jset regionTextureRectangleFloatArray {}
+        my jset regionTextureVertexFloatBuffer {}
+        my jset glUtil [::GLUtil::getInstance]
+        my jset textureVertexFloatBuffer [[[::ByteBuffer::allocateDirect [jint [expr {[jint [expr {4 * 4}]] * 2}]]] order [::ByteOrder::nativeOrder]] asFloatBuffer]
+        my jset regionRectangleFloatArray [jarrayfrom [list 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0]]
+        my jset regionRectangleVertexFloatBuffer [[[::ByteBuffer::allocateDirect [jint [expr {[jint [expr {4 * 4}]] * 3}]]] order [::ByteOrder::nativeOrder]] asFloatBuffer]
+        my jset regionTextureRectangleFloatArray [jarray 8 0.0]
+        my jset regionTextureVertexFloatBuffer [[[::ByteBuffer::allocateDirect [jint [expr {[jint [expr {4 * 4}]] * 2}]]] order [::ByteOrder::nativeOrder]] asFloatBuffer]
+        return
+    }
+    
 
-sub new {
-    my ($class, $image, $bitmapFactory, $textureFactory) = @_;
-    my $self = $class->SUPER::new($image, $bitmapFactory, $textureFactory);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->initVertices();
-        $self->{regionRectangleVertexFloatBuffer}->put('java::nio::FloatBuffer'->wrap($self->{regionRectangleFloatArray}));
-        $self->{regionTextureVertexFloatBuffer}->put('java::nio::FloatBuffer'->wrap($self->{regionTextureRectangleFloatArray}));
-    return $self;
-}
+    constructor {image bitmapFactory textureFactory} {
+        next $image $bitmapFactory $textureFactory
+        my initFields_OpenGLESGL11VBOImage
+        my initVertices
+        [my jget regionRectangleVertexFloatBuffer] put [::FloatBuffer::wrap [my jget regionRectangleFloatArray]]
+        [my jget regionTextureVertexFloatBuffer] put [::FloatBuffer::wrap [my jget regionTextureRectangleFloatArray]]
+    }
+    
 
+    method initVertices {} {
+        [my jget textureVertexFloatBuffer] put 0.0
+        [my jget textureVertexFloatBuffer] put 1.0
+        [my jget textureVertexFloatBuffer] put 1.0
+        [my jget textureVertexFloatBuffer] put 1.0
+        [my jget textureVertexFloatBuffer] put 0.0
+        [my jget textureVertexFloatBuffer] put 0.0
+        [my jget textureVertexFloatBuffer] put 1.0
+        [my jget textureVertexFloatBuffer] put 0.0
+        [my jget textureVertexFloatBuffer] rewind
+    }
+    
 
-sub initVertices {
-    my ($self) = @_;
-        $self->{textureVertexFloatBuffer}->put(0);
-        $self->{textureVertexFloatBuffer}->put(1);
-        $self->{textureVertexFloatBuffer}->put(1);
-        $self->{textureVertexFloatBuffer}->put(1);
-        $self->{textureVertexFloatBuffer}->put(0);
-        $self->{textureVertexFloatBuffer}->put(0);
-        $self->{textureVertexFloatBuffer}->put(1);
-        $self->{textureVertexFloatBuffer}->put(0);
-        $self->{textureVertexFloatBuffer}->rewind();
-}
-
-
-sub set {
-    my ($self, $gl) = @_;
-        my $gl10 = $gl;
-        if ($self->SUPER::initTexture($gl10)) {
-            $self->{textureFactory}->load($gl10, $javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, 0, $self, 0, 1);
-            $gl10->glDisable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
-            'org::allbinary::graphics::opengles::OpenGLLogUtil'->getInstance()->logError($gl10, $self);
+    method set {gl} {
+        set gl10 $gl
+        if {[next $gl10]} {
+            [my jget textureFactory] load $gl10 [::GL10::staticGet_GL_TEXTURE_2D] 0 [self] 0 true
+            $gl10 glDisable [::GL10::staticGet_GL_TEXTURE_2D]
+            [::OpenGLLogUtil::getInstance] logError $gl10 [self]
         }
+    }
+    
+
+    method drawRegion {gl viewHeight x_src y_src width height x y z} {
+        [my jget regionRectangleFloatArray] set 0 [expr {double($x)}]
+        [my jget regionRectangleFloatArray] set 7 [expr {double([jint [expr {$viewHeight - $y}]])}]
+        [my jget regionRectangleFloatArray] set 1 [expr {[[my jget regionRectangleFloatArray] get 7] - $height}]
+        [my jget regionRectangleFloatArray] set 3 [expr {[expr {double($x)}] + $width}]
+        [my jget regionRectangleFloatArray] set 4 [[my jget regionRectangleFloatArray] get 1]
+        [my jget regionRectangleFloatArray] set 6 [expr {double($x)}]
+        [my jget regionRectangleFloatArray] set 9 [[my jget regionRectangleFloatArray] get 3]
+        [my jget regionRectangleFloatArray] set 10 [[my jget regionRectangleFloatArray] get 7]
+        [my jget regionTextureRectangleFloatArray] set 0 [expr {$x_src / [my getWidth]}]
+        [my jget regionTextureRectangleFloatArray] set 1 [expr {([expr {$y_src + $height}]) / [my getHeight]}]
+        [my jget regionTextureRectangleFloatArray] set 2 [expr {([expr {$x_src + $width}]) / [my getWidth]}]
+        [my jget regionTextureRectangleFloatArray] set 3 [[my jget regionTextureRectangleFloatArray] get 1]
+        [my jget regionTextureRectangleFloatArray] set 4 [[my jget regionTextureRectangleFloatArray] get 0]
+        [my jget regionTextureRectangleFloatArray] set 5 [expr {$y_src / [my getHeight]}]
+        [my jget regionTextureRectangleFloatArray] set 6 [[my jget regionTextureRectangleFloatArray] get 2]
+        [my jget regionTextureRectangleFloatArray] set 7 [[my jget regionTextureRectangleFloatArray] get 5]
+        [my jget glUtil] position [my jget regionRectangleVertexFloatBuffer] 0
+        $gl glVertexPointer 3 [::GL10::staticGet_GL_FLOAT] 0 [my jget regionRectangleVertexFloatBuffer]
+        $gl glEnableClientState [::GL10::staticGet_GL_VERTEX_ARRAY]
+        $gl glEnable [::GL10::staticGet_GL_TEXTURE_2D]
+        $gl glBindTexture [::GL10::staticGet_GL_TEXTURE_2D] [[my jget openGLESImageProperties] jget textureID]
+        $gl glEnableClientState [::GL10::staticGet_GL_TEXTURE_COORD_ARRAY]
+        [my jget glUtil] position [my jget regionTextureVertexFloatBuffer] 0
+        $gl glTexCoordPointer 2 [::GL10::staticGet_GL_FLOAT] 0 [my jget regionTextureVertexFloatBuffer]
+        $gl glDrawArrays [::GL10::staticGet_GL_TRIANGLE_STRIP] 0 4
+        $gl glDisableClientState [::GL10::staticGet_GL_VERTEX_ARRAY]
+        $gl glDisableClientState [::GL10::staticGet_GL_TEXTURE_COORD_ARRAY]
+        $gl glDisable [::GL10::staticGet_GL_TEXTURE_2D]
+    }
+    
+
+    method draw {gl x y z} {
+        [my jget regionRectangleFloatArray] set 0 [expr {double($x)}]
+        [my jget regionRectangleFloatArray] set 7 [expr {double(([expr {[[::DisplayInfoSingleton::getInstance] getLastHeight] - $y}]))}]
+        [my jget regionRectangleFloatArray] set 1 [expr {[[my jget regionRectangleFloatArray] get 7] - [my getHeight]}]
+        [my jget regionRectangleFloatArray] set 3 [expr {double(([expr {$x + [my getWidth]}]))}]
+        [my jget regionRectangleFloatArray] set 4 [[my jget regionRectangleFloatArray] get 1]
+        [my jget regionRectangleFloatArray] set 6 [expr {double($x)}]
+        [my jget regionRectangleFloatArray] set 9 [[my jget regionRectangleFloatArray] get 3]
+        [my jget regionRectangleFloatArray] set 10 [[my jget regionRectangleFloatArray] get 7]
+        [my jget glUtil] position [my jget regionRectangleVertexFloatBuffer] 0
+        $gl glVertexPointer 3 [::GL10::staticGet_GL_FLOAT] 0 [my jget regionRectangleVertexFloatBuffer]
+        $gl glEnableClientState [::GL10::staticGet_GL_VERTEX_ARRAY]
+        $gl glEnable [::GL10::staticGet_GL_TEXTURE_2D]
+        $gl glBindTexture [::GL10::staticGet_GL_TEXTURE_2D] [[my jget openGLESImageProperties] jget textureID]
+        $gl glEnableClientState [::GL10::staticGet_GL_TEXTURE_COORD_ARRAY]
+        [my jget glUtil] position [my jget textureVertexFloatBuffer] 0
+        $gl glTexCoordPointer 2 [::GL10::staticGet_GL_FLOAT] 0 [my jget textureVertexFloatBuffer]
+        $gl glDrawArrays [::GL10::staticGet_GL_TRIANGLE_STRIP] 0 4
+        $gl glDisableClientState [::GL10::staticGet_GL_VERTEX_ARRAY]
+        $gl glDisableClientState [::GL10::staticGet_GL_TEXTURE_COORD_ARRAY]
+        $gl glDisable [::GL10::staticGet_GL_TEXTURE_2D]
+    }
 }
 
-
-sub drawRegion {
-    my ($self, $gl, $viewHeight, $x_src, $y_src, $width, $height, $x, $y, $z) = @_;
-        $self->{regionRectangleFloatArray}->[0] = $x;
-        $self->{regionRectangleFloatArray}->[7] = $viewHeight - $y;
-        $self->{regionRectangleFloatArray}->[1] = $self->{regionRectangleFloatArray}->[7] - $height;
-        $self->{regionRectangleFloatArray}->[3] = $x + $width;
-        $self->{regionRectangleFloatArray}->[4] = $self->{regionRectangleFloatArray}->[1];
-        $self->{regionRectangleFloatArray}->[6] = $x;
-        $self->{regionRectangleFloatArray}->[9] = $self->{regionRectangleFloatArray}->[3];
-        $self->{regionRectangleFloatArray}->[10] = $self->{regionRectangleFloatArray}->[7];
-        $self->{regionTextureRectangleFloatArray}->[0] = $x_src / $self->getWidth();
-        $self->{regionTextureRectangleFloatArray}->[1] = ($y_src + $height) / $self->getHeight();
-        $self->{regionTextureRectangleFloatArray}->[2] = ($x_src + $width) / $self->getWidth();
-        $self->{regionTextureRectangleFloatArray}->[3] = $self->{regionTextureRectangleFloatArray}->[1];
-        $self->{regionTextureRectangleFloatArray}->[4] = $self->{regionTextureRectangleFloatArray}->[0];
-        $self->{regionTextureRectangleFloatArray}->[5] = $y_src / $self->getHeight();
-        $self->{regionTextureRectangleFloatArray}->[6] = $self->{regionTextureRectangleFloatArray}->[2];
-        $self->{regionTextureRectangleFloatArray}->[7] = $self->{regionTextureRectangleFloatArray}->[5];
-        $self->{glUtil}->position($self->{regionRectangleVertexFloatBuffer}, 0);
-        $gl->glVertexPointer(3, $javax::microedition::khronos::opengles::GL10::GL_FLOAT, 0, $self->{regionRectangleVertexFloatBuffer});
-        $gl->glEnableClientState($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY);
-        $gl->glEnable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
-        $gl->glBindTexture($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, $self->{openGLESImageProperties}->{textureID});
-        $gl->glEnableClientState($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY);
-        $self->{glUtil}->position($self->{regionTextureVertexFloatBuffer}, 0);
-        $gl->glTexCoordPointer(2, $javax::microedition::khronos::opengles::GL10::GL_FLOAT, 0, $self->{regionTextureVertexFloatBuffer});
-        $gl->glDrawArrays($javax::microedition::khronos::opengles::GL10::GL_TRIANGLE_STRIP, 0, 4);
-        $gl->glDisableClientState($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY);
-        $gl->glDisableClientState($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY);
-        $gl->glDisable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
+namespace eval ::OpenGLESGL11VBOImage {
 }
 
-
-sub draw {
-    my ($self, $gl, $x, $y, $z) = @_;
-        $self->{regionRectangleFloatArray}->[0] = $x;
-        $self->{regionRectangleFloatArray}->[7] = ('org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance()->getLastHeight() - $y);
-        $self->{regionRectangleFloatArray}->[1] = $self->{regionRectangleFloatArray}->[7] - $self->getHeight();
-        $self->{regionRectangleFloatArray}->[3] = ($x + $self->getWidth());
-        $self->{regionRectangleFloatArray}->[4] = $self->{regionRectangleFloatArray}->[1];
-        $self->{regionRectangleFloatArray}->[6] = $x;
-        $self->{regionRectangleFloatArray}->[9] = $self->{regionRectangleFloatArray}->[3];
-        $self->{regionRectangleFloatArray}->[10] = $self->{regionRectangleFloatArray}->[7];
-        $self->{glUtil}->position($self->{regionRectangleVertexFloatBuffer}, 0);
-        $gl->glVertexPointer(3, $javax::microedition::khronos::opengles::GL10::GL_FLOAT, 0, $self->{regionRectangleVertexFloatBuffer});
-        $gl->glEnableClientState($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY);
-        $gl->glEnable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
-        $gl->glBindTexture($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D, $self->{openGLESImageProperties}->{textureID});
-        $gl->glEnableClientState($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY);
-        $self->{glUtil}->position($self->{textureVertexFloatBuffer}, 0);
-        $gl->glTexCoordPointer(2, $javax::microedition::khronos::opengles::GL10::GL_FLOAT, 0, $self->{textureVertexFloatBuffer});
-        $gl->glDrawArrays($javax::microedition::khronos::opengles::GL10::GL_TRIANGLE_STRIP, 0, 4);
-        $gl->glDisableClientState($javax::microedition::khronos::opengles::GL10::GL_VERTEX_ARRAY);
-        $gl->glDisableClientState($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_COORD_ARRAY);
-        $gl->glDisable($javax::microedition::khronos::opengles::GL10::GL_TEXTURE_2D);
-}
-
-use java::lang::Object ();
-# use java::nio::ByteBuffer ();
-# use java::nio::ByteOrder ();
-# use java::nio::FloatBuffer ();
-use javax::microedition::khronos::opengles::GL ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::graphics::opengles::OpenGLLogUtil ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::opengles::GLUtil ();
-use org::allbinary::platform::graphics::PlatformBitmapBaseFactory ();
-use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
-use org::allbinary::image::opengles::OpenGLESImage ();
-
-1;
 

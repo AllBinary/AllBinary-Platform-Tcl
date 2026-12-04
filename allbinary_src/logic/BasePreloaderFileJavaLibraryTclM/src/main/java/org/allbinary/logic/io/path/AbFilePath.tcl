@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.path
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AbPath}
 
+if {[info object isa class ::AbFilePath]} {
+    oo::define ::AbFilePath superclass ::AbPath
+} else {
 oo::class create ::AbFilePath {
     superclass ::AbPath
+}
 }
 
 oo::define ::AbFilePath {

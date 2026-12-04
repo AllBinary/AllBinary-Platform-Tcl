@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.byteutil
 
+if {[info object isa class ::ByteUtil]} {
+    oo::define ::ByteUtil superclass ::JObject
+} else {
 oo::class create ::ByteUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ByteUtil {

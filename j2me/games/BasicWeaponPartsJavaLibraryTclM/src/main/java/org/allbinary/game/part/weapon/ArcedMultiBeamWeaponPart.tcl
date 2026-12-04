@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.part.weapon
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicWeaponPart}
 
+if {[info object isa class ::ArcedMultiBeamWeaponPart]} {
+    oo::define ::ArcedMultiBeamWeaponPart superclass ::BasicWeaponPart
+} else {
 oo::class create ::ArcedMultiBeamWeaponPart {
     superclass ::BasicWeaponPart
+}
 }
 
 oo::define ::ArcedMultiBeamWeaponPart {

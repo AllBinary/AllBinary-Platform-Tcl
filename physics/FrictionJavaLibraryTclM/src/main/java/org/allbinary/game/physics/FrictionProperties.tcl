@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics
 
+if {[info object isa class ::FrictionProperties]} {
+    oo::define ::FrictionProperties superclass ::JObject
+} else {
 oo::class create ::FrictionProperties {
     superclass ::JObject
+}
 }
 
 oo::define ::FrictionProperties {

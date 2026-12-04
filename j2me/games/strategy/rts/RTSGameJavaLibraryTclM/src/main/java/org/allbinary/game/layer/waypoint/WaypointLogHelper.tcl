@@ -11,90 +11,93 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
-package org::allbinary::game::layer::waypoint::WaypointLogHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::waypoint::WaypointLogHelper'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::WaypointLogHelper]} {
+    oo::define ::WaypointLogHelper superclass ::JObject
+} else {
+oo::class create ::WaypointLogHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::WaypointLogHelper {
+    method initFields_WaypointLogHelper {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::waypoint::WaypointLogHelper::instance;
+    constructor {} {
+        next
+        my initFields_WaypointLogHelper
+    }
+    
+    
+
+    method onWaypointEvent {associatedAdvancedRTSGameLayer advancedRTSGameLayer} {
+    }
+    
+
+    method addWaypointFromBuilding {associatedAdvancedRTSGameLayer advancedRTSGameLayer} {
+    }
+    
+
+    method addWaypointFromBuildingList {associatedAdvancedRTSGameLayer advancedRTSGameLayer list} {
+    }
+    
+
+    method insertWaypoint {associatedAdvancedRTSGameLayer index rtsLayer waypointName} {
+    }
+    
+
+    method insertWaypointList {associatedAdvancedRTSGameLayer index rtsLayer waypointName list} {
+    }
+    
+
+    method setRandomGeographicMapCellHistoryList {associatedAdvancedRTSGameLayer pathsList} {
+    }
+    
+
+    method moveAwayFromBuilding {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method needToMove {associatedAdvancedRTSGameLayer unitWaypointBehavior} {
+    }
+    
+
+    method setRandomGeographicMapCellHistory {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method setCurrentPathGeographicMapCellPosition {associatedAdvancedRTSGameLayer existingCurrentPathGeographicMapCellPosition currentPathGeographicMapCellPosition} {
+    }
+    
+
+    method setNextUnvisitedPathGeographicMapCellPosition {associatedAdvancedRTSGameLayer existingNextUnvisitedPathGeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition} {
+    }
 }
 
-
-sub onWaypointEvent {
-    my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer) = @_;
+namespace eval ::WaypointLogHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::WaypointLogHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::WaypointLogHelper::staticGet_instance]
+    }
 }
 
-
-sub addWaypointFromBuilding {
-    my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer) = @_;
-}
-
-
-sub addWaypointFromBuildingList {
-    my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer, $list) = @_;
-}
-
-
-sub insertWaypoint {
-    my ($self, $associatedAdvancedRTSGameLayer, $index, $rtsLayer, $waypointName) = @_;
-}
-
-
-sub insertWaypointList {
-    my ($self, $associatedAdvancedRTSGameLayer, $index, $rtsLayer, $waypointName, $list) = @_;
-}
-
-
-sub setRandomGeographicMapCellHistoryList {
-    my ($self, $associatedAdvancedRTSGameLayer, $pathsList) = @_;
-}
-
-
-sub moveAwayFromBuilding {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub needToMove {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior) = @_;
-}
-
-
-sub setRandomGeographicMapCellHistory {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub setCurrentPathGeographicMapCellPosition {
-    my ($self, $associatedAdvancedRTSGameLayer, $existingCurrentPathGeographicMapCellPosition, $currentPathGeographicMapCellPosition) = @_;
-}
-
-
-sub setNextUnvisitedPathGeographicMapCellPosition {
-    my ($self, $associatedAdvancedRTSGameLayer, $existingNextUnvisitedPathGeographicMapCellPosition, $nextUnvisitedPathGeographicMapCellPosition) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

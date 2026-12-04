@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
 
+if {[info object isa class ::CollidableInterfaceCompositeInterface]} {
+    oo::define ::CollidableInterfaceCompositeInterface superclass ::JObject
+} else {
 oo::class create ::CollidableInterfaceCompositeInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::CollidableInterfaceCompositeInterface {

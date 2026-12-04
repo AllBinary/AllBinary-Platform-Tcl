@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
+if {[info object isa class ::GameLayerUtil]} {
+    oo::define ::GameLayerUtil superclass ::JObject
+} else {
 oo::class create ::GameLayerUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::GameLayerUtil {

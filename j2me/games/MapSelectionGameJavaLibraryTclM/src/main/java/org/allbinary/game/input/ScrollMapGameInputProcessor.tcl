@@ -11,31 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameInputProcessor}
 
-package org::allbinary::game::input::ScrollMapGameInputProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::GameInputProcessor';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{scrollMapPlayerGameInput} = undef;
+if {[info object isa class ::ScrollMapGameInputProcessor]} {
+    oo::define ::ScrollMapGameInputProcessor superclass ::GameInputProcessor
+} else {
+oo::class create ::ScrollMapGameInputProcessor {
+    superclass ::GameInputProcessor
+}
 }
 
+oo::define ::ScrollMapGameInputProcessor {
+    method initFields_ScrollMapGameInputProcessor {} {
+        my jset scrollMapPlayerGameInput {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $scrollMapPlayerGameInput) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{scrollMapPlayerGameInput} = $scrollMapPlayerGameInput;
-    return $self;
+    constructor {scrollMapPlayerGameInput} {
+        next
+        my initFields_ScrollMapGameInputProcessor
+        my jset scrollMapPlayerGameInput $scrollMapPlayerGameInput
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::GameInputProcessor ();
+namespace eval ::ScrollMapGameInputProcessor {
+}
 
-1;
 

@@ -10,34 +10,51 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.media.audio
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CompositeSound}
 
-package org::allbinary::media::audio::UpgradeSound;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::audio::CompositeSound';
-
-tie our $soundInterface, 'java::lang::LazyStatic', sub { 'org::allbinary::media::audio::UpgradeSound'->new() };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new("resource:/wav/upgrade.wav");
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::UpgradeSound]} {
+    oo::define ::UpgradeSound superclass ::CompositeSound
+} else {
+oo::class create ::UpgradeSound {
+    superclass ::CompositeSound
+}
 }
 
+oo::define ::UpgradeSound {
+    method initFields_UpgradeSound {} {
+        return
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::audio::UpgradeSound::soundInterface;
+    constructor {} {
+        next "resource:/wav/upgrade.wav"
+        my initFields_UpgradeSound
+    }
+    
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::media::audio::CompositeSound ();
-use org::allbinary::media::audio::Sound ();
+namespace eval ::UpgradeSound {
+    variable soundInterfaceValue {}
+    variable soundInterfaceSet 0
+    proc staticGet_soundInterface {} {
+        variable soundInterfaceValue
+        variable soundInterfaceSet
+        if {!$soundInterfaceSet} {
+            set soundInterfaceSet 1
+            set soundInterfaceValue [::UpgradeSound new]
+        }
+        return $soundInterfaceValue
+    }
+    proc staticSet_soundInterface {value} {
+        variable soundInterfaceValue
+        variable soundInterfaceSet
+        set soundInterfaceSet 1
+        set soundInterfaceValue $value
+    }
+    proc getInstance {} {
+        return [::UpgradeSound::staticGet_soundInterface]
+    }
+}
 
-1;
 

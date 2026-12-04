@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::RectangleFactory]} {
+    oo::define ::RectangleFactory superclass ::JObject
+} else {
 oo::class create ::RectangleFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::RectangleFactory {

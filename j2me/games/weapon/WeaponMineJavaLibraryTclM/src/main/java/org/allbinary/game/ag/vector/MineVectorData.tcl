@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.vector
 
+if {[info object isa class ::MineVectorData]} {
+    oo::define ::MineVectorData superclass ::JObject
+} else {
 oo::class create ::MineVectorData {
     superclass ::JObject
+}
 }
 
 oo::define ::MineVectorData {

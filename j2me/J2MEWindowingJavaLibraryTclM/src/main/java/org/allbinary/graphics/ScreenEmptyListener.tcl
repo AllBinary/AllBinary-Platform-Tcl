@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::ScreenEmptyListener]} {
+    oo::define ::ScreenEmptyListener superclass ::JObject
+} else {
 oo::class create ::ScreenEmptyListener {
     superclass ::JObject
+}
 }
 
 oo::define ::ScreenEmptyListener {

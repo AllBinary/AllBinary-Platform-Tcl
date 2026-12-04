@@ -14,8 +14,12 @@
 # package javax.microedition.lcdui
 
 #PlatformNullImageJavaLibrary
+if {[info object isa class ::PlatformImage]} {
+    oo::define ::PlatformImage superclass ::JObject
+} else {
 oo::class create ::PlatformImage {
     superclass ::JObject
+}
 }
 
 oo::define ::PlatformImage {

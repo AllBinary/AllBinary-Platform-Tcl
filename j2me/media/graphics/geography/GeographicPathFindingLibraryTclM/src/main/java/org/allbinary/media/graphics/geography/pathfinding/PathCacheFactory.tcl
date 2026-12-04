@@ -11,81 +11,86 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-package org::allbinary::media::graphics::geography::pathfinding::PathCacheFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $pathFactory, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::pathfinding::PathCacheFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
+if {[info object isa class ::PathCacheFactory]} {
+    oo::define ::PathCacheFactory superclass ::JObject
+} else {
+oo::class create ::PathCacheFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathCacheFactory {
+    method initFields_PathCacheFactory {} {
+        my jset basicArrayListUtil {}
+        my jset hashtable {}
+        my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
+        my jset hashtable [[::StdUtil::getInstance] createHashtable]
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+    constructor {} {
+        next
+        my initFields_PathCacheFactory
+    }
+    
+    
 
+    method getSize {} {
+        return [[my jget hashtable] size]
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::pathfinding::PathCacheFactory::pathFactory;
-}
+    method add {pathId list} {
+        [my jget hashtable] put $pathId $list
+    }
+    
 
+    method remove {pathId} {
+        [my jget hashtable] remove $pathId
+    }
+    
 
-sub getSize {
-    my ($self) = @_;
-        return $self->{hashtable}->size();
-}
-
-
-sub add {
-    my ($self, $pathId, $list) = @_;
-        $self->{hashtable}->put($pathId, $list);
-}
-
-
-sub remove {
-    my ($self, $pathId) = @_;
-        $self->{hashtable}->remove($pathId);
-}
-
-
-# throws Exception
-sub removeAll {
-    my ($self) = @_;
-        $self->{hashtable}->clear();
-        if ($self->{hashtable}->size() > 0) {
-            die ("Did not clear");
+    method removeAll {} {
+        [my jget hashtable] clear
+        if {[expr {[[my jget hashtable] size] > 0}]} {
+            error [jexception Exception "Did not clear"]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getOrCreate {
-    my ($self, $pathIdInteger) = @_;
-        my $listCanBeNull = $self->{hashtable}->get($pathIdInteger);
-        if (!defined($listCanBeNull)) {
-            $listCanBeNull = $self->{basicArrayListUtil}->getImmutableInstance();
+    method getOrCreate {pathIdInteger} {
+        set listCanBeNull [[my jget hashtable] get $pathIdInteger]
+        if {[expr {$listCanBeNull eq {}}]} {
+            set listCanBeNull [[my jget basicArrayListUtil] getImmutableInstance]
         }
-        return $listCanBeNull;
+        return $listCanBeNull
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
+namespace eval ::PathCacheFactory {
+    variable pathFactoryValue {}
+    variable pathFactorySet 0
+    proc staticGet_pathFactory {} {
+        variable pathFactoryValue
+        variable pathFactorySet
+        if {!$pathFactorySet} {
+            set pathFactorySet 1
+            set pathFactoryValue [::PathCacheFactory new]
+        }
+        return $pathFactoryValue
+    }
+    proc staticSet_pathFactory {value} {
+        variable pathFactoryValue
+        variable pathFactorySet
+        set pathFactorySet 1
+        set pathFactoryValue $value
+    }
+    proc getInstance {} {
+        return [::PathCacheFactory::staticGet_pathFactory]
+    }
+}
 
-1;
 

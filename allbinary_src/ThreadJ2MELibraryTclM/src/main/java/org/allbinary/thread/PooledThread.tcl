@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Thread}
 
+if {[info object isa class ::PooledThread]} {
+    oo::define ::PooledThread superclass ::Thread
+} else {
 oo::class create ::PooledThread {
     superclass ::Thread
+}
 }
 
 oo::define ::PooledThread {

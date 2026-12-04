@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
+if {[info object isa class ::LevelLayersFinder]} {
+    oo::define ::LevelLayersFinder superclass ::JObject
+} else {
 oo::class create ::LevelLayersFinder {
     superclass ::JObject
+}
 }
 
 oo::define ::LevelLayersFinder {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::OpenGLBitmapConfig]} {
+    oo::define ::OpenGLBitmapConfig superclass ::JObject
+} else {
 oo::class create ::OpenGLBitmapConfig {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLBitmapConfig {

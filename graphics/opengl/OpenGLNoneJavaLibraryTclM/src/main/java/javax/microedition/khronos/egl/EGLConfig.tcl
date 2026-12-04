@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package javax.microedition.khronos.egl
 
+if {[info object isa class ::EGLConfig]} {
+    oo::define ::EGLConfig superclass ::JObject
+} else {
 oo::class create ::EGLConfig {
     superclass ::JObject
+}
 }
 
 oo::define ::EGLConfig {

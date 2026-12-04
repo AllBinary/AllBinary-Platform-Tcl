@@ -14,8 +14,12 @@
 # package org.allbinary.image.opengles
 
 #OpenGLESNullImageJ2MEJavaLibrary
+if {[info object isa class ::OpenGLESImage]} {
+    oo::define ::OpenGLESImage superclass ::JObject
+} else {
 oo::class create ::OpenGLESImage {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLESImage {

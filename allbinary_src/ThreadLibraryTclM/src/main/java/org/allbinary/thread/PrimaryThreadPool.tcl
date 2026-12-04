@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ThreadPool}
 
+if {[info object isa class ::PrimaryThreadPool]} {
+    oo::define ::PrimaryThreadPool superclass ::ThreadPool
+} else {
 oo::class create ::PrimaryThreadPool {
     superclass ::ThreadPool
+}
 }
 
 oo::define ::PrimaryThreadPool {

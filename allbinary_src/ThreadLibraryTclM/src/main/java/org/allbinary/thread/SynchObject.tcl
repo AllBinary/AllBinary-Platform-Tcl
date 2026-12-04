@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thread
 
+if {[info object isa class ::SynchObject]} {
+    oo::define ::SynchObject superclass ::JObject
+} else {
 oo::class create ::SynchObject {
     superclass ::JObject
+}
 }
 
 oo::define ::SynchObject {

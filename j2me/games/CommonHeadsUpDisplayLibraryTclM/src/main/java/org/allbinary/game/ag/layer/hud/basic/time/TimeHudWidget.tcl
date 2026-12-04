@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.time
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicHud}
 
+if {[info object isa class ::TimeHudWidget]} {
+    oo::define ::TimeHudWidget superclass ::BasicHud
+} else {
 oo::class create ::TimeHudWidget {
     superclass ::BasicHud
+}
 }
 
 oo::define ::TimeHudWidget {

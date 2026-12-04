@@ -11,36 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.view
 
-package org::allbinary::game::view::TileLayerPositionIntoViewPositionUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TileLayerPositionIntoViewPositionUtil]} {
+    oo::define ::TileLayerPositionIntoViewPositionUtil superclass ::JObject
+} else {
+oo::class create ::TileLayerPositionIntoViewPositionUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::TileLayerPositionIntoViewPositionUtil {
+    method initFields_TileLayerPositionIntoViewPositionUtil {} {
+        return
+    }
 
-sub init {
-    my ($class, $gameCanvasInterface, $viewPosition) = @_;
-        my $geographicMapCompositeInterface = $gameCanvasInterface->getLayerManager();
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        $viewPosition->setTiledLayer($tiledLayer);
+    constructor {} {
+        next
+        my initFields_TileLayerPositionIntoViewPositionUtil
+    }
+    
 }
 
-use java::lang::Object ();
-use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
+namespace eval ::TileLayerPositionIntoViewPositionUtil {
+    proc init {gameCanvasInterface viewPosition} {
+        set geographicMapCompositeInterface [$gameCanvasInterface getLayerManager]
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+        $viewPosition setTiledLayer $tiledLayer
+    }
+}
 
-1;
 

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image.sprite
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SpriteIndexedAnimation}
 
+if {[info object isa class ::AdjustedSpriteIndexedAnimation]} {
+    oo::define ::AdjustedSpriteIndexedAnimation superclass ::SpriteIndexedAnimation
+} else {
 oo::class create ::AdjustedSpriteIndexedAnimation {
     superclass ::SpriteIndexedAnimation
+}
 }
 
 oo::define ::AdjustedSpriteIndexedAnimation {

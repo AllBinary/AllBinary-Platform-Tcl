@@ -11,53 +11,48 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LockablePaintable}
 
-package org::allbinary::game::displayable::canvas::PreGameLockablePaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::form::LockablePaintable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{halfWidth} = undef;
-    $self->{paintableForm} = undef;
+if {[info object isa class ::PreGameLockablePaintable]} {
+    oo::define ::PreGameLockablePaintable superclass ::LockablePaintable
+} else {
+oo::class create ::PreGameLockablePaintable {
+    superclass ::LockablePaintable
+}
 }
 
+oo::define ::PreGameLockablePaintable {
+    method initFields_PreGameLockablePaintable {} {
+        my jset halfWidth 0
+        my jset paintableForm {}
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $paintableForm, $lockedIndex) = @_;
-    my $self = $class->SUPER::new($lockedIndex);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{paintableForm} = $paintableForm;
-        $self->{halfWidth} = 'org::allbinary::image::GameFeatureImageCacheFactory'->getInstance()->getWithKey('org::allbinary::logic::system::security::licensing::LockedResources'->getInstance()->{LOCKED_DEMO_GAME_FEATURE_RESOURCE})->getWidth() / 2;
-    return $self;
-}
+    constructor {paintableForm lockedIndex} {
+        next $lockedIndex
+        my initFields_PreGameLockablePaintable
+        my jset paintableForm $paintableForm
+        my jset halfWidth [expr {[[[::GameFeatureImageCacheFactory::getInstance] getWithKey [[::LockedResources::getInstance] jget LOCKED_DEMO_GAME_FEATURE_RESOURCE]] getWidth] / 2}]
+    }
+    
 
-
-sub paint {
-    my ($self, $graphics, $currentIndex, $x, $y) = @_;
-        if ('org::allbinary::logic::system::security::licensing::LockedUtil'->getInstance()->isLocked() && $self->getPaintableForm()->getSelectedIndex() >= $self->getLockedIndex()) {
-            $self->getAnimation()->paintXY($graphics, $self->getPaintableForm()->getDx() - $self->{halfWidth}, $self->getPaintableForm()->getDy() + 34);
+    method paint {graphics currentIndex x y} {
+        if {[expr {[[::LockedUtil::getInstance] isLocked] && [expr {[[my getPaintableForm] getSelectedIndex] >= [my getLockedIndex]}]}]} {
+            [my getAnimation] paintXY $graphics [expr {[[my getPaintableForm] getDx] - [my jget halfWidth]}] [expr {[[my getPaintableForm] getDy] + 34}]
         }
+    }
+    
+
+    method getPaintableForm {} {
+        return [my jget paintableForm]
+    }
 }
 
-
-sub getPaintableForm {
-    my ($self) = @_;
-        return $self->{paintableForm};
+namespace eval ::PreGameLockablePaintable {
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::image::GameFeatureImageCacheFactory ();
-use org::allbinary::logic::system::security::licensing::LockedResources ();
-use org::allbinary::logic::system::security::licensing::LockedUtil ();
-use org::allbinary::graphics::form::LockablePaintable ();
-use org::allbinary::graphics::form::ScrollCurrentSelectionForm ();
-
-1;
 

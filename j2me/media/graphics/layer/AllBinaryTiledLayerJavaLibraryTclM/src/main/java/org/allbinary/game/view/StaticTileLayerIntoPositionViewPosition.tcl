@@ -11,56 +11,83 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.view
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ViewPosition}
 
-package org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::view::ViewPosition';
-
-tie our $tiledLayer, 'java::lang::LazyStatic', sub { 'org::allbinary::layer::NullLayer'->getInstance() };
-tie our $layer, 'java::lang::LazyStatic', sub { $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new(0, 0, 0);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::StaticTileLayerIntoPositionViewPosition]} {
+    oo::define ::StaticTileLayerIntoPositionViewPosition superclass ::ViewPosition
+} else {
+oo::class create ::StaticTileLayerIntoPositionViewPosition {
+    superclass ::ViewPosition
+}
 }
 
+oo::define ::StaticTileLayerIntoPositionViewPosition {
+    method initFields_StaticTileLayerIntoPositionViewPosition {} {
+        return
+    }
+    
 
-sub getX {
-    my ($self) = @_;
-        return $self->SUPER::getX() - $org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition::tiledLayer->getXP();
+    constructor {} {
+        next 0 0 0
+        my initFields_StaticTileLayerIntoPositionViewPosition
+    }
+    
+
+    method getX {} {
+        return [expr {[next] - [[::StaticTileLayerIntoPositionViewPosition::staticGet_tiledLayer] getXP]}]
+    }
+    
+
+    method getY {} {
+        return [expr {[next] - [[::StaticTileLayerIntoPositionViewPosition::staticGet_tiledLayer] getYP]}]
+    }
+    
+
+    method getZ {} {
+        return [expr {[next] - [[::StaticTileLayerIntoPositionViewPosition::staticGet_tiledLayer] getZP]}]
+    }
+    
 }
 
-
-sub getY {
-    my ($self) = @_;
-        return $self->SUPER::getY() - $org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition::tiledLayer->getYP();
+namespace eval ::StaticTileLayerIntoPositionViewPosition {
+    variable tiledLayerValue {}
+    variable tiledLayerSet 0
+    proc staticGet_tiledLayer {} {
+        variable tiledLayerValue
+        variable tiledLayerSet
+        if {!$tiledLayerSet} {
+            set tiledLayerSet 1
+            set tiledLayerValue [::NullLayer::getInstance]
+        }
+        return $tiledLayerValue
+    }
+    proc staticSet_tiledLayer {value} {
+        variable tiledLayerValue
+        variable tiledLayerSet
+        set tiledLayerSet 1
+        set tiledLayerValue $value
+    }
+    variable layerValue {}
+    variable layerSet 0
+    proc staticGet_layer {} {
+        variable layerValue
+        variable layerSet
+        if {!$layerSet} {
+            set layerSet 1
+            set layerValue [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]
+        }
+        return $layerValue
+    }
+    proc staticSet_layer {value} {
+        variable layerValue
+        variable layerSet
+        set layerSet 1
+        set layerValue $value
+    }
+    proc setTiledLayer {tiledLayer} {
+        ::StaticTileLayerIntoPositionViewPosition::staticSet_tiledLayer $tiledLayer
+    }
 }
 
-
-sub getZ {
-    my ($self) = @_;
-        return $self->SUPER::getZ() - $org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition::tiledLayer->getZP();
-}
-
-
-sub setTiledLayer {
-    my ($class, $tiledLayer) = @_;
-        $org::allbinary::game::view::StaticTileLayerIntoPositionViewPosition::tiledLayer = $tiledLayer;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::Layer ();
-use org::allbinary::layer::NullLayer ();
-use org::allbinary::view::ViewPosition ();
-
-1;
 

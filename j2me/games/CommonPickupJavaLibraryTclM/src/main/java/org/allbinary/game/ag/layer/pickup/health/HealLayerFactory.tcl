@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.health
 
+if {[info object isa class ::HealLayerFactory]} {
+    oo::define ::HealLayerFactory superclass ::JObject
+} else {
 oo::class create ::HealLayerFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::HealLayerFactory {

@@ -10,43 +10,57 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.building.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
-package org::allbinary::game::layer::building::event::LocalPlayerBuildingEventHandler;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::handler::BasicEventHandler';
-
-tie our $eventHandler, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::building::event::LocalPlayerBuildingEventHandler'->new() };
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::LocalPlayerBuildingEventHandler]} {
+    oo::define ::LocalPlayerBuildingEventHandler superclass ::BasicEventHandler
+} else {
+oo::class create ::LocalPlayerBuildingEventHandler {
+    superclass ::BasicEventHandler
+}
 }
 
+oo::define ::LocalPlayerBuildingEventHandler {
+    method initFields_LocalPlayerBuildingEventHandler {} {
+        return
+    }
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::building::event::LocalPlayerBuildingEventHandler::eventHandler;
+    constructor {} {
+        next
+        my initFields_LocalPlayerBuildingEventHandler
+    }
+    
+    
+
+    method process {eventObject eventListenerInterface} {
+        set buildingEventListenerInterface ($eventListenerInterface)
+        $buildingEventListenerInterface onBuildingEvent $eventObject
+    }
 }
 
-
-# throws Exception
-sub process {
-    my ($self, $eventObject, $eventListenerInterface) = @_;
-        my $buildingEventListenerInterface = ($eventListenerInterface);
-        $buildingEventListenerInterface->onBuildingEvent($eventObject);
+namespace eval ::LocalPlayerBuildingEventHandler {
+    variable eventHandlerValue {}
+    variable eventHandlerSet 0
+    proc staticGet_eventHandler {} {
+        variable eventHandlerValue
+        variable eventHandlerSet
+        if {!$eventHandlerSet} {
+            set eventHandlerSet 1
+            set eventHandlerValue [::LocalPlayerBuildingEventHandler new]
+        }
+        return $eventHandlerValue
+    }
+    proc staticSet_eventHandler {value} {
+        variable eventHandlerValue
+        variable eventHandlerSet
+        set eventHandlerSet 1
+        set eventHandlerValue $value
+    }
+    proc getInstance {} {
+        return [::LocalPlayerBuildingEventHandler::staticGet_eventHandler]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::RTSLayerEvent ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
-use org::allbinary::logic::util::event::handler::BasicEventHandler ();
-
-1;
 

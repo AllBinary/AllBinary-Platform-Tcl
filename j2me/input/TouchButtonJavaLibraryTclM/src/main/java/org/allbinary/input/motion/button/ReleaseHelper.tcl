@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
 
+if {[info object isa class ::ReleaseHelper]} {
+    oo::define ::ReleaseHelper superclass ::JObject
+} else {
 oo::class create ::ReleaseHelper {
     superclass ::JObject
+}
 }
 
 oo::define ::ReleaseHelper {

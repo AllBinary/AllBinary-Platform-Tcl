@@ -11,64 +11,53 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.input.motion.button
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseTouchInput}
 
-package org::allbinary::input::motion::button::UpgradeDowngradeTouchButtonsBuilder;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::motion::button::BaseTouchInput';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::UpgradeDowngradeTouchButtonsBuilder]} {
+    oo::define ::UpgradeDowngradeTouchButtonsBuilder superclass ::BaseTouchInput
+} else {
+oo::class create ::UpgradeDowngradeTouchButtonsBuilder {
+    superclass ::BaseTouchInput
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::UpgradeDowngradeTouchButtonsBuilder {
+    method initFields_UpgradeDowngradeTouchButtonsBuilder {} {
+        my jset logUtil {}
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_UpgradeDowngradeTouchButtonsBuilder
+    }
+    
 
-sub getList {
-    my ($self) = @_;
+    method getList {} {
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-            my $list = 'org::allbinary::util::BasicArrayListD'->new();
-            my $touchButtonLocationHelper = 'org::allbinary::input::motion::button::TouchButtonLocationHelper'->new();
-            my $cellPositionFactory = 'org::allbinary::graphics::CellPositionFactory'->getInstance();
-            my $basicTouchButtonCellPositionFactory = 'org::allbinary::input::motion::button::BasicTouchButtonCellPositionFactory'->new();
-            if ($basicTouchButtonCellPositionFactory->{SECOND_FROM_TOP_LEFT} != $cellPositionFactory->{NONE} && $basicTouchButtonCellPositionFactory->{SECOND_FROM_TOP_RIGHT} != $cellPositionFactory->{NONE}) {
-                my $commonButtons = 'org::allbinary::input::motion::button::CommonButtons'->getInstance();
-                my $UP = 'org::allbinary::input::motion::button::TouchButton'->createButton('org::allbinary::input::motion::button::BasicTouchInputFactory'->getInstance()->{SPECIAL_BUTTON_TWO}, 'org::allbinary::game::input::resource::TouchButtonUpgradeResource'->getInstance(), $commonButtons->{NORMAL_BUTTON}, $basicTouchButtonCellPositionFactory->{SECOND_FROM_TOP_LEFT}, $touchButtonLocationHelper->getColumnsRemainderHalf(), $touchButtonLocationHelper->getRowsRemainderHalf());
-                my $DOWN = 'org::allbinary::input::motion::button::TouchButton'->createButton('org::allbinary::input::motion::button::BasicTouchInputFactory'->getInstance()->{SPECIAL_BUTTON_ONE}, 'org::allbinary::game::input::resource::TouchButtonDowngradeResource'->getInstance(), $commonButtons->{NORMAL_BUTTON}, $basicTouchButtonCellPositionFactory->{SECOND_FROM_TOP_RIGHT}, $touchButtonLocationHelper->getColumnsRemainderHalf(), $touchButtonLocationHelper->getRowsRemainderHalf());
-                $list->add($UP);
-                $list->add($DOWN);
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+            set list [::BasicArrayListD new]
+            set touchButtonLocationHelper [::TouchButtonLocationHelper new]
+            set cellPositionFactory [::CellPositionFactory::getInstance]
+            set basicTouchButtonCellPositionFactory [::BasicTouchButtonCellPositionFactory new]
+            if {[expr {[expr {[$basicTouchButtonCellPositionFactory jget SECOND_FROM_TOP_LEFT] != [$cellPositionFactory jget NONE]}] && [expr {[$basicTouchButtonCellPositionFactory jget SECOND_FROM_TOP_RIGHT] != [$cellPositionFactory jget NONE]}]}]} {
+                set commonButtons [::CommonButtons::getInstance]
+                set UP [::TouchButton::createButton [[::BasicTouchInputFactory::getInstance] jget SPECIAL_BUTTON_TWO] [::TouchButtonUpgradeResource::getInstance] [$commonButtons jget NORMAL_BUTTON] [$basicTouchButtonCellPositionFactory jget SECOND_FROM_TOP_LEFT] [$touchButtonLocationHelper getColumnsRemainderHalf] [$touchButtonLocationHelper getRowsRemainderHalf]]
+                set DOWN [::TouchButton::createButton [[::BasicTouchInputFactory::getInstance] jget SPECIAL_BUTTON_ONE] [::TouchButtonDowngradeResource::getInstance] [$commonButtons jget NORMAL_BUTTON] [$basicTouchButtonCellPositionFactory jget SECOND_FROM_TOP_RIGHT] [$touchButtonLocationHelper getColumnsRemainderHalf] [$touchButtonLocationHelper getRowsRemainderHalf]]
+                $list add $UP
+                $list add $DOWN
             }
-            return $list;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
-            return 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+            return $list
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
+            return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::resource::TouchButtonDowngradeResource ();
-use org::allbinary::game::input::resource::TouchButtonUpgradeResource ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::graphics::CellPositionFactory ();
-use org::allbinary::input::motion::button::BaseTouchInput ();
-use org::allbinary::input::motion::button::TouchButtonLocationHelper ();
-use org::allbinary::input::motion::button::BasicTouchButtonCellPositionFactory ();
-use org::allbinary::input::motion::button::CommonButtons ();
-use org::allbinary::input::motion::button::TouchButton ();
-use org::allbinary::input::motion::button::BasicTouchInputFactory ();
+namespace eval ::UpgradeDowngradeTouchButtonsBuilder {
+}
 
-1;
 

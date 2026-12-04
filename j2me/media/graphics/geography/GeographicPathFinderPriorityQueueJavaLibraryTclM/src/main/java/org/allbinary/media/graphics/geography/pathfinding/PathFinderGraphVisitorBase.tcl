@@ -11,50 +11,49 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
 #1.4.2
-package org::allbinary::media::graphics::geography::pathfinding::PathFinderGraphVisitorBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PathFinderGraphVisitorBase]} {
+    oo::define ::PathFinderGraphVisitorBase superclass ::JObject
+} else {
+oo::class create ::PathFinderGraphVisitorBase {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathFinderGraphVisitorBase {
+    method initFields_PathFinderGraphVisitorBase {} {
+        return
+    }
 
-# throws Exception
-sub visit {
-    my ($self, $graph, $startPathFindingNodeList, $endPathFindingNodeList) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+        my initFields_PathFinderGraphVisitorBase
+    }
+    
+
+    method visit {graph startPathFindingNodeList endPathFindingNodeList} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method fixPath {startPathFindingNodeList endPathFindingNodeList pathList} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isValid {graphPath} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getInvalidReason {graphPath} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-# throws Exception
-sub fixPath {
-    my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $pathList) = @_;
-        die ("RuntimeException");
+namespace eval ::PathFinderGraphVisitorBase {
 }
 
-
-sub isValid {
-    my ($self, $graphPath) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getInvalidReason {
-    my ($self, $graphPath) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.resources
 
+if {[info object isa class ::OnDemandResources]} {
+    oo::define ::OnDemandResources superclass ::JObject
+} else {
 oo::class create ::OnDemandResources {
     superclass ::JObject
+}
 }
 
 oo::define ::OnDemandResources {

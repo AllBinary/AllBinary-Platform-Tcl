@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
+if {[info object isa class ::GameInitializedEvent]} {
+    oo::define ::GameInitializedEvent superclass ::AllBinaryEventObject
+} else {
 oo::class create ::GameInitializedEvent {
     superclass ::AllBinaryEventObject
+}
 }
 
 oo::define ::GameInitializedEvent {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
+if {[info object isa class ::OpenGLCapabilities]} {
+    oo::define ::OpenGLCapabilities superclass ::JObject
+} else {
 oo::class create ::OpenGLCapabilities {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLCapabilities {

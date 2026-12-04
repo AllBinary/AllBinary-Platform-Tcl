@@ -14,8 +14,12 @@
 # package org.allbinary.image
 
 #ImageCacheBaseJavaLibrary - J2ME
+if {[info object isa class ::ImageFactory]} {
+    oo::define ::ImageFactory superclass ::JObject
+} else {
 oo::class create ::ImageFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageFactory {

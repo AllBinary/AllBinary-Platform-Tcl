@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.eclipse.swt.graphics
 
+if {[info object isa class ::Resource]} {
+    oo::define ::Resource superclass ::JObject
+} else {
 oo::class create ::Resource {
     superclass ::JObject
+}
 }
 
 oo::define ::Resource {

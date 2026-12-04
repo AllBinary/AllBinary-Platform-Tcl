@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.view
 
+if {[info object isa class ::ViewPositionFactoryInterface]} {
+    oo::define ::ViewPositionFactoryInterface superclass ::JObject
+} else {
 oo::class create ::ViewPositionFactoryInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ViewPositionFactoryInterface {

@@ -11,65 +11,76 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.geological.resources
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicGameResources}
 
-package org::allbinary::game::layer::geological::resources::GeologicalGameResources;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::resources::BasicGameResources';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
-
-
-sub getInstance {
-    my ($class) = @_;
-        if ($org::allbinary::game::layer::geological::resources::GeologicalGameResources::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
-            $org::allbinary::game::layer::geological::resources::GeologicalGameResources::instance = 'org::allbinary::game::layer::geological::resources::GeologicalGameResources'->new();
-        }
-        return $org::allbinary::game::layer::geological::resources::GeologicalGameResources::instance;
+if {[info object isa class ::GeologicalGameResources]} {
+    oo::define ::GeologicalGameResources superclass ::BasicGameResources
+} else {
+oo::class create ::GeologicalGameResources {
+    superclass ::BasicGameResources
+}
 }
 
+oo::define ::GeologicalGameResources {
+    method initFields_GeologicalGameResources {} {
+        return
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-        my $ROOT = "/resource";
-        my $SMALL = "_20_by_20.png";
-        my $MEDIUM = $SMALL;
-        my $SIZE_FOUR = $SMALL;
-        my $SIZE_FIVE = $SMALL;
-        my $SIZE_SIX = $SMALL;
-        my $SIZE = [$SMALL, $MEDIUM, $SIZE_FOUR, $SIZE_FIVE, $SIZE_SIX];
-        $self->SUPER::init($ROOT, $SIZE);
-    return $self;
-}
+    constructor {} {
+        next
+        my initFields_GeologicalGameResources
+        set ROOT "/resource"
+        set SMALL "_20_by_20.png"
+        set MEDIUM $SMALL
+        set SIZE_FOUR $SMALL
+        set SIZE_FIVE $SMALL
+        set SIZE_SIX $SMALL
+        set SIZE [jarrayfrom [list $SMALL $MEDIUM $SIZE_FOUR $SIZE_FIVE $SIZE_SIX]]
+        next $ROOT $SIZE
+    }
+    
 
+    method append {ROOT sizeString} {
+        next $ROOT $sizeString
+    }
+    
 
-# throws Exception
-sub append {
-    my ($self, $ROOT, $sizeString) = @_;
-        $self->SUPER::append($ROOT, $sizeString);
-}
-
-
-# throws Exception
-sub getString {
-    my ($self) = @_;
-        if ('org::allbinary::AndroidUtil'->isAndroid()) {
-            return 'org::allbinary::game::layer::resources::GameGraphicsResourceUtil'->getInstance()->getStringForFeature('org::allbinary::game::configuration::feature::GraphicsFeatureFactory'->getInstance()->{SPRITE_QUARTER_ROTATION_GRAPHICS});
+    method getString {} {
+        if {[::AndroidUtil::isAndroid]} {
+            return [[::GameGraphicsResourceUtil::getInstance] getStringForFeature [[::GraphicsFeatureFactory::getInstance] jget SPRITE_QUARTER_ROTATION_GRAPHICS]]
         } else {
-            return $self->SUPER::getString();
+            return [next]
         }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::resources::BasicGameResources ();
-use org::allbinary::game::layer::resources::GameGraphicsResourceUtil ();
-use org::allbinary::AndroidUtil ();
-use org::allbinary::game::configuration::feature::GraphicsFeatureFactory ();
-use org::allbinary::logic::NullUtil ();
+namespace eval ::GeologicalGameResources {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [[::NullUtil::getInstance] jget NULL_OBJECT]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        if {[expr {[::GeologicalGameResources::staticGet_instance] eq [[::NullUtil::getInstance] jget NULL_OBJECT]}]} {
+            ::GeologicalGameResources::staticSet_instance [::GeologicalGameResources new]
+        }
+        return [::GeologicalGameResources::staticGet_instance]
+    }
+}
 
-1;
 

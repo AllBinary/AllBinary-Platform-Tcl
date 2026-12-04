@@ -11,146 +11,124 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicGeographicMap}
 
-package org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::BasicGeographicMap','org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{raceTrackInfo} = undef;
-    $self->{raceTrackData} = undef;
-    $self->{miniGeographicMap} = undef;
+if {[info object isa class ::BaseRaceTrackGeographicMap]} {
+    oo::define ::BaseRaceTrackGeographicMap superclass ::BasicGeographicMap
+} else {
+oo::class create ::BaseRaceTrackGeographicMap {
+    superclass ::BasicGeographicMap
+}
 }
 
+oo::define ::BaseRaceTrackGeographicMap {
+    method initFields_BaseRaceTrackGeographicMap {} {
+        my jset logUtil {}
+        my jset raceTrackInfo {}
+        my jset raceTrackData {}
+        my jset miniGeographicMap {}
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $raceTrackInfo, $raceTrackData, $tiledLayer, $miniGeographicMap, $geographicMapCellPositionFactoryInterface, $geographicMapCellPositionBaseFactory, $geographicMapCellTypeFactory) = @_;
-    my $self = $class->SUPER::new($raceTrackInfo->getId(), $raceTrackInfo->getName(), $raceTrackData->getCellTypeIdToGeographicMapCellTypeArray(), $tiledLayer, $raceTrackInfo->getForegroundBasicColor(), $raceTrackInfo->getBackgroundBasicColor(), $geographicMapCellPositionFactoryInterface, $geographicMapCellPositionBaseFactory, $geographicMapCellTypeFactory);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{raceTrackInfo} = $raceTrackInfo;
-        $self->{raceTrackData} = $raceTrackData;
-        $self->{miniGeographicMap} = $miniGeographicMap;
-        my $miniTiledLayer = $self->{miniGeographicMap}->getAllBinaryTiledLayer();
-        if ($miniTiledLayer->getColumns() != $self->getGeographicMapCellPositionFactory()->getColumns()) {
-            my $error = 'org::allbinary::logic::string::StringMaker'->new()->append("RaceTrackMap has incorrect Mini Map columns: ")->appendint(int($miniTiledLayer->getColumns()))->append(" != ")->appendint(int($self->getGeographicMapCellPositionFactory()->getColumns()))->toString();
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR});
-            die ($error);
+    constructor {raceTrackInfo raceTrackData tiledLayer miniGeographicMap geographicMapCellPositionFactoryInterface geographicMapCellPositionBaseFactory geographicMapCellTypeFactory} {
+        next [$raceTrackInfo getId] [$raceTrackInfo getName] [$raceTrackData getCellTypeIdToGeographicMapCellTypeArray] $tiledLayer [$raceTrackInfo getForegroundBasicColor] [$raceTrackInfo getBackgroundBasicColor] $geographicMapCellPositionFactoryInterface $geographicMapCellPositionBaseFactory $geographicMapCellTypeFactory
+        my initFields_BaseRaceTrackGeographicMap
+        my jset raceTrackInfo $raceTrackInfo
+        my jset raceTrackData $raceTrackData
+        my jset miniGeographicMap $miniGeographicMap
+        set miniTiledLayer [[my jget miniGeographicMap] getAllBinaryTiledLayer]
+        if {[expr {[$miniTiledLayer getColumns] != [[my getGeographicMapCellPositionFactory] getColumns]}]} {
+            set error [[[[[[::StringMaker new] append "RaceTrackMap has incorrect Mini Map columns: "] appendint [jint [$miniTiledLayer getColumns]]] append " != "] appendint [jint [[my getGeographicMapCellPositionFactory] getColumns]]] toString]
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR]
+            error [jexception Exception $error]
         }
-        if ($miniTiledLayer->getRows() != $self->getGeographicMapCellPositionFactory()->getRows()) {
-            my $error = "RaceTrackMap has incorrect Mini Map rows";
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->putF($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR});
-            die ($error);
+        if {[expr {[$miniTiledLayer getRows] != [[my getGeographicMapCellPositionFactory] getRows]}]} {
+            set error "RaceTrackMap has incorrect Mini Map rows"
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] putF [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR]
+            error [jexception Exception $error]
         }
-    return $self;
+    }
+    
+
+    method getRaceTrackInfo {} {
+        return [my jget raceTrackInfo]
+    }
+    
+
+    method setRaceTrackInfo {aRaceTrackInfo} {
+        my jset raceTrackInfo $aRaceTrackInfo
+    }
+    
+
+    method setMiniBasicGeographicMap {miniBasicGeographicMap} {
+        my jset miniGeographicMap $miniBasicGeographicMap
+    }
+    
+
+    method getMiniBasicGeographicMap {} {
+        return [my jget miniGeographicMap]
+    }
+    
+
+    method getRaceTrackData {} {
+        return [my jget raceTrackData]
+    }
+    
+
+    method setRaceTrackData {raceTrackData} {
+        my jset raceTrackData $raceTrackData
+    }
+    
+
+    method getId {} {
+        return [next]
+    }
+    
+
+    method getName {} {
+        return [next]
+    }
+    
+
+    method reset {} {
+        next
+    }
+    
+
+    method getAllBinaryTiledLayer {} {
+        return [next]
+    }
+    
+
+    method getCellTypeFromMapCellTypeInt {cellTypeId} {
+        return [next $cellTypeId]
+    }
+    
+
+    method getCellTypeAt {cellPosition} {
+        return [next $cellPosition]
+    }
+    
+
+    method getForegroundBasicColor {} {
+        return [next]
+    }
+    
+
+    method getBackgroundBasicColor {} {
+        return [next]
+    }
 }
 
-
-sub getRaceTrackInfo {
-    my ($self) = @_;
-        return $self->{raceTrackInfo};
+namespace eval ::BaseRaceTrackGeographicMap {
 }
 
-
-sub setRaceTrackInfo {
-    my ($self, $aRaceTrackInfo) = @_;
-        $self->{raceTrackInfo} = $aRaceTrackInfo;
-}
-
-
-sub setMiniBasicGeographicMap {
-    my ($self, $miniBasicGeographicMap) = @_;
-        $self->{miniGeographicMap} = $miniBasicGeographicMap;
-}
-
-
-sub getMiniBasicGeographicMap {
-    my ($self) = @_;
-        return $self->{miniGeographicMap};
-}
-
-
-sub getRaceTrackData {
-    my ($self) = @_;
-        return $self->{raceTrackData};
-}
-
-
-sub setRaceTrackData {
-    my ($self, $raceTrackData) = @_;
-        $self->{raceTrackData} = $raceTrackData;
-}
-
-
-sub getId {
-    my ($self) = @_;
-        return $self->SUPER::getId();
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->SUPER::getName();
-}
-
-
-sub reset {
-    my ($self) = @_;
-        $self->SUPER::reset();
-}
-
-
-sub getAllBinaryTiledLayer {
-    my ($self) = @_;
-        return $self->SUPER::getAllBinaryTiledLayer();
-}
-
-
-sub getCellTypeFromMapCellTypeInt {
-    my ($self, $cellTypeId) = @_;
-        return $self->SUPER::getCellTypeFromMapCellTypeInt($cellTypeId);
-}
-
-
-# throws Exception
-sub getCellTypeAt {
-    my ($self, $cellPosition) = @_;
-        return $self->SUPER::getCellTypeAt($cellPosition);
-}
-
-
-sub getForegroundBasicColor {
-    my ($self) = @_;
-        return $self->SUPER::getForegroundBasicColor();
-}
-
-
-sub getBackgroundBasicColor {
-    my ($self) = @_;
-        return $self->SUPER::getBackgroundBasicColor();
-}
-
-use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterface ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.midlet
 
+if {[info object isa class ::MidletStrings]} {
+    oo::define ::MidletStrings superclass ::JObject
+} else {
 oo::class create ::MidletStrings {
     superclass ::JObject
+}
 }
 
 oo::define ::MidletStrings {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gyro.action
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameKeyCompleteMotionGestureInputEvent}
 
+if {[info object isa class ::LeftOrientationInputToGameKeyEventAction]} {
+    oo::define ::LeftOrientationInputToGameKeyEventAction superclass ::GameKeyCompleteMotionGestureInputEvent
+} else {
 oo::class create ::LeftOrientationInputToGameKeyEventAction {
     superclass ::GameKeyCompleteMotionGestureInputEvent
+}
 }
 
 oo::define ::LeftOrientationInputToGameKeyEventAction {

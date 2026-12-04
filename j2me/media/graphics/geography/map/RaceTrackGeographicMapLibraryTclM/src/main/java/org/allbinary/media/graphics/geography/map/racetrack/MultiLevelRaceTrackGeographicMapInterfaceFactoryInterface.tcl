@@ -11,36 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::racetrack::MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterfaceFactoryInterface';
-
-
-
-# throws Exception
-sub getFirstWaveWithTrack {
-    my ($self, $track) = @_;
-    die "abstract method getFirstWaveWithTrack";
+if {[info object isa class ::MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface]} {
+    oo::define ::MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface superclass ::JObject
+} else {
+oo::class create ::MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {
+    method initFields_MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {} {
+        return
+    }
+    
 
-sub getTotalTracks {
-    my ($self) = @_;
-    die "abstract method getTotalTracks";
+    method getFirstWaveWithTrack {track} {
+        error [jexception AbstractMethodError getFirstWaveWithTrack]
+    }
+    
+
+    method getTotalTracks {} {
+        error [jexception AbstractMethodError getTotalTracks]
+    }
+    
+
+    method getTotalLevels {} {
+        error [jexception AbstractMethodError getTotalLevels]
+    }
 }
 
-
-sub getTotalLevels {
-    my ($self) = @_;
-    die "abstract method getTotalLevels";
+namespace eval ::MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {
 }
 
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterfaceFactoryInterface ();
-
-1;
 

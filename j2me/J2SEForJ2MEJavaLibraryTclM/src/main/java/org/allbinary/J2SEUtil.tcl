@@ -14,8 +14,12 @@
 # package org.allbinary
 
 #J2SEForJ2ME
+if {[info object isa class ::J2SEUtil]} {
+    oo::define ::J2SEUtil superclass ::JObject
+} else {
 oo::class create ::J2SEUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::J2SEUtil {

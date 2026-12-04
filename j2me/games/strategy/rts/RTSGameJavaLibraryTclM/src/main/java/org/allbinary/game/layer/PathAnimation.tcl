@@ -11,105 +11,95 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Animation}
 
-package org::allbinary::game::layer::PathAnimation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::Animation';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{linePathAnimation} = undef;
-    $self->{pathFindingLayer} = undef;
-    $self->{allBinaryGameLayerManagerP} = 'org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance();
-    $self->{startColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED};
-    $self->{middleColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLUE};
-    $self->{endColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREEN};
+if {[info object isa class ::PathAnimation]} {
+    oo::define ::PathAnimation superclass ::Animation
+} else {
+oo::class create ::PathAnimation {
+    superclass ::Animation
+}
 }
 
+oo::define ::PathAnimation {
+    method initFields_PathAnimation {} {
+        my jset logUtil {}
+        my jset linePathAnimation {}
+        my jset pathFindingLayer {}
+        my jset allBinaryGameLayerManagerP {}
+        my jset startColor {}
+        my jset middleColor {}
+        my jset endColor {}
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        my jset allBinaryGameLayerManagerP [::AllBinaryGameLayerManager::getNullInstance]
+        my jset startColor [[::BasicColorFactory::getInstance] jget RED]
+        my jset middleColor [[::BasicColorFactory::getInstance] jget BLUE]
+        my jset endColor [[::BasicColorFactory::getInstance] jget GREEN]
+        return
+    }
+    
 
-sub new {
-    my ($class, $pathFindingLayer, $linePathAnimation) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{pathFindingLayer} = $pathFindingLayer;
-        $self->{linePathAnimation} = $linePathAnimation;
-    return $self;
-}
+    constructor {pathFindingLayer linePathAnimation} {
+        next
+        my initFields_PathAnimation
+        my jset pathFindingLayer $pathFindingLayer
+        my jset linePathAnimation $linePathAnimation
+    }
+    
 
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        my jset allBinaryGameLayerManagerP $allBinaryGameLayerManager
+    }
+    
 
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-        $self->{allBinaryGameLayerManagerP} = $allBinaryGameLayerManager;
-}
+    method nextFrame {} {
+    }
+    
 
-
-# throws Exception
-sub nextFrame {
-    my ($self) = @_;
-}
-
-
-sub paintXY {
-    my ($self, $graphics, $x, $y) = @_;
+    method paintXY {graphics x y} {
         try {
-            my $waypointBehaviorBase = $self->{pathFindingLayer}->getWaypointBehavior();
-            if (defined($waypointBehaviorBase)) {
-                my $geographicMapCellHistory = $waypointBehaviorBase->getCurrentGeographicMapCellHistory();
-                my $list = $geographicMapCellHistory->getTracked();
-                my $size = $list->size();
-                if ($size > 0) {
-                    my $geographicMapCompositeInterface = $self->{allBinaryGameLayerManagerP};
-                    my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-                    my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-                    my $geographicMapCellPosition = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-                    my $nextPoint = undef;
-                    my $point = undef;
-                    my $start = $size - 2;
-                    for (my $index = 0; $index < $size - 1; $index++) {
-                        if ($index == $start) {
-                            $self->setBasicColorP($self->{startColor});
-                            $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->getBasicColorP(), $self->getColor());
-                        } elsif ($geographicMapCellHistory->isVisited($geographicMapCellPosition)) {
-                            $self->setBasicColorP($self->{endColor});
-                            $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->getBasicColorP(), $self->getColor());
+            set waypointBehaviorBase [[my jget pathFindingLayer] getWaypointBehavior]
+            if {[expr {$waypointBehaviorBase ne {}}]} {
+                set geographicMapCellHistory [$waypointBehaviorBase getCurrentGeographicMapCellHistory]
+                set list [$geographicMapCellHistory getTracked]
+                set size [$list size]
+                if {[expr {$size > 0}]} {
+                    set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
+                    set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+                    set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+                    set geographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+                    set nextPoint {}
+                    set point {}
+                    set start [jint [expr {$size - 2}]]
+                    for {set index 0} {[expr {$index < [jint [expr {$size - 1}]]}]} {jpostincr index 1} {
+                        if {[expr {$index == $start}]} {
+                            my setBasicColorP [my jget startColor]
+                            [my jget basicSetColorUtil] setBasicColorP3 $graphics [my getBasicColorP] [my getColor]
+                        } elseif {[$geographicMapCellHistory isVisited $geographicMapCellPosition]} {
+                            my setBasicColorP [my jget endColor]
+                            [my jget basicSetColorUtil] setBasicColorP3 $graphics [my getBasicColorP] [my getColor]
                         } else {
-                            $self->setBasicColorP($self->{middleColor});
-                            $self->{basicSetColorUtil}->setBasicColorP3($graphics, $self->getBasicColorP(), $self->getColor());
+                            my setBasicColorP [my jget middleColor]
+                            [my jget basicSetColorUtil] setBasicColorP3 $graphics [my getBasicColorP] [my getColor]
                         }
-                        $geographicMapCellPosition = $list->get($index);
-                        $point = $geographicMapCellPosition->getMidPoint();
-                        $geographicMapCellPosition = $list->get($index + 1);
-                        $nextPoint = $geographicMapCellPosition->getMidPoint();
-                        $self->{linePathAnimation}->paint($graphics, $point, $nextPoint, $tiledLayer);
+                        set geographicMapCellPosition [$list get $index]
+                        set point [$geographicMapCellPosition getMidPoint]
+                        set geographicMapCellPosition [$list get [jint [expr {$index + 1}]]]
+                        set nextPoint [$geographicMapCellPosition getMidPoint]
+                        [my jget linePathAnimation] paint $graphics $point $nextPoint $tiledLayer
                     }
                 }
             }
-        } catch ($e) {
-            $self->{logUtil}->putF("Cleared Target", $self, 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{PAINT});
+        } on error {e} {
+            [my jget logUtil] putF "Cleared Target" [self] [[::CanvasStrings::getInstance] jget PAINT]
         }
+    }
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
+namespace eval ::PathAnimation {
+}
 
-1;
 

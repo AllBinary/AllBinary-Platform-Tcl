@@ -11,37 +11,36 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Visitor}
 
-package org::allbinary::game::layer::SteeringVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::visitor::Visitor';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::SteeringVisitor]} {
+    oo::define ::SteeringVisitor superclass ::Visitor
+} else {
+oo::class create ::SteeringVisitor {
+    superclass ::Visitor
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
+oo::define ::SteeringVisitor {
+    method initFields_SteeringVisitor {} {
+        my jset list {}
+        my jset list [::BasicArrayListD new]
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_SteeringVisitor
+    }
+    
+
+    method getList {} {
+        return [my jget list]
+    }
 }
 
-
-sub getList {
-    my ($self) = @_;
-        return $self->{list};
+namespace eval ::SteeringVisitor {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::util::visitor::Visitor ();
-
-1;
 

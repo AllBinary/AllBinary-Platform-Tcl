@@ -12,9 +12,14 @@
 # 
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LayerManagerLoggingBase}
 
+if {[info object isa class ::LayerManagerLogging]} {
+    oo::define ::LayerManagerLogging superclass ::LayerManagerLoggingBase
+} else {
 oo::class create ::LayerManagerLogging {
     superclass ::LayerManagerLoggingBase
+}
 }
 
 oo::define ::LayerManagerLogging {

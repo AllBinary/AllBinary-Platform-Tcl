@@ -11,41 +11,43 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::GeographicMapInterface';
-
-
-
-sub getRaceTrackInfo {
-    my ($self) = @_;
-    die "abstract method getRaceTrackInfo";
+if {[info object isa class ::RaceTrackGeographicMapInterface]} {
+    oo::define ::RaceTrackGeographicMapInterface superclass ::JObject
+} else {
+oo::class create ::RaceTrackGeographicMapInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::RaceTrackGeographicMapInterface {
+    method initFields_RaceTrackGeographicMapInterface {} {
+        return
+    }
+    
 
-sub setRaceTrackInfo {
-    my ($self, $aRaceTrackInfo) = @_;
-    die "abstract method setRaceTrackInfo";
+    method getRaceTrackInfo {} {
+        error [jexception AbstractMethodError getRaceTrackInfo]
+    }
+    
+
+    method setRaceTrackInfo {aRaceTrackInfo} {
+        error [jexception AbstractMethodError setRaceTrackInfo]
+    }
+    
+
+    method getRaceTrackData {} {
+        error [jexception AbstractMethodError getRaceTrackData]
+    }
+    
+
+    method setRaceTrackData {raceTrackData} {
+        error [jexception AbstractMethodError setRaceTrackData]
+    }
 }
 
-
-sub getRaceTrackData {
-    my ($self) = @_;
-    die "abstract method getRaceTrackData";
+namespace eval ::RaceTrackGeographicMapInterface {
 }
 
-
-sub setRaceTrackData {
-    my ($self, $raceTrackData) = @_;
-    die "abstract method setRaceTrackData";
-}
-
-use org::allbinary::media::graphics::geography::map::GeographicMapInterface ();
-
-1;
 

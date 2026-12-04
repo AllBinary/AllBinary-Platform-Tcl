@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.feature
 
+if {[info object isa class ::GameFeatureFormUtil]} {
+    oo::define ::GameFeatureFormUtil superclass ::JObject
+} else {
 oo::class create ::GameFeatureFormUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::GameFeatureFormUtil {

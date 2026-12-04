@@ -11,182 +11,173 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
-package org::allbinary::game::input::form::VisibleCellPositionsSingleton;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::game::layer::building::event::BuildingEventListenerInterface','org::allbinary::layer::event::ScrollMapEventListenerInterface';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::form::VisibleCellPositionsSingleton'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{stationaryVisibleCellPositions} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_SHORT_ARRAY_ARRAY};
-    $self->{visibleCellPositions} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_SHORT_ARRAY_ARRAY};
-    $self->{currentlyVisibleCellPositions} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_SHORT_ARRAY_ARRAY};
-    $self->{ALL_VISIBLE_TILEDLAYER} = 'javax::microedition::lcdui::game::SimpleTiledLayer'->new(0, 0, 0, 0);
-    $self->{simpleTiledLayer} = $self->{ALL_VISIBLE_TILEDLAYER};
-    $self->{paintSimpleTiledLayer} = $self->{ALL_VISIBLE_TILEDLAYER};
-    $self->{currentIndex} = 0;
+if {[info object isa class ::VisibleCellPositionsSingleton]} {
+    oo::define ::VisibleCellPositionsSingleton superclass ::JObject
+} else {
+oo::class create ::VisibleCellPositionsSingleton {
+    superclass ::JObject
+}
 }
 
+oo::define ::VisibleCellPositionsSingleton {
+    method initFields_VisibleCellPositionsSingleton {} {
+        my jset stationaryVisibleCellPositions {}
+        my jset visibleCellPositions {}
+        my jset currentlyVisibleCellPositions {}
+        my jset ALL_VISIBLE_TILEDLAYER {}
+        my jset simpleTiledLayer {}
+        my jset paintSimpleTiledLayer {}
+        my jset currentIndex 0
+        my jset stationaryVisibleCellPositions [[::NullUtil::getInstance] jget NULL_SHORT_ARRAY_ARRAY]
+        my jset visibleCellPositions [[::NullUtil::getInstance] jget NULL_SHORT_ARRAY_ARRAY]
+        my jset currentlyVisibleCellPositions [[::NullUtil::getInstance] jget NULL_SHORT_ARRAY_ARRAY]
+        my jset ALL_VISIBLE_TILEDLAYER [::SimpleTiledLayer new 0 0 0 0]
+        my jset simpleTiledLayer [my jget ALL_VISIBLE_TILEDLAYER]
+        my jset paintSimpleTiledLayer [my jget ALL_VISIBLE_TILEDLAYER]
+        my jset currentIndex 0
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::input::form::VisibleCellPositionsSingleton::instance;
-}
+    constructor {} {
+        next
+        my initFields_VisibleCellPositionsSingleton
+        [::LocalPlayerBuildingEventHandler::getInstance] addListenerInterface [self]
+        [::ScrollMapEventHandler::getInstance] addListenerInterface [self]
+    }
+    
 
+    method init {simpleTiledLayer} {
+        my jset paintSimpleTiledLayer [my jget ALL_VISIBLE_TILEDLAYER]
+        my jset currentIndex 0
+        set rows [$simpleTiledLayer getRows]
+        set columns [$simpleTiledLayer getColumns]
+        my jset stationaryVisibleCellPositions [jarrayof $rows {jarray $columns 0}]
+        my jset visibleCellPositions [jarrayof $rows {jarray $columns 0}]
+        my jset currentlyVisibleCellPositions [jarrayof $rows {jarray $columns 0}]
+        my setSimpleTiledLayer $simpleTiledLayer
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        'org::allbinary::game::layer::building::event::LocalPlayerBuildingEventHandler'->getInstance()->addListenerInterface($self);
-        'org::allbinary::layer::event::ScrollMapEventHandler'->getInstance()->addListenerInterface($self);
-    return $self;
-}
+    method onEvent {eventObject} {
+        ::ForcedLogUtil::log [[::EventStrings::getInstance] jget PERFORMANCE_MESSAGE] [self]
+    }
+    
 
+    method onBuildingEvent {event} {
+        my jset paintSimpleTiledLayer [my jget simpleTiledLayer]
+    }
+    
 
-sub init {
-    my ($self, $simpleTiledLayer) = @_;
-        $self->{paintSimpleTiledLayer} = $self->{ALL_VISIBLE_TILEDLAYER};
-        $self->{currentIndex} = 0;
-        my $rows = $simpleTiledLayer->getRows();
-        my $columns = $simpleTiledLayer->getColumns();
-        $self->{stationaryVisibleCellPositions} = [map { [(0) x ($columns)] } 1 .. ($rows)];
-        $self->{visibleCellPositions} = [map { [(0) x ($columns)] } 1 .. ($rows)];
-        $self->{currentlyVisibleCellPositions} = [map { [(0) x ($columns)] } 1 .. ($rows)];
-        $self->setSimpleTiledLayer($simpleTiledLayer);
-}
+    method onMoveEvent {scrollMapEvent} {
+        my move [$scrollMapEvent getDx] [$scrollMapEvent getDy]
+    }
+    
 
-
-sub onEvent {
-    my ($self, $eventObject) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
-}
-
-
-# throws Exception
-sub onBuildingEvent {
-    my ($self, $event) = @_;
-        $self->{paintSimpleTiledLayer} = $self->{simpleTiledLayer};
-}
-
-
-# throws Exception
-sub onMoveEvent {
-    my ($self, $scrollMapEvent) = @_;
-        $self->move($scrollMapEvent->getDx(), $scrollMapEvent->getDy());
-}
-
-
-sub addStationaryCellPositions {
-    my ($self, $list) = @_;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
-            my $cellPosition = $list->get($index);
-            $self->{stationaryVisibleCellPositions}->[$cellPosition->getRow()]->[$cellPosition->getColumn()]++;
+    method addStationaryCellPositions {list} {
+        for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set cellPosition [$list get $index]
+            [[my jget stationaryVisibleCellPositions] get [$cellPosition getRow]] postinc [$cellPosition getColumn] 1
         }
-}
+    }
+    
 
-
-sub removeStationaryCellPositions {
-    my ($self, $list) = @_;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
-            my $cellPosition = $list->get($index);
-            $self->{stationaryVisibleCellPositions}->[$cellPosition->getRow()]->[$cellPosition->getColumn()]--;
+    method removeStationaryCellPositions {list} {
+        for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set cellPosition [$list get $index]
+            [[my jget stationaryVisibleCellPositions] get [$cellPosition getRow]] postinc [$cellPosition getColumn] -1
         }
-}
+    }
+    
 
-
-sub update {
-    my ($self) = @_;
-        if ($self->{currentIndex} == 0) {
-            my $temp = $self->{currentlyVisibleCellPositions};
-            $self->{currentlyVisibleCellPositions} = $self->{visibleCellPositions};
-            $self->{visibleCellPositions} = $temp;
-            for (my $index = scalar(@{$self->{visibleCellPositions}}) - 1; $index >= 0; $index--) {
-                for (my $index2 = scalar(@{$self->{visibleCellPositions}->[0]}) - 1; $index2 >= 0; $index2--) {
-                    $self->{visibleCellPositions}->[$index]->[$index2] = $self->{stationaryVisibleCellPositions}->[$index]->[$index2];
+    method update {} {
+        if {[expr {[my jget currentIndex] == 0}]} {
+            set temp [my jget currentlyVisibleCellPositions]
+            my jset currentlyVisibleCellPositions [my jget visibleCellPositions]
+            my jset visibleCellPositions $temp
+            for {set index [jint [expr {[[my jget visibleCellPositions] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+                for {set index2 [jint [expr {[[[my jget visibleCellPositions] get 0] length] - 1}]]} {[expr {$index2 >= 0}]} {jpostincr index2 -1} {
+                    [[my jget visibleCellPositions] get $index] set $index2 [[[my jget stationaryVisibleCellPositions] get $index] get $index2]
                 }
             }
         }
-        $self->{currentIndex}++;
-        if ($self->{currentIndex} > 10) {
-            $self->{currentIndex} = 0;
+        my jpostinc currentIndex 1
+        if {[expr {[my jget currentIndex] > 10}]} {
+            my jset currentIndex 0
         }
-}
+    }
+    
 
-
-sub shouldProcess {
-    my ($self) = @_;
-        if ($self->{currentIndex} == 0) {
-            return 1;
+    method shouldProcess {} {
+        if {[expr {[my jget currentIndex] == 0}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub addCellPositions {
-    my ($self, $list) = @_;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
-            my $cellPosition = $list->get($index);
-            $self->{visibleCellPositions}->[$cellPosition->getRow()]->[$cellPosition->getColumn()]++;
+    method addCellPositions {list} {
+        for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set cellPosition [$list get $index]
+            [[my jget visibleCellPositions] get [$cellPosition getRow]] postinc [$cellPosition getColumn] 1
         }
-}
+    }
+    
 
-
-sub isVisible {
-    my ($self, $cellPosition) = @_;
-        if ($self->{visibleCellPositions}->[$cellPosition->getRow()]->[$cellPosition->getColumn()] > 0) {
-            return 1;
+    method isVisible {cellPosition} {
+        if {[expr {[[[my jget visibleCellPositions] get [$cellPosition getRow]] get [$cellPosition getColumn]] > 0}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
+    
+
+    method move {dx dy} {
+        [my getSimpleTiledLayer] moveDXY $dx $dy
+    }
+    
+
+    method paint {graphics} {
+        [my jget paintSimpleTiledLayer] paint $graphics [my jget currentlyVisibleCellPositions]
+    }
+    
+
+    method setSimpleTiledLayer {simpleTiledLayer} {
+        my jset simpleTiledLayer $simpleTiledLayer
+    }
+    
+
+    method getSimpleTiledLayer {} {
+        return [my jget simpleTiledLayer]
+    }
 }
 
-
-sub move {
-    my ($self, $dx, $dy) = @_;
-        $self->getSimpleTiledLayer()->moveDXY($dx, $dy);
+namespace eval ::VisibleCellPositionsSingleton {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::VisibleCellPositionsSingleton new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::VisibleCellPositionsSingleton::staticGet_instance]
+    }
 }
 
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->{paintSimpleTiledLayer}->paint($graphics, $self->{currentlyVisibleCellPositions});
-}
-
-
-sub setSimpleTiledLayer {
-    my ($self, $simpleTiledLayer) = @_;
-        $self->{simpleTiledLayer} = $simpleTiledLayer;
-}
-
-
-sub getSimpleTiledLayer {
-    my ($self) = @_;
-        return $self->{simpleTiledLayer};
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::game::SimpleTiledLayer ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::layer::RTSLayerEvent ();
-use org::allbinary::game::layer::building::event::BuildingEventListenerInterface ();
-use org::allbinary::game::layer::building::event::LocalPlayerBuildingEventHandler ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::graphics::CellPosition ();
-use org::allbinary::layer::event::ScrollMapEvent ();
-use org::allbinary::layer::event::ScrollMapEventHandler ();
-use org::allbinary::layer::event::ScrollMapEventListenerInterface ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-
-1;
 

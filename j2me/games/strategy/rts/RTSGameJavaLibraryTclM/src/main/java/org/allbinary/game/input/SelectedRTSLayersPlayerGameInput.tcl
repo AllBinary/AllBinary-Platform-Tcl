@@ -11,311 +11,269 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PlayerGameInput}
 
-package org::allbinary::game::input::SelectedRTSLayersPlayerGameInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::PlayerGameInput';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{inputProcessorArray} = [(undef) x ('org::allbinary::game::input::InputFactory'->getInstance()->{MAX})];
-    $self->{list} = undef;
-    $self->{isSingleKeyProcessing} = 'org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance()->{SINGLE_KEY_REPEAT_PRESS}) || 'org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance()->{SINGLE_KEY_PRESS});
-    $self->{selectedRTSLayersList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{preSelectedRTSLayersList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{paintSelectedRTSLayersList} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
-    $self->{rtsPlayerLayerInterface} = undef;
-    $self->{selectRTSLayerVisitorInterface} = undef;
-    $self->{upgradeGameNotificationEvent} = undef;
-    $self->{noMoneyGameNotificationEvent} = undef;
-    $self->{downgradeGameNotificationEvent} = undef;
+if {[info object isa class ::SelectedRTSLayersPlayerGameInput]} {
+    oo::define ::SelectedRTSLayersPlayerGameInput superclass ::PlayerGameInput
+} else {
+oo::class create ::SelectedRTSLayersPlayerGameInput {
+    superclass ::PlayerGameInput
+}
 }
 
+oo::define ::SelectedRTSLayersPlayerGameInput {
+    method initFields_SelectedRTSLayersPlayerGameInput {} {
+        my jset inputProcessorArray {}
+        my jset list {}
+        my jset isSingleKeyProcessing false
+        my jset selectedRTSLayersList {}
+        my jset preSelectedRTSLayersList {}
+        my jset paintSelectedRTSLayersList {}
+        my jset rtsPlayerLayerInterface {}
+        my jset selectRTSLayerVisitorInterface {}
+        my jset upgradeGameNotificationEvent {}
+        my jset noMoneyGameNotificationEvent {}
+        my jset downgradeGameNotificationEvent {}
+        my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {}]
+        
+        my jset isSingleKeyProcessing [expr {[[::Features::getInstance] isFeature [[::InputFeatureFactory::getInstance] jget SINGLE_KEY_REPEAT_PRESS]] || [[::Features::getInstance] isFeature [[::InputFeatureFactory::getInstance] jget SINGLE_KEY_PRESS]]}]
+        my jset selectedRTSLayersList [::BasicArrayListD new]
+        my jset preSelectedRTSLayersList [::BasicArrayListD new]
+        my jset paintSelectedRTSLayersList [[::BasicArrayListUtil::getInstance] getImmutableInstance]
+        
+        
+        
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $towerInfoPaintable, $rtsPlayerLayerInterface, $list, $playerInputId, $selectRTSLayerVisitorFactoryInterface) = @_;
-    my $self = $class->SUPER::new($list, 'org::allbinary::util::BasicArrayListD'->new(), $playerInputId);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->initInputProcessors();
-        $self->{rtsPlayerLayerInterface} = $rtsPlayerLayerInterface;
-        $self->{list} = $list;
-        $self->{selectRTSLayerVisitorInterface} = $selectRTSLayerVisitorFactoryInterface->create($self);
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
-        my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-        $self->{upgradeGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{UPGRADE}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->{noMoneyGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{NO_MONEY}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->{downgradeGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{DOWNGRADE}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-    return $self;
-}
+    constructor {towerInfoPaintable rtsPlayerLayerInterface list playerInputId selectRTSLayerVisitorFactoryInterface} {
+        next $list [::BasicArrayListD new] $playerInputId
+        my initFields_SelectedRTSLayersPlayerGameInput
+        my initInputProcessors
+        my jset rtsPlayerLayerInterface $rtsPlayerLayerInterface
+        my jset list $list
+        my jset selectRTSLayerVisitorInterface [$selectRTSLayerVisitorFactoryInterface create [self]]
+        set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
+        set basicColorFactory [::BasicColorFactory::getInstance]
+        my jset upgradeGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget UPGRADE] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+        my jset noMoneyGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget NO_MONEY] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+        my jset downgradeGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget DOWNGRADE] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+    }
+    
 
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        set geographicMapCompositeInterface $allBinaryGameLayerManager
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        [my jget upgradeGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+        [my jget noMoneyGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+        [my jget downgradeGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+    }
+    
 
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-        my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        $self->{upgradeGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-        $self->{noMoneyGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-        $self->{downgradeGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-}
-
-
-sub isSelected {
-    my ($self, $rtsLayer) = @_;
-        if ($self->{selectedRTSLayersList}->contains($rtsLayer)) {
-            return 1;
+    method isSelected {rtsLayer} {
+        if {[[my jget selectedRTSLayersList] contains $rtsLayer]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-# throws Exception
-sub upgrade {
-    my ($self) = @_;
-        my $anyChanged = 0;
-        for (my $index = $self->{selectedRTSLayersList}->size() - 1; $index >= 0; $index--) {
-            my $rtsLayer = $self->{selectedRTSLayersList}->get($index);
-            if ($rtsLayer->isUpgradeable()) {
-                my $capital = $self->{rtsPlayerLayerInterface}->getCapital();
-                my $upgradeCost = $rtsLayer->getUpgradeCost();
-                if ($upgradeCost <= $capital->getTotalMoney()) {
-                    $anyChanged = 1;
-                    $self->{rtsPlayerLayerInterface}->add('org::allbinary::media::audio::UpgradeSound'->getInstance());
-                    $rtsLayer->upgrade();
-                    $capital->removeMoney($upgradeCost);
-                    if (!$self->{rtsPlayerLayerInterface}->implmentsArtificialIntelligenceCompositeInterface()) {
-                        'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{upgradeGameNotificationEvent});
+    method upgrade {} {
+        set anyChanged false
+        for {set index [jint [expr {[[my jget selectedRTSLayersList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set rtsLayer [[my jget selectedRTSLayersList] get $index]
+            if {[$rtsLayer isUpgradeable]} {
+                set capital [[my jget rtsPlayerLayerInterface] getCapital]
+                set upgradeCost [$rtsLayer getUpgradeCost]
+                if {[expr {$upgradeCost <= [$capital getTotalMoney]}]} {
+                    set anyChanged true
+                    [my jget rtsPlayerLayerInterface] add [::UpgradeSound::getInstance]
+                    $rtsLayer upgrade
+                    $capital removeMoney $upgradeCost
+                    if {[expr {![[my jget rtsPlayerLayerInterface] implmentsArtificialIntelligenceCompositeInterface]}]} {
+                        [::GameNotificationEventHandler::getInstance] fireEvent [my jget upgradeGameNotificationEvent]
                     }
                 } else {
-                    $self->{rtsPlayerLayerInterface}->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                    if (!$self->{rtsPlayerLayerInterface}->implmentsArtificialIntelligenceCompositeInterface()) {
-                        'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{noMoneyGameNotificationEvent});
+                    [my jget rtsPlayerLayerInterface] add [::ErrorSound::getInstance]
+                    if {[expr {![[my jget rtsPlayerLayerInterface] implmentsArtificialIntelligenceCompositeInterface]}]} {
+                        [::GameNotificationEventHandler::getInstance] fireEvent [my jget noMoneyGameNotificationEvent]
                     }
                 }
             }
         }
-        if ($anyChanged) {
-            my $rtsPlayerGameInput = ($self->{rtsPlayerLayerInterface}->getPlayerGameInput());
-            $rtsPlayerGameInput->updatePaintable();
+        if {$anyChanged} {
+            set rtsPlayerGameInput ([[my jget rtsPlayerLayerInterface] getPlayerGameInput])
+            $rtsPlayerGameInput updatePaintable
         }
-}
+    }
+    
 
-
-# throws Exception
-sub downgrade {
-    my ($self) = @_;
-        my $anyChanged = 0;
-        for (my $index = $self->{selectedRTSLayersList}->size(); --$index >= 0; ) {
-            my $rtsLayer = $self->{selectedRTSLayersList}->get($index);
-            if ($rtsLayer->isDowngradeable()) {
-                $anyChanged = 1;
-                $self->{rtsPlayerLayerInterface}->add('org::allbinary::media::audio::DowngradeSound'->getInstance());
-                my $downgradeCost = $rtsLayer->getDowngradeCost();
-                $rtsLayer->downgrade();
-                my $capital = $self->{rtsPlayerLayerInterface}->getCapital();
-                $capital->addMoney($downgradeCost);
-                if (!$self->{rtsPlayerLayerInterface}->implmentsArtificialIntelligenceCompositeInterface()) {
-                    'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{downgradeGameNotificationEvent});
+    method downgrade {} {
+        set anyChanged false
+        for {set index [[my jget selectedRTSLayersList] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set rtsLayer [[my jget selectedRTSLayersList] get $index]
+            if {[$rtsLayer isDowngradeable]} {
+                set anyChanged true
+                [my jget rtsPlayerLayerInterface] add [::DowngradeSound::getInstance]
+                set downgradeCost [$rtsLayer getDowngradeCost]
+                $rtsLayer downgrade
+                set capital [[my jget rtsPlayerLayerInterface] getCapital]
+                $capital addMoney $downgradeCost
+                if {[expr {![[my jget rtsPlayerLayerInterface] implmentsArtificialIntelligenceCompositeInterface]}]} {
+                    [::GameNotificationEventHandler::getInstance] fireEvent [my jget downgradeGameNotificationEvent]
                 }
             }
         }
-        if ($anyChanged) {
-            my $rtsPlayerGameInput = ($self->{rtsPlayerLayerInterface}->getPlayerGameInput());
-            $rtsPlayerGameInput->updatePaintable();
+        if {$anyChanged} {
+            set rtsPlayerGameInput ([[my jget rtsPlayerLayerInterface] getPlayerGameInput])
+            $rtsPlayerGameInput updatePaintable
         }
-}
+    }
+    
 
+    method initInputProcessors {} {
+        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM1] [::SelectedRTSLayersPlayerUpgradeGameInputProcessor new [self]]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM3] [::SelectedRTSLayersPlayerDowngradeGameInputProcessor new [self]]
+        ::GameInputProcessorUtil::init [my jget inputProcessorArray]
+    }
+    
 
-sub initInputProcessors {
-    my ($self) = @_;
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM1] = 'org::allbinary::game::input::SelectedRTSLayersPlayerUpgradeGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM3] = 'org::allbinary::game::input::SelectedRTSLayersPlayerDowngradeGameInputProcessor'->new($self);
-        'org::allbinary::game::input::GameInputProcessorUtil'->init($self->{inputProcessorArray});
-}
-
-
-# throws Exception
-sub processInputKey {
-    my ($self, $key) = @_;
-        if (defined($self->{selectedRTSLayersList})) {
-            $self->{inputProcessorArray}->[$key]->processEvent('org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance(), $org::allbinary::game::input::event::GameKeyEvent::NONE);
+    method processInputKey {key} {
+        if {[expr {[my jget selectedRTSLayersList] ne {}}]} {
+            [[my jget inputProcessorArray] get $key] processEvent [::AllBinaryGameLayerManager::getNullInstance] [::GameKeyEvent::staticGet_NONE]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub processInput {
-    my ($self, $layerManager) = @_;
+    method processInput {layerManager} {
         try {
-            my $size = $self->{list}->size();
-            my $key = 0;
-            for (my $index = 0; $index < $size; $index++) {
-                my $gameKeyEvent = $self->{list}->get($index);
-                $key = $gameKeyEvent->getKey();
-                $self->processInputKey($key);
+            set size [[my jget list] size]
+            set key 0
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set gameKeyEvent [[my jget list] get $index]
+                set key [$gameKeyEvent getKey]
+                my processInputKey $key
             }
-            if ($self->{isSingleKeyProcessing}) {
-                $self->clear();
+            if {[my jget isSingleKeyProcessing]} {
+                my clear
             } else {
-                $self->update();
+                my update
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{PROCESS_INPUT}, $e);
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget PROCESS_INPUT] $e
         }
-}
+    }
+    
 
+    method getSelectedBasicArrayList {} {
+        return [my jget selectedRTSLayersList]
+    }
+    
 
-sub getSelectedBasicArrayList {
-    my ($self) = @_;
-        return $self->{selectedRTSLayersList};
-}
-
-
-sub addSelectedRTSLayer {
-    my ($self, $selectedLayer) = @_;
-        $self->{paintSelectedRTSLayersList} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
-        if ($selectedLayer == 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
-            $self->deselectAll();
-            $self->{selectedRTSLayersList}->clear();
+    method addSelectedRTSLayer {selectedLayer} {
+        my jset paintSelectedRTSLayersList [[::BasicArrayListUtil::getInstance] getImmutableInstance]
+        if {[expr {$selectedLayer eq [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
+            my deselectAll
+            [my jget selectedRTSLayersList] clear
         } else {
-            if (!$self->{selectedRTSLayersList}->contains($selectedLayer)) {
-                $self->{selectedRTSLayersList}->add($selectedLayer);
+            if {[expr {![[my jget selectedRTSLayersList] contains $selectedLayer]}]} {
+                [my jget selectedRTSLayersList] add $selectedLayer
             }
         }
-        $self->{paintSelectedRTSLayersList} = $self->{selectedRTSLayersList};
-}
+        my jset paintSelectedRTSLayersList [my jget selectedRTSLayersList]
+    }
+    
 
-
-sub setSelectedRTSLayer {
-    my ($self, $selectedLayer) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("Selected Layer: ");
-        if (defined($selectedLayer)) {
-            $stringBuffer->append($selectedLayer->getName());
+    method setSelectedRTSLayer {selectedLayer} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "Selected Layer: "
+        if {[expr {$selectedLayer ne {}}]} {
+            $stringBuffer append [$selectedLayer getName]
         }
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "setSelectedRTSLayer");
-        $self->{paintSelectedRTSLayersList} = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
-        $self->{selectRTSLayerVisitorInterface}->visit($selectedLayer);
-        $self->deselectAll();
-        if ($self->{selectedRTSLayersList}->size() > 0) {
-            $self->getPreSelectedRTSLayersList()->clear();
-            my $tempList = $self->getPreSelectedRTSLayersList();
-            $self->{preSelectedRTSLayersList} = $self->{selectedRTSLayersList};
-            $self->{selectedRTSLayersList} = $tempList;
-            $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Preselected: ")->append($self->{preSelectedRTSLayersList}->toString())->toString(), $self, "setSelectedRTSLayer");
+        [my jget logUtil] putF [$stringBuffer toString] [self] "setSelectedRTSLayer"
+        my jset paintSelectedRTSLayersList [[::BasicArrayListUtil::getInstance] getImmutableInstance]
+        [my jget selectRTSLayerVisitorInterface] visit $selectedLayer
+        my deselectAll
+        if {[expr {[[my jget selectedRTSLayersList] size] > 0}]} {
+            [my getPreSelectedRTSLayersList] clear
+            set tempList [my getPreSelectedRTSLayersList]
+            my jset preSelectedRTSLayersList [my jget selectedRTSLayersList]
+            my jset selectedRTSLayersList $tempList
+            [my jget logUtil] putF [[[[::StringMaker new] append "Preselected: "] append [[my jget preSelectedRTSLayersList] toString]] toString] [self] "setSelectedRTSLayer"
         }
-        if ($selectedLayer != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
-            $self->{selectedRTSLayersList}->add($selectedLayer);
+        if {[expr {$selectedLayer ne [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
+            [my jget selectedRTSLayersList] add $selectedLayer
         }
-        $self->{paintSelectedRTSLayersList} = $self->{selectedRTSLayersList};
-}
+        my jset paintSelectedRTSLayersList [my jget selectedRTSLayersList]
+    }
+    
 
-
-sub getLastSelectedRtsLayer {
-    my ($self) = @_;
-        if ($self->isAnyRTSLayerSelected()) {
-            return $self->{selectedRTSLayersList}->get($self->{selectedRTSLayersList}->size() - 1);
+    method getLastSelectedRtsLayer {} {
+        if {[my isAnyRTSLayerSelected]} {
+            return [[my jget selectedRTSLayersList] get [jint [expr {[[my jget selectedRTSLayersList] size] - 1}]]]
         } else {
-            return 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
+            return [::CollidableDestroyableDamageableLayer::getNullInstance]
         }
-}
+    }
+    
 
-
-sub selectAllPreselected {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("Select all Preselected: ");
-        $stringBuffer->append($self->{preSelectedRTSLayersList}->toString());
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "selectAllPreselected");
-        for (my $index = $self->{preSelectedRTSLayersList}->size() - 1; $index >= 0; $index--) {
-            my $rtsLayer = $self->{preSelectedRTSLayersList}->get($index);
-            $rtsLayer->select();
+    method selectAllPreselected {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "Select all Preselected: "
+        $stringBuffer append [[my jget preSelectedRTSLayersList] toString]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "selectAllPreselected"
+        for {set index [jint [expr {[[my jget preSelectedRTSLayersList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set rtsLayer [[my jget preSelectedRTSLayersList] get $index]
+            $rtsLayer select
         }
-}
+    }
+    
 
-
-sub deselectAllPreselected {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("Deselect all Preselected: ");
-        $stringBuffer->append($self->{preSelectedRTSLayersList}->toString());
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "deselectAllPreselected");
-        for (my $index = $self->{preSelectedRTSLayersList}->size() - 1; $index >= 0; $index--) {
-            my $rtsLayer = $self->{preSelectedRTSLayersList}->get($index);
-            $rtsLayer->deselect();
+    method deselectAllPreselected {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "Deselect all Preselected: "
+        $stringBuffer append [[my jget preSelectedRTSLayersList] toString]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "deselectAllPreselected"
+        for {set index [jint [expr {[[my jget preSelectedRTSLayersList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set rtsLayer [[my jget preSelectedRTSLayersList] get $index]
+            $rtsLayer deselect
         }
-        $self->{preSelectedRTSLayersList}->clear();
-}
+        [my jget preSelectedRTSLayersList] clear
+    }
+    
 
-
-sub deselectAll {
-    my ($self) = @_;
-        for (my $index = $self->{selectedRTSLayersList}->size() - 1; $index >= 0; $index--) {
-            my $rtsLayer = $self->{selectedRTSLayersList}->get($index);
-            $rtsLayer->deselect();
+    method deselectAll {} {
+        for {set index [jint [expr {[[my jget selectedRTSLayersList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set rtsLayer [[my jget selectedRTSLayersList] get $index]
+            $rtsLayer deselect
         }
-}
+    }
+    
 
-
-sub isAnyRTSLayerSelected {
-    my ($self) = @_;
-        if ($self->{selectedRTSLayersList}->size() == 0) {
-            return 0;
+    method isAnyRTSLayerSelected {} {
+        if {[expr {[[my jget selectedRTSLayersList] size] == 0}]} {
+            return false
         }
-        return 1;
+        return true
+    }
+    
+
+    method getPaintSelectedRTSLayersList {} {
+        return [my jget paintSelectedRTSLayersList]
+    }
+    
+
+    method getPreSelectedRTSLayersList {} {
+        return [my jget preSelectedRTSLayersList]
+    }
 }
 
-
-sub getPaintSelectedRTSLayersList {
-    my ($self) = @_;
-        return $self->{paintSelectedRTSLayersList};
+namespace eval ::SelectedRTSLayersPlayerGameInput {
 }
 
-
-sub getPreSelectedRTSLayersList {
-    my ($self) = @_;
-        return $self->{preSelectedRTSLayersList};
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Canvas ();
-use org::allbinary::game::layer::RTSGameStrings ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::RTSLayerInfoPaintable ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::layer::capital::Capital ();
-use org::allbinary::media::audio::DowngradeSound ();
-use org::allbinary::media::audio::UpgradeSound ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::InputFeatureFactory ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::hud::event::GameNotificationEvent ();
-use org::allbinary::game::layer::hud::event::GameNotificationEventHandler ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::util::visitor::Visitor ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::audio::ErrorSound ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::game::input::PlayerGameInput ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::game::input::SelectedRTSLayersPlayerUpgradeGameInputProcessor ();
-use org::allbinary::game::input::SelectedRTSLayersPlayerDowngradeGameInputProcessor ();
-use org::allbinary::game::input::GameInputProcessorUtil ();
-
-1;
 

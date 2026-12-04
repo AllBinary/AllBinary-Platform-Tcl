@@ -11,46 +11,59 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
-package org::allbinary::game::input::form::AdvancedRTSGameLayerPositionFinder;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::game::input::LayerPositionFinderInterface';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::form::AdvancedRTSGameLayerPositionFinder'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::input::form::AdvancedRTSGameLayerPositionFinder::instance;
+if {[info object isa class ::AdvancedRTSGameLayerPositionFinder]} {
+    oo::define ::AdvancedRTSGameLayerPositionFinder superclass ::JObject
+} else {
+oo::class create ::AdvancedRTSGameLayerPositionFinder {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvancedRTSGameLayerPositionFinder {
+    method initFields_AdvancedRTSGameLayerPositionFinder {} {
+        return
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
-}
+    constructor {} {
+        next
+        my initFields_AdvancedRTSGameLayerPositionFinder
+    }
+    
 
-
-sub getLayerInterface {
-    my ($self, $geographicMapCellPosition) = @_;
-        my $layerInterface = 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance()->getLayerInterface($geographicMapCellPosition);
-        if ($layerInterface == $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER) {
-            $layerInterface = 'org::allbinary::game::layer::waypoint::WaypointCellPositionHistory'->getInstance()->getLayerInterface($geographicMapCellPosition);
+    method getLayerInterface {geographicMapCellPosition} {
+        set layerInterface [[::DropCellPositionHistory::getInstance] getLayerInterface $geographicMapCellPosition]
+        if {[expr {$layerInterface eq [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]}]} {
+            set layerInterface [[::WaypointCellPositionHistory::getInstance] getLayerInterface $geographicMapCellPosition]
         }
-        return $layerInterface;
+        return $layerInterface
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::input::LayerPositionFinderInterface ();
-use org::allbinary::game::layer::waypoint::WaypointCellPositionHistory ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
+namespace eval ::AdvancedRTSGameLayerPositionFinder {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::AdvancedRTSGameLayerPositionFinder new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::AdvancedRTSGameLayerPositionFinder::staticGet_instance]
+    }
+}
 
-1;
 

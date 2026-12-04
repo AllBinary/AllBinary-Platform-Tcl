@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy
 
+if {[info object isa class ::DestroyableBaseBehavior]} {
+    oo::define ::DestroyableBaseBehavior superclass ::JObject
+} else {
 oo::class create ::DestroyableBaseBehavior {
     superclass ::JObject
+}
 }
 
 oo::define ::DestroyableBaseBehavior {

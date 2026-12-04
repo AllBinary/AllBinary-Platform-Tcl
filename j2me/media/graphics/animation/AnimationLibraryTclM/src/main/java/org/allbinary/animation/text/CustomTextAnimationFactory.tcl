@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.text
 
+if {[info object isa class ::CustomTextAnimationFactory]} {
+    oo::define ::CustomTextAnimationFactory superclass ::JObject
+} else {
 oo::class create ::CustomTextAnimationFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::CustomTextAnimationFactory {

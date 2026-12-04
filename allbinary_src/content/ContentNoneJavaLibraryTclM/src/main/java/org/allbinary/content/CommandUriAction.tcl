@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.content
 
+if {[info object isa class ::CommandUriAction]} {
+    oo::define ::CommandUriAction superclass ::JObject
+} else {
 oo::class create ::CommandUriAction {
     superclass ::JObject
+}
 }
 
 oo::define ::CommandUriAction {

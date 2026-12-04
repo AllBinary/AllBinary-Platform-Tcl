@@ -11,31 +11,50 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.drop
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseDropCellPositionGenerator}
 
-package org::allbinary::media::graphics::geography::map::drop::NullDropCellPositionGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::drop::BaseDropCellPositionGenerator';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::drop::NullDropCellPositionGenerator'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::NullDropCellPositionGenerator]} {
+    oo::define ::NullDropCellPositionGenerator superclass ::BaseDropCellPositionGenerator
+} else {
+oo::class create ::NullDropCellPositionGenerator {
+    superclass ::BaseDropCellPositionGenerator
+}
 }
 
+oo::define ::NullDropCellPositionGenerator {
+    method initFields_NullDropCellPositionGenerator {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::drop::NullDropCellPositionGenerator::instance;
+    constructor {} {
+        next
+        my initFields_NullDropCellPositionGenerator
+    }
+    
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::media::graphics::geography::map::drop::BaseDropCellPositionGenerator ();
+namespace eval ::NullDropCellPositionGenerator {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::NullDropCellPositionGenerator new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::NullDropCellPositionGenerator::staticGet_instance]
+    }
+}
 
-1;
 

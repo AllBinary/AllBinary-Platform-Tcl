@@ -11,52 +11,46 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.drop
 
-package org::allbinary::media::graphics::geography::map::drop::BaseDropCellPositionGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geography::map::drop::DropCellPositionGeneratorInterface';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::BaseDropCellPositionGenerator]} {
+    oo::define ::BaseDropCellPositionGenerator superclass ::JObject
+} else {
+oo::class create ::BaseDropCellPositionGenerator {
+    superclass ::JObject
+}
 }
 
+oo::define ::BaseDropCellPositionGenerator {
+    method initFields_BaseDropCellPositionGenerator {} {
+        return
+    }
 
-sub getName {
-    my ($self) = @_;
-        return ref($self);
+    constructor {} {
+        next
+        my initFields_BaseDropCellPositionGenerator
+    }
+    
+
+    method getName {} {
+        return [jclassname [self]]
+    }
+    
+
+    method update {allBinaryGameLayerManager geographicMapInterface} {
+    }
+    
+
+    method isDropAllowedAt {geographicMapCellPosition} {
+        return true
+    }
+    
+
+    method processTick {allBinaryLayerManager} {
+    }
 }
 
-
-# throws Exception
-sub update {
-    my ($self, $allBinaryGameLayerManager, $geographicMapInterface) = @_;
+namespace eval ::BaseDropCellPositionGenerator {
 }
 
-
-# throws Exception
-sub isDropAllowedAt {
-    my ($self, $geographicMapCellPosition) = @_;
-        return 1;
-}
-
-
-# throws Exception
-sub processTick {
-    my ($self, $allBinaryLayerManager) = @_;
-}
-
-use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionGeneratorInterface ();
-
-1;
 

@@ -14,8 +14,12 @@
 # package org.allbinary.media.audio
 
 #BasicPlayerJavaLibrary
+if {[info object isa class ::BasicPlayer]} {
+    oo::define ::BasicPlayer superclass ::JObject
+} else {
 oo::class create ::BasicPlayer {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicPlayer {

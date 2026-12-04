@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math.permutations
 
+if {[info object isa class ::ComparableObject]} {
+    oo::define ::ComparableObject superclass ::JObject
+} else {
 oo::class create ::ComparableObject {
     superclass ::JObject
+}
 }
 
 oo::define ::ComparableObject {

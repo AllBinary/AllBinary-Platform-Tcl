@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
 
+if {[info object isa class ::OrientationData]} {
+    oo::define ::OrientationData superclass ::JObject
+} else {
 oo::class create ::OrientationData {
     superclass ::JObject
+}
 }
 
 oo::define ::OrientationData {

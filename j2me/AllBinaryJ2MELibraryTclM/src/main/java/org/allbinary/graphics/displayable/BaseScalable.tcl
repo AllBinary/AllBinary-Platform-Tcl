@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable
 
+if {[info object isa class ::BaseScalable]} {
+    oo::define ::BaseScalable superclass ::JObject
+} else {
 oo::class create ::BaseScalable {
     superclass ::JObject
+}
 }
 
 oo::define ::BaseScalable {

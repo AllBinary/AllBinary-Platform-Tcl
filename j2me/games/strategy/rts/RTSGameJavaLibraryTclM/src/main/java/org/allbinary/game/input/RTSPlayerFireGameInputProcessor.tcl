@@ -11,34 +11,35 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RTSPlayerGameInputProcessor}
 
-package org::allbinary::game::input::RTSPlayerFireGameInputProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::RTSPlayerGameInputProcessor';
-
-
-
-sub new {
-    my ($class, $rtsPlayerGameInput) = @_;
-    my $self = $class->SUPER::new($rtsPlayerGameInput);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::RTSPlayerFireGameInputProcessor]} {
+    oo::define ::RTSPlayerFireGameInputProcessor superclass ::RTSPlayerGameInputProcessor
+} else {
+oo::class create ::RTSPlayerFireGameInputProcessor {
+    superclass ::RTSPlayerGameInputProcessor
+}
 }
 
+oo::define ::RTSPlayerFireGameInputProcessor {
+    method initFields_RTSPlayerFireGameInputProcessor {} {
+        return
+    }
+    
 
-# throws Exception
-sub processEvent {
-    my ($self, $allbinaryLayerManager, $gameKeyEvent) = @_;
-        $self->{rtsPlayerGameInput}->addForRemoval($gameKeyEvent);
+    constructor {rtsPlayerGameInput} {
+        next $rtsPlayerGameInput
+        my initFields_RTSPlayerFireGameInputProcessor
+    }
+    
+
+    method processEvent {allbinaryLayerManager gameKeyEvent} {
+        [my jget rtsPlayerGameInput] addForRemoval $gameKeyEvent
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::game::input::RTSPlayerGameInputProcessor ();
+namespace eval ::RTSPlayerFireGameInputProcessor {
+}
 
-1;
 

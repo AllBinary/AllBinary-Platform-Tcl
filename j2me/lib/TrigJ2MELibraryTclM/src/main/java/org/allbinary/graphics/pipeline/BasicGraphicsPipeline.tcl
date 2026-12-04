@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.pipeline
 
+if {[info object isa class ::BasicGraphicsPipeline]} {
+    oo::define ::BasicGraphicsPipeline superclass ::JObject
+} else {
 oo::class create ::BasicGraphicsPipeline {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicGraphicsPipeline {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.device
 
+if {[info object isa class ::NullGL10]} {
+    oo::define ::NullGL10 superclass ::JObject
+} else {
 oo::class create ::NullGL10 {
     superclass ::JObject
+}
 }
 
 oo::define ::NullGL10 {

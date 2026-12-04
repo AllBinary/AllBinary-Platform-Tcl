@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.time
 
+if {[info object isa class ::StupidTimer]} {
+    oo::define ::StupidTimer superclass ::JObject
+} else {
 oo::class create ::StupidTimer {
     superclass ::JObject
+}
 }
 
 oo::define ::StupidTimer {

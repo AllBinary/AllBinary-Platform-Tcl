@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
 
+if {[info object isa class ::ImageCacheable]} {
+    oo::define ::ImageCacheable superclass ::JObject
+} else {
 oo::class create ::ImageCacheable {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageCacheable {

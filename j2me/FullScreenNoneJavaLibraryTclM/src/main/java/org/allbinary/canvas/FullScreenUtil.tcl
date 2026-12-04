@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.canvas
 
+if {[info object isa class ::FullScreenUtil]} {
+    oo::define ::FullScreenUtil superclass ::JObject
+} else {
 oo::class create ::FullScreenUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::FullScreenUtil {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.platform.opengles
 
+if {[info object isa class ::PlatformTextureBaseFactory]} {
+    oo::define ::PlatformTextureBaseFactory superclass ::JObject
+} else {
 oo::class create ::PlatformTextureBaseFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::PlatformTextureBaseFactory {

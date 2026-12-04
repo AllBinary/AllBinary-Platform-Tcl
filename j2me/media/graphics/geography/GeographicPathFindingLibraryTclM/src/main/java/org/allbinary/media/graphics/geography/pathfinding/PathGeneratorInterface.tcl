@@ -11,25 +11,28 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-# Java interface
-package org::allbinary::media::graphics::geography::pathfinding::PathGeneratorInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub createList {
-    my ($self, $geographicMapInterface, $geographicMapCellHistory, $pathFindingInfo, $totalPaths) = @_;
-    die "abstract method createList";
+if {[info object isa class ::PathGeneratorInterface]} {
+    oo::define ::PathGeneratorInterface superclass ::JObject
+} else {
+oo::class create ::PathGeneratorInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::util::BasicArrayList ();
+oo::define ::PathGeneratorInterface {
+    method initFields_PathGeneratorInterface {} {
+        return
+    }
+    
 
-1;
+    method createList {geographicMapInterface geographicMapCellHistory pathFindingInfo totalPaths} {
+        error [jexception AbstractMethodError createList]
+    }
+}
+
+namespace eval ::PathGeneratorInterface {
+}
+
 

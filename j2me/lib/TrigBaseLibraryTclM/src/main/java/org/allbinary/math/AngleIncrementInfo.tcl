@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.math
 
+if {[info object isa class ::AngleIncrementInfo]} {
+    oo::define ::AngleIncrementInfo superclass ::JObject
+} else {
 oo::class create ::AngleIncrementInfo {
     superclass ::JObject
+}
 }
 
 oo::define ::AngleIncrementInfo {

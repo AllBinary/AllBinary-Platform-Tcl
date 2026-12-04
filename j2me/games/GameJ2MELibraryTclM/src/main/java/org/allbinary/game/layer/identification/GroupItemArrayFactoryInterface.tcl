@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.identification
 
+if {[info object isa class ::GroupItemArrayFactoryInterface]} {
+    oo::define ::GroupItemArrayFactoryInterface superclass ::JObject
+} else {
 oo::class create ::GroupItemArrayFactoryInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::GroupItemArrayFactoryInterface {

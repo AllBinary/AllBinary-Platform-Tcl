@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.device
 
+if {[info object isa class ::OpenGLESNullGraphicsFactory]} {
+    oo::define ::OpenGLESNullGraphicsFactory superclass ::JObject
+} else {
 oo::class create ::OpenGLESNullGraphicsFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLESNullGraphicsFactory {

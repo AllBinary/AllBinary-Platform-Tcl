@@ -11,73 +11,63 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasePathFinderGraphVisitor}
 
 #1.4.2
-package org::allbinary::game::media::graphics::geography::map::racetrack::PathFinderGraphHackVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::media::graphics::geography::map::racetrack::BasePathFinderGraphVisitor';
-
-
-
-sub new {
-    my ($class, $geographicMapInterface, $edgeMinimum, $minPathWeight, $maxPathWeight) = @_;
-    my $self = $class->SUPER::new($geographicMapInterface, $edgeMinimum, $minPathWeight, $maxPathWeight);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::PathFinderGraphHackVisitor]} {
+    oo::define ::PathFinderGraphHackVisitor superclass ::BasePathFinderGraphVisitor
+} else {
+oo::class create ::PathFinderGraphHackVisitor {
+    superclass ::BasePathFinderGraphVisitor
+}
 }
 
+oo::define ::PathFinderGraphHackVisitor {
+    method initFields_PathFinderGraphHackVisitor {} {
+        return
+    }
+    
 
-# throws Exception
-sub visit {
-    my ($self, $graph, $startPathFindingNodeList, $endPathFindingNodeList) = @_;
-        $self->fixStart($graph, $startPathFindingNodeList);
-        $self->fixEnd($graph, $endPathFindingNodeList);
-        $self->fixOverPassEdges($graph);
+    constructor {geographicMapInterface edgeMinimum minPathWeight maxPathWeight} {
+        next $geographicMapInterface $edgeMinimum $minPathWeight $maxPathWeight
+        my initFields_PathFinderGraphHackVisitor
+    }
+    
+
+    method visit {graph startPathFindingNodeList endPathFindingNodeList} {
+        my fixStart $graph $startPathFindingNodeList
+        my fixEnd $graph $endPathFindingNodeList
+        my fixOverPassEdges $graph
+    }
+    
+
+    method fixStart {graph startPathFindingNodeList} {
+    }
+    
+
+    method fixEnd {graph endPathFindingNodeList} {
+    }
+    
+
+    method fixOverPassEdges {graph} {
+    }
+    
+
+    method fixPath {startPathFindingNodeList endPathFindingNodeList pathList} {
+    }
+    
+
+    method removeOverPassEdges {pathList} {
+    }
+    
+
+    method isValid {graphPath} {
+        return false
+    }
 }
 
-
-# throws Exception
-sub fixStart {
-    my ($self, $graph, $startPathFindingNodeList) = @_;
+namespace eval ::PathFinderGraphHackVisitor {
 }
 
-
-# throws Exception
-sub fixEnd {
-    my ($self, $graph, $endPathFindingNodeList) = @_;
-}
-
-
-# throws Exception
-sub fixOverPassEdges {
-    my ($self, $graph) = @_;
-}
-
-
-# throws Exception
-sub fixPath {
-    my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $pathList) = @_;
-}
-
-
-# throws Exception
-sub removeOverPassEdges {
-    my ($self, $pathList) = @_;
-}
-
-
-sub isValid {
-    my ($self, $graphPath) = @_;
-        return 0;
-}
-
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::game::media::graphics::geography::map::racetrack::BasePathFinderGraphVisitor ();
-
-1;
 

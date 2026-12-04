@@ -11,189 +11,156 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::WaypointBehaviorBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::game::tick::TickableInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ownedWaypointList} = undef;
-    $self->{waypointOverridesAttacking} = 1;
-    $self->{waypoint} = $org::allbinary::game::layer::waypoint::WaypointBase::NULL_WAYPOINT_BASE;
-    $self->{steeringVisitorList} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::WaypointBehaviorBase]} {
+    oo::define ::WaypointBehaviorBase superclass ::JObject
+} else {
+oo::class create ::WaypointBehaviorBase {
+    superclass ::JObject
+}
 }
 
+oo::define ::WaypointBehaviorBase {
+    method initFields_WaypointBehaviorBase {} {
+        my jset ownedWaypointList {}
+        my jset waypointOverridesAttacking false
+        my jset waypoint {}
+        my jset steeringVisitorList {}
+        
+        my jset waypointOverridesAttacking true
+        my jset waypoint [::WaypointBase::staticGet_NULL_WAYPOINT_BASE]
+        my jset steeringVisitorList [::BasicArrayListD new]
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{ownedWaypointList} = 'org::allbinary::util::BasicArrayListS'->new(1);
-    return $self;
+    constructor {} {
+        next
+        my initFields_WaypointBehaviorBase
+        my jset ownedWaypointList [::BasicArrayListS new 1]
+    }
+    
+
+    method getName {} {
+        return [jclassname [self]]
+    }
+    
+
+    method isRunning {} {
+        return false
+    }
+    
+
+    method processTick {allBinaryLayerManager} {
+    }
+    
+
+    method getOwnedWaypointList {} {
+        return [my jget ownedWaypointList]
+    }
+    
+
+    method getWaypoint {} {
+        return [my jget waypoint]
+    }
+    
+
+    method setWaypoint {waypoint} {
+        my jset waypoint $waypoint
+    }
+    
+
+    method getSteeringVisitorList {} {
+        return [my jget steeringVisitorList]
+    }
+    
+
+    method getMovementLogicAsString {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isWaypointListEmptyOrOnlyTargets {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isInSensorRange {layerInterface targetDistance} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCurrentTargetLayerInterface {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCurrentTargetingStateString {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isTrackingWaypoint {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCurrentPathGeographicMapCellPosition {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCurrentGeographicMapCellHistory {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method isWaypointOverridesAttacking {} {
+        return [my jget waypointOverridesAttacking]
+    }
+    
+
+    method getNextUnvisitedPathGeographicMapCellPosition {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method needToMove {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setWaypointPathsList {waypointPathsList} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getWaypointPathsList {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setTarget {layerInterface} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setTargetWithDistance {layerInterface anotherTargetDistance} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method clearTarget {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method updatePathOnTargetMove {reason} {
+    }
 }
 
-
-sub getName {
-    my ($self) = @_;
-        return ref($self);
+namespace eval ::WaypointBehaviorBase {
 }
 
-
-sub isRunning {
-    my ($self) = @_;
-        return 0;
-}
-
-
-# throws Exception
-sub processTick {
-    my ($self, $allBinaryLayerManager) = @_;
-}
-
-
-sub getOwnedWaypointList {
-    my ($self) = @_;
-        return $self->{ownedWaypointList};
-}
-
-
-sub getWaypoint {
-    my ($self) = @_;
-        return $self->{waypoint};
-}
-
-
-sub setWaypoint {
-    my ($self, $waypoint) = @_;
-        $self->{waypoint} = $waypoint;
-}
-
-
-sub getSteeringVisitorList {
-    my ($self) = @_;
-        return $self->{steeringVisitorList};
-}
-
-
-sub getMovementLogicAsString {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isWaypointListEmptyOrOnlyTargets {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isInSensorRange {
-    my ($self, $layerInterface, $targetDistance) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getCurrentTargetLayerInterface {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getCurrentTargetingStateString {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isTrackingWaypoint {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getCurrentPathGeographicMapCellPosition {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getCurrentGeographicMapCellHistory {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub isWaypointOverridesAttacking {
-    my ($self) = @_;
-        return $self->{waypointOverridesAttacking};
-}
-
-
-sub getNextUnvisitedPathGeographicMapCellPosition {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub needToMove {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub setWaypointPathsList {
-    my ($self, $waypointPathsList) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getWaypointPathsList {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub setTarget {
-    my ($self, $layerInterface) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub setTargetWithDistance {
-    my ($self, $layerInterface, $anotherTargetDistance) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub clearTarget {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub updatePathOnTargetMove {
-    my ($self, $reason) = @_;
-}
-
-use java::lang::Object ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::game::layer::waypoint::WaypointBase ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::game::tick::TickableInterface ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayListS ();
-
-1;
 

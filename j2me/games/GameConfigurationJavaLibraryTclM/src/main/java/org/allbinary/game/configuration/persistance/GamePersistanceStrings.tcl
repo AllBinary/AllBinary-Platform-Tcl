@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.persistance
 
+if {[info object isa class ::GamePersistanceStrings]} {
+    oo::define ::GamePersistanceStrings superclass ::JObject
+} else {
 oo::class create ::GamePersistanceStrings {
     superclass ::JObject
+}
 }
 
 oo::define ::GamePersistanceStrings {

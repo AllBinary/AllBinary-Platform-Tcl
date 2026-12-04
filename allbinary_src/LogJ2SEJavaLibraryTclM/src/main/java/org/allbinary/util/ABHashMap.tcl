@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.util
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::HashMap}
 
+if {[info object isa class ::ABHashMap]} {
+    oo::define ::ABHashMap superclass ::HashMap
+} else {
 oo::class create ::ABHashMap {
     superclass ::HashMap
+}
 }
 
 oo::define ::ABHashMap {

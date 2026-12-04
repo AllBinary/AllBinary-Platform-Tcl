@@ -11,108 +11,97 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::WaypointPathRunnableBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::thread::RunnableInterface','org::allbinary::thread::PriorityRunnable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{layerDistanceUtil} = 'org::allbinary::math::LayerDistanceUtil'->getInstance();
-    $self->{pathFindingLayer} = $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER;
-    $self->{targetPathFindingLayer} = $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER;
-    $self->{priorityP} = 2147483647;
-    $self->{runningP} = 0;
+if {[info object isa class ::WaypointPathRunnableBase]} {
+    oo::define ::WaypointPathRunnableBase superclass ::JObject
+} else {
+oo::class create ::WaypointPathRunnableBase {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::WaypointPathRunnableBase {
+    method initFields_WaypointPathRunnableBase {} {
+        my jset layerDistanceUtil {}
+        my jset pathFindingLayer {}
+        my jset targetPathFindingLayer {}
+        my jset priorityP 0
+        my jset runningP false
+        my jset layerDistanceUtil [::LayerDistanceUtil::getInstance]
+        my jset pathFindingLayer [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]
+        my jset targetPathFindingLayer [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]
+        my jset priorityP [::Integer::staticGet_MAX_VALUE]
+        my jset runningP false
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_WaypointPathRunnableBase
+    }
+    
 
-sub isRunning {
-    my ($self) = @_;
-        return $self->{runningP};
-}
+    method isRunning {} {
+        return [my jget runningP]
+    }
+    
 
+    method setRunning {isRunning} {
+        my jset runningP $isRunning
+    }
+    
 
-sub setRunning {
-    my ($self, $isRunning) = @_;
-        $self->{runningP} = $isRunning;
-}
+    method setThread {thread} {
+    }
+    
 
+    method setTargetLayer {waypointLayer} {
+        my jset targetPathFindingLayer $waypointLayer
+        my setPriority
+    }
+    
 
-# throws Exception
-sub setThread {
-    my ($self, $thread) = @_;
-}
-
-
-sub setTargetLayer {
-    my ($self, $waypointLayer) = @_;
-        $self->{targetPathFindingLayer} = $waypointLayer;
-        $self->setPriority();
-}
-
-
-sub setPriority {
-    my ($self) = @_;
-        my $pathFindingLayer = $self->{pathFindingLayer};
-        my $targetLayer = $self->{targetPathFindingLayer};
-        if (defined($targetLayer)) {
-            my $distance = $self->{layerDistanceUtil}->getDistance($targetLayer, $pathFindingLayer);
-            my $distanceCategory = int($distance / 70);
-            $self->{priorityP} = $distanceCategory;
+    method setPriority {} {
+        set pathFindingLayer [my jget pathFindingLayer]
+        set targetLayer [my jget targetPathFindingLayer]
+        if {[expr {$targetLayer ne {}}]} {
+            set distance [[my jget layerDistanceUtil] getDistance $targetLayer $pathFindingLayer]
+            set distanceCategory [jdiv $distance 70]
+            my jset priorityP $distanceCategory
         }
+    }
+    
+
+    method getTargetLayer {} {
+        return [my jget targetPathFindingLayer]
+    }
+    
+
+    method setUnitLayer {unitLayer} {
+        my jset pathFindingLayer $unitLayer
+    }
+    
+
+    method getPriority {} {
+        return [my jget priorityP]
+    }
+    
+
+    method isDone {} {
+        return true
+    }
+    
+
+    method run {} {
+    }
+    
+
+    method reset {} {
+    }
 }
 
-
-sub getTargetLayer {
-    my ($self) = @_;
-        return $self->{targetPathFindingLayer};
+namespace eval ::WaypointPathRunnableBase {
 }
 
-
-sub setUnitLayer {
-    my ($self, $unitLayer) = @_;
-        $self->{pathFindingLayer} = $unitLayer;
-}
-
-
-sub getPriority {
-    my ($self) = @_;
-        return $self->{priorityP};
-}
-
-
-sub isDone {
-    my ($self) = @_;
-        return 1;
-}
-
-
-sub run {
-    my ($self) = @_;
-}
-
-
-sub reset {
-    my ($self) = @_;
-}
-
-use java::lang::Object ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::math::LayerDistanceUtil ();
-use org::allbinary::thread::PriorityRunnable ();
-use org::allbinary::thread::RunnableInterface ();
-use org::allbinary::game::layer::NullPathFindingLayer ();
-
-1;
 

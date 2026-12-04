@@ -14,8 +14,12 @@
 # package org.allbinary.logic
 
 #ActualPlatform
+if {[info object isa class ::NullUtil]} {
+    oo::define ::NullUtil superclass ::JObject
+} else {
 oo::class create ::NullUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::NullUtil {

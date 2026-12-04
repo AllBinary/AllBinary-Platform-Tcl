@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image
 
+if {[info object isa class ::GameFeatureImageCacheFactory]} {
+    oo::define ::GameFeatureImageCacheFactory superclass ::JObject
+} else {
 oo::class create ::GameFeatureImageCacheFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::GameFeatureImageCacheFactory {

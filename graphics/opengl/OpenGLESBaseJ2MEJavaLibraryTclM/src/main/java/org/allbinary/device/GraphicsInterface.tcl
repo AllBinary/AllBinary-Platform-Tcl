@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.device
 
+if {[info object isa class ::GraphicsInterface]} {
+    oo::define ::GraphicsInterface superclass ::JObject
+} else {
 oo::class create ::GraphicsInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::GraphicsInterface {

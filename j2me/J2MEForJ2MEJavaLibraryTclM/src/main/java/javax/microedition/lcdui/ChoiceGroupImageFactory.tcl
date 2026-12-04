@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package javax.microedition.lcdui
 
+if {[info object isa class ::ChoiceGroupImageFactory]} {
+    oo::define ::ChoiceGroupImageFactory superclass ::JObject
+} else {
 oo::class create ::ChoiceGroupImageFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ChoiceGroupImageFactory {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.business.advertisement
 
+if {[info object isa class ::BottomLimiter]} {
+    oo::define ::BottomLimiter superclass ::JObject
+} else {
 oo::class create ::BottomLimiter {
     superclass ::JObject
+}
 }
 
 oo::define ::BottomLimiter {

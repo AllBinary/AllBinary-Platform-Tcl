@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
 
+if {[info object isa class ::ProgressCanvasFactory]} {
+    oo::define ::ProgressCanvasFactory superclass ::JObject
+} else {
 oo::class create ::ProgressCanvasFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ProgressCanvasFactory {

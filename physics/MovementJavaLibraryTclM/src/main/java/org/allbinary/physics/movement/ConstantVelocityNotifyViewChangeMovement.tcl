@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.physics.movement
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Movement}
 
+if {[info object isa class ::ConstantVelocityNotifyViewChangeMovement]} {
+    oo::define ::ConstantVelocityNotifyViewChangeMovement superclass ::Movement
+} else {
 oo::class create ::ConstantVelocityNotifyViewChangeMovement {
     superclass ::Movement
+}
 }
 
 oo::define ::ConstantVelocityNotifyViewChangeMovement {

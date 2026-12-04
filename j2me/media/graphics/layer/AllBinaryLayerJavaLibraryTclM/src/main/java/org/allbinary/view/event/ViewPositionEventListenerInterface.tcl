@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.view.event
 
+if {[info object isa class ::ViewPositionEventListenerInterface]} {
+    oo::define ::ViewPositionEventListenerInterface superclass ::JObject
+} else {
 oo::class create ::ViewPositionEventListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ViewPositionEventListenerInterface {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
+if {[info object isa class ::RotationAnimationInterface]} {
+    oo::define ::RotationAnimationInterface superclass ::JObject
+} else {
 oo::class create ::RotationAnimationInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::RotationAnimationInterface {

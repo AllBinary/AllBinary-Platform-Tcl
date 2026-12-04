@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
+if {[info object isa class ::ImageArrayRotationAnimationInfo]} {
+    oo::define ::ImageArrayRotationAnimationInfo superclass ::JObject
+} else {
 oo::class create ::ImageArrayRotationAnimationInfo {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageArrayRotationAnimationInfo {

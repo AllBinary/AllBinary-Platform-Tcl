@@ -11,98 +11,92 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-package org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{pathFindingNodeCostInfoData} = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData'->getInstance();
-    $self->{costFromStartP} = undef;
-    $self->{costToEndP} = undef;
-    $self->{totalCostP} = 0;
+if {[info object isa class ::PathFindingNodeCostInfo]} {
+    oo::define ::PathFindingNodeCostInfo superclass ::JObject
+} else {
+oo::class create ::PathFindingNodeCostInfo {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathFindingNodeCostInfo {
+    method initFields_PathFindingNodeCostInfo {} {
+        my jset pathFindingNodeCostInfoData {}
+        my jset costFromStartP 0
+        my jset costToEndP 0
+        my jset totalCostP 0
+        my jset pathFindingNodeCostInfoData [::PathFindingNodeCostInfoData::getInstance]
+        
+        
+        my jset totalCostP 0
+        return
+    }
+    
 
-sub new {
-    my ($class, $costFromStart, $costToGoal) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{costFromStartP} = $costFromStart;
-        $self->{costToEndP} = $costToGoal;
-        $self->setCalculatedTotalCost();
-    return $self;
-}
+    constructor {costFromStart costToGoal} {
+        next
+        my initFields_PathFindingNodeCostInfo
+        my jset costFromStartP $costFromStart
+        my jset costToEndP $costToGoal
+        my setCalculatedTotalCost
+    }
+    
 
+    method setCostToEnd {costToEnd} {
+        my jset costToEndP $costToEnd
+    }
+    
 
-sub setCostToEnd {
-    my ($self, $costToEnd) = @_;
-        $self->{costToEndP} = $costToEnd;
-}
+    method setTotalCost {totalCost} {
+        my jset totalCostP $totalCost
+    }
+    
 
-
-sub setTotalCost {
-    my ($self, $totalCost) = @_;
-        $self->{totalCostP} = $totalCost;
-}
-
-
-# throws Exception
-sub setCalculatedTotalCost {
-    my ($self) = @_;
-        $self->{totalCostP} = $self->{costFromStartP} + $self->{costToEndP};
-        if ($self->{totalCostP} > $self->{pathFindingNodeCostInfoData}->{MAX_NODE_COST}) {
-            die ("Max Cost Exceeded");
+    method setCalculatedTotalCost {} {
+        my jset totalCostP [jlong [expr {[my jget costFromStartP] + [my jget costToEndP]}]]
+        if {[expr {[my jget totalCostP] > [[my jget pathFindingNodeCostInfoData] jget MAX_NODE_COST]}]} {
+            error [jexception Exception "Max Cost Exceeded"]
         }
-}
+    }
+    
 
+    method setCostFromStart {cost} {
+        my jset costFromStartP $cost
+    }
+    
 
-sub setCostFromStart {
-    my ($self, $cost) = @_;
-        $self->{costFromStartP} = $cost;
-}
+    method addCostFromStart {cost} {
+        my jset costFromStartP [jlong [expr {[my jget costFromStartP] + $cost}]]
+    }
+    
 
-
-sub addCostFromStart {
-    my ($self, $cost) = @_;
-        $self->{costFromStartP} += $cost;
-}
-
-
-sub compareTo {
-    my ($self, $pathFindingNodeCostInfo) = @_;
-        if ($self->{totalCostP} < $pathFindingNodeCostInfo->{totalCostP}) {
-            return -1;
-        } elsif ($self->{totalCostP} > $pathFindingNodeCostInfo->{totalCostP}) {
-            return 1;
+    method compareTo {pathFindingNodeCostInfo} {
+        if {[expr {[my jget totalCostP] < [$pathFindingNodeCostInfo jget totalCostP]}]} {
+            return [expr {-1}]
+        } elseif {[expr {[my jget totalCostP] > [$pathFindingNodeCostInfo jget totalCostP]}]} {
+            return 1
         }
-        return 0;
+        return 0
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jclassname [self]]
+        $stringBuffer append [[::CommonLabels::getInstance] jget COLON_SEP]
+        $stringBuffer append "CostFromStart: "
+        $stringBuffer appendlong [my jget costFromStartP]
+        $stringBuffer append " CostToEnd: "
+        $stringBuffer appendlong [my jget costToEndP]
+        $stringBuffer append " TotalCost: "
+        $stringBuffer appendlong [my jget totalCostP]
+        return [$stringBuffer toString]
+    }
 }
 
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(ref($self));
-        $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP});
-        $stringBuffer->append("CostFromStart: ");
-        $stringBuffer->appendlong($self->{costFromStartP});
-        $stringBuffer->append(" CostToEnd: ");
-        $stringBuffer->appendlong($self->{costToEndP});
-        $stringBuffer->append(" TotalCost: ");
-        $stringBuffer->appendlong($self->{totalCostP});
-        return $stringBuffer->toString();
+namespace eval ::PathFindingNodeCostInfo {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoData ();
-
-1;
 

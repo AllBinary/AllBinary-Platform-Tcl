@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.notification
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameNotificationHud}
 
+if {[info object isa class ::NoGameGameNotificationHud]} {
+    oo::define ::NoGameGameNotificationHud superclass ::GameNotificationHud
+} else {
 oo::class create ::NoGameGameNotificationHud {
     superclass ::GameNotificationHud
+}
 }
 
 oo::define ::NoGameGameNotificationHud {

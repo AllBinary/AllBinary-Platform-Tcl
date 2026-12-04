@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
+if {[info object isa class ::PlatformFormInputMappingFactory]} {
+    oo::define ::PlatformFormInputMappingFactory superclass ::JObject
+} else {
 oo::class create ::PlatformFormInputMappingFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::PlatformFormInputMappingFactory {

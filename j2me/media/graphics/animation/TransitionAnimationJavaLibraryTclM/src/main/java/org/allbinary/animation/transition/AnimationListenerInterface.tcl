@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.transition
 
+if {[info object isa class ::AnimationListenerInterface]} {
+    oo::define ::AnimationListenerInterface superclass ::JObject
+} else {
 oo::class create ::AnimationListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::AnimationListenerInterface {

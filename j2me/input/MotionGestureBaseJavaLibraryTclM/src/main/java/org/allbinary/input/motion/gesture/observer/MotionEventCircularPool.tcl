@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
 
+if {[info object isa class ::MotionEventCircularPool]} {
+    oo::define ::MotionEventCircularPool superclass ::JObject
+} else {
 oo::class create ::MotionEventCircularPool {
     superclass ::JObject
+}
 }
 
 oo::define ::MotionEventCircularPool {

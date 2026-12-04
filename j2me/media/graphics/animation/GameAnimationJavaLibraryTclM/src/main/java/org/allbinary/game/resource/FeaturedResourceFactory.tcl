@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
 
+if {[info object isa class ::FeaturedResourceFactory]} {
+    oo::define ::FeaturedResourceFactory superclass ::JObject
+} else {
 oo::class create ::FeaturedResourceFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::FeaturedResourceFactory {

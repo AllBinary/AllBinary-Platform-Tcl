@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.drop
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicLayerProcessor}
 
+if {[info object isa class ::DropLayerProcessor]} {
+    oo::define ::DropLayerProcessor superclass ::BasicLayerProcessor
+} else {
 oo::class create ::DropLayerProcessor {
     superclass ::BasicLayerProcessor
+}
 }
 
 oo::define ::DropLayerProcessor {

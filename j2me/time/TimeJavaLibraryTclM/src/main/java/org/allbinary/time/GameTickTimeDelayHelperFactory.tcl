@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.time
 
+if {[info object isa class ::GameTickTimeDelayHelperFactory]} {
+    oo::define ::GameTickTimeDelayHelperFactory superclass ::JObject
+} else {
 oo::class create ::GameTickTimeDelayHelperFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::GameTickTimeDelayHelperFactory {

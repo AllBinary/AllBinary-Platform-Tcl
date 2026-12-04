@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation.compound
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RotationAnimation}
 
+if {[info object isa class ::AutoCompoundRotationAnimation]} {
+    oo::define ::AutoCompoundRotationAnimation superclass ::RotationAnimation
+} else {
 oo::class create ::AutoCompoundRotationAnimation {
     superclass ::RotationAnimation
+}
 }
 
 oo::define ::AutoCompoundRotationAnimation {

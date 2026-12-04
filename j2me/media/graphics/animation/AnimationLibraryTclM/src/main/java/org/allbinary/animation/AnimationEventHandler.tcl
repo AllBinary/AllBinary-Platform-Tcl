@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
+if {[info object isa class ::AnimationEventHandler]} {
+    oo::define ::AnimationEventHandler superclass ::BasicEventHandler
+} else {
 oo::class create ::AnimationEventHandler {
     superclass ::BasicEventHandler
+}
 }
 
 oo::define ::AnimationEventHandler {

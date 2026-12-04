@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.hud.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
+if {[info object isa class ::GameNotificationEventHandler]} {
+    oo::define ::GameNotificationEventHandler superclass ::BasicEventHandler
+} else {
 oo::class create ::GameNotificationEventHandler {
     superclass ::BasicEventHandler
+}
 }
 
 oo::define ::GameNotificationEventHandler {

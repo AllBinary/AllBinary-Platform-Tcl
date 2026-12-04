@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.level
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicHud}
 
+if {[info object isa class ::LevelHudWidget]} {
+    oo::define ::LevelHudWidget superclass ::BasicHud
+} else {
 oo::class create ::LevelHudWidget {
     superclass ::BasicHud
+}
 }
 
 oo::define ::LevelHudWidget {

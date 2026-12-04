@@ -11,61 +11,58 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InitUpdatePaintable}
 
-package org::allbinary::game::displayable::canvas::PreGameSelectorPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::paint::InitUpdatePaintable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{title} = undef;
-    $self->{canvasDrawLineString} = undef;
-    $self->{preGameScrollSelectionForm} = undef;
+if {[info object isa class ::PreGameSelectorPaintable]} {
+    oo::define ::PreGameSelectorPaintable superclass ::InitUpdatePaintable
+} else {
+oo::class create ::PreGameSelectorPaintable {
+    superclass ::InitUpdatePaintable
+}
 }
 
+oo::define ::PreGameSelectorPaintable {
+    method initFields_PreGameSelectorPaintable {} {
+        my jset title {}
+        my jset canvasDrawLineString {}
+        my jset preGameScrollSelectionForm {}
+        
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $title, $preGameScrollSelectionForm) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{title} = $title;
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        $self->{canvasDrawLineString} = 'org::allbinary::graphics::draw::CanvasDrawLineString'->new($displayInfo->getLastHalfWidth(), 0);
-        $self->{preGameScrollSelectionForm} = $preGameScrollSelectionForm;
-    return $self;
+    constructor {title preGameScrollSelectionForm} {
+        next
+        my initFields_PreGameSelectorPaintable
+        my jset title $title
+        set displayInfo [::DisplayInfoSingleton::getInstance]
+        my jset canvasDrawLineString [::CanvasDrawLineString new [$displayInfo getLastHalfWidth] 0]
+        my jset preGameScrollSelectionForm $preGameScrollSelectionForm
+    }
+    
+
+    method update {} {
+        set displayInfo [::DisplayInfoSingleton::getInstance]
+        my jset canvasDrawLineString [::CanvasDrawLineString new [$displayInfo getLastHalfWidth] 0]
+    }
+    
+
+    method paint {graphics} {
+        $graphics setColor [[[::BasicColorFactory::getInstance] jget WHITE] intValue]
+        [my jget canvasDrawLineString] paint $graphics [my jget title] 0
+        [my getPreGameSelectionForm] paint $graphics
+    }
+    
+
+    method getPreGameSelectionForm {} {
+        return [my jget preGameScrollSelectionForm]
+    }
 }
 
-
-sub update {
-    my ($self) = @_;
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        $self->{canvasDrawLineString} = 'org::allbinary::graphics::draw::CanvasDrawLineString'->new($displayInfo->getLastHalfWidth(), 0);
+namespace eval ::PreGameSelectorPaintable {
 }
 
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $graphics->setColor(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE}));
-        $self->{canvasDrawLineString}->paint($graphics, $self->{title}, 0);
-        $self->getPreGameSelectionForm()->paint($graphics);
-}
-
-
-sub getPreGameSelectionForm {
-    my ($self) = @_;
-        return $self->{preGameScrollSelectionForm};
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::draw::CanvasDrawLineString ();
-use org::allbinary::graphics::paint::InitUpdatePaintable ();
-
-1;
 

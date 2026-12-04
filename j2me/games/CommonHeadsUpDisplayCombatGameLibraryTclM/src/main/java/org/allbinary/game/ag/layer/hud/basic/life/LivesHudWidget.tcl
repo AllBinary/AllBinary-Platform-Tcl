@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.life
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicHud}
 
+if {[info object isa class ::LivesHudWidget]} {
+    oo::define ::LivesHudWidget superclass ::BasicHud
+} else {
 oo::class create ::LivesHudWidget {
     superclass ::BasicHud
+}
 }
 
 oo::define ::LivesHudWidget {

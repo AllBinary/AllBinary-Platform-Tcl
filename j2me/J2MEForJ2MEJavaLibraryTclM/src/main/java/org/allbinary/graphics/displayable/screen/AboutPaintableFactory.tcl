@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
 
+if {[info object isa class ::AboutPaintableFactory]} {
+    oo::define ::AboutPaintableFactory superclass ::JObject
+} else {
 oo::class create ::AboutPaintableFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::AboutPaintableFactory {

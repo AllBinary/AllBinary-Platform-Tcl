@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.feature
 
+if {[info object isa class ::MultiPlayerGameFeatureFactory]} {
+    oo::define ::MultiPlayerGameFeatureFactory superclass ::JObject
+} else {
 oo::class create ::MultiPlayerGameFeatureFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::MultiPlayerGameFeatureFactory {

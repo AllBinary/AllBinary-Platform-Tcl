@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.mapping
 
+if {[info object isa class ::MotionInputMappingEventListener]} {
+    oo::define ::MotionInputMappingEventListener superclass ::JObject
+} else {
 oo::class create ::MotionInputMappingEventListener {
     superclass ::JObject
+}
 }
 
 oo::define ::MotionInputMappingEventListener {

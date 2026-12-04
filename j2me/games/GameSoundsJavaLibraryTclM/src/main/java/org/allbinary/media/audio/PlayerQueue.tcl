@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
+if {[info object isa class ::PlayerQueue]} {
+    oo::define ::PlayerQueue superclass ::JObject
+} else {
 oo::class create ::PlayerQueue {
     superclass ::JObject
+}
 }
 
 oo::define ::PlayerQueue {

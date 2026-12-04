@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.time
 
+if {[info object isa class ::HudTimer]} {
+    oo::define ::HudTimer superclass ::JObject
+} else {
 oo::class create ::HudTimer {
     superclass ::JObject
+}
 }
 
 oo::define ::HudTimer {

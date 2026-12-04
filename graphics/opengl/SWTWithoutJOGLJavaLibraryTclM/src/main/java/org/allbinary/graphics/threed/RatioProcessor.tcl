@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.threed
 
+if {[info object isa class ::RatioProcessor]} {
+    oo::define ::RatioProcessor superclass ::JObject
+} else {
 oo::class create ::RatioProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::RatioProcessor {

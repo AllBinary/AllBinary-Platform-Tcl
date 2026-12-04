@@ -11,65 +11,57 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
-package org::allbinary::media::graphics::geography::map::event::GeographicMapCellPositionEvent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{geographicMapCellPosition} = 'org::allbinary::graphics::CellPositionFactory'->getInstance()->{NONE};
+if {[info object isa class ::GeographicMapCellPositionEvent]} {
+    oo::define ::GeographicMapCellPositionEvent superclass ::AllBinaryEventObject
+} else {
+oo::class create ::GeographicMapCellPositionEvent {
+    superclass ::AllBinaryEventObject
+}
 }
 
+oo::define ::GeographicMapCellPositionEvent {
+    method initFields_GeographicMapCellPositionEvent {} {
+        my jset geographicMapCellPosition {}
+        my jset geographicMapCellPosition [[::CellPositionFactory::getInstance] jget NONE]
+        return
+    }
+    
 
-sub new {
-    my ($class, $anyType, $geographicMapCellPosition) = @_;
-    my $self = $class->SUPER::new($anyType);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{geographicMapCellPosition} = $geographicMapCellPosition;
-    return $self;
+    constructor {anyType geographicMapCellPosition} {
+        next $anyType
+        my initFields_GeographicMapCellPositionEvent
+        my jset geographicMapCellPosition $geographicMapCellPosition
+    }
+    
+
+    method init {anyType} {
+        my setSource $anyType
+    }
+    
+
+    method setGeographicMapCellPosition {geographicMapCellPosition} {
+        my jset geographicMapCellPosition $geographicMapCellPosition
+    }
+    
+
+    method getGeographicMapCellPosition {} {
+        return [my jget geographicMapCellPosition]
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "CellPositionEvent: "
+        $stringBuffer append "\nGeographicMapCellPosition: "
+        $stringBuffer append [[::StringUtil::getInstance] toString1 [my getGeographicMapCellPosition]]
+        return [$stringBuffer toString]
+    }
 }
 
-
-sub init {
-    my ($self, $anyType) = @_;
-        $self->setSource($anyType);
+namespace eval ::GeographicMapCellPositionEvent {
 }
 
-
-sub setGeographicMapCellPosition {
-    my ($self, $geographicMapCellPosition) = @_;
-        $self->{geographicMapCellPosition} = $geographicMapCellPosition;
-}
-
-
-sub getGeographicMapCellPosition {
-    my ($self) = @_;
-        return $self->{geographicMapCellPosition};
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("CellPositionEvent: ");
-        $stringBuffer->append("\nGeographicMapCellPosition: ");
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($self->getGeographicMapCellPosition()));
-        return $stringBuffer->toString();
-}
-
-use java::lang::Object ();
-use org::allbinary::graphics::CellPosition ();
-use org::allbinary::graphics::CellPositionFactory ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-
-1;
 

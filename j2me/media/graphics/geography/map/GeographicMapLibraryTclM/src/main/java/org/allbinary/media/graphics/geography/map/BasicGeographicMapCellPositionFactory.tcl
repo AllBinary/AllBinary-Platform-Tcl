@@ -11,122 +11,114 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-package org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{geographicMapCellPositionArray} = undef;
-    $self->{geographicMapInterface} = undef;
-    $self->{geographicMapCellPositionFactoryInterface} = undef;
-    $self->{columns} = undef;
-    $self->{rows} = undef;
-    $self->{tiledLayer} = undef;
+if {[info object isa class ::BasicGeographicMapCellPositionFactory]} {
+    oo::define ::BasicGeographicMapCellPositionFactory superclass ::JObject
+} else {
+oo::class create ::BasicGeographicMapCellPositionFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicGeographicMapCellPositionFactory {
+    method initFields_BasicGeographicMapCellPositionFactory {} {
+        my jset logUtil {}
+        my jset geographicMapCellPositionArray {}
+        my jset geographicMapInterface {}
+        my jset geographicMapCellPositionFactoryInterface {}
+        my jset columns 0
+        my jset rows 0
+        my jset tiledLayer {}
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $geographicMapInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{geographicMapInterface} = $geographicMapInterface;
-        $self->{geographicMapCellPositionFactoryInterface} = $self->{geographicMapInterface}->getGeographicMapCellPositionFactoryInterface();
-        $self->{tiledLayer} = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
-        $self->{columns} = $self->{tiledLayer}->getColumns();
-        $self->{rows} = $self->{tiledLayer}->getRows();
-        $self->{geographicMapCellPositionArray} = [map { [(undef) x ($self->{columns})] } 1 .. ($self->{rows})];
-        $self->init();
-    return $self;
-}
+    constructor {geographicMapInterface} {
+        next
+        my initFields_BasicGeographicMapCellPositionFactory
+        my jset geographicMapInterface $geographicMapInterface
+        my jset geographicMapCellPositionFactoryInterface [[my jget geographicMapInterface] getGeographicMapCellPositionFactoryInterface]
+        my jset tiledLayer [[my jget geographicMapInterface] getAllBinaryTiledLayer]
+        my jset columns [[my jget tiledLayer] getColumns]
+        my jset rows [[my jget tiledLayer] getRows]
+        my jset geographicMapCellPositionArray [jarrayof [my jget rows] {jarray [my jget columns] {}}]
+        my init
+    }
+    
 
-
-# throws Exception
-sub init {
-    my ($self) = @_;
-        my $tiledLayer = $self->{tiledLayer};
-        my $columns = $self->getColumns();
-        my $rows = $self->getRows();
-        my $width = $tiledLayer->getCellWidth();
-        my $height = $tiledLayer->getCellHeight();
-        for (my $column = 0; $column < $columns; $column++) {
-            for (my $row = 0; $row < $rows; $row++) {
-                $self->createInstance($column, $row, $width, $height);
+    method init {} {
+        set tiledLayer [my jget tiledLayer]
+        set columns [my getColumns]
+        set rows [my getRows]
+        set width [$tiledLayer getCellWidth]
+        set height [$tiledLayer getCellHeight]
+        for {set column 0} {[expr {$column < $columns}]} {jpostincr column 1} {
+            for {set row 0} {[expr {$row < $rows}]} {jpostincr row 1} {
+                my createInstance $column $row $width $height
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub visit {
-    my ($self, $geographicMapCelPositionFactoryInitVisitorInterface) = @_;
-        my $tiledLayer = $self->{tiledLayer};
-        my $columns = $self->getColumns();
-        my $rows = $self->getRows();
+    method visit {geographicMapCelPositionFactoryInitVisitorInterface} {
+        set tiledLayer [my jget tiledLayer]
+        set columns [my getColumns]
+        set rows [my getRows]
         try {
-            my $cellPosition = undef;
-            for (my $column = 0; $column < $columns; $column++) {
-                for (my $row = 0; $row < $rows; $row++) {
-                    $cellPosition = $self->getAt($column, $row);
-                    $geographicMapCelPositionFactoryInitVisitorInterface->visit($tiledLayer, $cellPosition);
+            set cellPosition {}
+            for {set column 0} {[expr {$column < $columns}]} {jpostincr column 1} {
+                for {set row 0} {[expr {$row < $rows}]} {jpostincr row 1} {
+                    set cellPosition [my getAt $column $row]
+                    $geographicMapCelPositionFactoryInitVisitorInterface visit $tiledLayer $cellPosition
                 }
             }
-        } catch ($e) {
-            my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-            $self->{logUtil}->put('org::allbinary::logic::string::StringMaker'->new()->append($commonSeps->{BRACKET_OPEN})->appendint($rows)->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint($columns)->append($commonSeps->{BRACKET_CLOSE})->toString(), $self, "visit", $e);
-            die $e;
+        } on error {e} {
+            set commonSeps [::CommonSeps::getInstance]
+            [my jget logUtil] put [[[[[[[[::StringMaker new] append [$commonSeps jget BRACKET_OPEN]] appendint $rows] append [$commonSeps jget BRACKET_CLOSE]] append [$commonSeps jget BRACKET_OPEN]] appendint $columns] append [$commonSeps jget BRACKET_CLOSE]] toString] [self] "visit" $e
+            error $e
         }
-}
+    }
+    
 
+    method getAt {i_column i_row} {
+        return [[[my jget geographicMapCellPositionArray] get $i_row] get $i_column]
+    }
+    
 
-# throws Exception
-sub getAt {
-    my ($self, $i_column, $i_row) = @_;
-        return $self->{geographicMapCellPositionArray}->[$i_row]->[$i_column];
-}
+    method getInstance {anotherMapGeographicMapCellPosition} {
+        return [my getAt [$anotherMapGeographicMapCellPosition getColumn] [$anotherMapGeographicMapCellPosition getRow]]
+    }
+    
 
-
-# throws Exception
-sub getInstance {
-    my ($self, $anotherMapGeographicMapCellPosition) = @_;
-        return $self->getAt($anotherMapGeographicMapCellPosition->getColumn(), $anotherMapGeographicMapCellPosition->getRow());
-}
-
-
-# throws Exception
-sub createInstance {
-    my ($self, $i_column, $i_row, $width, $height) = @_;
-        my $cellPositionCanBeNull = $self->{geographicMapCellPositionArray}->[$i_row]->[$i_column];
-        if (!defined($cellPositionCanBeNull)) {
-            $cellPositionCanBeNull = $self->{geographicMapCellPositionFactoryInterface}->getInstance($self->{geographicMapInterface}, $i_column, $i_row, $self->{columns}, $self->{rows}, $width, $height);
-            $self->{geographicMapCellPositionArray}->[$i_row]->[$i_column] = $cellPositionCanBeNull;
+    method createInstance {i_column i_row width height} {
+        set cellPositionCanBeNull [[[my jget geographicMapCellPositionArray] get $i_row] get $i_column]
+        if {[expr {$cellPositionCanBeNull eq {}}]} {
+            set cellPositionCanBeNull [[my jget geographicMapCellPositionFactoryInterface] getInstance [my jget geographicMapInterface] $i_column $i_row [my jget columns] [my jget rows] $width $height]
+            [[my jget geographicMapCellPositionArray] get $i_row] set $i_column $cellPositionCanBeNull
         }
-        return $cellPositionCanBeNull;
+        return $cellPositionCanBeNull
+    }
+    
+
+    method getColumns {} {
+        return [my jget columns]
+    }
+    
+
+    method getRows {} {
+        return [my jget rows]
+    }
 }
 
-
-sub getColumns {
-    my ($self) = @_;
-        return $self->{columns};
+namespace eval ::BasicGeographicMapCellPositionFactory {
 }
 
-
-sub getRows {
-    my ($self) = @_;
-        return $self->{rows};
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::string::CommonSeps ();
-
-1;
 

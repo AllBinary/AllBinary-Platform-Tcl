@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::NullGameCanvasRunnable]} {
+    oo::define ::NullGameCanvasRunnable superclass ::JObject
+} else {
 oo::class create ::NullGameCanvasRunnable {
     superclass ::JObject
+}
 }
 
 oo::define ::NullGameCanvasRunnable {

@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graph
 
+if {[info object isa class ::E]} {
+    oo::define ::E superclass ::JObject
+} else {
 oo::class create ::E {
     superclass ::JObject
+}
 }
 
 oo::define ::E {

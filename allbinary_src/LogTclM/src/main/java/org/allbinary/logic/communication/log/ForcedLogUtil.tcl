@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.communication.log
 
+if {[info object isa class ::ForcedLogUtil]} {
+    oo::define ::ForcedLogUtil superclass ::JObject
+} else {
 oo::class create ::ForcedLogUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ForcedLogUtil {

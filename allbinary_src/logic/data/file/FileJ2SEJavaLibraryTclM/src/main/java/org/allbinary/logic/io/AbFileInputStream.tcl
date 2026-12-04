@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::FileInputStream}
 
+if {[info object isa class ::AbFileInputStream]} {
+    oo::define ::AbFileInputStream superclass ::FileInputStream
+} else {
 oo::class create ::AbFileInputStream {
     superclass ::FileInputStream
+}
 }
 
 oo::define ::AbFileInputStream {

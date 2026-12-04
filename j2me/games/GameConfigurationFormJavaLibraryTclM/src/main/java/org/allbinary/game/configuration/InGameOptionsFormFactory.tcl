@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
 
+if {[info object isa class ::InGameOptionsFormFactory]} {
+    oo::define ::InGameOptionsFormFactory superclass ::JObject
+} else {
 oo::class create ::InGameOptionsFormFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::InGameOptionsFormFactory {

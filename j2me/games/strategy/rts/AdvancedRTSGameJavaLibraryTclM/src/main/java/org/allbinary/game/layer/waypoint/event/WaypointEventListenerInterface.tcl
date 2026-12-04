@@ -10,25 +10,28 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint.event
 
-# Java interface
-package org::allbinary::game::layer::waypoint::event::WaypointEventListenerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterface';
-
-
-
-# throws Exception
-sub onWaypointEvent {
-    my ($self, $event) = @_;
-    die "abstract method onWaypointEvent";
+if {[info object isa class ::WaypointEventListenerInterface]} {
+    oo::define ::WaypointEventListenerInterface superclass ::JObject
+} else {
+oo::class create ::WaypointEventListenerInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::game::layer::RTSLayerEvent ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
+oo::define ::WaypointEventListenerInterface {
+    method initFields_WaypointEventListenerInterface {} {
+        return
+    }
+    
 
-1;
+    method onWaypointEvent {event} {
+        error [jexception AbstractMethodError onWaypointEvent]
+    }
+}
+
+namespace eval ::WaypointEventListenerInterface {
+}
+
 

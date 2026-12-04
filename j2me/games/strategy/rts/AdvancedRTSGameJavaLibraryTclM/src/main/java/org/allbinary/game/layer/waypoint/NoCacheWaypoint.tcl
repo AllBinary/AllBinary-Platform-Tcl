@@ -11,169 +11,132 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WaypointBase}
 
-package org::allbinary::game::layer::waypoint::NoCacheWaypoint;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::waypoint::WaypointBase','org::allbinary::game::layer::building::event::BuildingEventListenerInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ownerLayer} = undef;
+if {[info object isa class ::NoCacheWaypoint]} {
+    oo::define ::NoCacheWaypoint superclass ::WaypointBase
+} else {
+oo::class create ::NoCacheWaypoint {
+    superclass ::WaypointBase
+}
 }
 
+oo::define ::NoCacheWaypoint {
+    method initFields_NoCacheWaypoint {} {
+        my jset ownerLayer {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $ownerLayer, $sound) = @_;
-    my $self = $class->SUPER::new($sound);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{ownerLayer} = $ownerLayer;
-    return $self;
-}
+    constructor {ownerLayer sound} {
+        next $sound
+        my initFields_NoCacheWaypoint
+        my jset ownerLayer $ownerLayer
+    }
+    
 
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        next $allBinaryGameLayerManager
+    }
+    
 
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-        $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
-}
+    method releaseCachedPaths {} {
+    }
+    
 
+    method getPathsListFromCacheOnly {geographicMapCellPosition} {
+        return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
+    }
+    
 
-sub releaseCachedPaths {
-    my ($self) = @_;
-}
+    method getPathsListRunnable {geographicMapCellPosition} {
+        return [my createPaths $geographicMapCellPosition]
+    }
+    
 
-
-# throws Exception
-sub getPathsListFromCacheOnly {
-    my ($self, $geographicMapCellPosition) = @_;
-        return 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
-}
-
-
-# throws Exception
-sub getPathsListRunnable {
-    my ($self, $geographicMapCellPosition) = @_;
-        return $self->createPaths($geographicMapCellPosition);
-}
-
-
-# throws Exception
-sub getEndGeographicMapCellPosition {
-    my ($self, $startGeographicMapCellPosition) = @_;
-        my $endList = $self->{ownerLayer}->getEndGeographicMapCellPositionList();
-        my $endGeographicMapCellPosition = 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getRandom($endList);
-        if ($startGeographicMapCellPosition == $endGeographicMapCellPosition) {
-            for (my $index = $endList->size() - 1; $index >= 0; $index--) {
-                $endGeographicMapCellPosition = $endList->get($index);
-                if ($startGeographicMapCellPosition != $endGeographicMapCellPosition) {
-                    last;
+    method getEndGeographicMapCellPosition {startGeographicMapCellPosition} {
+        set endList [[my jget ownerLayer] getEndGeographicMapCellPositionList]
+        set endGeographicMapCellPosition [[::BasicArrayListUtil::getInstance] getRandom $endList]
+        if {[expr {$startGeographicMapCellPosition eq $endGeographicMapCellPosition}]} {
+            for {set index [jint [expr {[$endList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+                set endGeographicMapCellPosition [$endList get $index]
+                if {[expr {$startGeographicMapCellPosition ne $endGeographicMapCellPosition}]} {
+                    break
                 }
             }
         }
-        return $endGeographicMapCellPosition;
-}
+        return $endGeographicMapCellPosition
+    }
+    
 
-
-# throws Exception
-sub createPaths {
-    my ($self, $startGeographicMapCellPosition) = @_;
-        my $endGeographicMapCellPosition = $self->getEndGeographicMapCellPosition($startGeographicMapCellPosition);
-        if (!defined($endGeographicMapCellPosition)) {
-            return 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+    method createPaths {startGeographicMapCellPosition} {
+        set endGeographicMapCellPosition [my getEndGeographicMapCellPosition $startGeographicMapCellPosition]
+        if {[expr {$endGeographicMapCellPosition eq {}}]} {
+            return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
-        if ($startGeographicMapCellPosition == $endGeographicMapCellPosition) {
-            if ($self->{ownerLayer}->shouldHandleStartSameAsEnd()) {
-                return 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+        if {[expr {$startGeographicMapCellPosition eq $endGeographicMapCellPosition}]} {
+            if {[[my jget ownerLayer] shouldHandleStartSameAsEnd]} {
+                return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
             } else {
-                die ("Start should not be End: " . $endGeographicMapCellPosition);
+                error [jexception Exception [string cat "Start should not be End: " [jstr $endGeographicMapCellPosition]]]
             }
         }
-        my $geographicMapCompositeInterface = $self->{allBinaryGameLayerManagerP};
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        my $raceTrackGeographicMap = $geographicMapInterface;
-        my $raceTrackGeographicMapCellTypeFactory = $raceTrackGeographicMap->getGeographicMapCellTypeFactory();
-        my $customMapGenerator = $raceTrackGeographicMap->getCustomMapGenerator();
-        $customMapGenerator->copyMapIntoCustomMap();
-        my $customMapArray = $customMapGenerator->getCustomMapArray();
-        $customMapArray->[$startGeographicMapCellPosition->getRow()]->[$startGeographicMapCellPosition->getColumn()] = $raceTrackGeographicMapCellTypeFactory->getStartType();
-        $customMapArray->[$endGeographicMapCellPosition->getRow()]->[$endGeographicMapCellPosition->getColumn()] = $raceTrackGeographicMapCellTypeFactory->getEndType();
-        my $pathFindingInfo = 'org::allbinary::game::media::graphics::geography::map::racetrack::PathFindingInfoFactory'->getInstance()->getInstancePathFindingInfo($raceTrackGeographicMap, $customMapArray);
-        my $list = 'org::allbinary::media::graphics::geography::pathfinding::PathGenerator'->getInstance()->getInstanceNoCache($geographicMapInterface, $pathFindingInfo, 2);
-        if ($list->size() < 1) {
-            die ("Path may have been cleared by clearing caching");
+        set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        set raceTrackGeographicMap $geographicMapInterface
+        set raceTrackGeographicMapCellTypeFactory [$raceTrackGeographicMap getGeographicMapCellTypeFactory]
+        set customMapGenerator [$raceTrackGeographicMap getCustomMapGenerator]
+        $customMapGenerator copyMapIntoCustomMap
+        set customMapArray [$customMapGenerator getCustomMapArray]
+        [$customMapArray get [$startGeographicMapCellPosition getRow]] set [$startGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getStartType]
+        [$customMapArray get [$endGeographicMapCellPosition getRow]] set [$endGeographicMapCellPosition getColumn] [$raceTrackGeographicMapCellTypeFactory getEndType]
+        set pathFindingInfo [[::PathFindingInfoFactory::getInstance] getInstancePathFindingInfo $raceTrackGeographicMap $customMapArray]
+        set list [[::PathGenerator::getInstance] getInstanceNoCache $geographicMapInterface $pathFindingInfo 2]
+        if {[expr {[$list size] < 1}]} {
+            error [jexception Exception "Path may have been cleared by clearing caching"]
         }
-        return $list;
-}
+        return $list
+    }
+    
 
+    method onEvent {eventObject} {
+        ::ForcedLogUtil::log [[::EventStrings::getInstance] jget PERFORMANCE_MESSAGE] [self]
+    }
+    
 
-sub onEvent {
-    my ($self, $eventObject) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
-}
+    method onBuildingEvent {event} {
+    }
+    
 
+    method reset {} {
+        [my getConnectedWaypointList] clear
+    }
+    
 
-# throws Exception
-sub onBuildingEvent {
-    my ($self, $event) = @_;
-}
-
-
-sub reset {
-    my ($self) = @_;
-        $self->getConnectedWaypointList()->clear();
-}
-
-
-# throws Exception
-sub visit {
-    my ($self, $unitLayer) = @_;
-        if ($unitLayer->getGroupInterface()->[0] != $self->{ownerLayer}->getGroupInterface()->[0]) {
-            return;
+    method visit {unitLayer} {
+        if {[expr {[[$unitLayer getGroupInterface] get 0] != [[[my jget ownerLayer] getGroupInterface] get 0]}]} {
+            return
         }
-        my $size = $self->getConnectedWaypointList()->size();
-        if ($size > 0) {
-            my $unitWaypointBehavior = $unitLayer->getWaypointBehavior();
-            while ($self->getConnectedWaypointList()->size() > 0) {
-                my $rtsLayer = $self->getConnectedWaypointList()->get(0);
-                if ($rtsLayer->isDestroyed()) {
-                    $self->getConnectedWaypointList()->remove($rtsLayer);
+        set size [[my getConnectedWaypointList] size]
+        if {[expr {$size > 0}]} {
+            set unitWaypointBehavior [$unitLayer getWaypointBehavior]
+            while {[expr {[[my getConnectedWaypointList] size] > 0}]} {
+                set rtsLayer [[my getConnectedWaypointList] get 0]
+                if {[$rtsLayer isDestroyed]} {
+                    [my getConnectedWaypointList] remove $rtsLayer
                 } else {
-                    $unitLayer->handleCost($self->{ownerLayer});
-                    $unitWaypointBehavior->insertWaypoint(0, $rtsLayer);
-                    last;
+                    $unitLayer handleCost [my jget ownerLayer]
+                    $unitWaypointBehavior insertWaypoint 0 $rtsLayer
+                    break
                 }
             }
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::RTSLayerEvent ();
-use org::allbinary::game::layer::building::event::BuildingEventListenerInterface ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::game::layer::unit::UnitWaypointBehavior ();
-use org::allbinary::game::media::graphics::geography::map::racetrack::PathFindingInfoFactory ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::media::audio::Sound ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::media::graphics::geography::map::racetrack::CustomMapGenerator ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMap ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::media::graphics::geography::pathfinding::PathGenerator ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::game::layer::waypoint::WaypointBase ();
+namespace eval ::NoCacheWaypoint {
+}
 
-1;
 

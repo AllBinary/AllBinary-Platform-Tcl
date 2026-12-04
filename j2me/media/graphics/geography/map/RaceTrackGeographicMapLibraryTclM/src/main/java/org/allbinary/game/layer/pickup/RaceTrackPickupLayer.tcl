@@ -11,60 +11,64 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.pickup
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PickupLayer}
 
-package org::allbinary::game::layer::pickup::RaceTrackPickupLayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::pickup::PickupLayer';
-
-our $NAME = "RaceTrackPickupLayer";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{viewPositionEventHandler} = 'org::allbinary::view::event::ViewPositionEventHandler'->getInstance();
+if {[info object isa class ::RaceTrackPickupLayer]} {
+    oo::define ::RaceTrackPickupLayer superclass ::PickupLayer
+} else {
+oo::class create ::RaceTrackPickupLayer {
+    superclass ::PickupLayer
+}
 }
 
+oo::define ::RaceTrackPickupLayer {
+    method initFields_RaceTrackPickupLayer {} {
+        my jset viewPositionEventHandler {}
+        my jset viewPositionEventHandler [::ViewPositionEventHandler::getInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new($NAME, $org::allbinary::game::multiplayer::layer::RemoteInfo::REMOTE_INFO, 0, $org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY, 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0), 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}, 0, 0), 'org::allbinary::game::view::TileLayerPositionIntoViewPosition'->new());
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
+    constructor {} {
+        next [::RaceTrackPickupLayer::staticGet_NAME] [::RemoteInfo::staticGet_REMOTE_INFO] 0 [::CountedPickedUpLayerInterfaceFactory::staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY] [[::NullAnimationFactory::getFactoryInstance] getInstance 0] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] 0 0] [::TileLayerPositionIntoViewPosition new]
+        my initFields_RaceTrackPickupLayer
+    }
+    
 
+    method setTiledLayer {tiledLayer} {
+        set viewPosition [my getViewPosition]
+        $viewPosition setTiledLayer $tiledLayer
+        [my jget viewPositionEventHandler] addListener [self]
+    }
+    
 
-sub setTiledLayer {
-    my ($self, $tiledLayer) = @_;
-        my $viewPosition = $self->getViewPosition();
-        $viewPosition->setTiledLayer($tiledLayer);
-        $self->{viewPositionEventHandler}->addListener($self);
-}
-
-
-sub setDestroyed {
-    my ($self, $destroyed) = @_;
-        $self->SUPER::setDestroyed($destroyed);
-        if ($self->isDestroyed()) {
-            $self->{viewPositionEventHandler}->removeListener($self);
+    method setDestroyed {destroyed} {
+        next $destroyed
+        if {[my isDestroyed]} {
+            [my jget viewPositionEventHandler] removeListener [self]
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::game::identification::BasicGroupFactory ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::view::ViewPosition ();
-use org::allbinary::view::event::ViewPositionEventHandler ();
-use org::allbinary::game::layer::pickup::PickupLayer ();
-use org::allbinary::game::layer::pickup::CountedPickedUpLayerInterfaceFactory ();
+namespace eval ::RaceTrackPickupLayer {
+    variable NAMEValue {}
+    variable NAMESet 0
+    proc staticGet_NAME {} {
+        variable NAMEValue
+        variable NAMESet
+        if {!$NAMESet} {
+            set NAMESet 1
+            set NAMEValue "RaceTrackPickupLayer"
+        }
+        return $NAMEValue
+    }
+    proc staticSet_NAME {value} {
+        variable NAMEValue
+        variable NAMESet
+        set NAMESet 1
+        set NAMEValue $value
+    }
+}
 
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.terrain
 
+if {[info object isa class ::BasicTerrainInfo]} {
+    oo::define ::BasicTerrainInfo superclass ::JObject
+} else {
 oo::class create ::BasicTerrainInfo {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicTerrainInfo {

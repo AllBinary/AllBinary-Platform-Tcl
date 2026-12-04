@@ -11,111 +11,119 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.rts.technology
 
-package org::allbinary::game::rts::technology::UnitTechnologySingletonFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::rts::technology::UnitTechnologySingletonFactory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{damage} = 0;
-    $self->{health} = 0;
-    $self->{reload} = 0;
-    $self->{repair} = 0;
-    $self->{speed} = 0;
+if {[info object isa class ::UnitTechnologySingletonFactory]} {
+    oo::define ::UnitTechnologySingletonFactory superclass ::JObject
+} else {
+oo::class create ::UnitTechnologySingletonFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::UnitTechnologySingletonFactory {
+    method initFields_UnitTechnologySingletonFactory {} {
+        my jset damage 0
+        my jset health 0
+        my jset reload 0
+        my jset repair 0
+        my jset speed 0
+        my jset damage 0
+        my jset health 0
+        my jset reload 0
+        my jset repair 0
+        my jset speed 0
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::rts::technology::UnitTechnologySingletonFactory::instance;
+    constructor {} {
+        next
+        my initFields_UnitTechnologySingletonFactory
+    }
+    
+
+    method init {} {
+        my setDamage 0
+        my setHealth 0
+        my setReload 0
+        my setRepair 0
+        my setSpeed 0
+    }
+    
+
+    method getDamage {} {
+        return [my jget damage]
+    }
+    
+
+    method setDamage {damage} {
+        my jset damage $damage
+    }
+    
+
+    method getHealth {} {
+        return [my jget health]
+    }
+    
+
+    method setHealth {health} {
+        my jset health $health
+    }
+    
+
+    method getReload {} {
+        return [my jget reload]
+    }
+    
+
+    method setReload {reload} {
+        my jset reload $reload
+    }
+    
+
+    method getRepair {} {
+        return [my jget repair]
+    }
+    
+
+    method setRepair {repair} {
+        my jset repair $repair
+    }
+    
+
+    method getSpeed {} {
+        return [my jget speed]
+    }
+    
+
+    method setSpeed {speed} {
+        my jset speed $speed
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::UnitTechnologySingletonFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::UnitTechnologySingletonFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::UnitTechnologySingletonFactory::staticGet_instance]
+    }
 }
 
-
-sub init {
-    my ($self) = @_;
-        $self->setDamage(0);
-        $self->setHealth(0);
-        $self->setReload(0);
-        $self->setRepair(0);
-        $self->setSpeed(0);
-}
-
-
-sub getDamage {
-    my ($self) = @_;
-        return $self->{damage};
-}
-
-
-sub setDamage {
-    my ($self, $damage) = @_;
-        $self->{damage} = $damage;
-}
-
-
-sub getHealth {
-    my ($self) = @_;
-        return $self->{health};
-}
-
-
-sub setHealth {
-    my ($self, $health) = @_;
-        $self->{health} = $health;
-}
-
-
-sub getReload {
-    my ($self) = @_;
-        return $self->{reload};
-}
-
-
-sub setReload {
-    my ($self, $reload) = @_;
-        $self->{reload} = $reload;
-}
-
-
-sub getRepair {
-    my ($self) = @_;
-        return $self->{repair};
-}
-
-
-sub setRepair {
-    my ($self, $repair) = @_;
-        $self->{repair} = $repair;
-}
-
-
-sub getSpeed {
-    my ($self) = @_;
-        return $self->{speed};
-}
-
-
-sub setSpeed {
-    my ($self, $speed) = @_;
-        $self->{speed} = $speed;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

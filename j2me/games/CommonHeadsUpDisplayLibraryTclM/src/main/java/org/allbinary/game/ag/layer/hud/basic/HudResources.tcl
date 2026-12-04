@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic
 
+if {[info object isa class ::HudResources]} {
+    oo::define ::HudResources superclass ::JObject
+} else {
 oo::class create ::HudResources {
     superclass ::JObject
+}
 }
 
 oo::define ::HudResources {

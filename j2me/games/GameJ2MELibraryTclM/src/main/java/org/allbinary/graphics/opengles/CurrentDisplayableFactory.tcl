@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
+if {[info object isa class ::CurrentDisplayableFactory]} {
+    oo::define ::CurrentDisplayableFactory superclass ::JObject
+} else {
 oo::class create ::CurrentDisplayableFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::CurrentDisplayableFactory {

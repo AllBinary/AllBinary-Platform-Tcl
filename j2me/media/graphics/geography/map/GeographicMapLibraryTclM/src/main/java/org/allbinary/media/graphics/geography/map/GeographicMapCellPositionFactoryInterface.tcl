@@ -11,22 +11,28 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getInstance {
-    my ($self, $geographicMapInterface, $i_column, $i_row, $columns, $rows, $width, $height) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::GeographicMapCellPositionFactoryInterface]} {
+    oo::define ::GeographicMapCellPositionFactoryInterface superclass ::JObject
+} else {
+oo::class create ::GeographicMapCellPositionFactoryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeographicMapCellPositionFactoryInterface {
+    method initFields_GeographicMapCellPositionFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getInstance {geographicMapInterface i_column i_row columns rows width height} {
+        error [jexception AbstractMethodError getInstance]
+    }
+}
+
+namespace eval ::GeographicMapCellPositionFactoryInterface {
+}
+
 

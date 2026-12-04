@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
 
+if {[info object isa class ::ShaderComposite]} {
+    oo::define ::ShaderComposite superclass ::JObject
+} else {
 oo::class create ::ShaderComposite {
     superclass ::JObject
+}
 }
 
 oo::define ::ShaderComposite {

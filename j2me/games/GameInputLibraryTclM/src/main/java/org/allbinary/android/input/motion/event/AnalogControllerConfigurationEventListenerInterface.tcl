@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion.event
 
+if {[info object isa class ::AnalogControllerConfigurationEventListenerInterface]} {
+    oo::define ::AnalogControllerConfigurationEventListenerInterface superclass ::JObject
+} else {
 oo::class create ::AnalogControllerConfigurationEventListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::AnalogControllerConfigurationEventListenerInterface {

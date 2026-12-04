@@ -11,83 +11,93 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.geographic.map
 
-package org::allbinary::game::layer::geographic::map::LayerPartialCellPositionsUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::geographic::map::LayerPartialCellPositionsUtil'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::LayerPartialCellPositionsUtil]} {
+    oo::define ::LayerPartialCellPositionsUtil superclass ::JObject
+} else {
+oo::class create ::LayerPartialCellPositionsUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::LayerPartialCellPositionsUtil {
+    method initFields_LayerPartialCellPositionsUtil {} {
+        return
+    }
 
-# throws Exception
-sub getAll {
-    my ($self, $geographicMapInterface, $layerInterface, $reusableList) = @_;
-        $reusableList->clear();
-        my $topLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP(), $layerInterface->getYP());
-        my $topRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth(), $layerInterface->getYP());
-        my $bottomLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP(), $layerInterface->getYP() + $layerInterface->getHeight());
-        my $bottomRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth(), $layerInterface->getYP() + $layerInterface->getHeight());
-        if ($topLeftGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            $reusableList->add($topLeftGeographicMapCellPosition);
+    constructor {} {
+        next
+        my initFields_LayerPartialCellPositionsUtil
+    }
+    
+
+    method getAll {geographicMapInterface layerInterface reusableList} {
+        $reusableList clear
+        set topLeftGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [$layerInterface getXP] [$layerInterface getYP]]
+        set topRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[$layerInterface getXP] + [$layerInterface getWidth]}] [$layerInterface getYP]]
+        set bottomLeftGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [$layerInterface getXP] [expr {[$layerInterface getYP] + [$layerInterface getHeight]}]]
+        set bottomRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[$layerInterface getXP] + [$layerInterface getWidth]}] [expr {[$layerInterface getYP] + [$layerInterface getHeight]}]]
+        if {[expr {$topLeftGeographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            $reusableList add $topLeftGeographicMapCellPosition
         }
-        if ($topRightGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && $topLeftGeographicMapCellPosition != $topRightGeographicMapCellPosition) {
-            $reusableList->add($topRightGeographicMapCellPosition);
+        if {[expr {[expr {$topRightGeographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}] && [expr {$topLeftGeographicMapCellPosition ne $topRightGeographicMapCellPosition}]}]} {
+            $reusableList add $topRightGeographicMapCellPosition
         }
-        if ($bottomLeftGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !$reusableList->contains($bottomLeftGeographicMapCellPosition)) {
-            $reusableList->add($bottomLeftGeographicMapCellPosition);
+        if {[expr {[expr {$bottomLeftGeographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}] && [expr {![$reusableList contains $bottomLeftGeographicMapCellPosition]}]}]} {
+            $reusableList add $bottomLeftGeographicMapCellPosition
         }
-        if ($bottomRightGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !$reusableList->contains($bottomRightGeographicMapCellPosition)) {
-            $reusableList->add($bottomRightGeographicMapCellPosition);
+        if {[expr {[expr {$bottomRightGeographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}] && [expr {![$reusableList contains $bottomRightGeographicMapCellPosition]}]}]} {
+            $reusableList add $bottomRightGeographicMapCellPosition
         }
-        return $reusableList;
+        return $reusableList
+    }
+    
+
+    method getAllDXY {geographicMapInterface layerInterface dx dy reusableList} {
+        $reusableList clear
+        set topLeftGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[$layerInterface getXP] + $dx}] [expr {[$layerInterface getYP] + $dy}]]
+        set topRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[expr {[$layerInterface getXP] + [$layerInterface getWidth]}] + $dx}] [expr {[$layerInterface getYP] + $dy}]]
+        set bottomLeftGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[$layerInterface getXP] + $dx}] [expr {[expr {[$layerInterface getYP] + [$layerInterface getHeight]}] + $dy}]]
+        set bottomRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[expr {[$layerInterface getXP] + [$layerInterface getWidth]}] + $dx}] [expr {[expr {[$layerInterface getYP] + [$layerInterface getHeight]}] + $dy}]]
+        if {[expr {$topLeftGeographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            $reusableList add $topLeftGeographicMapCellPosition
+        }
+        if {[expr {[expr {$topRightGeographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}] && [expr {$topLeftGeographicMapCellPosition ne $topRightGeographicMapCellPosition}]}]} {
+            $reusableList add $topRightGeographicMapCellPosition
+        }
+        if {[expr {[expr {$bottomLeftGeographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}] && [expr {![$reusableList contains $bottomLeftGeographicMapCellPosition]}]}]} {
+            $reusableList add $bottomLeftGeographicMapCellPosition
+        }
+        if {[expr {[expr {$bottomRightGeographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}] && [expr {![$reusableList contains $bottomRightGeographicMapCellPosition]}]}]} {
+            $reusableList add $bottomRightGeographicMapCellPosition
+        }
+        return $reusableList
+    }
+    
 }
 
-
-# throws Exception
-sub getAllDXY {
-    my ($self, $geographicMapInterface, $layerInterface, $dx, $dy, $reusableList) = @_;
-        $reusableList->clear();
-        my $topLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $dx, $layerInterface->getYP() + $dy);
-        my $topRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth() + $dx, $layerInterface->getYP() + $dy);
-        my $bottomLeftGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $dx, $layerInterface->getYP() + $layerInterface->getHeight() + $dy);
-        my $bottomRightGeographicMapCellPosition = $geographicMapInterface->getCellPositionAtXYNoThrow($layerInterface->getXP() + $layerInterface->getWidth() + $dx, $layerInterface->getYP() + $layerInterface->getHeight() + $dy);
-        if ($topLeftGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            $reusableList->add($topLeftGeographicMapCellPosition);
+namespace eval ::LayerPartialCellPositionsUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::LayerPartialCellPositionsUtil new]
         }
-        if ($topRightGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && $topLeftGeographicMapCellPosition != $topRightGeographicMapCellPosition) {
-            $reusableList->add($topRightGeographicMapCellPosition);
-        }
-        if ($bottomLeftGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !$reusableList->contains($bottomLeftGeographicMapCellPosition)) {
-            $reusableList->add($bottomLeftGeographicMapCellPosition);
-        }
-        if ($bottomRightGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !$reusableList->contains($bottomRightGeographicMapCellPosition)) {
-            $reusableList->add($bottomRightGeographicMapCellPosition);
-        }
-        return $reusableList;
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::LayerPartialCellPositionsUtil::staticGet_instance]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::geographic::map::LayerPartialCellPositionsUtil::instance;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
 
+if {[info object isa class ::FullScreenPaintableFactory]} {
+    oo::define ::FullScreenPaintableFactory superclass ::JObject
+} else {
 oo::class create ::FullScreenPaintableFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::FullScreenPaintableFactory {

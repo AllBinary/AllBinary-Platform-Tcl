@@ -11,23 +11,45 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
-package org::allbinary::game::input::form::PlayersSingletonFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $total = 0;
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PlayersSingletonFactory]} {
+    oo::define ::PlayersSingletonFactory superclass ::JObject
+} else {
+oo::class create ::PlayersSingletonFactory {
+    superclass ::JObject
+}
 }
 
-use java::lang::Object ();
+oo::define ::PlayersSingletonFactory {
+    method initFields_PlayersSingletonFactory {} {
+        return
+    }
 
-1;
+    constructor {} {
+        next
+        my initFields_PlayersSingletonFactory
+    }
+}
+
+namespace eval ::PlayersSingletonFactory {
+    variable totalValue {}
+    variable totalSet 0
+    proc staticGet_total {} {
+        variable totalValue
+        variable totalSet
+        if {!$totalSet} {
+            set totalSet 1
+            set totalValue 0
+        }
+        return $totalValue
+    }
+    proc staticSet_total {value} {
+        variable totalValue
+        variable totalSet
+        set totalSet 1
+        set totalValue $value
+    }
+}
+
 

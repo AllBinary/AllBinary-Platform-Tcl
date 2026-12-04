@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.touch.action
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameKeyCompleteMotionGestureInputEvent}
 
+if {[info object isa class ::DiagonalUpRightTouchInputToGameKeyEventAction]} {
+    oo::define ::DiagonalUpRightTouchInputToGameKeyEventAction superclass ::GameKeyCompleteMotionGestureInputEvent
+} else {
 oo::class create ::DiagonalUpRightTouchInputToGameKeyEventAction {
     superclass ::GameKeyCompleteMotionGestureInputEvent
+}
 }
 
 oo::define ::DiagonalUpRightTouchInputToGameKeyEventAction {

@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
 
+if {[info object isa class ::ABStringComponent]} {
+    oo::define ::ABStringComponent superclass ::JObject
+} else {
 oo::class create ::ABStringComponent {
     superclass ::JObject
+}
 }
 
 oo::define ::ABStringComponent {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.string.tokens
 
+if {[info object isa class ::Tokenizer]} {
+    oo::define ::Tokenizer superclass ::JObject
+} else {
 oo::class create ::Tokenizer {
     superclass ::JObject
+}
 }
 
 oo::define ::Tokenizer {

@@ -11,140 +11,128 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack.drop
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RaceTrackDropCellPositionGenerator}
 
-package org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropCellPositionGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackDropCellPositionGenerator';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropCellPositionGenerator'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{layerCoveringCellPositionsUtil} = 'org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil'->getInstance();
-    $self->{groupCommonFactory} = 'org::allbinary::game::identification::GroupCommonFactory'->getInstance();
-    $self->{surroundingCellPositions} = [(undef) x (4)];
-    $self->{hashtable} = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-    $self->{geographicMapDirectionUtil} = 'org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil'->getInstance();
+if {[info object isa class ::RaceTrackAdjacentDropCellPositionGenerator]} {
+    oo::define ::RaceTrackAdjacentDropCellPositionGenerator superclass ::RaceTrackDropCellPositionGenerator
+} else {
+oo::class create ::RaceTrackAdjacentDropCellPositionGenerator {
+    superclass ::RaceTrackDropCellPositionGenerator
+}
 }
 
+oo::define ::RaceTrackAdjacentDropCellPositionGenerator {
+    method initFields_RaceTrackAdjacentDropCellPositionGenerator {} {
+        my jset layerCoveringCellPositionsUtil {}
+        my jset groupCommonFactory {}
+        my jset surroundingCellPositions {}
+        my jset hashtable {}
+        my jset geographicMapDirectionUtil {}
+        my jset layerCoveringCellPositionsUtil [::LayerCoveringCellPositionsUtil::getInstance]
+        my jset groupCommonFactory [::GroupCommonFactory::getInstance]
+        my jset surroundingCellPositions [jarray 4 {}]
+        my jset hashtable [[::StdUtil::getInstance] createHashtable]
+        my jset geographicMapDirectionUtil [::GeographicMapDirectionUtil::getInstance]
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropCellPositionGenerator::SINGLETON;
-}
+    constructor {} {
+        next
+        my initFields_RaceTrackAdjacentDropCellPositionGenerator
+    }
+    
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub getFirstNonRoadAdjacentCellPosition {
-    my ($self, $column, $row) = @_;
-        my $nonRoadGeographicMapCellPosition = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-        my $geographicMapCellPositionFactory = $self->{raceTrackGeographicMap}->getGeographicMapCellPositionFactory();
-        $self->{surroundingCellPositions}->[0] = $geographicMapCellPositionFactory->getAt($column, $row - 1);
-        $self->{surroundingCellPositions}->[1] = $geographicMapCellPositionFactory->getAt($column, $row + 1);
-        $self->{surroundingCellPositions}->[2] = $geographicMapCellPositionFactory->getAt($column - 1, $row);
-        $self->{surroundingCellPositions}->[3] = $geographicMapCellPositionFactory->getAt($column + 1, $row);
-        my $baseRaceTrackGeographicMap = $self->{raceTrackGeographicMap};
-        my $raceTrackGeographicMapCellTypeFactory = $baseRaceTrackGeographicMap->getGeographicMapCellTypeFactory();
-        my $geographicMapCellPosition = undef;
-        my $raceTrackGeographicMapCellType = undef;
-        for (my $index = scalar(@{$self->{surroundingCellPositions}}); --$index >= 0; ) {
-            $geographicMapCellPosition = $self->{surroundingCellPositions}->[$index];
-            $raceTrackGeographicMapCellType = $self->{raceTrackGeographicMap}->getCellTypeAt($geographicMapCellPosition);
-            if (!$raceTrackGeographicMapCellTypeFactory->isPath($raceTrackGeographicMapCellType)) {
-                $nonRoadGeographicMapCellPosition = $geographicMapCellPosition;
-                last;
+    method getFirstNonRoadAdjacentCellPosition {column row} {
+        set nonRoadGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        set geographicMapCellPositionFactory [[my jget raceTrackGeographicMap] getGeographicMapCellPositionFactory]
+        [my jget surroundingCellPositions] set 0 [$geographicMapCellPositionFactory getAt $column [jint [expr {$row - 1}]]]
+        [my jget surroundingCellPositions] set 1 [$geographicMapCellPositionFactory getAt $column [jint [expr {$row + 1}]]]
+        [my jget surroundingCellPositions] set 2 [$geographicMapCellPositionFactory getAt [jint [expr {$column - 1}]] $row]
+        [my jget surroundingCellPositions] set 3 [$geographicMapCellPositionFactory getAt [jint [expr {$column + 1}]] $row]
+        set baseRaceTrackGeographicMap [my jget raceTrackGeographicMap]
+        set raceTrackGeographicMapCellTypeFactory [$baseRaceTrackGeographicMap getGeographicMapCellTypeFactory]
+        set geographicMapCellPosition {}
+        set raceTrackGeographicMapCellType {}
+        for {set index [[my jget surroundingCellPositions] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set geographicMapCellPosition [[my jget surroundingCellPositions] get $index]
+            set raceTrackGeographicMapCellType [[my jget raceTrackGeographicMap] getCellTypeAt $geographicMapCellPosition]
+            if {[expr {![$raceTrackGeographicMapCellTypeFactory isPath $raceTrackGeographicMapCellType]}]} {
+                set nonRoadGeographicMapCellPosition $geographicMapCellPosition
+                break
             }
         }
-        return $nonRoadGeographicMapCellPosition;
-}
+        return $nonRoadGeographicMapCellPosition
+    }
+    
 
+    method update {allBinaryGameLayerManager geographicMapInterface} {
+        [my jget hashtable] put [::AllBinaryGameLayerManager::staticGet_ID] $allBinaryGameLayerManager
+        next $allBinaryGameLayerManager $geographicMapInterface
+    }
+    
 
-# throws Exception
-sub update {
-    my ($self, $allBinaryGameLayerManager, $geographicMapInterface) = @_;
-        $self->{hashtable}->put($org::allbinary::game::layer::AllBinaryGameLayerManager::ID, $allBinaryGameLayerManager);
-        $self->SUPER::update($allBinaryGameLayerManager, $geographicMapInterface);
-}
-
-
-# throws Exception
-sub drop {
-    my ($self, $allBinaryLayerManager, $index) = @_;
-        my $geographicMapCellPosition = $self->{list}->get($index);
-        my $randomGeographicMapCellPosition = $self->getFirstNonRoadAdjacentCellPosition($geographicMapCellPosition->getColumn(), $geographicMapCellPosition->getRow());
-        if (!defined($randomGeographicMapCellPosition)) {
-            return;
+    method drop {allBinaryLayerManager index} {
+        set geographicMapCellPosition [[my jget list] get $index]
+        set randomGeographicMapCellPosition [my getFirstNonRoadAdjacentCellPosition [$geographicMapCellPosition getColumn] [$geographicMapCellPosition getRow]]
+        if {[expr {$randomGeographicMapCellPosition eq {}}]} {
+            return
         }
-        my $dropCellPositionHistory = 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance();
-        if (!$dropCellPositionHistory->isCellPositionWithDrop($geographicMapCellPosition)) {
-            my $direction = $self->{geographicMapDirectionUtil}->getDirectionFromCellPositionToAdjacentCellPosition($randomGeographicMapCellPosition, $geographicMapCellPosition);
-            my $objectCanBeNull = $self->{hashtable}->get($self->{groupCommonFactory}->{ID});
-            if (defined($objectCanBeNull)) {
+        set dropCellPositionHistory [::DropCellPositionHistory::getInstance]
+        if {[expr {![$dropCellPositionHistory isCellPositionWithDrop $geographicMapCellPosition]}]} {
+            set direction [[my jget geographicMapDirectionUtil] getDirectionFromCellPositionToAdjacentCellPosition $randomGeographicMapCellPosition $geographicMapCellPosition]
+            set objectCanBeNull [[my jget hashtable] get [[my jget groupCommonFactory] jget ID]]
+            if {[expr {$objectCanBeNull ne {}}]} {
             } else {
-                $self->{hashtable}->put($self->{groupCommonFactory}->{ID}, 'org::allbinary::game::identification::BasicGroupFactory'->getInstance()->{NONE_ARRAY});
+                [my jget hashtable] put [[my jget groupCommonFactory] jget ID] [[::BasicGroupFactory::getInstance] jget NONE_ARRAY]
             }
-            $self->{hashtable}->put('org::allbinary::direction::DirectionFactory'->getInstance()->{NAME}, $direction);
-            my $point = $randomGeographicMapCellPosition->getPoint();
-            my $x = $point->getX();
-            my $y = $point->getY();
-            my $z = $point->getZ();
-            my $layerInterface = 'org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropLayerFactory'->getInstance()->getRandomInstance()->getNextInstance($self->{hashtable}, $x, $y, $z);
-            my $baseRaceTrackGeographicMap = $self->{raceTrackGeographicMap};
-            my $list = $self->{layerCoveringCellPositionsUtil}->getAll($baseRaceTrackGeographicMap, $randomGeographicMapCellPosition, $layerInterface, 'org::allbinary::util::BasicArrayListD'->new());
-            if ($dropCellPositionHistory->anyCellPositionWithDrop($list)) {
-                return;
+            [my jget hashtable] put [[::DirectionFactory::getInstance] jget NAME] $direction
+            set point [$randomGeographicMapCellPosition getPoint]
+            set x [$point getX]
+            set y [$point getY]
+            set z [$point getZ]
+            set layerInterface [[[::RaceTrackAdjacentDropLayerFactory::getInstance] getRandomInstance] getNextInstance [my jget hashtable] $x $y $z]
+            set baseRaceTrackGeographicMap [my jget raceTrackGeographicMap]
+            set list [[my jget layerCoveringCellPositionsUtil] getAll $baseRaceTrackGeographicMap $randomGeographicMapCellPosition $layerInterface [::BasicArrayListD new]]
+            if {[$dropCellPositionHistory anyCellPositionWithDrop $list]} {
+                return
             }
-            my $geographicMapCellType = undef;
-            for (my $index2 = $list->size(); --$index2 >= 0; ) {
-                $geographicMapCellType = $self->{raceTrackGeographicMap}->getCellTypeAt($list->get($index2));
-                if ($self->{raceTrackGeographicMapCellTypeFactory}->isPath($geographicMapCellType)) {
-                    return;
+            set geographicMapCellType {}
+            for {set index2 [$list size]} {[expr {[jpreincr index2 -1] >= 0}]} {} {
+                set geographicMapCellType [[my jget raceTrackGeographicMap] getCellTypeAt [$list get $index2]]
+                if {[[my jget raceTrackGeographicMapCellTypeFactory] isPath $geographicMapCellType]} {
+                    return
                 }
             }
-            $dropCellPositionHistory->addAll($list, $layerInterface);
-            $allBinaryLayerManager->append($layerInterface);
+            $dropCellPositionHistory addAll $list $layerInterface
+            $allBinaryLayerManager append $layerInterface
         }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::identification::GroupCommonFactory ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::game::identification::BasicGroupFactory ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::geographic::map::LayerCoveringCellPositionsUtil ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::GeographicMapDirectionUtil ();
-use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionGeneratorInterface ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
-use org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackDropCellPositionGenerator ();
-use org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackAdjacentDropLayerFactory ();
+namespace eval ::RaceTrackAdjacentDropCellPositionGenerator {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::RaceTrackAdjacentDropCellPositionGenerator new]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::RaceTrackAdjacentDropCellPositionGenerator::staticGet_SINGLETON]
+    }
+}
 
-1;
 

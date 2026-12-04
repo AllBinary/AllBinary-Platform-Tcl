@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ColorFillPaintable}
 
+if {[info object isa class ::OverScanColorFillPaintable]} {
+    oo::define ::OverScanColorFillPaintable superclass ::ColorFillPaintable
+} else {
 oo::class create ::OverScanColorFillPaintable {
     superclass ::ColorFillPaintable
+}
 }
 
 oo::define ::OverScanColorFillPaintable {

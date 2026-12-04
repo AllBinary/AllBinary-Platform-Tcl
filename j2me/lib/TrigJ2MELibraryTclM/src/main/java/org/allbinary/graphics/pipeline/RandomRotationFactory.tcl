@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.pipeline
 
+if {[info object isa class ::RandomRotationFactory]} {
+    oo::define ::RandomRotationFactory superclass ::JObject
+} else {
 oo::class create ::RandomRotationFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::RandomRotationFactory {

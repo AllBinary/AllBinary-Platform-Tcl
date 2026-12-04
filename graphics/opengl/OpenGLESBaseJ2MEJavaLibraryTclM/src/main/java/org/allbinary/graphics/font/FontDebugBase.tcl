@@ -2,8 +2,12 @@
 # package org.allbinary.graphics.font
 
 #OpenGLESBaseJ2MEJavaLibrary
+if {[info object isa class ::FontDebugBase]} {
+    oo::define ::FontDebugBase superclass ::JObject
+} else {
 oo::class create ::FontDebugBase {
     superclass ::JObject
+}
 }
 
 oo::define ::FontDebugBase {

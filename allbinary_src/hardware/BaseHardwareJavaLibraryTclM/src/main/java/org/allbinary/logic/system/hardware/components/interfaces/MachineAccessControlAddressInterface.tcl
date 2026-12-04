@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.interfaces
 
+if {[info object isa class ::MachineAccessControlAddressInterface]} {
+    oo::define ::MachineAccessControlAddressInterface superclass ::JObject
+} else {
 oo::class create ::MachineAccessControlAddressInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::MachineAccessControlAddressInterface {

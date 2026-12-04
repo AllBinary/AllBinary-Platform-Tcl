@@ -11,71 +11,65 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.platform
 
-package org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{types} = undef;
+if {[info object isa class ::BasicPlatormGeographicMapCellType]} {
+    oo::define ::BasicPlatormGeographicMapCellType superclass ::JObject
+} else {
+oo::class create ::BasicPlatormGeographicMapCellType {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicPlatormGeographicMapCellType {
+    method initFields_BasicPlatormGeographicMapCellType {} {
+        my jset types {}
+        
+        return
+    }
+    
+    
 
-sub createType {
-    my ($class, $type) = @_;
-        my $types = 'org::allbinary::util::BasicArrayListS'->new(1);
-        $types->add('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($type));
-        my $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::platform::BasicPlatormGeographicMapCellType'->new($types);
-        return $basicPlatormGeographicMapCellType;
-}
-
-
-sub new {
-    my ($class, $types) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $size = $types->size();
-        my $typeArray = [(0) x ($size)];
-        my $typeAsInteger = undef;
-        my $type = 0;
-        for (my $index = 0; $index < $size; $index++) {
-            $typeAsInteger = ($types->get($index));
-            $type = int($typeAsInteger);
-            'org::allbinary::media::graphics::geography::map::GeographicMapCellType'->new($type, 0);
-            $typeArray->[$index] = $type;
+    constructor {types} {
+        next
+        my initFields_BasicPlatormGeographicMapCellType
+        set size [$types size]
+        set typeArray [jarray $size 0]
+        set typeAsInteger {}
+        set type 0
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set typeAsInteger ([$types get $index])
+            set type [$typeAsInteger intValue]
+            ::GeographicMapCellType new $type 0
+            $typeArray set $index $type
         }
-        $self->{types} = $typeArray;
-    return $self;
-}
+        my jset types $typeArray
+    }
+    
 
+    method isType {type} {
+        return [my hasType [$type getType]]
+    }
+    
 
-sub isType {
-    my ($self, $type) = @_;
-        return $self->hasType($type->getType());
-}
-
-
-sub hasType {
-    my ($self, $type) = @_;
-        my $size = scalar(@{$self->{types}});
-        for (my $index = 0; $index < $size; $index++) {
-            if ($self->{types}->[$index] == $type) {
-                return 1;
+    method hasType {type} {
+        set size [[my jget types] length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            if {[expr {[[my jget types] get $index] == $type}]} {
+                return true
             }
         }
-        return 0;
+        return false
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListS ();
+namespace eval ::BasicPlatormGeographicMapCellType {
+    proc createType {type} {
+        set types [::BasicArrayListS new 1]
+        $types add [[::SmallIntegerSingletonFactory::getInstance] getAt $type]
+        set basicPlatormGeographicMapCellType [::BasicPlatormGeographicMapCellType new $types]
+        return $basicPlatormGeographicMapCellType
+    }
+}
 
-1;
 

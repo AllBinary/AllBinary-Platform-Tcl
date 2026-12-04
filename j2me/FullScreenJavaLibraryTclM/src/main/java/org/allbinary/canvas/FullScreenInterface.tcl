@@ -11,41 +11,43 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.canvas
 
-# Java interface
-package org::allbinary::canvas::FullScreenInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub isFullScreenMode {
-    my ($self) = @_;
-    die "abstract method isFullScreenMode";
+if {[info object isa class ::FullScreenInterface]} {
+    oo::define ::FullScreenInterface superclass ::JObject
+} else {
+oo::class create ::FullScreenInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::FullScreenInterface {
+    method initFields_FullScreenInterface {} {
+        return
+    }
+    
 
-sub setFullScreenMode {
-    my ($self, $mode) = @_;
-    die "abstract method setFullScreenMode";
+    method isFullScreenMode {} {
+        error [jexception AbstractMethodError isFullScreenMode]
+    }
+    
+
+    method setFullScreenMode {mode} {
+        error [jexception AbstractMethodError setFullScreenMode]
+    }
+    
+
+    method stopWaiting {} {
+        error [jexception AbstractMethodError stopWaiting]
+    }
+    
+
+    method waitOnNotify {wait} {
+        error [jexception AbstractMethodError waitOnNotify]
+    }
 }
 
-
-# throws Exception
-sub stopWaiting {
-    my ($self) = @_;
-    die "abstract method stopWaiting";
+namespace eval ::FullScreenInterface {
 }
 
-
-# throws Exception
-sub waitOnNotify {
-    my ($self, $wait) = @_;
-    die "abstract method waitOnNotify";
-}
-
-
-1;
 

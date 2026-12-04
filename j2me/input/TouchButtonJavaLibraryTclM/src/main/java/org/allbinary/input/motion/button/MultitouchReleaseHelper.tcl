@@ -12,9 +12,14 @@
 # 
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ReleaseHelper}
 
+if {[info object isa class ::MultitouchReleaseHelper]} {
+    oo::define ::MultitouchReleaseHelper superclass ::ReleaseHelper
+} else {
 oo::class create ::MultitouchReleaseHelper {
     superclass ::ReleaseHelper
+}
 }
 
 oo::define ::MultitouchReleaseHelper {

@@ -11,58 +11,52 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.view
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ViewPosition}
 
-package org::allbinary::game::view::TileLayerPositionIntoViewPosition;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::view::ViewPosition';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{tiledLayer} = 'org::allbinary::layer::NullLayer'->getInstance();
+if {[info object isa class ::TileLayerPositionIntoViewPosition]} {
+    oo::define ::TileLayerPositionIntoViewPosition superclass ::ViewPosition
+} else {
+oo::class create ::TileLayerPositionIntoViewPosition {
+    superclass ::ViewPosition
+}
 }
 
+oo::define ::TileLayerPositionIntoViewPosition {
+    method initFields_TileLayerPositionIntoViewPosition {} {
+        my jset tiledLayer {}
+        my jset tiledLayer [::NullLayer::getInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new(0, 0, 0);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+    constructor {} {
+        next 0 0 0
+        my initFields_TileLayerPositionIntoViewPosition
+    }
+    
+
+    method getX {} {
+        return [expr {[next] - [[my jget tiledLayer] getXP]}]
+    }
+    
+
+    method getY {} {
+        return [expr {[next] - [[my jget tiledLayer] getYP]}]
+    }
+    
+
+    method getZ {} {
+        return [expr {[next] - [[my jget tiledLayer] getZP]}]
+    }
+    
+
+    method setTiledLayer {tiledLayer} {
+        my jset tiledLayer $tiledLayer
+    }
 }
 
-
-sub getX {
-    my ($self) = @_;
-        return $self->SUPER::getX() - $self->{tiledLayer}->getXP();
+namespace eval ::TileLayerPositionIntoViewPosition {
 }
 
-
-sub getY {
-    my ($self) = @_;
-        return $self->SUPER::getY() - $self->{tiledLayer}->getYP();
-}
-
-
-sub getZ {
-    my ($self) = @_;
-        return $self->SUPER::getZ() - $self->{tiledLayer}->getZP();
-}
-
-
-sub setTiledLayer {
-    my ($self, $tiledLayer) = @_;
-        $self->{tiledLayer} = $tiledLayer;
-}
-
-use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::layer::Layer ();
-use org::allbinary::layer::NullLayer ();
-use org::allbinary::view::ViewPosition ();
-
-1;
 

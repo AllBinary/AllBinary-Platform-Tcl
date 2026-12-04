@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary
 
+if {[info object isa class ::J2MEUtil]} {
+    oo::define ::J2MEUtil superclass ::JObject
+} else {
 oo::class create ::J2MEUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::J2MEUtil {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.identification
 
+if {[info object isa class ::CompositeGroup]} {
+    oo::define ::CompositeGroup superclass ::JObject
+} else {
 oo::class create ::CompositeGroup {
     superclass ::JObject
+}
 }
 
 oo::define ::CompositeGroup {

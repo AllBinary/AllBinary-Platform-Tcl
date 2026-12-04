@@ -11,48 +11,46 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.input.motion.button
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseTouchInput}
 
-package org::allbinary::input::motion::button::TouchButtonsListBuilder;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::motion::button::BaseTouchInput';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{baseTouchInputList} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::TouchButtonsListBuilder]} {
+    oo::define ::TouchButtonsListBuilder superclass ::BaseTouchInput
+} else {
+oo::class create ::TouchButtonsListBuilder {
+    superclass ::BaseTouchInput
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::TouchButtonsListBuilder {
+    method initFields_TouchButtonsListBuilder {} {
+        my jset baseTouchInputList {}
+        my jset baseTouchInputList [::BasicArrayListD new]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_TouchButtonsListBuilder
+    }
+    
 
-sub addList {
-    my ($self, $list) = @_;
-        my $size = $self->{baseTouchInputList}->size();
-        my $baseTouchInput = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $baseTouchInput = $self->{baseTouchInputList}->get($index);
-            $list->addAllList($baseTouchInput->getList());
+    method addList {list} {
+        set size [[my jget baseTouchInputList] size]
+        set baseTouchInput {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set baseTouchInput [[my jget baseTouchInputList] get $index]
+            $list addAllList [$baseTouchInput getList]
         }
+    }
+    
+
+    method add {baseTouchInput} {
+        [my jget baseTouchInputList] add $baseTouchInput
+    }
 }
 
-
-sub add {
-    my ($self, $baseTouchInput) = @_;
-        $self->{baseTouchInputList}->add($baseTouchInput);
+namespace eval ::TouchButtonsListBuilder {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::input::motion::button::BaseTouchInput ();
-
-1;
 

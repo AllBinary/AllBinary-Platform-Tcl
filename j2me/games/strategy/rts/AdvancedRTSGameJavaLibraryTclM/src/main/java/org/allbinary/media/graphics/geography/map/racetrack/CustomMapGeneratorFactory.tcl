@@ -11,31 +11,34 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CustomMapGeneratorBaseFactory}
 
-package org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBaseFactory';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::CustomMapGeneratorFactory]} {
+    oo::define ::CustomMapGeneratorFactory superclass ::CustomMapGeneratorBaseFactory
+} else {
+oo::class create ::CustomMapGeneratorFactory {
+    superclass ::CustomMapGeneratorBaseFactory
+}
 }
 
+oo::define ::CustomMapGeneratorFactory {
+    method initFields_CustomMapGeneratorFactory {} {
+        return
+    }
 
-# throws Exception
-sub create {
-    my ($self, $raceTrackGeographicMap) = @_;
-        return 'org::allbinary::media::graphics::geography::map::racetrack::CustomMapGenerator'->new($raceTrackGeographicMap);
+    constructor {} {
+        next
+        my initFields_CustomMapGeneratorFactory
+    }
+    
+
+    method create {raceTrackGeographicMap} {
+        return [::CustomMapGenerator new $raceTrackGeographicMap]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBaseFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::CustomMapGenerator ();
+namespace eval ::CustomMapGeneratorFactory {
+}
 
-1;
 

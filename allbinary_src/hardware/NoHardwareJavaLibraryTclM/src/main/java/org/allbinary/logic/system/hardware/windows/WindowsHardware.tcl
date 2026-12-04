@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.windows
 
+if {[info object isa class ::WindowsHardware]} {
+    oo::define ::WindowsHardware superclass ::JObject
+} else {
 oo::class create ::WindowsHardware {
     superclass ::JObject
+}
 }
 
 oo::define ::WindowsHardware {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.destroy.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
+if {[info object isa class ::DestroyedEventHandler]} {
+    oo::define ::DestroyedEventHandler superclass ::BasicEventHandler
+} else {
 oo::class create ::DestroyedEventHandler {
     superclass ::BasicEventHandler
+}
 }
 
 oo::define ::DestroyedEventHandler {

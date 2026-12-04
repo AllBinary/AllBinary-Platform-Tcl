@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item.validation
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TextFieldItemValidator}
 
+if {[info object isa class ::UsernameValidator]} {
+    oo::define ::UsernameValidator superclass ::TextFieldItemValidator
+} else {
 oo::class create ::UsernameValidator {
     superclass ::TextFieldItemValidator
+}
 }
 
 oo::define ::UsernameValidator {

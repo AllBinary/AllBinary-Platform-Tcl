@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.interfaces
 
+if {[info object isa class ::MonitorInterface]} {
+    oo::define ::MonitorInterface superclass ::JObject
+} else {
 oo::class create ::MonitorInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::MonitorInterface {

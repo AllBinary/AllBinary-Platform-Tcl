@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseCircularPool}
 
+if {[info object isa class ::AllBinaryEventCircularPool]} {
+    oo::define ::AllBinaryEventCircularPool superclass ::BaseCircularPool
+} else {
 oo::class create ::AllBinaryEventCircularPool {
     superclass ::BaseCircularPool
+}
 }
 
 oo::define ::AllBinaryEventCircularPool {

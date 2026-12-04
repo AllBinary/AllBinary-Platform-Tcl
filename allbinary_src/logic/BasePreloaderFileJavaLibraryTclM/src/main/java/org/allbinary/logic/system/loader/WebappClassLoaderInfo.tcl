@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.loader
 
+if {[info object isa class ::WebappClassLoaderInfo]} {
+    oo::define ::WebappClassLoaderInfo superclass ::JObject
+} else {
 oo::class create ::WebappClassLoaderInfo {
     superclass ::JObject
+}
 }
 
 oo::define ::WebappClassLoaderInfo {

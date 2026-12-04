@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.health
 
+if {[info object isa class ::HealthResources]} {
+    oo::define ::HealthResources superclass ::JObject
+} else {
 oo::class create ::HealthResources {
     superclass ::JObject
+}
 }
 
 oo::define ::HealthResources {

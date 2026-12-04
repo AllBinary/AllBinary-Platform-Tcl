@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.java.bool
 
+if {[info object isa class ::BooleanUtil]} {
+    oo::define ::BooleanUtil superclass ::JObject
+} else {
 oo::class create ::BooleanUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::BooleanUtil {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
 
+if {[info object isa class ::J2SECacheInterface]} {
+    oo::define ::J2SECacheInterface superclass ::JObject
+} else {
 oo::class create ::J2SECacheInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::J2SECacheInterface {

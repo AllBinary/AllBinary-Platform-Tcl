@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::CellPositionFactory]} {
+    oo::define ::CellPositionFactory superclass ::JObject
+} else {
 oo::class create ::CellPositionFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::CellPositionFactory {

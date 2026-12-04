@@ -14,8 +14,12 @@
 # package org.allbinary.logic.communication.log
 
 #ActualPlatform
+if {[info object isa class ::LogUtil]} {
+    oo::define ::LogUtil superclass ::JObject
+} else {
 oo::class create ::LogUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::LogUtil {

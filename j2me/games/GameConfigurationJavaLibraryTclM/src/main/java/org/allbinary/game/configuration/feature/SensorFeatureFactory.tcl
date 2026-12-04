@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.feature
 
+if {[info object isa class ::SensorFeatureFactory]} {
+    oo::define ::SensorFeatureFactory superclass ::JObject
+} else {
 oo::class create ::SensorFeatureFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::SensorFeatureFactory {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable
 
+if {[info object isa class ::ScalableListener]} {
+    oo::define ::ScalableListener superclass ::JObject
+} else {
 oo::class create ::ScalableListener {
     superclass ::JObject
+}
 }
 
 oo::define ::ScalableListener {

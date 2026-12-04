@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
+if {[info object isa class ::SequentialAnimationInterfaceCompositeInterface]} {
+    oo::define ::SequentialAnimationInterfaceCompositeInterface superclass ::JObject
+} else {
 oo::class create ::SequentialAnimationInterfaceCompositeInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::SequentialAnimationInterfaceCompositeInterface {

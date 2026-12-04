@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.solaris
 
+if {[info object isa class ::SolarisOperatingSystemFactory]} {
+    oo::define ::SolarisOperatingSystemFactory superclass ::JObject
+} else {
 oo::class create ::SolarisOperatingSystemFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::SolarisOperatingSystemFactory {

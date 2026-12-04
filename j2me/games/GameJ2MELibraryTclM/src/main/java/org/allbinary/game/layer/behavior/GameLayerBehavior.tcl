@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.behavior
 
+if {[info object isa class ::GameLayerBehavior]} {
+    oo::define ::GameLayerBehavior superclass ::JObject
+} else {
 oo::class create ::GameLayerBehavior {
     superclass ::JObject
+}
 }
 
 oo::define ::GameLayerBehavior {

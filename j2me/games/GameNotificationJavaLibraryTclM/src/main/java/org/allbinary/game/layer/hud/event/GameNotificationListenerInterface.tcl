@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.hud.event
 
+if {[info object isa class ::GameNotificationListenerInterface]} {
+    oo::define ::GameNotificationListenerInterface superclass ::JObject
+} else {
 oo::class create ::GameNotificationListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::GameNotificationListenerInterface {

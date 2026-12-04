@@ -11,89 +11,94 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.image
 
-package org::allbinary::media::image::ImageScaleUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::image::ImageScaleUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{imageCopyUtil} = 'org::allbinary::media::image::ImageCopyUtil'->getInstance();
-    $self->{gameFeatureFactory} = 'org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance();
-    $self->{features} = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-    $self->{NO_COPY} = "SWT should not copy images after initial loading as the alpha is not honored";
+if {[info object isa class ::ImageScaleUtil]} {
+    oo::define ::ImageScaleUtil superclass ::JObject
+} else {
+oo::class create ::ImageScaleUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::ImageScaleUtil {
+    method initFields_ImageScaleUtil {} {
+        my jset logUtil {}
+        my jset commonStrings {}
+        my jset imageCopyUtil {}
+        my jset gameFeatureFactory {}
+        my jset features {}
+        my jset NO_COPY {}
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset imageCopyUtil [::ImageCopyUtil::getInstance]
+        my jset gameFeatureFactory [::GameFeatureFactory::getInstance]
+        my jset features [::Features::getInstance]
+        my jset NO_COPY "SWT should not copy images after initial loading as the alpha is not honored"
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::image::ImageScaleUtil::instance;
-}
+    constructor {} {
+        next
+        my initFields_ImageScaleUtil
+    }
+    
 
+    method createImage2 {imageCache originalImage scaleNominatorX scaleDenominatorX scaleNominatorY scaleDenominatorY cached} {
+        return [my createImage3 $imageCache $originalImage $scaleNominatorX $scaleDenominatorX $scaleNominatorY $scaleDenominatorY $cached true]
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
-
-
-# throws Exception
-sub createImage2 {
-    my ($self, $imageCache, $originalImage, $scaleNominatorX, $scaleDenominatorX, $scaleNominatorY, $scaleDenominatorY, $cached) = @_;
-        return $self->createImage3($imageCache, $originalImage, $scaleNominatorX, $scaleDenominatorX, $scaleNominatorY, $scaleDenominatorY, $cached, 1);
-}
-
-
-# throws Exception
-sub createImage3 {
-    my ($self, $imageCache, $originalImage, $scaleNominatorX, $scaleDenominatorX, $scaleNominatorY, $scaleDenominatorY, $cached, $mutable) = @_;
-        if (!$self->{features}->isFeature($self->{gameFeatureFactory}->{POST_IMAGE_LOADING_MODIFICATION})) {
-            $self->{logUtil}->putF($self->{NO_COPY}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-            return $originalImage;
+    method createImage3 {imageCache originalImage scaleNominatorX scaleDenominatorX scaleNominatorY scaleDenominatorY cached mutable} {
+        if {[expr {![[my jget features] isFeature [[my jget gameFeatureFactory] jget POST_IMAGE_LOADING_MODIFICATION]]}]} {
+            [my jget logUtil] putF [my jget NO_COPY] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+            return $originalImage
         }
-        my $width = $originalImage->getWidth();
-        my $height = $originalImage->getHeight();
-        my $scaleX = $scaleNominatorX / $scaleDenominatorX;
-        my $scaleY = $scaleNominatorY / $scaleDenominatorY;
-        my $scaledImage = $self->{imageCopyUtil}->createImageWH($originalImage, int(($scaleX * $width)), int(($scaleY * $height)), $mutable);
-        return $scaledImage;
+        set width [$originalImage getWidth]
+        set height [$originalImage getHeight]
+        set scaleX [expr {$scaleNominatorX / $scaleDenominatorX}]
+        set scaleY [expr {$scaleNominatorY / $scaleDenominatorY}]
+        set scaledImage [[my jget imageCopyUtil] createImageWH $originalImage [jint [jd2i ([expr {$scaleX * [expr {double($width)}]}])]] [jint [jd2i ([expr {$scaleY * [expr {double($height)}]}])]] $mutable]
+        return $scaledImage
+    }
+    
+
+    method scale2 {originalImage originalImageArray ximageToShowArray unused scaleX scaleY maxScaleX maxScaleY} {
+        my scale $originalImage $originalImageArray $ximageToShowArray $unused $scaleX $scaleY $maxScaleX $maxScaleY true
+    }
+    
+
+    method scale {originalImage originalImageArray ximageToShowArray unused scaleX scaleY maxScaleX maxScaleY mutable} {
+        set width [$originalImage getWidth]
+        set height [$originalImage getHeight]
+        set scaledImage [[my jget imageCopyUtil] createImageWH $originalImage [jint [jd2i ([expr {$scaleX * [expr {double($width)}]}])]] [jint [jd2i ([expr {$scaleY * [expr {double($height)}]}])]] $mutable]
+        $originalImageArray set 0 $scaledImage
+    }
 }
 
-
-# throws Exception
-sub scale2 {
-    my ($self, $originalImage, $originalImageArray, $ximageToShowArray, $unused, $scaleX, $scaleY, $maxScaleX, $maxScaleY) = @_;
-        $self->scale($originalImage, $originalImageArray, $ximageToShowArray, $unused, $scaleX, $scaleY, $maxScaleX, $maxScaleY, 1);
+namespace eval ::ImageScaleUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::ImageScaleUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::ImageScaleUtil::staticGet_instance]
+    }
 }
 
-
-# throws Exception
-sub scale {
-    my ($self, $originalImage, $originalImageArray, $ximageToShowArray, $unused, $scaleX, $scaleY, $maxScaleX, $maxScaleY, $mutable) = @_;
-        my $width = $originalImage->getWidth();
-        my $height = $originalImage->getHeight();
-        my $scaledImage = $self->{imageCopyUtil}->createImageWH($originalImage, int(($scaleX * $width)), int(($scaleY * $height)), $mutable);
-        $originalImageArray->[0] = $scaledImage;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::image::ImageCopyUtil ();
-
-1;
 

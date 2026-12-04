@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::DemoCanvasProgressUtil]} {
+    oo::define ::DemoCanvasProgressUtil superclass ::JObject
+} else {
 oo::class create ::DemoCanvasProgressUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::DemoCanvasProgressUtil {

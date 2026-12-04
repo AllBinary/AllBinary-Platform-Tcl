@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary
 
+if {[info object isa class ::AvianUtil]} {
+    oo::define ::AvianUtil superclass ::JObject
+} else {
 oo::class create ::AvianUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::AvianUtil {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LayerProcessor}
 
+if {[info object isa class ::SingleLayerLayerProcessor]} {
+    oo::define ::SingleLayerLayerProcessor superclass ::LayerProcessor
+} else {
 oo::class create ::SingleLayerLayerProcessor {
     superclass ::LayerProcessor
+}
 }
 
 oo::define ::SingleLayerLayerProcessor {

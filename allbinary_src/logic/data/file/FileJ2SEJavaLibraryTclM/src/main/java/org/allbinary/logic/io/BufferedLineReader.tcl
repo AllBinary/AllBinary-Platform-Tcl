@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
+if {[info object isa class ::BufferedLineReader]} {
+    oo::define ::BufferedLineReader superclass ::JObject
+} else {
 oo::class create ::BufferedLineReader {
     superclass ::JObject
+}
 }
 
 oo::define ::BufferedLineReader {

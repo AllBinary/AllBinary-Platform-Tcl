@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
 
+if {[info object isa class ::CachePolicy]} {
+    oo::define ::CachePolicy superclass ::JObject
+} else {
 oo::class create ::CachePolicy {
     superclass ::JObject
+}
 }
 
 oo::define ::CachePolicy {

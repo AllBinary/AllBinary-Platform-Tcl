@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.midlet
 
+if {[info object isa class ::MidletIcon]} {
+    oo::define ::MidletIcon superclass ::JObject
+} else {
 oo::class create ::MidletIcon {
     superclass ::JObject
+}
 }
 
 oo::define ::MidletIcon {

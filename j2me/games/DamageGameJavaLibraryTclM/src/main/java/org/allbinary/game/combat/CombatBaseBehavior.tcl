@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat
 
+if {[info object isa class ::CombatBaseBehavior]} {
+    oo::define ::CombatBaseBehavior superclass ::JObject
+} else {
 oo::class create ::CombatBaseBehavior {
     superclass ::JObject
+}
 }
 
 oo::define ::CombatBaseBehavior {

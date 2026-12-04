@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.midlet
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Processor}
 
+if {[info object isa class ::MidletExitProcessor]} {
+    oo::define ::MidletExitProcessor superclass ::Processor
+} else {
 oo::class create ::MidletExitProcessor {
     superclass ::Processor
+}
 }
 
 oo::define ::MidletExitProcessor {

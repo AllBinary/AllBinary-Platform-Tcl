@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PickedUpLayerInterfaceFactoryBase}
 
+if {[info object isa class ::PickedUpLayerInterfaceFactory]} {
+    oo::define ::PickedUpLayerInterfaceFactory superclass ::PickedUpLayerInterfaceFactoryBase
+} else {
 oo::class create ::PickedUpLayerInterfaceFactory {
     superclass ::PickedUpLayerInterfaceFactoryBase
+}
 }
 
 oo::define ::PickedUpLayerInterfaceFactory {

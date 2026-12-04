@@ -11,96 +11,83 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-# Java interface
-package org::allbinary::game::layer::VehicleLayerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::layer::LayerInterface','org::allbinary::game::layer::VehiclePropertiesCompositeInterface';
-
-
-
-sub getGameKeyEventList {
-    my ($self) = @_;
-    die "abstract method getGameKeyEventList";
+if {[info object isa class ::VehicleLayerInterface]} {
+    oo::define ::VehicleLayerInterface superclass ::JObject
+} else {
+oo::class create ::VehicleLayerInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::VehicleLayerInterface {
+    method initFields_VehicleLayerInterface {} {
+        return
+    }
+    
 
-sub getSpeedBasicDecimal {
-    my ($self) = @_;
-    die "abstract method getSpeedBasicDecimal";
+    method getGameKeyEventList {} {
+        error [jexception AbstractMethodError getGameKeyEventList]
+    }
+    
+
+    method getSpeedBasicDecimal {} {
+        error [jexception AbstractMethodError getSpeedBasicDecimal]
+    }
+    
+
+    method isReadyForExplosion {} {
+        error [jexception AbstractMethodError isReadyForExplosion]
+    }
+    
+
+    method getRotationAnimationInterface {} {
+        error [jexception AbstractMethodError getRotationAnimationInterface]
+    }
+    
+
+    method setRotationAnimationInterface {animationInterface} {
+        error [jexception AbstractMethodError setRotationAnimationInterface]
+    }
+    
+
+    method isDestroyed {} {
+        error [jexception AbstractMethodError isDestroyed]
+    }
+    
+
+    method isFinish {} {
+        error [jexception AbstractMethodError isFinish]
+    }
+    
+
+    method getFinalPosition {} {
+        error [jexception AbstractMethodError getFinalPosition]
+    }
+    
+
+    method handleFinish {} {
+        error [jexception AbstractMethodError handleFinish]
+    }
+    
+
+    method getGeographicMapCellPositionTracking {} {
+        error [jexception AbstractMethodError getGeographicMapCellPositionTracking]
+    }
+    
+
+    method getGeographicMapCellHistoryArray {} {
+        error [jexception AbstractMethodError getGeographicMapCellHistoryArray]
+    }
+    
+
+    method setGeographicMapCellHistoryArray {geographicMapCellHistory} {
+        error [jexception AbstractMethodError setGeographicMapCellHistoryArray]
+    }
 }
 
-
-sub isReadyForExplosion {
-    my ($self) = @_;
-    die "abstract method isReadyForExplosion";
+namespace eval ::VehicleLayerInterface {
 }
 
-
-sub getRotationAnimationInterface {
-    my ($self) = @_;
-    die "abstract method getRotationAnimationInterface";
-}
-
-
-sub setRotationAnimationInterface {
-    my ($self, $animationInterface) = @_;
-    die "abstract method setRotationAnimationInterface";
-}
-
-
-sub isDestroyed {
-    my ($self) = @_;
-    die "abstract method isDestroyed";
-}
-
-
-sub isFinish {
-    my ($self) = @_;
-    die "abstract method isFinish";
-}
-
-
-sub getFinalPosition {
-    my ($self) = @_;
-    die "abstract method getFinalPosition";
-}
-
-
-# throws Exception
-sub handleFinish {
-    my ($self) = @_;
-    die "abstract method handleFinish";
-}
-
-
-sub getGeographicMapCellPositionTracking {
-    my ($self) = @_;
-    die "abstract method getGeographicMapCellPositionTracking";
-}
-
-
-sub getGeographicMapCellHistoryArray {
-    my ($self) = @_;
-    die "abstract method getGeographicMapCellHistoryArray";
-}
-
-
-sub setGeographicMapCellHistoryArray {
-    my ($self, $geographicMapCellHistory) = @_;
-    die "abstract method setGeographicMapCellHistoryArray";
-}
-
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::animation::RotationAnimation ();
-use org::allbinary::layer::LayerInterface ();
-use org::allbinary::logic::math::BasicDecimal ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionTracking ();
-use org::allbinary::game::layer::VehiclePropertiesCompositeInterface ();
-
-1;
 

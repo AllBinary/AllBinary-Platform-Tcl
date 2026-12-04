@@ -11,87 +11,83 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-# Java interface
-package org::allbinary::game::layer::RTSInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub isSelfUpgradeable {
-    my ($self) = @_;
-    die "abstract method isSelfUpgradeable";
+if {[info object isa class ::RTSInterface]} {
+    oo::define ::RTSInterface superclass ::JObject
+} else {
+oo::class create ::RTSInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::RTSInterface {
+    method initFields_RTSInterface {} {
+        return
+    }
+    
 
-sub isCompleted {
-    my ($self) = @_;
-    die "abstract method isCompleted";
+    method isSelfUpgradeable {} {
+        error [jexception AbstractMethodError isSelfUpgradeable]
+    }
+    
+
+    method isCompleted {} {
+        error [jexception AbstractMethodError isCompleted]
+    }
+    
+
+    method getPercentComplete {} {
+        error [jexception AbstractMethodError getPercentComplete]
+    }
+    
+
+    method getLevel {} {
+        error [jexception AbstractMethodError getLevel]
+    }
+    
+
+    method getMaxLevel {} {
+        error [jexception AbstractMethodError getMaxLevel]
+    }
+    
+
+    method getCost {} {
+        error [jexception AbstractMethodError getCost]
+    }
+    
+
+    method downgrade {} {
+        error [jexception AbstractMethodError downgrade]
+    }
+    
+
+    method getDowngradeCost {} {
+        error [jexception AbstractMethodError getDowngradeCost]
+    }
+    
+
+    method isDowngradeable {} {
+        error [jexception AbstractMethodError isDowngradeable]
+    }
+    
+
+    method getUpgradeCost {} {
+        error [jexception AbstractMethodError getUpgradeCost]
+    }
+    
+
+    method isUpgradeable {} {
+        error [jexception AbstractMethodError isUpgradeable]
+    }
+    
+
+    method upgrade {} {
+        error [jexception AbstractMethodError upgrade]
+    }
 }
 
-
-sub getPercentComplete {
-    my ($self) = @_;
-    die "abstract method getPercentComplete";
+namespace eval ::RTSInterface {
 }
 
-
-sub getLevel {
-    my ($self) = @_;
-    die "abstract method getLevel";
-}
-
-
-sub getMaxLevel {
-    my ($self) = @_;
-    die "abstract method getMaxLevel";
-}
-
-
-sub getCost {
-    my ($self) = @_;
-    die "abstract method getCost";
-}
-
-
-sub downgrade {
-    my ($self) = @_;
-    die "abstract method downgrade";
-}
-
-
-sub getDowngradeCost {
-    my ($self) = @_;
-    die "abstract method getDowngradeCost";
-}
-
-
-sub isDowngradeable {
-    my ($self) = @_;
-    die "abstract method isDowngradeable";
-}
-
-
-sub getUpgradeCost {
-    my ($self) = @_;
-    die "abstract method getUpgradeCost";
-}
-
-
-sub isUpgradeable {
-    my ($self) = @_;
-    die "abstract method isUpgradeable";
-}
-
-
-sub upgrade {
-    my ($self) = @_;
-    die "abstract method upgrade";
-}
-
-
-1;
 

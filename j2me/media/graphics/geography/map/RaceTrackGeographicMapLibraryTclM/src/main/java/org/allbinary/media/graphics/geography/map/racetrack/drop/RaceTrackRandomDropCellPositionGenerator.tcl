@@ -11,83 +11,89 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack.drop
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RaceTrackDropCellPositionGenerator}
 
-package org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackRandomDropCellPositionGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackDropCellPositionGenerator';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackRandomDropCellPositionGenerator'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{myRandomFactory} = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
-    $self->{cellsPerRowOrColumn} = 3;
-    $self->{totalCells} = $self->{cellsPerRowOrColumn} * $self->{cellsPerRowOrColumn};
-    $self->{rowArray} = [0, 1, 2, 0, 1, 2, 0, 1, 2];
-    $self->{columnArray} = [0, 0, 0, 1, 1, 1, 2, 2, 2];
-    $self->{cellWidth} = 0;
-    $self->{cellHeight} = 0;
+if {[info object isa class ::RaceTrackRandomDropCellPositionGenerator]} {
+    oo::define ::RaceTrackRandomDropCellPositionGenerator superclass ::RaceTrackDropCellPositionGenerator
+} else {
+oo::class create ::RaceTrackRandomDropCellPositionGenerator {
+    superclass ::RaceTrackDropCellPositionGenerator
+}
 }
 
+oo::define ::RaceTrackRandomDropCellPositionGenerator {
+    method initFields_RaceTrackRandomDropCellPositionGenerator {} {
+        my jset myRandomFactory {}
+        my jset cellsPerRowOrColumn 0
+        my jset totalCells 0
+        my jset rowArray {}
+        my jset columnArray {}
+        my jset cellWidth 0
+        my jset cellHeight 0
+        my jset myRandomFactory [::MyRandomFactory::getInstance]
+        my jset cellsPerRowOrColumn 3
+        my jset totalCells [jint [expr {[my jget cellsPerRowOrColumn] * [my jget cellsPerRowOrColumn]}]]
+        my jset rowArray [jarrayfrom [list 0 1 2 0 1 2 0 1 2]]
+        my jset columnArray [jarrayfrom [list 0 0 0 1 1 1 2 2 2]]
+        my jset cellWidth 0
+        my jset cellHeight 0
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackRandomDropCellPositionGenerator::SINGLETON;
+    constructor {} {
+        next
+        my initFields_RaceTrackRandomDropCellPositionGenerator
+    }
+    
+
+    method update {allBinaryGameLayerManager geographicMapInterface} {
+        next $allBinaryGameLayerManager $geographicMapInterface
+        set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+        my jset cellWidth [expr {[$tiledLayer getCellWidth] / [my jget cellsPerRowOrColumn]}]
+        my jset cellHeight [expr {[$tiledLayer getCellHeight] / [my jget cellsPerRowOrColumn]}]
+    }
+    
+
+    method drop {allBinaryLayerManager index} {
+        set geographicMapCellPosition [[my jget list] get $index]
+        set point [$geographicMapCellPosition getPoint]
+        set randomCell [[my jget myRandomFactory] getAbsoluteNextInt [my jget totalCells]]
+        set row [[my jget rowArray] get $randomCell]
+        set column [[my jget columnArray] get $randomCell]
+        set x [expr {[$point getX] + ([jint [expr {$row * [my jget cellWidth]}]])}]
+        set y [expr {[$point getY] + ([jint [expr {$column * [my jget cellHeight]}]])}]
+        set pickedUpLayerInterfaceFactory [[::DropLayerFactory::getInstance] getRandomInstance]
+        set tiledLayer [[my jget raceTrackGeographicMap] getAllBinaryTiledLayer]
+        set pickupLayer [[::PickupLayerCircularStaticPool::getInstance] getInstanceXYZ $pickedUpLayerInterfaceFactory $x $y [expr {[$tiledLayer getZP] + 3}]]
+        $pickupLayer setTiledLayer $tiledLayer
+        $allBinaryLayerManager append $pickupLayer
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
+namespace eval ::RaceTrackRandomDropCellPositionGenerator {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::RaceTrackRandomDropCellPositionGenerator new]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::RaceTrackRandomDropCellPositionGenerator::staticGet_SINGLETON]
+    }
 }
 
-
-# throws Exception
-sub update {
-    my ($self, $allBinaryGameLayerManager, $geographicMapInterface) = @_;
-        $self->SUPER::update($allBinaryGameLayerManager, $geographicMapInterface);
-        my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        $self->{cellWidth} = $tiledLayer->getCellWidth() / $self->{cellsPerRowOrColumn};
-        $self->{cellHeight} = $tiledLayer->getCellHeight() / $self->{cellsPerRowOrColumn};
-}
-
-
-# throws Exception
-sub drop {
-    my ($self, $allBinaryLayerManager, $index) = @_;
-        my $geographicMapCellPosition = $self->{list}->get($index);
-        my $point = $geographicMapCellPosition->getPoint();
-        my $randomCell = $self->{myRandomFactory}->getAbsoluteNextInt($self->{totalCells});
-        my $row = $self->{rowArray}->[$randomCell];
-        my $column = $self->{columnArray}->[$randomCell];
-        my $x = $point->getX() + ($row * $self->{cellWidth});
-        my $y = $point->getY() + ($column * $self->{cellHeight});
-        my $pickedUpLayerInterfaceFactory = 'org::allbinary::game::layer::drop::DropLayerFactory'->getInstance()->getRandomInstance();
-        my $tiledLayer = $self->{raceTrackGeographicMap}->getAllBinaryTiledLayer();
-        my $pickupLayer = 'org::allbinary::game::layer::pickup::PickupLayerCircularStaticPool'->getInstance()->getInstanceXYZ($pickedUpLayerInterfaceFactory, $x, $y, $tiledLayer->getZP() + 3);
-        $pickupLayer->setTiledLayer($tiledLayer);
-        $allBinaryLayerManager->append($pickupLayer);
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::pickup::PickedUpLayerInterfaceFactoryInterface ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::game::layer::drop::DropLayerFactory ();
-use org::allbinary::game::layer::pickup::PickupLayerCircularStaticPool ();
-use org::allbinary::game::layer::pickup::RaceTrackPickupLayer ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::racetrack::drop::RaceTrackDropCellPositionGenerator ();
-
-1;
 

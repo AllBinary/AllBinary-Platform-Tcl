@@ -11,117 +11,106 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
-package org::allbinary::game::layer::waypoint::WaypointBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::logic::util::event::EventListenerInterface';
-
-tie our $NULL_WAYPOINT_BASE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::waypoint::WaypointBase'->new('org::allbinary::media::audio::NoSound'->getInstance()) };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{connectedWaypointList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{sound} = undef;
-    $self->{allBinaryGameLayerManagerP} = 'org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance();
+if {[info object isa class ::WaypointBase]} {
+    oo::define ::WaypointBase superclass ::JObject
+} else {
+oo::class create ::WaypointBase {
+    superclass ::JObject
+}
 }
 
+oo::define ::WaypointBase {
+    method initFields_WaypointBase {} {
+        my jset connectedWaypointList {}
+        my jset sound {}
+        my jset allBinaryGameLayerManagerP {}
+        my jset connectedWaypointList [::BasicArrayListD new]
+        
+        my jset allBinaryGameLayerManagerP [::AllBinaryGameLayerManager::getNullInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class, $sound) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{sound} = $sound;
-    return $self;
+    constructor {sound} {
+        next
+        my initFields_WaypointBase
+        my jset sound $sound
+    }
+    
+
+    method getSound {} {
+        return [my jget sound]
+    }
+    
+
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        my jset allBinaryGameLayerManagerP $allBinaryGameLayerManager
+    }
+    
+
+    method getConnectedWaypointList {} {
+        return [my jget connectedWaypointList]
+    }
+    
+
+    method onEvent {eventObject} {
+        ::ForcedLogUtil::log [[::EventStrings::getInstance] jget PERFORMANCE_MESSAGE] [self]
+    }
+    
+
+    method getPathFindingInfo {geographicMapCellPosition} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getPathsList {geographicMapCellPosition pathFindingInfo multipassState} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getPathsListRunnable {geographicMapCellPosition} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getPathsListFromCacheOnly {geographicMapCellPosition} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method visit {unitLayer} {
+    }
+    
+
+    method reset {} {
+    }
+    
+
+    method getType {} {
+        return 0
+    }
 }
 
-
-sub getSound {
-    my ($self) = @_;
-        return $self->{sound};
+namespace eval ::WaypointBase {
+    variable NULL_WAYPOINT_BASEValue {}
+    variable NULL_WAYPOINT_BASESet 0
+    proc staticGet_NULL_WAYPOINT_BASE {} {
+        variable NULL_WAYPOINT_BASEValue
+        variable NULL_WAYPOINT_BASESet
+        if {!$NULL_WAYPOINT_BASESet} {
+            set NULL_WAYPOINT_BASESet 1
+            set NULL_WAYPOINT_BASEValue [::WaypointBase new [::NoSound::getInstance]]
+        }
+        return $NULL_WAYPOINT_BASEValue
+    }
+    proc staticSet_NULL_WAYPOINT_BASE {value} {
+        variable NULL_WAYPOINT_BASEValue
+        variable NULL_WAYPOINT_BASESet
+        set NULL_WAYPOINT_BASESet 1
+        set NULL_WAYPOINT_BASEValue $value
+    }
 }
 
-
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-        $self->{allBinaryGameLayerManagerP} = $allBinaryGameLayerManager;
-}
-
-
-sub getConnectedWaypointList {
-    my ($self) = @_;
-        return $self->{connectedWaypointList};
-}
-
-
-sub onEvent {
-    my ($self, $eventObject) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
-}
-
-
-# throws Exception
-sub getPathFindingInfo {
-    my ($self, $geographicMapCellPosition) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getPathsList {
-    my ($self, $geographicMapCellPosition, $pathFindingInfo, $multipassState) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getPathsListRunnable {
-    my ($self, $geographicMapCellPosition) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getPathsListFromCacheOnly {
-    my ($self, $geographicMapCellPosition) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub visit {
-    my ($self, $unitLayer) = @_;
-}
-
-
-sub reset {
-    my ($self) = @_;
-}
-
-
-sub getType {
-    my ($self) = @_;
-        return 0;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
-use org::allbinary::logic::util::event::EventStrings ();
-use org::allbinary::media::audio::NoSound ();
-use org::allbinary::media::audio::Sound ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::pathfinding::MultipassState ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-
-1;
 

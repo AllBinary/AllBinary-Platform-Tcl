@@ -11,38 +11,55 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.gd.resource
 
-package org::allbinary::game::gd::resource::GDLazyResources;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::gd::resource::GDLazyResources'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageResourceWidthArray} = [];
-    $self->{imageResourceHeightArray} = [];
-    $self->{requiredResourcesBeforeLoadingArray} = [];
+if {[info object isa class ::GDLazyResources]} {
+    oo::define ::GDLazyResources superclass ::JObject
+} else {
+oo::class create ::GDLazyResources {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::GDLazyResources {
+    method initFields_GDLazyResources {} {
+        my jset imageResourceWidthArray {}
+        my jset imageResourceHeightArray {}
+        my jset requiredResourcesBeforeLoadingArray {}
+        my jset imageResourceWidthArray [jarrayfrom [list ]]
+        my jset imageResourceHeightArray [jarrayfrom [list ]]
+        my jset requiredResourcesBeforeLoadingArray [jarrayfrom [list ]]
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_GDLazyResources
+    }
+    
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::gd::resource::GDLazyResources::instance;
+namespace eval ::GDLazyResources {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::GDLazyResources new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::GDLazyResources::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

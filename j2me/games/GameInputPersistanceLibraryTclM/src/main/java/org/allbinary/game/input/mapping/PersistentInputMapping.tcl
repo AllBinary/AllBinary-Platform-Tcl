@@ -14,8 +14,12 @@
 # package org.allbinary.game.input.mapping
 
 #GameInputPersistanceLibrary
+if {[info object isa class ::PersistentInputMapping]} {
+    oo::define ::PersistentInputMapping superclass ::JObject
+} else {
 oo::class create ::PersistentInputMapping {
     superclass ::JObject
+}
 }
 
 oo::define ::PersistentInputMapping {

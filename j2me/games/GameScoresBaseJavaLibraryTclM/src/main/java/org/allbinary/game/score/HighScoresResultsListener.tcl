@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
 
+if {[info object isa class ::HighScoresResultsListener]} {
+    oo::define ::HighScoresResultsListener superclass ::JObject
+} else {
 oo::class create ::HighScoresResultsListener {
     superclass ::JObject
+}
 }
 
 oo::define ::HighScoresResultsListener {

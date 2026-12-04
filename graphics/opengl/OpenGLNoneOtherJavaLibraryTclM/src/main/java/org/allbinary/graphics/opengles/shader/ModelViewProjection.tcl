@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
 
+if {[info object isa class ::ModelViewProjection]} {
+    oo::define ::ModelViewProjection superclass ::JObject
+} else {
 oo::class create ::ModelViewProjection {
     superclass ::JObject
+}
 }
 
 oo::define ::ModelViewProjection {

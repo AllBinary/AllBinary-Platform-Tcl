@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os.windows
 
+if {[info object isa class ::WindowsOperatingSystemFactory]} {
+    oo::define ::WindowsOperatingSystemFactory superclass ::JObject
+} else {
 oo::class create ::WindowsOperatingSystemFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::WindowsOperatingSystemFactory {

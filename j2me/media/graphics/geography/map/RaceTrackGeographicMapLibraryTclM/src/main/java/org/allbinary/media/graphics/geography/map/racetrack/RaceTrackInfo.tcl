@@ -11,141 +11,133 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::RaceTrackInfo;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{id} = undef;
-    $self->{name} = undef;
-    $self->{raceTrackFrictionProperties} = undef;
-    $self->{foregroundBasicColor} = undef;
-    $self->{backgroundBasicColor} = undef;
-    $self->{qualifyTime} = undef;
-    $self->{worstContinuePosition} = undef;
-    $self->{totalLaps} = undef;
+if {[info object isa class ::RaceTrackInfo]} {
+    oo::define ::RaceTrackInfo superclass ::JObject
+} else {
+oo::class create ::RaceTrackInfo {
+    superclass ::JObject
+}
 }
 
+oo::define ::RaceTrackInfo {
+    method initFields_RaceTrackInfo {} {
+        my jset id {}
+        my jset name {}
+        my jset raceTrackFrictionProperties {}
+        my jset foregroundBasicColor {}
+        my jset backgroundBasicColor {}
+        my jset qualifyTime 0
+        my jset worstContinuePosition 0
+        my jset totalLaps 0
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $id, $name, $raceTrackFrictionProperties, $foregroundBasicColor, $backgroundBasicColor, $qualifyTime, $worstContinuePosition, $totalLaps) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{id} = $id;
-        $self->{name} = $name;
-        $self->{raceTrackFrictionProperties} = $raceTrackFrictionProperties;
-        $self->{backgroundBasicColor} = $backgroundBasicColor;
-        $self->{foregroundBasicColor} = $foregroundBasicColor;
-        $self->{qualifyTime} = $qualifyTime;
-        $self->{worstContinuePosition} = $worstContinuePosition;
-        $self->{totalLaps} = $totalLaps;
-    return $self;
+    constructor {id name raceTrackFrictionProperties foregroundBasicColor backgroundBasicColor qualifyTime worstContinuePosition totalLaps} {
+        next
+        my initFields_RaceTrackInfo
+        my jset id $id
+        my jset name $name
+        my jset raceTrackFrictionProperties $raceTrackFrictionProperties
+        my jset backgroundBasicColor $backgroundBasicColor
+        my jset foregroundBasicColor $foregroundBasicColor
+        my jset qualifyTime $qualifyTime
+        my jset worstContinuePosition $worstContinuePosition
+        my jset totalLaps $totalLaps
+    }
+    
+
+    method getId {} {
+        return [my jget id]
+    }
+    
+
+    method setId {id} {
+        my jset id $id
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method setName {name} {
+        my jset name $name
+    }
+    
+
+    method getQualifyTime {} {
+        return [my jget qualifyTime]
+    }
+    
+
+    method setQualifyTime {qualifyTime} {
+        my jset qualifyTime $qualifyTime
+    }
+    
+
+    method getWorstContinuePosition {} {
+        return [my jget worstContinuePosition]
+    }
+    
+
+    method setWorstContinuePosition {worstContinuePosition} {
+        my jset worstContinuePosition $worstContinuePosition
+    }
+    
+
+    method getTotalLaps {} {
+        return [my jget totalLaps]
+    }
+    
+
+    method setTotalLaps {totalLaps} {
+        my jset totalLaps $totalLaps
+    }
+    
+
+    method getForegroundBasicColor {} {
+        return [my jget foregroundBasicColor]
+    }
+    
+
+    method setForegroundBasicColor {foregroundBasicColor} {
+        my jset foregroundBasicColor $foregroundBasicColor
+    }
+    
+
+    method getBackgroundBasicColor {} {
+        return [my jget backgroundBasicColor]
+    }
+    
+
+    method setBackgroundBasicColor {backgroundBasicColor} {
+        my jset backgroundBasicColor $backgroundBasicColor
+    }
+    
+
+    method getRaceTrackFrictionProperties {} {
+        return [my jget raceTrackFrictionProperties]
+    }
+    
+
+    method setRaceTrackFrictionProperties {raceTrackFrictionProperties} {
+        my jset raceTrackFrictionProperties $raceTrackFrictionProperties
+    }
 }
 
-
-sub getId {
-    my ($self) = @_;
-        return $self->{id};
+namespace eval ::RaceTrackInfo {
 }
 
-
-sub setId {
-    my ($self, $id) = @_;
-        $self->{id} = $id;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub setName {
-    my ($self, $name) = @_;
-        $self->{name} = $name;
-}
-
-
-sub getQualifyTime {
-    my ($self) = @_;
-        return $self->{qualifyTime};
-}
-
-
-sub setQualifyTime {
-    my ($self, $qualifyTime) = @_;
-        $self->{qualifyTime} = $qualifyTime;
-}
-
-
-sub getWorstContinuePosition {
-    my ($self) = @_;
-        return $self->{worstContinuePosition};
-}
-
-
-sub setWorstContinuePosition {
-    my ($self, $worstContinuePosition) = @_;
-        $self->{worstContinuePosition} = $worstContinuePosition;
-}
-
-
-sub getTotalLaps {
-    my ($self) = @_;
-        return $self->{totalLaps};
-}
-
-
-sub setTotalLaps {
-    my ($self, $totalLaps) = @_;
-        $self->{totalLaps} = $totalLaps;
-}
-
-
-sub getForegroundBasicColor {
-    my ($self) = @_;
-        return $self->{foregroundBasicColor};
-}
-
-
-sub setForegroundBasicColor {
-    my ($self, $foregroundBasicColor) = @_;
-        $self->{foregroundBasicColor} = $foregroundBasicColor;
-}
-
-
-sub getBackgroundBasicColor {
-    my ($self) = @_;
-        return $self->{backgroundBasicColor};
-}
-
-
-sub setBackgroundBasicColor {
-    my ($self, $backgroundBasicColor) = @_;
-        $self->{backgroundBasicColor} = $backgroundBasicColor;
-}
-
-
-sub getRaceTrackFrictionProperties {
-    my ($self) = @_;
-        return $self->{raceTrackFrictionProperties};
-}
-
-
-sub setRaceTrackFrictionProperties {
-    my ($self, $raceTrackFrictionProperties) = @_;
-        $self->{raceTrackFrictionProperties} = $raceTrackFrictionProperties;
-}
-
-use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColor ();
-
-1;
 

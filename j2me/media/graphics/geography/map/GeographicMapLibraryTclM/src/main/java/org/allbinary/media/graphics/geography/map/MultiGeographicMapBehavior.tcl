@@ -11,36 +11,39 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-package org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::MultiGeographicMapBehavior]} {
+    oo::define ::MultiGeographicMapBehavior superclass ::JObject
+} else {
+oo::class create ::MultiGeographicMapBehavior {
+    superclass ::JObject
+}
 }
 
+oo::define ::MultiGeographicMapBehavior {
+    method initFields_MultiGeographicMapBehavior {} {
+        return
+    }
 
-# throws Exception
-sub getCellTypeAt {
-    my ($self, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $geographicMapCellPosition) = @_;
-        my $size = scalar(@{$geographicMapInterfaceArray});
-        my $cellType = $org::allbinary::media::graphics::geography::map::GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE;
-        for (my $index = $size; --$index >= 0; ) {
-            $cellType = $geographicMapInterfaceArray->[$index]->getCellTypeAt($geographicMapCellPosition);
-            $geographicMapCellTypeArray->[$index] = $cellType;
+    constructor {} {
+        next
+        my initFields_MultiGeographicMapBehavior
+    }
+    
+
+    method getCellTypeAt {geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition} {
+        set size [$geographicMapInterfaceArray length]
+        set cellType [::GeographicMapCellType::staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE]
+        for {set index $size} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set cellType [[$geographicMapInterfaceArray get $index] getCellTypeAt $geographicMapCellPosition]
+            $geographicMapCellTypeArray set $index $cellType
         }
-        return $geographicMapCellTypeArray;
+        return $geographicMapCellTypeArray
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
+namespace eval ::MultiGeographicMapBehavior {
+}
 
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing.registration
 
+if {[info object isa class ::RegistrationConfiguration]} {
+    oo::define ::RegistrationConfiguration superclass ::JObject
+} else {
 oo::class create ::RegistrationConfiguration {
     superclass ::JObject
+}
 }
 
 oo::define ::RegistrationConfiguration {

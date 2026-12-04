@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
+if {[info object isa class ::NullSpecialAnimationFactory]} {
+    oo::define ::NullSpecialAnimationFactory superclass ::JObject
+} else {
 oo::class create ::NullSpecialAnimationFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::NullSpecialAnimationFactory {

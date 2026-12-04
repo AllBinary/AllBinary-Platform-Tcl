@@ -11,169 +11,149 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Processor ::ABRunnable}
 
-package org::allbinary::game::input::PreGameSelectionGameInputProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::canvas::Processor','org::allbinary::game::input::GameInputProcessorInterface','org::allbinary::game::input::PlayerGameInputCompositeInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{gameCanvas} = undef;
-    $self->{preGameSelectorPaintable} = undef;
-    $self->{inputTimeHelper} = 'org::allbinary::time::TimeDelayHelper'->new(650);
-    $self->{nextGameState} = undef;
-    $self->{playerGameInput} = undef;
-    $self->{lockedIndex} = undef;
-    $self->{abRunnable} = 'org::allbinary::game::input::PreGameSelectionRunnable'->new($self);
+if {[info object isa class ::PreGameSelectionGameInputProcessor]} {
+    oo::define ::PreGameSelectionGameInputProcessor superclass ::Processor
+} else {
+oo::class create ::PreGameSelectionGameInputProcessor {
+    superclass ::Processor
+}
 }
 
+oo::define ::PreGameSelectionGameInputProcessor {
+    method initFields_PreGameSelectionGameInputProcessor {} {
+        my jset logUtil {}
+        my jset gameCanvas {}
+        my jset preGameSelectorPaintable {}
+        my jset inputTimeHelper {}
+        my jset nextGameState {}
+        my jset playerGameInput {}
+        my jset lockedIndex 0
+        my jset abRunnable {}
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        my jset inputTimeHelper [::TimeDelayHelper new 650]
+        
+        
+        
+        my jset abRunnable [::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable new [self]]
+        return
+    }
+    
 
-sub new {
-    my ($class, $gameCanvas, $preGameSelectorPaintable, $nextGameState, $lockedIndex) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{gameCanvas} = $gameCanvas;
-        $self->{preGameSelectorPaintable} = $preGameSelectorPaintable;
-        $self->{nextGameState} = $nextGameState;
-        $self->{playerGameInput} = 'org::allbinary::game::input::GameInputProcessorComposite'->new("Pre Game Selection", $self);
-        $self->{lockedIndex} = $lockedIndex;
-    return $self;
-}
+    constructor {gameCanvas preGameSelectorPaintable nextGameState lockedIndex} {
+        next
+        my initFields_PreGameSelectionGameInputProcessor
+        my jset gameCanvas $gameCanvas
+        my jset preGameSelectorPaintable $preGameSelectorPaintable
+        my jset nextGameState $nextGameState
+        my jset playerGameInput [::GameInputProcessorComposite new "Pre Game Selection" [self]]
+        my jset lockedIndex $lockedIndex
+    }
+    
 
+    method process {} {
+        [my getPlayerGameInput] update
+    }
+    
 
-# throws Exception
-sub process {
-    my ($self) = @_;
-        $self->getPlayerGameInput()->update();
-}
-
-
-# throws Exception
-sub onInput {
-    my ($self, $list) = @_;
-        my $size = $list->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $anyType = $list->get($index);
-            my $key = 'org::allbinary::game::input::event::GameKeyEventUtil'->getKey($anyType);
-            if ($key == $javax::microedition::lcdui::Canvas::LEFT || $key == $javax::microedition::lcdui::Canvas::RIGHT || $key == $javax::microedition::lcdui::Canvas::UP || $key == $javax::microedition::lcdui::Canvas::DOWN) {
-                if ($self->{inputTimeHelper}->isTimeTNT()) {
-                    'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::media::audio::SelectSound'->getInstance());
-                    $self->getPreGameSelectorPaintable()->getPreGameSelectionForm()->processInputKey($key);
-                    last;
+    method onInput {list} {
+        set size [$list size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set anyType [$list get $index]
+            set key [::GameKeyEventUtil::getKey $anyType]
+            if {[expr {[expr {[expr {[expr {$key == [::Canvas::staticGet_LEFT]}] || [expr {$key == [::Canvas::staticGet_RIGHT]}]}] || [expr {$key == [::Canvas::staticGet_UP]}]}] || [expr {$key == [::Canvas::staticGet_DOWN]}]}]} {
+                if {[[my jget inputTimeHelper] isTimeTNT]} {
+                    [::SecondaryPlayerQueueFactory::getInstance] add [::SelectSound::getInstance]
+                    [[my getPreGameSelectorPaintable] getPreGameSelectionForm] processInputKey $key
+                    break
                 }
-            } elsif ($key == $javax::microedition::lcdui::Canvas::KEY_NUM0) {
-                my $selectedIndex = $self->{preGameSelectorPaintable}->getPreGameSelectionForm()->getSelectedIndex();
-                if ($selectedIndex < $self->{lockedIndex} || !'org::allbinary::logic::system::security::licensing::LockedUtil'->getInstance()->isLocked()) {
-                    if (!$self->{abRunnable}->isRunning()) {
-                        $self->{abRunnable}->setRunning(1);
-                        'org::allbinary::thread::ThreadObjectUtil'->getInstance()->processThread($self->{abRunnable});
+            } elseif {[expr {$key == [::Canvas::staticGet_KEY_NUM0]}]} {
+                set selectedIndex [[[my jget preGameSelectorPaintable] getPreGameSelectionForm] getSelectedIndex]
+                if {[expr {[expr {$selectedIndex < [my jget lockedIndex]}] || [expr {![[::LockedUtil::getInstance] isLocked]}]}]} {
+                    if {[expr {![[my jget abRunnable] isRunning]}]} {
+                        [my jget abRunnable] setRunning true
+                        [::ThreadObjectUtil::getInstance] processThread [my jget abRunnable]
                     }
-                    last;
+                    break
                 } else {
-                    'org::allbinary::logic::system::security::licensing::LockedFeatureNotificationUtil'->getInstance()->fire();
+                    [::LockedFeatureNotificationUtil::getInstance] fire
                 }
             }
         }
-        $list->clear();
-}
-
-
-sub getPreGameSelectorPaintable {
-    my ($self) = @_;
-        return $self->{preGameSelectorPaintable};
-}
-
-
-# throws Exception
-sub processInput {
-    my ($self, $layerManager) = @_;
-}
-
-
-sub initInputProcessors {
-    my ($self) = @_;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->toString();
-}
-
-
-sub getPlayerGameInput {
-    my ($self) = @_;
-        return $self->{playerGameInput};
-}
-{
-    package org::allbinary::game::input::PreGameSelectionRunnable;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'org::allbinary::thread::ABRunnable';
-    
-
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{inputProcessor} = undef;
+        $list clear
     }
     
 
-    sub new {
-        my ($class, $inputProcessor) = @_;
-        my $self = $class->SUPER::new();
-        _init_fields($self);
-            $self->{inputProcessor} = $inputProcessor;
-        return $self;
+    method getPreGameSelectorPaintable {} {
+        return [my jget preGameSelectorPaintable]
     }
     
 
-    sub run {
-        my ($self) = @_;
+    method processInput {layerManager} {
+    }
+    
+
+    method initInputProcessors {} {
+    }
+    
+
+    method getName {} {
+        return [my toString]
+    }
+    
+
+    method getPlayerGameInput {} {
+        return [my jget playerGameInput]
+    }
+}
+
+namespace eval ::PreGameSelectionGameInputProcessor {
+}
+
+if {[info object isa class ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable]} {
+    oo::define ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable superclass ::ABRunnable
+} else {
+oo::class create ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {
+    superclass ::ABRunnable
+}
+}
+
+oo::define ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {
+    method initFields_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {} {
+        my jset inputProcessor {}
+            
+        return
+    }
+        
+
+        constructor {inputProcessor} {
+        next
+        my initFields_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable
+            my jset inputProcessor $inputProcessor
+        }
+        
+
+        method run {} {
             try {
-                $self->setRunning(1);
-                'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::media::audio::SelectSound'->getInstance());
-                $self->{inputProcessor}->{gameCanvas}->setGameState($self->{inputProcessor}->{nextGameState});
-                'org::allbinary::game::input::event::GameKeyEventHandler'->getInstance()->removeListener($self->{inputProcessor}->getPlayerGameInput());
-                $self->setRunning(0);
-            } catch ($e) {
-                $self->setRunning(0);
-                my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-                my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-                $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
+                my setRunning true
+                [::SecondaryPlayerQueueFactory::getInstance] add [::SelectSound::getInstance]
+                [[my jget inputProcessor] jget gameCanvas] setGameState [[my jget inputProcessor] jget nextGameState]
+                [::GameKeyEventHandler::getInstance] removeListener [[my jget inputProcessor] getPlayerGameInput]
+                my setRunning false
+            } on error {e} {
+                my setRunning false
+                set logUtil [::LogUtil::getInstance]
+                set commonStrings [::CommonStrings::getInstance]
+                $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             }
-    }
-    }
+        }
+}
 
+namespace eval ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {
+}
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Canvas ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::system::security::licensing::LockedFeatureNotificationUtil ();
-use org::allbinary::logic::system::security::licensing::LockedUtil ();
-use org::allbinary::canvas::Processor ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::game::displayable::canvas::PreGameSelectorPaintable ();
-use org::allbinary::game::input::event::GameKeyEventHandler ();
-use org::allbinary::game::input::event::GameKeyEventUtil ();
-use org::allbinary::game::state::GameState ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
-use org::allbinary::media::audio::SelectSound ();
-use org::allbinary::thread::ABRunnable ();
-use org::allbinary::thread::ThreadObjectUtil ();
-use org::allbinary::time::TimeDelayHelper ();
-use org::allbinary::game::input::GameInputProcessorInterface ();
-use org::allbinary::game::input::PlayerGameInputCompositeInterface ();
-use org::allbinary::game::input::GameInputProcessorComposite ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
 
+if {[info object isa class ::ShaderManager]} {
+    oo::define ::ShaderManager superclass ::JObject
+} else {
 oo::class create ::ShaderManager {
     superclass ::JObject
+}
 }
 
 oo::define ::ShaderManager {

@@ -11,70 +11,64 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-package org::allbinary::media::graphics::geography::pathfinding::PathFindingNode;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{parent} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
-    $self->{geographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+if {[info object isa class ::PathFindingNode]} {
+    oo::define ::PathFindingNode superclass ::JObject
+} else {
+oo::class create ::PathFindingNode {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathFindingNode {
+    method initFields_PathFindingNode {} {
+        my jset parent {}
+        my jset geographicMapCellPosition {}
+        my jset parent [[::NullUtil::getInstance] jget NULL_OBJECT]
+        my jset geographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        return
+    }
+    
 
-sub new {
-    my ($class, $parent, $geographicMapCellPosition) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{parent} = $parent;
-        $self->setGeographicMapCellPositionP($geographicMapCellPosition);
-        if ($self->{geographicMapCellPosition} == $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            die ("No GeographicMapCellPosition");
+    constructor {parent geographicMapCellPosition} {
+        next
+        my initFields_PathFindingNode
+        my jset parent $parent
+        my setGeographicMapCellPositionP $geographicMapCellPosition
+        if {[expr {[my jget geographicMapCellPosition] eq [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            error [jexception Exception "No GeographicMapCellPosition"]
         }
-    return $self;
-}
+    }
+    
 
+    method getParentP {} {
+        return [my jget parent]
+    }
+    
 
-sub getParentP {
-    my ($self) = @_;
-        return $self->{parent};
-}
+    method setGeographicMapCellPositionP {geographicMapCellPosition} {
+        my jset geographicMapCellPosition $geographicMapCellPosition
+    }
+    
 
-
-sub setGeographicMapCellPositionP {
-    my ($self, $geographicMapCellPosition) = @_;
-        $self->{geographicMapCellPosition} = $geographicMapCellPosition;
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append(ref($self));
-        $stringBuffer->append('org::allbinary::string::CommonLabels'->getInstance()->{COLON_SEP});
-        $stringBuffer->append(" Path: ");
-        $stringBuffer->append($self->{geographicMapCellPosition}->toString());
-        my $pathFindingNode = $self->getParentP();
-        while (defined($pathFindingNode)) {
-            $stringBuffer->append($pathFindingNode->{geographicMapCellPosition}->toString());
-            $stringBuffer->append('org::allbinary::string::CommonSeps'->getInstance()->{SPACE});
-            $pathFindingNode = $pathFindingNode->getParentP();
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [jclassname [self]]
+        $stringBuffer append [[::CommonLabels::getInstance] jget COLON_SEP]
+        $stringBuffer append " Path: "
+        $stringBuffer append [[my jget geographicMapCellPosition] toString]
+        set pathFindingNode [my getParentP]
+        while {[expr {$pathFindingNode ne {}}]} {
+            $stringBuffer append [[$pathFindingNode jget geographicMapCellPosition] toString]
+            $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
+            set pathFindingNode [$pathFindingNode getParentP]
         }
-        return $stringBuffer->toString();
+        return [$stringBuffer toString]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::string::CommonLabels ();
+namespace eval ::PathFindingNode {
+}
 
-1;
 

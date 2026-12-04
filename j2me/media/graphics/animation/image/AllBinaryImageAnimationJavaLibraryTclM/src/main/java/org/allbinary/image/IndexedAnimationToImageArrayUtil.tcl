@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image
 
+if {[info object isa class ::IndexedAnimationToImageArrayUtil]} {
+    oo::define ::IndexedAnimationToImageArrayUtil superclass ::JObject
+} else {
 oo::class create ::IndexedAnimationToImageArrayUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::IndexedAnimationToImageArrayUtil {

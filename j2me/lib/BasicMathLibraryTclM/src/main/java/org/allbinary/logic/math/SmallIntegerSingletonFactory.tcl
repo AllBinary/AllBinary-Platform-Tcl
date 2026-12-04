@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
 
+if {[info object isa class ::SmallIntegerSingletonFactory]} {
+    oo::define ::SmallIntegerSingletonFactory superclass ::JObject
+} else {
 oo::class create ::SmallIntegerSingletonFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::SmallIntegerSingletonFactory {

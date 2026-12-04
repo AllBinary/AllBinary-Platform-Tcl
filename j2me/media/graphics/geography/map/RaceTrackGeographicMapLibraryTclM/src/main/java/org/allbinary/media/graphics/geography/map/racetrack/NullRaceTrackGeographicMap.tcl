@@ -11,145 +11,135 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::NullRaceTrackGeographicMap;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterface';
-
-tie our $NULL_RACE_TRACK_GEOGRAPHIC_MAP, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::racetrack::NullRaceTrackGeographicMap'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NullRaceTrackGeographicMap]} {
+    oo::define ::NullRaceTrackGeographicMap superclass ::JObject
+} else {
+oo::class create ::NullRaceTrackGeographicMap {
+    superclass ::JObject
+}
 }
 
+oo::define ::NullRaceTrackGeographicMap {
+    method initFields_NullRaceTrackGeographicMap {} {
+        return
+    }
 
-sub getId {
-    my ($self) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+        my initFields_NullRaceTrackGeographicMap
+    }
+    
+
+    method getId {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getName {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method reset {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getAllBinaryTiledLayer {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCellPositionsAt {layer currentCellPositionArray cellPositionArray} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCellPositionAtXY {x y} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCellPositionAtXYNoThrow {x y} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCellTypeFromMapCellTypeInt {cellTypeId} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCellTypeAtXY {x y} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getCellTypeAt {geographicMapCellPosition} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getGeographicMapCellPositionFactory {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getGeographicMapCellPositionFactoryInterface {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getForegroundBasicColor {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getBackgroundBasicColor {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getRaceTrackInfo {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setRaceTrackInfo {aRaceTrackInfo} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getRaceTrackData {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method setRaceTrackData {raceTrackData} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-sub getName {
-    my ($self) = @_;
-        die ("RuntimeException");
+namespace eval ::NullRaceTrackGeographicMap {
+    variable NULL_RACE_TRACK_GEOGRAPHIC_MAPValue {}
+    variable NULL_RACE_TRACK_GEOGRAPHIC_MAPSet 0
+    proc staticGet_NULL_RACE_TRACK_GEOGRAPHIC_MAP {} {
+        variable NULL_RACE_TRACK_GEOGRAPHIC_MAPValue
+        variable NULL_RACE_TRACK_GEOGRAPHIC_MAPSet
+        if {!$NULL_RACE_TRACK_GEOGRAPHIC_MAPSet} {
+            set NULL_RACE_TRACK_GEOGRAPHIC_MAPSet 1
+            set NULL_RACE_TRACK_GEOGRAPHIC_MAPValue [::NullRaceTrackGeographicMap new]
+        }
+        return $NULL_RACE_TRACK_GEOGRAPHIC_MAPValue
+    }
+    proc staticSet_NULL_RACE_TRACK_GEOGRAPHIC_MAP {value} {
+        variable NULL_RACE_TRACK_GEOGRAPHIC_MAPValue
+        variable NULL_RACE_TRACK_GEOGRAPHIC_MAPSet
+        set NULL_RACE_TRACK_GEOGRAPHIC_MAPSet 1
+        set NULL_RACE_TRACK_GEOGRAPHIC_MAPValue $value
+    }
 }
 
-
-sub reset {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getAllBinaryTiledLayer {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getCellPositionsAt {
-    my ($self, $layer, $currentCellPositionArray, $cellPositionArray) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getCellPositionAtXY {
-    my ($self, $x, $y) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getCellPositionAtXYNoThrow {
-    my ($self, $x, $y) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getCellTypeFromMapCellTypeInt {
-    my ($self, $cellTypeId) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getCellTypeAtXY {
-    my ($self, $x, $y) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub getCellTypeAt {
-    my ($self, $geographicMapCellPosition) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getGeographicMapCellPositionFactory {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getGeographicMapCellPositionFactoryInterface {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getForegroundBasicColor {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getBackgroundBasicColor {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getRaceTrackInfo {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub setRaceTrackInfo {
-    my ($self, $aRaceTrackInfo) = @_;
-        die ("RuntimeException");
-}
-
-
-sub getRaceTrackData {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-sub setRaceTrackData {
-    my ($self, $raceTrackData) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::layer::Layer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapInterface ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
 
+if {[info object isa class ::SensorGameUpdateProcessor]} {
+    oo::define ::SensorGameUpdateProcessor superclass ::JObject
+} else {
 oo::class create ::SensorGameUpdateProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::SensorGameUpdateProcessor {

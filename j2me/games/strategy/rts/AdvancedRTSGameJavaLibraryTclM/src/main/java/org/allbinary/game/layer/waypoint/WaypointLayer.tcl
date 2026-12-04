@@ -11,110 +11,86 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AdvancedRTSGameLayer}
 
-package org::allbinary::game::layer::waypoint::WaypointLayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::AdvancedRTSGameLayer';
-
-
-
-sub new {
-    my ($class, $remoteInfo, $parentLayer, $groupInterface, $rootName, $name, $animationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y) = @_;
-    my $self = $class->SUPER::new($remoteInfo, $parentLayer, 'org::allbinary::game::layer::AdvancedRTSProperties'->createProperties(), $groupInterface, $rootName, $name, 'org::allbinary::game::health::Health'->new(1000), 'org::allbinary::game::input::form::NullRTSFormInputFactory'->getInstance(), $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y, 'org::allbinary::game::view::TileLayerPositionIntoViewPosition'->new());
-        # super(...) made $self above
-        $self->setCollidableInferface('org::allbinary::game::layer::waypoint::CollidableWaypointBehavior'->new(1));
-        $self->getWaypointBehavior()->setWaypoint('org::allbinary::game::layer::waypoint::Waypoint'->new($self, 'org::allbinary::media::audio::AttackSound'->getInstance()));
-        $self->setAnimationInterface($self->{indexedButShouldBeRotationAnimationInterface});
-    return $self;
+if {[info object isa class ::WaypointLayer]} {
+    oo::define ::WaypointLayer superclass ::AdvancedRTSGameLayer
+} else {
+oo::class create ::WaypointLayer {
+    superclass ::AdvancedRTSGameLayer
+}
 }
 
+oo::define ::WaypointLayer {
+    method initFields_WaypointLayer {} {
+        return
+    }
+    
 
-sub construct {
-    my ($self, $rtsPlayerLayerInterface) = @_;
-        $self->{percentCompleteP} = 100;
-        $self->initVisibility($rtsPlayerLayerInterface);
-}
+    constructor {remoteInfo parentLayer groupInterface rootName name animationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y} {
+        next $remoteInfo $parentLayer [::AdvancedRTSProperties::createProperties] $groupInterface $rootName $name [::Health new 1000] [::NullRTSFormInputFactory::getInstance] $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y [::TileLayerPositionIntoViewPosition new]
+        my initFields_WaypointLayer
+        my setCollidableInferface [::CollidableWaypointBehavior new true]
+        [my getWaypointBehavior] setWaypoint [::Waypoint new [self] [::AttackSound::getInstance]]
+        my setAnimationInterface [my jget indexedButShouldBeRotationAnimationInterface]
+    }
+    
 
+    method construct {rtsPlayerLayerInterface} {
+        my jset percentCompleteP 100
+        my initVisibility $rtsPlayerLayerInterface
+    }
+    
 
-sub paint {
-    my ($self, $graphics) = @_;
-        if ($self->isVisible()) {
-            $self->SUPER::paint($graphics);
+    method paint {graphics} {
+        if {[my isVisible]} {
+            next $graphics
         }
-}
+    }
+    
 
-
-sub processTick {
-    my ($self, $allBinaryLayerManager) = @_;
+    method processTick {allBinaryLayerManager} {
         try {
-            $self->{indexedButShouldBeRotationAnimationInterface}->nextFrame();
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "processTick", $e);
+            [my jget indexedButShouldBeRotationAnimationInterface] nextFrame
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "processTick" $e
         }
-}
+    }
+    
 
+    method damage {damage damageType} {
+    }
+    
 
-sub damage {
-    my ($self, $damage, $damageType) = @_;
-}
+    method getDamage {damageType} {
+        return 0
+    }
+    
 
-
-# throws Exception
-sub getDamage {
-    my ($self, $damageType) = @_;
-        return 0;
-}
-
-
-# throws Exception
-sub setDestroyed {
-    my ($self, $destroyed) = @_;
-        $self->SUPER::setDestroyed($destroyed);
-        if ($self->isDestroyed()) {
-            'org::allbinary::game::layer::waypoint::WaypointCellPositionHistory'->getInstance()->removeLayer($self);
+    method setDestroyed {destroyed} {
+        next $destroyed
+        if {[my isDestroyed]} {
+            [::WaypointCellPositionHistory::getInstance] removeLayer [self]
         }
+    }
+    
+
+    method getType {} {
+        return [::WaypointLayer::getStaticType]
+    }
+    
+    
+
+    method isSelfUpgradeable {} {
+        return false
+    }
 }
 
-
-sub getType {
-    my ($self) = @_;
-        return 'org::allbinary::game::layer::waypoint::WaypointLayer'->getStaticType();
+namespace eval ::WaypointLayer {
+    proc getStaticType {} {
+        return 4
+    }
 }
 
-
-sub getStaticType {
-    my ($class) = @_;
-        return 4;
-}
-
-
-sub isSelfUpgradeable {
-    my ($self) = @_;
-        return 0;
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::game::health::Health ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::input::form::NullRTSFormInputFactory ();
-use org::allbinary::game::layer::AdvancedRTSGameLayer ();
-use org::allbinary::game::layer::AdvancedRTSProperties ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::view::TileLayerPositionIntoViewPosition ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::media::audio::AttackSound ();
-use org::allbinary::game::layer::waypoint::CollidableWaypointBehavior ();
-use org::allbinary::game::layer::waypoint::Waypoint ();
-use org::allbinary::game::layer::waypoint::WaypointCellPositionHistory ();
-
-1;
 

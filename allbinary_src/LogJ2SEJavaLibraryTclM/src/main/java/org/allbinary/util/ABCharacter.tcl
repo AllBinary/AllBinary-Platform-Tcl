@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.util
 
+if {[info object isa class ::ABCharacter]} {
+    oo::define ::ABCharacter superclass ::JObject
+} else {
 oo::class create ::ABCharacter {
     superclass ::JObject
+}
 }
 
 oo::define ::ABCharacter {

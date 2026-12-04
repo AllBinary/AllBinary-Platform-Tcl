@@ -11,23 +11,28 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-# Java interface
-package org::allbinary::game::input::LayerPositionFinderInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getLayerInterface {
-    my ($self, $geographicMapCellPosition) = @_;
-    die "abstract method getLayerInterface";
+if {[info object isa class ::LayerPositionFinderInterface]} {
+    oo::define ::LayerPositionFinderInterface superclass ::JObject
+} else {
+oo::class create ::LayerPositionFinderInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
+oo::define ::LayerPositionFinderInterface {
+    method initFields_LayerPositionFinderInterface {} {
+        return
+    }
+    
 
-1;
+    method getLayerInterface {geographicMapCellPosition} {
+        error [jexception AbstractMethodError getLayerInterface]
+    }
+}
+
+namespace eval ::LayerPositionFinderInterface {
+}
+
 

@@ -11,34 +11,38 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-# Java interface
-package org::allbinary::game::input::BuildMenuCompositeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getCurrentScrollSelectionForm {
-    my ($self) = @_;
-    die "abstract method getCurrentScrollSelectionForm";
+if {[info object isa class ::BuildMenuCompositeInterface]} {
+    oo::define ::BuildMenuCompositeInterface superclass ::JObject
+} else {
+oo::class create ::BuildMenuCompositeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::BuildMenuCompositeInterface {
+    method initFields_BuildMenuCompositeInterface {} {
+        return
+    }
+    
 
-sub setCurrentScrollSelectionForm {
-    my ($self, $currentScrollSelectionForm) = @_;
-    die "abstract method setCurrentScrollSelectionForm";
+    method getCurrentScrollSelectionForm {} {
+        error [jexception AbstractMethodError getCurrentScrollSelectionForm]
+    }
+    
+
+    method setCurrentScrollSelectionForm {currentScrollSelectionForm} {
+        error [jexception AbstractMethodError setCurrentScrollSelectionForm]
+    }
+    
+
+    method getBuildingScrollSelectionForm {} {
+        error [jexception AbstractMethodError getBuildingScrollSelectionForm]
+    }
 }
 
-
-sub getBuildingScrollSelectionForm {
-    my ($self) = @_;
-    die "abstract method getBuildingScrollSelectionForm";
+namespace eval ::BuildMenuCompositeInterface {
 }
 
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-
-1;
 

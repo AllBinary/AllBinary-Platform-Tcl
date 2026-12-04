@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.data.tree.dom
 
+if {[info object isa class ::DomData]} {
+    oo::define ::DomData superclass ::JObject
+} else {
 oo::class create ::DomData {
     superclass ::JObject
+}
 }
 
 oo::define ::DomData {

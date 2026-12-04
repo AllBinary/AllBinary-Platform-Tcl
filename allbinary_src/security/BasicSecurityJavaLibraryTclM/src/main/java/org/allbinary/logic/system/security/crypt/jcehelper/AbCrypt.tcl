@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt.jcehelper
 
+if {[info object isa class ::AbCrypt]} {
+    oo::define ::AbCrypt superclass ::JObject
+} else {
 oo::class create ::AbCrypt {
     superclass ::JObject
+}
 }
 
 oo::define ::AbCrypt {

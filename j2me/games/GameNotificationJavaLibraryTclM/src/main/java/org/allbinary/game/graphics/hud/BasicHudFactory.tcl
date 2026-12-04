@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.graphics.hud
 
+if {[info object isa class ::BasicHudFactory]} {
+    oo::define ::BasicHudFactory superclass ::JObject
+} else {
 oo::class create ::BasicHudFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicHudFactory {

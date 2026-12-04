@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics.acceleration
 
+if {[info object isa class ::AccelerateableInterface]} {
+    oo::define ::AccelerateableInterface superclass ::JObject
+} else {
 oo::class create ::AccelerateableInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::AccelerateableInterface {

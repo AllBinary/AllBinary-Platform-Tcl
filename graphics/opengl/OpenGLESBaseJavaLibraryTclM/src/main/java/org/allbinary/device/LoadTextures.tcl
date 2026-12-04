@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.device
 
+if {[info object isa class ::LoadTextures]} {
+    oo::define ::LoadTextures superclass ::JObject
+} else {
 oo::class create ::LoadTextures {
     superclass ::JObject
+}
 }
 
 oo::define ::LoadTextures {

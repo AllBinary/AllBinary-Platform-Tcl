@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::GPoint]} {
+    oo::define ::GPoint superclass ::JObject
+} else {
 oo::class create ::GPoint {
     superclass ::JObject
+}
 }
 
 oo::define ::GPoint {

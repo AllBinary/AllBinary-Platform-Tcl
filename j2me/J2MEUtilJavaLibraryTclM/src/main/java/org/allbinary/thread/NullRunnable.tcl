@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.thread
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ARunnable}
 
+if {[info object isa class ::NullRunnable]} {
+    oo::define ::NullRunnable superclass ::ARunnable
+} else {
 oo::class create ::NullRunnable {
     superclass ::ARunnable
+}
 }
 
 oo::define ::NullRunnable {

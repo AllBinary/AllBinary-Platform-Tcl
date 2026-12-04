@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.bounds.event
 
+if {[info object isa class ::BoundsChangeEventListener]} {
+    oo::define ::BoundsChangeEventListener superclass ::JObject
+} else {
 oo::class create ::BoundsChangeEventListener {
     superclass ::JObject
+}
 }
 
 oo::define ::BoundsChangeEventListener {

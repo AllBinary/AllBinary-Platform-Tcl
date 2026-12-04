@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
 
+if {[info object isa class ::ItemArraySingletonFactoryInterface]} {
+    oo::define ::ItemArraySingletonFactoryInterface superclass ::JObject
+} else {
 oo::class create ::ItemArraySingletonFactoryInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ItemArraySingletonFactoryInterface {

@@ -11,263 +11,250 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WaypointPathRunnableBase ::ARunnable ::ARunnable ::ARunnable}
 
-package org::allbinary::game::layer::MultipassWaypointPathRunnable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::WaypointPathRunnableBase';
+if {[info object isa class ::MultipassWaypointPathRunnable]} {
+    oo::define ::MultipassWaypointPathRunnable superclass ::WaypointPathRunnableBase
+} else {
+oo::class create ::MultipassWaypointPathRunnable {
+    superclass ::WaypointPathRunnableBase
+}
+}
 
+oo::define ::MultipassWaypointPathRunnable {
+    method initFields_MultipassWaypointPathRunnable {} {
+        my jset logUtil {}
+        my jset basicArrayListUtil {}
+        my jset multipassState {}
+        my jset done false
+        my jset list {}
+        my jset pathFindingInfo {}
+        my jset FIRST_RUNNABLE {}
+        my jset SECOND_RUNNABLE {}
+        my jset END_RUNNABLE {}
+        my jset ALREADY_ENDED_RUNNABLE {}
+        my jset currentPassRunnable {}
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
+        my jset multipassState [::MultipassState new]
+        my jset done false
+        my jset list [[my jget basicArrayListUtil] getImmutableInstance]
+        my jset pathFindingInfo [[::NullUtil::getInstance] jget NULL_OBJECT]
+        my jset FIRST_RUNNABLE [::MultipassWaypointPathRunnable_FirstRunnable new [self]]
+        my jset SECOND_RUNNABLE [::MultipassWaypointPathRunnable_SecondRunnable new [self]]
+        my jset END_RUNNABLE [::MultipassWaypointPathRunnable_EndRunnable new [self]]
+        my jset ALREADY_ENDED_RUNNABLE [::ARunnable new]
+        my jset currentPassRunnable [my jget FIRST_RUNNABLE]
+        return
+    }
+    
 
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
-    $self->{multipassState} = 'org::allbinary::media::graphics::geography::pathfinding::MultipassState'->new();
-    $self->{done} = 0;
-    $self->{list} = $self->{basicArrayListUtil}->getImmutableInstance();
-    $self->{pathFindingInfo} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
-    $self->{FIRST_RUNNABLE} = 'org::allbinary::game::layer::FirstRunnable'->new($self);
-    $self->{SECOND_RUNNABLE} = 'org::allbinary::game::layer::SecondRunnable'->new($self);
-    $self->{END_RUNNABLE} = 'org::allbinary::game::layer::EndRunnable'->new($self);
-    $self->{ALREADY_ENDED_RUNNABLE} = do {
-        package org::allbinary::thread::ARunnable::AnonymousN66915 { our @ISA = ('org::allbinary::thread::ARunnable', 'java::lang::Object');
+    constructor {} {
+        next
+        my initFields_MultipassWaypointPathRunnable
+    }
+    
+
+    method setRunning {isRunning} {
+        my jset runningP $isRunning
+        if {[my jget runningP]} {
+            my reset
+            my jset done false
+        }
+    }
+    
+
+    method run {} {
+        set logUtil [::LogUtil::getInstance]
+        try {
+            [my jget currentPassRunnable] run
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
+            my setRunning false
+        }
+    }
+    
+
+    method reset2 {} {
+        [my jget multipassState] jset step 0
+        [my jget multipassState] jset iteration 0
+        [my jget multipassState] jset iteration2 0
+        my jset pathFindingInfo [[::NullUtil::getInstance] jget NULL_OBJECT]
+    }
+    
+
+    method finish {} {
+        my reset2
+        my jset currentPassRunnable [my jget ALREADY_ENDED_RUNNABLE]
+        my jset done true
+    }
+    
+
+    method isDone {} {
+        return [my jget done]
+    }
+    
+
+    method reset {} {
+        my reset2
+        my jset currentPassRunnable [my jget FIRST_RUNNABLE]
+        my jset done false
+    }
+    
+
+    method processFirstRunnable {} {
+        try {
+            [[my jget pathFindingLayer] getWaypointRunnableLogHelper] start [my jget pathFindingLayer]
+            my reset2
+            set geographicMapCellPosition [[my jget pathFindingLayer] getCurrentGeographicMapCellPosition]
+            if {[expr {$geographicMapCellPosition eq {}}]} {
+                error [jexception Exception "Should never be running here"]
+            }
+            my jset pathFindingInfo [[[[my jget targetPathFindingLayer] getWaypointBehavior] getWaypoint] getPathFindingInfo $geographicMapCellPosition]
+            set localPathFindingInfo [my jget pathFindingInfo]
+            my jset list [[[[my jget targetPathFindingLayer] getWaypointBehavior] getWaypoint] getPathsList $geographicMapCellPosition $localPathFindingInfo [my jget multipassState]]
+            if {[expr {[my jget list] ne [[my jget basicArrayListUtil] getImmutableInstance]}]} {
+                [my jget END_RUNNABLE] run
+            } else {
+                my jset currentPassRunnable [my jget SECOND_RUNNABLE]
+            }
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
+            my setRunning false
+            my finish
+        }
+    }
+    
+
+    method processSecondRunnable {} {
+        try {
+            set geographicMapCellPosition [[my jget pathFindingLayer] getCurrentGeographicMapCellPosition]
+            set localPathFindingInfo [my jget pathFindingInfo]
+            my jset list [[[[my jget targetPathFindingLayer] getWaypointBehavior] getWaypoint] getPathsList $geographicMapCellPosition $localPathFindingInfo [my jget multipassState]]
+            if {[expr {[my jget list] ne [[my jget basicArrayListUtil] getImmutableInstance]}]} {
+                [my jget END_RUNNABLE] run
+            }
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
+            my setRunning false
+            my finish
+        }
+    }
+    
+
+    method processEndRunnable {} {
+        try {
+            set waypointBehavior [[my jget pathFindingLayer] getWaypointBehavior]
+            $waypointBehavior setWaypointPathsList [my jget list]
+            [[my jget pathFindingLayer] getWaypointRunnableLogHelper] end [my jget pathFindingLayer]
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
+            my setRunning false
+        }
+        my finish
+    }
+}
+
+namespace eval ::MultipassWaypointPathRunnable {
+}
+
+if {[info object isa class ::MultipassWaypointPathRunnable_FirstRunnable]} {
+    oo::define ::MultipassWaypointPathRunnable_FirstRunnable superclass ::ARunnable
+} else {
+oo::class create ::MultipassWaypointPathRunnable_FirstRunnable {
+    superclass ::ARunnable
+}
+}
+
+oo::define ::MultipassWaypointPathRunnable_FirstRunnable {
+    method initFields_MultipassWaypointPathRunnable_FirstRunnable {} {
+        my jset multipassWaypointPathRunnable {}
+            
+        return
+    }
         
 
-        sub run {
-            my ($self) = @_;
-            die ("RuntimeException");
+        constructor {multipassWaypointPathRunnable} {
+        next
+        my initFields_MultipassWaypointPathRunnable_FirstRunnable
+            my jset multipassWaypointPathRunnable $multipassWaypointPathRunnable
         }
-        }
-        'org::allbinary::thread::ARunnable::AnonymousN66915'->can('new') ? 'org::allbinary::thread::ARunnable::AnonymousN66915'->new() : bless({}, 'org::allbinary::thread::ARunnable::AnonymousN66915')
-    };
-    $self->{currentPassRunnable} = $self->{FIRST_RUNNABLE};
-}
+        
 
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
-
-
-sub setRunning {
-    my ($self, $isRunning) = @_;
-        $self->{runningP} = $isRunning;
-        if ($self->{runningP}) {
-            $self->reset();
-            $self->{done} = 0;
+        method run {} {
+            [my jget multipassWaypointPathRunnable] processFirstRunnable
         }
 }
 
+namespace eval ::MultipassWaypointPathRunnable_FirstRunnable {
+}
 
-sub run {
-    my ($self) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        try {
-            $self->{currentPassRunnable}->run();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $logUtil->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            $self->setRunning(0);
+#    private boolean first = true;
+if {[info object isa class ::MultipassWaypointPathRunnable_SecondRunnable]} {
+    oo::define ::MultipassWaypointPathRunnable_SecondRunnable superclass ::ARunnable
+} else {
+oo::class create ::MultipassWaypointPathRunnable_SecondRunnable {
+    superclass ::ARunnable
+}
+}
+
+oo::define ::MultipassWaypointPathRunnable_SecondRunnable {
+    method initFields_MultipassWaypointPathRunnable_SecondRunnable {} {
+        my jset multipassWaypointPathRunnable {}
+            
+        return
+    }
+        
+
+        constructor {multipassWaypointPathRunnable} {
+        next
+        my initFields_MultipassWaypointPathRunnable_SecondRunnable
+            my jset multipassWaypointPathRunnable $multipassWaypointPathRunnable
+        }
+        
+
+        method run {} {
+            [my jget multipassWaypointPathRunnable] processSecondRunnable
         }
 }
 
-
-sub reset2 {
-    my ($self) = @_;
-        $self->{multipassState}->{step} = 0;
-        $self->{multipassState}->{iteration} = 0;
-        $self->{multipassState}->{iteration2} = 0;
-        $self->{pathFindingInfo} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+namespace eval ::MultipassWaypointPathRunnable_SecondRunnable {
 }
 
-
-sub finish {
-    my ($self) = @_;
-        $self->reset2();
-        $self->{currentPassRunnable} = $self->{ALREADY_ENDED_RUNNABLE};
-        $self->{done} = 1;
+if {[info object isa class ::MultipassWaypointPathRunnable_EndRunnable]} {
+    oo::define ::MultipassWaypointPathRunnable_EndRunnable superclass ::ARunnable
+} else {
+oo::class create ::MultipassWaypointPathRunnable_EndRunnable {
+    superclass ::ARunnable
+}
 }
 
+oo::define ::MultipassWaypointPathRunnable_EndRunnable {
+    method initFields_MultipassWaypointPathRunnable_EndRunnable {} {
+        my jset multipassWaypointPathRunnable {}
+            
+        return
+    }
+        
 
-sub isDone {
-    my ($self) = @_;
-        return $self->{done};
-}
+        constructor {multipassWaypointPathRunnable} {
+        next
+        my initFields_MultipassWaypointPathRunnable_EndRunnable
+            my jset multipassWaypointPathRunnable $multipassWaypointPathRunnable
+        }
+        
 
-
-sub reset {
-    my ($self) = @_;
-        $self->reset2();
-        $self->{currentPassRunnable} = $self->{FIRST_RUNNABLE};
-        $self->{done} = 0;
-}
-
-
-sub processFirstRunnable {
-    my ($self) = @_;
-        try {
-            $self->{pathFindingLayer}->getWaypointRunnableLogHelper()->start($self->{pathFindingLayer});
-            $self->reset2();
-            my $geographicMapCellPosition = $self->{pathFindingLayer}->getCurrentGeographicMapCellPosition();
-            if (!defined($geographicMapCellPosition)) {
-                die ("Should never be running here");
-            }
-            $self->{pathFindingInfo} = $self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathFindingInfo($geographicMapCellPosition);
-            my $localPathFindingInfo = $self->{pathFindingInfo};
-            $self->{list} = $self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathsList($geographicMapCellPosition, $localPathFindingInfo, $self->{multipassState});
-            if ($self->{list} != $self->{basicArrayListUtil}->getImmutableInstance()) {
-                $self->{END_RUNNABLE}->run();
-            } else {
-                $self->{currentPassRunnable} = $self->{SECOND_RUNNABLE};
-            }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            $self->setRunning(0);
-            $self->finish();
+        method run {} {
+            [my jget multipassWaypointPathRunnable] processEndRunnable
         }
 }
 
-
-sub processSecondRunnable {
-    my ($self) = @_;
-        try {
-            my $geographicMapCellPosition = $self->{pathFindingLayer}->getCurrentGeographicMapCellPosition();
-            my $localPathFindingInfo = $self->{pathFindingInfo};
-            $self->{list} = $self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathsList($geographicMapCellPosition, $localPathFindingInfo, $self->{multipassState});
-            if ($self->{list} != $self->{basicArrayListUtil}->getImmutableInstance()) {
-                $self->{END_RUNNABLE}->run();
-            }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            $self->setRunning(0);
-            $self->finish();
-        }
+namespace eval ::MultipassWaypointPathRunnable_EndRunnable {
 }
 
-
-sub processEndRunnable {
-    my ($self) = @_;
-        try {
-            my $waypointBehavior = $self->{pathFindingLayer}->getWaypointBehavior();
-            $waypointBehavior->setWaypointPathsList($self->{list});
-            $self->{pathFindingLayer}->getWaypointRunnableLogHelper()->end($self->{pathFindingLayer});
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            $self->setRunning(0);
-        }
-        $self->finish();
-}
-{
-    package org::allbinary::game::layer::FirstRunnable;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'org::allbinary::thread::ARunnable';
-    
-
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{multipassWaypointPathRunnable} = undef;
-    }
-    
-
-    sub new {
-        my ($class, $multipassWaypointPathRunnable) = @_;
-        my $self = $class->SUPER::new();
-        _init_fields($self);
-            $self->{multipassWaypointPathRunnable} = $multipassWaypointPathRunnable;
-        return $self;
-    }
-    
-
-    sub run {
-        my ($self) = @_;
-            $self->{multipassWaypointPathRunnable}->processFirstRunnable();
-    }
-    }
-
-{
-    #    private boolean first = true;
-    package org::allbinary::game::layer::SecondRunnable;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'org::allbinary::thread::ARunnable';
-    
-
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{multipassWaypointPathRunnable} = undef;
-    }
-    
-
-    sub new {
-        my ($class, $multipassWaypointPathRunnable) = @_;
-        my $self = $class->SUPER::new();
-        _init_fields($self);
-            $self->{multipassWaypointPathRunnable} = $multipassWaypointPathRunnable;
-        return $self;
-    }
-    
-
-    sub run {
-        my ($self) = @_;
-            $self->{multipassWaypointPathRunnable}->processSecondRunnable();
-    }
-    }
-
-{
-    package org::allbinary::game::layer::EndRunnable;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use parent -norequire,'org::allbinary::thread::ARunnable';
-    
-
-    sub _init_fields {
-        my ($self) = @_;
-        $self->{multipassWaypointPathRunnable} = undef;
-    }
-    
-
-    sub new {
-        my ($class, $multipassWaypointPathRunnable) = @_;
-        my $self = $class->SUPER::new();
-        _init_fields($self);
-            $self->{multipassWaypointPathRunnable} = $multipassWaypointPathRunnable;
-        return $self;
-    }
-    
-
-    sub run {
-        my ($self) = @_;
-            $self->{multipassWaypointPathRunnable}->processEndRunnable();
-    }
-    }
-
-
-use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::thread::ARunnable ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::pathfinding::MultipassState ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::game::layer::WaypointPathRunnableBase ();
-
-1;
 

@@ -11,52 +11,62 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input.form
 
-package org::allbinary::game::input::form::PrimaryWaypointHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::form::PrimaryWaypointHelper'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{waypointLayer} = $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER;
+if {[info object isa class ::PrimaryWaypointHelper]} {
+    oo::define ::PrimaryWaypointHelper superclass ::JObject
+} else {
+oo::class create ::PrimaryWaypointHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::PrimaryWaypointHelper {
+    method initFields_PrimaryWaypointHelper {} {
+        my jset waypointLayer {}
+        my jset waypointLayer [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::input::form::PrimaryWaypointHelper::instance;
+    constructor {} {
+        next
+        my initFields_PrimaryWaypointHelper
+    }
+    
+
+    method getWaypointLayer {} {
+        return [my jget waypointLayer]
+    }
+    
+
+    method setWaypointLayer {waypointLayer} {
+        my jset waypointLayer $waypointLayer
+    }
 }
 
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+namespace eval ::PrimaryWaypointHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PrimaryWaypointHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PrimaryWaypointHelper::staticGet_instance]
+    }
 }
 
-
-sub getWaypointLayer {
-    my ($self) = @_;
-        return $self->{waypointLayer};
-}
-
-
-sub setWaypointLayer {
-    my ($self, $waypointLayer) = @_;
-        $self->{waypointLayer} = $waypointLayer;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::NullPathFindingLayer ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::waypoint::WaypointLayer ();
-
-1;
 

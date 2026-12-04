@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
 
+if {[info object isa class ::SmallLongFactory]} {
+    oo::define ::SmallLongFactory superclass ::JObject
+} else {
 oo::class create ::SmallLongFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::SmallLongFactory {

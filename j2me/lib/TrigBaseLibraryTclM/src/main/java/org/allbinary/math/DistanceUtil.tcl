@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.math
 
+if {[info object isa class ::DistanceUtil]} {
+    oo::define ::DistanceUtil superclass ::JObject
+} else {
 oo::class create ::DistanceUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::DistanceUtil {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.init.crypt.jcehelper
 
+if {[info object isa class ::CryptInterface]} {
+    oo::define ::CryptInterface superclass ::JObject
+} else {
 oo::class create ::CryptInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::CryptInterface {

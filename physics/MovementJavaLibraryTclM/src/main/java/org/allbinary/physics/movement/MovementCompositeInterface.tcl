@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.physics.movement
 
+if {[info object isa class ::MovementCompositeInterface]} {
+    oo::define ::MovementCompositeInterface superclass ::JObject
+} else {
 oo::class create ::MovementCompositeInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::MovementCompositeInterface {

@@ -11,27 +11,32 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
 
-package org::allbinary::game::behavior::topview::InitialJumpBehavior;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::InitialJumpBehavior]} {
+    oo::define ::InitialJumpBehavior superclass ::JObject
+} else {
+oo::class create ::InitialJumpBehavior {
+    superclass ::JObject
+}
 }
 
+oo::define ::InitialJumpBehavior {
+    method initFields_InitialJumpBehavior {} {
+        return
+    }
 
-sub process {
-    my ($self) = @_;
+    constructor {} {
+        next
+        my initFields_InitialJumpBehavior
+    }
+    
+
+    method process {} {
+    }
 }
 
-use java::lang::Object ();
+namespace eval ::InitialJumpBehavior {
+}
 
-1;
 

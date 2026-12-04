@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.direction
 
+if {[info object isa class ::DirectionalInterface]} {
+    oo::define ::DirectionalInterface superclass ::JObject
+} else {
 oo::class create ::DirectionalInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::DirectionalInterface {

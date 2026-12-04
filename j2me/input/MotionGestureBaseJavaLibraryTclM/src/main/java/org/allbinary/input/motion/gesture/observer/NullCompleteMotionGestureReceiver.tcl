@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
 
+if {[info object isa class ::NullCompleteMotionGestureReceiver]} {
+    oo::define ::NullCompleteMotionGestureReceiver superclass ::JObject
+} else {
 oo::class create ::NullCompleteMotionGestureReceiver {
     superclass ::JObject
+}
 }
 
 oo::define ::NullCompleteMotionGestureReceiver {

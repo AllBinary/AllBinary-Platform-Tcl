@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
 
+if {[info object isa class ::PickedUpLayerTypeFactory]} {
+    oo::define ::PickedUpLayerTypeFactory superclass ::JObject
+} else {
 oo::class create ::PickedUpLayerTypeFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::PickedUpLayerTypeFactory {

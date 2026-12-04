@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
+if {[info object isa class ::LockedResources]} {
+    oo::define ::LockedResources superclass ::JObject
+} else {
 oo::class create ::LockedResources {
     superclass ::JObject
+}
 }
 
 oo::define ::LockedResources {

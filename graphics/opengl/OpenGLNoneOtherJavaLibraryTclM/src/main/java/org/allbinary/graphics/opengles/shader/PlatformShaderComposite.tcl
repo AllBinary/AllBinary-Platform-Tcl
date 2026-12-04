@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ShaderComposite}
 
+if {[info object isa class ::PlatformShaderComposite]} {
+    oo::define ::PlatformShaderComposite superclass ::ShaderComposite
+} else {
 oo::class create ::PlatformShaderComposite {
     superclass ::ShaderComposite
+}
 }
 
 oo::define ::PlatformShaderComposite {

@@ -5,8 +5,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
 
+if {[info object isa class ::TouchButtonResource]} {
+    oo::define ::TouchButtonResource superclass ::JObject
+} else {
 oo::class create ::TouchButtonResource {
     superclass ::JObject
+}
 }
 
 oo::define ::TouchButtonResource {

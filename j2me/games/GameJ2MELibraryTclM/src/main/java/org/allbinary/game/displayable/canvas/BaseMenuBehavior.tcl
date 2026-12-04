@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::BaseMenuBehavior]} {
+    oo::define ::BaseMenuBehavior superclass ::JObject
+} else {
 oo::class create ::BaseMenuBehavior {
     superclass ::JObject
+}
 }
 
 oo::define ::BaseMenuBehavior {

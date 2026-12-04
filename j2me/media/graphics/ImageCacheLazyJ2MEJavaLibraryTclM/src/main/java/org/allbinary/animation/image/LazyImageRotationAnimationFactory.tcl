@@ -11,62 +11,56 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.animation.image
 
-package org::allbinary::animation::image::LazyImageRotationAnimationFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::animation::AnimationInterfaceFactoryInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{layoutIndex} = undef;
-    $self->{animationInterfaceFactoryInterface} = undef;
-    $self->{scaleProperties} = $org::allbinary::media::ScaleProperties::instance;
+if {[info object isa class ::LazyImageRotationAnimationFactory]} {
+    oo::define ::LazyImageRotationAnimationFactory superclass ::JObject
+} else {
+oo::class create ::LazyImageRotationAnimationFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::LazyImageRotationAnimationFactory {
+    method initFields_LazyImageRotationAnimationFactory {} {
+        my jset layoutIndex 0
+        my jset animationInterfaceFactoryInterface {}
+        my jset scaleProperties {}
+        
+        
+        my jset scaleProperties [::ScaleProperties::staticGet_instance]
+        return
+    }
+    
 
-sub new {
-    my ($class, $layoutIndex, $associatedLazyAnimationId, $animationInterfaceFactoryInterface) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{layoutIndex} = $layoutIndex;
-        $self->{animationInterfaceFactoryInterface} = $animationInterfaceFactoryInterface;
-        'org::allbinary::image::ImageCacheFactory'->getInstance()->{hasAnyLazyAnimationFactories} = 1;
-        if ($self->{animationInterfaceFactoryInterface}->{animationBehaviorFactory} == 'org::allbinary::animation::AnimationBehaviorFactory'->getInstance()) {
-            'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", $self);
+    constructor {layoutIndex associatedLazyAnimationId animationInterfaceFactoryInterface} {
+        next
+        my initFields_LazyImageRotationAnimationFactory
+        my jset layoutIndex $layoutIndex
+        my jset animationInterfaceFactoryInterface $animationInterfaceFactoryInterface
+        [::ImageCacheFactory::getInstance] jset hasAnyLazyAnimationFactories true
+        if {[expr {[[my jget animationInterfaceFactoryInterface] jget animationBehaviorFactory] == [::AnimationBehaviorFactory::getInstance]}]} {
+            ::ForcedLogUtil::log "Using default AnimationBehaviorFactory with IndexedAnimationFactory" [self]
         }
-    return $self;
-}
+    }
+    
 
-
-# throws Exception
-sub getInstance {
-    my ($self, $instanceId) = @_;
-        if ($self->{animationInterfaceFactoryInterface}->getImage()->isReady()) {
-            $self->{animationInterfaceFactoryInterface}->setInitialScale($self->{scaleProperties});
-            return $self->{animationInterfaceFactoryInterface}->getInstance($instanceId);
+    method getInstance {instanceId} {
+        if {[[[my jget animationInterfaceFactoryInterface] getImage] isReady]} {
+            [my jget animationInterfaceFactoryInterface] setInitialScale [my jget scaleProperties]
+            return [[my jget animationInterfaceFactoryInterface] getInstance $instanceId]
         } else {
-            return 'org::allbinary::animation::image::LazyImageRotationAnimation'->new($self->{layoutIndex}, $instanceId, $self->{scaleProperties}, $self->{animationInterfaceFactoryInterface}, $self->{animationInterfaceFactoryInterface}->{animationBehaviorFactory}->getOrCreateInstance());
+            return [::LazyImageRotationAnimation new [my jget layoutIndex] $instanceId [my jget scaleProperties] [my jget animationInterfaceFactoryInterface] [[[my jget animationInterfaceFactoryInterface] jget animationBehaviorFactory] getOrCreateInstance]]
         }
+    }
+    
+
+    method setInitialScale {scaleProperties} {
+        my jset scaleProperties $scaleProperties
+    }
 }
 
-
-sub setInitialScale {
-    my ($self, $scaleProperties) = @_;
-        $self->{scaleProperties} = $scaleProperties;
+namespace eval ::LazyImageRotationAnimationFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationBehaviorFactory ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::image::ImageCacheFactory ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::media::ScaleProperties ();
-use org::allbinary::animation::image::LazyImageRotationAnimation ();
-
-1;
 

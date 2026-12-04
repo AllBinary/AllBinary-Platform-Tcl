@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
 
+if {[info object isa class ::NullHighScoresSingletonFactory]} {
+    oo::define ::NullHighScoresSingletonFactory superclass ::JObject
+} else {
 oo::class create ::NullHighScoresSingletonFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::NullHighScoresSingletonFactory {

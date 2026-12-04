@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::OpenGLESImageTranslate}
 
+if {[info object isa class ::OpenGLESDeviceImageTranslate]} {
+    oo::define ::OpenGLESDeviceImageTranslate superclass ::OpenGLESImageTranslate
+} else {
 oo::class create ::OpenGLESDeviceImageTranslate {
     superclass ::OpenGLESImageTranslate
+}
 }
 
 oo::define ::OpenGLESDeviceImageTranslate {

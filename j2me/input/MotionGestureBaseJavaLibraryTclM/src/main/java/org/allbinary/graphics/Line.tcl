@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::Line]} {
+    oo::define ::Line superclass ::JObject
+} else {
 oo::class create ::Line {
     superclass ::JObject
+}
 }
 
 oo::define ::Line {

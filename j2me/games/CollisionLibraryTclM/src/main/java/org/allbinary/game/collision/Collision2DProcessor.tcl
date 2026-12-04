@@ -1,8 +1,13 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CollisionProcessor}
 
+if {[info object isa class ::Collision2DProcessor]} {
+    oo::define ::Collision2DProcessor superclass ::CollisionProcessor
+} else {
 oo::class create ::Collision2DProcessor {
     superclass ::CollisionProcessor
+}
 }
 
 oo::define ::Collision2DProcessor {

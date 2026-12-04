@@ -11,41 +11,57 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
-package org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::WaypointRunnableLogHelper]} {
+    oo::define ::WaypointRunnableLogHelper superclass ::JObject
+} else {
+oo::class create ::WaypointRunnableLogHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::WaypointRunnableLogHelper {
+    method initFields_WaypointRunnableLogHelper {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::waypoint::WaypointRunnableLogHelper::instance;
+    constructor {} {
+        next
+        my initFields_WaypointRunnableLogHelper
+    }
+    
+    
+
+    method start {pathFindingLayerInterface} {
+    }
+    
+
+    method end {pathFindingLayerInterface} {
+    }
 }
 
-
-sub start {
-    my ($self, $pathFindingLayerInterface) = @_;
+namespace eval ::WaypointRunnableLogHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::WaypointRunnableLogHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::WaypointRunnableLogHelper::staticGet_instance]
+    }
 }
 
-
-sub end {
-    my ($self, $pathFindingLayerInterface) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-
-1;
 

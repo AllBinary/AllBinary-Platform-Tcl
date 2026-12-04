@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input
 
+if {[info object isa class ::AllBinarySensorListener]} {
+    oo::define ::AllBinarySensorListener superclass ::JObject
+} else {
 oo::class create ::AllBinarySensorListener {
     superclass ::JObject
+}
 }
 
 oo::define ::AllBinarySensorListener {

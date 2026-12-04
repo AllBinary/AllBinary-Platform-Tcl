@@ -11,40 +11,36 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::RaceTrackStartPointUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::RaceTrackStartPointUtil]} {
+    oo::define ::RaceTrackStartPointUtil superclass ::JObject
+} else {
+oo::class create ::RaceTrackStartPointUtil {
+    superclass ::JObject
+}
 }
 
+oo::define ::RaceTrackStartPointUtil {
+    method initFields_RaceTrackStartPointUtil {} {
+        return
+    }
 
-# throws Exception
-sub get {
-    my ($class, $geographicMapInterface, $pathFindingInfo, $index) = @_;
-        my $list = $pathFindingInfo->getStartPathFindingNodeList();
-        my $startPathFindingNode = $list->get($index);
-        my $geographicMapCellPosition = $startPathFindingNode->{geographicMapCellPosition};
-        my $point = $geographicMapCellPosition->getPoint();
-        return 'org::allbinary::graphics::PointFactory'->getInstance()->createXY($point->getX(), $point->getY() + $geographicMapInterface->getAllBinaryTiledLayer()->getHalfCellHeight());
+    constructor {} {
+        next
+        my initFields_RaceTrackStartPointUtil
+    }
+    
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNode ();
+namespace eval ::RaceTrackStartPointUtil {
+    proc get {geographicMapInterface pathFindingInfo index} {
+        set list [$pathFindingInfo getStartPathFindingNodeList]
+        set startPathFindingNode [$list get $index]
+        set geographicMapCellPosition [$startPathFindingNode jget geographicMapCellPosition]
+        set point [$geographicMapCellPosition getPoint]
+        return [[::PointFactory::getInstance] createXY [$point getX] [expr {[$point getY] + [[$geographicMapInterface getAllBinaryTiledLayer] getHalfCellHeight]}]]
+    }
+}
 
-1;
 

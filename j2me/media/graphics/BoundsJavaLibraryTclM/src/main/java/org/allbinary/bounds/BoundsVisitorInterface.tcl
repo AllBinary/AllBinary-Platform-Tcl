@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.bounds
 
+if {[info object isa class ::BoundsVisitorInterface]} {
+    oo::define ::BoundsVisitorInterface superclass ::JObject
+} else {
 oo::class create ::BoundsVisitorInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::BoundsVisitorInterface {

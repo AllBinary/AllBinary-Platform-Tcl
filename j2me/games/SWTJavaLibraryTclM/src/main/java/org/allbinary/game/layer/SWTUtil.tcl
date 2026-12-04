@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
 
+if {[info object isa class ::SWTUtil]} {
+    oo::define ::SWTUtil superclass ::JObject
+} else {
 oo::class create ::SWTUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::SWTUtil {

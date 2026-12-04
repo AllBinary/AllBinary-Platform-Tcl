@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
+if {[info object isa class ::AllBinaryMediaManagerShutdown]} {
+    oo::define ::AllBinaryMediaManagerShutdown superclass ::JObject
+} else {
 oo::class create ::AllBinaryMediaManagerShutdown {
     superclass ::JObject
+}
 }
 
 oo::define ::AllBinaryMediaManagerShutdown {

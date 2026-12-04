@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.event
 
+if {[info object isa class ::GameFeatureListenerInterface]} {
+    oo::define ::GameFeatureListenerInterface superclass ::JObject
+} else {
 oo::class create ::GameFeatureListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::GameFeatureListenerInterface {

@@ -12,9 +12,14 @@
 # 
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Processor}
 
+if {[info object isa class ::NextUnremoveableProcessor]} {
+    oo::define ::NextUnremoveableProcessor superclass ::Processor
+} else {
 oo::class create ::NextUnremoveableProcessor {
     superclass ::Processor
+}
 }
 
 oo::define ::NextUnremoveableProcessor {

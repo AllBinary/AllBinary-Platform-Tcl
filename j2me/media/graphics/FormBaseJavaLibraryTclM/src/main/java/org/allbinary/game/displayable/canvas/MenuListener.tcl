@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::MenuListener]} {
+    oo::define ::MenuListener superclass ::JObject
+} else {
 oo::class create ::MenuListener {
     superclass ::JObject
+}
 }
 
 oo::define ::MenuListener {

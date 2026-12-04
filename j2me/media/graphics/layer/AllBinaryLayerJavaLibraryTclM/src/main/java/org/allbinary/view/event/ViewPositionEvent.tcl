@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.view.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
+if {[info object isa class ::ViewPositionEvent]} {
+    oo::define ::ViewPositionEvent superclass ::AllBinaryEventObject
+} else {
 oo::class create ::ViewPositionEvent {
     superclass ::AllBinaryEventObject
+}
 }
 
 oo::define ::ViewPositionEvent {

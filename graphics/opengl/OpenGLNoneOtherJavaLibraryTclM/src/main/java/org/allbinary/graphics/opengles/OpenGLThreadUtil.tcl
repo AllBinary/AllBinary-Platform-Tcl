@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
+if {[info object isa class ::OpenGLThreadUtil]} {
+    oo::define ::OpenGLThreadUtil superclass ::JObject
+} else {
 oo::class create ::OpenGLThreadUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLThreadUtil {

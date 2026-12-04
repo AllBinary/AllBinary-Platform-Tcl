@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.persistance
 
+if {[info object isa class ::NullRecordComparator]} {
+    oo::define ::NullRecordComparator superclass ::JObject
+} else {
 oo::class create ::NullRecordComparator {
     superclass ::JObject
+}
 }
 
 oo::define ::NullRecordComparator {

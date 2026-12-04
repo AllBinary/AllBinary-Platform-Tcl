@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.mapping.event
 
+if {[info object isa class ::NullInputMappingEventListener]} {
+    oo::define ::NullInputMappingEventListener superclass ::JObject
+} else {
 oo::class create ::NullInputMappingEventListener {
     superclass ::JObject
+}
 }
 
 oo::define ::NullInputMappingEventListener {

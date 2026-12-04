@@ -14,8 +14,12 @@
 # package org.allbinary.input
 
 #TouchJ2ME
+if {[info object isa class ::TouchJ2ME]} {
+    oo::define ::TouchJ2ME superclass ::JObject
+} else {
 oo::class create ::TouchJ2ME {
     superclass ::JObject
+}
 }
 
 oo::define ::TouchJ2ME {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.layer
 
+if {[info object isa class ::NamedInterface]} {
+    oo::define ::NamedInterface superclass ::JObject
+} else {
 oo::class create ::NamedInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::NamedInterface {

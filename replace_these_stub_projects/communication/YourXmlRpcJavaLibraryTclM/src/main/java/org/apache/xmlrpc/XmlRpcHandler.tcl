@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.apache.xmlrpc
 
+if {[info object isa class ::XmlRpcHandler]} {
+    oo::define ::XmlRpcHandler superclass ::JObject
+} else {
 oo::class create ::XmlRpcHandler {
     superclass ::JObject
+}
 }
 
 oo::define ::XmlRpcHandler {

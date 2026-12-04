@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.init
 
+if {[info object isa class ::Init]} {
+    oo::define ::Init superclass ::JObject
+} else {
 oo::class create ::Init {
     superclass ::JObject
+}
 }
 
 oo::define ::Init {

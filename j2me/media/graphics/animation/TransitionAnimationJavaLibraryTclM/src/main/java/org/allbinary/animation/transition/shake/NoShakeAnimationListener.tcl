@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation.transition.shake
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ShakeAnimationListener}
 
+if {[info object isa class ::NoShakeAnimationListener]} {
+    oo::define ::NoShakeAnimationListener superclass ::ShakeAnimationListener
+} else {
 oo::class create ::NoShakeAnimationListener {
     superclass ::ShakeAnimationListener
+}
 }
 
 oo::define ::NoShakeAnimationListener {

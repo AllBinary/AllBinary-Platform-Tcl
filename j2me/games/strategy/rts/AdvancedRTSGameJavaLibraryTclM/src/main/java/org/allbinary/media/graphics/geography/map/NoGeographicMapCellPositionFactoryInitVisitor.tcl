@@ -11,30 +11,32 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-package org::allbinary::media::graphics::geography::map::NoGeographicMapCellPositionFactoryInitVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInitVisitorInterface';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::NoGeographicMapCellPositionFactoryInitVisitor]} {
+    oo::define ::NoGeographicMapCellPositionFactoryInitVisitor superclass ::JObject
+} else {
+oo::class create ::NoGeographicMapCellPositionFactoryInitVisitor {
+    superclass ::JObject
+}
 }
 
+oo::define ::NoGeographicMapCellPositionFactoryInitVisitor {
+    method initFields_NoGeographicMapCellPositionFactoryInitVisitor {} {
+        return
+    }
 
-# throws Exception
-sub visit {
-    my ($self, $tiledLayer, $cellPosition) = @_;
+    constructor {} {
+        next
+        my initFields_NoGeographicMapCellPositionFactoryInitVisitor
+    }
+    
+
+    method visit {tiledLayer cellPosition} {
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInitVisitorInterface ();
+namespace eval ::NoGeographicMapCellPositionFactoryInitVisitor {
+}
 
-1;
 

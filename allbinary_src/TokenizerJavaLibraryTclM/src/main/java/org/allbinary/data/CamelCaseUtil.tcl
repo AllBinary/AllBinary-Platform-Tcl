@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.data
 
+if {[info object isa class ::CamelCaseUtil]} {
+    oo::define ::CamelCaseUtil superclass ::JObject
+} else {
 oo::class create ::CamelCaseUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::CamelCaseUtil {

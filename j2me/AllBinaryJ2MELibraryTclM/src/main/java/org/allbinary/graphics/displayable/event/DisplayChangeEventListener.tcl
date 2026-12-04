@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.event
 
+if {[info object isa class ::DisplayChangeEventListener]} {
+    oo::define ::DisplayChangeEventListener superclass ::JObject
+} else {
 oo::class create ::DisplayChangeEventListener {
     superclass ::JObject
+}
 }
 
 oo::define ::DisplayChangeEventListener {

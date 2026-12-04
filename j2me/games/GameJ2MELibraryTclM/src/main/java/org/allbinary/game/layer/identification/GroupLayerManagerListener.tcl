@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.identification
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LayerManagerEventListener}
 
+if {[info object isa class ::GroupLayerManagerListener]} {
+    oo::define ::GroupLayerManagerListener superclass ::LayerManagerEventListener
+} else {
 oo::class create ::GroupLayerManagerListener {
     superclass ::LayerManagerEventListener
+}
 }
 
 oo::define ::GroupLayerManagerListener {

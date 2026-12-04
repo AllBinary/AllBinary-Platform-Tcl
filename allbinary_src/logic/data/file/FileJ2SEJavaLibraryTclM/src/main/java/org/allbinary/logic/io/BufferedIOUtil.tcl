@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
+if {[info object isa class ::BufferedIOUtil]} {
+    oo::define ::BufferedIOUtil superclass ::JObject
+} else {
 oo::class create ::BufferedIOUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::BufferedIOUtil {

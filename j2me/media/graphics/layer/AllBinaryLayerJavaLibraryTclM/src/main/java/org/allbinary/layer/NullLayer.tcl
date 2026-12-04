@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Layer}
 
+if {[info object isa class ::NullLayer]} {
+    oo::define ::NullLayer superclass ::Layer
+} else {
 oo::class create ::NullLayer {
     superclass ::Layer
+}
 }
 
 oo::define ::NullLayer {

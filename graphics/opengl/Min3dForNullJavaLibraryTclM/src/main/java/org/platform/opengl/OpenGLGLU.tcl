@@ -1,53 +1,67 @@
 # Generated Code Do Not Modify
+# package org.platform.opengl
 
-package org::platform::opengl::OpenGLGLU;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::platform::opengl::OpenGLGLU'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OpenGLGLU]} {
+    oo::define ::OpenGLGLU superclass ::JObject
+} else {
+oo::class create ::OpenGLGLU {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLGLU {
+    method initFields_OpenGLGLU {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::platform::opengl::OpenGLGLU::instance;
+    constructor {} {
+        next
+        my initFields_OpenGLGLU
+    }
+    
+    
+
+    method gluLookAt {gl eyeX eyeY eyeZ centerX centerY centerZ upX upY upZ} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method gluProject {gl objX objY objZ model modelOffset project projectOffset view viewOffset win winOffset} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method gluUnProject {gl winX winY winZ model modelOffset project projectOffset view viewOffset obj objOffset} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method glFrustumf {gl lt rt btm top zNear zFar} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-sub gluLookAt {
-    my ($self, $gl, $eyeX, $eyeY, $eyeZ, $centerX, $centerY, $centerZ, $upX, $upY, $upZ) = @_;
-        die ("RuntimeException");
+namespace eval ::OpenGLGLU {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLGLU new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLGLU::staticGet_instance]
+    }
 }
 
-
-sub gluProject {
-    my ($self, $gl, $objX, $objY, $objZ, $model, $modelOffset, $project, $projectOffset, $view, $viewOffset, $win, $winOffset) = @_;
-        die ("RuntimeException");
-}
-
-
-sub gluUnProject {
-    my ($self, $gl, $winX, $winY, $winZ, $model, $modelOffset, $project, $projectOffset, $view, $viewOffset, $obj, $objOffset) = @_;
-        die ("RuntimeException");
-}
-
-
-sub glFrustumf {
-    my ($self, $gl, $lt, $rt, $btm, $top, $zNear, $zFar) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-
-1;
 

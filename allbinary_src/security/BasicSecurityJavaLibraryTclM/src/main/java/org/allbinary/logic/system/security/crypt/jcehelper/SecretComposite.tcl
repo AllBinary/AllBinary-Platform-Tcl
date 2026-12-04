@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt.jcehelper
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseSecretComposite}
 
+if {[info object isa class ::SecretComposite]} {
+    oo::define ::SecretComposite superclass ::BaseSecretComposite
+} else {
 oo::class create ::SecretComposite {
     superclass ::BaseSecretComposite
+}
 }
 
 oo::define ::SecretComposite {

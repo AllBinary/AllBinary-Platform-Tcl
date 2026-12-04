@@ -11,55 +11,48 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-# Java interface
-package org::allbinary::game::layer::RTSPlayerLayerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHudCompositeInterface','org::allbinary::game::input::BuildMenuCompositeInterface','org::allbinary::game::input::PlayerGameInputCompositeInterface','org::allbinary::game::combat::destroy::event::DestroyedEventListenerInterface','org::allbinary::game::tick::TickableInterface','org::allbinary::game::layer::PathFindingLayerInterface';
-
-
-
-sub getCapital {
-    my ($self) = @_;
-    die "abstract method getCapital";
+if {[info object isa class ::RTSPlayerLayerInterface]} {
+    oo::define ::RTSPlayerLayerInterface superclass ::JObject
+} else {
+oo::class create ::RTSPlayerLayerInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::RTSPlayerLayerInterface {
+    method initFields_RTSPlayerLayerInterface {} {
+        return
+    }
+    
 
-sub getRTSFormInput {
-    my ($self) = @_;
-    die "abstract method getRTSFormInput";
+    method getCapital {} {
+        error [jexception AbstractMethodError getCapital]
+    }
+    
+
+    method getRTSFormInput {} {
+        error [jexception AbstractMethodError getRTSFormInput]
+    }
+    
+
+    method add {sound} {
+        error [jexception AbstractMethodError add]
+    }
+    
+
+    method getPlayerOwnedRTSLayers {} {
+        error [jexception AbstractMethodError getPlayerOwnedRTSLayers]
+    }
+    
+
+    method implmentsArtificialIntelligenceCompositeInterface {} {
+        error [jexception AbstractMethodError implmentsArtificialIntelligenceCompositeInterface]
+    }
 }
 
-
-sub add {
-    my ($self, $sound) = @_;
-    die "abstract method add";
+namespace eval ::RTSPlayerLayerInterface {
 }
 
-
-sub getPlayerOwnedRTSLayers {
-    my ($self) = @_;
-    die "abstract method getPlayerOwnedRTSLayers";
-}
-
-
-sub implmentsArtificialIntelligenceCompositeInterface {
-    my ($self) = @_;
-    die "abstract method implmentsArtificialIntelligenceCompositeInterface";
-}
-
-use org::allbinary::game::ag::layer::hud::basic::notification::GameNotificationHudCompositeInterface ();
-use org::allbinary::game::input::BuildMenuCompositeInterface ();
-use org::allbinary::game::input::form::RTSFormInput ();
-use org::allbinary::game::layer::capital::Capital ();
-use org::allbinary::game::combat::destroy::event::DestroyedEventListenerInterface ();
-use org::allbinary::game::input::PlayerGameInputCompositeInterface ();
-use org::allbinary::game::tick::TickableInterface ();
-use org::allbinary::media::audio::Sound ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-
-1;
 

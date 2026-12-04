@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.life
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryLayerCircularPool}
 
+if {[info object isa class ::LifeLayerCircularStaticPool]} {
+    oo::define ::LifeLayerCircularStaticPool superclass ::AllBinaryLayerCircularPool
+} else {
 oo::class create ::LifeLayerCircularStaticPool {
     superclass ::AllBinaryLayerCircularPool
+}
 }
 
 oo::define ::LifeLayerCircularStaticPool {

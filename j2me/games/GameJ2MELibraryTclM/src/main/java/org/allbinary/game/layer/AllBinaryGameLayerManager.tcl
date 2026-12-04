@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryLayerManager}
 
+if {[info object isa class ::AllBinaryGameLayerManager]} {
+    oo::define ::AllBinaryGameLayerManager superclass ::AllBinaryLayerManager
+} else {
 oo::class create ::AllBinaryGameLayerManager {
     superclass ::AllBinaryLayerManager
+}
 }
 
 oo::define ::AllBinaryGameLayerManager {

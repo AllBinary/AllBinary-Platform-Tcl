@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.media
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryVibrationME}
 
+if {[info object isa class ::AllBinaryVibration]} {
+    oo::define ::AllBinaryVibration superclass ::AllBinaryVibrationME
+} else {
 oo::class create ::AllBinaryVibration {
     superclass ::AllBinaryVibrationME
+}
 }
 
 oo::define ::AllBinaryVibration {

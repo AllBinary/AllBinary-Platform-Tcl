@@ -11,24 +11,30 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Visitor}
 
-package org::allbinary::game::input::SelectRTSLayerVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::visitor::Visitor';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::SelectRTSLayerVisitor]} {
+    oo::define ::SelectRTSLayerVisitor superclass ::Visitor
+} else {
+oo::class create ::SelectRTSLayerVisitor {
+    superclass ::Visitor
+}
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::util::visitor::Visitor ();
+oo::define ::SelectRTSLayerVisitor {
+    method initFields_SelectRTSLayerVisitor {} {
+        return
+    }
+    
 
-1;
+    constructor {} {
+        next
+        my initFields_SelectRTSLayerVisitor
+    }
+}
+
+namespace eval ::SelectRTSLayerVisitor {
+}
+
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.os
 
+if {[info object isa class ::OperatingSystemInterface]} {
+    oo::define ::OperatingSystemInterface superclass ::JObject
+} else {
 oo::class create ::OperatingSystemInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::OperatingSystemInterface {

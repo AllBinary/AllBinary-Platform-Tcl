@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.time
 
+if {[info object isa class ::TimeUtil]} {
+    oo::define ::TimeUtil superclass ::JObject
+} else {
 oo::class create ::TimeUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::TimeUtil {

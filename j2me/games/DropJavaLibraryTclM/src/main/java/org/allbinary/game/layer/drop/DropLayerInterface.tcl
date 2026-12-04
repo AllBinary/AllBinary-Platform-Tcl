@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.drop
 
+if {[info object isa class ::DropLayerInterface]} {
+    oo::define ::DropLayerInterface superclass ::JObject
+} else {
 oo::class create ::DropLayerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::DropLayerInterface {

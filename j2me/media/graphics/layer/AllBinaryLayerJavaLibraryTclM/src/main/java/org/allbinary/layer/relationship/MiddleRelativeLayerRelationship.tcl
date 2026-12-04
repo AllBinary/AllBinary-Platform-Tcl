@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.layer.relationship
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RelativeLayerRelationship}
 
+if {[info object isa class ::MiddleRelativeLayerRelationship]} {
+    oo::define ::MiddleRelativeLayerRelationship superclass ::RelativeLayerRelationship
+} else {
 oo::class create ::MiddleRelativeLayerRelationship {
     superclass ::RelativeLayerRelationship
+}
 }
 
 oo::define ::MiddleRelativeLayerRelationship {

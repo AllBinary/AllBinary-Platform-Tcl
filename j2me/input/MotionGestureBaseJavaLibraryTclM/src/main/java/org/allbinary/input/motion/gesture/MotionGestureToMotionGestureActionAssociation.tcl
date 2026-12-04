@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture
 
+if {[info object isa class ::MotionGestureToMotionGestureActionAssociation]} {
+    oo::define ::MotionGestureToMotionGestureActionAssociation superclass ::JObject
+} else {
 oo::class create ::MotionGestureToMotionGestureActionAssociation {
     superclass ::JObject
+}
 }
 
 oo::define ::MotionGestureToMotionGestureActionAssociation {

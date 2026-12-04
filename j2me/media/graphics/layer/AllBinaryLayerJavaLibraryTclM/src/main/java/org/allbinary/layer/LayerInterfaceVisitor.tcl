@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.layer
 
+if {[info object isa class ::LayerInterfaceVisitor]} {
+    oo::define ::LayerInterfaceVisitor superclass ::JObject
+} else {
 oo::class create ::LayerInterfaceVisitor {
     superclass ::JObject
+}
 }
 
 oo::define ::LayerInterfaceVisitor {

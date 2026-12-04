@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.math
 
+if {[info object isa class ::RectangleCollisionUtil]} {
+    oo::define ::RectangleCollisionUtil superclass ::JObject
+} else {
 oo::class create ::RectangleCollisionUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::RectangleCollisionUtil {

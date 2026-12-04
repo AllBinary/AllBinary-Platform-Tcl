@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.damage
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::DamageFloaters}
 
+if {[info object isa class ::AnimationDamageFloaters]} {
+    oo::define ::AnimationDamageFloaters superclass ::DamageFloaters
+} else {
 oo::class create ::AnimationDamageFloaters {
     superclass ::DamageFloaters
+}
 }
 
 oo::define ::AnimationDamageFloaters {

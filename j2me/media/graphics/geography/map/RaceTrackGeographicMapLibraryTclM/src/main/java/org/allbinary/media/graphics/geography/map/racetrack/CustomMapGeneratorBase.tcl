@@ -11,42 +11,42 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::CustomMapGeneratorBase]} {
+    oo::define ::CustomMapGeneratorBase superclass ::JObject
+} else {
+oo::class create ::CustomMapGeneratorBase {
+    superclass ::JObject
+}
 }
 
+oo::define ::CustomMapGeneratorBase {
+    method initFields_CustomMapGeneratorBase {} {
+        return
+    }
 
-# throws Exception
-sub copyMapIntoCustomMap {
-    my ($self) = @_;
+    constructor {} {
+        next
+        my initFields_CustomMapGeneratorBase
+    }
+    
+
+    method copyMapIntoCustomMap {} {
+    }
+    
+
+    method getCustomMapArray {} {
+        return [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY]
+    }
+    
+
+    method getCustomType {column row currentType} {
+        return [expr {-1}]
+    }
 }
 
-
-sub getCustomMapArray {
-    my ($self) = @_;
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY_ARRAY};
+namespace eval ::CustomMapGeneratorBase {
 }
 
-
-# throws Exception
-sub getCustomType {
-    my ($self, $column, $row, $currentType) = @_;
-        return -1;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::NullUtil ();
-
-1;
 

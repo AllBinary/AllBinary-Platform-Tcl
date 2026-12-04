@@ -12,10 +12,15 @@
 #   
 # Generated Code Do Not Modify
 # package javax.microedition.lcdui
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PlatformImage}
 
 #PlatformNullImageJavaLibrary
+if {[info object isa class ::PostLoadPlatformImage]} {
+    oo::define ::PostLoadPlatformImage superclass ::PlatformImage
+} else {
 oo::class create ::PostLoadPlatformImage {
     superclass ::PlatformImage
+}
 }
 
 oo::define ::PostLoadPlatformImage {

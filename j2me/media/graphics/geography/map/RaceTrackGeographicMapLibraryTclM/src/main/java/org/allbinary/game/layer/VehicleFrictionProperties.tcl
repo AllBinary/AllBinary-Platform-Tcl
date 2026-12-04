@@ -11,62 +11,62 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::FrictionProperties}
 
-package org::allbinary::game::layer::VehicleFrictionProperties;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::physics::FrictionProperties';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{TIRE_FRICTION_NOMINATOR} = undef;
-    $self->{BRAKE_FRICTION_NOMINATOR} = undef;
-    $self->{AIR_FRICTION_NOMINATOR} = undef;
-    $self->{CRASH_FRICTION_NOMINATOR} = undef;
+if {[info object isa class ::VehicleFrictionProperties]} {
+    oo::define ::VehicleFrictionProperties superclass ::FrictionProperties
+} else {
+oo::class create ::VehicleFrictionProperties {
+    superclass ::FrictionProperties
+}
 }
 
+oo::define ::VehicleFrictionProperties {
+    method initFields_VehicleFrictionProperties {} {
+        my jset TIRE_FRICTION_NOMINATOR 0
+        my jset BRAKE_FRICTION_NOMINATOR 0
+        my jset AIR_FRICTION_NOMINATOR 0
+        my jset CRASH_FRICTION_NOMINATOR 0
+        
+        
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $tireFriction, $brakeFriction, $airFriction, $crashFriction) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{TIRE_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $tireFriction;
-        $self->{BRAKE_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $brakeFriction;
-        $self->{AIR_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $airFriction;
-        $self->{CRASH_FRICTION_NOMINATOR} = 'org::allbinary::game::physics::friction::FrictionData'->getFrictionDenominator() - $crashFriction;
-    return $self;
+    constructor {tireFriction brakeFriction airFriction crashFriction} {
+        next
+        my initFields_VehicleFrictionProperties
+        my jset TIRE_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $tireFriction}]
+        my jset BRAKE_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $brakeFriction}]
+        my jset AIR_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $airFriction}]
+        my jset CRASH_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $crashFriction}]
+    }
+    
+
+    method getTireFrictionNominator {} {
+        return [my jget TIRE_FRICTION_NOMINATOR]
+    }
+    
+
+    method getBrakeFrictionNominator {} {
+        return [my jget BRAKE_FRICTION_NOMINATOR]
+    }
+    
+
+    method getAirFrictionNominator {} {
+        return [my jget AIR_FRICTION_NOMINATOR]
+    }
+    
+
+    method getCrashFrictionNominator {} {
+        return [my jget CRASH_FRICTION_NOMINATOR]
+    }
 }
 
-
-sub getTireFrictionNominator {
-    my ($self) = @_;
-        return $self->{TIRE_FRICTION_NOMINATOR};
+namespace eval ::VehicleFrictionProperties {
 }
 
-
-sub getBrakeFrictionNominator {
-    my ($self) = @_;
-        return $self->{BRAKE_FRICTION_NOMINATOR};
-}
-
-
-sub getAirFrictionNominator {
-    my ($self) = @_;
-        return $self->{AIR_FRICTION_NOMINATOR};
-}
-
-
-sub getCrashFrictionNominator {
-    my ($self) = @_;
-        return $self->{CRASH_FRICTION_NOMINATOR};
-}
-
-use java::lang::Object ();
-use org::allbinary::game::physics::FrictionProperties ();
-use org::allbinary::game::physics::friction::FrictionData ();
-
-1;
 

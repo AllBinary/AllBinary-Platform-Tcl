@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.accelerometer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryOrientationSensor}
 
+if {[info object isa class ::NoAccelerometerSensor]} {
+    oo::define ::NoAccelerometerSensor superclass ::AllBinaryOrientationSensor
+} else {
 oo::class create ::NoAccelerometerSensor {
     superclass ::AllBinaryOrientationSensor
+}
 }
 
 oo::define ::NoAccelerometerSensor {

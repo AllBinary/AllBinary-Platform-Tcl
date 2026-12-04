@@ -11,34 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
 
-# Java interface
-package org::allbinary::media::graphics::geography::pathfinding::PathFindingInfoInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getStartPathFindingNodeList {
-    my ($self) = @_;
-    die "abstract method getStartPathFindingNodeList";
+if {[info object isa class ::PathFindingInfoInterface]} {
+    oo::define ::PathFindingInfoInterface superclass ::JObject
+} else {
+oo::class create ::PathFindingInfoInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathFindingInfoInterface {
+    method initFields_PathFindingInfoInterface {} {
+        return
+    }
+    
 
-sub getEndPathFindingNodeList {
-    my ($self) = @_;
-    die "abstract method getEndPathFindingNodeList";
+    method getStartPathFindingNodeList {} {
+        error [jexception AbstractMethodError getStartPathFindingNodeList]
+    }
+    
+
+    method getEndPathFindingNodeList {} {
+        error [jexception AbstractMethodError getEndPathFindingNodeList]
+    }
+    
+
+    method getPathFinder {} {
+        error [jexception AbstractMethodError getPathFinder]
+    }
 }
 
-
-sub getPathFinder {
-    my ($self) = @_;
-    die "abstract method getPathFinder";
+namespace eval ::PathFindingInfoInterface {
 }
 
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

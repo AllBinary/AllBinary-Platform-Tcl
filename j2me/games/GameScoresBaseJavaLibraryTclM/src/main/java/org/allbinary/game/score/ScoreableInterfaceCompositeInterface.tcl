@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.score
 
+if {[info object isa class ::ScoreableInterfaceCompositeInterface]} {
+    oo::define ::ScoreableInterfaceCompositeInterface superclass ::JObject
+} else {
 oo::class create ::ScoreableInterfaceCompositeInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ScoreableInterfaceCompositeInterface {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::FeaturedResourceFactory}
 
+if {[info object isa class ::FeaturedResourceRelativeRelationshipFactory]} {
+    oo::define ::FeaturedResourceRelativeRelationshipFactory superclass ::FeaturedResourceFactory
+} else {
 oo::class create ::FeaturedResourceRelativeRelationshipFactory {
     superclass ::FeaturedResourceFactory
+}
 }
 
 oo::define ::FeaturedResourceRelativeRelationshipFactory {

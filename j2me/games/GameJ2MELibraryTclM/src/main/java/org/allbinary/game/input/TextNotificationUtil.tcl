@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
+if {[info object isa class ::TextNotificationUtil]} {
+    oo::define ::TextNotificationUtil superclass ::JObject
+} else {
 oo::class create ::TextNotificationUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::TextNotificationUtil {

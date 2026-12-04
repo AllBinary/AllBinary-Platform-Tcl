@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Reader}
 
+if {[info object isa class ::NullReader]} {
+    oo::define ::NullReader superclass ::Reader
+} else {
 oo::class create ::NullReader {
     superclass ::Reader
+}
 }
 
 oo::define ::NullReader {

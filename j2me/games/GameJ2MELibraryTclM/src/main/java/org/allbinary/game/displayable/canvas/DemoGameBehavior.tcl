@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::DemoGameBehavior]} {
+    oo::define ::DemoGameBehavior superclass ::JObject
+} else {
 oo::class create ::DemoGameBehavior {
     superclass ::JObject
+}
 }
 
 oo::define ::DemoGameBehavior {

@@ -11,374 +11,326 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RTSPlayerGameInput}
 
-package org::allbinary::game::input::HumanRTSPlayerGameInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::RTSPlayerGameInput','org::allbinary::input::motion::gesture::observer::BaseMotionGestureEventListener';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{isDragging} = 0;
-    $self->{gameStateFactory} = 'org::allbinary::game::state::GameStateFactory'->getInstance();
-    $self->{rectangleCollisionUtil} = 'org::allbinary::math::RectangleCollisionUtil'->getInstance();
-    $self->{touchMotionGestureFactory} = 'org::allbinary::input::motion::gesture::TouchMotionGestureFactory'->getInstance();
-    $self->{PRESSED} = $self->{touchMotionGestureFactory}->{PRESSED};
-    $self->{RELEASED} = $self->{touchMotionGestureFactory}->{RELEASED};
-    $self->{touchButtonsBuilderFactory} = undef;
-    $self->{notYoursGameNotificationEvent} = undef;
-    $self->{selectedRtsLayer} = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
-    $self->{startPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
-    $self->{endPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
-    $self->{POSSIBLE} = "Possible: ";
-    $self->{AT} = "At: ";
-    $self->{METHOD} = "makeSelection";
-    $self->{ADDING} = "Adding: ";
-    $self->{SPACE} = 'org::allbinary::string::CommonSeps'->getInstance()->{SPACE};
-    $self->{multiSelectPaintable} = 'org::allbinary::game::layer::MultiSelectPaintable'->new();
+if {[info object isa class ::HumanRTSPlayerGameInput]} {
+    oo::define ::HumanRTSPlayerGameInput superclass ::RTSPlayerGameInput
+} else {
+oo::class create ::HumanRTSPlayerGameInput {
+    superclass ::RTSPlayerGameInput
+}
 }
 
+oo::define ::HumanRTSPlayerGameInput {
+    method initFields_HumanRTSPlayerGameInput {} {
+        my jset isDragging false
+        my jset gameStateFactory {}
+        my jset rectangleCollisionUtil {}
+        my jset touchMotionGestureFactory {}
+        my jset PRESSED {}
+        my jset RELEASED {}
+        my jset touchButtonsBuilderFactory {}
+        my jset notYoursGameNotificationEvent {}
+        my jset selectedRtsLayer {}
+        my jset startPoint {}
+        my jset endPoint {}
+        my jset POSSIBLE {}
+        my jset AT {}
+        my jset METHOD {}
+        my jset ADDING {}
+        my jset SPACE {}
+        my jset multiSelectPaintable {}
+        my jset isDragging false
+        my jset gameStateFactory [::GameStateFactory::getInstance]
+        my jset rectangleCollisionUtil [::RectangleCollisionUtil::getInstance]
+        my jset touchMotionGestureFactory [::TouchMotionGestureFactory::getInstance]
+        my jset PRESSED [[my jget touchMotionGestureFactory] jget PRESSED]
+        my jset RELEASED [[my jget touchMotionGestureFactory] jget RELEASED]
+        
+        
+        my jset selectedRtsLayer [::CollidableDestroyableDamageableLayer::getNullInstance]
+        my jset startPoint [[::PointFactory::getInstance] jget ZERO_ZERO]
+        my jset endPoint [[::PointFactory::getInstance] jget ZERO_ZERO]
+        my jset POSSIBLE "Possible: "
+        my jset AT "At: "
+        my jset METHOD "makeSelection"
+        my jset ADDING "Adding: "
+        my jset SPACE [[::CommonSeps::getInstance] jget SPACE]
+        my jset multiSelectPaintable [::MultiSelectPaintable new]
+        return
+    }
+    
 
-sub new {
-    my ($class, $gameCanvas, $inputList, $playerInputId, $towerInfoPaintable, $rtsPlayerLayerInterface, $layerPositionFinderInterface, $selectRTSLayerVisitorFactoryInterface, $touchButtonsBuilderFactory) = @_;
-    my $self = $class->SUPER::new($gameCanvas, $inputList, $playerInputId, $towerInfoPaintable, $rtsPlayerLayerInterface, $layerPositionFinderInterface, $selectRTSLayerVisitorFactoryInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{touchButtonsBuilderFactory} = $touchButtonsBuilderFactory;
-        my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-        $self->{notYoursGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{NOT_YOURS}, 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        'org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler'->getInstance()->addListenerInterface($self);
-    return $self;
-}
+    constructor {gameCanvas inputList playerInputId towerInfoPaintable rtsPlayerLayerInterface layerPositionFinderInterface selectRTSLayerVisitorFactoryInterface touchButtonsBuilderFactory} {
+        next $gameCanvas $inputList $playerInputId $towerInfoPaintable $rtsPlayerLayerInterface $layerPositionFinderInterface $selectRTSLayerVisitorFactoryInterface
+        my initFields_HumanRTSPlayerGameInput
+        my jset touchButtonsBuilderFactory $touchButtonsBuilderFactory
+        set basicColorFactory [::BasicColorFactory::getInstance]
+        my jset notYoursGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget NOT_YOURS] [[::SmallIntegerSingletonFactory::getInstance] getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+        [::BasicMotionGesturesHandler::getInstance] addListenerInterface [self]
+    }
+    
 
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        set geographicMapCompositeInterface $allBinaryGameLayerManager
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        [my jget notYoursGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+    }
+    
 
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-        my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        $self->{notYoursGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-}
-
-
-# throws Exception
-sub processDraggingMotionInput {
-    my ($self, $layerManager) = @_;
-        my $motionGestureEvent = $self->getMotionGestureInputList()->get($self->getMotionGestureInputList()->size() - 1);
-        my $motionGestureInput = $motionGestureEvent->getMotionGesture();
-        my $rtsFormInput = $self->getSelectedRtsFormInput();
-        if ($motionGestureInput == $self->{PRESSED}) {
-            my $point = $motionGestureEvent->getCurrentPoint();
-            if ($self->getRtsPlayerLayerInterface()->getCurrentScrollSelectionForm()->isInForm($point)) {
-                $self->{isDragging} = $rtsFormInput->processSticky($self->getSelectedRtsLayer(), $self->getRtsPlayerLayerInterface(), $layerManager, $point);
+    method processDraggingMotionInput {layerManager} {
+        set motionGestureEvent [[my getMotionGestureInputList] get [jint [expr {[[my getMotionGestureInputList] size] - 1}]]]
+        set motionGestureInput [$motionGestureEvent getMotionGesture]
+        set rtsFormInput [my getSelectedRtsFormInput]
+        if {[expr {$motionGestureInput eq [my jget PRESSED]}]} {
+            set point [$motionGestureEvent getCurrentPoint]
+            if {[[[my getRtsPlayerLayerInterface] getCurrentScrollSelectionForm] isInForm $point]} {
+                my jset isDragging [$rtsFormInput processSticky [my getSelectedRtsLayer] [my getRtsPlayerLayerInterface] $layerManager $point]
             }
-        } elsif ($motionGestureInput == $self->{RELEASED}) {
-            my $point = $motionGestureEvent->getCurrentPoint();
-            if ($self->getRtsPlayerLayerInterface()->getCurrentScrollSelectionForm()->isInForm($point)) {
-                $rtsFormInput->processAtPoint($self->getSelectedRtsLayer(), $self->getRtsPlayerLayerInterface(), $layerManager, $point);
-            } elsif ($rtsFormInput->isStickyItemSelected()) {
-                my $previousRtsFormInput = $rtsFormInput;
-                $self->select($motionGestureEvent);
-                $self->getSelectedBuildingPlayerGameInput()->selectAllPreselected();
-                $previousRtsFormInput->processAtPoint($self->getSelectedRtsLayer(), $self->getRtsPlayerLayerInterface(), $layerManager, $point);
-                $self->getSelectedBuildingPlayerGameInput()->deselectAllPreselected();
+        } elseif {[expr {$motionGestureInput eq [my jget RELEASED]}]} {
+            set point [$motionGestureEvent getCurrentPoint]
+            if {[[[my getRtsPlayerLayerInterface] getCurrentScrollSelectionForm] isInForm $point]} {
+                $rtsFormInput processAtPoint [my getSelectedRtsLayer] [my getRtsPlayerLayerInterface] $layerManager $point
+            } elseif {[$rtsFormInput isStickyItemSelected]} {
+                set previousRtsFormInput $rtsFormInput
+                my select $motionGestureEvent
+                [my getSelectedBuildingPlayerGameInput] selectAllPreselected
+                $previousRtsFormInput processAtPoint [my getSelectedRtsLayer] [my getRtsPlayerLayerInterface] $layerManager $point
+                [my getSelectedBuildingPlayerGameInput] deselectAllPreselected
             } else {
-                $self->select($motionGestureEvent);
+                my select $motionGestureEvent
             }
-            $rtsFormInput->setStickyItemSelected(0);
-            $rtsFormInput->setSelectedStickyItem('org::allbinary::graphics::form::item::ABCustomItem'->getNullInstance());
-            $rtsFormInput->setSelectedStickyItemIndex(-1);
-            return 1;
+            $rtsFormInput setStickyItemSelected false
+            $rtsFormInput setSelectedStickyItem [::ABCustomItem::getNullInstance]
+            $rtsFormInput setSelectedStickyItemIndex [expr {-1}]
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub makeSelection {
-    my ($self) = @_;
-        my $rtsLayerList = $self->getRtsPlayerLayerInterface()->getPlayerOwnedRTSLayers()->{rtsLayerList};
-        my $rectX1 = $self->{startPoint}->getX();
-        my $rectY1 = $self->{startPoint}->getY();
-        my $rectX2 = $self->{endPoint}->getX();
-        my $rectY2 = $self->{endPoint}->getY();
-        if ($rectX1 > $rectX2) {
-            $rectX2 = $rectX1;
-            $rectX1 = $self->{endPoint}->getX();
+    method makeSelection {} {
+        set rtsLayerList [[[my getRtsPlayerLayerInterface] getPlayerOwnedRTSLayers] jget rtsLayerList]
+        set rectX1 [[my jget startPoint] getX]
+        set rectY1 [[my jget startPoint] getY]
+        set rectX2 [[my jget endPoint] getX]
+        set rectY2 [[my jget endPoint] getY]
+        if {[expr {$rectX1 > $rectX2}]} {
+            set rectX2 $rectX1
+            set rectX1 [[my jget endPoint] getX]
         }
-        if ($rectY1 > $rectY2) {
-            $rectY2 = $rectY1;
-            $rectY1 = $self->{endPoint}->getY();
+        if {[expr {$rectY1 > $rectY2}]} {
+            set rectY2 $rectY1
+            set rectY1 [[my jget endPoint] getY]
         }
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append($self->{AT});
-        $stringBuffer->appendint($rectX1);
-        $stringBuffer->append($self->{SPACE});
-        $stringBuffer->appendint($rectY1);
-        $stringBuffer->append($self->{SPACE});
-        $stringBuffer->appendint($rectX2);
-        $stringBuffer->append($self->{SPACE});
-        $stringBuffer->appendint($rectY2);
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD});
-        my $rtsLayer = undef;
-        for (my $index = $rtsLayerList->size() - 1; $index >= 0; $index--) {
-            $rtsLayer = $rtsLayerList->get($index);
-            $stringBuffer->delete(0, $stringBuffer->length());
-            my $viewPosition = $rtsLayer->getViewPosition();
-            $stringBuffer->append($self->{POSSIBLE});
-            $stringBuffer->append($rtsLayer->getName());
-            $stringBuffer->append($self->{SPACE});
-            $stringBuffer->append($self->{AT});
-            $stringBuffer->appendint(int(($viewPosition->getX() + $rtsLayer->getHalfWidth())));
-            $stringBuffer->append($self->{SPACE});
-            $stringBuffer->appendint(int(($viewPosition->getY() + $rtsLayer->getHalfHeight())));
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{METHOD});
-            if ($self->{rectangleCollisionUtil}->isInside($rectX1, $rectY1, $rectX2, $rectY2, $viewPosition->getX() + $rtsLayer->getHalfWidth(), $viewPosition->getY() + $rtsLayer->getHalfHeight())) {
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append($self->{ADDING})->append($rtsLayer->getName())->toString(), $self, $self->{METHOD});
-                $rtsLayer->select();
-                $self->getSelectedBuildingPlayerGameInput()->addSelectedRTSLayer($rtsLayer);
-            }
-        }
-        my $gameLayer = $self->getSelectedBuildingPlayerGameInput()->getLastSelectedRtsLayer();
-        if ($gameLayer != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
-            my $lastRTSLayer = $gameLayer;
-            if ($lastRTSLayer->getScrollSelectionForm() != 'org::allbinary::graphics::form::ScrollSelectionForm'->getNullScrollSelectionForm()) {
-                $self->updateForm($lastRTSLayer->getScrollSelectionForm(), $lastRTSLayer->getRTSFormInput());
-                $self->setSelectedRtsLayer($lastRTSLayer);
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append [my jget AT]
+        $stringBuffer appendint $rectX1
+        $stringBuffer append [my jget SPACE]
+        $stringBuffer appendint $rectY1
+        $stringBuffer append [my jget SPACE]
+        $stringBuffer appendint $rectX2
+        $stringBuffer append [my jget SPACE]
+        $stringBuffer appendint $rectY2
+        [my jget logUtil] putF [$stringBuffer toString] [self] [my jget METHOD]
+        set rtsLayer {}
+        for {set index [jint [expr {[$rtsLayerList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set rtsLayer [$rtsLayerList get $index]
+            $stringBuffer delete 0 [$stringBuffer length]
+            set viewPosition [$rtsLayer getViewPosition]
+            $stringBuffer append [my jget POSSIBLE]
+            $stringBuffer append [$rtsLayer getName]
+            $stringBuffer append [my jget SPACE]
+            $stringBuffer append [my jget AT]
+            $stringBuffer appendint [jint ([expr {[$viewPosition getX] + [$rtsLayer getHalfWidth]}])]
+            $stringBuffer append [my jget SPACE]
+            $stringBuffer appendint [jint ([expr {[$viewPosition getY] + [$rtsLayer getHalfHeight]}])]
+            [my jget logUtil] putF [$stringBuffer toString] [self] [my jget METHOD]
+            if {[[my jget rectangleCollisionUtil] isInside $rectX1 $rectY1 $rectX2 $rectY2 [expr {[$viewPosition getX] + [$rtsLayer getHalfWidth]}] [expr {[$viewPosition getY] + [$rtsLayer getHalfHeight]}]]} {
+                [my jget logUtil] putF [[[[::StringMaker new] append [my jget ADDING]] append [$rtsLayer getName]] toString] [self] [my jget METHOD]
+                $rtsLayer select
+                [my getSelectedBuildingPlayerGameInput] addSelectedRTSLayer $rtsLayer
             }
         }
-        $self->updatePaintable();
-}
+        set gameLayer [[my getSelectedBuildingPlayerGameInput] getLastSelectedRtsLayer]
+        if {[expr {$gameLayer ne [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
+            set lastRTSLayer $gameLayer
+            if {[expr {[$lastRTSLayer getScrollSelectionForm] != [::ScrollSelectionForm::getNullScrollSelectionForm]}]} {
+                my updateForm [$lastRTSLayer getScrollSelectionForm] [$lastRTSLayer getRTSFormInput]
+                my setSelectedRtsLayer $lastRTSLayer
+            }
+        }
+        my updatePaintable
+    }
+    
 
-
-# throws Exception
-sub processSelectionBoxMotionInput {
-    my ($self, $layerManager) = @_;
-        for (my $index = $self->getMotionGestureInputList()->size() - 1; $index >= 0; $index--) {
-            my $motionGestureEvent = $self->getMotionGestureInputList()->get($index);
-            my $motionGestureInput = $motionGestureEvent->getMotionGesture();
-            my $point = $motionGestureEvent->getCurrentPoint();
-            if ($motionGestureInput == $self->{touchMotionGestureFactory}->{PRESSED}) {
-                $self->{startPoint} = $point;
-                $self->{endPoint} = $point;
-            } elsif ($motionGestureInput == $self->{touchMotionGestureFactory}->{RELEASED}) {
-                $self->{endPoint} = $point;
-                $self->makeSelection();
-                $self->{startPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
-                $self->{endPoint} = 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO};
+    method processSelectionBoxMotionInput {layerManager} {
+        for {set index [jint [expr {[[my getMotionGestureInputList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set motionGestureEvent [[my getMotionGestureInputList] get $index]
+            set motionGestureInput [$motionGestureEvent getMotionGesture]
+            set point [$motionGestureEvent getCurrentPoint]
+            if {[expr {$motionGestureInput eq [[my jget touchMotionGestureFactory] jget PRESSED]}]} {
+                my jset startPoint $point
+                my jset endPoint $point
+            } elseif {[expr {$motionGestureInput eq [[my jget touchMotionGestureFactory] jget RELEASED]}]} {
+                my jset endPoint $point
+                my makeSelection
+                my jset startPoint [[::PointFactory::getInstance] jget ZERO_ZERO]
+                my jset endPoint [[::PointFactory::getInstance] jget ZERO_ZERO]
             } else {
-                $self->{endPoint} = $point;
+                my jset endPoint $point
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub processMotionInput {
-    my ($self, $layerManager) = @_;
-        if ($self->getMotionGestureInputList()->size() > 0) {
-            my $endDrag = $self->processDraggingMotionInput($layerManager);
-            if (!$self->{isDragging}) {
-                $self->processSelectionBoxMotionInput($layerManager);
+    method processMotionInput {layerManager} {
+        if {[expr {[[my getMotionGestureInputList] size] > 0}]} {
+            set endDrag [my processDraggingMotionInput $layerManager]
+            if {[expr {![my jget isDragging]}]} {
+                my processSelectionBoxMotionInput $layerManager
             }
-            if ($endDrag) {
-                $self->{isDragging} = 0;
+            if {$endDrag} {
+                my jset isDragging false
             }
         }
-        $self->getMotionGestureInputList()->clear();
-}
+        [my getMotionGestureInputList] clear
+    }
+    
 
+    method setSelectedRtsFormInput {selectedRtsFormInput} {
+        set logUtil [::LogUtil::getInstance]
+        [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START]] append [[::StringUtil::getInstance] toString1 $selectedRtsFormInput]] toString] [self] "setSelectedRtsFormInput"
+        next $selectedRtsFormInput
+        my setSelectedRtsLayer [::CollidableDestroyableDamageableLayer::getNullInstance]
+    }
+    
 
-sub setSelectedRtsFormInput {
-    my ($self, $selectedRtsFormInput) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append('org::allbinary::string::CommonLabels'->getInstance()->{START})->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($selectedRtsFormInput))->toString(), $self, "setSelectedRtsFormInput");
-        $self->SUPER::setSelectedRtsFormInput($selectedRtsFormInput);
-        $self->setSelectedRtsLayer('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance());
-}
-
-
-sub updateFormForLayer {
-    my ($self, $rtsLayer) = @_;
-        my $scrollSelectionForm = $rtsLayer->getScrollSelectionForm();
-        if ($scrollSelectionForm != 'org::allbinary::graphics::form::ScrollSelectionForm'->getNullScrollSelectionForm() && $self->getRtsPlayerLayerInterface()->getGroupInterface()->[0] == $rtsLayer->getGroupInterface()->[0]) {
-            $self->updateForm($scrollSelectionForm, $rtsLayer->getRTSFormInput());
-            $self->getSelectedBuildingPlayerGameInput()->setSelectedRTSLayer('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance());
-            $self->setSelectedRtsLayer($rtsLayer);
+    method updateFormForLayer {rtsLayer} {
+        set scrollSelectionForm [$rtsLayer getScrollSelectionForm]
+        if {[expr {[expr {$scrollSelectionForm ne [::ScrollSelectionForm::getNullScrollSelectionForm]}] && [expr {[[[my getRtsPlayerLayerInterface] getGroupInterface] get 0] == [[$rtsLayer getGroupInterface] get 0]}]}]} {
+            my updateForm $scrollSelectionForm [$rtsLayer getRTSFormInput]
+            [my getSelectedBuildingPlayerGameInput] setSelectedRTSLayer [::CollidableDestroyableDamageableLayer::getNullInstance]
+            my setSelectedRtsLayer $rtsLayer
         } else {
-            $self->getRtsPlayerLayerInterface()->setCurrentScrollSelectionForm($self->getRtsPlayerLayerInterface()->getBuildingScrollSelectionForm());
-            $self->setSelectedRtsFormInput($self->getRtsPlayerLayerInterface()->getRTSFormInput());
-            $self->getSelectedBuildingPlayerGameInput()->setSelectedRTSLayer('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance());
+            [my getRtsPlayerLayerInterface] setCurrentScrollSelectionForm [[my getRtsPlayerLayerInterface] getBuildingScrollSelectionForm]
+            my setSelectedRtsFormInput [[my getRtsPlayerLayerInterface] getRTSFormInput]
+            [my getSelectedBuildingPlayerGameInput] setSelectedRTSLayer [::CollidableDestroyableDamageableLayer::getNullInstance]
         }
-}
+    }
+    
 
+    method updateForm {scrollSelectionForm rtfFormInput} {
+        [my getRtsPlayerLayerInterface] setCurrentScrollSelectionForm $scrollSelectionForm
+        my setSelectedRtsFormInput $rtfFormInput
+    }
+    
 
-sub updateForm {
-    my ($self, $scrollSelectionForm, $rtfFormInput) = @_;
-        $self->getRtsPlayerLayerInterface()->setCurrentScrollSelectionForm($scrollSelectionForm);
-        $self->setSelectedRtsFormInput($rtfFormInput);
-}
-
-
-# throws Exception
-sub setSelectedRTSLayer {
-    my ($self, $rtSLayer, $geographicMapCellPosition) = @_;
-        if ($rtSLayer != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance() && $self->getRtsPlayerLayerInterface()->getGroupInterface()->[0] != $rtSLayer->getGroupInterface()->[0]) {
-            $self->getRtsPlayerLayerInterface()->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{notYoursGameNotificationEvent});
-            return;
+    method setSelectedRTSLayer {rtSLayer geographicMapCellPosition} {
+        if {[expr {[expr {$rtSLayer ne [::CollidableDestroyableDamageableLayer::getNullInstance]}] && [expr {[[[my getRtsPlayerLayerInterface] getGroupInterface] get 0] != [[$rtSLayer getGroupInterface] get 0]}]}]} {
+            [my getRtsPlayerLayerInterface] add [::ErrorSound::getInstance]
+            [::GameNotificationEventHandler::getInstance] fireEvent [my jget notYoursGameNotificationEvent]
+            return
         }
-        my $gameCanvas = $self->getGameCanvas();
-        if ($rtSLayer != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
-            $self->getRtsPlayerLayerInterface()->add('org::allbinary::media::audio::SelectBuildingSound'->getInstance());
-            my $rtsLayer = $rtSLayer;
-            $rtsLayer->select();
-            $self->updateFormForLayer($rtsLayer);
-            if ($gameCanvas->getGameState() == $self->{gameStateFactory}->{PLAYING_GAME_STATE}) {
-                if ($rtsLayer->isSelfUpgradeable()) {
-                    $gameCanvas->updateCurrentTouchInputFactory('org::allbinary::input::motion::button::RTSTouchButtonsBuilder'->new());
+        set gameCanvas [my getGameCanvas]
+        if {[expr {$rtSLayer ne [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
+            [my getRtsPlayerLayerInterface] add [::SelectBuildingSound::getInstance]
+            set rtsLayer $rtSLayer
+            $rtsLayer select
+            my updateFormForLayer $rtsLayer
+            if {[expr {[$gameCanvas getGameState] == [[my jget gameStateFactory] jget PLAYING_GAME_STATE]}]} {
+                if {[$rtsLayer isSelfUpgradeable]} {
+                    $gameCanvas updateCurrentTouchInputFactory [::RTSTouchButtonsBuilder new]
                 } else {
-                    $gameCanvas->updateCurrentTouchInputFactory('org::allbinary::input::motion::button::NoBuildingSelectedTouchButtonsBuilder'->new());
+                    $gameCanvas updateCurrentTouchInputFactory [::NoBuildingSelectedTouchButtonsBuilder new]
                 }
             } else {
-                my $endLevelTouchButtonsBuilder = 'org::allbinary::input::motion::button::EndLevelTouchButtonsBuilder'->new();
-                if (defined($self->{touchButtonsBuilderFactory})) {
-                    $endLevelTouchButtonsBuilder->add($self->{touchButtonsBuilderFactory}->getInstance());
+                set endLevelTouchButtonsBuilder [::EndLevelTouchButtonsBuilder new]
+                if {[expr {[my jget touchButtonsBuilderFactory] ne {}}]} {
+                    $endLevelTouchButtonsBuilder add [[my jget touchButtonsBuilderFactory] getInstance]
                 }
-                $gameCanvas->updateCurrentTouchInputFactory($endLevelTouchButtonsBuilder);
+                $gameCanvas updateCurrentTouchInputFactory $endLevelTouchButtonsBuilder
             }
         } else {
-            $self->{logUtil}->putF("Set Player Default Form", $self, "setSelectedRTSLayer");
-            $self->getRtsPlayerLayerInterface()->setCurrentScrollSelectionForm($self->getRtsPlayerLayerInterface()->getBuildingScrollSelectionForm());
-            $self->setSelectedRtsFormInput($self->getRtsPlayerLayerInterface()->getRTSFormInput());
-            $self->getSelectedBuildingPlayerGameInput()->setSelectedRTSLayer('org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance());
-            if ($gameCanvas->getGameState() == $self->{gameStateFactory}->{PLAYING_GAME_STATE}) {
-                $gameCanvas->updateCurrentTouchInputFactory('org::allbinary::input::motion::button::NoBuildingSelectedTouchButtonsBuilder'->new());
+            [my jget logUtil] putF "Set Player Default Form" [self] "setSelectedRTSLayer"
+            [my getRtsPlayerLayerInterface] setCurrentScrollSelectionForm [[my getRtsPlayerLayerInterface] getBuildingScrollSelectionForm]
+            my setSelectedRtsFormInput [[my getRtsPlayerLayerInterface] getRTSFormInput]
+            [my getSelectedBuildingPlayerGameInput] setSelectedRTSLayer [::CollidableDestroyableDamageableLayer::getNullInstance]
+            if {[expr {[$gameCanvas getGameState] == [[my jget gameStateFactory] jget PLAYING_GAME_STATE]}]} {
+                $gameCanvas updateCurrentTouchInputFactory [::NoBuildingSelectedTouchButtonsBuilder new]
             } else {
-                my $endLevelNoBuildingSelectedTouchButtonsBuilder = 'org::allbinary::input::motion::button::EndLevelNoBuildingSelectedTouchButtonsBuilder'->new();
-                if (defined($self->{touchButtonsBuilderFactory})) {
-                    $endLevelNoBuildingSelectedTouchButtonsBuilder->add($self->{touchButtonsBuilderFactory}->getInstance());
+                set endLevelNoBuildingSelectedTouchButtonsBuilder [::EndLevelNoBuildingSelectedTouchButtonsBuilder new]
+                if {[expr {[my jget touchButtonsBuilderFactory] ne {}}]} {
+                    $endLevelNoBuildingSelectedTouchButtonsBuilder add [[my jget touchButtonsBuilderFactory] getInstance]
                 }
-                $gameCanvas->updateCurrentTouchInputFactory($endLevelNoBuildingSelectedTouchButtonsBuilder);
+                $gameCanvas updateCurrentTouchInputFactory $endLevelNoBuildingSelectedTouchButtonsBuilder
             }
         }
-        $self->getSelectedRtsFormInput()->setSelectedGeographicCellPosition($geographicMapCellPosition);
-        $self->getSelectedBuildingPlayerGameInput()->setSelectedRTSLayer($rtSLayer);
-        $self->updatePaintable();
-}
+        [my getSelectedRtsFormInput] setSelectedGeographicCellPosition $geographicMapCellPosition
+        [my getSelectedBuildingPlayerGameInput] setSelectedRTSLayer $rtSLayer
+        my updatePaintable
+    }
+    
 
-
-sub updatePaintable {
-    my ($self) = @_;
-        my $list = $self->getSelectedBuildingPlayerGameInput()->getSelectedBasicArrayList();
-        if ($list->size() > 1) {
-            my $geographicMapCompositeInterface = $self->getGameCanvas();
-            my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-            $self->{multiSelectPaintable}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-            $self->{multiSelectPaintable}->update($list);
-            $self->getRTSLayerInfoPaintable()->updateRTSLayerInfoSelection($self->{multiSelectPaintable});
-        } elsif ($list->size() == 1) {
-            my $rtsLayer = $list->get(0);
-            $self->getRTSLayerInfoPaintable()->updateRTSLayerInfoSelection($rtsLayer->createHudPaintable());
+    method updatePaintable {} {
+        set list [[my getSelectedBuildingPlayerGameInput] getSelectedBasicArrayList]
+        if {[expr {[$list size] > 1}]} {
+            set geographicMapCompositeInterface [my getGameCanvas]
+            set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+            [my jget multiSelectPaintable] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+            [my jget multiSelectPaintable] update $list
+            [my getRTSLayerInfoPaintable] updateRTSLayerInfoSelection [my jget multiSelectPaintable]
+        } elseif {[expr {[$list size] == 1}]} {
+            set rtsLayer [$list get 0]
+            [my getRTSLayerInfoPaintable] updateRTSLayerInfoSelection [$rtsLayer createHudPaintable]
         } else {
-            $self->getRTSLayerInfoPaintable()->updateRTSLayerInfoInit('org::allbinary::graphics::paint::NullInitUpdatePaintable'->getInstance());
+            [my getRTSLayerInfoPaintable] updateRTSLayerInfoInit [::NullInitUpdatePaintable::getInstance]
         }
-}
+    }
+    
 
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->SUPER::paint($graphics);
-        if ($self->{startPoint} != 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO} && $self->{endPoint} != 'org::allbinary::graphics::PointFactory'->getInstance()->{ZERO_ZERO}) {
-            $graphics->setColor(int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}));
-            my $rectX1 = $self->{startPoint}->getX();
-            my $rectY1 = $self->{startPoint}->getY();
-            my $rectX2 = $self->{endPoint}->getX();
-            my $rectY2 = $self->{endPoint}->getY();
-            if ($rectX1 > $rectX2) {
-                $rectX2 = $rectX1;
-                $rectX1 = $self->{endPoint}->getX();
+    method paint {graphics} {
+        next $graphics
+        if {[expr {[expr {[my jget startPoint] ne [[::PointFactory::getInstance] jget ZERO_ZERO]}] && [expr {[my jget endPoint] ne [[::PointFactory::getInstance] jget ZERO_ZERO]}]}]} {
+            $graphics setColor [[[::BasicColorFactory::getInstance] jget RED] intValue]
+            set rectX1 [[my jget startPoint] getX]
+            set rectY1 [[my jget startPoint] getY]
+            set rectX2 [[my jget endPoint] getX]
+            set rectY2 [[my jget endPoint] getY]
+            if {[expr {$rectX1 > $rectX2}]} {
+                set rectX2 $rectX1
+                set rectX1 [[my jget endPoint] getX]
             }
-            if ($rectY1 > $rectY2) {
-                $rectY2 = $rectY1;
-                $rectY1 = $self->{endPoint}->getY();
+            if {[expr {$rectY1 > $rectY2}]} {
+                set rectY2 $rectY1
+                set rectY1 [[my jget endPoint] getY]
             }
-            $graphics->drawRect($rectX1, $rectY1, $rectX2 - $rectX1, $rectY2 - $rectY1);
+            $graphics drawRect $rectX1 $rectY1 [jint [expr {$rectX2 - $rectX1}]] [jint [expr {$rectY2 - $rectY1}]]
         }
+    }
+    
+
+    method onMotionGestureEvent {motionGestureEvent} {
+        [my getMotionGestureInputList] add $motionGestureEvent
+    }
+    
+
+    method onScrolledMotionGestureEvent {motionGestureEvent} {
+    }
+    
+
+    method getSelectedRtsLayer {} {
+        return [my jget selectedRtsLayer]
+    }
+    
+
+    method setSelectedRtsLayer {selectedRtsLayer} {
+        my jset selectedRtsLayer $selectedRtsLayer
+    }
 }
 
-
-sub onMotionGestureEvent {
-    my ($self, $motionGestureEvent) = @_;
-        $self->getMotionGestureInputList()->add($motionGestureEvent);
+namespace eval ::HumanRTSPlayerGameInput {
 }
 
-
-sub onScrolledMotionGestureEvent {
-    my ($self, $motionGestureEvent) = @_;
-}
-
-
-sub getSelectedRtsLayer {
-    my ($self) = @_;
-        return $self->{selectedRtsLayer};
-}
-
-
-sub setSelectedRtsLayer {
-    my ($self, $selectedRtsLayer) = @_;
-        $self->{selectedRtsLayer} = $selectedRtsLayer;
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::input::form::RTSFormInput ();
-use org::allbinary::game::layer::MultiSelectPaintable ();
-use org::allbinary::game::layer::RTSGameStrings ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::RTSLayerInfoPaintable ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::state::GameStateFactory ();
-use org::allbinary::input::motion::button::EndLevelNoBuildingSelectedTouchButtonsBuilder ();
-use org::allbinary::input::motion::button::EndLevelTouchButtonsBuilder ();
-use org::allbinary::input::motion::button::NoBuildingSelectedTouchButtonsBuilder ();
-use org::allbinary::input::motion::button::RTSTouchButtonsBuilder ();
-use org::allbinary::media::audio::SelectBuildingSound ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::hud::event::GameNotificationEvent ();
-use org::allbinary::game::layer::hud::event::GameNotificationEventHandler ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::graphics::paint::NullInitUpdatePaintable ();
-use org::allbinary::input::motion::button::TouchButtonsBuilderFactory ();
-use org::allbinary::input::motion::gesture::MotionGestureInput ();
-use org::allbinary::input::motion::gesture::TouchMotionGestureFactory ();
-use org::allbinary::input::motion::gesture::observer::BaseMotionGestureEventListener ();
-use org::allbinary::input::motion::gesture::observer::BasicMotionGesturesHandler ();
-use org::allbinary::input::motion::gesture::observer::MotionGestureEvent ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::math::RectangleCollisionUtil ();
-use org::allbinary::media::audio::ErrorSound ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::view::ViewPositionBase ();
-use org::allbinary::game::input::RTSPlayerGameInput ();
-
-1;
 

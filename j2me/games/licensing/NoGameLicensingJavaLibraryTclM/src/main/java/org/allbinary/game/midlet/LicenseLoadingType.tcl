@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
 
+if {[info object isa class ::LicenseLoadingType]} {
+    oo::define ::LicenseLoadingType superclass ::JObject
+} else {
 oo::class create ::LicenseLoadingType {
     superclass ::JObject
+}
 }
 
 oo::define ::LicenseLoadingType {

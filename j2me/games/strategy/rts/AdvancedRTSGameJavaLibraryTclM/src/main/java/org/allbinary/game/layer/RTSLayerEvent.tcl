@@ -10,55 +10,51 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
-package org::allbinary::game::layer::RTSLayerEvent;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::AllBinaryEventObject';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{rtsLayer} = $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER;
+if {[info object isa class ::RTSLayerEvent]} {
+    oo::define ::RTSLayerEvent superclass ::AllBinaryEventObject
+} else {
+oo::class create ::RTSLayerEvent {
+    superclass ::AllBinaryEventObject
+}
 }
 
+oo::define ::RTSLayerEvent {
+    method initFields_RTSLayerEvent {} {
+        my jset rtsLayer {}
+        my jset rtsLayer [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]
+        return
+    }
+    
 
-sub new {
-    my ($class, $rtsLayer) = @_;
-    my $self = $class->SUPER::new($rtsLayer);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
+    constructor {rtsLayer} {
+        next $rtsLayer
+        my initFields_RTSLayerEvent
+    }
+    
+
+    method toString {} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "RTSLayerEvent: \n"
+        $stringBuffer append "RTSLayer: "
+        $stringBuffer append [[my getRtsLayer] toString]
+        return [$stringBuffer toString]
+    }
+    
+
+    method getRtsLayer {} {
+        return [my jget rtsLayer]
+    }
+    
+
+    method setRtsLayer {rtsLayer} {
+        my jset rtsLayer $rtsLayer
+    }
 }
 
-
-sub toString {
-    my ($self) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("RTSLayerEvent: \n");
-        $stringBuffer->append("RTSLayer: ");
-        $stringBuffer->append($self->getRtsLayer()->toString());
-        return $stringBuffer->toString();
+namespace eval ::RTSLayerEvent {
 }
 
-
-sub getRtsLayer {
-    my ($self) = @_;
-        return $self->{rtsLayer};
-}
-
-
-sub setRtsLayer {
-    my ($self, $rtsLayer) = @_;
-        $self->{rtsLayer} = $rtsLayer;
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::game::layer::NullPathFindingLayer ();
-
-1;
 

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.paint.help
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Paintable}
 
+if {[info object isa class ::HelpPaintable]} {
+    oo::define ::HelpPaintable superclass ::Paintable
+} else {
 oo::class create ::HelpPaintable {
     superclass ::Paintable
+}
 }
 
 oo::define ::HelpPaintable {

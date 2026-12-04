@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::SaveHighScoreRunnable]} {
+    oo::define ::SaveHighScoreRunnable superclass ::JObject
+} else {
 oo::class create ::SaveHighScoreRunnable {
     superclass ::JObject
+}
 }
 
 oo::define ::SaveHighScoreRunnable {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation.special
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SpecialAnimation}
 
+if {[info object isa class ::TitleAnimation]} {
+    oo::define ::TitleAnimation superclass ::SpecialAnimation
+} else {
 oo::class create ::TitleAnimation {
     superclass ::SpecialAnimation
+}
 }
 
 oo::define ::TitleAnimation {

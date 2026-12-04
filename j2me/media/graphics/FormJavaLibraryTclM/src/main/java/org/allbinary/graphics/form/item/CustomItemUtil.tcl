@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
 
+if {[info object isa class ::CustomItemUtil]} {
+    oo::define ::CustomItemUtil superclass ::JObject
+} else {
 oo::class create ::CustomItemUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::CustomItemUtil {

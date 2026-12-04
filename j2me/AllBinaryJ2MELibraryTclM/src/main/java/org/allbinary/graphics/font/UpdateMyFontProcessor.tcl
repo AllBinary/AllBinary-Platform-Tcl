@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.font
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MyFontProcessor}
 
+if {[info object isa class ::UpdateMyFontProcessor]} {
+    oo::define ::UpdateMyFontProcessor superclass ::MyFontProcessor
+} else {
 oo::class create ::UpdateMyFontProcessor {
     superclass ::MyFontProcessor
+}
 }
 
 oo::define ::UpdateMyFontProcessor {

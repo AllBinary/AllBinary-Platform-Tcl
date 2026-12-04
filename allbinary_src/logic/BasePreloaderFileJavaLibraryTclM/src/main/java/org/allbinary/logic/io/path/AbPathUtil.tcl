@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.path
 
+if {[info object isa class ::AbPathUtil]} {
+    oo::define ::AbPathUtil superclass ::JObject
+} else {
 oo::class create ::AbPathUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::AbPathUtil {

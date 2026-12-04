@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.util
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicArrayListS}
 
+if {[info object isa class ::ImmutableBasicArrayList]} {
+    oo::define ::ImmutableBasicArrayList superclass ::BasicArrayListS
+} else {
 oo::class create ::ImmutableBasicArrayList {
     superclass ::BasicArrayListS
+}
 }
 
 oo::define ::ImmutableBasicArrayList {

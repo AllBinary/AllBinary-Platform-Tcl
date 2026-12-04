@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.graphics.geography.pathfinding
 
+if {[info object isa class ::MultipassState]} {
+    oo::define ::MultipassState superclass ::JObject
+} else {
 oo::class create ::MultipassState {
     superclass ::JObject
+}
 }
 
 oo::define ::MultipassState {

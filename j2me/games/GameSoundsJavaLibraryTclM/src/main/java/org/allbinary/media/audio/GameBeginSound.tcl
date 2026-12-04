@@ -12,10 +12,15 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CompositeSound}
 
 #Use 8hz16bitmono for most J2ME
+if {[info object isa class ::GameBeginSound]} {
+    oo::define ::GameBeginSound superclass ::CompositeSound
+} else {
 oo::class create ::GameBeginSound {
     superclass ::CompositeSound
+}
 }
 
 oo::define ::GameBeginSound {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ScrollCurrentSelectionForm}
 
+if {[info object isa class ::CommandCurrentSelectionForm]} {
+    oo::define ::CommandCurrentSelectionForm superclass ::ScrollCurrentSelectionForm
+} else {
 oo::class create ::CommandCurrentSelectionForm {
     superclass ::ScrollCurrentSelectionForm
+}
 }
 
 oo::define ::CommandCurrentSelectionForm {

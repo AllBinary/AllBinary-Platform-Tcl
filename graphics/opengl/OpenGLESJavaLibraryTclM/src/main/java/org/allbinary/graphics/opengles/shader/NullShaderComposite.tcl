@@ -11,51 +11,52 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles.shader
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ShaderComposite}
 
-package org::allbinary::graphics::opengles::shader::NullShaderComposite;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::opengles::shader::ShaderComposite';
-
-tie our $instance, 'java::lang::LazyStatic', sub { do {
-        package org::allbinary::graphics::opengles::shader::NullShaderComposite::AnonymousN65746 { our @ISA = ('org::allbinary::graphics::opengles::shader::NullShaderComposite', 'java::lang::Object');
-        
-
-        sub init {
-            my ($self, $gl) = @_;
-        }
-        }
-        'org::allbinary::graphics::opengles::shader::NullShaderComposite::AnonymousN65746'->can('new') ? 'org::allbinary::graphics::opengles::shader::NullShaderComposite::AnonymousN65746'->new('org::allbinary::graphics::opengles::OpenGLCapabilities'->getInstance()->{VERSION_2_0}, ['org::allbinary::graphics::opengles::shader::Shader'->new(), 'org::allbinary::graphics::opengles::shader::Shader'->new()], 'org::allbinary::graphics::opengles::shader::CompositeShaderUpdater'->getInstance(), 'org::allbinary::graphics::opengles::shader::ShaderInitializer'->getInstance(), 'org::allbinary::graphics::opengles::shader::ModelViewProjection'->getInstance(), 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance(), 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance(), 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance()) : bless({}, 'org::allbinary::graphics::opengles::shader::NullShaderComposite::AnonymousN65746')
-    } };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::opengles::shader::NullShaderComposite::instance;
+if {[info object isa class ::NullShaderComposite]} {
+    oo::define ::NullShaderComposite superclass ::ShaderComposite
+} else {
+oo::class create ::NullShaderComposite {
+    superclass ::ShaderComposite
+}
 }
 
+oo::define ::NullShaderComposite {
+    method initFields_NullShaderComposite {} {
+        return
+    }
+    
+    
 
-sub new {
-    my ($class, $requiresOpenGLVersion, $shaderArray, $compositeShaderUpdater, $shaderInitializer, $modelViewProjection, $colorOpenGLProcessor, $vertexOpenGLProcessor, $disableProgramShaderOpenGLProcessor) = @_;
-    my $self = $class->SUPER::new($requiresOpenGLVersion, $shaderArray, $compositeShaderUpdater, $shaderInitializer, $modelViewProjection, $colorOpenGLProcessor, $vertexOpenGLProcessor, $disableProgramShaderOpenGLProcessor);
-        # super(...) made $self above
-        $self->{useProgramShaderOpenGLProcessor} = 'org::allbinary::graphics::opengles::NullOpenGLProcessorFactory'->getInstance();
-    return $self;
+    constructor {requiresOpenGLVersion shaderArray compositeShaderUpdater shaderInitializer modelViewProjection colorOpenGLProcessor vertexOpenGLProcessor disableProgramShaderOpenGLProcessor} {
+        next $requiresOpenGLVersion $shaderArray $compositeShaderUpdater $shaderInitializer $modelViewProjection $colorOpenGLProcessor $vertexOpenGLProcessor $disableProgramShaderOpenGLProcessor
+        my initFields_NullShaderComposite
+        my jset useProgramShaderOpenGLProcessor [::NullOpenGLProcessorFactory::getInstance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use org::allbinary::graphics::opengles::NullOpenGLProcessorFactory ();
-use org::allbinary::graphics::opengles::OpenGLCapabilities ();
-use org::allbinary::graphics::opengles::OpenGLProcessor ();
-use org::allbinary::graphics::opengles::shader::ShaderComposite ();
-use org::allbinary::graphics::opengles::shader::Shader ();
-use org::allbinary::graphics::opengles::shader::CompositeShaderUpdater ();
-use org::allbinary::graphics::opengles::shader::ShaderInitializer ();
-use org::allbinary::graphics::opengles::shader::ModelViewProjection ();
+namespace eval ::NullShaderComposite {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::NullShaderComposite new [[::OpenGLCapabilities::getInstance] jget VERSION_2_0] [jarrayfrom [list [::Shader new] [::Shader new]]] [::CompositeShaderUpdater::getInstance] [::ShaderInitializer::getInstance] [::ModelViewProjection::getInstance] [::NullOpenGLProcessorFactory::getInstance] [::NullOpenGLProcessorFactory::getInstance] [::NullOpenGLProcessorFactory::getInstance]]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::NullShaderComposite::staticGet_instance]
+    }
+}
 
-1;
 

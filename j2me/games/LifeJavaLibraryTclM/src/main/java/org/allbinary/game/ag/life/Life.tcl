@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.life
 
+if {[info object isa class ::Life]} {
+    oo::define ::Life superclass ::JObject
+} else {
 oo::class create ::Life {
     superclass ::JObject
+}
 }
 
 oo::define ::Life {

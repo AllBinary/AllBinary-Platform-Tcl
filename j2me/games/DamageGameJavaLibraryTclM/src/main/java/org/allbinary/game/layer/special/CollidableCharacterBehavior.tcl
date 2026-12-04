@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CollidableDestroyableDamageableBehavior}
 
+if {[info object isa class ::CollidableCharacterBehavior]} {
+    oo::define ::CollidableCharacterBehavior superclass ::CollidableDestroyableDamageableBehavior
+} else {
 oo::class create ::CollidableCharacterBehavior {
     superclass ::CollidableDestroyableDamageableBehavior
+}
 }
 
 oo::define ::CollidableCharacterBehavior {

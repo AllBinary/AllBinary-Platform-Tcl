@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
 
+if {[info object isa class ::WebCommandProcessor]} {
+    oo::define ::WebCommandProcessor superclass ::JObject
+} else {
 oo::class create ::WebCommandProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::WebCommandProcessor {

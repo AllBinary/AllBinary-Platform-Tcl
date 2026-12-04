@@ -11,103 +11,93 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.item
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Animation}
 
-package org::allbinary::game::layer::item::RTSLayerCostAnimation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::animation::Animation','org::allbinary::game::rts::technology::event::TechEventListenerInterface','org::allbinary::graphics::font::UpdateMyFontInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{primitiveLongUtil} = 'org::allbinary::logic::math::PrimitiveLongUtil'->createPowerOfTen(10000);
-    $self->{DOLLAR} = "\$";
-    $self->{image} = undef;
-    $self->{layerInterfaceFactoryInterface} = undef;
-    $self->{myFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
-    $self->{costString} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_CHAR_ARRAY};
-    $self->{len} = 0;
-    $self->{adjustedCostX} = 0;
-    $self->{fontHeight} = 0;
+if {[info object isa class ::RTSLayerCostAnimation]} {
+    oo::define ::RTSLayerCostAnimation superclass ::Animation
+} else {
+oo::class create ::RTSLayerCostAnimation {
+    superclass ::Animation
+}
 }
 
+oo::define ::RTSLayerCostAnimation {
+    method initFields_RTSLayerCostAnimation {} {
+        my jset logUtil {}
+        my jset primitiveLongUtil {}
+        my jset DOLLAR {}
+        my jset image {}
+        my jset layerInterfaceFactoryInterface {}
+        my jset myFontProcessor {}
+        my jset costString {}
+        my jset len 0
+        my jset adjustedCostX 0
+        my jset fontHeight 0
+        my jset logUtil [::LogUtil::getInstance]
+        my jset primitiveLongUtil [::PrimitiveLongUtil::createPowerOfTen 10000]
+        my jset DOLLAR "\$"
+        
+        
+        my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
+        my jset costString [[::NullUtil::getInstance] jget NULL_CHAR_ARRAY]
+        my jset len 0
+        my jset adjustedCostX 0
+        my jset fontHeight 0
+        return
+    }
+    
 
-sub new {
-    my ($class, $image, $layerInterfaceFactoryInterface) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{image} = $image;
-        $self->{layerInterfaceFactoryInterface} = $layerInterfaceFactoryInterface;
-        $self->update();
-    return $self;
-}
+    constructor {image layerInterfaceFactoryInterface} {
+        next
+        my initFields_RTSLayerCostAnimation
+        my jset image $image
+        my jset layerInterfaceFactoryInterface $layerInterfaceFactoryInterface
+        my update
+    }
+    
 
+    method updateMeasurement {graphics} {
+        set font [$graphics getFont]
+        my jset fontHeight [$font getHeight]
+        my jset adjustedCostX [$font stringWidth [my jget DOLLAR]]
+        my jset myFontProcessor [::MyFontProcessor::getInstance]
+    }
+    
 
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        my $font = $graphics->getFont();
-        $self->{fontHeight} = $font->getHeight();
-        $self->{adjustedCostX} = $font->stringWidth($self->{DOLLAR});
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
-}
+    method onEvent {event} {
+        ::ForcedLogUtil::log [[::EventStrings::getInstance] jget PERFORMANCE_MESSAGE] [self]
+    }
+    
 
-
-sub onEvent {
-    my ($self, $event) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log('org::allbinary::logic::util::event::EventStrings'->getInstance()->{PERFORMANCE_MESSAGE}, $self);
-}
-
-
-sub onTechEvent {
-    my ($self, $event) = @_;
+    method onTechEvent {event} {
         try {
-            $self->update();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "onTechEvent", $e);
+            my update
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "onTechEvent" $e
         }
+    }
+    
+
+    method update {} {
+        my jset len 0
+        my jset costString [[my jget primitiveLongUtil] getCharArray [[my jget layerInterfaceFactoryInterface] getCost]]
+        my jset len [[my jget primitiveLongUtil] getCurrentTotalDigits]
+    }
+    
+
+    method paintXY {graphics x y} {
+        [my jget myFontProcessor] process $graphics
+        next $graphics $x $y
+        set adjustedCostY [expr {[[my jget image] getHeight] - [my jget fontHeight]}]
+        set xa [jint [expr {$x + 2}]]
+        $graphics drawString [my jget DOLLAR] $xa [jint [expr {$y + $adjustedCostY}]] 0
+        $graphics drawChars [my jget costString] 0 [my jget len] [jint [expr {$x + [my jget adjustedCostX]}]] [jint [expr {$y + $adjustedCostY}]] 0
+    }
 }
 
-
-# throws Exception
-sub update {
-    my ($self) = @_;
-        $self->{len} = 0;
-        $self->{costString} = $self->{primitiveLongUtil}->getCharArray($self->{layerInterfaceFactoryInterface}->getCost());
-        $self->{len} = $self->{primitiveLongUtil}->getCurrentTotalDigits();
+namespace eval ::RTSLayerCostAnimation {
 }
 
-
-sub paintXY {
-    my ($self, $graphics, $x, $y) = @_;
-        $self->{myFontProcessor}->process($graphics);
-        $self->SUPER::paintXY($graphics, $x, $y);
-        my $adjustedCostY = $self->{image}->getHeight() - $self->{fontHeight};
-        my $xa = $x + 2;
-        $graphics->drawString($self->{DOLLAR}, $xa, $y + $adjustedCostY, 0);
-        $graphics->drawChars($self->{costString}, 0, $self->{len}, $x + $self->{adjustedCostX}, $y + $adjustedCostY, 0);
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::game::layer::CostLayerInterfaceFactoryInterface ();
-use org::allbinary::game::rts::technology::event::TechEventListenerInterface ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::graphics::font::MyFontProcessor ();
-use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::math::PrimitiveLongUtil ();
-use org::allbinary::logic::util::event::EventStrings ();
-
-1;
 

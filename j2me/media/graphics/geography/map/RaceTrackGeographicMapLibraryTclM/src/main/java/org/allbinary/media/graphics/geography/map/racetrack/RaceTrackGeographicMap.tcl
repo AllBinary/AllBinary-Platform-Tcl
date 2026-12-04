@@ -11,77 +11,69 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseRaceTrackGeographicMap}
 
-package org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMap;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{customMapGenerator} = undef;
+if {[info object isa class ::RaceTrackGeographicMap]} {
+    oo::define ::RaceTrackGeographicMap superclass ::BaseRaceTrackGeographicMap
+} else {
+oo::class create ::RaceTrackGeographicMap {
+    superclass ::BaseRaceTrackGeographicMap
+}
 }
 
+oo::define ::RaceTrackGeographicMap {
+    method initFields_RaceTrackGeographicMap {} {
+        my jset customMapGenerator {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $raceTrackInfo, $raceTrackData, $tiledLayerFactoryInterface, $geographicMapCellPositionFactoryInterface, $geographicMapCellPositionBaseFactory, $geographicMapCellTypeFactory, $customMapGeneratorBaseFactory) = @_;
-    my $self = $class->SUPER::new($raceTrackInfo, $raceTrackData, $tiledLayerFactoryInterface->getInstance($raceTrackInfo, $raceTrackData), 'org::allbinary::media::graphics::geography::map::racetrack::BasicGeographicMapFactory'->new()->getInstance($raceTrackInfo, $raceTrackData, $tiledLayerFactoryInterface, $geographicMapCellPositionFactoryInterface, $geographicMapCellTypeFactory), $geographicMapCellPositionFactoryInterface, $geographicMapCellPositionBaseFactory, $geographicMapCellTypeFactory);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{customMapGenerator} = $customMapGeneratorBaseFactory->create($self);
-    return $self;
-}
+    constructor {raceTrackInfo raceTrackData tiledLayerFactoryInterface geographicMapCellPositionFactoryInterface geographicMapCellPositionBaseFactory geographicMapCellTypeFactory customMapGeneratorBaseFactory} {
+        next $raceTrackInfo $raceTrackData [$tiledLayerFactoryInterface getInstance $raceTrackInfo $raceTrackData] [[::BasicGeographicMapFactory new] getInstance $raceTrackInfo $raceTrackData $tiledLayerFactoryInterface $geographicMapCellPositionFactoryInterface $geographicMapCellTypeFactory] $geographicMapCellPositionFactoryInterface $geographicMapCellPositionBaseFactory $geographicMapCellTypeFactory
+        my initFields_RaceTrackGeographicMap
+        my jset customMapGenerator [$customMapGeneratorBaseFactory create [self]]
+    }
+    
 
+    method getCustomMapGenerator {} {
+        return [my jget customMapGenerator]
+    }
+    
 
-sub getCustomMapGenerator {
-    my ($self) = @_;
-        return $self->{customMapGenerator};
-}
-
-
-# throws Exception
-sub isValid {
-    my ($self, $geographicMapCellPosition) = @_;
-        my $customMapArray = $self->{customMapGenerator}->getCustomMapArray();
-        if ($geographicMapCellPosition->getColumn() >= scalar(@{$customMapArray->[0]})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Column: ");
-            $stringBuffer->appendint(int($geographicMapCellPosition->getColumn()));
-            $stringBuffer->append(" not in: ");
-            $stringBuffer->appendint(scalar(@{$customMapArray->[0]}));
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
-            if ($geographicMapCellPosition->getColumn() == scalar(@{$customMapArray->[0]})) {
-                return 1;
+    method isValid {geographicMapCellPosition} {
+        set customMapArray [[my jget customMapGenerator] getCustomMapArray]
+        if {[expr {[$geographicMapCellPosition getColumn] >= [[$customMapArray get 0] length]}]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Column: "
+            $stringBuffer appendint [jint [$geographicMapCellPosition getColumn]]
+            $stringBuffer append " not in: "
+            $stringBuffer appendint [[$customMapArray get 0] length]
+            [my jget logUtil] putF [$stringBuffer toString] [self] [[my jget commonStrings] jget IS_VALID]
+            if {[expr {[$geographicMapCellPosition getColumn] == [[$customMapArray get 0] length]}]} {
+                return true
             } else {
-                return 0;
+                return false
             }
-        } elsif ($geographicMapCellPosition->getRow() > scalar(@{$customMapArray})) {
-            my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-            $stringBuffer->append("Row: ");
-            $stringBuffer->appendint(int($geographicMapCellPosition->getRow()));
-            $stringBuffer->append(" not in: ");
-            $stringBuffer->appendint(scalar(@{$customMapArray}));
-            $self->{logUtil}->putF($stringBuffer->toString(), $self, $self->{commonStrings}->{IS_VALID});
-            if ($geographicMapCellPosition->getRow() == scalar(@{$customMapArray})) {
-                return 1;
+        } elseif {[expr {[$geographicMapCellPosition getRow] > [$customMapArray length]}]} {
+            set stringBuffer [::StringMaker new]
+            $stringBuffer append "Row: "
+            $stringBuffer appendint [jint [$geographicMapCellPosition getRow]]
+            $stringBuffer append " not in: "
+            $stringBuffer appendint [$customMapArray length]
+            [my jget logUtil] putF [$stringBuffer toString] [self] [[my jget commonStrings] jget IS_VALID]
+            if {[expr {[$geographicMapCellPosition getRow] == [$customMapArray length]}]} {
+                return true
             } else {
-                return 0;
+                return false
             }
         }
-        return 1;
+        return true
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap ();
-use org::allbinary::media::graphics::geography::map::racetrack::BasicGeographicMapFactory ();
+namespace eval ::RaceTrackGeographicMap {
+}
 
-1;
 

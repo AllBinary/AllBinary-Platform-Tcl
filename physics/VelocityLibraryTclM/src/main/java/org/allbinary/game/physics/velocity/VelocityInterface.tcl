@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.physics.velocity
 
+if {[info object isa class ::VelocityInterface]} {
+    oo::define ::VelocityInterface superclass ::JObject
+} else {
 oo::class create ::VelocityInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::VelocityInterface {

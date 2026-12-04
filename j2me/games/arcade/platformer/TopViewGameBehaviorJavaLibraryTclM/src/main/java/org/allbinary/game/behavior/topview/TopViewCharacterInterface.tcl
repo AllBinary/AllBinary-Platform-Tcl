@@ -11,62 +11,58 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
 
-# Java interface
-package org::allbinary::game::behavior::topview::TopViewCharacterInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub terrainMove {
-    my ($self, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $x, $y) = @_;
-    die "abstract method terrainMove";
+if {[info object isa class ::TopViewCharacterInterface]} {
+    oo::define ::TopViewCharacterInterface superclass ::JObject
+} else {
+oo::class create ::TopViewCharacterInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::TopViewCharacterInterface {
+    method initFields_TopViewCharacterInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub terrainEvent {
-    my ($self, $x, $y, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $geographicMapCellPosition) = @_;
-    die "abstract method terrainEvent";
+    method terrainMove {geographicMapInterfaceArray geographicMapCellTypeArray x y} {
+        error [jexception AbstractMethodError terrainMove]
+    }
+    
+
+    method terrainEvent {x y geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition} {
+        error [jexception AbstractMethodError terrainEvent]
+    }
+    
+
+    method move {} {
+        error [jexception AbstractMethodError move]
+    }
+    
+
+    method upp {} {
+        error [jexception AbstractMethodError upp]
+    }
+    
+
+    method leftp {} {
+        error [jexception AbstractMethodError leftp]
+    }
+    
+
+    method rightp {} {
+        error [jexception AbstractMethodError rightp]
+    }
+    
+
+    method reset {} {
+        error [jexception AbstractMethodError reset]
+    }
 }
 
-
-sub move {
-    my ($self) = @_;
-    die "abstract method move";
+namespace eval ::TopViewCharacterInterface {
 }
 
-
-sub upp {
-    my ($self) = @_;
-    die "abstract method upp";
-}
-
-
-sub leftp {
-    my ($self) = @_;
-    die "abstract method leftp";
-}
-
-
-sub rightp {
-    my ($self) = @_;
-    die "abstract method rightp";
-}
-
-
-# throws Exception
-sub reset {
-    my ($self) = @_;
-    die "abstract method reset";
-}
-
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-
-1;
 

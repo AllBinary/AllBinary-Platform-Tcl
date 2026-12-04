@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic
 
+if {[info object isa class ::VectorUtil]} {
+    oo::define ::VectorUtil superclass ::JObject
+} else {
 oo::class create ::VectorUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::VectorUtil {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryLayer}
 
+if {[info object isa class ::IconLayer]} {
+    oo::define ::IconLayer superclass ::AllBinaryLayer
+} else {
 oo::class create ::IconLayer {
     superclass ::AllBinaryLayer
+}
 }
 
 oo::define ::IconLayer {

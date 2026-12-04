@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware
 
+if {[info object isa class ::HardwareFactory]} {
+    oo::define ::HardwareFactory superclass ::JObject
+} else {
 oo::class create ::HardwareFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::HardwareFactory {

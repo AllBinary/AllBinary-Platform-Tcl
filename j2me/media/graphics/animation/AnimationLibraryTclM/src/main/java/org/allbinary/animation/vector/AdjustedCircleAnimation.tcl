@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation.vector
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CircleAnimation}
 
+if {[info object isa class ::AdjustedCircleAnimation]} {
+    oo::define ::AdjustedCircleAnimation superclass ::CircleAnimation
+} else {
 oo::class create ::AdjustedCircleAnimation {
     superclass ::CircleAnimation
+}
 }
 
 oo::define ::AdjustedCircleAnimation {

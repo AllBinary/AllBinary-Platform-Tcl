@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Init}
 
+if {[info object isa class ::KeyFactoryInitializer]} {
+    oo::define ::KeyFactoryInitializer superclass ::Init
+} else {
 oo::class create ::KeyFactoryInitializer {
     superclass ::Init
+}
 }
 
 oo::define ::KeyFactoryInitializer {

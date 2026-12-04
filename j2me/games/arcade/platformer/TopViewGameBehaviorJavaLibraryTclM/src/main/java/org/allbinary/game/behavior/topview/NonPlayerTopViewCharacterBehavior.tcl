@@ -11,72 +11,58 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TopViewCharacterBehavior}
 
-package org::allbinary::game::behavior::topview::NonPlayerTopViewCharacterBehavior;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::behavior::topview::TopViewCharacterBehavior';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{geographicMapBehavior} = 'org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior'->new();
-    $self->{CLIFF} = 'org::allbinary::game::terrain::BasicTerrainInfo'->new('org::allbinary::math::AngleFactory'->getInstance()->{DOWN});
+if {[info object isa class ::NonPlayerTopViewCharacterBehavior]} {
+    oo::define ::NonPlayerTopViewCharacterBehavior superclass ::TopViewCharacterBehavior
+} else {
+oo::class create ::NonPlayerTopViewCharacterBehavior {
+    superclass ::TopViewCharacterBehavior
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::NonPlayerTopViewCharacterBehavior {
+    method initFields_NonPlayerTopViewCharacterBehavior {} {
+        my jset geographicMapBehavior {}
+        my jset CLIFF {}
+        my jset geographicMapBehavior [::MultiGeographicMapBehavior new]
+        my jset CLIFF [::BasicTerrainInfo new [[::AngleFactory::getInstance] jget DOWN]]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_NonPlayerTopViewCharacterBehavior
+    }
+    
 
-# throws Exception
-sub terrainEvent {
-    my ($self, $layer, $direction, $x, $y, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $geographicMapCellPosition) = @_;
-        my $maxColumns = $geographicMapInterfaceArray->[0]->getAllBinaryTiledLayer()->getColumns();
-        if ($geographicMapCellPosition->getColumn() > 0 && $geographicMapCellPosition->getColumn() < $maxColumns) {
-            my $nextTerrainGeographicMapCellPosition = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-            my $geographicMapCellPositionFactory = $geographicMapInterfaceArray->[0]->getGeographicMapCellPositionFactory();
-            if ($direction == 'org::allbinary::direction::DirectionFactory'->getInstance()->{LEFT}) {
-                $nextTerrainGeographicMapCellPosition = $geographicMapCellPositionFactory->getAt($geographicMapCellPosition->getColumn() - 1, $geographicMapCellPosition->getRow());
-            } elsif ($direction == 'org::allbinary::direction::DirectionFactory'->getInstance()->{RIGHT}) {
-                $nextTerrainGeographicMapCellPosition = $geographicMapCellPositionFactory->getAt($geographicMapCellPosition->getColumn() + 1, $geographicMapCellPosition->getRow());
+    method terrainEvent {layer direction x y geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition} {
+        set maxColumns [[[$geographicMapInterfaceArray get 0] getAllBinaryTiledLayer] getColumns]
+        if {[expr {[expr {[$geographicMapCellPosition getColumn] > 0}] && [expr {[$geographicMapCellPosition getColumn] < $maxColumns}]}]} {
+            set nextTerrainGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+            set geographicMapCellPositionFactory [[$geographicMapInterfaceArray get 0] getGeographicMapCellPositionFactory]
+            if {[expr {$direction eq [[::DirectionFactory::getInstance] jget LEFT]}]} {
+                set nextTerrainGeographicMapCellPosition [$geographicMapCellPositionFactory getAt [expr {[$geographicMapCellPosition getColumn] - 1}] [$geographicMapCellPosition getRow]]
+            } elseif {[expr {$direction eq [[::DirectionFactory::getInstance] jget RIGHT]}]} {
+                set nextTerrainGeographicMapCellPosition [$geographicMapCellPositionFactory getAt [expr {[$geographicMapCellPosition getColumn] + 1}] [$geographicMapCellPosition getRow]]
             }
-            $self->{geographicMapBehavior}->getCellTypeAt($geographicMapInterfaceArray, $geographicMapCellTypeArray, $nextTerrainGeographicMapCellPosition);
-            my $hasSolidBlock = $self->hasSolidBlock($geographicMapInterfaceArray, $geographicMapCellTypeArray);
-            if (!$hasSolidBlock) {
-                my $terrainEvent = 'org::allbinary::game::terrain::TerrainEventCircularStaticPool'->getInstance()->getNext($self->{CLIFF});
-                'org::allbinary::game::terrain::TerrainEventHandler'->getInstance($layer)->fireEvent($terrainEvent);
+            [my jget geographicMapBehavior] getCellTypeAt $geographicMapInterfaceArray $geographicMapCellTypeArray $nextTerrainGeographicMapCellPosition
+            set hasSolidBlock [my hasSolidBlock $geographicMapInterfaceArray $geographicMapCellTypeArray]
+            if {[expr {!$hasSolidBlock}]} {
+                set terrainEvent [[::TerrainEventCircularStaticPool::getInstance] getNext [my jget CLIFF]]
+                [::TerrainEventHandler::getInstance $layer] fireEvent $terrainEvent
             }
         }
+    }
+    
+
+    method terrainMove {layer geographicMapInterfaceArray x y} {
+        $layer moveDXY $x $y
+    }
 }
 
-
-sub terrainMove {
-    my ($self, $layer, $geographicMapInterfaceArray, $x, $y) = @_;
-        $layer->moveDXY($x, $y);
+namespace eval ::NonPlayerTopViewCharacterBehavior {
 }
 
-use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::game::terrain::BasicTerrainInfo ();
-use org::allbinary::game::terrain::TerrainEvent ();
-use org::allbinary::game::terrain::TerrainEventCircularStaticPool ();
-use org::allbinary::game::terrain::TerrainEventHandler ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::game::behavior::topview::TopViewCharacterBehavior ();
-
-1;
 

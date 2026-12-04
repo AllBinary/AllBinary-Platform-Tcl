@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
+if {[info object isa class ::J2MEKeyFactory]} {
+    oo::define ::J2MEKeyFactory superclass ::JObject
+} else {
 oo::class create ::J2MEKeyFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::J2MEKeyFactory {

@@ -11,37 +11,40 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::TiledLayerFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::TiledLayerFactory]} {
+    oo::define ::TiledLayerFactory superclass ::JObject
+} else {
+oo::class create ::TiledLayerFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::TiledLayerFactory {
+    method initFields_TiledLayerFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($self, $raceTrackData) = @_;
-        my $mapArray = $raceTrackData->getMapArray();
-        return 'javax::microedition::lcdui::game::TiledLayer'->new(scalar(@{$mapArray->[0]}), scalar(@{$mapArray}), $raceTrackData->getTileSetImage(), $raceTrackData->getCellWidth(), $raceTrackData->getCellHeight());
+    constructor {} {
+        next
+        my initFields_TiledLayerFactory
+    }
+    
+
+    method getInstance {raceTrackData} {
+        set mapArray [$raceTrackData getMapArray]
+        return [::TiledLayer new [[$mapArray get 0] length] [$mapArray length] [$raceTrackData getTileSetImage] [$raceTrackData getCellWidth] [$raceTrackData getCellHeight]]
+    }
+    
+
+    method getMiniInstance {raceTrackData} {
+        set mapArray [$raceTrackData getMapArray]
+        return [::TiledLayer new [[$mapArray get 0] length] [$mapArray length] [$raceTrackData getMiniTileSetImage] [$raceTrackData getMiniCellWidth] [$raceTrackData getMiniCellHeight]]
+    }
 }
 
-
-sub getMiniInstance {
-    my ($self, $raceTrackData) = @_;
-        my $mapArray = $raceTrackData->getMapArray();
-        return 'javax::microedition::lcdui::game::TiledLayer'->new(scalar(@{$mapArray->[0]}), scalar(@{$mapArray}), $raceTrackData->getMiniTileSetImage(), $raceTrackData->getMiniCellWidth(), $raceTrackData->getMiniCellHeight());
+namespace eval ::TiledLayerFactory {
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::game::TiledLayer ();
-
-1;
 

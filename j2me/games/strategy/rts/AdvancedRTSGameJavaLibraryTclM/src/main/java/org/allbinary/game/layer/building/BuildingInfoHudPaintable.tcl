@@ -11,247 +11,186 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.building
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SelectionHudPaintable ::NumberStringHud}
 
-package org::allbinary::game::layer::building::BuildingInfoHudPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::SelectionHudPaintable';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::building::BuildingInfoHudPaintable'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{HEALTH} = "Health:";
-    $self->{productivityHud} = undef;
-    $self->{efficiencyHud} = undef;
-    $self->{healthHud} = undef;
-    $self->{maxHealthHud} = undef;
-    $self->{rtsLayer} = $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER;
-    $self->{currentHealth} = 0;
+if {[info object isa class ::BuildingInfoHudPaintable]} {
+    oo::define ::BuildingInfoHudPaintable superclass ::SelectionHudPaintable
+} else {
+oo::class create ::BuildingInfoHudPaintable {
+    superclass ::SelectionHudPaintable
+}
 }
 
+oo::define ::BuildingInfoHudPaintable {
+    method initFields_BuildingInfoHudPaintable {} {
+        my jset logUtil {}
+        my jset HEALTH {}
+        my jset productivityHud {}
+        my jset efficiencyHud {}
+        my jset healthHud {}
+        my jset maxHealthHud {}
+        my jset rtsLayer {}
+        my jset currentHealth 0
+        my jset logUtil [::LogUtil::getInstance]
+        my jset HEALTH "Health:"
+        
+        
+        
+        
+        my jset rtsLayer [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]
+        my jset currentHealth 0
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::building::BuildingInfoHudPaintable::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $numberStringHudFactory = 'org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory'->getInstance();
-        my $productivityHud = $numberStringHudFactory->{NULL_NUMBER_STRING_HUD};
-        my $efficiencyHud = $numberStringHudFactory->{NULL_NUMBER_STRING_HUD};
-        my $healthHud = $numberStringHudFactory->{NULL_NUMBER_STRING_HUD};
-        my $maxHealthHud = $numberStringHudFactory->{NULL_NUMBER_STRING_HUD};
+    constructor {} {
+        next
+        my initFields_BuildingInfoHudPaintable
+        set numberStringHudFactory [::NumberStringHudFactory::getInstance]
+        set productivityHud [$numberStringHudFactory jget NULL_NUMBER_STRING_HUD]
+        set efficiencyHud [$numberStringHudFactory jget NULL_NUMBER_STRING_HUD]
+        set healthHud [$numberStringHudFactory jget NULL_NUMBER_STRING_HUD]
+        set maxHealthHud [$numberStringHudFactory jget NULL_NUMBER_STRING_HUD]
         try {
-            my $index = 0;
-            my $basicHudFactory = 'org::allbinary::game::graphics::hud::BasicHudFactory'->getInstance();
-            my $basicColor = $self->getBasicColorP();
-            my $textX = $self->{textX};
-            my $y = $self->{y};
-            my $firstIndex = $index;
-            {
-            package org::allbinary::game::layer::building::ProductivityNumberStringHud;
-            use strict;
-            use warnings;
-            use feature 'try';
-            no warnings 'experimental::try';
-            use parent -norequire,'org::allbinary::game::ag::layer::hud::basic::NumberStringHud';
-            
-            
-
-            sub new {
-                my ($class) = @_;
-                my $self = $class->SUPER::new("Productivity:", 999, $self->{basicHudFactory}->{ABSOLUTE}, $self->{basicHudFactory}->{HORIZONTAL}, 0, $self->{basicColor});
-                    # super(...) made $self above
-                return $self;
-            }
-            
-
-            sub updateMeasurement {
-                my ($self, $graphics) = @_;
-                    my $font = $graphics->getFont();
-                    $self->{updateMaxWidth} = $self->{textX};
-                    $self->{updateMaxHeight} = $self->{y} + (($self->{firstIndex} + 1) * $font->getHeight());
-                    $self->SUPER::updateMeasurement($graphics);
-            }
-            }
-
-            $productivityHud = 'org::allbinary::game::layer::building::ProductivityNumberStringHud'->new();
-            $index++;
-            my $secondIndex = $index;
-            {
-            package org::allbinary::game::layer::building::EfficiencyNumberStringHud;
-            use strict;
-            use warnings;
-            use feature 'try';
-            no warnings 'experimental::try';
-            use parent -norequire,'org::allbinary::game::ag::layer::hud::basic::NumberStringHud';
-            
-            
-
-            sub new {
-                my ($class) = @_;
-                my $self = $class->SUPER::new("Efficiency:", 999, $self->{basicHudFactory}->{ABSOLUTE}, $self->{basicHudFactory}->{HORIZONTAL}, 0, $self->{basicColor});
-                    # super(...) made $self above
-                return $self;
-            }
-            
-
-            sub updateMeasurement {
-                my ($self, $graphics) = @_;
-                    $self->SUPER::updateMeasurement($graphics);
-                    my $font = $graphics->getFont();
-                    $self->{updateMaxWidth} = $self->{textX};
-                    $self->{updateMaxHeight} = $self->{y} + (($self->{secondIndex} + 1) * $font->getHeight());
-            }
-            }
-
-            $efficiencyHud = 'org::allbinary::game::layer::building::EfficiencyNumberStringHud'->new();
-            $index++;
-            my $HEALTH = $self->{HEALTH};
-            my $thirdIndex = $index;
-            {
-            package org::allbinary::game::layer::building::HealthNumberStringHud;
-            use strict;
-            use warnings;
-            use feature 'try';
-            no warnings 'experimental::try';
-            use parent -norequire,'org::allbinary::game::ag::layer::hud::basic::NumberStringHud';
-            
-            
-
-            sub new {
-                my ($class) = @_;
-                my $self = $class->SUPER::new($self->{HEALTH}, 99999, $self->{basicHudFactory}->{ABSOLUTE}, $self->{basicHudFactory}->{HORIZONTAL}, 0, $self->{basicColor});
-                    # super(...) made $self above
-                return $self;
-            }
-            
-
-            sub updateMeasurement {
-                my ($self, $graphics) = @_;
-                    my $font = $graphics->getFont();
-                    $self->{updateMaxWidth} = $self->{textX};
-                    $self->{updateMaxHeight} = $self->{y} + (($self->{thirdIndex} + 1) * $font->getHeight());
-                    $self->SUPER::updateMeasurement($graphics);
-            }
-            }
-
-            my $totalLength = length($HEALTH) + 1;
-            $healthHud = 'org::allbinary::game::layer::building::HealthNumberStringHud'->new();
-            my $fourthIndex = $index;
-            {
-            package org::allbinary::game::layer::building::MaxHealthNumberStringHud;
-            use strict;
-            use warnings;
-            use feature 'try';
-            no warnings 'experimental::try';
-            use parent -norequire,'org::allbinary::game::ag::layer::hud::basic::NumberStringHud';
-            
-            
-
-            sub new {
-                my ($class) = @_;
-                my $self = $class->SUPER::new("/ ", 99999, $self->{basicHudFactory}->{ABSOLUTE}, $self->{basicHudFactory}->{HORIZONTAL}, 0, $self->{basicColor});
-                    # super(...) made $self above
-                return $self;
-            }
-            
-
-            sub updateMeasurement {
-                my ($self, $graphics) = @_;
-                    $self->SUPER::updateMeasurement($graphics);
-                    my $font = $graphics->getFont();
-                    $self->{updateMaxWidth} = $self->{textX} + ($self->{totalLength} * $font->getHeight());
-                    $self->{updateMaxHeight} = $self->{y} + (($self->{fourthIndex} + 1) * $font->getHeight());
-            }
-            }
-
-            $maxHealthHud = 'org::allbinary::game::layer::building::MaxHealthNumberStringHud'->new();
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{CONSTRUCTOR}, $e);
+            set basicHudFactory [::BasicHudFactory::getInstance]
+            set basicColor [my getBasicColorP]
+            set textX [my jget textX]
+            set y [my jget y]
+            set productivityHud [::BuildingInfoHudPaintable_BuildingNumberHud new "Productivity:" 999 $basicHudFactory $basicColor $textX $y 1 0 true]
+            set efficiencyHud [::BuildingInfoHudPaintable_BuildingNumberHud new "Efficiency:" 999 $basicHudFactory $basicColor $textX $y 2 0 false]
+            set healthHud [::BuildingInfoHudPaintable_BuildingNumberHud new [my jget HEALTH] 99999 $basicHudFactory $basicColor $textX $y 3 0 true]
+            set maxHealthHud [::BuildingInfoHudPaintable_BuildingNumberHud new "/ " 99999 $basicHudFactory $basicColor $textX $y 3 [jint [expr {[string length [my jget HEALTH]] + 1}]] false]
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
-        $self->{productivityHud} = $productivityHud;
-        $self->{efficiencyHud} = $efficiencyHud;
-        $self->{healthHud} = $healthHud;
-        $self->{maxHealthHud} = $maxHealthHud;
-    return $self;
+        my jset productivityHud $productivityHud
+        my jset efficiencyHud $efficiencyHud
+        my jset healthHud $healthHud
+        my jset maxHealthHud $maxHealthHud
+    }
+    
+
+    method updateMeasurement {graphics} {
+        set font [$graphics getFont]
+        set totalLength [expr {[string length [my jget HEALTH]] + [[::MathUtil::getInstance] getTotalDigits [my jget currentHealth]]}]
+        [my jget maxHealthHud] setX [expr {[my jget textX] + [::MyFontProcessor::defaultStringWidth $font $totalLength]}]
+        my jset myFontProcessor [::MyFontProcessor::getInstance]
+    }
+    
+
+    method setBasicColorP {basicColor} {
+        next $basicColor
+        [my jget productivityHud] setBasicColorP $basicColor
+        [my jget efficiencyHud] setBasicColorP $basicColor
+        [my jget healthHud] setBasicColorP $basicColor
+        [my jget maxHealthHud] setBasicColorP $basicColor
+    }
+    
+
+    method paint {graphics} {
+        next $graphics
+        [my jget myFontProcessor] process $graphics
+        [my jget productivityHud] paint $graphics
+        [my jget efficiencyHud] paint $graphics
+        [my jget healthHud] paint $graphics
+        [my jget maxHealthHud] paint $graphics
+        [my getAnimationInterface] paintXY $graphics [my jget imageX] [my jget y]
+    }
+    
+
+    method updateSelectionInfo {} {
+        set buildingLayer [my jget rtsLayer]
+        my setName [$buildingLayer getName]
+        my setAnimationInterface [$buildingLayer getVerticleBuildAnimationInterface]
+        [my jget productivityHud] set [$buildingLayer getProductivity]
+        [my jget efficiencyHud] set [expr {[$buildingLayer getEfficiency] / 100}]
+        my jset currentHealth [[$buildingLayer getHealthInterface] getHealth]
+        [my jget healthHud] set [my jget currentHealth]
+        my jset myFontProcessor [my jget updateMyFontProcessor]
+        [my jget maxHealthHud] set [[$buildingLayer getHealthInterface] getMaxHealth]
+    }
+    
+
+    method setRtsLayer {rtsLayer} {
+        my jset rtsLayer $rtsLayer
+    }
 }
 
-
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        my $font = $graphics->getFont();
-        my $totalLength = length($self->{HEALTH}) + 'org::allbinary::logic::math::MathUtil'->getInstance()->getTotalDigits($self->{currentHealth});
-        $self->{maxHealthHud}->setX($self->{textX} + 'org::allbinary::graphics::font::MyFontProcessor'->defaultStringWidth($font, $totalLength));
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+namespace eval ::BuildingInfoHudPaintable {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::BuildingInfoHudPaintable new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::BuildingInfoHudPaintable::staticGet_instance]
+    }
 }
 
-
-sub setBasicColorP {
-    my ($self, $basicColor) = @_;
-        $self->SUPER::setBasicColorP($basicColor);
-        $self->{productivityHud}->setBasicColorP($basicColor);
-        $self->{efficiencyHud}->setBasicColorP($basicColor);
-        $self->{healthHud}->setBasicColorP($basicColor);
-        $self->{maxHealthHud}->setBasicColorP($basicColor);
+if {[info object isa class ::BuildingInfoHudPaintable_BuildingNumberHud]} {
+    oo::define ::BuildingInfoHudPaintable_BuildingNumberHud superclass ::NumberStringHud
+} else {
+oo::class create ::BuildingInfoHudPaintable_BuildingNumberHud {
+    superclass ::NumberStringHud
+}
 }
 
+oo::define ::BuildingInfoHudPaintable_BuildingNumberHud {
+    method initFields_BuildingInfoHudPaintable_BuildingNumberHud {} {
+        my jset baseTextX 0
+        my jset baseY 0
+        my jset row 0
+        my jset prefixLength 0
+        my jset positionBeforeMeasurement false
+            
+            
+            
+            
+            
+        return
+    }
+        
 
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->SUPER::paint($graphics);
-        $self->{myFontProcessor}->process($graphics);
-        $self->{productivityHud}->paint($graphics);
-        $self->{efficiencyHud}->paint($graphics);
-        $self->{healthHud}->paint($graphics);
-        $self->{maxHealthHud}->paint($graphics);
-        $self->getAnimationInterface()->paintXY($graphics, $self->{imageX}, $self->{y});
+        constructor {label maximum basicHudFactory basicColor baseTextX baseY row prefixLength positionBeforeMeasurement} {
+            next $label $maximum [$basicHudFactory jget ABSOLUTE] [$basicHudFactory jget HORIZONTAL] 0 $basicColor
+            my initFields_BuildingInfoHudPaintable_BuildingNumberHud
+            my jset baseTextX $baseTextX
+            my jset baseY $baseY
+            my jset row $row
+            my jset prefixLength $prefixLength
+            my jset positionBeforeMeasurement $positionBeforeMeasurement
+        }
+        
+
+        method updateMeasurement {graphics} {
+            if {[expr {![my jget positionBeforeMeasurement]}]} {
+                next $graphics
+            }
+            set font [$graphics getFont]
+            my jset updateMaxWidth [expr {[my jget baseTextX] + [expr {[my jget prefixLength] * [$font getHeight]}]}]
+            my jset updateMaxHeight [expr {[my jget baseY] + [expr {[my jget row] * [$font getHeight]}]}]
+            if {[my jget positionBeforeMeasurement]} {
+                next $graphics
+            }
+        }
 }
 
-
-sub updateSelectionInfo {
-    my ($self) = @_;
-        my $buildingLayer = $self->{rtsLayer};
-        $self->setName($buildingLayer->getName());
-        $self->setAnimationInterface($buildingLayer->getVerticleBuildAnimationInterface());
-        $self->{productivityHud}->set($buildingLayer->getProductivity());
-        $self->{efficiencyHud}->set($buildingLayer->getEfficiency() / 100);
-        $self->{currentHealth} = $buildingLayer->getHealthInterface()->getHealth();
-        $self->{healthHud}->set($self->{currentHealth});
-        $self->{myFontProcessor} = $self->{updateMyFontProcessor};
-        $self->{maxHealthHud}->set($buildingLayer->getHealthInterface()->getMaxHealth());
+namespace eval ::BuildingInfoHudPaintable_BuildingNumberHud {
 }
 
-
-sub setRtsLayer {
-    my ($self, $rtsLayer) = @_;
-        $self->{rtsLayer} = $rtsLayer;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::ag::layer::hud::basic::NumberStringHud ();
-use org::allbinary::game::ag::layer::hud::basic::NumberStringHudFactory ();
-use org::allbinary::game::layer::SelectionHudPaintable ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::game::graphics::hud::BasicHudFactory ();
-use org::allbinary::game::layer::NullPathFindingLayer ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::font::MyFontProcessor ();
-use org::allbinary::logic::math::MathUtil ();
-
-1;
 

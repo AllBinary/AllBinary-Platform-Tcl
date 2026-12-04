@@ -11,60 +11,89 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-package org::allbinary::media::graphics::geography::map::GeographicMapCellType;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-our $NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = [(undef) x (0)];
-tie our $NULL_GEOGRAPHIC_MAP_CELL_TYPE, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::GeographicMapCellType'->new((-2147483648), 0) };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{type} = undef;
+if {[info object isa class ::GeographicMapCellType]} {
+    oo::define ::GeographicMapCellType superclass ::JObject
+} else {
+oo::class create ::GeographicMapCellType {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeographicMapCellType {
+    method initFields_GeographicMapCellType {} {
+        my jset logUtil {}
+        my jset type 0
+        my jset logUtil [::LogUtil::getInstance]
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $type, $reset) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{type} = $type;
-        if ($type != (-2147483648)) {
-            my $geographicMapCellTypeFactory = 'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance();
-            my $geographicMapCellTypeArray = $geographicMapCellTypeFactory->getGeographicMapCellTypeArray();
-            if (!defined($geographicMapCellTypeArray->[$type]) || $reset == 1) {
-                $geographicMapCellTypeArray->[$type] = $self;
+    constructor {type reset} {
+        next
+        my initFields_GeographicMapCellType
+        my jset type $type
+        if {[expr {$type != [::Integer::staticGet_MIN_VALUE]}]} {
+            set geographicMapCellTypeFactory [::GeographicMapCellTypeFactory::getInstance]
+            set geographicMapCellTypeArray [$geographicMapCellTypeFactory getGeographicMapCellTypeArray]
+            if {[expr {[expr {[$geographicMapCellTypeArray get $type] eq {}}] || [expr {$reset == 1}]}]} {
+                $geographicMapCellTypeArray set $type [self]
             } else {
-                if ($reset != -1) {
-                    die ("RuntimeException");
+                if {[expr {$reset != [expr {-1}]}]} {
+                    error [jexception RuntimeException {}]
                 }
             }
         }
-    return $self;
+    }
+    
+
+    method getType {} {
+        return [my jget type]
+    }
+    
+
+    method toString {} {
+        return [[[::SmallIntegerSingletonFactory::getInstance] getAt [my jget type]] toString]
+    }
 }
 
-
-sub getType {
-    my ($self) = @_;
-        return $self->{type};
+namespace eval ::GeographicMapCellType {
+    variable NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue {}
+    variable NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet 0
+    proc staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY {} {
+        variable NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue
+        variable NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet
+        if {!$NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet} {
+            set NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet 1
+            set NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue [jarray 0 {}]
+        }
+        return $NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue
+    }
+    proc staticSet_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY {value} {
+        variable NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue
+        variable NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet
+        set NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet 1
+        set NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue $value
+    }
+    variable NULL_GEOGRAPHIC_MAP_CELL_TYPEValue {}
+    variable NULL_GEOGRAPHIC_MAP_CELL_TYPESet 0
+    proc staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE {} {
+        variable NULL_GEOGRAPHIC_MAP_CELL_TYPEValue
+        variable NULL_GEOGRAPHIC_MAP_CELL_TYPESet
+        if {!$NULL_GEOGRAPHIC_MAP_CELL_TYPESet} {
+            set NULL_GEOGRAPHIC_MAP_CELL_TYPESet 1
+            set NULL_GEOGRAPHIC_MAP_CELL_TYPEValue [::GeographicMapCellType new [::Integer::staticGet_MIN_VALUE] 0]
+        }
+        return $NULL_GEOGRAPHIC_MAP_CELL_TYPEValue
+    }
+    proc staticSet_NULL_GEOGRAPHIC_MAP_CELL_TYPE {value} {
+        variable NULL_GEOGRAPHIC_MAP_CELL_TYPEValue
+        variable NULL_GEOGRAPHIC_MAP_CELL_TYPESet
+        set NULL_GEOGRAPHIC_MAP_CELL_TYPESet 1
+        set NULL_GEOGRAPHIC_MAP_CELL_TYPEValue $value
+    }
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt($self->{type})->toString();
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-
-1;
 

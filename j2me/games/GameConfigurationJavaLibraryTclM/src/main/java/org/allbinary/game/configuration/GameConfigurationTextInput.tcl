@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
 
+if {[info object isa class ::GameConfigurationTextInput]} {
+    oo::define ::GameConfigurationTextInput superclass ::JObject
+} else {
 oo::class create ::GameConfigurationTextInput {
     superclass ::JObject
+}
 }
 
 oo::define ::GameConfigurationTextInput {

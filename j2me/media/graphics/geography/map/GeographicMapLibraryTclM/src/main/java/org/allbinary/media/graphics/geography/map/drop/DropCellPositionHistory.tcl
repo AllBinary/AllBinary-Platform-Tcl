@@ -11,129 +11,132 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.drop
 
-package org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $SINGLETON, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{cellPositionFactory} = 'org::allbinary::graphics::CellPositionFactory'->getInstance();
-    $self->{positionList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{layerList} = 'org::allbinary::util::BasicArrayListD'->new();
+if {[info object isa class ::DropCellPositionHistory]} {
+    oo::define ::DropCellPositionHistory superclass ::JObject
+} else {
+oo::class create ::DropCellPositionHistory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::DropCellPositionHistory {
+    method initFields_DropCellPositionHistory {} {
+        my jset cellPositionFactory {}
+        my jset positionList {}
+        my jset layerList {}
+        my jset cellPositionFactory [::CellPositionFactory::getInstance]
+        my jset positionList [::BasicArrayListD new]
+        my jset layerList [::BasicArrayListD new]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_DropCellPositionHistory
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory::SINGLETON;
-}
+    method add {cellPosition layerInterface} {
+        [my jget positionList] add $cellPosition
+        [my jget layerList] add $layerInterface
+    }
+    
 
-
-sub add {
-    my ($self, $cellPosition, $layerInterface) = @_;
-        $self->{positionList}->add($cellPosition);
-        $self->{layerList}->add($layerInterface);
-}
-
-
-sub addAll {
-    my ($self, $list, $layerInterface) = @_;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
-            $self->add($list->get($index), $layerInterface);
+    method addAll {list layerInterface} {
+        for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            my add [$list get $index] $layerInterface
         }
-}
+    }
+    
 
-
-sub remove {
-    my ($self, $cellPosition) = @_;
-        my $index = $self->{positionList}->indexOf($cellPosition);
-        if ($index >= 0) {
-            $self->{positionList}->removeAt($index);
-            $self->{layerList}->removeAt($index);
+    method remove {cellPosition} {
+        set index [[my jget positionList] indexOf $cellPosition]
+        if {[expr {$index >= 0}]} {
+            [my jget positionList] removeAt $index
+            [my jget layerList] removeAt $index
         }
-}
+    }
+    
 
-
-sub removeAll {
-    my ($self, $layerInterface) = @_;
-        my $index = 0;
-        while ($index != -1) {
-            $index = $self->{layerList}->indexOf($layerInterface);
-            if ($index >= 0) {
-                $self->{positionList}->removeAt($index);
-                $self->{layerList}->removeAt($index);
+    method removeAll {layerInterface} {
+        set index 0
+        while {[expr {$index != [expr {-1}]}]} {
+            set index [[my jget layerList] indexOf $layerInterface]
+            if {[expr {$index >= 0}]} {
+                [my jget positionList] removeAt $index
+                [my jget layerList] removeAt $index
             }
         }
-}
+    }
+    
 
+    method clear {} {
+        [my jget positionList] clear
+        [my jget layerList] clear
+    }
+    
 
-sub clear {
-    my ($self) = @_;
-        $self->{positionList}->clear();
-        $self->{layerList}->clear();
-}
+    method isCellPositionWithDrop {cellPosition} {
+        return [[my jget positionList] contains $cellPosition]
+    }
+    
 
-
-sub isCellPositionWithDrop {
-    my ($self, $cellPosition) = @_;
-        return $self->{positionList}->contains($cellPosition);
-}
-
-
-sub anyCellPositionWithDrop {
-    my ($self, $list) = @_;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
-            if ($self->isCellPositionWithDrop($list->get($index))) {
-                return 1;
+    method anyCellPositionWithDrop {list} {
+        for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            if {[my isCellPositionWithDrop [$list get $index]]} {
+                return true
             }
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub getCellPositionWithDrop {
-    my ($self, $list) = @_;
-        my $cellPosition = undef;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
-            $cellPosition = $list->get($index);
-            if ($self->isCellPositionWithDrop($cellPosition)) {
-                return $cellPosition;
+    method getCellPositionWithDrop {list} {
+        set cellPosition {}
+        for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set cellPosition [$list get $index]
+            if {[my isCellPositionWithDrop $cellPosition]} {
+                return $cellPosition
             }
         }
-        return $self->{cellPositionFactory}->{NONE};
-}
+        return [[my jget cellPositionFactory] jget NONE]
+    }
+    
 
-
-sub getLayerInterface {
-    my ($self, $cellPosition) = @_;
-        my $index = $self->{positionList}->indexOf($cellPosition);
-        if ($index >= 0) {
-            return $self->{layerList}->get($index);
+    method getLayerInterface {cellPosition} {
+        set index [[my jget positionList] indexOf $cellPosition]
+        if {[expr {$index >= 0}]} {
+            return [[my jget layerList] get $index]
         } else {
-            return $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER;
+            return [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]
         }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::graphics::CellPosition ();
-use org::allbinary::graphics::CellPositionFactory ();
-use org::allbinary::layer::AllBinaryLayer ();
+namespace eval ::DropCellPositionHistory {
+    variable SINGLETONValue {}
+    variable SINGLETONSet 0
+    proc staticGet_SINGLETON {} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        if {!$SINGLETONSet} {
+            set SINGLETONSet 1
+            set SINGLETONValue [::DropCellPositionHistory new]
+        }
+        return $SINGLETONValue
+    }
+    proc staticSet_SINGLETON {value} {
+        variable SINGLETONValue
+        variable SINGLETONSet
+        set SINGLETONSet 1
+        set SINGLETONValue $value
+    }
+    proc getInstance {} {
+        return [::DropCellPositionHistory::staticGet_SINGLETON]
+    }
+}
 
-1;
 

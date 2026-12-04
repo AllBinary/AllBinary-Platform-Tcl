@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable
 
+if {[info object isa class ::CanvasStrings]} {
+    oo::define ::CanvasStrings superclass ::JObject
+} else {
 oo::class create ::CanvasStrings {
     superclass ::JObject
+}
 }
 
 oo::define ::CanvasStrings {

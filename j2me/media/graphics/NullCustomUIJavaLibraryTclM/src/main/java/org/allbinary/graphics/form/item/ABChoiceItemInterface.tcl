@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
 
+if {[info object isa class ::ABChoiceItemInterface]} {
+    oo::define ::ABChoiceItemInterface superclass ::JObject
+} else {
 oo::class create ::ABChoiceItemInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ABChoiceItemInterface {

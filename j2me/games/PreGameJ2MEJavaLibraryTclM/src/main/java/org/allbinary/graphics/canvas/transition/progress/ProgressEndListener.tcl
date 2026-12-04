@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
 
+if {[info object isa class ::ProgressEndListener]} {
+    oo::define ::ProgressEndListener superclass ::JObject
+} else {
 oo::class create ::ProgressEndListener {
     superclass ::JObject
+}
 }
 
 oo::define ::ProgressEndListener {

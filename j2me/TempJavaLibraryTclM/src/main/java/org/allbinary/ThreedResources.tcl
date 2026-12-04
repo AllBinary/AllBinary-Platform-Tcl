@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary
 
+if {[info object isa class ::ThreedResources]} {
+    oo::define ::ThreedResources superclass ::JObject
+} else {
 oo::class create ::ThreedResources {
     superclass ::JObject
+}
 }
 
 oo::define ::ThreedResources {

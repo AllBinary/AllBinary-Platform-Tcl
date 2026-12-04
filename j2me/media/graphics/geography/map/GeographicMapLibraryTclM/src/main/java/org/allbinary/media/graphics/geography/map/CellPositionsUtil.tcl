@@ -11,98 +11,105 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-package org::allbinary::media::graphics::geography::map::CellPositionsUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::CellPositionsUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{reusableSingleThreadedSurroundingList} = 'org::allbinary::util::BasicArrayListS'->new(8);
-    $self->{surroundArray} = [[-1, -1], [0, -1], [1, -1], [-1, 1], [0, 1], [1, 1], [1, 0], [-1, 0]];
+if {[info object isa class ::CellPositionsUtil]} {
+    oo::define ::CellPositionsUtil superclass ::JObject
+} else {
+oo::class create ::CellPositionsUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::CellPositionsUtil {
+    method initFields_CellPositionsUtil {} {
+        my jset reusableSingleThreadedSurroundingList {}
+        my jset surroundArray {}
+        my jset reusableSingleThreadedSurroundingList [::BasicArrayListS new 8]
+        my jset surroundArray [jarrayfrom [list [jarrayfrom [list [expr {-1}] [expr {-1}]]] [jarrayfrom [list 0 [expr {-1}]]] [jarrayfrom [list 1 [expr {-1}]]] [jarrayfrom [list [expr {-1}] 1]] [jarrayfrom [list 0 1]] [jarrayfrom [list 1 1]] [jarrayfrom [list 1 0]] [jarrayfrom [list [expr {-1}] 0]]]]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_CellPositionsUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::CellPositionsUtil::instance;
-}
-
-
-# throws Exception
-sub getAll {
-    my ($self, $geographicMapInterface, $topRightGeographicMapCellPosition, $columns, $rows, $reusableList) = @_;
-        $reusableList->clear();
-        my $geographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
-        my $lastColumn = $topRightGeographicMapCellPosition->getColumn() + $columns;
-        my $lastRow = $topRightGeographicMapCellPosition->getRow() + $rows;
-        if (($columns > 1 && $lastColumn > $geographicMapInterface->getAllBinaryTiledLayer()->getColumns()) || ($rows > 1 && $lastRow > $geographicMapInterface->getAllBinaryTiledLayer()->getRows())) {
-            return $reusableList;
+    method getAll {geographicMapInterface topRightGeographicMapCellPosition columns rows reusableList} {
+        $reusableList clear
+        set geographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
+        set lastColumn [expr {[$topRightGeographicMapCellPosition getColumn] + $columns}]
+        set lastRow [expr {[$topRightGeographicMapCellPosition getRow] + $rows}]
+        if {[expr {([expr {[expr {$columns > 1}] && [expr {$lastColumn > [[$geographicMapInterface getAllBinaryTiledLayer] getColumns]}]}]) || ([expr {[expr {$rows > 1}] && [expr {$lastRow > [[$geographicMapInterface getAllBinaryTiledLayer] getRows]}]}])}]} {
+            return $reusableList
         }
-        for (my $rowIndex = 0; $rowIndex < $rows; $rowIndex++) {
-            for (my $columnIndex = 0; $columnIndex < $columns; $columnIndex++) {
-                my $geographicMapCellPosition = $geographicMapCellPositionFactory->getAt($topRightGeographicMapCellPosition->getColumn() + $columnIndex, $topRightGeographicMapCellPosition->getRow() + $rowIndex);
-                $reusableList->add($geographicMapCellPosition);
+        for {set rowIndex 0} {[expr {$rowIndex < $rows}]} {jpostincr rowIndex 1} {
+            for {set columnIndex 0} {[expr {$columnIndex < $columns}]} {jpostincr columnIndex 1} {
+                set geographicMapCellPosition [$geographicMapCellPositionFactory getAt [expr {[$topRightGeographicMapCellPosition getColumn] + $columnIndex}] [expr {[$topRightGeographicMapCellPosition getRow] + $rowIndex}]]
+                $reusableList add $geographicMapCellPosition
             }
         }
-        return $reusableList;
-}
+        return $reusableList
+    }
+    
 
-
-# throws Exception
-sub getAllSurrounding {
-    my ($self, $geographicMapInterface, $occupyList, $reusableList) = @_;
-        $reusableList->clear();
-        for (my $index = $occupyList->size() - 1; $index >= 0; $index--) {
-            my $layerGeographicMapCellPosition = $occupyList->get($index);
-            my $surroundingGeographicMapCellPositionList = $self->getAllSurroundingAt($geographicMapInterface, $layerGeographicMapCellPosition, $self->{reusableSingleThreadedSurroundingList});
-            for (my $index2 = $surroundingGeographicMapCellPositionList->size() - 1; $index2 >= 0; $index2--) {
-                my $geographicMapCellPosition = $surroundingGeographicMapCellPositionList->get($index2);
-                if (!$reusableList->contains($geographicMapCellPosition) && !$occupyList->contains($geographicMapCellPosition)) {
-                    $reusableList->add($geographicMapCellPosition);
+    method getAllSurrounding {geographicMapInterface occupyList reusableList} {
+        $reusableList clear
+        for {set index [jint [expr {[$occupyList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set layerGeographicMapCellPosition [$occupyList get $index]
+            set surroundingGeographicMapCellPositionList [my getAllSurroundingAt $geographicMapInterface $layerGeographicMapCellPosition [my jget reusableSingleThreadedSurroundingList]]
+            for {set index2 [jint [expr {[$surroundingGeographicMapCellPositionList size] - 1}]]} {[expr {$index2 >= 0}]} {jpostincr index2 -1} {
+                set geographicMapCellPosition [$surroundingGeographicMapCellPositionList get $index2]
+                if {[expr {[expr {![$reusableList contains $geographicMapCellPosition]}] && [expr {![$occupyList contains $geographicMapCellPosition]}]}]} {
+                    $reusableList add $geographicMapCellPosition
                 }
             }
         }
-        return $reusableList;
-}
+        return $reusableList
+    }
+    
 
-
-# throws Exception
-sub getAllSurroundingAt {
-    my ($self, $geographicMapInterface, $layerGeographicMapCellPosition, $reusableSurroundingList) = @_;
-        $reusableSurroundingList->clear();
-        my $geographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
-        my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        my $row = 0;
-        my $column = 0;
-        for (my $index = 0; $index < 8; $index++) {
-            $column = $layerGeographicMapCellPosition->getColumn() + $self->{surroundArray}->[$index]->[0];
-            $row = $layerGeographicMapCellPosition->getRow() + $self->{surroundArray}->[$index]->[1];
-            if ($tiledLayer->isOnTileLayer($column, $row)) {
-                my $geographicMapCellPosition = $geographicMapCellPositionFactory->getAt($column, $row);
-                $reusableSurroundingList->add($geographicMapCellPosition);
+    method getAllSurroundingAt {geographicMapInterface layerGeographicMapCellPosition reusableSurroundingList} {
+        $reusableSurroundingList clear
+        set geographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
+        set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+        set row 0
+        set column 0
+        for {set index 0} {[expr {$index < 8}]} {jpostincr index 1} {
+            set column [expr {[$layerGeographicMapCellPosition getColumn] + [[[my jget surroundArray] get $index] get 0]}]
+            set row [expr {[$layerGeographicMapCellPosition getRow] + [[[my jget surroundArray] get $index] get 1]}]
+            if {[$tiledLayer isOnTileLayer $column $row]} {
+                set geographicMapCellPosition [$geographicMapCellPositionFactory getAt $column $row]
+                $reusableSurroundingList add $geographicMapCellPosition
             }
         }
-        return $reusableSurroundingList;
+        return $reusableSurroundingList
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::util::BasicArrayListS ();
+namespace eval ::CellPositionsUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::CellPositionsUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::CellPositionsUtil::staticGet_instance]
+    }
+}
 
-1;
 

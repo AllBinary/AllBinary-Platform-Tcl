@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.life
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryLayer}
 
+if {[info object isa class ::LifeLayer]} {
+    oo::define ::LifeLayer superclass ::AllBinaryLayer
+} else {
 oo::class create ::LifeLayer {
     superclass ::AllBinaryLayer
+}
 }
 
 oo::define ::LifeLayer {

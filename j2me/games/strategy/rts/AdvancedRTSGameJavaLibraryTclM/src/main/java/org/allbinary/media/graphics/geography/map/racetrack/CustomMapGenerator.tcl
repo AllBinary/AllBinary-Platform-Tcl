@@ -11,87 +11,80 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CustomMapGeneratorBase}
 
-package org::allbinary::media::graphics::geography::map::racetrack::CustomMapGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{customMapArray} = undef;
-    $self->{raceTrackGeographicMap} = undef;
-    $self->{geographicMapCellTypeFactory} = undef;
-    $self->{dropCellPositionHistory} = 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance();
+if {[info object isa class ::CustomMapGenerator]} {
+    oo::define ::CustomMapGenerator superclass ::CustomMapGeneratorBase
+} else {
+oo::class create ::CustomMapGenerator {
+    superclass ::CustomMapGeneratorBase
+}
 }
 
+oo::define ::CustomMapGenerator {
+    method initFields_CustomMapGenerator {} {
+        my jset customMapArray {}
+        my jset raceTrackGeographicMap {}
+        my jset geographicMapCellTypeFactory {}
+        my jset dropCellPositionHistory {}
+        
+        
+        
+        my jset dropCellPositionHistory [::DropCellPositionHistory::getInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class, $raceTrackGeographicMap) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{raceTrackGeographicMap} = $raceTrackGeographicMap;
-        $self->{geographicMapCellTypeFactory} = $self->{raceTrackGeographicMap}->getGeographicMapCellTypeFactory();
-        my $mapArray = $raceTrackGeographicMap->getRaceTrackData()->getMapArray();
-        my $size2 = scalar(@{$mapArray->[0]});
-        $self->{customMapArray} = [map { [(0) x ($size2)] } 1 .. (scalar(@{$mapArray}))];
-        if (scalar(@{$mapArray}) != scalar(@{$self->{customMapArray}}) || scalar(@{$mapArray->[0]}) != scalar(@{$self->{customMapArray}->[0]})) {
-            die ("Array Incorrect");
+    constructor {raceTrackGeographicMap} {
+        next
+        my initFields_CustomMapGenerator
+        my jset raceTrackGeographicMap $raceTrackGeographicMap
+        my jset geographicMapCellTypeFactory [[my jget raceTrackGeographicMap] getGeographicMapCellTypeFactory]
+        set mapArray [[$raceTrackGeographicMap getRaceTrackData] getMapArray]
+        set size2 [[$mapArray get 0] length]
+        my jset customMapArray [jarrayof [$mapArray length] {jarray $size2 0}]
+        if {[expr {[expr {[$mapArray length] != [[my jget customMapArray] length]}] || [expr {[[$mapArray get 0] length] != [[[my jget customMapArray] get 0] length]}]}]} {
+            error [jexception Exception "Array Incorrect"]
         }
-    return $self;
-}
+    }
+    
 
-
-# throws Exception
-sub copyMapIntoCustomMap {
-    my ($self) = @_;
-        my $mapArray = $self->{raceTrackGeographicMap}->getRaceTrackData()->getMapArray();
-        my $startIndex2 = scalar(@{$mapArray->[0]}) - 1;
-        for (my $index = scalar(@{$mapArray}) - 1; $index >= 0; $index--) {
-            for (my $index2 = $startIndex2; $index2 >= 0; $index2--) {
-                $self->{customMapArray}->[$index]->[$index2] = $self->getCustomType($index2, $index, $mapArray->[$index]->[$index2]);
+    method copyMapIntoCustomMap {} {
+        set mapArray [[[my jget raceTrackGeographicMap] getRaceTrackData] getMapArray]
+        set startIndex2 [jint [expr {[[$mapArray get 0] length] - 1}]]
+        for {set index [jint [expr {[$mapArray length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            for {set index2 $startIndex2} {[expr {$index2 >= 0}]} {jpostincr index2 -1} {
+                [[my jget customMapArray] get $index] set $index2 [my getCustomType $index2 $index [[$mapArray get $index] get $index2]]
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub getCustomType {
-    my ($self, $column, $row, $currentType) = @_;
-        my $emptyType = $self->{geographicMapCellTypeFactory}->getEmptyType();
-        my $geographicMapCellPositionFactory = $self->{raceTrackGeographicMap}->getGeographicMapCellPositionFactory();
-        my $cellPosition = $geographicMapCellPositionFactory->getAt($column, $row);
-        if ($self->{dropCellPositionHistory}->isCellPositionWithDrop($cellPosition)) {
-            my $layer = $self->{dropCellPositionHistory}->getLayerInterface($cellPosition);
-            if ($layer == $org::allbinary::layer::AllBinaryLayer::NULL_ALLBINARY_LAYER) {
-                return $emptyType;
+    method getCustomType {column row currentType} {
+        set emptyType [[my jget geographicMapCellTypeFactory] getEmptyType]
+        set geographicMapCellPositionFactory [[my jget raceTrackGeographicMap] getGeographicMapCellPositionFactory]
+        set cellPosition [$geographicMapCellPositionFactory getAt $column $row]
+        if {[[my jget dropCellPositionHistory] isCellPositionWithDrop $cellPosition]} {
+            set layer [[my jget dropCellPositionHistory] getLayerInterface $cellPosition]
+            if {[expr {$layer eq [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]}]} {
+                return $emptyType
             }
-            my $rtsLayer = $layer;
-            if (!($rtsLayer->getType() == 'org::allbinary::game::layer::waypoint::WaypointLayer'->getStaticType())) {
-                return $emptyType;
+            set rtsLayer $layer
+            if {[expr {!([expr {[$rtsLayer getType] == [::WaypointLayer::getStaticType]}])}]} {
+                return $emptyType
             }
         }
-        return $currentType;
+        return $currentType
+    }
+    
+
+    method getCustomMapArray {} {
+        return [my jget customMapArray]
+    }
 }
 
-
-sub getCustomMapArray {
-    my ($self) = @_;
-        return $self->{customMapArray};
+namespace eval ::CustomMapGenerator {
 }
 
-use java::lang::Object ();
-use org::allbinary::game::layer::AdvancedRTSGameLayer ();
-use org::allbinary::game::layer::waypoint::WaypointLayer ();
-use org::allbinary::graphics::CellPosition ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
-use org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase ();
-
-1;
 

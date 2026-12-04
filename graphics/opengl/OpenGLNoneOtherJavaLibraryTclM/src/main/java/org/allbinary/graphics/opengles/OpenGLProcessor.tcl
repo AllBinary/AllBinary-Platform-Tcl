@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
+if {[info object isa class ::OpenGLProcessor]} {
+    oo::define ::OpenGLProcessor superclass ::JObject
+} else {
 oo::class create ::OpenGLProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLProcessor {

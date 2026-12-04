@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.vector
 
+if {[info object isa class ::VectorInterface]} {
+    oo::define ::VectorInterface superclass ::JObject
+} else {
 oo::class create ::VectorInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::VectorInterface {

@@ -1,166 +1,159 @@
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
-package org::allbinary::graphics::opengles::OpenGLUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::graphics::opengles::OpenGLUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{renderStrings} = 'org::allbinary::graphics::opengles::renderer::RendererStrings'->getInstance();
-    $self->{canvasStrings} = 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance();
-    $self->{displayInfoSingleton} = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-    $self->{preResourceImageUtil} = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
-    $self->{lockObject} = 'org::allbinary::thread::SynchObject'->new();
-    $self->{anyType} = 'org::allbinary::thread::SynchObject'->new();
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{runnableList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{created} = 0;
-    $self->{surfaceCreatedAndInitialized} = 0;
+if {[info object isa class ::OpenGLUtil]} {
+    oo::define ::OpenGLUtil superclass ::JObject
+} else {
+oo::class create ::OpenGLUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::OpenGLUtil {
+    method initFields_OpenGLUtil {} {
+        my jset logUtil {}
+        my jset commonStrings {}
+        my jset renderStrings {}
+        my jset canvasStrings {}
+        my jset displayInfoSingleton {}
+        my jset preResourceImageUtil {}
+        my jset lockObject {}
+        my jset anyType {}
+        my jset list {}
+        my jset runnableList {}
+        my jset created false
+        my jset surfaceCreatedAndInitialized false
+        my jset logUtil [::LogUtil::getInstance]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset renderStrings [::RendererStrings::getInstance]
+        my jset canvasStrings [::CanvasStrings::getInstance]
+        my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
+        my jset preResourceImageUtil [::PreResourceImageUtil::getInstance]
+        my jset lockObject [::SynchObject new]
+        my jset anyType [::SynchObject new]
+        my jset list [::BasicArrayListD new]
+        my jset runnableList [::BasicArrayListD new]
+        my jset created false
+        my jset surfaceCreatedAndInitialized false
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_OpenGLUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::graphics::opengles::OpenGLUtil::instance;
-}
-
-
-sub onSurfaceCreated {
-    my ($self, $gl) = @_;
+    method onSurfaceCreated {gl} {
         try {
-            if (!$self->{created}) {
-                $self->{created} = 1;
-                'org::allbinary::logic::communication::log::PreLogUtil'->put('org::allbinary::string::CommonLabels'->getInstance()->{START_LABEL} . 'org::allbinary::graphics::opengles::OpenGLCapabilities'->getInstance()->toString(), $self, $self->{renderStrings}->{ON_SURFACE_CREATED});
+            if {[expr {![my jget created]}]} {
+                my jset created true
+                ::PreLogUtil::put [string cat [jstr [[::CommonLabels::getInstance] jget START_LABEL]] [[::OpenGLCapabilities::getInstance] toString]] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED]
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{renderStrings}->{ON_SURFACE_CREATED}, $e);
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED] $e
         }
-}
+    }
+    
 
-
-# Java overloaded method: Perl keeps the last definition
-sub onSurfaceCreated {
-    my ($self, $gl, $loadTextures) = @_;
+    method onSurfaceCreated {gl loadTextures} {
         try {
-            $loadTextures->load($gl);
-            'org::allbinary::graphics::opengles::OpenGLLogUtil'->getInstance()->logError($gl);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{renderStrings}->{ON_SURFACE_CREATED}, $e);
+            $loadTextures load $gl
+            [::OpenGLLogUtil::getInstance] logError $gl
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED] $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub onSurfaceChanged {
-    my ($self, $gl, $graphics) = @_;
-        if (!$self->{surfaceCreatedAndInitialized}) {
-            $graphics->init();
-            $self->{surfaceCreatedAndInitialized} = 1;
+    method onSurfaceChanged {gl graphics} {
+        if {[expr {![my jget surfaceCreatedAndInitialized]}]} {
+            $graphics init
+            my jset surfaceCreatedAndInitialized true
         }
-        $graphics->update();
-        my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-        $progressCanvas->update($graphics);
-        ('org::allbinary::image::opengles::OpenGLImageCacheFactory'->getInstance())->update($gl);
-        $self->processRunnables();
-        $self->set($gl);
-}
+        $graphics update
+        set progressCanvas [::ProgressCanvasFactory::getInstance]
+        $progressCanvas update $graphics
+        ([::OpenGLImageCacheFactory::getInstance]) update $gl
+        my processRunnables
+        my set $gl
+    }
+    
 
-
-sub addImage {
-    my ($self, $image) = @_;
-        my $encapsulateImage = $self->{preResourceImageUtil}->encapsulate($image);
-        if ($encapsulateImage != $image) {
-            {; # synchronized ($self->{anyType})
-                $self->{list}->add($encapsulateImage);
+    method addImage {image} {
+        set encapsulateImage [[my jget preResourceImageUtil] encapsulate $image]
+        if {[expr {$encapsulateImage ne $image}]} {
+            if {1} {
+                [my jget list] add $encapsulateImage
             }
-            return $encapsulateImage;
+            return $encapsulateImage
         }
-        return $image;
-}
+        return $image
+    }
+    
 
-
-sub clear {
-    my ($self) = @_;
-        {; # synchronized ($self->{anyType})
-            $self->{list}->clear();
+    method clear {} {
+        if {1} {
+            [my jget list] clear
         }
-}
+    }
+    
 
-
-sub addRunnable {
-    my ($self, $runnable) = @_;
-        {; # synchronized ($self->{lockObject})
-            if (!$self->{runnableList}->contains($runnable)) {
-                $self->{runnableList}->add($runnable);
-                $self->{displayInfoSingleton}->add($self->{canvasStrings}->{SCALED_IMAGES});
+    method addRunnable {runnable} {
+        if {1} {
+            if {[expr {![[my jget runnableList] contains $runnable]}]} {
+                [my jget runnableList] add $runnable
+                [my jget displayInfoSingleton] add [[my jget canvasStrings] jget SCALED_IMAGES]
             }
         }
-}
+    }
+    
 
-
-sub processRunnables {
-    my ($self) = @_;
-        {; # synchronized ($self->{lockObject})
-            my $runnable = undef;
-            my $size = $self->{runnableList}->size();
-            for (my $index = 0; $index < $size; $index++) {
-                $runnable = $self->{runnableList}->get($index);
-                $runnable->run();
+    method processRunnables {} {
+        if {1} {
+            set runnable {}
+            set size [[my jget runnableList] size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set runnable [[my jget runnableList] get $index]
+                $runnable run
             }
-            $self->{runnableList}->clear();
+            [my jget runnableList] clear
         }
+    }
+    
+
+    method set {gl} {
+        set size [[my jget list] size]
+        set image {}
+        for {set index2 0} {[expr {$index2 < $size}]} {jpostincr index2 1} {
+            set image [[my jget list] get $index2]
+            $image set $gl
+        }
+    }
 }
 
-
-# throws Exception
-sub set {
-    my ($self, $gl) = @_;
-        my $size = $self->{list}->size();
-        my $image = undef;
-        for (my $index2 = 0; $index2 < $size; $index2++) {
-            $image = $self->{list}->get($index2);
-            $image->set($gl);
+namespace eval ::OpenGLUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::OpenGLUtil new]
         }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::OpenGLUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::device::LoadTextures ();
-use org::allbinary::device::OpenGLESGraphics ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::opengles::renderer::RendererStrings ();
-use org::allbinary::image::PreResourceImageUtil ();
-use org::allbinary::image::opengles::OpenGLESImage ();
-use org::allbinary::image::opengles::OpenGLImageCache ();
-use org::allbinary::image::opengles::OpenGLImageCacheFactory ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonLabels ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::thread::SynchObject ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::graphics::opengles::OpenGLCapabilities ();
-use org::allbinary::graphics::opengles::OpenGLLogUtil ();
-
-1;
 

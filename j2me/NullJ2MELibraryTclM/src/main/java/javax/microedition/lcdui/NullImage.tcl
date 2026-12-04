@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package javax.microedition.lcdui
 
+if {[info object isa class ::NullImage]} {
+    oo::define ::NullImage superclass ::JObject
+} else {
 oo::class create ::NullImage {
     superclass ::JObject
+}
 }
 
 oo::define ::NullImage {

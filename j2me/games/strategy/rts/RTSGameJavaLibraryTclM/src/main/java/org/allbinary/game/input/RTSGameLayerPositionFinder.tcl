@@ -11,41 +11,55 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-package org::allbinary::game::input::RTSGameLayerPositionFinder;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::game::input::LayerPositionFinderInterface';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::input::RTSGameLayerPositionFinder'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::input::RTSGameLayerPositionFinder::instance;
+if {[info object isa class ::RTSGameLayerPositionFinder]} {
+    oo::define ::RTSGameLayerPositionFinder superclass ::JObject
+} else {
+oo::class create ::RTSGameLayerPositionFinder {
+    superclass ::JObject
+}
 }
 
+oo::define ::RTSGameLayerPositionFinder {
+    method initFields_RTSGameLayerPositionFinder {} {
+        return
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+    constructor {} {
+        next
+        my initFields_RTSGameLayerPositionFinder
+    }
+    
+
+    method getLayerInterface {geographicMapCellPosition} {
+        return [[::DropCellPositionHistory::getInstance] getLayerInterface $geographicMapCellPosition]
+    }
 }
 
-
-sub getLayerInterface {
-    my ($self, $geographicMapCellPosition) = @_;
-        return 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance()->getLayerInterface($geographicMapCellPosition);
+namespace eval ::RTSGameLayerPositionFinder {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::RTSGameLayerPositionFinder new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::RTSGameLayerPositionFinder::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
-use org::allbinary::game::input::LayerPositionFinderInterface ();
-
-1;
 

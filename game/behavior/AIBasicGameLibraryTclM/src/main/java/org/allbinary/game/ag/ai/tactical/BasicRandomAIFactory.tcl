@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.tactical
 
+if {[info object isa class ::BasicRandomAIFactory]} {
+    oo::define ::BasicRandomAIFactory superclass ::JObject
+} else {
 oo::class create ::BasicRandomAIFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicRandomAIFactory {

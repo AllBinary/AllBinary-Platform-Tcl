@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.part.weapon
 
+if {[info object isa class ::BasicWeaponPart]} {
+    oo::define ::BasicWeaponPart superclass ::JObject
+} else {
 oo::class create ::BasicWeaponPart {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicWeaponPart {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
+if {[info object isa class ::OpenGLESImageTranslate]} {
+    oo::define ::OpenGLESImageTranslate superclass ::JObject
+} else {
 oo::class create ::OpenGLESImageTranslate {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLESImageTranslate {

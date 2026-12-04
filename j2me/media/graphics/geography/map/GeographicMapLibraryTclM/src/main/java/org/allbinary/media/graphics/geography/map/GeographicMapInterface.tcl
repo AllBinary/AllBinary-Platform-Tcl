@@ -11,107 +11,93 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::GeographicMapInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getId {
-    my ($self) = @_;
-    die "abstract method getId";
+if {[info object isa class ::GeographicMapInterface]} {
+    oo::define ::GeographicMapInterface superclass ::JObject
+} else {
+oo::class create ::GeographicMapInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeographicMapInterface {
+    method initFields_GeographicMapInterface {} {
+        return
+    }
+    
 
-sub getName {
-    my ($self) = @_;
-    die "abstract method getName";
+    method getId {} {
+        error [jexception AbstractMethodError getId]
+    }
+    
+
+    method getName {} {
+        error [jexception AbstractMethodError getName]
+    }
+    
+
+    method reset {} {
+        error [jexception AbstractMethodError reset]
+    }
+    
+
+    method getAllBinaryTiledLayer {} {
+        error [jexception AbstractMethodError getAllBinaryTiledLayer]
+    }
+    
+
+    method getCellPositionsAt {layer currentCellPositionArray cellPositionArray} {
+        error [jexception AbstractMethodError getCellPositionsAt]
+    }
+    
+
+    method getCellPositionAtXY {x y} {
+        error [jexception AbstractMethodError getCellPositionAtXY]
+    }
+    
+
+    method getCellPositionAtXYNoThrow {x y} {
+        error [jexception AbstractMethodError getCellPositionAtXYNoThrow]
+    }
+    
+
+    method getCellTypeFromMapCellTypeInt {cellTypeId} {
+        error [jexception AbstractMethodError getCellTypeFromMapCellTypeInt]
+    }
+    
+
+    method getCellTypeAtXY {x y} {
+        error [jexception AbstractMethodError getCellTypeAtXY]
+    }
+    
+
+    method getCellTypeAt {geographicMapCellPosition} {
+        error [jexception AbstractMethodError getCellTypeAt]
+    }
+    
+
+    method getGeographicMapCellPositionFactory {} {
+        error [jexception AbstractMethodError getGeographicMapCellPositionFactory]
+    }
+    
+
+    method getGeographicMapCellPositionFactoryInterface {} {
+        error [jexception AbstractMethodError getGeographicMapCellPositionFactoryInterface]
+    }
+    
+
+    method getForegroundBasicColor {} {
+        error [jexception AbstractMethodError getForegroundBasicColor]
+    }
+    
+
+    method getBackgroundBasicColor {} {
+        error [jexception AbstractMethodError getBackgroundBasicColor]
+    }
 }
 
-
-sub reset {
-    my ($self) = @_;
-    die "abstract method reset";
+namespace eval ::GeographicMapInterface {
 }
 
-
-sub getAllBinaryTiledLayer {
-    my ($self) = @_;
-    die "abstract method getAllBinaryTiledLayer";
-}
-
-
-# throws Exception
-sub getCellPositionsAt {
-    my ($self, $layer, $currentCellPositionArray, $cellPositionArray) = @_;
-    die "abstract method getCellPositionsAt";
-}
-
-
-# throws Exception
-sub getCellPositionAtXY {
-    my ($self, $x, $y) = @_;
-    die "abstract method getCellPositionAtXY";
-}
-
-
-# throws Exception
-sub getCellPositionAtXYNoThrow {
-    my ($self, $x, $y) = @_;
-    die "abstract method getCellPositionAtXYNoThrow";
-}
-
-
-sub getCellTypeFromMapCellTypeInt {
-    my ($self, $cellTypeId) = @_;
-    die "abstract method getCellTypeFromMapCellTypeInt";
-}
-
-
-# throws Exception
-sub getCellTypeAtXY {
-    my ($self, $x, $y) = @_;
-    die "abstract method getCellTypeAtXY";
-}
-
-
-# throws Exception
-sub getCellTypeAt {
-    my ($self, $geographicMapCellPosition) = @_;
-    die "abstract method getCellTypeAt";
-}
-
-
-sub getGeographicMapCellPositionFactory {
-    my ($self) = @_;
-    die "abstract method getGeographicMapCellPositionFactory";
-}
-
-
-sub getGeographicMapCellPositionFactoryInterface {
-    my ($self) = @_;
-    die "abstract method getGeographicMapCellPositionFactoryInterface";
-}
-
-
-sub getForegroundBasicColor {
-    my ($self) = @_;
-    die "abstract method getForegroundBasicColor";
-}
-
-
-sub getBackgroundBasicColor {
-    my ($self) = @_;
-    die "abstract method getBackgroundBasicColor";
-}
-
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::layer::Layer ();
-
-1;
 

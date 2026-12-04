@@ -10,24 +10,28 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.rts.technology.event
 
-# Java interface
-package org::allbinary::game::rts::technology::event::TechEventListenerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::EventListenerInterface';
-
-
-
-sub onTechEvent {
-    my ($self, $event) = @_;
-    die "abstract method onTechEvent";
+if {[info object isa class ::TechEventListenerInterface]} {
+    oo::define ::TechEventListenerInterface superclass ::JObject
+} else {
+oo::class create ::TechEventListenerInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
+oo::define ::TechEventListenerInterface {
+    method initFields_TechEventListenerInterface {} {
+        return
+    }
+    
 
-1;
+    method onTechEvent {event} {
+        error [jexception AbstractMethodError onTechEvent]
+    }
+}
+
+namespace eval ::TechEventListenerInterface {
+}
+
 

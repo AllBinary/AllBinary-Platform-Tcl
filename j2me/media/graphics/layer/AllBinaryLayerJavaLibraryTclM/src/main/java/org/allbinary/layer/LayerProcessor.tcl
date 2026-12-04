@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.layer
 
+if {[info object isa class ::LayerProcessor]} {
+    oo::define ::LayerProcessor superclass ::JObject
+} else {
 oo::class create ::LayerProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::LayerProcessor {

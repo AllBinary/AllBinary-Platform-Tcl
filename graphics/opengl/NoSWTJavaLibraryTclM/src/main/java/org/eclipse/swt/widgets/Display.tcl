@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.eclipse.swt.widgets
 
+if {[info object isa class ::Display]} {
+    oo::define ::Display superclass ::JObject
+} else {
 oo::class create ::Display {
     superclass ::JObject
+}
 }
 
 oo::define ::Display {

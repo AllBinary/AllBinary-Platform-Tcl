@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game
 
+if {[info object isa class ::IntermissionCompositeInterface]} {
+    oo::define ::IntermissionCompositeInterface superclass ::JObject
+} else {
 oo::class create ::IntermissionCompositeInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::IntermissionCompositeInterface {

@@ -1,66 +1,74 @@
 # Generated Code Do Not Modify
+# package org.allbinary.animation
 
-package org::allbinary::animation::FixedPoint;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::FixedPoint'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{ONE} = 1 << 16;
+if {[info object isa class ::FixedPoint]} {
+    oo::define ::FixedPoint superclass ::JObject
+} else {
+oo::class create ::FixedPoint {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::FixedPoint {
+    method initFields_FixedPoint {} {
+        my jset ONE 0
+        my jset ONE [jint [expr {1 << 16}]]
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_FixedPoint
+    }
+    
+    
+
+    method toFixed {val} {
+        return [jint [jd2i ([expr {$val * 65536.0}])]]
+    }
+    
+
+    method toFixed {val} {
+        return [jint [jd2i ([expr {$val * 65536.0}])]]
+    }
+    
+
+    method mul {a b} {
+        return [jint ([expr {([jlong [expr {$a * $b}]]) >> 16}])]
+    }
+    
+
+    method div {a b} {
+        return [jint ([jdiv ([jlong [expr {($a) << 16}]]) $b])]
+    }
+    
+
+    method toInt {fixed} {
+        return [expr {$fixed >> 16}]
+    }
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::animation::FixedPoint::instance;
+namespace eval ::FixedPoint {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::FixedPoint new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::FixedPoint::staticGet_instance]
+    }
 }
 
-
-sub toFixed {
-    my ($self, $val) = @_;
-        return int(($val * 65536.0));
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub toFixed {
-    my ($self, $val) = @_;
-        return int(($val * 65536.0));
-}
-
-
-sub mul {
-    my ($self, $a, $b) = @_;
-        return (POSIX::floor((($a * $b)) / (2 ** (16))));
-}
-
-
-sub div {
-    my ($self, $a, $b) = @_;
-        return (int((($a) << 16) / $b));
-}
-
-
-sub toInt {
-    my ($self, $fixed) = @_;
-        return POSIX::floor(($fixed) / (2 ** (16)));
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-
-1;
 

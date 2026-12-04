@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.globals
 
+if {[info object isa class ::PATH_GLOBALS]} {
+    oo::define ::PATH_GLOBALS superclass ::JObject
+} else {
 oo::class create ::PATH_GLOBALS {
     superclass ::JObject
+}
 }
 
 oo::define ::PATH_GLOBALS {

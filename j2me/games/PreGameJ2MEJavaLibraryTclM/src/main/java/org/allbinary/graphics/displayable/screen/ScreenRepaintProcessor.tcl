@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Processor}
 
+if {[info object isa class ::ScreenRepaintProcessor]} {
+    oo::define ::ScreenRepaintProcessor superclass ::Processor
+} else {
 oo::class create ::ScreenRepaintProcessor {
     superclass ::Processor
+}
 }
 
 oo::define ::ScreenRepaintProcessor {

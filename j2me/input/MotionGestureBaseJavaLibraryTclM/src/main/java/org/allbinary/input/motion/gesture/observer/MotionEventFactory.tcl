@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.gesture.observer
 
+if {[info object isa class ::MotionEventFactory]} {
+    oo::define ::MotionEventFactory superclass ::JObject
+} else {
 oo::class create ::MotionEventFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::MotionEventFactory {

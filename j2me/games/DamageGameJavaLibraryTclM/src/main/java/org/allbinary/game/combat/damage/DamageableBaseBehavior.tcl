@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.damage
 
+if {[info object isa class ::DamageableBaseBehavior]} {
+    oo::define ::DamageableBaseBehavior superclass ::JObject
+} else {
 oo::class create ::DamageableBaseBehavior {
     superclass ::JObject
+}
 }
 
 oo::define ::DamageableBaseBehavior {

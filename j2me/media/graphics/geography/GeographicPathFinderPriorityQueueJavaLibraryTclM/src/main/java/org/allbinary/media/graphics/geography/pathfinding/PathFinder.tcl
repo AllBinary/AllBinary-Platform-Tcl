@@ -11,280 +11,253 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GeographicPathFinderBase}
 
-package org::allbinary::media::graphics::geography::pathfinding::PathFinder;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::pathfinding::GeographicPathFinderBase';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{basicArrayListUtil} = 'org::allbinary::util::BasicArrayListUtil'->getInstance();
-    $self->{mathUtil} = 'org::allbinary::logic::math::MathUtil'->getInstance();
-    $self->{openPriorityQueue} = 'org::allbinary::util::ABPriorityQueue'->new();
-    $self->{closedSet} = 'org::allbinary::util::ABHashSet'->new();
-    $self->{geographicMapInterface} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
-    $self->{costArray} = $org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCost::NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY;
+if {[info object isa class ::PathFinder]} {
+    oo::define ::PathFinder superclass ::GeographicPathFinderBase
+} else {
+oo::class create ::PathFinder {
+    superclass ::GeographicPathFinderBase
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::PathFinder {
+    method initFields_PathFinder {} {
+        my jset logUtil {}
+        my jset basicArrayListUtil {}
+        my jset mathUtil {}
+        my jset openPriorityQueue {}
+        my jset closedSet {}
+        my jset geographicMapInterface {}
+        my jset costArray {}
+        my jset logUtil [::LogUtil::getInstance]
+        my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
+        my jset mathUtil [::MathUtil::getInstance]
+        my jset openPriorityQueue [::ABPriorityQueue new]
+        my jset closedSet [::ABHashSet new]
+        my jset geographicMapInterface [[::NullUtil::getInstance] jget NULL_OBJECT]
+        my jset costArray [::PathFindingNodeCost::staticGet_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_PathFinder
+    }
+    
 
-# throws Exception
-sub init {
-    my ($self, $geographicMapInterface) = @_;
-        $self->{geographicMapInterface} = $geographicMapInterface;
-        my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        $self->{costArray} = [map { [(undef) x ($tiledLayer->getRows())] } 1 .. ($tiledLayer->getColumns())];
-        my $basicGeographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
-        my $node = undef;
-        my $sizeX = scalar(@{$self->{costArray}});
-        my $sizeY = scalar(@{$self->{costArray}->[0]});
-        for (my $column = 0; $column < $sizeX; $column++) {
-            for (my $row = 0; $row < $sizeY; $row++) {
-                my $geographicMapCellType = $geographicMapInterface->getCellTypeAt($basicGeographicMapCellPositionFactory->getAt($column, $row));
-                my $raceTrackGeographicMapCellType = $geographicMapCellType;
-                $node = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCost'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}, $basicGeographicMapCellPositionFactory->getAt($column, $row), 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo'->new(int($raceTrackGeographicMapCellType->getTravelCost()), -1));
-                $self->{costArray}->[$column]->[$row] = $node;
+    method init {geographicMapInterface} {
+        my jset geographicMapInterface $geographicMapInterface
+        set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+        my jset costArray [jarrayof [$tiledLayer getColumns] {jarray [$tiledLayer getRows] {}}]
+        set basicGeographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
+        set node {}
+        set sizeX [[my jget costArray] length]
+        set sizeY [[[my jget costArray] get 0] length]
+        for {set column 0} {[expr {$column < $sizeX}]} {jpostincr column 1} {
+            for {set row 0} {[expr {$row < $sizeY}]} {jpostincr row 1} {
+                set geographicMapCellType [$geographicMapInterface getCellTypeAt [$basicGeographicMapCellPositionFactory getAt $column $row]]
+                set raceTrackGeographicMapCellType $geographicMapCellType
+                set node [::PathFindingNodeCost new [[::NullUtil::getInstance] jget NULL_OBJECT] [$basicGeographicMapCellPositionFactory getAt $column $row] [::PathFindingNodeCostInfo new [$raceTrackGeographicMapCellType getTravelCost] [expr {-1}]]]
+                [[my jget costArray] get $column] set $row $node
             }
         }
-}
+    }
+    
 
-
-sub searchTotalPath {
-    my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $totalPaths) = @_;
+    method searchTotalPath {startPathFindingNodeList endPathFindingNodeList totalPaths} {
         try {
-            return $self->search($startPathFindingNodeList->get(0), $endPathFindingNodeList->get(0));
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, "search", $e);
-            return $self->{basicArrayListUtil}->getImmutableInstance();
+            return [my search [$startPathFindingNodeList get 0] [$endPathFindingNodeList get 0]]
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "search" $e
+            return [[my jget basicArrayListUtil] getImmutableInstance]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub searchTotalPathN {
-    my ($self, $startPathFindingNodeList, $endPathFindingNodeList, $totalPaths, $multipassState) = @_;
-        if ($multipassState->{step} == 0) {
-            $multipassState->{step}++;
-        } elsif ($multipassState->{step} == 1) {
-            $self->searchStart($startPathFindingNodeList->get(0), $endPathFindingNodeList->get(0), $multipassState);
-        } elsif ($multipassState->{step} == 2) {
-            return $self->searchN($startPathFindingNodeList->get(0), $endPathFindingNodeList->get(0), $multipassState);
+    method searchTotalPathN {startPathFindingNodeList endPathFindingNodeList totalPaths multipassState} {
+        if {[expr {[$multipassState jget step] == 0}]} {
+            $multipassState jpostinc step 1
+        } elseif {[expr {[$multipassState jget step] == 1}]} {
+            my searchStart [$startPathFindingNodeList get 0] [$endPathFindingNodeList get 0] $multipassState
+        } elseif {[expr {[$multipassState jget step] == 2}]} {
+            return [my searchN [$startPathFindingNodeList get 0] [$endPathFindingNodeList get 0] $multipassState]
         }
-        return $self->{basicArrayListUtil}->getImmutableInstance();
-}
+        return [[my jget basicArrayListUtil] getImmutableInstance]
+    }
+    
 
+    method search {startPathFindingNode endPathFindingNode} {
+        set list [my findPath [$startPathFindingNode jget geographicMapCellPosition] [$endPathFindingNode jget geographicMapCellPosition]]
+        set pathList [::BasicArrayListD new]
+        $pathList add $list
+        return $pathList
+    }
+    
 
-# throws Exception
-sub search {
-    my ($self, $startPathFindingNode, $endPathFindingNode) = @_;
-        my $list = $self->findPath($startPathFindingNode->{geographicMapCellPosition}, $endPathFindingNode->{geographicMapCellPosition});
-        my $pathList = 'org::allbinary::util::BasicArrayListD'->new();
-        $pathList->add($list);
-        return $pathList;
-}
+    method searchStart {startPathFindingNode endPathFindingNode multipassState} {
+        my findPathStart [$startPathFindingNode jget geographicMapCellPosition] [$endPathFindingNode jget geographicMapCellPosition] $multipassState
+    }
+    
 
-
-# throws Exception
-sub searchStart {
-    my ($self, $startPathFindingNode, $endPathFindingNode, $multipassState) = @_;
-        $self->findPathStart($startPathFindingNode->{geographicMapCellPosition}, $endPathFindingNode->{geographicMapCellPosition}, $multipassState);
-}
-
-
-# throws Exception
-sub searchN {
-    my ($self, $startPathFindingNode, $endPathFindingNode, $multipassState) = @_;
-        my $list = $self->findPathEnd($startPathFindingNode->{geographicMapCellPosition}, $endPathFindingNode->{geographicMapCellPosition}, $multipassState);
-        if (!defined($list)) {
-            return $self->{basicArrayListUtil}->getImmutableInstance();
+    method searchN {startPathFindingNode endPathFindingNode multipassState} {
+        set list [my findPathEnd [$startPathFindingNode jget geographicMapCellPosition] [$endPathFindingNode jget geographicMapCellPosition] $multipassState]
+        if {[expr {$list eq {}}]} {
+            return [[my jget basicArrayListUtil] getImmutableInstance]
         }
-        my $pathList = 'org::allbinary::util::BasicArrayListD'->new();
-        $pathList->add($list);
-        $multipassState->{iteration} = 0;
-        $multipassState->{step} = 0;
-        return $pathList;
-}
+        set pathList [::BasicArrayListD new]
+        $pathList add $list
+        $multipassState jset iteration 0
+        $multipassState jset step 0
+        return $pathList
+    }
+    
 
-
-# throws Exception
-sub findPath {
-    my ($self, $start, $target) = @_;
-        $self->{openPriorityQueue}->clear();
-        $self->{closedSet}->clear();
-        my $discoveryCalculation = 0;
-        my $node = undef;
-        my $targetColumn = $target->getColumn();
-        my $targetRow = $target->getRow();
-        my $sizeX = scalar(@{$self->{costArray}});
-        my $sizeY = scalar(@{$self->{costArray}->[0]});
-        for (my $column = 0; $column < $sizeX; $column++) {
-            for (my $row = 0; $row < $sizeY; $row++) {
-                $discoveryCalculation = int($self->{mathUtil}->abs($column - $targetColumn)) + $self->{mathUtil}->abs($row - $targetRow);
-                $node = $self->{costArray}->[$column]->[$row];
-                $node->{pathFindingNodeCostInfoP}->{totalCostP} = 0;
-                $node->{pathFindingNodeCostInfoP}->{costToEndP} = $discoveryCalculation;
+    method findPath {start target} {
+        [my jget openPriorityQueue] clear
+        [my jget closedSet] clear
+        set discoveryCalculation 0
+        set node {}
+        set targetColumn [$target getColumn]
+        set targetRow [$target getRow]
+        set sizeX [[my jget costArray] length]
+        set sizeY [[[my jget costArray] get 0] length]
+        for {set column 0} {[expr {$column < $sizeX}]} {jpostincr column 1} {
+            for {set row 0} {[expr {$row < $sizeY}]} {jpostincr row 1} {
+                set discoveryCalculation [expr {[[my jget mathUtil] abs [jint [expr {$column - $targetColumn}]]] + [[my jget mathUtil] abs [jint [expr {$row - $targetRow}]]]}]
+                set node [[[my jget costArray] get $column] get $row]
+                [$node jget pathFindingNodeCostInfoP] jset totalCostP 0
+                [$node jget pathFindingNodeCostInfoP] jset costToEndP $discoveryCalculation
             }
         }
-        my $startNode = $self->{costArray}->[$start->getColumn()]->[$start->getRow()];
-        $self->{openPriorityQueue}->add($startNode);
-        my $geographicMapInterface = $self->{geographicMapInterface};
-        my $basicGeographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
-        my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        my $targetNode = $self->{costArray}->[$target->getColumn()]->[$target->getRow()];
-        my $current = undef;
-        while (1) {
-            $current = $self->{openPriorityQueue}->poll();
-            $self->{closedSet}->add($current);
-            if ($current->equals($targetNode)) {
-                return $self->extractPath($start, $current);
+        set startNode [[[my jget costArray] get [$start getColumn]] get [$start getRow]]
+        [my jget openPriorityQueue] add $startNode
+        set geographicMapInterface [my jget geographicMapInterface]
+        set basicGeographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
+        set allBinaryTiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+        set targetNode [[[my jget costArray] get [$target getColumn]] get [$target getRow]]
+        set current {}
+        while 1 {
+            set current [[my jget openPriorityQueue] poll]
+            [my jget closedSet] add $current
+            if {[$current equals $targetNode]} {
+                return [my extractPath $start $current]
             }
-            my $neighbor = undef;
-            my $neighborInfo = undef;
-            my $calculatedCost = 0;
-            for (my $column = $current->{geographicMapCellPosition}->getColumn() - 1; $column < $current->{geographicMapCellPosition}->getColumn() + 2; $column++) {
-                for (my $row = $current->{geographicMapCellPosition}->getRow() - 1; $row < $current->{geographicMapCellPosition}->getRow() + 2; $row++) {
-                    if ($column > 0 && $row > 0 && $column < $allBinaryTiledLayer->getColumns() && $row < $allBinaryTiledLayer->getRows() && $geographicMapInterface->isOnMap($basicGeographicMapCellPositionFactory->getAt($column, $row))) {
-                        $neighbor = $self->{costArray}->[$column]->[$row];
-                        if ($self->{closedSet}->contains($neighbor)) {
-                            next;
+            set neighbor {}
+            set neighborInfo {}
+            set calculatedCost 0
+            for {set column [expr {[[$current jget geographicMapCellPosition] getColumn] - 1}]} {[expr {$column < [expr {[[$current jget geographicMapCellPosition] getColumn] + 2}]}]} {jpostincr column 1} {
+                for {set row [expr {[[$current jget geographicMapCellPosition] getRow] - 1}]} {[expr {$row < [expr {[[$current jget geographicMapCellPosition] getRow] + 2}]}]} {jpostincr row 1} {
+                    if {[expr {[expr {[expr {[expr {[expr {$column > 0}] && [expr {$row > 0}]}] && [expr {$column < [$allBinaryTiledLayer getColumns]}]}] && [expr {$row < [$allBinaryTiledLayer getRows]}]}] && [$geographicMapInterface isOnMap [$basicGeographicMapCellPositionFactory getAt $column $row]]}]} {
+                        set neighbor [[[my jget costArray] get $column] get $row]
+                        if {[[my jget closedSet] contains $neighbor]} {
+                            continue
                         }
-                        $neighborInfo = $neighbor->{pathFindingNodeCostInfoP};
-                        $calculatedCost = $neighborInfo->{costToEndP} + $neighborInfo->{costFromStartP} + $current->{pathFindingNodeCostInfoP}->{totalCostP};
-                        if ($calculatedCost < $neighborInfo->{totalCostP} || !$self->{openPriorityQueue}->contains($neighbor)) {
-                            $neighborInfo->{totalCostP} = $calculatedCost;
-                            $neighbor->{parent} = $current;
-                            if (!$self->{openPriorityQueue}->contains($neighbor)) {
-                                if ($geographicMapInterface->isOfFourDirections($current->{geographicMapCellPosition}, $neighbor->{geographicMapCellPosition})) {
-                                    $self->{openPriorityQueue}->add($neighbor);
+                        set neighborInfo [$neighbor jget pathFindingNodeCostInfoP]
+                        set calculatedCost [expr {[expr {[$neighborInfo jget costToEndP] + [$neighborInfo jget costFromStartP]}] + [[$current jget pathFindingNodeCostInfoP] jget totalCostP]}]
+                        if {[expr {[expr {$calculatedCost < [$neighborInfo jget totalCostP]}] || [expr {![[my jget openPriorityQueue] contains $neighbor]}]}]} {
+                            $neighborInfo jset totalCostP $calculatedCost
+                            $neighbor jset parent $current
+                            if {[expr {![[my jget openPriorityQueue] contains $neighbor]}]} {
+                                if {[$geographicMapInterface isOfFourDirections [$current jget geographicMapCellPosition] [$neighbor jget geographicMapCellPosition]]} {
+                                    [my jget openPriorityQueue] add $neighbor
                                 }
                             }
                         }
                     }
                 }
             }
-            last unless (!$self->{openPriorityQueue}->isEmpty());
+            if {!([expr {![[my jget openPriorityQueue] isEmpty]}])} break
         }
-        die ("RuntimeException");
-}
+        error [jexception RuntimeException {}]
+    }
+    
 
-
-# throws Exception
-sub findPathStart {
-    my ($self, $start, $target, $multipassState) = @_;
-        $self->{openPriorityQueue}->clear();
-        $self->{closedSet}->clear();
-        my $discoveryCalculation = 0;
-        my $node = undef;
-        my $targetColumn = $target->getColumn();
-        my $targetRow = $target->getRow();
-        my $sizeX = scalar(@{$self->{costArray}});
-        my $sizeY = scalar(@{$self->{costArray}->[0]});
-        for (my $column = 0; $column < $sizeX; $column++) {
-            for (my $row = 0; $row < $sizeY; $row++) {
-                $discoveryCalculation = int($self->{mathUtil}->abs($column - $targetColumn)) + $self->{mathUtil}->abs($row - $targetRow);
-                $node = $self->{costArray}->[$column]->[$row];
-                $node->{pathFindingNodeCostInfoP}->{totalCostP} = 0;
-                $node->{pathFindingNodeCostInfoP}->{costToEndP} = $discoveryCalculation;
+    method findPathStart {start target multipassState} {
+        [my jget openPriorityQueue] clear
+        [my jget closedSet] clear
+        set discoveryCalculation 0
+        set node {}
+        set targetColumn [$target getColumn]
+        set targetRow [$target getRow]
+        set sizeX [[my jget costArray] length]
+        set sizeY [[[my jget costArray] get 0] length]
+        for {set column 0} {[expr {$column < $sizeX}]} {jpostincr column 1} {
+            for {set row 0} {[expr {$row < $sizeY}]} {jpostincr row 1} {
+                set discoveryCalculation [expr {[[my jget mathUtil] abs [jint [expr {$column - $targetColumn}]]] + [[my jget mathUtil] abs [jint [expr {$row - $targetRow}]]]}]
+                set node [[[my jget costArray] get $column] get $row]
+                [$node jget pathFindingNodeCostInfoP] jset totalCostP 0
+                [$node jget pathFindingNodeCostInfoP] jset costToEndP $discoveryCalculation
             }
         }
-        my $startNode = $self->{costArray}->[$start->getColumn()]->[$start->getRow()];
-        $self->{openPriorityQueue}->add($startNode);
-        $multipassState->{step}++;
-}
+        set startNode [[[my jget costArray] get [$start getColumn]] get [$start getRow]]
+        [my jget openPriorityQueue] add $startNode
+        $multipassState jpostinc step 1
+    }
+    
 
-
-# throws Exception
-sub findPathEnd {
-    my ($self, $start, $target, $multipassState) = @_;
-        my $geographicMapInterface = $self->{geographicMapInterface};
-        my $basicGeographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
-        my $allBinaryTiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        my $targetNode = $self->{costArray}->[$target->getColumn()]->[$target->getRow()];
-        my $current = undef;
-        my $total = 0;
-        while (1) {
-            $current = $self->{openPriorityQueue}->poll();
-            $self->{closedSet}->add($current);
-            if ($current->equals($targetNode)) {
-                return $self->extractPath($start, $current);
+    method findPathEnd {start target multipassState} {
+        set geographicMapInterface [my jget geographicMapInterface]
+        set basicGeographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
+        set allBinaryTiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+        set targetNode [[[my jget costArray] get [$target getColumn]] get [$target getRow]]
+        set current {}
+        set total 0
+        while 1 {
+            set current [[my jget openPriorityQueue] poll]
+            [my jget closedSet] add $current
+            if {[$current equals $targetNode]} {
+                return [my extractPath $start $current]
             }
-            my $neighbor = undef;
-            my $neighborInfo = undef;
-            my $calculatedCost = 0;
-            for (my $column = $current->{geographicMapCellPosition}->getColumn() - 1; $column < $current->{geographicMapCellPosition}->getColumn() + 2; $column++) {
-                for (my $row = $current->{geographicMapCellPosition}->getRow() - 1; $row < $current->{geographicMapCellPosition}->getRow() + 2; $row++) {
-                    if ($column > 0 && $row > 0 && $column < $allBinaryTiledLayer->getColumns() && $row < $allBinaryTiledLayer->getRows() && $geographicMapInterface->isOnMap($basicGeographicMapCellPositionFactory->getAt($column, $row))) {
-                        $neighbor = $self->{costArray}->[$column]->[$row];
-                        if ($self->{closedSet}->contains($neighbor)) {
-                            next;
+            set neighbor {}
+            set neighborInfo {}
+            set calculatedCost 0
+            for {set column [expr {[[$current jget geographicMapCellPosition] getColumn] - 1}]} {[expr {$column < [expr {[[$current jget geographicMapCellPosition] getColumn] + 2}]}]} {jpostincr column 1} {
+                for {set row [expr {[[$current jget geographicMapCellPosition] getRow] - 1}]} {[expr {$row < [expr {[[$current jget geographicMapCellPosition] getRow] + 2}]}]} {jpostincr row 1} {
+                    if {[expr {[expr {[expr {[expr {[expr {$column > 0}] && [expr {$row > 0}]}] && [expr {$column < [$allBinaryTiledLayer getColumns]}]}] && [expr {$row < [$allBinaryTiledLayer getRows]}]}] && [$geographicMapInterface isOnMap [$basicGeographicMapCellPositionFactory getAt $column $row]]}]} {
+                        set neighbor [[[my jget costArray] get $column] get $row]
+                        if {[[my jget closedSet] contains $neighbor]} {
+                            continue
                         }
-                        $neighborInfo = $neighbor->{pathFindingNodeCostInfoP};
-                        $calculatedCost = $neighborInfo->{costToEndP} + $neighborInfo->{costFromStartP} + $current->{pathFindingNodeCostInfoP}->{totalCostP};
-                        if ($calculatedCost < $neighborInfo->{totalCostP} || !$self->{openPriorityQueue}->contains($neighbor)) {
-                            $neighborInfo->{totalCostP} = $calculatedCost;
-                            $neighbor->{parent} = $current;
-                            if (!$self->{openPriorityQueue}->contains($neighbor)) {
-                                if ($geographicMapInterface->isOfFourDirections($current->{geographicMapCellPosition}, $neighbor->{geographicMapCellPosition})) {
-                                    $self->{openPriorityQueue}->add($neighbor);
+                        set neighborInfo [$neighbor jget pathFindingNodeCostInfoP]
+                        set calculatedCost [expr {[expr {[$neighborInfo jget costToEndP] + [$neighborInfo jget costFromStartP]}] + [[$current jget pathFindingNodeCostInfoP] jget totalCostP]}]
+                        if {[expr {[expr {$calculatedCost < [$neighborInfo jget totalCostP]}] || [expr {![[my jget openPriorityQueue] contains $neighbor]}]}]} {
+                            $neighborInfo jset totalCostP $calculatedCost
+                            $neighbor jset parent $current
+                            if {[expr {![[my jget openPriorityQueue] contains $neighbor]}]} {
+                                if {[$geographicMapInterface isOfFourDirections [$current jget geographicMapCellPosition] [$neighbor jget geographicMapCellPosition]]} {
+                                    [my jget openPriorityQueue] add $neighbor
                                 }
                             }
                         }
                     }
                 }
             }
-            $total++;
-            if ($total > 10) {
-                return $self->{basicArrayListUtil}->getImmutableInstance();
+            jpostincr total 1
+            if {[expr {$total > 10}]} {
+                return [[my jget basicArrayListUtil] getImmutableInstance]
             }
-            last unless (!$self->{openPriorityQueue}->isEmpty());
+            if {!([expr {![[my jget openPriorityQueue] isEmpty]}])} break
         }
-        die ("RuntimeException");
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method extractPath {start current} {
+        set path [::BasicArrayListD new]
+        while {[expr {[$current jget parent] != [[::NullUtil::getInstance] jget NULL_OBJECT]}]} {
+            $path add [$current jget geographicMapCellPosition]
+            set current [$current jget parent]
+        }
+        $path add $start
+        [my jget basicArrayListUtil] reverse $path
+        return $path
+    }
 }
 
-
-sub extractPath {
-    my ($self, $start, $current) = @_;
-        my $path = 'org::allbinary::util::BasicArrayListD'->new();
-        while ($current->{parent} != 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
-            $path->add($current->{geographicMapCellPosition});
-            $current = $current->{parent};
-        }
-        $path->add($start);
-        $self->{basicArrayListUtil}->reverse($path);
-        return $path;
+namespace eval ::PathFinder {
 }
 
-use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::math::MathUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-use org::allbinary::util::ABHashSet ();
-use org::allbinary::util::ABPriorityQueue ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::media::graphics::geography::pathfinding::GeographicPathFinderBase ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCost ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo ();
-
-1;
 

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinarySensor}
 
+if {[info object isa class ::AllBinaryOrientationSensor]} {
+    oo::define ::AllBinaryOrientationSensor superclass ::AllBinarySensor
+} else {
 oo::class create ::AllBinaryOrientationSensor {
     superclass ::AllBinarySensor
+}
 }
 
 oo::define ::AllBinaryOrientationSensor {

@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
 
+if {[info object isa class ::MathUtil]} {
+    oo::define ::MathUtil superclass ::JObject
+} else {
 oo::class create ::MathUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::MathUtil {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.crypt
 
+if {[info object isa class ::DatabaseEncoder]} {
+    oo::define ::DatabaseEncoder superclass ::JObject
+} else {
 oo::class create ::DatabaseEncoder {
     superclass ::JObject
+}
 }
 
 oo::define ::DatabaseEncoder {

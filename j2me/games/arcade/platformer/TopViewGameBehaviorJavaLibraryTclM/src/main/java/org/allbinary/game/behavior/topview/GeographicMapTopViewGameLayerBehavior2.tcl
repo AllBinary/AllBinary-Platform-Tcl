@@ -11,239 +11,209 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.behavior.topview
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GeographicMapTopViewLayerBehavior}
 
-package org::allbinary::game::behavior::topview::GeographicMapTopViewGameLayerBehavior2;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::behavior::topview::GeographicMapTopViewLayerBehavior';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{gravityUtil} = 'org::allbinary::game::physics::acceleration::GravityUtil'->getInstance();
-    $self->{geographicMapBehavior} = 'org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior'->new();
-    $self->{autoStepBlocks} = undef;
-    $self->{offsetY} = undef;
-    $self->{previousGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+if {[info object isa class ::GeographicMapTopViewGameLayerBehavior2]} {
+    oo::define ::GeographicMapTopViewGameLayerBehavior2 superclass ::GeographicMapTopViewLayerBehavior
+} else {
+oo::class create ::GeographicMapTopViewGameLayerBehavior2 {
+    superclass ::GeographicMapTopViewLayerBehavior
+}
 }
 
+oo::define ::GeographicMapTopViewGameLayerBehavior2 {
+    method initFields_GeographicMapTopViewGameLayerBehavior2 {} {
+        my jset gravityUtil {}
+        my jset geographicMapBehavior {}
+        my jset autoStepBlocks false
+        my jset offsetY 0
+        my jset previousGeographicMapCellPosition {}
+        my jset gravityUtil [::GravityUtil::getInstance]
+        my jset geographicMapBehavior [::MultiGeographicMapBehavior new]
+        
+        
+        my jset previousGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        return
+    }
+    
 
-sub new {
-    my ($class, $maxGravityActionIndex, $autoStepBlocks, $offsetY) = @_;
-    my $self = $class->SUPER::new($maxGravityActionIndex);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{autoStepBlocks} = $autoStepBlocks;
-        $self->{offsetY} = $offsetY;
-    return $self;
-}
+    constructor {maxGravityActionIndex autoStepBlocks offsetY} {
+        next $maxGravityActionIndex
+        my initFields_GeographicMapTopViewGameLayerBehavior2
+        my jset autoStepBlocks $autoStepBlocks
+        my jset offsetY $offsetY
+    }
+    
 
-
-# throws Exception
-sub gravity {
-    my ($self, $velocityProperties, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $geographicMapCellPosition) = @_;
-        if ($geographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            $self->{geographicMapBehavior}->getCellTypeAt($geographicMapInterfaceArray, $geographicMapCellTypeArray, $geographicMapCellPosition);
-            my $hasSolidBlock = $self->hasSolidBlock($geographicMapInterfaceArray, $geographicMapCellTypeArray);
-            if (!$hasSolidBlock) {
-                $self->{gravityUtil}->process($velocityProperties, $self->{gravityUtil}->{GAME_GRAVITY_VELOCITY});
-                $velocityProperties->limitXYToForwardAndReverseMaxVelocity();
-                $self->gravity();
+    method gravity {velocityProperties geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition} {
+        if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            [my jget geographicMapBehavior] getCellTypeAt $geographicMapInterfaceArray $geographicMapCellTypeArray $geographicMapCellPosition
+            set hasSolidBlock [my hasSolidBlock $geographicMapInterfaceArray $geographicMapCellTypeArray]
+            if {[expr {!$hasSolidBlock}]} {
+                [my jget gravityUtil] process $velocityProperties [[my jget gravityUtil] jget GAME_GRAVITY_VELOCITY]
+                $velocityProperties limitXYToForwardAndReverseMaxVelocity
+                my gravity
             } else {
             }
         }
-}
+    }
+    
 
+    method getPositionTopLeft {geographicMapInterfaceArray layer x y} {
+        set xCellPosition [expr {[$layer getXP] + [expr {-$x}]}]
+        set yCellPosition [expr {[$layer getYP] + [expr {-$y}]}]
+        return [[$geographicMapInterfaceArray get 0] getCellPositionAtXYNoThrow $xCellPosition $yCellPosition]
+    }
+    
 
-# throws Exception
-sub getPositionTopLeft {
-    my ($self, $geographicMapInterfaceArray, $layer, $x, $y) = @_;
-        my $xCellPosition = $layer->getXP() + -$x;
-        my $yCellPosition = $layer->getYP() + -$y;
-        return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
-}
+    method getPositionTopRight {geographicMapInterfaceArray layer x y} {
+        set xCellPosition [expr {[expr {[$layer getXP] + [expr {-$x}]}] + [$layer getWidth]}]
+        set yCellPosition [expr {[$layer getYP] + [expr {-$y}]}]
+        return [[$geographicMapInterfaceArray get 0] getCellPositionAtXYNoThrow $xCellPosition $yCellPosition]
+    }
+    
 
+    method getPositionBottomLeft {geographicMapInterfaceArray layer x y} {
+        set xCellPosition [expr {[$layer getXP] + [expr {-$x}]}]
+        set yCellPosition [expr {[expr {[$layer getYP] + [expr {-$y}]}] + [$layer getHeight]}]
+        return [[$geographicMapInterfaceArray get 0] getCellPositionAtXYNoThrow $xCellPosition $yCellPosition]
+    }
+    
 
-# throws Exception
-sub getPositionTopRight {
-    my ($self, $geographicMapInterfaceArray, $layer, $x, $y) = @_;
-        my $xCellPosition = $layer->getXP() + -$x + $layer->getWidth();
-        my $yCellPosition = $layer->getYP() + -$y;
-        return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
-}
+    method getPositionBottomRight {geographicMapInterfaceArray layer x y} {
+        set xCellPosition [expr {[expr {[$layer getXP] + [expr {-$x}]}] + [$layer getWidth]}]
+        set yCellPosition [expr {[expr {[$layer getYP] + [expr {-$y}]}] + [$layer getHeight]}]
+        return [[$geographicMapInterfaceArray get 0] getCellPositionAtXYNoThrow $xCellPosition $yCellPosition]
+    }
+    
 
+    method getLeftPosition {geographicMapInterfaceArray layer} {
+        set xCellPosition [$layer getXP]
+        set yCellPosition [expr {[$layer getYP] + [$layer getHeight]}]
+        return [[$geographicMapInterfaceArray get 0] getCellPositionAtXYNoThrow $xCellPosition $yCellPosition]
+    }
+    
 
-# throws Exception
-sub getPositionBottomLeft {
-    my ($self, $geographicMapInterfaceArray, $layer, $x, $y) = @_;
-        my $xCellPosition = $layer->getXP() + -$x;
-        my $yCellPosition = $layer->getYP() + -$y + $layer->getHeight();
-        return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
-}
+    method getRightPosition {geographicMapInterfaceArray layer} {
+        set xCellPosition [expr {[$layer getXP] + [$layer getWidth]}]
+        set yCellPosition [expr {[$layer getYP] + [$layer getHeight]}]
+        return [[$geographicMapInterfaceArray get 0] getCellPositionAtXYNoThrow $xCellPosition $yCellPosition]
+    }
+    
 
-
-# throws Exception
-sub getPositionBottomRight {
-    my ($self, $geographicMapInterfaceArray, $layer, $x, $y) = @_;
-        my $xCellPosition = $layer->getXP() + -$x + $layer->getWidth();
-        my $yCellPosition = $layer->getYP() + -$y + $layer->getHeight();
-        return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
-}
-
-
-# throws Exception
-sub getLeftPosition {
-    my ($self, $geographicMapInterfaceArray, $layer) = @_;
-        my $xCellPosition = $layer->getXP();
-        my $yCellPosition = $layer->getYP() + $layer->getHeight();
-        return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
-}
-
-
-# throws Exception
-sub getRightPosition {
-    my ($self, $geographicMapInterfaceArray, $layer) = @_;
-        my $xCellPosition = $layer->getXP() + $layer->getWidth();
-        my $yCellPosition = $layer->getYP() + $layer->getHeight();
-        return $geographicMapInterfaceArray->[0]->getCellPositionAtXYNoThrow($xCellPosition, $yCellPosition);
-}
-
-
-# throws Exception
-sub getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation {
-    my ($self, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $velocityProperties, $layer, $x, $y) = @_;
-        my $geographicMapCellPosition = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-        my $topLeftGeographicMapCellPosition = $self->getPositionTopLeft($geographicMapInterfaceArray, $layer, $x, $y);
-        $geographicMapCellPosition = $self->getGeographicMapCellPositionIfNotSolidBlockOrOffMap($geographicMapInterfaceArray, $geographicMapCellTypeArray, $topLeftGeographicMapCellPosition, $velocityProperties, $layer);
-        if ($geographicMapCellPosition == $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            return $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    method getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation {geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer x y} {
+        set geographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        set topLeftGeographicMapCellPosition [my getPositionTopLeft $geographicMapInterfaceArray $layer $x $y]
+        set geographicMapCellPosition [my getGeographicMapCellPositionIfNotSolidBlockOrOffMap $geographicMapInterfaceArray $geographicMapCellTypeArray $topLeftGeographicMapCellPosition $velocityProperties $layer]
+        if {[expr {$geographicMapCellPosition eq [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            return [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
         }
-        my $topRightGeographicMapCellPosition = $self->getPositionTopRight($geographicMapInterfaceArray, $layer, $x, $y);
-        $geographicMapCellPosition = $self->getGeographicMapCellPositionIfNotSolidBlockOrOffMap($geographicMapInterfaceArray, $geographicMapCellTypeArray, $topRightGeographicMapCellPosition, $velocityProperties, $layer);
-        if ($geographicMapCellPosition == $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            return $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        set topRightGeographicMapCellPosition [my getPositionTopRight $geographicMapInterfaceArray $layer $x $y]
+        set geographicMapCellPosition [my getGeographicMapCellPositionIfNotSolidBlockOrOffMap $geographicMapInterfaceArray $geographicMapCellTypeArray $topRightGeographicMapCellPosition $velocityProperties $layer]
+        if {[expr {$geographicMapCellPosition eq [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            return [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
         }
-        my $bottomLeftGeographicMapCellPosition = $self->getPositionBottomLeft($geographicMapInterfaceArray, $layer, $x, $y);
-        $geographicMapCellPosition = $self->getGeographicMapCellPositionIfNotSolidBlockOrOffMap($geographicMapInterfaceArray, $geographicMapCellTypeArray, $bottomLeftGeographicMapCellPosition, $velocityProperties, $layer);
-        if ($geographicMapCellPosition == $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            return $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        set bottomLeftGeographicMapCellPosition [my getPositionBottomLeft $geographicMapInterfaceArray $layer $x $y]
+        set geographicMapCellPosition [my getGeographicMapCellPositionIfNotSolidBlockOrOffMap $geographicMapInterfaceArray $geographicMapCellTypeArray $bottomLeftGeographicMapCellPosition $velocityProperties $layer]
+        if {[expr {$geographicMapCellPosition eq [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            return [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
         }
-        my $bottomRightGeographicMapCellPosition = $self->getPositionBottomRight($geographicMapInterfaceArray, $layer, $x, $y);
-        $geographicMapCellPosition = $self->getGeographicMapCellPositionIfNotSolidBlockOrOffMap($geographicMapInterfaceArray, $geographicMapCellTypeArray, $bottomRightGeographicMapCellPosition, $velocityProperties, $layer);
-        if ($geographicMapCellPosition == $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        set bottomRightGeographicMapCellPosition [my getPositionBottomRight $geographicMapInterfaceArray $layer $x $y]
+        set geographicMapCellPosition [my getGeographicMapCellPositionIfNotSolidBlockOrOffMap $geographicMapInterfaceArray $geographicMapCellTypeArray $bottomRightGeographicMapCellPosition $velocityProperties $layer]
+        if {[expr {$geographicMapCellPosition eq [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
         } else {
         }
-        return $geographicMapCellPosition;
-}
+        return $geographicMapCellPosition
+    }
+    
 
-
-# throws Exception
-sub getGeographicMapCellPositionIfNotSolidBlockOrOffMap {
-    my ($self, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $geographicMapCellPosition, $velocityProperties, $layer) = @_;
-        if ($geographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            my $possibleStepGeographicMapCellPosition = $geographicMapCellPosition;
-            my $tiledLayer = $geographicMapInterfaceArray->[0]->getAllBinaryTiledLayer();
-            if ($possibleStepGeographicMapCellPosition->getColumn() > 0 && $possibleStepGeographicMapCellPosition->getRow() > 0 && $possibleStepGeographicMapCellPosition->getColumn() < $tiledLayer->getColumns() && $possibleStepGeographicMapCellPosition->getRow() < $tiledLayer->getRows()) {
-                $self->{geographicMapBehavior}->getCellTypeAt($geographicMapInterfaceArray, $geographicMapCellTypeArray, $possibleStepGeographicMapCellPosition);
-                my $hasSolidBlock = $self->hasSolidBlock($geographicMapInterfaceArray, $geographicMapCellTypeArray);
-                my $hasOffMap = $self->isOffMap($geographicMapInterfaceArray, $geographicMapCellTypeArray);
-                if ($hasSolidBlock || $hasOffMap) {
-                    $self->{previousGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-                    return $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    method getGeographicMapCellPositionIfNotSolidBlockOrOffMap {geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition velocityProperties layer} {
+        if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            set possibleStepGeographicMapCellPosition $geographicMapCellPosition
+            set tiledLayer [[$geographicMapInterfaceArray get 0] getAllBinaryTiledLayer]
+            if {[expr {[expr {[expr {[expr {[$possibleStepGeographicMapCellPosition getColumn] > 0}] && [expr {[$possibleStepGeographicMapCellPosition getRow] > 0}]}] && [expr {[$possibleStepGeographicMapCellPosition getColumn] < [$tiledLayer getColumns]}]}] && [expr {[$possibleStepGeographicMapCellPosition getRow] < [$tiledLayer getRows]}]}]} {
+                [my jget geographicMapBehavior] getCellTypeAt $geographicMapInterfaceArray $geographicMapCellTypeArray $possibleStepGeographicMapCellPosition
+                set hasSolidBlock [my hasSolidBlock $geographicMapInterfaceArray $geographicMapCellTypeArray]
+                set hasOffMap [my isOffMap $geographicMapInterfaceArray $geographicMapCellTypeArray]
+                if {[expr {$hasSolidBlock || $hasOffMap}]} {
+                    my jset previousGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+                    return [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
                 } else {
-                    $self->{previousGeographicMapCellPosition} = $possibleStepGeographicMapCellPosition;
-                    return $possibleStepGeographicMapCellPosition;
+                    my jset previousGeographicMapCellPosition $possibleStepGeographicMapCellPosition
+                    return $possibleStepGeographicMapCellPosition
                 }
             }
         } else {
         }
-        $self->{previousGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-        return $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-}
+        my jset previousGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        return [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+    }
+    
 
-
-# throws Exception
-sub moveAndLand {
-    my ($self, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $geographicMapCellPosition, $velocityProperties, $layer, $x, $y) = @_;
-        if ($geographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            my $topViewCharacterInterface = ($layer);
-            $topViewCharacterInterface->terrainMove($geographicMapInterfaceArray, $geographicMapCellTypeArray, $x, $y);
+    method moveAndLand {geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition velocityProperties layer x y} {
+        if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            set topViewCharacterInterface ($layer)
+            $topViewCharacterInterface terrainMove $geographicMapInterfaceArray $geographicMapCellTypeArray $x $y
         } else {
         }
-}
+    }
+    
 
-
-# throws Exception
-sub move {
-    my ($self, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $velocityProperties, $layer, $x, $y) = @_;
-        my $geographicMapCellPosition = $self->getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation($geographicMapInterfaceArray, $geographicMapCellTypeArray, $velocityProperties, $layer, $x, $y);
-        $self->moveAndLand($geographicMapInterfaceArray, $geographicMapCellTypeArray, $geographicMapCellPosition, $velocityProperties, $layer, $x, $y);
-        if ($geographicMapCellPosition == $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            return 0;
+    method move {geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer x y} {
+        set geographicMapCellPosition [my getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation $geographicMapInterfaceArray $geographicMapCellTypeArray $velocityProperties $layer $x $y]
+        my moveAndLand $geographicMapInterfaceArray $geographicMapCellTypeArray $geographicMapCellPosition $velocityProperties $layer $x $y
+        if {[expr {$geographicMapCellPosition eq [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            return false
         } else {
-            return 1;
+            return true
         }
-}
+    }
+    
 
-
-# throws Exception
-sub left {
-    my ($self, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $velocityProperties, $layer) = @_;
-        my $geographicMapCellPosition = $self->getLeftPosition($geographicMapInterfaceArray, $layer);
-        if ($geographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            my $possibleStepGeographicMapCellPosition = $geographicMapInterfaceArray->[0]->getGeographicMapCellPositionFactory()->getAt($geographicMapCellPosition->getColumn(), $geographicMapCellPosition->getRow() - 1);
-            $self->{geographicMapBehavior}->getCellTypeAt($geographicMapInterfaceArray, $geographicMapCellTypeArray, $possibleStepGeographicMapCellPosition);
-            my $hasSolidBlock = $self->hasSolidBlock($geographicMapInterfaceArray, $geographicMapCellTypeArray);
-            if ($hasSolidBlock) {
-                if ($self->{autoStepBlocks}) {
-                    my $topViewCharacterInterface = ($layer);
-                    $topViewCharacterInterface->leftp();
+    method left {geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer} {
+        set geographicMapCellPosition [my getLeftPosition $geographicMapInterfaceArray $layer]
+        if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            set possibleStepGeographicMapCellPosition [[[$geographicMapInterfaceArray get 0] getGeographicMapCellPositionFactory] getAt [$geographicMapCellPosition getColumn] [expr {[$geographicMapCellPosition getRow] - 1}]]
+            [my jget geographicMapBehavior] getCellTypeAt $geographicMapInterfaceArray $geographicMapCellTypeArray $possibleStepGeographicMapCellPosition
+            set hasSolidBlock [my hasSolidBlock $geographicMapInterfaceArray $geographicMapCellTypeArray]
+            if {$hasSolidBlock} {
+                if {[my jget autoStepBlocks]} {
+                    set topViewCharacterInterface ($layer)
+                    $topViewCharacterInterface leftp
                 } else {
-                    $velocityProperties->getVelocityXBasicDecimalP()->setint(0);
+                    [$velocityProperties getVelocityXBasicDecimalP] setint 0
                 }
             } else {
-                my $topViewCharacterInterface = ($layer);
-                $topViewCharacterInterface->leftp();
+                set topViewCharacterInterface ($layer)
+                $topViewCharacterInterface leftp
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub right {
-    my ($self, $geographicMapInterfaceArray, $geographicMapCellTypeArray, $velocityProperties, $layer) = @_;
-        my $geographicMapCellPosition = $self->getRightPosition($geographicMapInterfaceArray, $layer);
-        if ($geographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            my $possibleStepGeographicMapCellPosition = $geographicMapInterfaceArray->[0]->getGeographicMapCellPositionFactory()->getAt($geographicMapCellPosition->getColumn(), $geographicMapCellPosition->getRow() - 1);
-            $self->{geographicMapBehavior}->getCellTypeAt($geographicMapInterfaceArray, $geographicMapCellTypeArray, $possibleStepGeographicMapCellPosition);
-            my $hasSolidBlock = $self->hasSolidBlock($geographicMapInterfaceArray, $geographicMapCellTypeArray);
-            if ($hasSolidBlock) {
-                if ($self->{autoStepBlocks}) {
-                    my $topViewCharacterInterface = ($layer);
-                    $topViewCharacterInterface->rightp();
+    method right {geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer} {
+        set geographicMapCellPosition [my getRightPosition $geographicMapInterfaceArray $layer]
+        if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            set possibleStepGeographicMapCellPosition [[[$geographicMapInterfaceArray get 0] getGeographicMapCellPositionFactory] getAt [$geographicMapCellPosition getColumn] [expr {[$geographicMapCellPosition getRow] - 1}]]
+            [my jget geographicMapBehavior] getCellTypeAt $geographicMapInterfaceArray $geographicMapCellTypeArray $possibleStepGeographicMapCellPosition
+            set hasSolidBlock [my hasSolidBlock $geographicMapInterfaceArray $geographicMapCellTypeArray]
+            if {$hasSolidBlock} {
+                if {[my jget autoStepBlocks]} {
+                    set topViewCharacterInterface ($layer)
+                    $topViewCharacterInterface rightp
                 } else {
-                    $velocityProperties->getVelocityXBasicDecimalP()->setint(0);
+                    [$velocityProperties getVelocityXBasicDecimalP] setint 0
                 }
             } else {
-                my $topViewCharacterInterface = ($layer);
-                $topViewCharacterInterface->rightp();
+                set topViewCharacterInterface ($layer)
+                $topViewCharacterInterface rightp
             }
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::MultiGeographicMapBehavior ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::game::physics::acceleration::GravityUtil ();
-use org::allbinary::game::physics::velocity::VelocityProperties ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::game::behavior::topview::GeographicMapTopViewLayerBehavior ();
+namespace eval ::GeographicMapTopViewGameLayerBehavior2 {
+}
 
-1;
 

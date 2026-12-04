@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image
 
+if {[info object isa class ::AnimationFrameToImageUtil]} {
+    oo::define ::AnimationFrameToImageUtil superclass ::JObject
+} else {
 oo::class create ::AnimationFrameToImageUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::AnimationFrameToImageUtil {

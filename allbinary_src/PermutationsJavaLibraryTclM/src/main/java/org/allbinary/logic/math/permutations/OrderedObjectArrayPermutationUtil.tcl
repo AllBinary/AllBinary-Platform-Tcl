@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math.permutations
 
+if {[info object isa class ::OrderedObjectArrayPermutationUtil]} {
+    oo::define ::OrderedObjectArrayPermutationUtil superclass ::JObject
+} else {
 oo::class create ::OrderedObjectArrayPermutationUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::OrderedObjectArrayPermutationUtil {

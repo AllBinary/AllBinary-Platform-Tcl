@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.combat.weapon
 
+if {[info object isa class ::SimpleWeaponProperties]} {
+    oo::define ::SimpleWeaponProperties superclass ::JObject
+} else {
 oo::class create ::SimpleWeaponProperties {
     superclass ::JObject
+}
 }
 
 oo::define ::SimpleWeaponProperties {

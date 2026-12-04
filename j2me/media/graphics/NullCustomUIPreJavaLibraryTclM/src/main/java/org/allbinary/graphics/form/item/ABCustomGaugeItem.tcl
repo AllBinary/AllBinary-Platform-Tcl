@@ -1,8 +1,13 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form.item
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ABCustomItem}
 
+if {[info object isa class ::ABCustomGaugeItem]} {
+    oo::define ::ABCustomGaugeItem superclass ::ABCustomItem
+} else {
 oo::class create ::ABCustomGaugeItem {
     superclass ::ABCustomItem
+}
 }
 
 oo::define ::ABCustomGaugeItem {

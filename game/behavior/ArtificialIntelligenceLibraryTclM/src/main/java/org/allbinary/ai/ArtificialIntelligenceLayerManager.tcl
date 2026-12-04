@@ -12,9 +12,14 @@
 # 
 # Generated Code Do Not Modify
 # package org.allbinary.ai
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LayerManager}
 
+if {[info object isa class ::ArtificialIntelligenceLayerManager]} {
+    oo::define ::ArtificialIntelligenceLayerManager superclass ::LayerManager
+} else {
 oo::class create ::ArtificialIntelligenceLayerManager {
     superclass ::LayerManager
+}
 }
 
 oo::define ::ArtificialIntelligenceLayerManager {

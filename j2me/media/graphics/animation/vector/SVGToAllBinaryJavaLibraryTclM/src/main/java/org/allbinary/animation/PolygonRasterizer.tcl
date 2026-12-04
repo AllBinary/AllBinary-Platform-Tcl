@@ -1,125 +1,139 @@
 # Generated Code Do Not Modify
+# package org.allbinary.animation
 
-package org::allbinary::animation::PolygonRasterizer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::animation::PolygonRasterizer'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::PolygonRasterizer]} {
+    oo::define ::PolygonRasterizer superclass ::JObject
+} else {
+oo::class create ::PolygonRasterizer {
+    superclass ::JObject
+}
 }
 
+oo::define ::PolygonRasterizer {
+    method initFields_PolygonRasterizer {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::animation::PolygonRasterizer::instance;
-}
+    constructor {} {
+        next
+        my initFields_PolygonRasterizer
+    }
+    
+    
 
-
-sub getPixelBuffer {
-    my ($self, $svgPath, $pathX, $pathY, $pixelBuffer, $width, $height) = @_;
-        my $pointCount = 'org::allbinary::animation::PathParser'->parsePath($svgPath, $pathX, $pathY, scalar(@{$pathX}));
-        for (my $i = 0; $i < scalar(@{$pixelBuffer}); $i++) {
-            $pixelBuffer->[$i] = 0xFFFFFFFF;
+    method getPixelBuffer {svgPath pathX pathY pixelBuffer width height} {
+        set pointCount [::PathParser::parsePath $svgPath $pathX $pathY [$pathX length]]
+        for {set i 0} {[expr {$i < [$pixelBuffer length]}]} {jpostincr i 1} {
+            $pixelBuffer set $i 0xFFFFFFFF
         }
-        'org::allbinary::animation::PolygonRasterizer'->getInstance()->fillPolygon($pathX, $pathY, $pointCount, $pixelBuffer, $width, $height, 0xFFFF00FF);
-        return $pixelBuffer;
-}
+        [::PolygonRasterizer::getInstance] fillPolygon $pathX $pathY $pointCount $pixelBuffer $width $height 0xFFFF00FF
+        return $pixelBuffer
+    }
+    
 
-
-sub fillPolygon {
-    my ($self, $polyX, $polyY, $numPoints, $buffer, $width, $height, $colorRGB) = @_;
-        if ($numPoints < 3) {
-            return;
+    method fillPolygon {polyX polyY numPoints buffer width height colorRGB} {
+        if {[expr {$numPoints < 3}]} {
+            return
         }
-        my $fixedPoint = 'org::allbinary::animation::FixedPoint'->getInstance();
-        my $x = [(0) x ($numPoints)];
-        my $y = [(0) x ($numPoints)];
-        my $minY = $height;
-        my $maxY = 0;
-        for (my $i = 0; $i < $numPoints; $i++) {
-            $x->[$i] = $fixedPoint->toInt($polyX->[$i]);
-            $y->[$i] = $fixedPoint->toInt($polyY->[$i]);
-            if ($y->[$i] < $minY) {
-                $minY = $y->[$i];
+        set fixedPoint [::FixedPoint::getInstance]
+        set x [jarray $numPoints 0]
+        set y [jarray $numPoints 0]
+        set minY $height
+        set maxY 0
+        for {set i 0} {[expr {$i < $numPoints}]} {jpostincr i 1} {
+            $x set $i [$fixedPoint toInt [$polyX get $i]]
+            $y set $i [$fixedPoint toInt [$polyY get $i]]
+            if {[expr {[$y get $i] < $minY}]} {
+                set minY [$y get $i]
             }
-            if ($y->[$i] > $maxY) {
-                $maxY = $y->[$i];
+            if {[expr {[$y get $i] > $maxY}]} {
+                set maxY [$y get $i]
             }
         }
-        if ($minY < 0) {
-            $minY = 0;
+        if {[expr {$minY < 0}]} {
+            set minY 0
         }
-        if ($maxY >= $height) {
-            $maxY = $height - 1;
+        if {[expr {$maxY >= $height}]} {
+            set maxY [jint [expr {$height - 1}]]
         }
-        my $scanlineX = [(0) x ($numPoints)];
-        for (my $scanY = $minY; $scanY <= $maxY; $scanY++) {
-            my $intersectCount = 0;
-            for (my $i = 0; $i < $numPoints; $i++) {
-                my $next = ($i + 1) % $numPoints;
-                my $x1 = $x->[$i];
-                my $y1 = $y->[$i];
-                my $x2 = $x->[$next];
-                my $y2 = $y->[$next];
-                if (($y1 < $scanY && $y2 >= $scanY) || ($y2 < $scanY && $y1 >= $scanY)) {
-                    if ($y2 != $y1) {
-                        my $interX = $x1 + int(($scanY - $y1) * ($x2 - $x1) / ($y2 - $y1));
-                        $scanlineX->[$intersectCount++] = $interX;
+        set scanlineX [jarray $numPoints 0]
+        for {set scanY $minY} {[expr {$scanY <= $maxY}]} {jpostincr scanY 1} {
+            set intersectCount 0
+            for {set i 0} {[expr {$i < $numPoints}]} {jpostincr i 1} {
+                set next [jrem ([jint [expr {$i + 1}]]) $numPoints]
+                set x1 [$x get $i]
+                set y1 [$y get $i]
+                set x2 [$x get $next]
+                set y2 [$y get $next]
+                if {[expr {([expr {[expr {$y1 < $scanY}] && [expr {$y2 >= $scanY}]}]) || ([expr {[expr {$y2 < $scanY}] && [expr {$y1 >= $scanY}]}])}]} {
+                    if {[expr {$y2 != $y1}]} {
+                        set interX [jint [expr {$x1 + [jdiv [jint [expr {([jint [expr {$scanY - $y1}]]) * ([jint [expr {$x2 - $x1}]])}]] ([jint [expr {$y2 - $y1}]])]}]]
+                        $scanlineX set [jpostincr intersectCount 1] $interX
                     }
                 }
             }
-            for (my $i = 0; $i < $intersectCount - 1; $i++) {
-                for (my $j = $i + 1; $j < $intersectCount; $j++) {
-                    if ($scanlineX->[$i] > $scanlineX->[$j]) {
-                        my $temp = $scanlineX->[$i];
-                        $scanlineX->[$i] = $scanlineX->[$j];
-                        $scanlineX->[$j] = $temp;
+            for {set i 0} {[expr {$i < [jint [expr {$intersectCount - 1}]]}]} {jpostincr i 1} {
+                for {set j [jint [expr {$i + 1}]]} {[expr {$j < $intersectCount}]} {jpostincr j 1} {
+                    if {[expr {[$scanlineX get $i] > [$scanlineX get $j]}]} {
+                        set temp [$scanlineX get $i]
+                        $scanlineX set $i [$scanlineX get $j]
+                        $scanlineX set $j $temp
                     }
                 }
             }
-            for (my $i = 0; $i < $intersectCount; $i += 2) {
-                if ($i + 1 >= $intersectCount) {
-                    last;
+            for {set i 0} {[expr {$i < $intersectCount}]} {set i [jint [expr {$i + 2}]]} {
+                if {[expr {[jint [expr {$i + 1}]] >= $intersectCount}]} {
+                    break
                 }
-                my $startX = $scanlineX->[$i];
-                my $endX = $scanlineX->[$i + 1];
-                if ($startX < 0) {
-                    $startX = 0;
+                set startX [$scanlineX get $i]
+                set endX [$scanlineX get [jint [expr {$i + 1}]]]
+                if {[expr {$startX < 0}]} {
+                    set startX 0
                 }
-                if ($endX >= $width) {
-                    $endX = $width - 1;
+                if {[expr {$endX >= $width}]} {
+                    set endX [jint [expr {$width - 1}]]
                 }
-                my $rowOffset = $scanY * $width;
-                for (my $pixelX = $startX; $pixelX <= $endX; $pixelX++) {
-                    $buffer->[$rowOffset + $pixelX] = $colorRGB;
+                set rowOffset [jint [expr {$scanY * $width}]]
+                for {set pixelX $startX} {[expr {$pixelX <= $endX}]} {jpostincr pixelX 1} {
+                    $buffer set [jint [expr {$rowOffset + $pixelX}]] $colorRGB
                 }
             }
         }
+    }
+    
+
+    method main {args} {
+        set width 100
+        set height 100
+        set pathX [jarray 200 0]
+        set pathY [jarray 200 0]
+        set pixelBuffer [jarray [jint [expr {$width * $height}]] 0]
+        set svgPath "M 32.139812,81.554575 14.450128,74.294372 V 50.000034 25.705697 l 17.73231,-7.268329 C 41.935209,14.439788 49.953112,11.168898 50,11.168723 c 0.04689,-1.74e-4 8.064791,3.270238 17.817562,7.267583 l 17.73231,7.267899 V 50 74.295795 l -17.73231,7.2679 c -9.752771,3.997344 -17.789855,7.264116 -17.860188,7.259492 -0.07033,-0.0046 -8.088235,-3.275499 -17.817562,-7.268612 z"
+        [::PolygonRasterizer::getInstance] getPixelBuffer $svgPath $pathX $pathY $pixelBuffer $width $height
+    }
 }
 
-
-sub main {
-    my ($self, $args) = @_;
-        my $width = 100;
-        my $height = 100;
-        my $pathX = [(0) x (200)];
-        my $pathY = [(0) x (200)];
-        my $pixelBuffer = [(0) x ($width * $height)];
-        my $svgPath = "M 32.139812,81.554575 14.450128,74.294372 V 50.000034 25.705697 l 17.73231,-7.268329 C 41.935209,14.439788 49.953112,11.168898 50,11.168723 c 0.04689,-1.74e-4 8.064791,3.270238 17.817562,7.267583 l 17.73231,7.267899 V 50 74.295795 l -17.73231,7.2679 c -9.752771,3.997344 -17.789855,7.264116 -17.860188,7.259492 -0.07033,-0.0046 -8.088235,-3.275499 -17.817562,-7.268612 z";
-        'org::allbinary::animation::PolygonRasterizer'->getInstance()->getPixelBuffer($svgPath, $pathX, $pathY, $pixelBuffer, $width, $height);
+namespace eval ::PolygonRasterizer {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::PolygonRasterizer new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::PolygonRasterizer::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::animation::PathParser ();
-use org::allbinary::animation::FixedPoint ();
-
-1;
 

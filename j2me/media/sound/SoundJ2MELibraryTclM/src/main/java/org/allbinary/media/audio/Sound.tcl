@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
 
+if {[info object isa class ::Sound]} {
+    oo::define ::Sound superclass ::JObject
+} else {
 oo::class create ::Sound {
     superclass ::JObject
+}
 }
 
 oo::define ::Sound {

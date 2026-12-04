@@ -11,308 +11,270 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input.form
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RTSFormInput}
 
-package org::allbinary::game::input::form::BuildingRTSFormInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::form::RTSFormInput';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{isUnitProducer} = undef;
-    $self->{buildOnPathGameNotificationEvent} = undef;
-    $self->{spotTakenGameNotificationEvent} = undef;
-    $self->{selectBuildSpotGameNotificationEvent} = undef;
-    $self->{roadCollisionGameNotificationEvent} = undef;
-    $self->{noMoneyGameNotificationEvent} = undef;
-    $self->{buildingCollisionGameNotificationEvent} = undef;
-    $self->{structureToCloseCollisionGameNotificationEvent} = undef;
-    $self->{buildingGameNotificationEvent} = undef;
-    $self->{mapEdgeGameNotificationEvent} = undef;
-    $self->{dropCellPositionHistory} = 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance();
+if {[info object isa class ::BuildingRTSFormInput]} {
+    oo::define ::BuildingRTSFormInput superclass ::RTSFormInput
+} else {
+oo::class create ::BuildingRTSFormInput {
+    superclass ::RTSFormInput
+}
 }
 
+oo::define ::BuildingRTSFormInput {
+    method initFields_BuildingRTSFormInput {} {
+        my jset isUnitProducer false
+        my jset buildOnPathGameNotificationEvent {}
+        my jset spotTakenGameNotificationEvent {}
+        my jset selectBuildSpotGameNotificationEvent {}
+        my jset roadCollisionGameNotificationEvent {}
+        my jset noMoneyGameNotificationEvent {}
+        my jset buildingCollisionGameNotificationEvent {}
+        my jset structureToCloseCollisionGameNotificationEvent {}
+        my jset buildingGameNotificationEvent {}
+        my jset mapEdgeGameNotificationEvent {}
+        my jset dropCellPositionHistory {}
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        my jset dropCellPositionHistory [::DropCellPositionHistory::getInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class, $groupInterface, $isUnitProducer) = @_;
-    my $self = $class->SUPER::new($groupInterface);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{isUnitProducer} = $isUnitProducer;
-        my $smallIntegerSingletonFactory = 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance();
-        my $basicColorFactory = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-        $self->{buildOnPathGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{BUILD_ON_PATH}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->{spotTakenGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{SPOT_TAKEN}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->{selectBuildSpotGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{SELECT_BUILD_SPOT}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->{roadCollisionGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{ROAD_COLLISION}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->{noMoneyGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{NO_MONEY}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->{buildingCollisionGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{BUILDING_COLLISION}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->{structureToCloseCollisionGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{STRUCTURE_TO_CLOSE}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->{buildingGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{BUILDING}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-        $self->{mapEdgeGameNotificationEvent} = 'org::allbinary::game::layer::hud::event::GameNotificationEvent'->new($self, 'org::allbinary::game::layer::RTSGameStrings'->getInstance()->{MAP_EDGE}, $smallIntegerSingletonFactory->getAt(2), $basicColorFactory->{PINK}, 'org::allbinary::logic::java::bool::BooleanFactory'->getInstance()->{FALSE});
-    return $self;
-}
+    constructor {groupInterface isUnitProducer} {
+        next $groupInterface
+        my initFields_BuildingRTSFormInput
+        my jset isUnitProducer $isUnitProducer
+        set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
+        set basicColorFactory [::BasicColorFactory::getInstance]
+        my jset buildOnPathGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget BUILD_ON_PATH] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+        my jset spotTakenGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget SPOT_TAKEN] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+        my jset selectBuildSpotGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget SELECT_BUILD_SPOT] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+        my jset roadCollisionGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget ROAD_COLLISION] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+        my jset noMoneyGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget NO_MONEY] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+        my jset buildingCollisionGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget BUILDING_COLLISION] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+        my jset structureToCloseCollisionGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget STRUCTURE_TO_CLOSE] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+        my jset buildingGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget BUILDING] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+        my jset mapEdgeGameNotificationEvent [::GameNotificationEvent new [self] [[::RTSGameStrings::getInstance] jget MAP_EDGE] [$smallIntegerSingletonFactory getAt 2] [$basicColorFactory jget PINK] [[::BooleanFactory::getInstance] jget FALSE]]
+    }
+    
 
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        next $allBinaryGameLayerManager
+        set geographicMapCompositeInterface $allBinaryGameLayerManager
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        [my jget buildOnPathGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+        [my jget spotTakenGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+        [my jget selectBuildSpotGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+        [my jget roadCollisionGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+        [my jget noMoneyGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+        [my jget buildingCollisionGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+        [my jget structureToCloseCollisionGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+        [my jget buildingGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+        [my jget mapEdgeGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
+    }
+    
 
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-        $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
-        my $geographicMapCompositeInterface = $allBinaryGameLayerManager;
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        $self->{buildOnPathGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-        $self->{spotTakenGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-        $self->{selectBuildSpotGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-        $self->{roadCollisionGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-        $self->{noMoneyGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-        $self->{buildingCollisionGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-        $self->{structureToCloseCollisionGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-        $self->{buildingGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-        $self->{mapEdgeGameNotificationEvent}->setBasicColorP($geographicMapInterface->getForegroundBasicColor());
-}
+    method processGameSpecific {associatedRtsLayer rtsPlayerLayerInterface layerManager item itemIndex} {
+        next $layerManager
+        my buildFromMotionInput $rtsPlayerLayerInterface $layerManager $item $itemIndex
+    }
+    
 
+    method isPositionBlocked {} {
+        return [[my jget dropCellPositionHistory] isCellPositionWithDrop [my getSelectedGeographicCellPosition]]
+    }
+    
 
-# throws Exception
-sub processGameSpecific {
-    my ($self, $associatedRtsLayer, $rtsPlayerLayerInterface, $layerManager, $item, $itemIndex) = @_;
-        $self->SUPER::process($layerManager);
-        $self->buildFromMotionInput($rtsPlayerLayerInterface, $layerManager, $item, $itemIndex);
-}
-
-
-sub isPositionBlocked {
-    my ($self) = @_;
-        return $self->{dropCellPositionHistory}->isCellPositionWithDrop($self->getSelectedGeographicCellPosition());
-}
-
-
-sub isDemoLocked {
-    my ($self, $item) = @_;
-        my $factoryItem = $item;
-        my $layerInterfaceFactoryInterface = $factoryItem->getLayerInterfaceFactoryInterface();
-        if ('org::allbinary::logic::system::security::licensing::LockedUtil'->getInstance()->isLocked() && $layerInterfaceFactoryInterface->isDemoLocked()) {
-            return 1;
+    method isDemoLocked {item} {
+        set factoryItem $item
+        set layerInterfaceFactoryInterface [$factoryItem getLayerInterfaceFactoryInterface]
+        if {[expr {[[::LockedUtil::getInstance] isLocked] && [$layerInterfaceFactoryInterface isDemoLocked]}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-# throws Exception
-sub buildFromMotionInput {
-    my ($self, $rtsPlayerLayerInterface, $layerManager, $item, $itemIndex) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF($commonStrings->{START}, $self, "buildFromMotionInput");
-        if (!defined($layerManager)) {
-            die ("RuntimeException");
+    method buildFromMotionInput {rtsPlayerLayerInterface layerManager item itemIndex} {
+        set commonStrings [::CommonStrings::getInstance]
+        [my jget logUtil] putF [$commonStrings jget START] [self] "buildFromMotionInput"
+        if {[expr {$layerManager eq {}}]} {
+            error [jexception RuntimeException {}]
         }
-        my $geographicMapCompositeInterface = $layerManager;
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        if ($self->isDemoLocked($item)) {
-            $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            'org::allbinary::logic::system::security::licensing::LockedFeatureNotificationUtil'->getInstance()->fireWithColor($geographicMapInterface->getForegroundBasicColor());
-            return;
+        set geographicMapCompositeInterface $layerManager
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        if {[my isDemoLocked $item]} {
+            $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+            [::LockedFeatureNotificationUtil::getInstance] fireWithColor [$geographicMapInterface getForegroundBasicColor]
+            return
         }
-        my $geographicMapCellPosition = $self->getSelectedGeographicCellPosition();
-        if ($geographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            if (!$self->isPositionBlocked()) {
-                my $geographicMapCellType = $geographicMapInterface->getCellTypeAt($geographicMapCellPosition);
-                my $raceTrackGeographicMapCellTypeFactory = $geographicMapInterface->getGeographicMapCellTypeFactory();
-                if (!$raceTrackGeographicMapCellTypeFactory->isPath($geographicMapCellType)) {
-                    if ($self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] == 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance()) {
-                        $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] = $self->getInstance($layerManager, $item, $geographicMapCellPosition);
+        set geographicMapCellPosition [my getSelectedGeographicCellPosition]
+        if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            if {[expr {![my isPositionBlocked]}]} {
+                set geographicMapCellType [$geographicMapInterface getCellTypeAt $geographicMapCellPosition]
+                set raceTrackGeographicMapCellTypeFactory [$geographicMapInterface getGeographicMapCellTypeFactory]
+                if {[expr {![$raceTrackGeographicMapCellTypeFactory isPath $geographicMapCellType]}]} {
+                    if {[expr {[[my jget newUnconstructedRTSLayerInterfaceArray] get $itemIndex] == [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
+                        [my jget newUnconstructedRTSLayerInterfaceArray] set $itemIndex [my getInstance $layerManager $item $geographicMapCellPosition]
                     } else {
-                        my $rtsLayer = $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex];
-                        my $cellPoint = $geographicMapCellPosition->getPoint();
-                        $rtsLayer->setPosition($cellPoint->getX(), $cellPoint->getY(), $cellPoint->getZ());
-                        $rtsLayer->{geographicMapCellPositionAreaBase}->update($geographicMapInterface);
+                        set positionedLayer [[my jget newUnconstructedRTSLayerInterfaceArray] get $itemIndex]
+                        set cellPoint [$geographicMapCellPosition getPoint]
+                        $positionedLayer setPosition [$cellPoint getX] [$cellPoint getY] [$cellPoint getZ]
+                        [$positionedLayer jget geographicMapCellPositionAreaBase] update $geographicMapInterface
                     }
-                    my $rtsLayer = $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex];
-                    $self->attemptBuild($rtsPlayerLayerInterface, $layerManager, $rtsLayer, $itemIndex);
+                    set rtsLayer [[my jget newUnconstructedRTSLayerInterfaceArray] get $itemIndex]
+                    my attemptBuild $rtsPlayerLayerInterface $layerManager $rtsLayer $itemIndex
                 } else {
-                    $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                    if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                        'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{buildOnPathGameNotificationEvent});
+                    $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+                    if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                        [::GameNotificationEventHandler::getInstance] fireEvent [my jget buildOnPathGameNotificationEvent]
                     }
                 }
             } else {
-                $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                    'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{spotTakenGameNotificationEvent});
+                $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+                if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                    [::GameNotificationEventHandler::getInstance] fireEvent [my jget spotTakenGameNotificationEvent]
                 }
             }
         } else {
-            $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{selectBuildSpotGameNotificationEvent});
+            $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+            if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                [::GameNotificationEventHandler::getInstance] fireEvent [my jget selectBuildSpotGameNotificationEvent]
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub attemptBuild {
-    my ($self, $rtsPlayerLayerInterface, $layerManager, $layerInterface, $itemIndex) = @_;
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Layer: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($layerInterface))->toString(), $self, "attemptBuild");
-        my $geographicMapCellPositionArea = $layerInterface->{geographicMapCellPositionAreaBase};
-        my $occupyList = $geographicMapCellPositionArea->getOccupyingGeographicMapCellPositionList();
-        if (!$self->isBuildAttemptValid($rtsPlayerLayerInterface, $layerInterface)) {
-            return 0;
+    method attemptBuild {rtsPlayerLayerInterface layerManager layerInterface itemIndex} {
+        [my jget logUtil] putF [[[[::StringMaker new] append "Layer: "] append [[::StringUtil::getInstance] toString1 $layerInterface]] toString] [self] "attemptBuild"
+        set geographicMapCellPositionArea [$layerInterface jget geographicMapCellPositionAreaBase]
+        set occupyList [$geographicMapCellPositionArea getOccupyingGeographicMapCellPositionList]
+        if {[expr {![my isBuildAttemptValid $rtsPlayerLayerInterface $layerInterface]}]} {
+            return false
         }
-        my $geographicMapCellType = undef;
-        for (my $index = $occupyList->size() - 1; $index >= 0; $index--) {
-            my $geographicMapCompositeInterface = $layerManager;
-            my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-            $geographicMapCellType = $geographicMapInterface->getCellTypeAt($occupyList->get($index));
-            my $raceTrackGeographicMapCellTypeFactory = $geographicMapInterface->getGeographicMapCellTypeFactory();
-            if ($raceTrackGeographicMapCellTypeFactory->isPath($geographicMapCellType)) {
-                $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                    'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{roadCollisionGameNotificationEvent});
+        set geographicMapCellType {}
+        for {set index [jint [expr {[$occupyList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set geographicMapCompositeInterface $layerManager
+            set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+            set geographicMapCellType [$geographicMapInterface getCellTypeAt [$occupyList get $index]]
+            set raceTrackGeographicMapCellTypeFactory [$geographicMapInterface getGeographicMapCellTypeFactory]
+            if {[$raceTrackGeographicMapCellTypeFactory isPath $geographicMapCellType]} {
+                $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+                if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                    [::GameNotificationEventHandler::getInstance] fireEvent [my jget roadCollisionGameNotificationEvent]
                 }
-                return 0;
+                return false
             }
         }
-        my $cost = $layerInterface->getCost();
-        my $capital = $rtsPlayerLayerInterface->getCapital();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("Trying to Build: ");
-        $stringBuffer->append($layerInterface->getName());
-        $stringBuffer->append(" for: \$");
-        $stringBuffer->appendint($cost);
-        $stringBuffer->append(" with ");
-        $stringBuffer->appendint(int($capital->getTotalMoney()));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "attemptBuild");
-        if ($cost <= $capital->getTotalMoney()) {
-            $layerInterface->construct($rtsPlayerLayerInterface);
-            $self->{newUnconstructedRTSLayerInterfaceArray}->[$itemIndex] = 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance();
-            $capital->removeMoney($cost);
-            $self->add($rtsPlayerLayerInterface, $layerManager, $layerInterface);
-            return 1;
+        set cost [$layerInterface getCost]
+        set capital [$rtsPlayerLayerInterface getCapital]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "Trying to Build: "
+        $stringBuffer append [$layerInterface getName]
+        $stringBuffer append " for: \$"
+        $stringBuffer appendint $cost
+        $stringBuffer append " with "
+        $stringBuffer appendint [jint [$capital getTotalMoney]]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "attemptBuild"
+        if {[expr {$cost <= [$capital getTotalMoney]}]} {
+            $layerInterface construct $rtsPlayerLayerInterface
+            [my jget newUnconstructedRTSLayerInterfaceArray] set $itemIndex [::CollidableDestroyableDamageableLayer::getNullInstance]
+            $capital removeMoney $cost
+            my add $rtsPlayerLayerInterface $layerManager $layerInterface
+            return true
         } else {
-            $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{noMoneyGameNotificationEvent});
+            $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+            if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                [::GameNotificationEventHandler::getInstance] fireEvent [my jget noMoneyGameNotificationEvent]
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-# throws Exception
-sub isBuildAttemptValid {
-    my ($self, $rtsPlayerLayerInterface, $layerInterface) = @_;
-        my $geographicMapCellPositionArea = $layerInterface->{geographicMapCellPositionAreaBase};
-        my $occupyList = $geographicMapCellPositionArea->getOccupyingGeographicMapCellPositionList();
-        if ($self->{dropCellPositionHistory}->anyCellPositionWithDrop($occupyList)) {
-            $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{buildingCollisionGameNotificationEvent});
+    method isBuildAttemptValid {rtsPlayerLayerInterface layerInterface} {
+        set geographicMapCellPositionArea [$layerInterface jget geographicMapCellPositionAreaBase]
+        set occupyList [$geographicMapCellPositionArea getOccupyingGeographicMapCellPositionList]
+        if {[[my jget dropCellPositionHistory] anyCellPositionWithDrop $occupyList]} {
+            $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+            if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                [::GameNotificationEventHandler::getInstance] fireEvent [my jget buildingCollisionGameNotificationEvent]
             }
-            return 0;
+            return false
         }
-        if ($self->{isUnitProducer} && $self->{dropCellPositionHistory}->anyCellPositionWithDrop($geographicMapCellPositionArea->getSurroundingGeographicMapCellPositionList())) {
-            $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-            if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{structureToCloseCollisionGameNotificationEvent});
+        if {[expr {[my jget isUnitProducer] && [[my jget dropCellPositionHistory] anyCellPositionWithDrop [$geographicMapCellPositionArea getSurroundingGeographicMapCellPositionList]]}]} {
+            $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+            if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                [::GameNotificationEventHandler::getInstance] fireEvent [my jget structureToCloseCollisionGameNotificationEvent]
             }
-            return 0;
+            return false
         } else {
-            if ($self->isSurroundingCellsOffMap($layerInterface)) {
-                $rtsPlayerLayerInterface->add('org::allbinary::media::audio::ErrorSound'->getInstance());
-                if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-                    'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{mapEdgeGameNotificationEvent});
+            if {[my isSurroundingCellsOffMap $layerInterface]} {
+                $rtsPlayerLayerInterface add [::ErrorSound::getInstance]
+                if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+                    [::GameNotificationEventHandler::getInstance] fireEvent [my jget mapEdgeGameNotificationEvent]
                 }
-                return 0;
+                return false
             }
         }
-        return 1;
-}
+        return true
+    }
+    
 
-
-# throws Exception
-sub add {
-    my ($self, $rtsPlayerLayerInterface, $layerManager, $layerInterface) = @_;
-        my $geographicMapCellPositionArea = $layerInterface->{geographicMapCellPositionAreaBase};
-        my $occupyList = $geographicMapCellPositionArea->getOccupyingGeographicMapCellPositionList();
-        $self->{dropCellPositionHistory}->addAll($occupyList, $layerInterface);
-        my $rtsPlayerGameInput = $rtsPlayerLayerInterface->getPlayerGameInput();
-        $rtsPlayerGameInput->setSelectedRTSLayer($layerInterface, $self->getSelectedGeographicCellPosition());
-        $layerManager->append($layerInterface);
-        $rtsPlayerLayerInterface->add('org::allbinary::media::audio::BuildingSound'->getInstance());
-        if (!$rtsPlayerLayerInterface->implmentsArtificialIntelligenceCompositeInterface()) {
-            'org::allbinary::game::layer::hud::event::GameNotificationEventHandler'->getInstance()->fireEvent($self->{buildingGameNotificationEvent});
+    method add {rtsPlayerLayerInterface layerManager layerInterface} {
+        set geographicMapCellPositionArea [$layerInterface jget geographicMapCellPositionAreaBase]
+        set occupyList [$geographicMapCellPositionArea getOccupyingGeographicMapCellPositionList]
+        [my jget dropCellPositionHistory] addAll $occupyList $layerInterface
+        set rtsPlayerGameInput [$rtsPlayerLayerInterface getPlayerGameInput]
+        $rtsPlayerGameInput setSelectedRTSLayer $layerInterface [my getSelectedGeographicCellPosition]
+        $layerManager append $layerInterface
+        $rtsPlayerLayerInterface add [::BuildingSound::getInstance]
+        if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
+            [::GameNotificationEventHandler::getInstance] fireEvent [my jget buildingGameNotificationEvent]
         }
-}
+    }
+    
 
-
-sub isSurroundingCellsOffMap {
-    my ($self, $layerInterface) = @_;
-        my $geographicMapCellPositionArea = $layerInterface->{geographicMapCellPositionAreaBase};
-        my $occupyList = $geographicMapCellPositionArea->getOccupyingGeographicMapCellPositionList();
-        my $surroundList = $geographicMapCellPositionArea->getSurroundingGeographicMapCellPositionList();
-        my $occupySize = $occupyList->size();
-        my $surroundSize = $surroundList->size();
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->append("occupySize: ");
-        $stringBuffer->appendint($occupySize);
-        $stringBuffer->append(" surroundSize: ");
-        $stringBuffer->appendint($surroundSize);
-        $stringBuffer->append(" surroundList: ");
-        $stringBuffer->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($surroundList));
-        $self->{logUtil}->putF($stringBuffer->toString(), $self, "isSurroundingCellsOffMap");
-        my $isSurroundOffMap = 0;
-        if ($occupySize == 1 && $surroundSize != 8) {
-            $isSurroundOffMap = 1;
-        } elsif ($occupySize == 4 && $surroundSize != 12) {
-            $isSurroundOffMap = 1;
+    method isSurroundingCellsOffMap {layerInterface} {
+        set geographicMapCellPositionArea [$layerInterface jget geographicMapCellPositionAreaBase]
+        set occupyList [$geographicMapCellPositionArea getOccupyingGeographicMapCellPositionList]
+        set surroundList [$geographicMapCellPositionArea getSurroundingGeographicMapCellPositionList]
+        set occupySize [$occupyList size]
+        set surroundSize [$surroundList size]
+        set stringBuffer [::StringMaker new]
+        $stringBuffer append "occupySize: "
+        $stringBuffer appendint $occupySize
+        $stringBuffer append " surroundSize: "
+        $stringBuffer appendint $surroundSize
+        $stringBuffer append " surroundList: "
+        $stringBuffer append [[::StringUtil::getInstance] toString1 $surroundList]
+        [my jget logUtil] putF [$stringBuffer toString] [self] "isSurroundingCellsOffMap"
+        set isSurroundOffMap false
+        if {[expr {[expr {$occupySize == 1}] && [expr {$surroundSize != 8}]}]} {
+            set isSurroundOffMap true
+        } elseif {[expr {[expr {$occupySize == 4}] && [expr {$surroundSize != 12}]}]} {
+            set isSurroundOffMap true
         }
-        if ($occupySize == 0 || $isSurroundOffMap) {
-            return 1;
+        if {[expr {[expr {$occupySize == 0}] || $isSurroundOffMap}]} {
+            return true
         } else {
-            return 0;
+            return false
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::RTSPlayerGameInput ();
-use org::allbinary::game::layer::DemoLockedWithCostLayerInterfaceFactoryInterface ();
-use org::allbinary::game::layer::GeographicMapCellPositionAreaBase ();
-use org::allbinary::game::layer::RTSGameStrings ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::layer::capital::Capital ();
-use org::allbinary::game::layer::item::LayerInterfaceFactoryImageItem ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::media::audio::BuildingSound ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::java::bool::BooleanFactory ();
-use org::allbinary::logic::system::security::licensing::LockedFeatureNotificationUtil ();
-use org::allbinary::logic::system::security::licensing::LockedUtil ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::hud::event::GameNotificationEvent ();
-use org::allbinary::game::layer::hud::event::GameNotificationEventHandler ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::media::audio::ErrorSound ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellTypeFactory ();
-use org::allbinary::game::input::form::RTSFormInput ();
+namespace eval ::BuildingRTSFormInput {
+}
 
-1;
 

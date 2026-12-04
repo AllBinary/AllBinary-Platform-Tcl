@@ -11,38 +11,38 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.geological.resources
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GeographicMapCellPosition}
 
-package org::allbinary::game::layer::geological::resources::GeologicalGeographicMapCellPosition;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::GeographicMapCellPosition';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{geologicalResource} = undef;
+if {[info object isa class ::GeologicalGeographicMapCellPosition]} {
+    oo::define ::GeologicalGeographicMapCellPosition superclass ::GeographicMapCellPosition
+} else {
+oo::class create ::GeologicalGeographicMapCellPosition {
+    superclass ::GeographicMapCellPosition
+}
 }
 
+oo::define ::GeologicalGeographicMapCellPosition {
+    method initFields_GeologicalGeographicMapCellPosition {} {
+        my jset geologicalResource {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $column, $row, $columns, $rows, $width, $height, $geologicalResource) = @_;
-    my $self = $class->SUPER::new($column, $row, $columns, $rows, $width, $height);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{geologicalResource} = $geologicalResource;
-    return $self;
+    constructor {column row columns rows width height geologicalResource} {
+        next $column $row $columns $rows $width $height
+        my initFields_GeologicalGeographicMapCellPosition
+        my jset geologicalResource $geologicalResource
+    }
+    
+
+    method getGeologicalResource {} {
+        return [my jget geologicalResource]
+    }
 }
 
-
-sub getGeologicalResource {
-    my ($self) = @_;
-        return $self->{geologicalResource};
+namespace eval ::GeologicalGeographicMapCellPosition {
 }
 
-use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-
-1;
 

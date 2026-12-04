@@ -11,58 +11,54 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.hud.basic
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicHud}
 
-package org::allbinary::game::layer::hud::basic::LapWidget;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::graphics::hud::BasicHud';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{LAP_STR} = "Lap ";
-    $self->{OF_STR} = " of ";
-    $self->{string} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
+if {[info object isa class ::LapWidget]} {
+    oo::define ::LapWidget superclass ::BasicHud
+} else {
+oo::class create ::LapWidget {
+    superclass ::BasicHud
+}
 }
 
+oo::define ::LapWidget {
+    method initFields_LapWidget {} {
+        my jset LAP_STR {}
+        my jset OF_STR {}
+        my jset string {}
+        my jset LAP_STR "Lap "
+        my jset OF_STR " of "
+        my jset string [[::StringUtil::getInstance] jget EMPTY_STRING]
+        return
+    }
+    
 
-sub new {
-    my ($class, $location, $direction, $basicColor) = @_;
-    my $self = $class->SUPER::new($location, $direction, 2, $basicColor);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->{updateMaxHeight} = 15;
-        $self->{updateMaxWidth} = 40;
-    return $self;
+    constructor {location direction basicColor} {
+        next $location $direction 2 $basicColor
+        my initFields_LapWidget
+        my jset updateMaxHeight 15
+        my jset updateMaxWidth 40
+    }
+    
+
+    method update {lapInfo} {
+        set stringBuffer [::StringMaker new]
+        $stringBuffer delete 0 [$stringBuffer length]
+        $stringBuffer append [my jget LAP_STR]
+        $stringBuffer appendint [jint [$lapInfo getCurrentLap]]
+        $stringBuffer append [my jget OF_STR]
+        $stringBuffer appendint [jint [$lapInfo getTotalLaps]]
+        my jset string [$stringBuffer toString]
+    }
+    
+
+    method paint {graphics} {
+        next $graphics [my jget string]
+    }
 }
 
-
-sub update {
-    my ($self, $lapInfo) = @_;
-        my $stringBuffer = 'org::allbinary::logic::string::StringMaker'->new();
-        $stringBuffer->delete(0, $stringBuffer->length());
-        $stringBuffer->append($self->{LAP_STR});
-        $stringBuffer->appendint(int($lapInfo->getCurrentLap()));
-        $stringBuffer->append($self->{OF_STR});
-        $stringBuffer->appendint(int($lapInfo->getTotalLaps()));
-        $self->{string} = $stringBuffer->toString();
+namespace eval ::LapWidget {
 }
 
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->SUPER::paintString($graphics, $self->{string});
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::game::graphics::hud::BasicHud ();
-use org::allbinary::game::layer::hud::LapInfo ();
-use org::allbinary::graphics::color::BasicColor ();
-
-1;
 

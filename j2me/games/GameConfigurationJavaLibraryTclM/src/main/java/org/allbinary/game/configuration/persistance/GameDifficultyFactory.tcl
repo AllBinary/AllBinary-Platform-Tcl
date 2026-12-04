@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.persistance
 
+if {[info object isa class ::GameDifficultyFactory]} {
+    oo::define ::GameDifficultyFactory superclass ::JObject
+} else {
 oo::class create ::GameDifficultyFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::GameDifficultyFactory {

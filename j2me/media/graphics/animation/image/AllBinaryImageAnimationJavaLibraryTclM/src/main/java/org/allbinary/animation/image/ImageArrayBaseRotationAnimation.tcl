@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RotationAnimation}
 
+if {[info object isa class ::ImageArrayBaseRotationAnimation]} {
+    oo::define ::ImageArrayBaseRotationAnimation superclass ::RotationAnimation
+} else {
 oo::class create ::ImageArrayBaseRotationAnimation {
     superclass ::RotationAnimation
+}
 }
 
 oo::define ::ImageArrayBaseRotationAnimation {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.midlet
 
+if {[info object isa class ::ExitRunnable]} {
+    oo::define ::ExitRunnable superclass ::JObject
+} else {
 oo::class create ::ExitRunnable {
     superclass ::JObject
+}
 }
 
 oo::define ::ExitRunnable {

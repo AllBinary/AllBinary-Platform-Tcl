@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai.scroller
 
+if {[info object isa class ::TimeFiredInterface]} {
+    oo::define ::TimeFiredInterface superclass ::JObject
+} else {
 oo::class create ::TimeFiredInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::TimeFiredInterface {

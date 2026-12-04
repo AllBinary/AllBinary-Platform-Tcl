@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary
 
+if {[info object isa class ::AppletUtil]} {
+    oo::define ::AppletUtil superclass ::JObject
+} else {
 oo::class create ::AppletUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::AppletUtil {

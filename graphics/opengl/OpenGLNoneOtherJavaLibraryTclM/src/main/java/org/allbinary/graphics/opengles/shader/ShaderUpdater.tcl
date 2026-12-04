@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
 
+if {[info object isa class ::ShaderUpdater]} {
+    oo::define ::ShaderUpdater superclass ::JObject
+} else {
 oo::class create ::ShaderUpdater {
     superclass ::JObject
+}
 }
 
 oo::define ::ShaderUpdater {

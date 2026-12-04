@@ -1,19 +1,26 @@
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::GeographicMapCellPositionTrackingCompositeInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getGeographicMapCellPositionTracking {
-    my ($self) = @_;
-    die "abstract method getGeographicMapCellPositionTracking";
+if {[info object isa class ::GeographicMapCellPositionTrackingCompositeInterface]} {
+    oo::define ::GeographicMapCellPositionTrackingCompositeInterface superclass ::JObject
+} else {
+oo::class create ::GeographicMapCellPositionTrackingCompositeInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeographicMapCellPositionTrackingCompositeInterface {
+    method initFields_GeographicMapCellPositionTrackingCompositeInterface {} {
+        return
+    }
+    
 
-1;
+    method getGeographicMapCellPositionTracking {} {
+        error [jexception AbstractMethodError getGeographicMapCellPositionTracking]
+    }
+}
+
+namespace eval ::GeographicMapCellPositionTrackingCompositeInterface {
+}
+
 

@@ -11,34 +11,35 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SelectedRTSLayersPlayerGameInputProcessor}
 
-package org::allbinary::game::input::SelectedRTSLayersPlayerDowngradeGameInputProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::SelectedRTSLayersPlayerGameInputProcessor';
-
-
-
-sub new {
-    my ($class, $selectedRTSLayersPlayerGameInput) = @_;
-    my $self = $class->SUPER::new($selectedRTSLayersPlayerGameInput);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::SelectedRTSLayersPlayerDowngradeGameInputProcessor]} {
+    oo::define ::SelectedRTSLayersPlayerDowngradeGameInputProcessor superclass ::SelectedRTSLayersPlayerGameInputProcessor
+} else {
+oo::class create ::SelectedRTSLayersPlayerDowngradeGameInputProcessor {
+    superclass ::SelectedRTSLayersPlayerGameInputProcessor
+}
 }
 
+oo::define ::SelectedRTSLayersPlayerDowngradeGameInputProcessor {
+    method initFields_SelectedRTSLayersPlayerDowngradeGameInputProcessor {} {
+        return
+    }
+    
 
-# throws Exception
-sub processEvent {
-    my ($self, $allbinaryLayerManager, $gameKeyEvent) = @_;
-        $self->{selectedRTSLayersPlayerGameInput}->downgrade();
+    constructor {selectedRTSLayersPlayerGameInput} {
+        next $selectedRTSLayersPlayerGameInput
+        my initFields_SelectedRTSLayersPlayerDowngradeGameInputProcessor
+    }
+    
+
+    method processEvent {allbinaryLayerManager gameKeyEvent} {
+        [my jget selectedRTSLayersPlayerGameInput] downgrade
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::game::input::SelectedRTSLayersPlayerGameInputProcessor ();
+namespace eval ::SelectedRTSLayersPlayerDowngradeGameInputProcessor {
+}
 
-1;
 

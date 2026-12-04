@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
 
+if {[info object isa class ::CountedPickedUpLayerInterfaceFactoryInterface]} {
+    oo::define ::CountedPickedUpLayerInterfaceFactoryInterface superclass ::JObject
+} else {
 oo::class create ::CountedPickedUpLayerInterfaceFactoryInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::CountedPickedUpLayerInterfaceFactoryInterface {

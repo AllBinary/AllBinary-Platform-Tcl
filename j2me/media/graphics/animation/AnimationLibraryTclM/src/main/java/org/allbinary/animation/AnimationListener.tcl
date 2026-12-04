@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
+if {[info object isa class ::AnimationListener]} {
+    oo::define ::AnimationListener superclass ::JObject
+} else {
 oo::class create ::AnimationListener {
     superclass ::JObject
+}
 }
 
 oo::define ::AnimationListener {

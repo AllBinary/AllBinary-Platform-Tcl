@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
+if {[info object isa class ::AbIOSystem]} {
+    oo::define ::AbIOSystem superclass ::JObject
+} else {
 oo::class create ::AbIOSystem {
     superclass ::JObject
+}
 }
 
 oo::define ::AbIOSystem {

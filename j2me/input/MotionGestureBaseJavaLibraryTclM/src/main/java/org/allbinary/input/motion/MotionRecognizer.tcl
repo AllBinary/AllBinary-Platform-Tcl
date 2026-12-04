@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion
 
+if {[info object isa class ::MotionRecognizer]} {
+    oo::define ::MotionRecognizer superclass ::JObject
+} else {
 oo::class create ::MotionRecognizer {
     superclass ::JObject
+}
 }
 
 oo::define ::MotionRecognizer {

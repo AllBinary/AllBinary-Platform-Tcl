@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thread
 
+if {[info object isa class ::ARunnable]} {
+    oo::define ::ARunnable superclass ::JObject
+} else {
 oo::class create ::ARunnable {
     superclass ::JObject
+}
 }
 
 oo::define ::ARunnable {

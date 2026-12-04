@@ -11,23 +11,28 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-# Java interface
-package org::allbinary::game::input::RTSLayerFormFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub getInstance {
-    my ($self, $rtsLayer) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::RTSLayerFormFactoryInterface]} {
+    oo::define ::RTSLayerFormFactoryInterface superclass ::JObject
+} else {
+oo::class create ::RTSLayerFormFactoryInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::graphics::form::ScrollSelectionForm ();
+oo::define ::RTSLayerFormFactoryInterface {
+    method initFields_RTSLayerFormFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method getInstance {rtsLayer} {
+        error [jexception AbstractMethodError getInstance]
+    }
+}
+
+namespace eval ::RTSLayerFormFactoryInterface {
+}
+
 

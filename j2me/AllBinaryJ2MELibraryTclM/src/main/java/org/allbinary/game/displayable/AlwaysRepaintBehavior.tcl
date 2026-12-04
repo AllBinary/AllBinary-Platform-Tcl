@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RepaintBehavior}
 
+if {[info object isa class ::AlwaysRepaintBehavior]} {
+    oo::define ::AlwaysRepaintBehavior superclass ::RepaintBehavior
+} else {
 oo::class create ::AlwaysRepaintBehavior {
     superclass ::RepaintBehavior
+}
 }
 
 oo::define ::AlwaysRepaintBehavior {

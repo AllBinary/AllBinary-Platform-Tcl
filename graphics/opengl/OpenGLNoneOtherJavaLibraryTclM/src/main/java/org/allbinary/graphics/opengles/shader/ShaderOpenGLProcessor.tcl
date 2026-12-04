@@ -1,8 +1,13 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::OpenGLProcessor}
 
+if {[info object isa class ::ShaderOpenGLProcessor]} {
+    oo::define ::ShaderOpenGLProcessor superclass ::OpenGLProcessor
+} else {
 oo::class create ::ShaderOpenGLProcessor {
     superclass ::OpenGLProcessor
+}
 }
 
 oo::define ::ShaderOpenGLProcessor {

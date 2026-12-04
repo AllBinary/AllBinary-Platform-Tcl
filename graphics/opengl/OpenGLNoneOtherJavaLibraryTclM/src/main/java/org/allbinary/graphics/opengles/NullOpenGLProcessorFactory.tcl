@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
+if {[info object isa class ::NullOpenGLProcessorFactory]} {
+    oo::define ::NullOpenGLProcessorFactory superclass ::JObject
+} else {
 oo::class create ::NullOpenGLProcessorFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::NullOpenGLProcessorFactory {

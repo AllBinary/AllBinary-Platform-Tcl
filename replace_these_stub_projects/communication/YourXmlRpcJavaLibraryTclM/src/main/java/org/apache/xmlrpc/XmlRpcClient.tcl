@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.apache.xmlrpc
 
+if {[info object isa class ::XmlRpcClient]} {
+    oo::define ::XmlRpcClient superclass ::JObject
+} else {
 oo::class create ::XmlRpcClient {
     superclass ::JObject
+}
 }
 
 oo::define ::XmlRpcClient {

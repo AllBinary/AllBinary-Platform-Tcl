@@ -11,205 +11,207 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.emulator.device
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::TrueTypeFontUtilBase}
 
 #TTF
-package org::allbinary::emulator::device::TrueTypeFontUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use parent -norequire,'org::allbinary::emulator::device::TrueTypeFontUtilBase';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::emulator::device::TrueTypeFontUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{preResourceImageUtil} = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
-    $self->{widthFloatArray} = undef;
-    $self->{fontImage} = $org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE;
-    $self->{widthScale} = undef;
+if {[info object isa class ::TrueTypeFontUtil]} {
+    oo::define ::TrueTypeFontUtil superclass ::TrueTypeFontUtilBase
+} else {
+oo::class create ::TrueTypeFontUtil {
+    superclass ::TrueTypeFontUtilBase
+}
 }
 
+oo::define ::TrueTypeFontUtil {
+    method initFields_TrueTypeFontUtil {} {
+        my jset preResourceImageUtil {}
+        my jset widthFloatArray {}
+        my jset fontImage {}
+        my jset widthScale 0.0
+        my jset preResourceImageUtil [::PreResourceImageUtil::getInstance]
+        my jset widthFloatArray {}
+        my jset fontImage [::OpenGLESImage::staticGet_NULL_OPENGL_IMAGE]
+        
+        return
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::emulator::device::TrueTypeFontUtil::instance;
-}
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new(2);
-    _init_fields($self);
-        # super(...) made $self above
-        if ('org::allbinary::AvianUtil'->isAvian()) {
-            $self->{widthFloatArray} = [1504.0, 967.0, 527.0, 961.0, 957.0, 1087.0, 920.0, 954.0, 973.0, 961.0, 955.0, 1296.0, 1013.0, 1106.0, 1167.0, 815.0, 815.0, 1216.0, 1110.0, 170.0, 520.0, 1056.0, 815.0, 1448.0, 1142.0, 1345.0, 927.0, 1345.0, 1030.0, 920.0, 1096.0, 1119.0, 1219.0, 1841.0, 1166.0, 1147.0, 1005.0, 879.0, 965.0, 792.0, 964.0, 927.0, 753.0, 1034.0, 916.0, 196.0, 469.0, 877.0, 166.0, 1563.0, 916.0, 1007.0, 965.0, 964.0, 631.0, 777.0, 649.0, 917.0, 1026.0, 1548.0, 993.0, 1028.0, 795.0, 241.0, 798.0, 241.0, 905.0, 1477.0, 393.0, 961.0, 961.0, 961.0, 961.0, 555.0, 1029.0, 1010.0, 1378.0, 952.0, 952.0, 952.0, 952.0, 463.0, 463.0, 926.0, 961.0, 491.0, 930.0, 457.0, 457.0, 644.0, 643.0, 326.0, 186.0, 1219.0, 241.0, 1599.0, 961.0, 302.0, 711.0, 961.0, 961.0, 710.0, 141.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0, 1504.0];
+    constructor {} {
+        next 2
+        my initFields_TrueTypeFontUtil
+        if {[::AvianUtil::isAvian]} {
+            my jset widthFloatArray [jarrayfrom [list 1504.0 967.0 527.0 961.0 957.0 1087.0 920.0 954.0 973.0 961.0 955.0 1296.0 1013.0 1106.0 1167.0 815.0 815.0 1216.0 1110.0 170.0 520.0 1056.0 815.0 1448.0 1142.0 1345.0 927.0 1345.0 1030.0 920.0 1096.0 1119.0 1219.0 1841.0 1166.0 1147.0 1005.0 879.0 965.0 792.0 964.0 927.0 753.0 1034.0 916.0 196.0 469.0 877.0 166.0 1563.0 916.0 1007.0 965.0 964.0 631.0 777.0 649.0 917.0 1026.0 1548.0 993.0 1028.0 795.0 241.0 798.0 241.0 905.0 1477.0 393.0 961.0 961.0 961.0 961.0 555.0 1029.0 1010.0 1378.0 952.0 952.0 952.0 952.0 463.0 463.0 926.0 961.0 491.0 930.0 457.0 457.0 644.0 643.0 326.0 186.0 1219.0 241.0 1599.0 961.0 302.0 711.0 961.0 961.0 710.0 141.0 1504.0 1504.0 1504.0 1504.0 1504.0 1504.0 1504.0 1504.0]]
         } else {
-            $self->{widthFloatArray} = [1504.0, 967.0, 527.0, 961.0, 957.0, 1087.0, 920.0, 954.0, 973.0, 961.0, 955.0, 1296.0, 1013.0, 1106.0, 1167.0, 815.0, 815.0, 1216.0, 1110.0, 170.0, 520.0, 1056.0, 815.0, 1448.0, 1142.0, 1345.0, 927.0, 1345.0, 1030.0, 920.0, 1096.0, 1119.0, 1219.0, 1841.0, 1166.0, 1147.0, 1005.0, 879.0, 965.0, 792.0, 964.0, 927.0, 753.0, 1034.0, 916.0, 196.0, 469.0, 877.0, 166.0, 1563.0, 916.0, 1007.0, 965.0, 964.0, 631.0, 777.0, 649.0, 917.0, 1026.0, 1548.0, 993.0, 1028.0, 795.0, 241.0, 798.0, 241.0, 905.0, 1477.0, 393.0, 961.0, 555.0, 1029.0, 1010.0, 1378.0, 952.0, 463.0, 463.0, 926.0, 961.0, 491.0, 930.0, 457.0, 457.0, 644.0, 643.0, 326.0, 186.0, 1219.0, 241.0, 1599.0, 961.0, 302.0, 711.0, 961.0, 961.0, 710.0, 141.0, 1504.0, 1504.0];
+            my jset widthFloatArray [jarrayfrom [list 1504.0 967.0 527.0 961.0 957.0 1087.0 920.0 954.0 973.0 961.0 955.0 1296.0 1013.0 1106.0 1167.0 815.0 815.0 1216.0 1110.0 170.0 520.0 1056.0 815.0 1448.0 1142.0 1345.0 927.0 1345.0 1030.0 920.0 1096.0 1119.0 1219.0 1841.0 1166.0 1147.0 1005.0 879.0 965.0 792.0 964.0 927.0 753.0 1034.0 916.0 196.0 469.0 877.0 166.0 1563.0 916.0 1007.0 965.0 964.0 631.0 777.0 649.0 917.0 1026.0 1548.0 993.0 1028.0 795.0 241.0 798.0 241.0 905.0 1477.0 393.0 961.0 555.0 1029.0 1010.0 1378.0 952.0 463.0 463.0 926.0 961.0 491.0 930.0 457.0 457.0 644.0 643.0 326.0 186.0 1219.0 241.0 1599.0 961.0 302.0 711.0 961.0 961.0 710.0 141.0 1504.0 1504.0]]
         }
-        $self->{widthScale} = (($self->{scale} == 2) ? 1.2 : 1);
-    return $self;
-}
+        my jset widthScale [expr {([expr {[my jget scale] == 2}]) ? 1.2 : 1.0}]
+    }
+    
 
-
-sub getFontBitmapGL {
-    my ($self, $gl, $filename, $cellSize, $basicColor) = @_;
+    method getFontBitmapGL {gl filename cellSize basicColor} {
         try {
-            if ($self->{fontImage} == $org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE) {
-                my $canvasStrings = 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance();
-                my $openGLCapabilities = 'org::allbinary::graphics::opengles::OpenGLCapabilities'->getInstance();
-                if ($openGLCapabilities->isTextureSizeValid(1024) && $self->{scale} == 2) {
-                    my $FONT_ATLAS_1024 = "/font_1024.png";
-                    my $image = 'javax::microedition::lcdui::Image'->createImage('org::allbinary::data::resource::ResourceUtil'->getInstance()->getResourceAsStream($FONT_ATLAS_1024));
-                    $image->setName($canvasStrings->{FONT_ATLAS});
-                    $self->{fontImage} = $self->{preResourceImageUtil}->encapsulate($image);
-                } elsif ($openGLCapabilities->isTextureSizeValid(512)) {
-                    my $FONT_ATLAS_512 = "/font_512.png";
-                    my $image = 'javax::microedition::lcdui::Image'->createImage('org::allbinary::data::resource::ResourceUtil'->getInstance()->getResourceAsStream($FONT_ATLAS_512));
-                    $image->setName($canvasStrings->{FONT_ATLAS});
-                    $self->{fontImage} = $self->{preResourceImageUtil}->encapsulate($image);
+            if {[expr {[my jget fontImage] eq [::OpenGLESImage::staticGet_NULL_OPENGL_IMAGE]}]} {
+                set canvasStrings [::CanvasStrings::getInstance]
+                set openGLCapabilities [::OpenGLCapabilities::getInstance]
+                if {[expr {[$openGLCapabilities isTextureSizeValid 1024] && [expr {[my jget scale] == 2}]}]} {
+                    set FONT_ATLAS_1024 "/font_1024.png"
+                    set image [::Image::createImageFromInputStream [[::ResourceUtil::getInstance] getResourceAsStream $FONT_ATLAS_1024]]
+                    $image setName [$canvasStrings jget FONT_ATLAS]
+                    my jset fontImage [[my jget preResourceImageUtil] encapsulate $image]
+                } elseif {[$openGLCapabilities isTextureSizeValid 512]} {
+                    set FONT_ATLAS_512 "/font_512.png"
+                    set image [::Image::createImageFromInputStream [[::ResourceUtil::getInstance] getResourceAsStream $FONT_ATLAS_512]]
+                    $image setName [$canvasStrings jget FONT_ATLAS]
+                    my jset fontImage [[my jget preResourceImageUtil] encapsulate $image]
                 } else {
-                    my $FONT_ATLAS_512 = "/font_512.png";
-                    my $image = 'javax::microedition::lcdui::Image'->createImage('org::allbinary::data::resource::ResourceUtil'->getInstance()->getResourceAsStream($FONT_ATLAS_512));
-                    $image->setName($canvasStrings->{FONT_ATLAS});
-                    $self->{fontImage} = $self->{preResourceImageUtil}->encapsulate($image);
+                    set FONT_ATLAS_512 "/font_512.png"
+                    set image [::Image::createImageFromInputStream [[::ResourceUtil::getInstance] getResourceAsStream $FONT_ATLAS_512]]
+                    $image setName [$canvasStrings jget FONT_ATLAS]
+                    my jset fontImage [[my jget preResourceImageUtil] encapsulate $image]
                 }
-                return $self->{fontImage};
+                return [my jget fontImage]
             } else {
-                return $self->{fontImage};
+                return [my jget fontImage]
             }
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            'org::allbinary::logic::communication::log::PreLogUtil'->putOE($commonStrings->{EXCEPTION}, $self, $commonStrings->{EXCEPTION}, $e);
-            die ("RuntimeException");
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] [self] [$commonStrings jget EXCEPTION] $e
+            error [jexception RuntimeException {}]
         }
-}
+    }
+    
 
-
-sub saveFontAtlasAsFile {
-    my ($self) = @_;
-        my $image = $self->getFontBitmap(undef, $self->{cellSize}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{WHITE});
-        my $imageLoader = 'org::eclipse::swt::graphics::ImageLoader'->new();
-        my $imageData = ($image)->{image}->getImageData();
-        $imageData->{transparentPixel} = $imageData->getPixel(0, 0);
-        $imageLoader->{data} = [$imageData];
-        $imageLoader->save('org::allbinary::string::CommonSeps'->getInstance()->{PERIOD} + 'org::allbinary::graphics::displayable::CanvasStrings'->getInstance()->{FONT_ATLAS}, $org::eclipse::swt::SWT::IMAGE_PNG);
-}
-
-
-sub getFontBitmap {
-    my ($self, $filename, $cellSize, $basicColor) = @_;
-        my $cellsPerRow2 = $self->{CELLS_PER_ROW} * 2;
-        my $cellsPerRow3 = $self->{CELLS_PER_ROW} * 3;
-        my $cellsPerRow4 = $self->{CELLS_PER_ROW} * 4;
-        my $cellsPerRow5 = $self->{CELLS_PER_ROW} * 5;
-        my $cellsPerRow6 = $self->{CELLS_PER_ROW} * 6;
-        my $cellsPerRow7 = $self->{CELLS_PER_ROW} * 7;
-        my $image = 'javax::microedition::lcdui::Image'->createImage($self->{textureSize}, $self->{textureSize});
-        my $graphics = $image->getGraphics();
-        $graphics->setColor(int($basicColor));
-        my $biggestHeight = 0;
-        my $bounds = 'org::allbinary::graphics::Rectangle'->new('org::allbinary::graphics::PointFactory'->getInstance()->createXY(0, 0), $cellSize, $cellSize);
-        my $x = 0;
-        my $y = 0;
-        for (my $index = 0; $index < $self->{size}; $index++) {
-            $self->{characterArray}->[0] = $self->{pattern}->charAt($index);
-            $self->{_characterWidth}->[$index] = $bounds->getMaxX();
-            if ($bounds->getMaxY() - $bounds->getPoint()->getX() > $biggestHeight) {
-                $biggestHeight = $bounds->getMaxY() - $bounds->getPoint()->getX();
-            }
-            $x = ($index % $self->{CELLS_PER_ROW}) * $cellSize;
-            $x += (POSIX::floor(($cellSize) / (2 ** (1))));
-            $x -= (POSIX::floor(($self->{_characterWidth}->[$index]) / (2 ** (1))));
-            $y = -(POSIX::floor(($cellSize) / (2 ** (1))));
-            if ($index >= $self->{CELLS_PER_ROW}) {
-                $y += $cellSize;
-            }
-            if ($index >= $cellsPerRow2) {
-                $y += $cellSize;
-            }
-            if ($index >= $cellsPerRow3) {
-                $y += $cellSize;
-            }
-            if ($index >= $cellsPerRow4) {
-                $y += $cellSize;
-            }
-            if ($index >= $cellsPerRow5) {
-                $y += $cellSize;
-            }
-            if ($index >= $cellsPerRow6) {
-                $y += $cellSize;
-            }
-            if ($index >= $cellsPerRow7) {
-                $y += $cellSize;
-            }
-            $y += $cellSize;
-            $y -= (POSIX::floor(($cellSize) / (2 ** (2))));
-            $graphics->drawChar($self->{characterArray}->[0], $x, $y, 0);
+    method saveFontAtlasAsFile {} {
+        set image [my getFontBitmap {} [my jget cellSize] [[::BasicColorFactory::getInstance] jget WHITE]]
+        set imageLoader [::ImageLoader new]
+        set width [$image getWidth]
+        set height [$image getHeight]
+        set pixels [jarray [jint [expr {$width * $height}]] 0]
+        $image getRGB $pixels 0 $width 0 0 $width $height
+        set imageData [::ImageData new $width $height 32 [::PaletteData new 0xFF0000 0xFF00 0xFF]]
+        for {set index 0} {[expr {$index < [$pixels length]}]} {jpostincr index 1} {
+            $pixels set $index [expr {[$pixels get $index] & 0xFFFFFF}]
         }
-        return $image;
-}
+        for {set row 0} {[expr {$row < $height}]} {jpostincr row 1} {
+            $imageData setPixels 0 $row $width $pixels [jint [expr {$row * $width}]]
+        }
+        $imageData jset transparentPixel [$imageData getPixel 0 0]
+        $imageLoader jset data [jarrayfrom [list $imageData]]
+        $imageLoader save [expr {[[::CommonSeps::getInstance] jget PERIOD] + [[::CanvasStrings::getInstance] jget FONT_ATLAS]}] [::SWT::staticGet_IMAGE_PNG]
+    }
+    
 
+    method getFontBitmap {filename cellSize basicColor} {
+        set cellsPerRow2 [expr {[my jget CELLS_PER_ROW] * 2}]
+        set cellsPerRow3 [expr {[my jget CELLS_PER_ROW] * 3}]
+        set cellsPerRow4 [expr {[my jget CELLS_PER_ROW] * 4}]
+        set cellsPerRow5 [expr {[my jget CELLS_PER_ROW] * 5}]
+        set cellsPerRow6 [expr {[my jget CELLS_PER_ROW] * 6}]
+        set cellsPerRow7 [expr {[my jget CELLS_PER_ROW] * 7}]
+        set image [::Image::createImage [my jget textureSize] [my jget textureSize]]
+        set graphics [$image getGraphics]
+        $graphics setColor [$basicColor intValue]
+        set biggestHeight 0
+        set bounds [::Rectangle new [[::PointFactory::getInstance] createXY 0 0] $cellSize $cellSize]
+        set x 0
+        set y 0
+        for {set index 0} {[expr {$index < [my jget size]}]} {jpostincr index 1} {
+            [my jget characterArray] set 0 [[my jget pattern] charAt $index]
+            [my jget _characterWidth] set $index [$bounds getMaxX]
+            if {[expr {[expr {[$bounds getMaxY] - [[$bounds getPoint] getX]}] > $biggestHeight}]} {
+                set biggestHeight [expr {[$bounds getMaxY] - [[$bounds getPoint] getX]}]
+            }
+            set x [expr {([expr {$index % [my jget CELLS_PER_ROW]}]) * $cellSize}]
+            set x [jint [expr {$x + ([expr {$cellSize >> 1}])}]]
+            set x [jint [expr {$x - ([expr {[[my jget _characterWidth] get $index] >> 1}])}]]
+            set y [expr {-([expr {$cellSize >> 1}])}]
+            if {[expr {$index >= [my jget CELLS_PER_ROW]}]} {
+                set y [jint [expr {$y + $cellSize}]]
+            }
+            if {[expr {$index >= $cellsPerRow2}]} {
+                set y [jint [expr {$y + $cellSize}]]
+            }
+            if {[expr {$index >= $cellsPerRow3}]} {
+                set y [jint [expr {$y + $cellSize}]]
+            }
+            if {[expr {$index >= $cellsPerRow4}]} {
+                set y [jint [expr {$y + $cellSize}]]
+            }
+            if {[expr {$index >= $cellsPerRow5}]} {
+                set y [jint [expr {$y + $cellSize}]]
+            }
+            if {[expr {$index >= $cellsPerRow6}]} {
+                set y [jint [expr {$y + $cellSize}]]
+            }
+            if {[expr {$index >= $cellsPerRow7}]} {
+                set y [jint [expr {$y + $cellSize}]]
+            }
+            set y [jint [expr {$y + $cellSize}]]
+            set y [jint [expr {$y - ([expr {$cellSize >> 2}])}]]
+            $graphics drawChar [[my jget characterArray] get 0] $x $y 0
+        }
+        return $image
+    }
+    
 
-sub getFontWidths {
-    my ($self, $filename, $fontSize) = @_;
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        for (my $index = 0; $index < $self->{size}; $index++) {
-            $self->{characterArray}->[0] = $self->{pattern}->charAt($index);
-            if ($self->{characterArray}->[0] eq " ") {
-                $self->{_characterWidth}->[$index] = (int($fontSize / 4));
+    method getFontWidths {filename fontSize} {
+        set commonStrings [::CommonStrings::getInstance]
+        for {set index 0} {[expr {$index < [my jget size]}]} {jpostincr index 1} {
+            [my jget characterArray] set 0 [[my jget pattern] charAt $index]
+            if {[expr {[[my jget characterArray] get 0] == [scan " " %c]}]} {
+                [my jget _characterWidth] set $index ([jdiv $fontSize 4])
             } else {
-                my $shortPatternIndex = $self->{shortPattern}->indexOf($self->{characterArray}->[0]);
-                my $w = int(($self->{widthFloatArray}->[$shortPatternIndex] / 75.0)) + 19;
-                $self->{_characterWidth}->[$index] = $w;
-                if ($self->{characterArray}->[0] eq "." || $self->{characterArray}->[0] eq "1") {
-                    $self->{_characterWidth}->[$index] += 4;
+                set shortPatternIndex [[my jget shortPattern] indexOf [[my jget characterArray] get 0]]
+                set w [jint [expr {[jint [jd2i ([expr {[[my jget widthFloatArray] get $shortPatternIndex] / 75.0}])]] + 19}]]
+                [my jget _characterWidth] set $index $w
+                if {[expr {[expr {[[my jget characterArray] get 0] == [scan "." %c]}] || [expr {[[my jget characterArray] get 0] == [scan "1" %c]}]}]} {
+                    [my jget _characterWidth] set $index [expr {[[my jget _characterWidth] get $index] + 4}]
                 }
-                if ($self->{characterArray}->[0] ge "a" && $self->{characterArray}->[0] lt "k") {
-                    $self->{_characterWidth}->[$index] -= 2;
+                if {[expr {[expr {[[my jget characterArray] get 0] >= [scan "a" %c]}] && [expr {[[my jget characterArray] get 0] < [scan "k" %c]}]}]} {
+                    [my jget _characterWidth] set $index [expr {[[my jget _characterWidth] get $index] - 2}]
                 }
-                if ($self->{characterArray}->[0] ge "k" && $self->{characterArray}->[0] lt "v") {
-                    $self->{_characterWidth}->[$index] -= 4;
+                if {[expr {[expr {[[my jget characterArray] get 0] >= [scan "k" %c]}] && [expr {[[my jget characterArray] get 0] < [scan "v" %c]}]}]} {
+                    [my jget _characterWidth] set $index [expr {[[my jget _characterWidth] get $index] - 4}]
                 }
-                if ($self->{characterArray}->[0] ge "v" && $self->{characterArray}->[0] lt "z") {
-                    $self->{_characterWidth}->[$index] -= 8;
+                if {[expr {[expr {[[my jget characterArray] get 0] >= [scan "v" %c]}] && [expr {[[my jget characterArray] get 0] < [scan "z" %c]}]}]} {
+                    [my jget _characterWidth] set $index [expr {[[my jget _characterWidth] get $index] - 8}]
                 }
-                if ($self->{characterArray}->[0] eq "D") {
-                    $self->{_characterWidth}->[$index] -= 4;
+                if {[expr {[[my jget characterArray] get 0] == [scan "D" %c]}]} {
+                    [my jget _characterWidth] set $index [expr {[[my jget _characterWidth] get $index] - 4}]
                 }
-                if ($self->{characterArray}->[0] ge "A" && $self->{characterArray}->[0] le "Z") {
-                    $self->{_characterWidth}->[$index] -= 2;
+                if {[expr {[expr {[[my jget characterArray] get 0] >= [scan "A" %c]}] && [expr {[[my jget characterArray] get 0] <= [scan "Z" %c]}]}]} {
+                    [my jget _characterWidth] set $index [expr {[[my jget _characterWidth] get $index] - 2}]
                 }
             }
-            $self->{_characterWidth}->[$index] *= $self->{widthScale};
+            [my jget _characterWidth] set $index [jint ([expr {[[my jget _characterWidth] get $index] * [my jget widthScale]}])]
         }
-        return $self->{_characterWidth};
+        return [my jget _characterWidth]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Graphics ();
-use javax::microedition::lcdui::Image ();
-# use org::eclipse::swt::SWT ();
-# use org::eclipse::swt::graphics::ImageData ();
-# use org::eclipse::swt::graphics::ImageLoader ();
-use org::microemu::device::swt::SwtMutableImage ();
-use org::allbinary::AvianUtil ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::graphics::PointFactory ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::CanvasStrings ();
-use org::allbinary::graphics::opengles::OpenGLCapabilities ();
-use org::allbinary::image::PreResourceImageUtil ();
-use org::allbinary::image::opengles::OpenGLESImage ();
-use org::allbinary::logic::communication::log::PreLogUtil ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::emulator::device::TrueTypeFontUtilBase ();
+namespace eval ::TrueTypeFontUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::TrueTypeFontUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::TrueTypeFontUtil::staticGet_instance]
+    }
+}
 
-1;
 

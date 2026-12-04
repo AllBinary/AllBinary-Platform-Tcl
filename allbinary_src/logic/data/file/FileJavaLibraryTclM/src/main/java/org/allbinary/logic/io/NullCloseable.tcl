@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
+if {[info object isa class ::NullCloseable]} {
+    oo::define ::NullCloseable superclass ::JObject
+} else {
 oo::class create ::NullCloseable {
     superclass ::JObject
+}
 }
 
 oo::define ::NullCloseable {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion
 
+if {[info object isa class ::AnalogLocationInputProcessor]} {
+    oo::define ::AnalogLocationInputProcessor superclass ::JObject
+} else {
 oo::class create ::AnalogLocationInputProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::AnalogLocationInputProcessor {

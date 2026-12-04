@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary
 
+if {[info object isa class ::AndroidUtil]} {
+    oo::define ::AndroidUtil superclass ::JObject
+} else {
 oo::class create ::AndroidUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::AndroidUtil {

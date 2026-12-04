@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.init
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseGameInitialization}
 
+if {[info object isa class ::CommonGameInitialization]} {
+    oo::define ::CommonGameInitialization superclass ::BaseGameInitialization
+} else {
 oo::class create ::CommonGameInitialization {
     superclass ::BaseGameInitialization
+}
 }
 
 oo::define ::CommonGameInitialization {

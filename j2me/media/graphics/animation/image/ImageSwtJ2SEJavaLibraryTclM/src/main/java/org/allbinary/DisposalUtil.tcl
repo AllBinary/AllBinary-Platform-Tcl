@@ -11,63 +11,71 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary
 
-package org::allbinary::DisposalUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::DisposalUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
+if {[info object isa class ::DisposalUtil]} {
+    oo::define ::DisposalUtil superclass ::JObject
+} else {
+oo::class create ::DisposalUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::DisposalUtil {
+    method initFields_DisposalUtil {} {
+        my jset commonStrings {}
+        my jset commonStrings [::CommonStrings::getInstance]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_DisposalUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::DisposalUtil::instance;
-}
-
-
-sub disposeImage {
-    my ($self, $image) = @_;
-        if (!defined($image)) {
-            return;
+    method disposeImage {image} {
+        if {[expr {$image eq {}}]} {
+            return
         }
-        if ($image->isMutable()) {
-            my $mutableImage = $image;
-            $self->disposeResource($mutableImage->getImage());
+        if {[$image isMutable]} {
+            set mutableImage $image
+            my disposeResource [$mutableImage getImage]
         } else {
         }
-}
+    }
+    
 
-
-sub disposeResource {
-    my ($self, $resource) = @_;
-        if (!$resource->isDisposed()) {
-            print($self->{commonStrings}->{CLOSE}, "\n");
-            $resource->dispose();
+    method disposeResource {resource} {
+        if {[expr {![$resource isDisposed]}]} {
+            puts [jstr [[my jget commonStrings] jget CLOSE]]
+            $resource dispose
         }
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::string::CommonStrings ();
-# use org::eclipse::swt::graphics::Resource ();
-use org::microemu::device::swt::SwtMutableImage ();
-use java::lang::System ();
+namespace eval ::DisposalUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::DisposalUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::DisposalUtil::staticGet_instance]
+    }
+}
 
-1;
 

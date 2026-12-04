@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.linux
 
+if {[info object isa class ::LinuxHardware]} {
+    oo::define ::LinuxHardware superclass ::JObject
+} else {
 oo::class create ::LinuxHardware {
     superclass ::JObject
+}
 }
 
 oo::define ::LinuxHardware {

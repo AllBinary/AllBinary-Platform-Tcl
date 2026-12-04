@@ -14,8 +14,12 @@
 # package org.allbinary.graphics.threed
 
 #OpenGLNone
+if {[info object isa class ::SWTJOGLProcessor]} {
+    oo::define ::SWTJOGLProcessor superclass ::JObject
+} else {
 oo::class create ::SWTJOGLProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::SWTJOGLProcessor {

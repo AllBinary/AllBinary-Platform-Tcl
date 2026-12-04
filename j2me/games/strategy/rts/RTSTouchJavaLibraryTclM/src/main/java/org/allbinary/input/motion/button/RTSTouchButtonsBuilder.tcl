@@ -11,52 +11,46 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.input.motion.button
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseTouchInput}
 
-package org::allbinary::input::motion::button::RTSTouchButtonsBuilder;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::input::motion::button::BaseTouchInput';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::RTSTouchButtonsBuilder]} {
+    oo::define ::RTSTouchButtonsBuilder superclass ::BaseTouchInput
+} else {
+oo::class create ::RTSTouchButtonsBuilder {
+    superclass ::BaseTouchInput
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::RTSTouchButtonsBuilder {
+    method initFields_RTSTouchButtonsBuilder {} {
+        my jset logUtil {}
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_RTSTouchButtonsBuilder
+    }
+    
 
-sub getList {
-    my ($self) = @_;
+    method getList {} {
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{CONSTRUCTOR});
-            my $list = 'org::allbinary::util::BasicArrayListD'->new();
-            $list->addAllList('org::allbinary::input::motion::button::BasicTouchButtonsBuilder'->new()->getList());
-            $list->addAllList('org::allbinary::input::motion::button::BuildingScrollTouchButtonsBuilder'->new()->getList());
-            $list->addAllList('org::allbinary::input::motion::button::UpgradeDowngradeTouchButtonsBuilder'->new()->getList());
-            return $list;
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{CONSTRUCTOR}, $e);
-            return 'org::allbinary::util::BasicArrayListUtil'->getInstance()->getImmutableInstance();
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+            set list [::BasicArrayListD new]
+            $list addAllList [[::BasicTouchButtonsBuilder new] getList]
+            $list addAllList [[::BuildingScrollTouchButtonsBuilder new] getList]
+            $list addAllList [[::UpgradeDowngradeTouchButtonsBuilder new] getList]
+            return $list
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
+            return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListUtil ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::input::motion::button::BaseTouchInput ();
-use org::allbinary::input::motion::button::BasicTouchButtonsBuilder ();
-use org::allbinary::input::motion::button::BuildingScrollTouchButtonsBuilder ();
-use org::allbinary::input::motion::button::UpgradeDowngradeTouchButtonsBuilder ();
+namespace eval ::RTSTouchButtonsBuilder {
+}
 
-1;
 

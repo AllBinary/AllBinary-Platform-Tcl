@@ -12,9 +12,14 @@
 # 
 # Generated Code Do Not Modify
 # package org.allbinary.game.tick
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LayerManager}
 
+if {[info object isa class ::OptimizedTickableLayerManager]} {
+    oo::define ::OptimizedTickableLayerManager superclass ::LayerManager
+} else {
 oo::class create ::OptimizedTickableLayerManager {
     superclass ::LayerManager
+}
 }
 
 oo::define ::OptimizedTickableLayerManager {

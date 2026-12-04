@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
+if {[info object isa class ::ClientInformationFactory]} {
+    oo::define ::ClientInformationFactory superclass ::JObject
+} else {
 oo::class create ::ClientInformationFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ClientInformationFactory {

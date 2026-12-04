@@ -1,28 +1,31 @@
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::racetrack::AllBinaryTiledLayerFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-# throws Exception
-sub getInstance {
-    my ($self, $raceTrackInfo, $raceTrackData) = @_;
-    die "abstract method getInstance";
+if {[info object isa class ::AllBinaryTiledLayerFactoryInterface]} {
+    oo::define ::AllBinaryTiledLayerFactoryInterface superclass ::JObject
+} else {
+oo::class create ::AllBinaryTiledLayerFactoryInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AllBinaryTiledLayerFactoryInterface {
+    method initFields_AllBinaryTiledLayerFactoryInterface {} {
+        return
+    }
+    
 
-# throws Exception
-sub getMiniInstance {
-    my ($self, $raceTrackData) = @_;
-    die "abstract method getMiniInstance";
+    method getInstance {raceTrackInfo raceTrackData} {
+        error [jexception AbstractMethodError getInstance]
+    }
+    
+
+    method getMiniInstance {raceTrackData} {
+        error [jexception AbstractMethodError getMiniInstance]
+    }
 }
 
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
+namespace eval ::AllBinaryTiledLayerFactoryInterface {
+}
 
-1;
 

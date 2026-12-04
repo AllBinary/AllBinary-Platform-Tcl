@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GameMidlet}
 
+if {[info object isa class ::DemoGameMidlet]} {
+    oo::define ::DemoGameMidlet superclass ::GameMidlet
+} else {
 oo::class create ::DemoGameMidlet {
     superclass ::GameMidlet
+}
 }
 
 oo::define ::DemoGameMidlet {

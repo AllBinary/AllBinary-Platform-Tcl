@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.tracking
 
+if {[info object isa class ::TrackingEventListenerInterface]} {
+    oo::define ::TrackingEventListenerInterface superclass ::JObject
+} else {
 oo::class create ::TrackingEventListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::TrackingEventListenerInterface {

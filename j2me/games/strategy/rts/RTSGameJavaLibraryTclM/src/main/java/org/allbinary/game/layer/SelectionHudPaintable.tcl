@@ -11,180 +11,163 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::InitUpdatePaintable}
 
-package org::allbinary::game::layer::SelectionHudPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::paint::InitUpdatePaintable','org::allbinary::graphics::font::UpdateMyFontInterface';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{y} = 'org::allbinary::input::motion::button::CommonButtons'->getInstance()->{STANDARD_BUTTON_SIZE} + 17;
-    $self->{primitiveLongUtil} = undef;
-    $self->{updateMyFontProcessor} = 'org::allbinary::graphics::font::UpdateMyFontProcessor'->new($self);
-    $self->{myFontProcessor} = $self->{updateMyFontProcessor};
-    $self->{x} = 0;
-    $self->{textX} = 0;
-    $self->{imageX} = 0;
-    $self->{basicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{BLACK};
-    $self->{color} = 0;
-    $self->{width} = 0;
-    $self->{height} = 0;
-    $self->{name} = 'org::allbinary::logic::string::StringUtil'->getInstance()->{EMPTY_STRING};
-    $self->{animationInterface} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
-    $self->{backgroundColor} = int('org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{GREY});
+if {[info object isa class ::SelectionHudPaintable]} {
+    oo::define ::SelectionHudPaintable superclass ::InitUpdatePaintable
+} else {
+oo::class create ::SelectionHudPaintable {
+    superclass ::InitUpdatePaintable
+}
 }
 
+oo::define ::SelectionHudPaintable {
+    method initFields_SelectionHudPaintable {} {
+        my jset y 0
+        my jset primitiveLongUtil {}
+        my jset updateMyFontProcessor {}
+        my jset myFontProcessor {}
+        my jset x 0
+        my jset textX 0
+        my jset imageX 0
+        my jset basicColor {}
+        my jset color 0
+        my jset width 0
+        my jset height 0
+        my jset name {}
+        my jset animationInterface {}
+        my jset backgroundColor 0
+        my jset y [expr {[[::CommonButtons::getInstance] jget STANDARD_BUTTON_SIZE] + 17}]
+        
+        my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]
+        my jset myFontProcessor [my jget updateMyFontProcessor]
+        my jset x 0
+        my jset textX 0
+        my jset imageX 0
+        my jset basicColor [[::BasicColorFactory::getInstance] jget BLACK]
+        my jset color 0
+        my jset width 0
+        my jset height 0
+        my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]
+        my jset animationInterface [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
+        my jset backgroundColor [[[::BasicColorFactory::getInstance] jget GREY] intValue]
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->update();
-        $self->{primitiveLongUtil} = 'org::allbinary::logic::math::PrimitiveLongUtil'->createPowerOfTen(10000);
-    return $self;
+    constructor {} {
+        next
+        my initFields_SelectionHudPaintable
+        my update
+        my jset primitiveLongUtil [::PrimitiveLongUtil::createPowerOfTen 10000]
+    }
+    
+
+    method updateMeasurement {graphics} {
+        set commonButtons [::CommonButtons::getInstance]
+        set font [$graphics getFont]
+        my setHeight [expr {[$commonButtons jget STANDARD_BUTTON_SIZE] + [$font getHeight]}]
+        my jset myFontProcessor [::MyFontProcessor::getInstance]
+    }
+    
+
+    method update {} {
+        set commonButtons [::CommonButtons::getInstance]
+        set touchButtonLocationHelper [::TouchButtonLocationHelper new]
+        set displayInfoSingleton [::DisplayInfoSingleton::getInstance]
+        my jset x [expr {[$commonButtons jget STANDARD_BUTTON_SIZE] + [$touchButtonLocationHelper getColumnsRemainderHalf]}]
+        my jset textX [jint [expr {[my getX] + 4}]]
+        my jset width [expr {[$displayInfoSingleton getLastWidth] - [jint [expr {[my getX] * 2}]]}]
+        my jset imageX [expr {[expr {[my getWidth] + [$touchButtonLocationHelper getColumnsRemainderHalf]}] - 10}]
+        my jset myFontProcessor [my jget updateMyFontProcessor]
+    }
+    
+
+    method updateSelectionInfo {} {
+    }
+    
+
+    method updateInfo {} {
+    }
+    
+
+    method getPrimitiveLongUtil {} {
+        return [my jget primitiveLongUtil]
+    }
+    
+
+    method setAnimationInterface {animationInterface} {
+        my jset animationInterface $animationInterface
+    }
+    
+
+    method getAnimationInterface {} {
+        return [my jget animationInterface]
+    }
+    
+
+    method setName {name} {
+        my jset name $name
+    }
+    
+
+    method getName {} {
+        return [my jget name]
+    }
+    
+
+    method setBasicColorP {basicColor} {
+        my jset basicColor $basicColor
+        my setColor [$basicColor intValue]
+    }
+    
+
+    method getBasicColorP {} {
+        return [my jget basicColor]
+    }
+    
+
+    method setColor {color} {
+        my jset color $color
+    }
+    
+
+    method getColor {} {
+        return [my jget color]
+    }
+    
+
+    method getWidth {} {
+        return [my jget width]
+    }
+    
+
+    method setHeight {height} {
+        my jset height $height
+    }
+    
+
+    method getHeight {} {
+        return [my jget height]
+    }
+    
+
+    method getX {} {
+        return [my jget x]
+    }
+    
+
+    method paint {graphics} {
+        [my jget myFontProcessor] process $graphics
+        $graphics setColor [my jget backgroundColor]
+        $graphics drawRect [my getX] [my jget y] [my getWidth] [my getHeight]
+        $graphics setColor [my getColor]
+        $graphics drawString [my getName] [my jget textX] [my jget y] 0
+    }
 }
 
-
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        my $commonButtons = 'org::allbinary::input::motion::button::CommonButtons'->getInstance();
-        my $font = $graphics->getFont();
-        $self->setHeight($commonButtons->{STANDARD_BUTTON_SIZE} + $font->getHeight());
-        $self->{myFontProcessor} = 'org::allbinary::graphics::font::MyFontProcessor'->getInstance();
+namespace eval ::SelectionHudPaintable {
 }
 
-
-sub update {
-    my ($self) = @_;
-        my $commonButtons = 'org::allbinary::input::motion::button::CommonButtons'->getInstance();
-        my $touchButtonLocationHelper = 'org::allbinary::input::motion::button::TouchButtonLocationHelper'->new();
-        my $displayInfoSingleton = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        $self->{x} = $commonButtons->{STANDARD_BUTTON_SIZE} + $touchButtonLocationHelper->getColumnsRemainderHalf();
-        $self->{textX} = $self->getX() + 4;
-        $self->{width} = $displayInfoSingleton->getLastWidth() - $self->getX() * 2;
-        $self->{imageX} = $self->getWidth() + $touchButtonLocationHelper->getColumnsRemainderHalf() - 10;
-        $self->{myFontProcessor} = $self->{updateMyFontProcessor};
-}
-
-
-sub updateSelectionInfo {
-    my ($self) = @_;
-}
-
-
-sub updateInfo {
-    my ($self) = @_;
-}
-
-
-sub getPrimitiveLongUtil {
-    my ($self) = @_;
-        return $self->{primitiveLongUtil};
-}
-
-
-sub setAnimationInterface {
-    my ($self, $animationInterface) = @_;
-        $self->{animationInterface} = $animationInterface;
-}
-
-
-sub getAnimationInterface {
-    my ($self) = @_;
-        return $self->{animationInterface};
-}
-
-
-sub setName {
-    my ($self, $name) = @_;
-        $self->{name} = $name;
-}
-
-
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
-
-
-sub setBasicColorP {
-    my ($self, $basicColor) = @_;
-        $self->{basicColor} = $basicColor;
-        $self->setColor(int($basicColor));
-}
-
-
-sub getBasicColorP {
-    my ($self) = @_;
-        return $self->{basicColor};
-}
-
-
-sub setColor {
-    my ($self, $color) = @_;
-        $self->{color} = $color;
-}
-
-
-sub getColor {
-    my ($self) = @_;
-        return $self->{color};
-}
-
-
-sub getWidth {
-    my ($self) = @_;
-        return $self->{width};
-}
-
-
-sub setHeight {
-    my ($self, $height) = @_;
-        $self->{height} = $height;
-}
-
-
-sub getHeight {
-    my ($self) = @_;
-        return $self->{height};
-}
-
-
-sub getX {
-    my ($self) = @_;
-        return $self->{x};
-}
-
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->{myFontProcessor}->process($graphics);
-        $graphics->setColor($self->{backgroundColor});
-        $graphics->drawRect($self->getX(), $self->{y}, $self->getWidth(), $self->getHeight());
-        $graphics->setColor($self->getColor());
-        $graphics->drawString($self->getName(), $self->{textX}, $self->{y}, 0);
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::graphics::font::MyFontProcessor ();
-use org::allbinary::graphics::font::UpdateMyFontInterface ();
-use org::allbinary::graphics::font::UpdateMyFontProcessor ();
-use org::allbinary::graphics::paint::InitUpdatePaintable ();
-use org::allbinary::input::motion::button::CommonButtons ();
-use org::allbinary::input::motion::button::TouchButtonLocationHelper ();
-use org::allbinary::logic::math::PrimitiveLongUtil ();
-
-1;
 

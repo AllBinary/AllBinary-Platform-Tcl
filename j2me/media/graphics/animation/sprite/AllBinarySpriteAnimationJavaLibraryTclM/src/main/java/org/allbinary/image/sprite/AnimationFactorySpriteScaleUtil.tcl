@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image.sprite
 
+if {[info object isa class ::AnimationFactorySpriteScaleUtil]} {
+    oo::define ::AnimationFactorySpriteScaleUtil superclass ::JObject
+} else {
 oo::class create ::AnimationFactorySpriteScaleUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::AnimationFactorySpriteScaleUtil {

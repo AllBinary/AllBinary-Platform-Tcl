@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::GraphicsStrings]} {
+    oo::define ::GraphicsStrings superclass ::JObject
+} else {
 oo::class create ::GraphicsStrings {
     superclass ::JObject
+}
 }
 
 oo::define ::GraphicsStrings {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryEventObject}
 
+if {[info object isa class ::CompleteMotionGestureInputEvent]} {
+    oo::define ::CompleteMotionGestureInputEvent superclass ::AllBinaryEventObject
+} else {
 oo::class create ::CompleteMotionGestureInputEvent {
     superclass ::AllBinaryEventObject
+}
 }
 
 oo::define ::CompleteMotionGestureInputEvent {

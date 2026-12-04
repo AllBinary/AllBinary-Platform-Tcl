@@ -11,76 +11,69 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SelectionHudPaintable}
 
-package org::allbinary::game::layer::waypoint::WaypointInfoHudPaintable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::SelectionHudPaintable';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{keyvalueDrawString} = undef;
-    $self->{rtsLayerP} = $org::allbinary::game::layer::NullPathFindingLayer::NULL_PATH_FINDING_LAYER;
-    $self->{textLine2Y} = 0;
+if {[info object isa class ::WaypointInfoHudPaintable]} {
+    oo::define ::WaypointInfoHudPaintable superclass ::SelectionHudPaintable
+} else {
+oo::class create ::WaypointInfoHudPaintable {
+    superclass ::SelectionHudPaintable
+}
 }
 
+oo::define ::WaypointInfoHudPaintable {
+    method initFields_WaypointInfoHudPaintable {} {
+        my jset keyvalueDrawString {}
+        my jset rtsLayerP {}
+        my jset textLine2Y 0
+        
+        my jset rtsLayerP [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]
+        my jset textLine2Y 0
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{keyvalueDrawString} = 'org::allbinary::graphics::draw::KeyValueDrawString'->new("Owner: ", $self->{textX});
-    return $self;
+    constructor {} {
+        next
+        my initFields_WaypointInfoHudPaintable
+        my jset keyvalueDrawString [::KeyValueDrawString new "Owner: " [my jget textX]]
+    }
+    
+
+    method updateMeasurement {graphics} {
+        next $graphics
+        set font [$graphics getFont]
+        my jset textLine2Y ([expr {[my jget y] + [$font getHeight]}])
+    }
+    
+
+    method updateSelectionInfo {} {
+        set rtsLayer [my jget rtsLayerP]
+        my setName [$rtsLayer getName]
+        my setAnimationInterface [$rtsLayer getVerticleBuildAnimationInterface]
+        [my jget keyvalueDrawString] update [[$rtsLayer getParentLayer] getName]
+    }
+    
+
+    method setRtsLayer {rtsLayer} {
+        my jset rtsLayerP $rtsLayer
+    }
+    
+
+    method getRtsLayer {} {
+        return [my jget rtsLayerP]
+    }
+    
+
+    method paint {graphics} {
+        next $graphics
+        [my jget keyvalueDrawString] paint $graphics [my jget textLine2Y]
+        [my getAnimationInterface] paintXY $graphics [my jget imageX] [my jget y]
+    }
 }
 
-
-sub updateMeasurement {
-    my ($self, $graphics) = @_;
-        $self->SUPER::updateMeasurement($graphics);
-        my $font = $graphics->getFont();
-        $self->{textLine2Y} = ($self->{y} + $font->getHeight());
+namespace eval ::WaypointInfoHudPaintable {
 }
 
-
-sub updateSelectionInfo {
-    my ($self) = @_;
-        my $rtsLayer = $self->{rtsLayerP};
-        $self->setName($rtsLayer->getName());
-        $self->setAnimationInterface($rtsLayer->getVerticleBuildAnimationInterface());
-        $self->{keyvalueDrawString}->update($rtsLayer->getParentLayer()->getName());
-}
-
-
-sub setRtsLayer {
-    my ($self, $rtsLayer) = @_;
-        $self->{rtsLayerP} = $rtsLayer;
-}
-
-
-sub getRtsLayer {
-    my ($self) = @_;
-        return $self->{rtsLayerP};
-}
-
-
-sub paint {
-    my ($self, $graphics) = @_;
-        $self->SUPER::paint($graphics);
-        $self->{keyvalueDrawString}->paint($graphics, $self->{textLine2Y});
-        $self->getAnimationInterface()->paintXY($graphics, $self->{imageX}, $self->{y});
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::game::layer::NullPathFindingLayer ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::SelectionHudPaintable ();
-use org::allbinary::graphics::draw::KeyValueDrawString ();
-
-1;
 

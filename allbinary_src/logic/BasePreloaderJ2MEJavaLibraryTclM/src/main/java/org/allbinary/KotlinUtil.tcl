@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary
 
+if {[info object isa class ::KotlinUtil]} {
+    oo::define ::KotlinUtil superclass ::JObject
+} else {
 oo::class create ::KotlinUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::KotlinUtil {

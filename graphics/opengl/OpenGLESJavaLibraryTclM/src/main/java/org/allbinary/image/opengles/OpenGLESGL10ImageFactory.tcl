@@ -11,33 +11,34 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image.opengles
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::OpenGLImageFactory}
 
-package org::allbinary::image::opengles::OpenGLESGL10ImageFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::image::opengles::OpenGLImageFactory';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::OpenGLESGL10ImageFactory]} {
+    oo::define ::OpenGLESGL10ImageFactory superclass ::OpenGLImageFactory
+} else {
+oo::class create ::OpenGLESGL10ImageFactory {
+    superclass ::OpenGLImageFactory
+}
 }
 
+oo::define ::OpenGLESGL10ImageFactory {
+    method initFields_OpenGLESGL10ImageFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($self, $image, $bitmapFactory, $textureFactory) = @_;
-        return 'org::allbinary::image::opengles::OpenGLESGL10Image'->new($image, $bitmapFactory, $textureFactory);
+    constructor {} {
+        next
+        my initFields_OpenGLESGL10ImageFactory
+    }
+    
+
+    method getInstance {image bitmapFactory textureFactory} {
+        return [::OpenGLESGL10Image new $image $bitmapFactory $textureFactory]
+    }
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use org::allbinary::platform::graphics::PlatformBitmapBaseFactory ();
-use org::allbinary::platform::opengles::PlatformTextureBaseFactory ();
-use org::allbinary::image::opengles::OpenGLImageFactory ();
-use org::allbinary::image::opengles::OpenGLESGL10Image ();
+namespace eval ::OpenGLESGL10ImageFactory {
+}
 
-1;
 

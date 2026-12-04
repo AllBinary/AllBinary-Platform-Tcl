@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Form}
 
+if {[info object isa class ::CommandForm]} {
+    oo::define ::CommandForm superclass ::Form
+} else {
 oo::class create ::CommandForm {
     superclass ::Form
+}
 }
 
 oo::define ::CommandForm {

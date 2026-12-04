@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components
 
+if {[info object isa class ::Component]} {
+    oo::define ::Component superclass ::JObject
+} else {
 oo::class create ::Component {
     superclass ::JObject
+}
 }
 
 oo::define ::Component {

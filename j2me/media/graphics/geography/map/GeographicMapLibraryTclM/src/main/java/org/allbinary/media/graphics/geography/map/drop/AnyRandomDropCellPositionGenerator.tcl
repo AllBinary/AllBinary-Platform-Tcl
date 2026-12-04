@@ -11,68 +11,57 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.drop
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BaseDropCellPositionGenerator}
 
-package org::allbinary::media::graphics::geography::map::drop::AnyRandomDropCellPositionGenerator;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::drop::BaseDropCellPositionGenerator';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{geographicMapInterface} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+if {[info object isa class ::AnyRandomDropCellPositionGenerator]} {
+    oo::define ::AnyRandomDropCellPositionGenerator superclass ::BaseDropCellPositionGenerator
+} else {
+oo::class create ::AnyRandomDropCellPositionGenerator {
+    superclass ::BaseDropCellPositionGenerator
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+oo::define ::AnyRandomDropCellPositionGenerator {
+    method initFields_AnyRandomDropCellPositionGenerator {} {
+        my jset list {}
+        my jset geographicMapInterface {}
+        my jset list [::BasicArrayListD new]
+        my jset geographicMapInterface [[::NullUtil::getInstance] jget NULL_OBJECT]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_AnyRandomDropCellPositionGenerator
+    }
+    
 
-# throws Exception
-sub update {
-    my ($self, $allBinaryGameLayerManager, $geographicMapInterface) = @_;
-        $self->{geographicMapInterface} = $geographicMapInterface;
-        my $basicGeographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
-        my $randomFactory = 'org::allbinary::game::rand::MyRandomFactory'->getInstance();
-        my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-        my $total = $tiledLayer->getColumns() * $tiledLayer->getRows();
-        my $randomColumn = 0;
-        my $randomRow = 0;
-        my $geographicMapCellPosition = undef;
-        for (my $index = $total; --$index >= 0; ) {
-            $randomColumn = $randomFactory->getAbsoluteNextInt($tiledLayer->getColumns());
-            $randomRow = $randomFactory->getAbsoluteNextInt($tiledLayer->getRows());
-            $geographicMapCellPosition = $basicGeographicMapCellPositionFactory->getAt($randomColumn, $randomRow);
-            if ($self->isDropAllowedAt($geographicMapCellPosition)) {
-                $self->{list}->add($geographicMapCellPosition);
+    method update {allBinaryGameLayerManager geographicMapInterface} {
+        my jset geographicMapInterface $geographicMapInterface
+        set basicGeographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
+        set randomFactory [::MyRandomFactory::getInstance]
+        set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+        set total [expr {[$tiledLayer getColumns] * [$tiledLayer getRows]}]
+        set randomColumn 0
+        set randomRow 0
+        set geographicMapCellPosition {}
+        for {set index $total} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set randomColumn [$randomFactory getAbsoluteNextInt [$tiledLayer getColumns]]
+            set randomRow [$randomFactory getAbsoluteNextInt [$tiledLayer getRows]]
+            set geographicMapCellPosition [$basicGeographicMapCellPositionFactory getAt $randomColumn $randomRow]
+            if {[my isDropAllowedAt $geographicMapCellPosition]} {
+                [my jget list] add $geographicMapCellPosition
             }
         }
+    }
+    
+
+    method processTick {allBinaryLayerManager} {
+    }
 }
 
-
-# throws Exception
-sub processTick {
-    my ($self, $allBinaryLayerManager) = @_;
+namespace eval ::AnyRandomDropCellPositionGenerator {
 }
 
-use java::lang::Object ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::game::rand::MyRandomFactory ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::drop::BaseDropCellPositionGenerator ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
 
+if {[info object isa class ::UpDownVectorAIFactory]} {
+    oo::define ::UpDownVectorAIFactory superclass ::JObject
+} else {
 oo::class create ::UpDownVectorAIFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::UpDownVectorAIFactory {

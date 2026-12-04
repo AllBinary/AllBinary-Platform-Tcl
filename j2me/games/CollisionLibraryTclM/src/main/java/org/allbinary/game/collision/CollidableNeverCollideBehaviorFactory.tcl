@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CollidableBaseBehaviorFactory}
 
+if {[info object isa class ::CollidableNeverCollideBehaviorFactory]} {
+    oo::define ::CollidableNeverCollideBehaviorFactory superclass ::CollidableBaseBehaviorFactory
+} else {
 oo::class create ::CollidableNeverCollideBehaviorFactory {
     superclass ::CollidableBaseBehaviorFactory
+}
 }
 
 oo::define ::CollidableNeverCollideBehaviorFactory {

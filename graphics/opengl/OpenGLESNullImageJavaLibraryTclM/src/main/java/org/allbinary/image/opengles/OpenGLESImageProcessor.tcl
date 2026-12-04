@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
+if {[info object isa class ::OpenGLESImageProcessor]} {
+    oo::define ::OpenGLESImageProcessor superclass ::JObject
+} else {
 oo::class create ::OpenGLESImageProcessor {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLESImageProcessor {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
+if {[info object isa class ::ColorChangeEventHandler]} {
+    oo::define ::ColorChangeEventHandler superclass ::BasicEventHandler
+} else {
 oo::class create ::ColorChangeEventHandler {
     superclass ::BasicEventHandler
+}
 }
 
 oo::define ::ColorChangeEventHandler {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
+if {[info object isa class ::ThirdPartyInApplicationPurchaseInterface]} {
+    oo::define ::ThirdPartyInApplicationPurchaseInterface superclass ::JObject
+} else {
 oo::class create ::ThirdPartyInApplicationPurchaseInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ThirdPartyInApplicationPurchaseInterface {

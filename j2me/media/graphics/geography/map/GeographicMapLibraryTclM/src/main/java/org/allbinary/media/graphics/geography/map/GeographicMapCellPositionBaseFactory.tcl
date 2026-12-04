@@ -11,30 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-package org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GeographicMapCellPositionBaseFactory]} {
+    oo::define ::GeographicMapCellPositionBaseFactory superclass ::JObject
+} else {
+oo::class create ::GeographicMapCellPositionBaseFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeographicMapCellPositionBaseFactory {
+    method initFields_GeographicMapCellPositionBaseFactory {} {
+        return
+    }
 
-# throws Exception
-sub getInstance {
-    my ($self, $geographicMapInterface) = @_;
-        return 'org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory'->new($geographicMapInterface);
+    constructor {} {
+        next
+        my initFields_GeographicMapCellPositionBaseFactory
+    }
+    
+
+    method getInstance {geographicMapInterface} {
+        return [::BasicGeographicMapCellPositionFactory new $geographicMapInterface]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
+namespace eval ::GeographicMapCellPositionBaseFactory {
+}
 
-1;
 

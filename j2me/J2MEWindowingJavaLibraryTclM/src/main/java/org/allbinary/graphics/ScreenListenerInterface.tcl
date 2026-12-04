@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::ScreenListenerInterface]} {
+    oo::define ::ScreenListenerInterface superclass ::JObject
+} else {
 oo::class create ::ScreenListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::ScreenListenerInterface {

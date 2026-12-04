@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
+if {[info object isa class ::GameMidletEventHandler]} {
+    oo::define ::GameMidletEventHandler superclass ::BasicEventHandler
+} else {
 oo::class create ::GameMidletEventHandler {
     superclass ::BasicEventHandler
+}
 }
 
 oo::define ::GameMidletEventHandler {

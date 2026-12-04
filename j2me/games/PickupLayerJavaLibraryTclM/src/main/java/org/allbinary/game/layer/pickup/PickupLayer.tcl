@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.pickup
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::MultiPlayerGameLayer}
 
+if {[info object isa class ::PickupLayer]} {
+    oo::define ::PickupLayer superclass ::MultiPlayerGameLayer
+} else {
 oo::class create ::PickupLayer {
     superclass ::MultiPlayerGameLayer
+}
 }
 
 oo::define ::PickupLayer {

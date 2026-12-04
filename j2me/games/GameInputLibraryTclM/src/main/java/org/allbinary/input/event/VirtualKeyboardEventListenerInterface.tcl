@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.event
 
+if {[info object isa class ::VirtualKeyboardEventListenerInterface]} {
+    oo::define ::VirtualKeyboardEventListenerInterface superclass ::JObject
+} else {
 oo::class create ::VirtualKeyboardEventListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::VirtualKeyboardEventListenerInterface {

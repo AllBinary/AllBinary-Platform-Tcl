@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation
 
+if {[info object isa class ::VectorExplosionAnimationFactory]} {
+    oo::define ::VectorExplosionAnimationFactory superclass ::JObject
+} else {
 oo::class create ::VectorExplosionAnimationFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::VectorExplosionAnimationFactory {

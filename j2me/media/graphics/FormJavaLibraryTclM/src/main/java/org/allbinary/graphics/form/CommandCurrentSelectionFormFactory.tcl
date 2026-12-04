@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.form
 
+if {[info object isa class ::CommandCurrentSelectionFormFactory]} {
+    oo::define ::CommandCurrentSelectionFormFactory superclass ::JObject
+} else {
 oo::class create ::CommandCurrentSelectionFormFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::CommandCurrentSelectionFormFactory {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
+if {[info object isa class ::ImageModifierUtil]} {
+    oo::define ::ImageModifierUtil superclass ::JObject
+} else {
 oo::class create ::ImageModifierUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageModifierUtil {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary
 
+if {[info object isa class ::PostGameCommandFactory]} {
+    oo::define ::PostGameCommandFactory superclass ::JObject
+} else {
 oo::class create ::PostGameCommandFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::PostGameCommandFactory {

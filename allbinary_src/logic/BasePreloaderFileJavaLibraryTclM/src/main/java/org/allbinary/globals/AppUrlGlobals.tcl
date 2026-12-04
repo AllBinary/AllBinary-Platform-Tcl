@@ -12,10 +12,15 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.globals
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::UrlGlobalsInterface}
 
 #implements
+if {[info object isa class ::AppUrlGlobals]} {
+    oo::define ::AppUrlGlobals superclass ::UrlGlobalsInterface
+} else {
 oo::class create ::AppUrlGlobals {
     superclass ::UrlGlobalsInterface
+}
 }
 
 oo::define ::AppUrlGlobals {

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.ag.weapon.media.audio
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CompositeSound}
 
+if {[info object isa class ::ExplosionBasicSound]} {
+    oo::define ::ExplosionBasicSound superclass ::CompositeSound
+} else {
 oo::class create ::ExplosionBasicSound {
     superclass ::CompositeSound
+}
 }
 
 oo::define ::ExplosionBasicSound {

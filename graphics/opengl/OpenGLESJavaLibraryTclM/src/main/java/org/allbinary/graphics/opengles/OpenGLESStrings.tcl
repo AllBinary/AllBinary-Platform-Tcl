@@ -11,94 +11,83 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
-package org::allbinary::graphics::opengles::OpenGLESStrings;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::OpenGLESStrings]} {
+    oo::define ::OpenGLESStrings superclass ::JObject
+} else {
+oo::class create ::OpenGLESStrings {
+    superclass ::JObject
+}
 }
 
+oo::define ::OpenGLESStrings {
+    method initFields_OpenGLESStrings {} {
+        return
+    }
 
-# throws Exception
-sub set {
-    my ($self, $gl) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+        my initFields_OpenGLESStrings
+    }
+    
+
+    method set {gl} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method initFont {gl width height} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method update {gl width height} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method drawChar {gl graphics character x y anchor} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method drawChars {gl graphics data offset length x y anchor} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method drawString {gl graphics string x y anchor} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method drawSubstring {gl graphics string offset len x y anchor} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method charWidth {ch} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method charsWidth {ch offset length} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method stringWidth {string} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method stringWidth {string offset len} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-sub initFont {
-    my ($self, $gl, $width, $height) = @_;
-        die ("RuntimeException");
+namespace eval ::OpenGLESStrings {
 }
 
-
-# throws Exception
-sub update {
-    my ($self, $gl, $width, $height) = @_;
-        die ("RuntimeException");
-}
-
-
-sub drawChar {
-    my ($self, $gl, $graphics, $character, $x, $y, $anchor) = @_;
-        die ("RuntimeException");
-}
-
-
-sub drawChars {
-    my ($self, $gl, $graphics, $data, $offset, $length, $x, $y, $anchor) = @_;
-        die ("RuntimeException");
-}
-
-
-sub drawString {
-    my ($self, $gl, $graphics, $string, $x, $y, $anchor) = @_;
-        die ("RuntimeException");
-}
-
-
-sub drawSubstring {
-    my ($self, $gl, $graphics, $string, $offset, $len, $x, $y, $anchor) = @_;
-        die ("RuntimeException");
-}
-
-
-sub charWidth {
-    my ($self, $ch) = @_;
-        die ("RuntimeException");
-}
-
-
-sub charsWidth {
-    my ($self, $ch, $offset, $length) = @_;
-        die ("RuntimeException");
-}
-
-
-sub stringWidth {
-    my ($self, $string) = @_;
-        die ("RuntimeException");
-}
-
-
-# Java overloaded method: Perl keeps the last definition
-sub stringWidth {
-    my ($self, $string, $offset, $len) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Font ();
-use javax::microedition::lcdui::Graphics ();
-
-1;
 

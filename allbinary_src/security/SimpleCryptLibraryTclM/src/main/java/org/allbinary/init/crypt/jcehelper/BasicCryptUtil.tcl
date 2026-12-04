@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.init.crypt.jcehelper
 
+if {[info object isa class ::BasicCryptUtil]} {
+    oo::define ::BasicCryptUtil superclass ::JObject
+} else {
 oo::class create ::BasicCryptUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicCryptUtil {

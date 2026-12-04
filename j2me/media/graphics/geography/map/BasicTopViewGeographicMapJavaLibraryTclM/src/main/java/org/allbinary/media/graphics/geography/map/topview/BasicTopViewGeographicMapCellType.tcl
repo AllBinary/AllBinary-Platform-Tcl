@@ -11,99 +11,90 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.topview
 
-package org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{name} = undef;
-    $self->{cost} = undef;
-    $self->{types} = undef;
+if {[info object isa class ::BasicTopViewGeographicMapCellType]} {
+    oo::define ::BasicTopViewGeographicMapCellType superclass ::JObject
+} else {
+oo::class create ::BasicTopViewGeographicMapCellType {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicTopViewGeographicMapCellType {
+    method initFields_BasicTopViewGeographicMapCellType {} {
+        my jset logUtil {}
+        my jset name {}
+        my jset cost 0
+        my jset types {}
+        my jset logUtil [::LogUtil::getInstance]
+        
+        
+        
+        return
+    }
+    
+    
 
-sub createType {
-    my ($class, $name, $type, $cost) = @_;
-        my $types = 'org::allbinary::util::BasicArrayListS'->new(1);
-        $types->add($type);
-        return 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($name, $types, $cost);
-}
-
-
-sub new {
-    my ($class, $name, $types, $cost) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        my $size = $types->size();
-        my $typeArray = [(0) x ($size)];
-        my $typeAsInteger = undef;
-        my $type = 0;
-        for (my $index = 0; $index < $size; $index++) {
-            $typeAsInteger = ($types->get($index));
-            $type = int($typeAsInteger);
-            if (!defined('org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance()->getGeographicMapCellTypeArray()->[$type])) {
-                'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new($name, $type, $cost, 0);
+    constructor {name types cost} {
+        next
+        my initFields_BasicTopViewGeographicMapCellType
+        set size [$types size]
+        set typeArray [jarray $size 0]
+        set typeAsInteger {}
+        set type 0
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set typeAsInteger ([$types get $index])
+            set type [$typeAsInteger intValue]
+            if {[expr {[[[::GeographicMapCellTypeFactory::getInstance] getGeographicMapCellTypeArray] get $type] eq {}}]} {
+                ::RaceTrackGeographicMapCellType new $name $type $cost 0
             } else {
             }
-            $typeArray->[$index] = $type;
+            $typeArray set $index $type
         }
-        $self->{name} = $name;
-        $self->{cost} = $cost;
-        $self->{types} = $typeArray;
-    return $self;
-}
+        my jset name $name
+        my jset cost $cost
+        my jset types $typeArray
+    }
+    
 
+    method isType {type} {
+        return [my hasType [$type getType]]
+    }
+    
 
-sub isType {
-    my ($self, $type) = @_;
-        return $self->hasType($type->getType());
-}
-
-
-sub hasType {
-    my ($self, $type) = @_;
-        my $size = scalar(@{$self->{types}});
-        for (my $index = 0; $index < $size; $index++) {
-            if ($self->{types}->[$index] == $type) {
-                return 1;
+    method hasType {type} {
+        set size [[my jget types] length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            if {[expr {[[my jget types] get $index] == $type}]} {
+                return true
             }
         }
-        return 0;
-}
+        return false
+    }
+    
 
+    method getTypes {} {
+        return [my jget types]
+    }
+    
 
-sub getTypes {
-    my ($self) = @_;
-        return $self->{types};
-}
-
-
-sub toString {
-    my ($self) = @_;
-        my $stringMaker = 'org::allbinary::logic::string::StringMaker'->new();
-        my $size = scalar(@{$self->{types}});
-        for (my $index = 0; $index < $size; $index++) {
-            $stringMaker->appendint($self->{types}->[$index])->append('org::allbinary::string::CommonSeps'->getInstance()->{COMMA});
+    method toString {} {
+        set stringMaker [::StringMaker new]
+        set size [[my jget types] length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            [$stringMaker appendint [[my jget types] get $index]] append [[::CommonSeps::getInstance] jget COMMA]
         }
-        return $stringMaker->toString();
+        return [$stringMaker toString]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListS ();
+namespace eval ::BasicTopViewGeographicMapCellType {
+    proc createType {name type cost} {
+        set types [::BasicArrayListS new 1]
+        $types add $type
+        return [::BasicTopViewGeographicMapCellType new $name $types $cost]
+    }
+}
 
-1;
 

@@ -11,71 +11,63 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.pathfinding
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PathFindingNodeCostInfoFactoryBase}
 
-package org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{pathFindingNodeCostInfoAdjacencyList} = undef;
+if {[info object isa class ::PathFindingNodeCostInfoFactory]} {
+    oo::define ::PathFindingNodeCostInfoFactory superclass ::PathFindingNodeCostInfoFactoryBase
+} else {
+oo::class create ::PathFindingNodeCostInfoFactory {
+    superclass ::PathFindingNodeCostInfoFactoryBase
+}
 }
 
+oo::define ::PathFindingNodeCostInfoFactory {
+    method initFields_PathFindingNodeCostInfoFactory {} {
+        my jset pathFindingNodeCostInfoAdjacencyList {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $max) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{pathFindingNodeCostInfoAdjacencyList} = [map { [(undef) x ($max)] } 1 .. ($max)];
-    return $self;
-}
+    constructor {max} {
+        next
+        my initFields_PathFindingNodeCostInfoFactory
+        my jset pathFindingNodeCostInfoAdjacencyList [jarrayof $max {jarray $max {}}]
+    }
+    
 
+    method create {geographicMapInterface goingToGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd} {
+        my getInstance $goingToGeographicMapCellPosition $geographicMapCellPosition $costFromStart $costToEnd
+    }
+    
 
-# throws Exception
-sub create {
-    my ($self, $geographicMapInterface, $goingToGeographicMapCellPosition, $geographicMapCellPosition, $costFromStart, $costToEnd) = @_;
-        $self->getInstance($goingToGeographicMapCellPosition, $geographicMapCellPosition, $costFromStart, $costToEnd);
-}
-
-
-# throws Exception
-sub getInstance {
-    my ($self, $goingToGeographicMapCellPosition, $geographicMapCellPosition, $costFromStart, $costToEnd) = @_;
-        my $pathFindingNodeCostInfo = $self->getInstance($goingToGeographicMapCellPosition, $geographicMapCellPosition);
-        if (!defined($pathFindingNodeCostInfo)) {
-            $pathFindingNodeCostInfo = 'org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo'->new($costFromStart, $costToEnd);
-            $pathFindingNodeCostInfo->setCalculatedTotalCost();
-            $self->{pathFindingNodeCostInfoAdjacencyList}->[$geographicMapCellPosition->getId()]->[$goingToGeographicMapCellPosition->getId()] = $pathFindingNodeCostInfo;
+    method getInstance {goingToGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd} {
+        set pathFindingNodeCostInfo [my getInstance $goingToGeographicMapCellPosition $geographicMapCellPosition]
+        if {[expr {$pathFindingNodeCostInfo eq {}}]} {
+            set pathFindingNodeCostInfo [::PathFindingNodeCostInfo new $costFromStart $costToEnd]
+            $pathFindingNodeCostInfo setCalculatedTotalCost
+            [[my jget pathFindingNodeCostInfoAdjacencyList] get [$geographicMapCellPosition getId]] set [$goingToGeographicMapCellPosition getId] $pathFindingNodeCostInfo
         } else {
-            $pathFindingNodeCostInfo->setCostFromStart($costFromStart);
-            $pathFindingNodeCostInfo->setCostToEnd($costToEnd);
-            $pathFindingNodeCostInfo->setCalculatedTotalCost();
+            $pathFindingNodeCostInfo setCostFromStart $costFromStart
+            $pathFindingNodeCostInfo setCostToEnd $costToEnd
+            $pathFindingNodeCostInfo setCalculatedTotalCost
         }
-        return $pathFindingNodeCostInfo;
+        return $pathFindingNodeCostInfo
+    }
+    
+
+    method getInstance {goingToFromGeographicMapCellPosition geographicMapCellPosition} {
+        return [[[my jget pathFindingNodeCostInfoAdjacencyList] get [$geographicMapCellPosition getId]] get [$goingToFromGeographicMapCellPosition getId]]
+    }
+    
+
+    method getTotalCost {geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition} {
+        return [[my getInstance $comingFromGeographicMapCellPosition $geographicMapCellPosition] jget totalCostP]
+    }
 }
 
-
-# Java overloaded method: Perl keeps the last definition
-sub getInstance {
-    my ($self, $goingToFromGeographicMapCellPosition, $geographicMapCellPosition) = @_;
-        return $self->{pathFindingNodeCostInfoAdjacencyList}->[$geographicMapCellPosition->getId()]->[$goingToFromGeographicMapCellPosition->getId()];
+namespace eval ::PathFindingNodeCostInfoFactory {
 }
 
-
-sub getTotalCost {
-    my ($self, $geographicMapInterface, $comingFromGeographicMapCellPosition, $geographicMapCellPosition) = @_;
-        return $self->getInstance($comingFromGeographicMapCellPosition, $geographicMapCellPosition)->{totalCostP};
-}
-
-use java::lang::Object ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfoFactoryBase ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNodeCostInfo ();
-
-1;
 

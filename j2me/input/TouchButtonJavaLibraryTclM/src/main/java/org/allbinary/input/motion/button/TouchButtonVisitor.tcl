@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
 
+if {[info object isa class ::TouchButtonVisitor]} {
+    oo::define ::TouchButtonVisitor superclass ::JObject
+} else {
 oo::class create ::TouchButtonVisitor {
     superclass ::JObject
+}
 }
 
 oo::define ::TouchButtonVisitor {

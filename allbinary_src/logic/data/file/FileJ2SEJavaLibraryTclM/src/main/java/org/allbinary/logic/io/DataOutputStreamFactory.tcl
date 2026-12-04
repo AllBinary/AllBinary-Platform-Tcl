@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
+if {[info object isa class ::DataOutputStreamFactory]} {
+    oo::define ::DataOutputStreamFactory superclass ::JObject
+} else {
 oo::class create ::DataOutputStreamFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::DataOutputStreamFactory {

@@ -11,193 +11,182 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::RTSLayerUtil;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::RTSLayerUtil'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-    $self->{groupCommonFactory} = 'org::allbinary::game::identification::GroupCommonFactory'->getInstance();
-    $self->{MAX_RELOAD_TIME} = int(int(2147483647) / 100000);
+if {[info object isa class ::RTSLayerUtil]} {
+    oo::define ::RTSLayerUtil superclass ::JObject
+} else {
+oo::class create ::RTSLayerUtil {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+oo::define ::RTSLayerUtil {
+    method initFields_RTSLayerUtil {} {
+        my jset logUtil {}
+        my jset groupCommonFactory {}
+        my jset MAX_RELOAD_TIME 0
+        my jset logUtil [::LogUtil::getInstance]
+        my jset groupCommonFactory [::GroupCommonFactory::getInstance]
+        my jset MAX_RELOAD_TIME [jdiv [::Integer::staticGet_MAX_VALUE] 100000]
+        return
+    }
 
+    constructor {} {
+        next
+        my initFields_RTSLayerUtil
+    }
+    
+    
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::RTSLayerUtil::instance;
-}
-
-
-sub createWeaponProperties {
-    my ($self, $weaponProperties, $currentLevel, $lastLevel) = @_;
-        my $reloadTime = $weaponProperties->getReloadTime();
-        if ($lastLevel > $currentLevel) {
-            $reloadTime = $reloadTime + 50;
-        } elsif ($lastLevel < $currentLevel) {
-            $reloadTime = $reloadTime - 50;
+    method createWeaponProperties {weaponProperties currentLevel lastLevel} {
+        set reloadTime [$weaponProperties getReloadTime]
+        if {[expr {$lastLevel > $currentLevel}]} {
+            set reloadTime [jlong [expr {$reloadTime + 50}]]
+        } elseif {[expr {$lastLevel < $currentLevel}]} {
+            set reloadTime [jlong [expr {$reloadTime - 50}]]
         }
-        my $newWeaponProperties = 'org::allbinary::game::combat::weapon::WeaponProperties'->new($reloadTime, $weaponProperties->getTargetingTime(), $weaponProperties->getSpeed()->getUnscaled(), $weaponProperties->getDamage() / $lastLevel * $currentLevel, $weaponProperties->getDissipation());
-        return $newWeaponProperties;
-}
+        set newWeaponProperties [::WeaponProperties new $reloadTime [$weaponProperties getTargetingTime] [[$weaponProperties getSpeed] getUnscaled] [expr {[expr {[$weaponProperties getDamage] / $lastLevel}] * $currentLevel}] [$weaponProperties getDissipation]]
+        return $newWeaponProperties
+    }
+    
 
-
-sub downgrade {
-    my ($self, $rtsLayer) = @_;
-        $rtsLayer->setLevel($rtsLayer->getLevel() - 1);
-        my $partInterfaceArray = $rtsLayer->getPartInterfaceArray();
-        my $size = scalar(@{$partInterfaceArray});
-        my $partInterface = undef;
-        for (my $index = $size; --$index >= 0; ) {
-            $partInterface = $partInterfaceArray->[$index];
-            $partInterface->setWeaponProperties($self->createWeaponProperties($partInterface->getWeaponProperties(), $rtsLayer->getLevel(), $rtsLayer->getLevel() + 1));
+    method downgrade {rtsLayer} {
+        $rtsLayer setLevel [expr {[$rtsLayer getLevel] - 1}]
+        set partInterfaceArray [$rtsLayer getPartInterfaceArray]
+        set size [$partInterfaceArray length]
+        set partInterface {}
+        for {set index $size} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set partInterface [$partInterfaceArray get $index]
+            $partInterface setWeaponProperties [my createWeaponProperties [$partInterface getWeaponProperties] [$rtsLayer getLevel] [expr {[$rtsLayer getLevel] + 1}]]
         }
-        $rtsLayer->select();
-}
+        $rtsLayer select
+    }
+    
 
-
-sub upgrade {
-    my ($self, $rtsLayer) = @_;
-        $rtsLayer->setLevel($rtsLayer->getLevel() + 1);
-        my $partInterfaceArray = $rtsLayer->getPartInterfaceArray();
-        my $size = scalar(@{$partInterfaceArray});
-        my $partInterface = undef;
-        for (my $index = $size; --$index >= 0; ) {
-            $partInterface = $partInterfaceArray->[$index];
-            $partInterface->setWeaponProperties($self->createWeaponProperties($partInterface->getWeaponProperties(), $rtsLayer->getLevel(), $rtsLayer->getLevel() - 1));
+    method upgrade {rtsLayer} {
+        $rtsLayer setLevel [expr {[$rtsLayer getLevel] + 1}]
+        set partInterfaceArray [$rtsLayer getPartInterfaceArray]
+        set size [$partInterfaceArray length]
+        set partInterface {}
+        for {set index $size} {[expr {[jpreincr index -1] >= 0}]} {} {
+            set partInterface [$partInterfaceArray get $index]
+            $partInterface setWeaponProperties [my createWeaponProperties [$partInterface getWeaponProperties] [$rtsLayer getLevel] [expr {[$rtsLayer getLevel] - 1}]]
         }
-        $rtsLayer->select();
-}
+        $rtsLayer select
+    }
+    
 
+    method getCostExponential {cost} {
+        return ([jdiv ([jlong [expr {[jlong [expr {$cost * $cost}]] * $cost}]]) ([jlong [expr {$cost * 1000}]])])
+    }
+    
 
-sub getCostExponential {
-    my ($self, $cost) = @_;
-        return (int(($cost * $cost * $cost) / ($cost * 1000)));
-}
+    method getWeaponPropertiesCost {weaponProperties} {
+        set cost ([expr {[expr {[$weaponProperties getDamage] + [$weaponProperties getRange]}] + ([expr {([expr {[my jget MAX_RELOAD_TIME] / [$weaponProperties getReloadTime]}]) >> 1}])}])
+        set cost [my getCostExponential $cost]
+        return [jint $cost]
+    }
+    
 
-
-sub getWeaponPropertiesCost {
-    my ($self, $weaponProperties) = @_;
-        my $cost = ($weaponProperties->getDamage() + $weaponProperties->getRange() + (POSIX::floor((($self->{MAX_RELOAD_TIME} / $weaponProperties->getReloadTime())) / (2 ** (1)))));
-        $cost = $self->getCostExponential($cost);
-        return $cost;
-}
-
-
-sub getCost {
-    my ($self, $rtsLayer) = @_;
-        my $total = 0;
-        my $partInterfaceArray = $rtsLayer->getPartInterfaceArray();
-        my $size = scalar(@{$partInterfaceArray});
-        my $partInterface = undef;
-        my $weaponProperties = undef;
-        for (my $index = $size - 1; $index >= 0; $index--) {
-            $partInterface = $partInterfaceArray->[$index];
-            $weaponProperties = $partInterface->getWeaponProperties();
-            $total += $self->getWeaponPropertiesCost($weaponProperties);
+    method getCost {rtsLayer} {
+        set total 0
+        set partInterfaceArray [$rtsLayer getPartInterfaceArray]
+        set size [$partInterfaceArray length]
+        set partInterface {}
+        set weaponProperties {}
+        for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set partInterface [$partInterfaceArray get $index]
+            set weaponProperties [$partInterface getWeaponProperties]
+            set total [jint [expr {$total + [my getWeaponPropertiesCost $weaponProperties]}]]
         }
-        return $total;
-}
+        return $total
+    }
+    
 
-
-sub getDowngradeCost {
-    my ($self, $rtsLayer) = @_;
-        my $partInterfaceArray = $rtsLayer->getPartInterfaceArray();
-        my $size = scalar(@{$partInterfaceArray});
-        my $downgradeCost = 0;
-        my $partInterface = undef;
-        my $weaponProperties = undef;
-        my $downgradeWeaponCost = 0;
-        my $currentWeaponCost = 0;
-        for (my $index = $size - 1; $index >= 0; $index--) {
-            $partInterface = $partInterfaceArray->[$index];
-            $weaponProperties = $partInterface->getWeaponProperties();
-            $downgradeWeaponCost = $self->getWeaponPropertiesCost($self->createWeaponProperties($weaponProperties, $rtsLayer->getLevel() - 1, $rtsLayer->getLevel()));
-            $currentWeaponCost = $self->getWeaponPropertiesCost($weaponProperties);
-            $downgradeCost += ($currentWeaponCost - $downgradeWeaponCost);
+    method getDowngradeCost {rtsLayer} {
+        set partInterfaceArray [$rtsLayer getPartInterfaceArray]
+        set size [$partInterfaceArray length]
+        set downgradeCost 0
+        set partInterface {}
+        set weaponProperties {}
+        set downgradeWeaponCost 0
+        set currentWeaponCost 0
+        for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set partInterface [$partInterfaceArray get $index]
+            set weaponProperties [$partInterface getWeaponProperties]
+            set downgradeWeaponCost [my getWeaponPropertiesCost [my createWeaponProperties $weaponProperties [expr {[$rtsLayer getLevel] - 1}] [$rtsLayer getLevel]]]
+            set currentWeaponCost [my getWeaponPropertiesCost $weaponProperties]
+            set downgradeCost [jint [expr {$downgradeCost + ([jint [expr {$currentWeaponCost - $downgradeWeaponCost}]])}]]
         }
-        $downgradeCost = int($downgradeCost * 9 / 10);
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Total Cost: ")->appendint($downgradeCost)->toString(), $self, "getDowngradeCost");
-        return $downgradeCost;
-}
+        set downgradeCost [jdiv [jint [expr {$downgradeCost * 9}]] 10]
+        [my jget logUtil] putF [[[[::StringMaker new] append "Total Cost: "] appendint $downgradeCost] toString] [self] "getDowngradeCost"
+        return $downgradeCost
+    }
+    
 
-
-sub getUpgradeCost {
-    my ($self, $rtsLayer) = @_;
-        my $upgradeCost = 0;
-        my $partInterfaceArray = $rtsLayer->getPartInterfaceArray();
-        my $size = scalar(@{$partInterfaceArray});
-        my $partInterface = undef;
-        my $weaponProperties = undef;
-        my $upgradedWeaponCost = 0;
-        my $currentWeaponCost = 0;
-        for (my $index = $size - 1; $index >= 0; $index--) {
-            $partInterface = $partInterfaceArray->[$index];
-            $weaponProperties = $partInterface->getWeaponProperties();
-            $upgradedWeaponCost = $self->getWeaponPropertiesCost($self->createWeaponProperties($weaponProperties, $rtsLayer->getLevel() + 1, $rtsLayer->getLevel()));
-            $currentWeaponCost = $self->getWeaponPropertiesCost($weaponProperties);
-            $upgradeCost += ($upgradedWeaponCost - $currentWeaponCost);
+    method getUpgradeCost {rtsLayer} {
+        set upgradeCost 0
+        set partInterfaceArray [$rtsLayer getPartInterfaceArray]
+        set size [$partInterfaceArray length]
+        set partInterface {}
+        set weaponProperties {}
+        set upgradedWeaponCost 0
+        set currentWeaponCost 0
+        for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set partInterface [$partInterfaceArray get $index]
+            set weaponProperties [$partInterface getWeaponProperties]
+            set upgradedWeaponCost [my getWeaponPropertiesCost [my createWeaponProperties $weaponProperties [expr {[$rtsLayer getLevel] + 1}] [$rtsLayer getLevel]]]
+            set currentWeaponCost [my getWeaponPropertiesCost $weaponProperties]
+            set upgradeCost [jint [expr {$upgradeCost + ([jint [expr {$upgradedWeaponCost - $currentWeaponCost}]])}]]
         }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("Total Cost: ")->appendint($upgradeCost)->toString(), $self, "getUpgradeCost");
-        return $upgradeCost;
-}
+        [my jget logUtil] putF [[[[::StringMaker new] append "Total Cost: "] appendint $upgradeCost] toString] [self] "getUpgradeCost"
+        return $upgradeCost
+    }
+    
 
-
-# throws Exception
-sub destroyAndClear {
-    my ($self, $list) = @_;
-        my $rtsLayer = undef;
-        for (my $index = $list->size() - 1; $index >= 0; $index--) {
-            $rtsLayer = $list->get($index);
-            $rtsLayer->setDestroyed(1);
+    method destroyAndClear {list} {
+        set rtsLayer {}
+        for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set rtsLayer [$list get $index]
+            $rtsLayer setDestroyed true
         }
-        $list->clear();
+        $list clear
+    }
+    
+
+    method createFakeRTSLayerHashtable {baseRaceTrackGeographicMap} {
+        set hashtable [[::StdUtil::getInstance] createHashtable]
+        set layerManager [::FakeLayerManager new [::GameInfo::staticGet_NONE]]
+        $layerManager setGeographicMapInterface [jarrayfrom [list $baseRaceTrackGeographicMap]]
+        $hashtable put [::AllBinaryGameLayerManager::staticGet_ID] $layerManager
+        $hashtable put [[::DirectionFactory::getInstance] jget NAME] [[::DirectionFactory::getInstance] jget LEFT]
+        $hashtable put [[my jget groupCommonFactory] jget ID] [[::BasicGroupFactory::getInstance] jget NONE_ARRAY]
+        return $hashtable
+    }
 }
 
-
-sub createFakeRTSLayerHashtable {
-    my ($self, $baseRaceTrackGeographicMap) = @_;
-        my $hashtable = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-        my $layerManager = 'org::allbinary::game::layer::FakeLayerManager'->new($org::allbinary::game::GameInfo::NONE);
-        $layerManager->setGeographicMapInterface([$baseRaceTrackGeographicMap]);
-        $hashtable->put($org::allbinary::game::layer::AllBinaryGameLayerManager::ID, $layerManager);
-        $hashtable->put('org::allbinary::direction::DirectionFactory'->getInstance()->{NAME}, 'org::allbinary::direction::DirectionFactory'->getInstance()->{LEFT});
-        $hashtable->put($self->{groupCommonFactory}->{ID}, 'org::allbinary::game::identification::BasicGroupFactory'->getInstance()->{NONE_ARRAY});
-        return $hashtable;
+namespace eval ::RTSLayerUtil {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::RTSLayerUtil new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::RTSLayerUtil::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::identification::GroupCommonFactory ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::direction::DirectionFactory ();
-use org::allbinary::game::GameInfo ();
-use org::allbinary::game::combat::weapon::WeaponProperties ();
-use org::allbinary::game::identification::BasicGroupFactory ();
-use org::allbinary::game::part::PartInterface ();
-use org::allbinary::game::part::weapon::BasicWeaponPart ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::racetrack::BaseRaceTrackGeographicMap ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::game::layer::FakeLayerManager ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-
-1;
 

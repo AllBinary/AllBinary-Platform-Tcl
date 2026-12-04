@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thread
 
+if {[info object isa class ::SoundThreadPool]} {
+    oo::define ::SoundThreadPool superclass ::JObject
+} else {
 oo::class create ::SoundThreadPool {
     superclass ::JObject
+}
 }
 
 oo::define ::SoundThreadPool {

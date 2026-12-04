@@ -11,129 +11,123 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::BasePathFindingInfoFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::BasePathFindingInfoFactory]} {
+    oo::define ::BasePathFindingInfoFactory superclass ::JObject
+} else {
+oo::class create ::BasePathFindingInfoFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::BasePathFindingInfoFactory {
+    method initFields_BasePathFindingInfoFactory {} {
+        my jset logUtil {}
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_BasePathFindingInfoFactory
+    }
+    
+
+    method init {geographicMapInterface pathFindingInfo mapArray} {
+        
+        [$geographicMapInterface getGeographicMapCellPositionFactory] visit [::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor new [self] $geographicMapInterface $pathFindingInfo $mapArray]
+    }
+    
+
+    method addStartPathFindingNode {pathFindingInfo startGeographicMapCellPosition} {
+        $pathFindingInfo addStartPathFindingNode [::PathFindingNode new [[::NullUtil::getInstance] jget NULL_OBJECT] $startGeographicMapCellPosition]
+    }
+    
+
+    method addEndPathFindingNode {pathFindingInfo endGeographicMapCellPosition} {
+        $pathFindingInfo addEndPathFindingNode [::PathFindingNode new [[::NullUtil::getInstance] jget NULL_OBJECT] $endGeographicMapCellPosition]
+    }
+    
+
+    method getInstancePathFindingInfo {geographicMapInterface graphArray} {
+        error [jexception RuntimeException {}]
+    }
 }
 
+namespace eval ::BasePathFindingInfoFactory {
+}
 
-# throws Exception
-sub init {
-    my ($self, $geographicMapInterface, $pathFindingInfo, $mapArray) = @_;
-        {
-        package org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellPositionFactoryInitVisitor;
-        use strict;
-        use warnings;
-        use feature 'try';
-        no warnings 'experimental::try';
-        use parent -norequire,'java::lang::Object','org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInitVisitorInterface';
-        
+if {[info object isa class ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor]} {
+    oo::define ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor superclass ::JObject
+} else {
+oo::class create ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {
+    superclass ::JObject
+}
+}
 
-        sub _init_fields {
-            my ($self) = @_;
-            $self->{startLineId} = undef;
-            $self->{finishLineId} = undef;
-            $self->{pathFindingInfoFactory} = undef;
-        }
-        
+oo::define ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {
+    method initFields_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {} {
+        my jset startLineId 0
+        my jset finishLineId 0
+        my jset pathFindingInfoFactory {}
+        my jset geographicMapInterface {}
+        my jset pathFindingInfo {}
+        my jset mapArray {}
+                
+                
+                
+                
+                
+                
+        return
+    }
+            
 
-        sub new {
-            my ($class, $pathFindingInfoFactory) = @_;
-            my $self = bless({}, $class);
-            _init_fields($self);
-                $self->{pathFindingInfoFactory} = $pathFindingInfoFactory;
-                my $raceTrackGeographicMapCellTypeFactory = $self->{geographicMapInterface}->getGeographicMapCellTypeFactory();
-                $self->{startLineId} = $raceTrackGeographicMapCellTypeFactory->getStartType();
-                $self->{finishLineId} = $raceTrackGeographicMapCellTypeFactory->getEndType();
-            return $self;
-        }
-        
+            constructor {pathFindingInfoFactory geographicMapInterface pathFindingInfo mapArray} {
+        next
+        my initFields_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor
+                my jset pathFindingInfoFactory $pathFindingInfoFactory
+                my jset geographicMapInterface $geographicMapInterface
+                my jset pathFindingInfo $pathFindingInfo
+                my jset mapArray $mapArray
+                set raceTrackGeographicMapCellTypeFactory [$geographicMapInterface getGeographicMapCellTypeFactory]
+                my jset startLineId [$raceTrackGeographicMapCellTypeFactory getStartType]
+                my jset finishLineId [$raceTrackGeographicMapCellTypeFactory getEndType]
+            }
+            
 
-        # throws Exception
-        sub visit {
-            my ($self, $tiledLayer, $cellPosition) = @_;
-                my $row = $cellPosition->getRow();
-                my $column = $cellPosition->getColumn();
+            method visit {tiledLayer cellPosition} {
+                set row [$cellPosition getRow]
+                set column [$cellPosition getColumn]
                 try {
-                    my $cellTypeId = $self->{mapArray}->[$row]->[$column];
-                    my $geographicCellType = $self->{geographicMapInterface}->getCellTypeFromMapCellTypeInt($cellTypeId);
-                    if ($geographicCellType == $self->{startLineId}) {
-                        $self->{pathFindingInfoFactory}->addStartPathFindingNode($self->{pathFindingInfo}, $cellPosition);
+                    set cellTypeId [[[my jget mapArray] get $row] get $column]
+                    set geographicCellType [[my jget geographicMapInterface] getCellTypeFromMapCellTypeInt $cellTypeId]
+                    if {[expr {$geographicCellType == [my jget startLineId]}]} {
+                        [my jget pathFindingInfoFactory] addStartPathFindingNode [my jget pathFindingInfo] $cellPosition
                     }
-                    if ($geographicCellType == $self->{finishLineId}) {
-                        if ($geographicCellType == $self->{startLineId}) {
-                            $self->{pathFindingInfoFactory}->addEndPathFindingNode($self->{pathFindingInfo}, $self->{geographicMapInterface}->getGeographicMapCellPositionFactoryInterface()->getInstance($self->{geographicMapInterface}, $cellPosition->getColumn(), $cellPosition->getRow(), $tiledLayer->getColumns(), $tiledLayer->getRows(), $tiledLayer->getCellWidth(), $tiledLayer->getCellHeight()));
+                    if {[expr {$geographicCellType == [my jget finishLineId]}]} {
+                        if {[expr {$geographicCellType == [my jget startLineId]}]} {
+                            [my jget pathFindingInfoFactory] addEndPathFindingNode [my jget pathFindingInfo] [[[my jget geographicMapInterface] getGeographicMapCellPositionFactoryInterface] getInstance [my jget geographicMapInterface] [$cellPosition getColumn] [$cellPosition getRow] [$tiledLayer getColumns] [$tiledLayer getRows] [$tiledLayer getCellWidth] [$tiledLayer getCellHeight]]
                         } else {
-                            $self->{pathFindingInfoFactory}->addEndPathFindingNode($self->{pathFindingInfo}, $cellPosition);
+                            [my jget pathFindingInfoFactory] addEndPathFindingNode [my jget pathFindingInfo] $cellPosition
                         }
                     }
-                    my $raceTrackGeographicMapCellTypeFactory = $self->{geographicMapInterface}->getGeographicMapCellTypeFactory();
-                    my $geographicMapCellTypeFactory = 'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance();
-                    if ($raceTrackGeographicMapCellTypeFactory->isPath($geographicMapCellTypeFactory->get($geographicCellType))) {
-                        'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory'->getInstance()->track($cellPosition);
+                    set raceTrackGeographicMapCellTypeFactory [[my jget geographicMapInterface] getGeographicMapCellTypeFactory]
+                    set geographicMapCellTypeFactory [::GeographicMapCellTypeFactory::getInstance]
+                    if {[$raceTrackGeographicMapCellTypeFactory isPath [$geographicMapCellTypeFactory get $geographicCellType]]} {
+                        [::RaceTrackRoadsGeographicMapCellHistoryFactory::getInstance] track $cellPosition
                     } else {
                     }
-                } catch ($e) {
-                    my $commonSeps = 'org::allbinary::string::CommonSeps'->getInstance();
-                    $self->{pathFindingInfoFactory}->{logUtil}->put('org::allbinary::logic::string::StringMaker'->new()->append($commonSeps->{BRACKET_OPEN})->appendint($row)->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint($column)->append("] in [")->appendint(scalar(@{$self->{mapArray}}))->append($commonSeps->{BRACKET_CLOSE})->append($commonSeps->{BRACKET_OPEN})->appendint(scalar(@{$self->{mapArray}->[0]}))->append($commonSeps->{BRACKET_CLOSE})->toString(), $self, "visit", $e);
-                    die $e;
+                } on error {e} {
+                    set commonSeps [::CommonSeps::getInstance]
+                    [[my jget pathFindingInfoFactory] jget logUtil] put [[[[[[[[[[[[[::StringMaker new] append [$commonSeps jget BRACKET_OPEN]] appendint $row] append [$commonSeps jget BRACKET_CLOSE]] append [$commonSeps jget BRACKET_OPEN]] appendint $column] append "\] in \["] appendint [[my jget mapArray] length]] append [$commonSeps jget BRACKET_CLOSE]] append [$commonSeps jget BRACKET_OPEN]] appendint [[[my jget mapArray] get 0] length]] append [$commonSeps jget BRACKET_CLOSE]] toString] [self] "visit" $e
+                    error $e
                 }
-        }
-        }
-
-        $geographicMapInterface->getGeographicMapCellPositionFactory()->visit('org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellPositionFactoryInitVisitor'->new($self));
+            }
 }
 
-
-# throws Exception
-sub addStartPathFindingNode {
-    my ($self, $pathFindingInfo, $startGeographicMapCellPosition) = @_;
-        $pathFindingInfo->addStartPathFindingNode('org::allbinary::media::graphics::geography::pathfinding::PathFindingNode'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}, $startGeographicMapCellPosition));
+namespace eval ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {
 }
 
-
-# throws Exception
-sub addEndPathFindingNode {
-    my ($self, $pathFindingInfo, $endGeographicMapCellPosition) = @_;
-        $pathFindingInfo->addEndPathFindingNode('org::allbinary::media::graphics::geography::pathfinding::PathFindingNode'->new('org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}, $endGeographicMapCellPosition));
-}
-
-
-# throws Exception
-sub getInstancePathFindingInfo {
-    my ($self, $geographicMapInterface, $graphArray) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingInfo ();
-use org::allbinary::media::graphics::geography::pathfinding::PathFindingNode ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInitVisitorInterface ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackRoadsGeographicMapCellHistoryFactory ();
-
-1;
 

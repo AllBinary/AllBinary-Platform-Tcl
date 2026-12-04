@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.math
 
+if {[info object isa class ::FrameUtil]} {
+    oo::define ::FrameUtil superclass ::JObject
+} else {
 oo::class create ::FrameUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::FrameUtil {

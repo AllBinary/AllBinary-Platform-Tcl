@@ -11,72 +11,63 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-# Java interface
-package org::allbinary::game::layer::PathFindingLayerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::waypoint::WaypointLayerInterface','org::allbinary::game::input::GameKeyEventSourceInterface','org::allbinary::game::identification::GroupInterfaceCompositeInterface','org::allbinary::game::combat::destroy::DestroyableInterface';
-
-
-
-# throws Exception
-sub getEndGeographicMapCellPositionList {
-    my ($self) = @_;
-    die "abstract method getEndGeographicMapCellPositionList";
+if {[info object isa class ::PathFindingLayerInterface]} {
+    oo::define ::PathFindingLayerInterface superclass ::JObject
+} else {
+oo::class create ::PathFindingLayerInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::PathFindingLayerInterface {
+    method initFields_PathFindingLayerInterface {} {
+        return
+    }
+    
 
-sub shouldHandleStartSameAsEnd {
-    my ($self) = @_;
-    die "abstract method shouldHandleStartSameAsEnd";
+    method getEndGeographicMapCellPositionList {} {
+        error [jexception AbstractMethodError getEndGeographicMapCellPositionList]
+    }
+    
+
+    method shouldHandleStartSameAsEnd {} {
+        error [jexception AbstractMethodError shouldHandleStartSameAsEnd]
+    }
+    
+
+    method getGeographicMapCellPositionArea {} {
+        error [jexception AbstractMethodError getGeographicMapCellPositionArea]
+    }
+    
+
+    method getHudPaintable {} {
+        error [jexception AbstractMethodError getHudPaintable]
+    }
+    
+
+    method handleCost {ownerLayer} {
+        error [jexception AbstractMethodError handleCost]
+    }
+    
+
+    method getParentLayer {} {
+        error [jexception AbstractMethodError getParentLayer]
+    }
+    
+
+    method getRTSLayer2LogHelper {} {
+        error [jexception AbstractMethodError getRTSLayer2LogHelper]
+    }
+    
+
+    method setTarget {targetGameLayer} {
+        error [jexception AbstractMethodError setTarget]
+    }
 }
 
-
-sub getGeographicMapCellPositionArea {
-    my ($self) = @_;
-    die "abstract method getGeographicMapCellPositionArea";
+namespace eval ::PathFindingLayerInterface {
 }
 
-
-sub getHudPaintable {
-    my ($self) = @_;
-    die "abstract method getHudPaintable";
-}
-
-
-# throws Exception
-sub handleCost {
-    my ($self, $ownerLayer) = @_;
-    die "abstract method handleCost";
-}
-
-
-sub getParentLayer {
-    my ($self) = @_;
-    die "abstract method getParentLayer";
-}
-
-
-sub getRTSLayer2LogHelper {
-    my ($self) = @_;
-    die "abstract method getRTSLayer2LogHelper";
-}
-
-
-# throws Exception
-sub setTarget {
-    my ($self, $targetGameLayer) = @_;
-    die "abstract method setTarget";
-}
-
-use org::allbinary::game::combat::destroy::DestroyableInterface ();
-use org::allbinary::game::identification::GroupInterfaceCompositeInterface ();
-use org::allbinary::game::input::GameKeyEventSourceInterface ();
-use org::allbinary::game::layer::waypoint::WaypointLayerInterface ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

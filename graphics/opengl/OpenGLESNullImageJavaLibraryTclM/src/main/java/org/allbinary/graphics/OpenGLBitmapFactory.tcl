@@ -1,8 +1,13 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PlatformBitmapBaseFactory}
 
+if {[info object isa class ::OpenGLBitmapFactory]} {
+    oo::define ::OpenGLBitmapFactory superclass ::PlatformBitmapBaseFactory
+} else {
 oo::class create ::OpenGLBitmapFactory {
     superclass ::PlatformBitmapBaseFactory
+}
 }
 
 oo::define ::OpenGLBitmapFactory {

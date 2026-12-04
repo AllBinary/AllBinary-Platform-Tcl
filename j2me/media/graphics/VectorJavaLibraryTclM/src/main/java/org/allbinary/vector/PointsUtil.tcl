@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.vector
 
+if {[info object isa class ::PointsUtil]} {
+    oo::define ::PointsUtil superclass ::JObject
+} else {
 oo::class create ::PointsUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::PointsUtil {

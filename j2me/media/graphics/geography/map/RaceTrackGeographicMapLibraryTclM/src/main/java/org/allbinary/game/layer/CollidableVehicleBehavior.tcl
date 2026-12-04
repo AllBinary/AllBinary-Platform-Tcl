@@ -11,94 +11,85 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CollidableDestroyableDamageableBehavior}
 
-package org::allbinary::game::layer::CollidableVehicleBehavior;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use parent -norequire,'org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{totalImpactVelocity} = 0;
-    $self->{halfImpactVelocityX} = 0;
-    $self->{halfImpactVelocityY} = 0;
+if {[info object isa class ::CollidableVehicleBehavior]} {
+    oo::define ::CollidableVehicleBehavior superclass ::CollidableDestroyableDamageableBehavior
+} else {
+oo::class create ::CollidableVehicleBehavior {
+    superclass ::CollidableDestroyableDamageableBehavior
+}
 }
 
+oo::define ::CollidableVehicleBehavior {
+    method initFields_CollidableVehicleBehavior {} {
+        my jset totalImpactVelocity 0
+        my jset halfImpactVelocityX 0
+        my jset halfImpactVelocityY 0
+        my jset totalImpactVelocity 0
+        my jset halfImpactVelocityX 0
+        my jset halfImpactVelocityY 0
+        return
+    }
+    
 
-sub new {
-    my ($class, $collidable) = @_;
-    my $self = $class->SUPER::new($collidable);
-    _init_fields($self);
-        # super(...) made $self above
-    return $self;
-}
+    constructor {collidable} {
+        next $collidable
+        my initFields_CollidableVehicleBehavior
+    }
+    
 
-
-# throws Exception
-sub collide {
-    my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
-        my $collisionTypeFactory = 'org::allbinary::game::collision::CollisionTypeFactory'->getInstance();
-        my $collisionType = $collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith($ownerLayer);
-        if ($collisionType == $collisionTypeFactory->{PICKUP}) {
-            my $collidableDestroyableDamageableLayer = ($ownerLayer);
-            $collidableDestroyableDamageableLayer->getPickupBehavior()->doPickupLayer($collidableInterfaceCompositeInterface);
-        } elsif ($collisionType == $collisionTypeFactory->{COLLISION}) {
-            $self->SUPER::collide($ownerLayer, $collidableInterfaceCompositeInterface);
+    method collide {ownerLayer collidableInterfaceCompositeInterface} {
+        set collisionTypeFactory [::CollisionTypeFactory::getInstance]
+        set collisionType [[$collidableInterfaceCompositeInterface getCollidableInferface] getCollisionTypeWith $ownerLayer]
+        if {[expr {$collisionType eq [$collisionTypeFactory jget PICKUP]}]} {
+            set collidableDestroyableDamageableLayer ($ownerLayer)
+            [$collidableDestroyableDamageableLayer getPickupBehavior] doPickupLayer $collidableInterfaceCompositeInterface
+        } elseif {[expr {$collisionType eq [$collisionTypeFactory jget COLLISION]}]} {
+            next $ownerLayer $collidableInterfaceCompositeInterface
         } else {
-            $self->collideVehicle($ownerLayer, $collidableInterfaceCompositeInterface);
+            my collideVehicle $ownerLayer $collidableInterfaceCompositeInterface
         }
-}
+    }
+    
 
+    method collideInterface {ownerLayer collidableInterfaceCompositeInterface} {
+        ::ForcedLogUtil::log "Don't Use Interface Version It Is Slower" [self]
+    }
+    
 
-sub collideInterface {
-    my ($self, $ownerLayer, $collidableInterfaceCompositeInterface) = @_;
-        'org::allbinary::logic::communication::log::ForcedLogUtil'->log("Don't Use Interface Version It Is Slower", $self);
-}
-
-
-sub collideVehicle {
-    my ($self, $ownerLayer, $vehiclePropertiesCompositeInterface) = @_;
-        my $ownerVehicleLayerInterface = ($ownerLayer);
-        my $ownerVehicleProperties = $ownerVehicleLayerInterface->getVehicleProperties();
-        my $vehicleProperties = $vehiclePropertiesCompositeInterface->getVehicleProperties();
-        my $impactVelocityX = $ownerVehicleProperties->getVelocityProperties()->getVelocityXBasicDecimalP()->getUnscaled() - $vehicleProperties->getVelocityProperties()->getVelocityXBasicDecimalP()->getUnscaled();
-        my $impactVelocityY = $ownerVehicleProperties->getVelocityProperties()->getVelocityYBasicDecimalP()->getUnscaled() - $vehicleProperties->getVelocityProperties()->getVelocityYBasicDecimalP()->getUnscaled();
-        if ($impactVelocityX != 0) {
-            $self->{halfImpactVelocityX} = (POSIX::floor(($impactVelocityX) / (2 ** (1))));
-            $ownerVehicleProperties->getVelocityProperties()->getVelocityXBasicDecimalP()->addlong($self->{halfImpactVelocityX});
-            $vehicleProperties->getVelocityProperties()->getVelocityXBasicDecimalP()->addlong($self->{halfImpactVelocityX});
+    method collideVehicle {ownerLayer vehiclePropertiesCompositeInterface} {
+        set ownerVehicleLayerInterface ($ownerLayer)
+        set ownerVehicleProperties [$ownerVehicleLayerInterface getVehicleProperties]
+        set vehicleProperties [$vehiclePropertiesCompositeInterface getVehicleProperties]
+        set impactVelocityX [expr {[[[$ownerVehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] getUnscaled] - [[[$vehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] getUnscaled]}]
+        set impactVelocityY [expr {[[[$ownerVehicleProperties getVelocityProperties] getVelocityYBasicDecimalP] getUnscaled] - [[[$vehicleProperties getVelocityProperties] getVelocityYBasicDecimalP] getUnscaled]}]
+        if {[expr {$impactVelocityX != 0}]} {
+            my jset halfImpactVelocityX ([expr {$impactVelocityX >> 1}])
+            [[$ownerVehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong [my jget halfImpactVelocityX]
+            [[$vehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong [my jget halfImpactVelocityX]
         } else {
         }
-        if ($impactVelocityY != 0) {
-            $self->{halfImpactVelocityY} = (POSIX::floor(($impactVelocityY) / (2 ** (1))));
-            $ownerVehicleProperties->getVelocityProperties()->getVelocityYBasicDecimalP()->addlong($self->{halfImpactVelocityY});
-            $vehicleProperties->getVelocityProperties()->getVelocityXBasicDecimalP()->addlong($self->{halfImpactVelocityY});
+        if {[expr {$impactVelocityY != 0}]} {
+            my jset halfImpactVelocityY ([expr {$impactVelocityY >> 1}])
+            [[$ownerVehicleProperties getVelocityProperties] getVelocityYBasicDecimalP] addlong [my jget halfImpactVelocityY]
+            [[$vehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong [my jget halfImpactVelocityY]
         } else {
         }
-        $self->collideFriction($ownerVehicleLayerInterface);
-        $self->collideFriction($vehiclePropertiesCompositeInterface);
-        $self->{totalImpactVelocity} = $impactVelocityX + $impactVelocityY;
+        my collideFriction $ownerVehicleLayerInterface
+        my collideFriction $vehiclePropertiesCompositeInterface
+        my jset totalImpactVelocity [jlong [expr {$impactVelocityX + $impactVelocityY}]]
+    }
+    
+
+    method collideFriction {vehiclePropertiesCompositeInterface} {
+        set vehicleFrictionProperties [[$vehiclePropertiesCompositeInterface getVehicleProperties] getVehicleFrictionProperties]
+        [[$vehiclePropertiesCompositeInterface getVehicleProperties] getVehicleFrictionProperties] friction [[$vehiclePropertiesCompositeInterface getVehicleProperties] getVelocityProperties] [$vehicleFrictionProperties getCrashFrictionNominator]
+    }
 }
 
-
-sub collideFriction {
-    my ($self, $vehiclePropertiesCompositeInterface) = @_;
-        my $vehicleFrictionProperties = $vehiclePropertiesCompositeInterface->getVehicleProperties()->getVehicleFrictionProperties();
-        $vehiclePropertiesCompositeInterface->getVehicleProperties()->getVehicleFrictionProperties()->friction($vehiclePropertiesCompositeInterface->getVehicleProperties()->getVelocityProperties(), $vehicleFrictionProperties->getCrashFrictionNominator());
+namespace eval ::CollidableVehicleBehavior {
 }
 
-use java::lang::Object ();
-use org::allbinary::game::layer::pickup::PickedUpLayerInterface ();
-use org::allbinary::logic::communication::log::ForcedLogUtil ();
-use org::allbinary::game::collision::CollidableInterfaceCompositeInterface ();
-use org::allbinary::game::collision::CollisionType ();
-use org::allbinary::game::collision::CollisionTypeFactory ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableBehavior ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-
-1;
 

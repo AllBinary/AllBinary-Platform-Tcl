@@ -12,10 +12,15 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicPersitance}
 
 #GameInputPersistanceLibrary
+if {[info object isa class ::InputPersistance]} {
+    oo::define ::InputPersistance superclass ::BasicPersitance
+} else {
 oo::class create ::InputPersistance {
     superclass ::BasicPersitance
+}
 }
 
 oo::define ::InputPersistance {

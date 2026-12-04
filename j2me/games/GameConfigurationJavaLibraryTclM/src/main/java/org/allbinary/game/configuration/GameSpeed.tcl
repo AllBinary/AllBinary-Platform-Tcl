@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration
 
+if {[info object isa class ::GameSpeed]} {
+    oo::define ::GameSpeed superclass ::JObject
+} else {
 oo::class create ::GameSpeed {
     superclass ::JObject
+}
 }
 
 oo::define ::GameSpeed {

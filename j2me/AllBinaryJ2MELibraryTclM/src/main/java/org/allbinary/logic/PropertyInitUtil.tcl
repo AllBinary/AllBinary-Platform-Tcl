@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic
 
+if {[info object isa class ::PropertyInitUtil]} {
+    oo::define ::PropertyInitUtil superclass ::JObject
+} else {
 oo::class create ::PropertyInitUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::PropertyInitUtil {

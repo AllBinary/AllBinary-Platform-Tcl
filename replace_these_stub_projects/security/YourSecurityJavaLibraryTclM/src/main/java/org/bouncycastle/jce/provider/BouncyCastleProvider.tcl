@@ -1,8 +1,13 @@
 # Generated Code Do Not Modify
 # package org.bouncycastle.jce.provider
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Provider}
 
+if {[info object isa class ::BouncyCastleProvider]} {
+    oo::define ::BouncyCastleProvider superclass ::Provider
+} else {
 oo::class create ::BouncyCastleProvider {
     superclass ::Provider
+}
 }
 
 oo::define ::BouncyCastleProvider {

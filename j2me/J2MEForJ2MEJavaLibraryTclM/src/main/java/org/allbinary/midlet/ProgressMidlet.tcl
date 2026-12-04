@@ -12,10 +12,15 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.midlet
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AllBinaryMidlet}
 
 #J2MEForJ2ME
+if {[info object isa class ::ProgressMidlet]} {
+    oo::define ::ProgressMidlet superclass ::AllBinaryMidlet
+} else {
 oo::class create ::ProgressMidlet {
     superclass ::AllBinaryMidlet
+}
 }
 
 oo::define ::ProgressMidlet {

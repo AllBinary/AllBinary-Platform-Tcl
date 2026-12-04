@@ -11,35 +11,33 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::BasicGeographicMapFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::BasicGeographicMapFactory]} {
+    oo::define ::BasicGeographicMapFactory superclass ::JObject
+} else {
+oo::class create ::BasicGeographicMapFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::BasicGeographicMapFactory {
+    method initFields_BasicGeographicMapFactory {} {
+        return
+    }
 
-# throws Exception
-sub getInstance {
-    my ($self, $raceTrackInfo, $raceTrackData, $tiledLayerFactoryInterface, $geographicMapCellPositionFactoryInterface, $geographicMapCellTypeFactory) = @_;
-        return 'org::allbinary::media::graphics::geography::map::BasicGeographicMap'->new('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(int($raceTrackInfo->getId()) + 100 + 1), $raceTrackInfo->getName(), $raceTrackData->getCellTypeIdToGeographicMapCellTypeArray(), $tiledLayerFactoryInterface->getMiniInstance($raceTrackData), 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{CLEAR_COLOR}, 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{CLEAR_COLOR}, $geographicMapCellPositionFactoryInterface, 'org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory'->new(), $geographicMapCellTypeFactory);
+    constructor {} {
+        next
+        my initFields_BasicGeographicMapFactory
+    }
+    
+
+    method getInstance {raceTrackInfo raceTrackData tiledLayerFactoryInterface geographicMapCellPositionFactoryInterface geographicMapCellTypeFactory} {
+        return [::BasicGeographicMap new [[::SmallIntegerSingletonFactory::getInstance] getAt [expr {[expr {[[$raceTrackInfo getId] intValue] + 100}] + 1}]] [$raceTrackInfo getName] [$raceTrackData getCellTypeIdToGeographicMapCellTypeArray] [$tiledLayerFactoryInterface getMiniInstance $raceTrackData] [[::BasicColorFactory::getInstance] jget CLEAR_COLOR] [[::BasicColorFactory::getInstance] jget CLEAR_COLOR] $geographicMapCellPositionFactoryInterface [::GeographicMapCellPositionBaseFactory new] $geographicMapCellTypeFactory]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionBaseFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPositionFactoryInterface ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
+namespace eval ::BasicGeographicMapFactory {
+}
 
-1;
 

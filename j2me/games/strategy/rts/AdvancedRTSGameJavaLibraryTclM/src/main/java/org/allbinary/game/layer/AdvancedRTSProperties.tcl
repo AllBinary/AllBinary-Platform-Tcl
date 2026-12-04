@@ -11,57 +11,49 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::AdvancedRTSProperties;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{shakeListener} = undef;
-    $self->{vibration} = undef;
-    $self->{duration} = undef;
-    $self->{waypointBehaviorBase} = undef;
+if {[info object isa class ::AdvancedRTSProperties]} {
+    oo::define ::AdvancedRTSProperties superclass ::JObject
+} else {
+oo::class create ::AdvancedRTSProperties {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvancedRTSProperties {
+    method initFields_AdvancedRTSProperties {} {
+        my jset shakeListener {}
+        my jset vibration {}
+        my jset duration 0
+        my jset waypointBehaviorBase {}
+        
+        
+        
+        
+        return
+    }
+    
+    
+    
 
-sub createPropertiesSimulated {
-    my ($class) = @_;
-        return 'org::allbinary::game::layer::AdvancedRTSProperties'->new($org::allbinary::animation::transition::shake::NoShakeAnimationListener::NO_SHAKE_ANIMATION_LISTENER, $org::allbinary::media::AllBinaryNoVibration::NO_VIBRATION, 0, 'org::allbinary::game::layer::WaypointBehaviorBase'->new());
+    constructor {shakeListener vibration duration waypointBehaviorBase} {
+        next
+        my initFields_AdvancedRTSProperties
+        my jset shakeListener $shakeListener
+        my jset vibration $vibration
+        my jset duration $duration
+        my jset waypointBehaviorBase $waypointBehaviorBase
+    }
 }
 
-
-sub createProperties {
-    my ($class) = @_;
-        return 'org::allbinary::game::layer::AdvancedRTSProperties'->new('org::allbinary::animation::transition::shake::ShakeAnimationListenerFactory'->getInstance(), 'org::allbinary::media::AllBinaryVibration'->getInstance(), int('org::allbinary::game::configuration::GameConfigurationCentral'->getInstance()->{VIBRATION}->getValue()) * 100, 'org::allbinary::game::layer::WaypointBehaviorBase'->new());
+namespace eval ::AdvancedRTSProperties {
+    proc createPropertiesSimulated {} {
+        return [::AdvancedRTSProperties new [::NoShakeAnimationListener::staticGet_NO_SHAKE_ANIMATION_LISTENER] [::AllBinaryNoVibration::staticGet_NO_VIBRATION] 0 [::WaypointBehaviorBase new]]
+    }
+    proc createProperties {} {
+        return [::AdvancedRTSProperties new [::ShakeAnimationListenerFactory::getInstance] [::AllBinaryVibration::getInstance] [expr {[[[[::GameConfigurationCentral::getInstance] jget VIBRATION] getValue] intValue] * 100}] [::WaypointBehaviorBase new]]
+    }
 }
 
-
-sub new {
-    my ($class, $shakeListener, $vibration, $duration, $waypointBehaviorBase) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{shakeListener} = $shakeListener;
-        $self->{vibration} = $vibration;
-        $self->{duration} = $duration;
-        $self->{waypointBehaviorBase} = $waypointBehaviorBase;
-    return $self;
-}
-
-use java::lang::Object ();
-use org::allbinary::animation::transition::shake::NoShakeAnimationListener ();
-use org::allbinary::animation::transition::shake::ShakeAnimationListener ();
-use org::allbinary::animation::transition::shake::ShakeAnimationListenerFactory ();
-use org::allbinary::game::configuration::GameConfigurationCentral ();
-use org::allbinary::game::tick::TickableInterface ();
-use org::allbinary::media::AllBinaryNoVibration ();
-use org::allbinary::media::AllBinaryVibration ();
-use org::allbinary::media::AllBinaryVibrationME ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
-
-1;
 

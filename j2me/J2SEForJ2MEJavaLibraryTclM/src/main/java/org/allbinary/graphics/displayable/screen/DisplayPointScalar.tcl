@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
 
+if {[info object isa class ::DisplayPointScalar]} {
+    oo::define ::DisplayPointScalar superclass ::JObject
+} else {
 oo::class create ::DisplayPointScalar {
     superclass ::JObject
+}
 }
 
 oo::define ::DisplayPointScalar {

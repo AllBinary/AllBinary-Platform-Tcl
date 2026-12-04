@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ArtificialIntelligence}
 
+if {[info object isa class ::NullAI]} {
+    oo::define ::NullAI superclass ::ArtificialIntelligence
+} else {
 oo::class create ::NullAI {
     superclass ::ArtificialIntelligence
+}
 }
 
 oo::define ::NullAI {

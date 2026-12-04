@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::EndGameInfo]} {
+    oo::define ::EndGameInfo superclass ::JObject
+} else {
 oo::class create ::EndGameInfo {
     superclass ::JObject
+}
 }
 
 oo::define ::EndGameInfo {

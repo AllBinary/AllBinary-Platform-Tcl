@@ -11,61 +11,56 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WaypointPathRunnableBase}
 
-package org::allbinary::game::layer::WaypointPathRunnable;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'org::allbinary::game::layer::WaypointPathRunnableBase';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{logUtil} = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
+if {[info object isa class ::WaypointPathRunnable]} {
+    oo::define ::WaypointPathRunnable superclass ::WaypointPathRunnableBase
+} else {
+oo::class create ::WaypointPathRunnable {
+    superclass ::WaypointPathRunnableBase
+}
 }
 
+oo::define ::WaypointPathRunnable {
+    method initFields_WaypointPathRunnable {} {
+        my jset logUtil {}
+        my jset logUtil [::LogUtil::getInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    constructor {} {
+        next
+        my initFields_WaypointPathRunnable
+    }
+    
 
-
-sub run {
-    my ($self) = @_;
+    method run {} {
         try {
-            $self->{pathFindingLayer}->getWaypointRunnableLogHelper()->start($self->{pathFindingLayer});
-            my $waypointBehavior = $self->{pathFindingLayer}->getWaypointBehavior();
-            my $geographicMapCellPosition = $self->{pathFindingLayer}->getCurrentGeographicMapCellPosition();
-            if (!defined($geographicMapCellPosition)) {
-                die ("Should never be running here");
+            [[my jget pathFindingLayer] getWaypointRunnableLogHelper] start [my jget pathFindingLayer]
+            set waypointBehavior [[my jget pathFindingLayer] getWaypointBehavior]
+            set geographicMapCellPosition [[my jget pathFindingLayer] getCurrentGeographicMapCellPosition]
+            if {[expr {$geographicMapCellPosition eq {}}]} {
+                error [jexception Exception "Should never be running here"]
             }
-            $waypointBehavior->setWaypointPathsList($self->{targetPathFindingLayer}->getWaypointBehavior()->getWaypoint()->getPathsListRunnable($geographicMapCellPosition));
-            $self->{pathFindingLayer}->getWaypointRunnableLogHelper()->end($self->{pathFindingLayer});
-            Time::HiRes::sleep((15 + ($self->{priorityP} * 2)) / 1000);
-        } catch ($e) {
-            my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-            $self->{logUtil}->put($commonStrings->{EXCEPTION}, $self, $commonStrings->{RUN}, $e);
-            $self->setRunning(0);
+            $waypointBehavior setWaypointPathsList [[[[my jget targetPathFindingLayer] getWaypointBehavior] getWaypoint] getPathsListRunnable $geographicMapCellPosition]
+            [[my jget pathFindingLayer] getWaypointRunnableLogHelper] end [my jget pathFindingLayer]
+            ::Thread::sleep [expr {15 + ([expr {[my jget priorityP] * 2}])}]
+        } on error {e} {
+            set commonStrings [::CommonStrings::getInstance]
+            [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
+            my setRunning false
         }
+    }
+    
+
+    method isDone {} {
+        return true
+    }
 }
 
-
-sub isDone {
-    my ($self) = @_;
-        return 1;
+namespace eval ::WaypointPathRunnable {
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::game::layer::WaypointPathRunnableBase ();
-use java::lang::Thread ();
-
-1;
 

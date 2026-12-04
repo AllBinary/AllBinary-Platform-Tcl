@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
 
+if {[info object isa class ::TopUBoundBounceAIFactory]} {
+    oo::define ::TopUBoundBounceAIFactory superclass ::JObject
+} else {
 oo::class create ::TopUBoundBounceAIFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::TopUBoundBounceAIFactory {

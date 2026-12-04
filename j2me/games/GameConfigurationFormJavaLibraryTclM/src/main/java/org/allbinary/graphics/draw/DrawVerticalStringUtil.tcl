@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.draw
 
+if {[info object isa class ::DrawVerticalStringUtil]} {
+    oo::define ::DrawVerticalStringUtil superclass ::JObject
+} else {
 oo::class create ::DrawVerticalStringUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::DrawVerticalStringUtil {

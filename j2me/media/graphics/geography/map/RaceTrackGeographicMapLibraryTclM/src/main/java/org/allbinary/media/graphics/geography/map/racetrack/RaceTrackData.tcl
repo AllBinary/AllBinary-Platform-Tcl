@@ -11,170 +11,158 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::RaceTrackData;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{tileSetImage} = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
-    $self->{miniTileSetImage} = $javax::microedition::lcdui::NullImage::NULL_IMAGE;
-    $self->{cellWidth} = 0;
-    $self->{cellHeight} = 0;
-    $self->{miniCellWidth} = 0;
-    $self->{miniCellHeight} = 0;
-    $self->{mapArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY_ARRAY};
-    $self->{cellTypeIdToGeographicMapCellTypeArray} = 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_INT_ARRAY};
-    $self->{NO_OVER_PASSES_ARRAY} = [(undef) x (0)];
-    $self->{overPassGeographicMapCellPositionArray} = $self->{NO_OVER_PASSES_ARRAY};
-    $self->{id} = undef;
+if {[info object isa class ::RaceTrackData]} {
+    oo::define ::RaceTrackData superclass ::JObject
+} else {
+oo::class create ::RaceTrackData {
+    superclass ::JObject
+}
 }
 
+oo::define ::RaceTrackData {
+    method initFields_RaceTrackData {} {
+        my jset tileSetImage {}
+        my jset miniTileSetImage {}
+        my jset cellWidth 0
+        my jset cellHeight 0
+        my jset miniCellWidth 0
+        my jset miniCellHeight 0
+        my jset mapArray {}
+        my jset cellTypeIdToGeographicMapCellTypeArray {}
+        my jset NO_OVER_PASSES_ARRAY {}
+        my jset overPassGeographicMapCellPositionArray {}
+        my jset id {}
+        my jset tileSetImage [::NullImage::staticGet_NULL_IMAGE]
+        my jset miniTileSetImage [::NullImage::staticGet_NULL_IMAGE]
+        my jset cellWidth 0
+        my jset cellHeight 0
+        my jset miniCellWidth 0
+        my jset miniCellHeight 0
+        my jset mapArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY]
+        my jset cellTypeIdToGeographicMapCellTypeArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY]
+        my jset NO_OVER_PASSES_ARRAY [jarray 0 {}]
+        my jset overPassGeographicMapCellPositionArray [my jget NO_OVER_PASSES_ARRAY]
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $id, $cellWidth, $cellHeight, $miniCellWidth, $miniCellHeight, $cellTypeIdToGeographicMapCellTypeArray, $mapArray) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{id} = $id;
-        $self->{cellWidth} = $cellWidth;
-        $self->{cellHeight} = $cellHeight;
-        $self->{miniCellWidth} = $miniCellWidth;
-        $self->{miniCellHeight} = $miniCellHeight;
-        $self->{mapArray} = $mapArray;
-        $self->{cellTypeIdToGeographicMapCellTypeArray} = $cellTypeIdToGeographicMapCellTypeArray;
-    return $self;
+    constructor {id cellWidth cellHeight miniCellWidth miniCellHeight cellTypeIdToGeographicMapCellTypeArray mapArray} {
+        next
+        my initFields_RaceTrackData
+        my jset id $id
+        my jset cellWidth $cellWidth
+        my jset cellHeight $cellHeight
+        my jset miniCellWidth $miniCellWidth
+        my jset miniCellHeight $miniCellHeight
+        my jset mapArray $mapArray
+        my jset cellTypeIdToGeographicMapCellTypeArray $cellTypeIdToGeographicMapCellTypeArray
+    }
+    
+
+    method setMapArray {mapArray} {
+        my jset mapArray $mapArray
+    }
+    
+
+    method getMapArray {} {
+        return [my jget mapArray]
+    }
+    
+
+    method setCellTypeIdToGeographicMapCellTypeArray {cellTypeIdToGeographicMapCellTypeArray} {
+        my jset cellTypeIdToGeographicMapCellTypeArray $cellTypeIdToGeographicMapCellTypeArray
+    }
+    
+
+    method getCellTypeIdToGeographicMapCellTypeArray {} {
+        return [my jget cellTypeIdToGeographicMapCellTypeArray]
+    }
+    
+
+    method setCellWidth {cellWidth} {
+        my jset cellWidth $cellWidth
+    }
+    
+
+    method getCellWidth {} {
+        return [my jget cellWidth]
+    }
+    
+
+    method setCellHeight {cellHeight} {
+        my jset cellHeight $cellHeight
+    }
+    
+
+    method getCellHeight {} {
+        return [my jget cellHeight]
+    }
+    
+
+    method getOverPassGeographicMapCellPositionArray {} {
+        return [my jget overPassGeographicMapCellPositionArray]
+    }
+    
+
+    method setOverPassGeographicMapCellPositionArray {overPassGeographicMapCellPositionArray} {
+        my jset overPassGeographicMapCellPositionArray $overPassGeographicMapCellPositionArray
+    }
+    
+
+    method getTileSetImage {} {
+        return [my jget tileSetImage]
+    }
+    
+
+    method setTileSetImage {tileSetImage} {
+        my jset tileSetImage $tileSetImage
+    }
+    
+
+    method getMiniTileSetImage {} {
+        return [my jget miniTileSetImage]
+    }
+    
+
+    method setMiniTileSetImage {miniTileSetImage} {
+        my jset miniTileSetImage $miniTileSetImage
+    }
+    
+
+    method getMiniCellWidth {} {
+        return [my jget miniCellWidth]
+    }
+    
+
+    method setMiniCellWidth {miniCellWidth} {
+        my jset miniCellWidth $miniCellWidth
+    }
+    
+
+    method getMiniCellHeight {} {
+        return [my jget miniCellHeight]
+    }
+    
+
+    method setMiniCellHeight {miniCellHeight} {
+        my jset miniCellHeight $miniCellHeight
+    }
+    
+
+    method setId {id} {
+        my jset id $id
+    }
+    
+
+    method getId {} {
+        return [my jget id]
+    }
 }
 
-
-sub setMapArray {
-    my ($self, $mapArray) = @_;
-        $self->{mapArray} = $mapArray;
+namespace eval ::RaceTrackData {
 }
 
-
-sub getMapArray {
-    my ($self) = @_;
-        return $self->{mapArray};
-}
-
-
-sub setCellTypeIdToGeographicMapCellTypeArray {
-    my ($self, $cellTypeIdToGeographicMapCellTypeArray) = @_;
-        $self->{cellTypeIdToGeographicMapCellTypeArray} = $cellTypeIdToGeographicMapCellTypeArray;
-}
-
-
-sub getCellTypeIdToGeographicMapCellTypeArray {
-    my ($self) = @_;
-        return $self->{cellTypeIdToGeographicMapCellTypeArray};
-}
-
-
-sub setCellWidth {
-    my ($self, $cellWidth) = @_;
-        $self->{cellWidth} = $cellWidth;
-}
-
-
-sub getCellWidth {
-    my ($self) = @_;
-        return $self->{cellWidth};
-}
-
-
-sub setCellHeight {
-    my ($self, $cellHeight) = @_;
-        $self->{cellHeight} = $cellHeight;
-}
-
-
-sub getCellHeight {
-    my ($self) = @_;
-        return $self->{cellHeight};
-}
-
-
-sub getOverPassGeographicMapCellPositionArray {
-    my ($self) = @_;
-        return $self->{overPassGeographicMapCellPositionArray};
-}
-
-
-sub setOverPassGeographicMapCellPositionArray {
-    my ($self, $overPassGeographicMapCellPositionArray) = @_;
-        $self->{overPassGeographicMapCellPositionArray} = $overPassGeographicMapCellPositionArray;
-}
-
-
-sub getTileSetImage {
-    my ($self) = @_;
-        return $self->{tileSetImage};
-}
-
-
-sub setTileSetImage {
-    my ($self, $tileSetImage) = @_;
-        $self->{tileSetImage} = $tileSetImage;
-}
-
-
-sub getMiniTileSetImage {
-    my ($self) = @_;
-        return $self->{miniTileSetImage};
-}
-
-
-sub setMiniTileSetImage {
-    my ($self, $miniTileSetImage) = @_;
-        $self->{miniTileSetImage} = $miniTileSetImage;
-}
-
-
-sub getMiniCellWidth {
-    my ($self) = @_;
-        return $self->{miniCellWidth};
-}
-
-
-sub setMiniCellWidth {
-    my ($self, $miniCellWidth) = @_;
-        $self->{miniCellWidth} = $miniCellWidth;
-}
-
-
-sub getMiniCellHeight {
-    my ($self) = @_;
-        return $self->{miniCellHeight};
-}
-
-
-sub setMiniCellHeight {
-    my ($self, $miniCellHeight) = @_;
-        $self->{miniCellHeight} = $miniCellHeight;
-}
-
-
-sub setId {
-    my ($self, $id) = @_;
-        $self->{id} = $id;
-}
-
-
-sub getId {
-    my ($self) = @_;
-        return $self->{id};
-}
-
-use java::lang::Object ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::NullImage ();
-use org::allbinary::graphics::CellPosition ();
-use org::allbinary::logic::NullUtil ();
-
-1;
 

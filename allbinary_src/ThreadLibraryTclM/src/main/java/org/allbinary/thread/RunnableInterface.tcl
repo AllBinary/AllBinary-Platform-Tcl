@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thread
 
+if {[info object isa class ::RunnableInterface]} {
+    oo::define ::RunnableInterface superclass ::JObject
+} else {
 oo::class create ::RunnableInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::RunnableInterface {

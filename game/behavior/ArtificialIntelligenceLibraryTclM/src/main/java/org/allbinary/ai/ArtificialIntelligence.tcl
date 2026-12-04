@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.ai
 
+if {[info object isa class ::ArtificialIntelligence]} {
+    oo::define ::ArtificialIntelligence superclass ::JObject
+} else {
 oo::class create ::ArtificialIntelligence {
     superclass ::JObject
+}
 }
 
 oo::define ::ArtificialIntelligence {

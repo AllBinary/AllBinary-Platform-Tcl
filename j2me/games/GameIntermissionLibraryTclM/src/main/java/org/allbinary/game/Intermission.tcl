@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game
 
+if {[info object isa class ::Intermission]} {
+    oo::define ::Intermission superclass ::JObject
+} else {
 oo::class create ::Intermission {
     superclass ::JObject
+}
 }
 
 oo::define ::Intermission {

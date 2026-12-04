@@ -11,53 +11,65 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-package org::allbinary::game::layer::GeographicMapCellPositionAreaBase;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object','org::allbinary::game::layer::GeographicMapCellPositionAreaInterface';
-
-tie our $NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::GeographicMapCellPositionAreaBase'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::GeographicMapCellPositionAreaBase]} {
+    oo::define ::GeographicMapCellPositionAreaBase superclass ::JObject
+} else {
+oo::class create ::GeographicMapCellPositionAreaBase {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeographicMapCellPositionAreaBase {
+    method initFields_GeographicMapCellPositionAreaBase {} {
+        return
+    }
 
-sub getNextSurroundingGeographicMapCellPosition {
-    my ($self) = @_;
-        die ("RuntimeException");
+    constructor {} {
+        next
+        my initFields_GeographicMapCellPositionAreaBase
+    }
+    
+
+    method getNextSurroundingGeographicMapCellPosition {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getOccupyingGeographicMapCellPositionList {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method getSurroundingGeographicMapCellPositionList {} {
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method update {geographicMapInterface} {
+        error [jexception RuntimeException {}]
+    }
 }
 
-
-sub getOccupyingGeographicMapCellPositionList {
-    my ($self) = @_;
-        die ("RuntimeException");
+namespace eval ::GeographicMapCellPositionAreaBase {
+    variable NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue {}
+    variable NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet 0
+    proc staticGet_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE {} {
+        variable NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue
+        variable NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet
+        if {!$NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet} {
+            set NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet 1
+            set NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue [::GeographicMapCellPositionAreaBase new]
+        }
+        return $NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue
+    }
+    proc staticSet_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE {value} {
+        variable NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue
+        variable NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet
+        set NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASESet 1
+        set NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue $value
+    }
 }
 
-
-sub getSurroundingGeographicMapCellPositionList {
-    my ($self) = @_;
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub update {
-    my ($self, $geographicMapInterface) = @_;
-        die ("RuntimeException");
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::layer::GeographicMapCellPositionAreaInterface ();
-
-1;
 

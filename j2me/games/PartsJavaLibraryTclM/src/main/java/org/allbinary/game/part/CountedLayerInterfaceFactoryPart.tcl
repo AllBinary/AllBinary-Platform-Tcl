@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.part
 
+if {[info object isa class ::CountedLayerInterfaceFactoryPart]} {
+    oo::define ::CountedLayerInterfaceFactoryPart superclass ::JObject
+} else {
 oo::class create ::CountedLayerInterfaceFactoryPart {
     superclass ::JObject
+}
 }
 
 oo::define ::CountedLayerInterfaceFactoryPart {

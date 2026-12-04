@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
 
+if {[info object isa class ::FeatureResourceInitializationUtil]} {
+    oo::define ::FeatureResourceInitializationUtil superclass ::JObject
+} else {
 oo::class create ::FeatureResourceInitializationUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::FeatureResourceInitializationUtil {

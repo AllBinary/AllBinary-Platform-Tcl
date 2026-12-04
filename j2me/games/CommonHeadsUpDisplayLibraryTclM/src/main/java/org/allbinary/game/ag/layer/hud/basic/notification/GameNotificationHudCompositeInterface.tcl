@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.hud.basic.notification
 
+if {[info object isa class ::GameNotificationHudCompositeInterface]} {
+    oo::define ::GameNotificationHudCompositeInterface superclass ::JObject
+} else {
 oo::class create ::GameNotificationHudCompositeInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::GameNotificationHudCompositeInterface {

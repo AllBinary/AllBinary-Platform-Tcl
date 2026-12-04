@@ -11,61 +11,54 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Visitor}
 
-package org::allbinary::game::input::SelectAdvancedRTSLayerVisitor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::visitor::Visitor';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{selectedRTSLayersPlayerGameInput} = undef;
+if {[info object isa class ::SelectAdvancedRTSLayerVisitor]} {
+    oo::define ::SelectAdvancedRTSLayerVisitor superclass ::Visitor
+} else {
+oo::class create ::SelectAdvancedRTSLayerVisitor {
+    superclass ::Visitor
+}
 }
 
+oo::define ::SelectAdvancedRTSLayerVisitor {
+    method initFields_SelectAdvancedRTSLayerVisitor {} {
+        my jset selectedRTSLayersPlayerGameInput {}
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $selectedRTSLayersPlayerGameInput) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{selectedRTSLayersPlayerGameInput} = $selectedRTSLayersPlayerGameInput;
-    return $self;
-}
+    constructor {selectedRTSLayersPlayerGameInput} {
+        next
+        my initFields_SelectAdvancedRTSLayerVisitor
+        my jset selectedRTSLayersPlayerGameInput $selectedRTSLayersPlayerGameInput
+    }
+    
 
-
-sub visit {
-    my ($self, $anyType) = @_;
-        my $selectedLayer = $anyType;
-        if ($selectedLayer != 'org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer'->getNullInstance() && $selectedLayer->getType() == 'org::allbinary::game::layer::building::BuildingLayer'->getStaticType()) {
-            my $rtsGameLayer = $selectedLayer;
-            my $assignWaypointsUtil = 'org::allbinary::game::input::form::AssignWaypointsUtil'->getInstance();
-            my $list = $self->{selectedRTSLayersPlayerGameInput}->getSelectedBasicArrayList();
-            my $currentRTSLayer = undef;
-            my $unitLayer = undef;
-            for (my $index = $list->size() - 1; $index >= 0; $index--) {
-                $currentRTSLayer = $list->get($index);
-                if ($currentRTSLayer->getType() == 'org::allbinary::game::layer::unit::UnitLayer'->getStaticType()) {
-                    $unitLayer = $currentRTSLayer;
-                    $unitLayer->setParentLayer($rtsGameLayer);
-                    $assignWaypointsUtil->set($unitLayer, $rtsGameLayer);
+    method visit {anyType} {
+        set selectedLayer $anyType
+        if {[expr {[expr {$selectedLayer ne [::CollidableDestroyableDamageableLayer::getNullInstance]}] && [expr {[$selectedLayer getType] == [::BuildingLayer::getStaticType]}]}]} {
+            set rtsGameLayer $selectedLayer
+            set assignWaypointsUtil [::AssignWaypointsUtil::getInstance]
+            set list [[my jget selectedRTSLayersPlayerGameInput] getSelectedBasicArrayList]
+            set currentRTSLayer {}
+            set unitLayer {}
+            for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+                set currentRTSLayer [$list get $index]
+                if {[expr {[$currentRTSLayer getType] == [::UnitLayer::getStaticType]}]} {
+                    set unitLayer $currentRTSLayer
+                    $unitLayer setParentLayer $rtsGameLayer
+                    $assignWaypointsUtil set $unitLayer $rtsGameLayer
                 }
             }
         }
-        return 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT};
+        return [[::NullUtil::getInstance] jget NULL_OBJECT]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::form::AssignWaypointsUtil ();
-use org::allbinary::game::layer::AdvancedRTSGameLayer ();
-use org::allbinary::game::layer::RTSLayer ();
-use org::allbinary::game::layer::building::BuildingLayer ();
-use org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer ();
-use org::allbinary::game::layer::unit::UnitLayer ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::logic::util::visitor::Visitor ();
+namespace eval ::SelectAdvancedRTSLayerVisitor {
+}
 
-1;
 

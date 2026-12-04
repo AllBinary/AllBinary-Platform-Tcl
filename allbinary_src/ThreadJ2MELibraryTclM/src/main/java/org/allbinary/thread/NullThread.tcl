@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thread
 
+if {[info object isa class ::NullThread]} {
+    oo::define ::NullThread superclass ::JObject
+} else {
 oo::class create ::NullThread {
     superclass ::JObject
+}
 }
 
 oo::define ::NullThread {

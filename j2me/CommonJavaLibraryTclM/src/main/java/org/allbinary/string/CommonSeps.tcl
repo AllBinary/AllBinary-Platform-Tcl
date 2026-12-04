@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.string
 
+if {[info object isa class ::CommonSeps]} {
+    oo::define ::CommonSeps superclass ::JObject
+} else {
 oo::class create ::CommonSeps {
     superclass ::JObject
+}
 }
 
 oo::define ::CommonSeps {
@@ -57,8 +61,8 @@ oo::define ::CommonSeps {
         my jset COMMA_SEP [[[[::StringMaker new] append [my jget COMMA]] append [my jget SPACE]] toString]
         my jset PARENTHESIS_OPEN "("
         my jset PARENTHESIS_CLOSE ")"
-        my jset BRACE_OPEN "{"
-        my jset BRACE_CLOSE "}"
+        my jset BRACE_OPEN "\{"
+        my jset BRACE_CLOSE "\}"
         my jset BRACKET_OPEN "\["
         my jset BRACKET_CLOSE "\]"
         my jset DASH "-"

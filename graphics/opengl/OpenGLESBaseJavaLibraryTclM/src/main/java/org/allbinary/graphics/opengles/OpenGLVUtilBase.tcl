@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles
 
+if {[info object isa class ::OpenGLVUtilBase]} {
+    oo::define ::OpenGLVUtilBase superclass ::JObject
+} else {
 oo::class create ::OpenGLVUtilBase {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLVUtilBase {

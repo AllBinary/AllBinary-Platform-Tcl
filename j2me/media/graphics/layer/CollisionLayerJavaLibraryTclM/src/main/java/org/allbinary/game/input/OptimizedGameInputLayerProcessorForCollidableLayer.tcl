@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LayerProcessor}
 
+if {[info object isa class ::OptimizedGameInputLayerProcessorForCollidableLayer]} {
+    oo::define ::OptimizedGameInputLayerProcessorForCollidableLayer superclass ::LayerProcessor
+} else {
 oo::class create ::OptimizedGameInputLayerProcessorForCollidableLayer {
     superclass ::LayerProcessor
+}
 }
 
 oo::define ::OptimizedGameInputLayerProcessorForCollidableLayer {

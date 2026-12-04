@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.displayable.screen
 
+if {[info object isa class ::ScreenRepaintProcessorFactory]} {
+    oo::define ::ScreenRepaintProcessorFactory superclass ::JObject
+} else {
 oo::class create ::ScreenRepaintProcessorFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ScreenRepaintProcessorFactory {

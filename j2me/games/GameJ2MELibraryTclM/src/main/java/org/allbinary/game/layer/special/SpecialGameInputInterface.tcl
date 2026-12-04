@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.special
 
+if {[info object isa class ::SpecialGameInputInterface]} {
+    oo::define ::SpecialGameInputInterface superclass ::JObject
+} else {
 oo::class create ::SpecialGameInputInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::SpecialGameInputInterface {

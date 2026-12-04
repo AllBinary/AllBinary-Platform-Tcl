@@ -11,35 +11,38 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package min3d.core
 
-# Java interface
-package min3d::core::Renderer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub onSurfaceCreated {
-    my ($self, $gl, $config) = @_;
-    die "abstract method onSurfaceCreated";
+if {[info object isa class ::Renderer]} {
+    oo::define ::Renderer superclass ::JObject
+} else {
+oo::class create ::Renderer {
+    superclass ::JObject
+}
 }
 
+oo::define ::Renderer {
+    method initFields_Renderer {} {
+        return
+    }
+    
 
-sub onSurfaceChanged {
-    my ($self, $gl, $width, $height) = @_;
-    die "abstract method onSurfaceChanged";
+    method onSurfaceCreated {gl config} {
+        error [jexception AbstractMethodError onSurfaceCreated]
+    }
+    
+
+    method onSurfaceChanged {gl width height} {
+        error [jexception AbstractMethodError onSurfaceChanged]
+    }
+    
+
+    method onDrawFrame {gl} {
+        error [jexception AbstractMethodError onDrawFrame]
+    }
 }
 
-
-sub onDrawFrame {
-    my ($self, $gl) = @_;
-    die "abstract method onDrawFrame";
+namespace eval ::Renderer {
 }
 
-use javax::microedition::khronos::egl::EGLConfig ();
-use javax::microedition::khronos::opengles::GL10 ();
-
-1;
 

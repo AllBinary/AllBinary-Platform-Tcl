@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CurrentlyPressedTouchButtonSingleton}
 
+if {[info object isa class ::CurrentlyPressedTouchButtonSingletonDebug]} {
+    oo::define ::CurrentlyPressedTouchButtonSingletonDebug superclass ::CurrentlyPressedTouchButtonSingleton
+} else {
 oo::class create ::CurrentlyPressedTouchButtonSingletonDebug {
     superclass ::CurrentlyPressedTouchButtonSingleton
+}
 }
 
 oo::define ::CurrentlyPressedTouchButtonSingletonDebug {

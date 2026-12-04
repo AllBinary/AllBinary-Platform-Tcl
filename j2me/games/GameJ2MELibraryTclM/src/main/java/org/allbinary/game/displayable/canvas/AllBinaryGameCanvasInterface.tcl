@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::AllBinaryGameCanvasInterface]} {
+    oo::define ::AllBinaryGameCanvasInterface superclass ::JObject
+} else {
 oo::class create ::AllBinaryGameCanvasInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::AllBinaryGameCanvasInterface {

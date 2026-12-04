@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.event
 
+if {[info object isa class ::EventListenerInterface]} {
+    oo::define ::EventListenerInterface superclass ::JObject
+} else {
 oo::class create ::EventListenerInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::EventListenerInterface {

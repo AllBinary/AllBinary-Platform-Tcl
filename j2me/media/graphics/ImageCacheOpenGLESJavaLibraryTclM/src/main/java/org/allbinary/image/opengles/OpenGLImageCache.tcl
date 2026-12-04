@@ -11,128 +11,114 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.image.opengles
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ImageCache}
 
 #ImageCacheOpenGLESJavaLibrary
-package org::allbinary::image::opengles::OpenGLImageCache;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::image::ImageCache';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{imageCache} = 'org::allbinary::image::ImageCacheFactory'->getInstance();
-    $self->{preResourceImageUtil} = 'org::allbinary::image::PreResourceImageUtil'->getInstance();
-    $self->{gl} = $org::allbinary::device::NullGL10::NULL_GL10;
-    $self->{lock} = 'org::allbinary::thread::SynchObject'->new();
-    $self->{list} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{renderer} = 'org::allbinary::graphics::opengles::renderer::AllBinaryRendererBase3'->new();
+if {[info object isa class ::OpenGLImageCache]} {
+    oo::define ::OpenGLImageCache superclass ::ImageCache
+} else {
+oo::class create ::OpenGLImageCache {
+    superclass ::ImageCache
+}
 }
 
+oo::define ::OpenGLImageCache {
+    method initFields_OpenGLImageCache {} {
+        my jset imageCache {}
+        my jset preResourceImageUtil {}
+        my jset gl {}
+        my jset lock {}
+        my jset list {}
+        my jset renderer {}
+        my jset imageCache [::ImageCacheFactory::getInstance]
+        my jset preResourceImageUtil [::PreResourceImageUtil::getInstance]
+        my jset gl [::NullGL10::staticGet_NULL_GL10]
+        my jset lock [::SynchObject new]
+        my jset list [::BasicArrayListD new]
+        my jset renderer [::AllBinaryRendererBase3 new]
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    constructor {} {
+        next
+        my initFields_OpenGLImageCache
+    }
+    
 
+    method addListener {renderer} {
+        my jset renderer $renderer
+    }
+    
 
-sub addListener {
-    my ($self, $renderer) = @_;
-        $self->{renderer} = $renderer;
-}
-
-
-# throws Exception
-sub update {
-    my ($self, $gl) = @_;
-        $self->{gl} = $gl;
-        {; # synchronized ($self->{lock})
-            for (my $index = $self->{list}->size() - 1; $index >= 0; $index--) {
-                my $openGLESImage = ($self->{list}->{objectArray}->[$index]);
-                if ($openGLESImage != $org::allbinary::image::opengles::OpenGLESImage::NULL_OPENGL_IMAGE) {
-                    $openGLESImage->set($gl);
+    method update {gl} {
+        my jset gl $gl
+        if {1} {
+            for {set index [jint [expr {[[my jget list] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+                set openGLESImage ([[[my jget list] jget objectArray] get $index])
+                if {[expr {$openGLESImage ne [::OpenGLESImage::staticGet_NULL_OPENGL_IMAGE]}]} {
+                    $openGLESImage set $gl
                 }
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub createImage {
-    my ($self, $caller, $width, $height) = @_;
-        my $textureSize = $width;
-        if ($height > $width) {
-            $textureSize = $height;
+    method createImage {caller width height} {
+        set textureSize $width
+        if {[expr {$height > $width}]} {
+            set textureSize $height
         }
-        while (($textureSize % 4) != 0) {
-            $textureSize++;
+        while {[expr {([jrem $textureSize 4]) != 0}]} {
+            jpostincr textureSize 1
         }
-        $width = $textureSize;
-        $height = $textureSize;
-        my $image2 = $self->{imageCache}->get($caller, $width, $height);
-        my $image = $self->{preResourceImageUtil}->encapsulate($image2);
-        {; # synchronized ($self->{lock})
-            if ($image != $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
-                $self->{list}->add($image);
+        set width $textureSize
+        set height $textureSize
+        set image2 [[my jget imageCache] get $caller $width $height]
+        set image [[my jget preResourceImageUtil] encapsulate $image2]
+        if {1} {
+            if {[expr {$image ne [::NullImage::staticGet_NULL_IMAGE]}]} {
+                [my jget list] add $image
             }
         }
-        return $image;
-}
+        return $image
+    }
+    
 
-
-# throws Exception
-sub createImageFromInputStream {
-    my ($self, $key, $inputStream) = @_;
-        my $cachedImage = $self->{imageCache}->getWithKey($key);
-        my $image = $self->{preResourceImageUtil}->encapsulate($cachedImage);
-        {; # synchronized ($self->{lock})
-            if ($image != $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
-                $self->{list}->add($image);
+    method createImageFromInputStream {key inputStream} {
+        set cachedImage [[my jget imageCache] getWithKey $key]
+        set image [[my jget preResourceImageUtil] encapsulate $cachedImage]
+        if {1} {
+            if {[expr {$image ne [::NullImage::staticGet_NULL_IMAGE]}]} {
+                [my jget list] add $image
             }
         }
-        return $image;
-}
+        return $image
+    }
+    
 
+    method getGlP {} {
+        return [my jget gl]
+    }
+    
 
-sub getGlP {
-    my ($self) = @_;
-        return $self->{gl};
-}
-
-
-sub init {
-    my ($self, $image) = @_;
+    method init {image} {
         try {
-            {; # synchronized ($self->{lock})
-                if ($self->{list}->contains($image)) {
-                    die ("RuntimeException");
+            if {1} {
+                if {[[my jget list] contains $image]} {
+                    error [jexception RuntimeException {}]
                 }
-                $self->{list}->add($image);
+                [my jget list] add $image
             }
-            $self->{renderer}->add($image);
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{INIT}, $e);
+            [my jget renderer] add $image
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget INIT] $e
         }
+    }
 }
 
-use java::lang::Object ();
-# use java::io::InputStream ();
-use javax::microedition::khronos::opengles::GL10 ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::NullImage ();
-use org::allbinary::device::NullGL10 ();
-use org::allbinary::graphics::opengles::renderer::AllBinaryRendererBase3 ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::image::ImageCache ();
-use org::allbinary::image::ImageCacheFactory ();
-use org::allbinary::image::PreResourceImageUtil ();
-use org::allbinary::thread::SynchObject ();
-use org::allbinary::image::opengles::OpenGLESImage ();
+namespace eval ::OpenGLImageCache {
+}
 
-1;
 

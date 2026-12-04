@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.business.error
 
+if {[info object isa class ::ErrorData]} {
+    oo::define ::ErrorData superclass ::JObject
+} else {
 oo::class create ::ErrorData {
     superclass ::JObject
+}
 }
 
 oo::define ::ErrorData {

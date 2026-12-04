@@ -11,42 +11,38 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ItemPaintableFactory}
 
-package org::allbinary::game::displayable::canvas::PreGameLockableFormPaintableFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::form::ItemPaintableFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{lockedIndex} = undef;
+if {[info object isa class ::PreGameLockableFormPaintableFactory]} {
+    oo::define ::PreGameLockableFormPaintableFactory superclass ::ItemPaintableFactory
+} else {
+oo::class create ::PreGameLockableFormPaintableFactory {
+    superclass ::ItemPaintableFactory
+}
 }
 
+oo::define ::PreGameLockableFormPaintableFactory {
+    method initFields_PreGameLockableFormPaintableFactory {} {
+        my jset lockedIndex 0
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $lockedIndex) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        $self->{lockedIndex} = $lockedIndex;
-    return $self;
+    constructor {lockedIndex} {
+        next
+        my initFields_PreGameLockableFormPaintableFactory
+        my jset lockedIndex $lockedIndex
+    }
+    
+
+    method getInstanceItemPaintable {paintableForm} {
+        return [::PreGameLockablePaintable new $paintableForm [my jget lockedIndex]]
+    }
 }
 
-
-# throws Exception
-sub getInstanceItemPaintable {
-    my ($self, $paintableForm) = @_;
-        return 'org::allbinary::game::displayable::canvas::PreGameLockablePaintable'->new($paintableForm, $self->{lockedIndex});
+namespace eval ::PreGameLockableFormPaintableFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::graphics::form::ItemPaintable ();
-use org::allbinary::graphics::form::ItemPaintableFactory ();
-use org::allbinary::graphics::form::PaintableForm ();
-use org::allbinary::graphics::form::ScrollCurrentSelectionForm ();
-use org::allbinary::game::displayable::canvas::PreGameLockablePaintable ();
-
-1;
 

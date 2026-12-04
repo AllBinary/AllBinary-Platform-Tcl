@@ -11,85 +11,79 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-package org::allbinary::media::graphics::geography::map::GeographicMapCellPositionTracking;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{currentGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    $self->{previousGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    $self->{newGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    $self->{currentCellType} = $org::allbinary::media::graphics::geography::map::GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE;
+if {[info object isa class ::GeographicMapCellPositionTracking]} {
+    oo::define ::GeographicMapCellPositionTracking superclass ::JObject
+} else {
+oo::class create ::GeographicMapCellPositionTracking {
+    superclass ::JObject
+}
 }
 
+oo::define ::GeographicMapCellPositionTracking {
+    method initFields_GeographicMapCellPositionTracking {} {
+        my jset currentGeographicMapCellPosition {}
+        my jset previousGeographicMapCellPosition {}
+        my jset newGeographicMapCellPosition {}
+        my jset currentCellType {}
+        my jset currentGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        my jset previousGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        my jset newGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        my jset currentCellType [::GeographicMapCellType::staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE]
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
-}
+    constructor {} {
+        next
+        my initFields_GeographicMapCellPositionTracking
+    }
+    
 
-
-# throws Exception
-sub getCurrentOverCellType {
-    my ($self, $geographicMap) = @_;
-        my $geographicMapCellPosition = $self->{currentGeographicMapCellPosition};
-        if ($geographicMapCellPosition != $self->{previousGeographicMapCellPosition}) {
-            $self->{currentCellType} = $geographicMap->getCellTypeAt($geographicMapCellPosition);
+    method getCurrentOverCellType {geographicMap} {
+        set geographicMapCellPosition [my jget currentGeographicMapCellPosition]
+        if {[expr {$geographicMapCellPosition ne [my jget previousGeographicMapCellPosition]}]} {
+            my jset currentCellType [$geographicMap getCellTypeAt $geographicMapCellPosition]
         }
-        return $self->{currentCellType};
-}
+        return [my jget currentCellType]
+    }
+    
 
-
-# throws Exception
-sub updateStart {
-    my ($self, $gameCanvasInterface, $layer) = @_;
-        if ($gameCanvasInterface != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            my $geographicMapCompositeInterface = $gameCanvasInterface->getLayerManager();
-            my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-            $self->{newGeographicMapCellPosition} = $geographicMapInterface->getCellPositionAtXY($layer->getXP() + $layer->getHalfWidth(), $layer->getYP() + $layer->getHalfHeight());
-            if ($self->{newGeographicMapCellPosition} != $self->{currentGeographicMapCellPosition}) {
-                $self->{currentGeographicMapCellPosition} = $self->{newGeographicMapCellPosition};
-                return 1;
+    method updateStart {gameCanvasInterface layer} {
+        if {[expr {$gameCanvasInterface ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+            set geographicMapCompositeInterface [$gameCanvasInterface getLayerManager]
+            set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+            my jset newGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXY [expr {[$layer getXP] + [$layer getHalfWidth]}] [expr {[$layer getYP] + [$layer getHalfHeight]}]]
+            if {[expr {[my jget newGeographicMapCellPosition] ne [my jget currentGeographicMapCellPosition]}]} {
+                my jset currentGeographicMapCellPosition [my jget newGeographicMapCellPosition]
+                return true
             }
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-sub updateEnd {
-    my ($self) = @_;
-        if ($self->{currentGeographicMapCellPosition} != $self->{previousGeographicMapCellPosition}) {
-            $self->{previousGeographicMapCellPosition} = $self->{currentGeographicMapCellPosition};
-            return 1;
+    method updateEnd {} {
+        if {[expr {[my jget currentGeographicMapCellPosition] ne [my jget previousGeographicMapCellPosition]}]} {
+            my jset previousGeographicMapCellPosition [my jget currentGeographicMapCellPosition]
+            return true
         }
-        return 0;
+        return false
+    }
+    
+
+    method getPreviousGeographicMapCellPosition {} {
+        return [my jget previousGeographicMapCellPosition]
+    }
+    
+
+    method getCurrentGeographicMapCellPosition {} {
+        return [my jget currentGeographicMapCellPosition]
+    }
 }
 
-
-sub getPreviousGeographicMapCellPosition {
-    my ($self) = @_;
-        return $self->{previousGeographicMapCellPosition};
+namespace eval ::GeographicMapCellPositionTracking {
 }
 
-
-sub getCurrentGeographicMapCellPosition {
-    my ($self) = @_;
-        return $self->{currentGeographicMapCellPosition};
-}
-
-use java::lang::Object ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvasInterface ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-
-1;
 

@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.util
 
+if {[info object isa class ::ArrayUtil]} {
+    oo::define ::ArrayUtil superclass ::JObject
+} else {
 oo::class create ::ArrayUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ArrayUtil {

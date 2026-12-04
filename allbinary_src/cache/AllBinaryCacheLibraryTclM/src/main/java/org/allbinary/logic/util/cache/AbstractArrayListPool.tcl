@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
 
+if {[info object isa class ::AbstractArrayListPool]} {
+    oo::define ::AbstractArrayListPool superclass ::JObject
+} else {
 oo::class create ::AbstractArrayListPool {
     superclass ::JObject
+}
 }
 
 oo::define ::AbstractArrayListPool {

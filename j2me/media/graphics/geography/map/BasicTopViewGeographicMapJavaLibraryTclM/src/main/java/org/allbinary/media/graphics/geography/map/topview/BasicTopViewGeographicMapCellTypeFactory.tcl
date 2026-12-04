@@ -11,145 +11,140 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.topview
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GeographicMapCellTypeFactory}
 
-package org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellTypeFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{BLOCK_CELL_TYPE} = undef;
-    $self->{OFF_MAP_CELL_TYPE} = undef;
-    $self->{FLOOR_CELL_TYPE} = undef;
-    $self->{DOOR_CELL_TYPE} = undef;
-    $self->{STAIRS_UP_CELL_TYPE} = undef;
-    $self->{STAIRS_DOWN_CELL_TYPE} = undef;
-    $self->{OTHER_CELL_TYPE} = undef;
-    $self->{maxTileId} = undef;
+if {[info object isa class ::BasicTopViewGeographicMapCellTypeFactory]} {
+    oo::define ::BasicTopViewGeographicMapCellTypeFactory superclass ::GeographicMapCellTypeFactory
+} else {
+oo::class create ::BasicTopViewGeographicMapCellTypeFactory {
+    superclass ::GeographicMapCellTypeFactory
+}
 }
 
+oo::define ::BasicTopViewGeographicMapCellTypeFactory {
+    method initFields_BasicTopViewGeographicMapCellTypeFactory {} {
+        my jset BLOCK_CELL_TYPE {}
+        my jset OFF_MAP_CELL_TYPE {}
+        my jset FLOOR_CELL_TYPE {}
+        my jset DOOR_CELL_TYPE {}
+        my jset STAIRS_UP_CELL_TYPE {}
+        my jset STAIRS_DOWN_CELL_TYPE {}
+        my jset OTHER_CELL_TYPE {}
+        my jset maxTileId 0
+        
+        
+        
+        
+        
+        
+        
+        
+        return
+    }
+    
 
-sub new {
-    my ($class, $tileTypeToTileIdsMap, $maxTileId) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-        my $commonStrings = 'org::allbinary::string::CommonStrings'->getInstance();
-        $self->{logUtil}->putF($commonStrings->{START}, $self, $commonStrings->{CONSTRUCTOR});
-        $self->{maxTileId} = $maxTileId;
-        my $basicTopViewGeographicMapStrings = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapStrings'->getInstance();
-        my $geographicMapCellTypeFactory = 'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance();
-        my $geographicMapCellTypeArray = $geographicMapCellTypeFactory->getGeographicMapCellTypeArray();
-        my $type = 0;
-        if (!defined($geographicMapCellTypeArray->[$type])) {
-            'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new('org::allbinary::string::CommonStrings'->getInstance()->{UNKNOWN}, $type, 999, 0);
+    constructor {tileTypeToTileIdsMap maxTileId} {
+        next
+        my initFields_BasicTopViewGeographicMapCellTypeFactory
+        set commonStrings [::CommonStrings::getInstance]
+        [my jget logUtil] putF [$commonStrings jget START] [self] [$commonStrings jget CONSTRUCTOR]
+        my jset maxTileId $maxTileId
+        set basicTopViewGeographicMapStrings [::BasicTopViewGeographicMapStrings::getInstance]
+        set geographicMapCellTypeFactory [::GeographicMapCellTypeFactory::getInstance]
+        set geographicMapCellTypeArray [$geographicMapCellTypeFactory getGeographicMapCellTypeArray]
+        set type 0
+        if {[expr {[$geographicMapCellTypeArray get $type] eq {}}]} {
+            ::RaceTrackGeographicMapCellType new [[::CommonStrings::getInstance] jget UNKNOWN] $type 999 0
         } else {
         }
-        my $BLOCK_CELL_TYPE = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->createType($basicTopViewGeographicMapStrings->{DEFAULT}, 1, 1);
-        my $OFF_MAP_CELL_TYPE = $BLOCK_CELL_TYPE;
-        my $FLOOR_CELL_TYPE = $BLOCK_CELL_TYPE;
-        my $DOOR_CELL_TYPE = $BLOCK_CELL_TYPE;
-        my $STAIRS_UP_CELL_TYPE = $BLOCK_CELL_TYPE;
-        my $STAIRS_DOWN_CELL_TYPE = $BLOCK_CELL_TYPE;
-        my $OTHER_CELL_TYPE = $BLOCK_CELL_TYPE;
-        my $keyArray = 'org::allbinary::util::HashtableUtil'->getInstance()->getKeysAsArray($tileTypeToTileIdsMap);
-        my $size = scalar(@{$keyArray});
-        my $idsWithTypeList = undef;
-        my $key = undef;
-        my $basicPlatormGeographicMapCellType = undef;
-        for (my $index = 0; $index < $size; $index++) {
-            $key = $keyArray->[$index];
-            $idsWithTypeList = $tileTypeToTileIdsMap->get($key);
-            if (($key eq $basicTopViewGeographicMapStrings->{WALL})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{WALL}, $idsWithTypeList, 1000);
-                $BLOCK_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{OFF_MAP})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{OFF_MAP}, $idsWithTypeList, 1001);
-                $OFF_MAP_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{FLOOR})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{FLOOR}, $idsWithTypeList, 1);
-                $FLOOR_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{DOOR})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{DOOR}, $idsWithTypeList, 1);
-                $DOOR_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{STAIRS_UP})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{STAIRS_UP}, $idsWithTypeList, 1);
-                $STAIRS_UP_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{STAIRS_DOWN})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{STAIRS_DOWN}, $idsWithTypeList, 1);
-                $STAIRS_DOWN_CELL_TYPE = $basicPlatormGeographicMapCellType;
-            } elsif (($key eq $basicTopViewGeographicMapStrings->{OTHER})) {
-                $basicPlatormGeographicMapCellType = 'org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType'->new($basicTopViewGeographicMapStrings->{OTHER}, $idsWithTypeList, 1);
-                $OTHER_CELL_TYPE = $basicPlatormGeographicMapCellType;
+        set BLOCK_CELL_TYPE [::BasicTopViewGeographicMapCellType::createType [$basicTopViewGeographicMapStrings jget DEFAULT] 1 1]
+        set OFF_MAP_CELL_TYPE $BLOCK_CELL_TYPE
+        set FLOOR_CELL_TYPE $BLOCK_CELL_TYPE
+        set DOOR_CELL_TYPE $BLOCK_CELL_TYPE
+        set STAIRS_UP_CELL_TYPE $BLOCK_CELL_TYPE
+        set STAIRS_DOWN_CELL_TYPE $BLOCK_CELL_TYPE
+        set OTHER_CELL_TYPE $BLOCK_CELL_TYPE
+        set keyArray [[::HashtableUtil::getInstance] getKeysAsArray $tileTypeToTileIdsMap]
+        set size [$keyArray length]
+        set idsWithTypeList {}
+        set key {}
+        set basicPlatormGeographicMapCellType {}
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set key [$keyArray get $index]
+            set idsWithTypeList [$tileTypeToTileIdsMap get $key]
+            if {[expr {$key eq [$basicTopViewGeographicMapStrings jget WALL]}]} {
+                set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget WALL] $idsWithTypeList 1000]
+                set BLOCK_CELL_TYPE $basicPlatormGeographicMapCellType
+            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget OFF_MAP]}]} {
+                set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget OFF_MAP] $idsWithTypeList 1001]
+                set OFF_MAP_CELL_TYPE $basicPlatormGeographicMapCellType
+            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget FLOOR]}]} {
+                set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget FLOOR] $idsWithTypeList 1]
+                set FLOOR_CELL_TYPE $basicPlatormGeographicMapCellType
+            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget DOOR]}]} {
+                set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget DOOR] $idsWithTypeList 1]
+                set DOOR_CELL_TYPE $basicPlatormGeographicMapCellType
+            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget STAIRS_UP]}]} {
+                set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget STAIRS_UP] $idsWithTypeList 1]
+                set STAIRS_UP_CELL_TYPE $basicPlatormGeographicMapCellType
+            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget STAIRS_DOWN]}]} {
+                set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget STAIRS_DOWN] $idsWithTypeList 1]
+                set STAIRS_DOWN_CELL_TYPE $basicPlatormGeographicMapCellType
+            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget OTHER]}]} {
+                set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget OTHER] $idsWithTypeList 1]
+                set OTHER_CELL_TYPE $basicPlatormGeographicMapCellType
             }
         }
-        $self->{BLOCK_CELL_TYPE} = $BLOCK_CELL_TYPE;
-        $self->{OFF_MAP_CELL_TYPE} = $OFF_MAP_CELL_TYPE;
-        $self->{FLOOR_CELL_TYPE} = $FLOOR_CELL_TYPE;
-        $self->{DOOR_CELL_TYPE} = $DOOR_CELL_TYPE;
-        $self->{STAIRS_UP_CELL_TYPE} = $STAIRS_UP_CELL_TYPE;
-        $self->{STAIRS_DOWN_CELL_TYPE} = $STAIRS_DOWN_CELL_TYPE;
-        $self->{OTHER_CELL_TYPE} = $OTHER_CELL_TYPE;
-        $type = $self->{maxTileId} - 1;
-        if (!defined($geographicMapCellTypeArray->[$type])) {
-            'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new($commonStrings->{START}, $type, 1, 0);
+        my jset BLOCK_CELL_TYPE $BLOCK_CELL_TYPE
+        my jset OFF_MAP_CELL_TYPE $OFF_MAP_CELL_TYPE
+        my jset FLOOR_CELL_TYPE $FLOOR_CELL_TYPE
+        my jset DOOR_CELL_TYPE $DOOR_CELL_TYPE
+        my jset STAIRS_UP_CELL_TYPE $STAIRS_UP_CELL_TYPE
+        my jset STAIRS_DOWN_CELL_TYPE $STAIRS_DOWN_CELL_TYPE
+        my jset OTHER_CELL_TYPE $OTHER_CELL_TYPE
+        set type [jint [expr {[my jget maxTileId] - 1}]]
+        if {[expr {[$geographicMapCellTypeArray get $type] eq {}}]} {
+            ::RaceTrackGeographicMapCellType new [$commonStrings jget START] $type 1 0
         } else {
         }
-        $type = $self->{maxTileId} - 2;
-        if (!defined($geographicMapCellTypeArray->[$type])) {
-            'org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType'->new($commonStrings->{START}, $type, 1, 0);
+        set type [jint [expr {[my jget maxTileId] - 2}]]
+        if {[expr {[$geographicMapCellTypeArray get $type] eq {}}]} {
+            ::RaceTrackGeographicMapCellType new [$commonStrings jget START] $type 1 0
         } else {
         }
-    return $self;
-}
+    }
+    
 
+    method getStartType {} {
+        return [jint [expr {[my jget maxTileId] - 1}]]
+    }
+    
 
-sub getStartType {
-    my ($self) = @_;
-        return $self->{maxTileId} - 1;
-}
+    method getEndType {} {
+        return [jint [expr {[my jget maxTileId] - 2}]]
+    }
+    
 
+    method getEmptyType {} {
+        return [[[my jget FLOOR_CELL_TYPE] getTypes] get 0]
+    }
+    
 
-sub getEndType {
-    my ($self) = @_;
-        return $self->{maxTileId} - 2;
-}
-
-
-sub getEmptyType {
-    my ($self) = @_;
-        return $self->{FLOOR_CELL_TYPE}->getTypes()->[0];
-}
-
-
-sub isPath {
-    my ($self, $cellType) = @_;
-        if ($self->{FLOOR_CELL_TYPE}->isType($cellType)) {
-            return 1;
+    method isPath {cellType} {
+        if {[[my jget FLOOR_CELL_TYPE] isType $cellType]} {
+            return true
         }
-        return 0;
+        return false
+    }
+    
+
+    method toString {} {
+        return [[[[[[[[[[[[[[[[::StringMaker new] append "key: WALL/BLOCK_CELL_TYPE: "] append [[my jget BLOCK_CELL_TYPE] toString]] append "key: FLOOR_CELL_TYPE: "] append [[my jget FLOOR_CELL_TYPE] toString]] append "key: OTHER_CELL_TYPE: "] append [[my jget OTHER_CELL_TYPE] toString]] append "key: OFF_MAP_CELL_TYPE: "] append [[my jget OFF_MAP_CELL_TYPE] toString]] append "key: DOOR_CELL_TYPE: "] append [[my jget DOOR_CELL_TYPE] toString]] append "key: STAIRS_DOWN_CELL_TYPE: "] append [[my jget STAIRS_DOWN_CELL_TYPE] toString]] append "key: STAIRS_UP_CELL_TYPE: "] append [[my jget STAIRS_UP_CELL_TYPE] toString]] toString]
+    }
 }
 
-
-sub toString {
-    my ($self) = @_;
-        return 'org::allbinary::logic::string::StringMaker'->new()->append("key: WALL/BLOCK_CELL_TYPE: ")->append($self->{BLOCK_CELL_TYPE}->toString())->append("key: FLOOR_CELL_TYPE: ")->append($self->{FLOOR_CELL_TYPE}->toString())->append("key: OTHER_CELL_TYPE: ")->append($self->{OTHER_CELL_TYPE}->toString())->append("key: OFF_MAP_CELL_TYPE: ")->append($self->{OFF_MAP_CELL_TYPE}->toString())->append("key: DOOR_CELL_TYPE: ")->append($self->{DOOR_CELL_TYPE}->toString())->append("key: STAIRS_DOWN_CELL_TYPE: ")->append($self->{STAIRS_DOWN_CELL_TYPE}->toString())->append("key: STAIRS_UP_CELL_TYPE: ")->append($self->{STAIRS_UP_CELL_TYPE}->toString())->toString();
+namespace eval ::BasicTopViewGeographicMapCellTypeFactory {
 }
 
-use java::lang::Object ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellType ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMapCellType ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::HashtableUtil ();
-use org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapStrings ();
-use org::allbinary::media::graphics::geography::map::topview::BasicTopViewGeographicMapCellType ();
-
-1;
 

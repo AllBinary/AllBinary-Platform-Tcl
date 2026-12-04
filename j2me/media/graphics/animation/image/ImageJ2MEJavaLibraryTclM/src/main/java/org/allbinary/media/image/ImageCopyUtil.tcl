@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
 
+if {[info object isa class ::ImageCopyUtil]} {
+    oo::define ::ImageCopyUtil superclass ::JObject
+} else {
 oo::class create ::ImageCopyUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::ImageCopyUtil {

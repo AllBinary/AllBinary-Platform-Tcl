@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicPlayer}
 
+if {[info object isa class ::NoPlayer]} {
+    oo::define ::NoPlayer superclass ::BasicPlayer
+} else {
 oo::class create ::NoPlayer {
     superclass ::BasicPlayer
+}
 }
 
 oo::define ::NoPlayer {

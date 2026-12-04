@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable
 
+if {[info object isa class ::RepaintBehavior]} {
+    oo::define ::RepaintBehavior superclass ::JObject
+} else {
 oo::class create ::RepaintBehavior {
     superclass ::JObject
+}
 }
 
 oo::define ::RepaintBehavior {

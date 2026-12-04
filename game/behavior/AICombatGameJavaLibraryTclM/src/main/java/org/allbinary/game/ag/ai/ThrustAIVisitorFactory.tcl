@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
 
+if {[info object isa class ::ThrustAIVisitorFactory]} {
+    oo::define ::ThrustAIVisitorFactory superclass ::JObject
+} else {
 oo::class create ::ThrustAIVisitorFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::ThrustAIVisitorFactory {

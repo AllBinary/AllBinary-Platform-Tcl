@@ -11,71 +11,67 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.graphics.canvas.transition.progress
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ProgressCanvas}
 
-package org::allbinary::graphics::canvas::transition::progress::LazyProgressCanvas;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::canvas::transition::progress::ProgressCanvas';
-
-
-
-sub new {
-    my ($class, $title, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($title, $backgroundBasicColor, $foregroundBasicColor);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::LazyProgressCanvas]} {
+    oo::define ::LazyProgressCanvas superclass ::ProgressCanvas
+} else {
+oo::class create ::LazyProgressCanvas {
+    superclass ::ProgressCanvas
+}
 }
 
+oo::define ::LazyProgressCanvas {
+    method initFields_LazyProgressCanvas {} {
+        return
+    }
+    
 
-sub start {
-    my ($self) = @_;
-        $self->SUPER::start();
-        $self->{hasPainted} = 0;
-}
+    constructor {title backgroundBasicColor foregroundBasicColor} {
+        next $title $backgroundBasicColor $foregroundBasicColor
+        my initFields_LazyProgressCanvas
+    }
+    
 
+    method start {} {
+        next
+        my jset hasPainted false
+    }
+    
 
-sub end {
-    my ($self) = @_;
+    method end {} {
         try {
-            $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, $self->{commonStrings}->{END_METHOD_NAME});
-            $self->endActual();
-            $self->{paintable} = $self->{GAUGE_PAINTABLE};
-            'org::allbinary::image::ImageCacheFactory'->getInstance()->runTask();
-            'org::allbinary::image::ImageCacheFactory'->getInstance()->progressEnded();
-        } catch ($e) {
-            $self->{logUtil}->putF($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{END_METHOD_NAME});
+            [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget END_METHOD_NAME]
+            my endActual
+            my jset paintable [my jget GAUGE_PAINTABLE]
+            [::ImageCacheFactory::getInstance] runTask
+            [::ImageCacheFactory::getInstance] progressEnded
+        } on error {e} {
+            [my jget logUtil] putF [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget END_METHOD_NAME]
         }
-}
+    }
+    
 
+    method inGame {} {
+        my jset inGameProcessor [::Processor::getInstance]
+    }
+    
 
-sub inGame {
-    my ($self) = @_;
-        $self->{inGameProcessor} = 'org::allbinary::canvas::Processor'->getInstance();
-}
+    method endFromInitialLazyLoadingComplete {} {
+        next
+        my jset paintable [::NullPaintable::getInstance]
+    }
+    
 
-
-sub endFromInitialLazyLoadingComplete {
-    my ($self) = @_;
-        $self->SUPER::endFromInitialLazyLoadingComplete();
-        $self->{paintable} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
-}
-
-
-sub endIfPaintedSinceStart {
-    my ($self) = @_;
-        if ($self->{paintable} == $self->{GAUGE_PAINTABLE} && $self->{hasPainted}) {
-            $self->endFromInitialLazyLoadingComplete();
+    method endIfPaintedSinceStart {} {
+        if {[expr {[expr {[my jget paintable] == [my jget GAUGE_PAINTABLE]}] && [my jget hasPainted]}]} {
+            my endFromInitialLazyLoadingComplete
         }
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::canvas::Processor ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::image::ImageCacheFactory ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
+namespace eval ::LazyProgressCanvas {
+}
 
-1;
 

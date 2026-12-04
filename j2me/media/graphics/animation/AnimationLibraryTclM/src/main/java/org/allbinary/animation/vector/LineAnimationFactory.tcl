@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.vector
 
+if {[info object isa class ::LineAnimationFactory]} {
+    oo::define ::LineAnimationFactory superclass ::JObject
+} else {
 oo::class create ::LineAnimationFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::LineAnimationFactory {

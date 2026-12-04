@@ -11,39 +11,55 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map.racetrack
 
-package org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBaseFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBaseFactory'->new() };
-
-
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBaseFactory::instance;
+if {[info object isa class ::CustomMapGeneratorBaseFactory]} {
+    oo::define ::CustomMapGeneratorBaseFactory superclass ::JObject
+} else {
+oo::class create ::CustomMapGeneratorBaseFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::CustomMapGeneratorBaseFactory {
+    method initFields_CustomMapGeneratorBaseFactory {} {
+        return
+    }
+    
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+    constructor {} {
+        next
+        my initFields_CustomMapGeneratorBaseFactory
+    }
+    
+
+    method create {raceTrackGeographicMap} {
+        return [::CustomMapGeneratorBase new]
+    }
 }
 
-
-# throws Exception
-sub create {
-    my ($self, $raceTrackGeographicMap) = @_;
-        return 'org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase'->new();
+namespace eval ::CustomMapGeneratorBaseFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::CustomMapGeneratorBaseFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::CustomMapGeneratorBaseFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::media::graphics::geography::map::racetrack::CustomMapGeneratorBase ();
-
-1;
 

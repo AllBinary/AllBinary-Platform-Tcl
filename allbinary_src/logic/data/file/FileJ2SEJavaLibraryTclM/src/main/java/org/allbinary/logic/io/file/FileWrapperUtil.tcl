@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
 
+if {[info object isa class ::FileWrapperUtil]} {
+    oo::define ::FileWrapperUtil superclass ::JObject
+} else {
 oo::class create ::FileWrapperUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::FileWrapperUtil {

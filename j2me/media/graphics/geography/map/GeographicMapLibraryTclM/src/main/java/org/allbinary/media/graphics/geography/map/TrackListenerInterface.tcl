@@ -11,22 +11,28 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-# Java interface
-package org::allbinary::media::graphics::geography::map::TrackListenerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub finished {
-    my ($self, $layerInterface) = @_;
-    die "abstract method finished";
+if {[info object isa class ::TrackListenerInterface]} {
+    oo::define ::TrackListenerInterface superclass ::JObject
+} else {
+oo::class create ::TrackListenerInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::layer::AllBinaryLayer ();
+oo::define ::TrackListenerInterface {
+    method initFields_TrackListenerInterface {} {
+        return
+    }
+    
 
-1;
+    method finished {layerInterface} {
+        error [jexception AbstractMethodError finished]
+    }
+}
+
+namespace eval ::TrackListenerInterface {
+}
+
 

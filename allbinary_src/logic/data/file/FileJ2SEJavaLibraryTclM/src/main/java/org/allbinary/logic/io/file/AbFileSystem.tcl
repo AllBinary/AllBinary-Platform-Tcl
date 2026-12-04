@@ -14,8 +14,12 @@
 # package org.allbinary.logic.io.file
 
 #FileJ2SE should be the same as J2SEForJ2ME
+if {[info object isa class ::AbFileSystem]} {
+    oo::define ::AbFileSystem superclass ::JObject
+} else {
 oo::class create ::AbFileSystem {
     superclass ::JObject
+}
 }
 
 oo::define ::AbFileSystem {

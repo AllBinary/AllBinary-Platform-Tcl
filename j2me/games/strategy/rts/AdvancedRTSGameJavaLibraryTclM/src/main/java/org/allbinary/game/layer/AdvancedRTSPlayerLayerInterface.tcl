@@ -11,43 +11,43 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
 
-# Java interface
-package org::allbinary::game::layer::AdvancedRTSPlayerLayerInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::RTSPlayerLayerInterface';
-
-
-
-sub getAdvancedPlayerOwnedRTSLayers {
-    my ($self) = @_;
-    die "abstract method getAdvancedPlayerOwnedRTSLayers";
+if {[info object isa class ::AdvancedRTSPlayerLayerInterface]} {
+    oo::define ::AdvancedRTSPlayerLayerInterface superclass ::JObject
+} else {
+oo::class create ::AdvancedRTSPlayerLayerInterface {
+    superclass ::JObject
+}
 }
 
+oo::define ::AdvancedRTSPlayerLayerInterface {
+    method initFields_AdvancedRTSPlayerLayerInterface {} {
+        return
+    }
+    
 
-sub isLocalPlayer {
-    my ($self) = @_;
-    die "abstract method isLocalPlayer";
+    method getAdvancedPlayerOwnedRTSLayers {} {
+        error [jexception AbstractMethodError getAdvancedPlayerOwnedRTSLayers]
+    }
+    
+
+    method isLocalPlayer {} {
+        error [jexception AbstractMethodError isLocalPlayer]
+    }
+    
+
+    method getGameType {} {
+        error [jexception AbstractMethodError getGameType]
+    }
+    
+
+    method getDecalBasicColor {} {
+        error [jexception AbstractMethodError getDecalBasicColor]
+    }
 }
 
-
-sub getGameType {
-    my ($self) = @_;
-    die "abstract method getGameType";
+namespace eval ::AdvancedRTSPlayerLayerInterface {
 }
 
-
-sub getDecalBasicColor {
-    my ($self) = @_;
-    die "abstract method getDecalBasicColor";
-}
-
-use org::allbinary::game::GameType ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-
-1;
 

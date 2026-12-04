@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.cache
 
+if {[info object isa class ::PoolInterface]} {
+    oo::define ::PoolInterface superclass ::JObject
+} else {
 oo::class create ::PoolInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::PoolInterface {

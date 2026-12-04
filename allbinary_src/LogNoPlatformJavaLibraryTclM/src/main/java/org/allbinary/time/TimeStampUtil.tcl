@@ -14,8 +14,12 @@
 # package org.allbinary.time
 
 #NoPlatform
+if {[info object isa class ::TimeStampUtil]} {
+    oo::define ::TimeStampUtil superclass ::JObject
+} else {
 oo::class create ::TimeStampUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::TimeStampUtil {

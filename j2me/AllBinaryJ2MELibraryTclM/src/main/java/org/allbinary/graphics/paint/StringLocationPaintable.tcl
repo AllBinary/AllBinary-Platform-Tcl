@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.paint
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LocationPaintable}
 
+if {[info object isa class ::StringLocationPaintable]} {
+    oo::define ::StringLocationPaintable superclass ::LocationPaintable
+} else {
 oo::class create ::StringLocationPaintable {
     superclass ::LocationPaintable
+}
 }
 
 oo::define ::StringLocationPaintable {

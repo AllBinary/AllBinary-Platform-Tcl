@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.weapon.mine
 
+if {[info object isa class ::MineLayerFactory]} {
+    oo::define ::MineLayerFactory superclass ::JObject
+} else {
 oo::class create ::MineLayerFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::MineLayerFactory {

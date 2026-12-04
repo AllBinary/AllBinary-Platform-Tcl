@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.math
 
+if {[info object isa class ::LayerDistanceUtil]} {
+    oo::define ::LayerDistanceUtil superclass ::JObject
+} else {
 oo::class create ::LayerDistanceUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::LayerDistanceUtil {

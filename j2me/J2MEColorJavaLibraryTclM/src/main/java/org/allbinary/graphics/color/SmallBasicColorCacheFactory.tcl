@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
 
+if {[info object isa class ::SmallBasicColorCacheFactory]} {
+    oo::define ::SmallBasicColorCacheFactory superclass ::JObject
+} else {
 oo::class create ::SmallBasicColorCacheFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::SmallBasicColorCacheFactory {

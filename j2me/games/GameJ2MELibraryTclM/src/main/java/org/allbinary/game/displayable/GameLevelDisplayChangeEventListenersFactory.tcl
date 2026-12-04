@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable
 
+if {[info object isa class ::GameLevelDisplayChangeEventListenersFactory]} {
+    oo::define ::GameLevelDisplayChangeEventListenersFactory superclass ::JObject
+} else {
 oo::class create ::GameLevelDisplayChangeEventListenersFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::GameLevelDisplayChangeEventListenersFactory {

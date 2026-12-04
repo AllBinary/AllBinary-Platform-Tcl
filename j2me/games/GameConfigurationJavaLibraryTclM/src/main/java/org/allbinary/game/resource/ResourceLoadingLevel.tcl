@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.resource
 
+if {[info object isa class ::ResourceLoadingLevel]} {
+    oo::define ::ResourceLoadingLevel superclass ::JObject
+} else {
 oo::class create ::ResourceLoadingLevel {
     superclass ::JObject
+}
 }
 
 oo::define ::ResourceLoadingLevel {

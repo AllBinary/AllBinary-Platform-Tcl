@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io
 
+if {[info object isa class ::BufferedWriterUtil]} {
+    oo::define ::BufferedWriterUtil superclass ::JObject
+} else {
 oo::class create ::BufferedWriterUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::BufferedWriterUtil {

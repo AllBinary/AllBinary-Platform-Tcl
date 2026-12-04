@@ -11,22 +11,28 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
 
-# Java interface
-package org::allbinary::game::input::SelectRTSLayerVisitorFactoryInterface;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-
-
-
-sub create {
-    my ($self, $selectedRTSLayersPlayerGameInput) = @_;
-    die "abstract method create";
+if {[info object isa class ::SelectRTSLayerVisitorFactoryInterface]} {
+    oo::define ::SelectRTSLayerVisitorFactoryInterface superclass ::JObject
+} else {
+oo::class create ::SelectRTSLayerVisitorFactoryInterface {
+    superclass ::JObject
+}
 }
 
-use org::allbinary::logic::util::visitor::Visitor ();
+oo::define ::SelectRTSLayerVisitorFactoryInterface {
+    method initFields_SelectRTSLayerVisitorFactoryInterface {} {
+        return
+    }
+    
 
-1;
+    method create {selectedRTSLayersPlayerGameInput} {
+        error [jexception AbstractMethodError create]
+    }
+}
+
+namespace eval ::SelectRTSLayerVisitorFactoryInterface {
+}
+
 

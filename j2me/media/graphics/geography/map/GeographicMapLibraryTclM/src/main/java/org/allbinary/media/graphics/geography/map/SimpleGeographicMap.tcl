@@ -11,113 +11,106 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.media.graphics.geography.map
 
-package org::allbinary::media::graphics::geography::map::SimpleGeographicMap;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{id} = undef;
-    $self->{name} = undef;
-    $self->{cellTypeIdToGeographicMapCellType} = undef;
-    $self->{tiledLayer} = undef;
-    $self->{foregroundBasicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{NULL_COLOR};
-    $self->{backgroundBasicColor} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{NULL_COLOR};
-    $self->{geographicMapCellTypeFactory} = 'org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory'->getInstance();
+if {[info object isa class ::SimpleGeographicMap]} {
+    oo::define ::SimpleGeographicMap superclass ::JObject
+} else {
+oo::class create ::SimpleGeographicMap {
+    superclass ::JObject
+}
 }
 
+oo::define ::SimpleGeographicMap {
+    method initFields_SimpleGeographicMap {} {
+        my jset commonStrings {}
+        my jset id {}
+        my jset name {}
+        my jset cellTypeIdToGeographicMapCellType {}
+        my jset tiledLayer {}
+        my jset foregroundBasicColor {}
+        my jset backgroundBasicColor {}
+        my jset geographicMapCellTypeFactory {}
+        my jset commonStrings [::CommonStrings::getInstance]
+        
+        
+        
+        
+        my jset foregroundBasicColor [[::BasicColorFactory::getInstance] jget NULL_COLOR]
+        my jset backgroundBasicColor [[::BasicColorFactory::getInstance] jget NULL_COLOR]
+        my jset geographicMapCellTypeFactory [::GeographicMapCellTypeFactory::getInstance]
+        return
+    }
+    
 
-sub new {
-    my ($class, $id, $name, $cellTypeIdToGeographicMapCellType, $tiledLayer, $foregroundBasicColor, $backgroundBasicColor) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-        $self->{id} = $id;
-        $self->{name} = $name;
-        $self->{cellTypeIdToGeographicMapCellType} = $cellTypeIdToGeographicMapCellType;
-        $self->{tiledLayer} = $tiledLayer;
-        $self->setBackgroundBasicColor($backgroundBasicColor);
-        $self->setForegroundBasicColor($foregroundBasicColor);
-    return $self;
-}
+    constructor {id name cellTypeIdToGeographicMapCellType tiledLayer foregroundBasicColor backgroundBasicColor} {
+        next
+        my initFields_SimpleGeographicMap
+        my jset id $id
+        my jset name $name
+        my jset cellTypeIdToGeographicMapCellType $cellTypeIdToGeographicMapCellType
+        my jset tiledLayer $tiledLayer
+        my setBackgroundBasicColor $backgroundBasicColor
+        my setForegroundBasicColor $foregroundBasicColor
+    }
+    
 
+    method getId {} {
+        return [my jget id]
+    }
+    
 
-sub getId {
-    my ($self) = @_;
-        return $self->{id};
-}
+    method getName {} {
+        return [my jget name]
+    }
+    
 
+    method reset {} {
+    }
+    
 
-sub getName {
-    my ($self) = @_;
-        return $self->{name};
-}
+    method getAllBinaryTiledLayer {} {
+        return [my jget tiledLayer]
+    }
+    
 
-
-sub reset {
-    my ($self) = @_;
-}
-
-
-sub getAllBinaryTiledLayer {
-    my ($self) = @_;
-        return $self->{tiledLayer};
-}
-
-
-# throws Exception
-sub getCellTypeAt {
-    my ($self, $cellPosition) = @_;
-        my $i_column = $cellPosition->getColumn();
-        my $i_row = $cellPosition->getRow();
-        my $cellTypeId = $self->{tiledLayer}->getCell($i_column, $i_row);
-        if ($cellTypeId < 0) {
-            $cellTypeId = $self->{tiledLayer}->getAnimatedTile($cellTypeId);
+    method getCellTypeAt {cellPosition} {
+        set i_column [$cellPosition getColumn]
+        set i_row [$cellPosition getRow]
+        set cellTypeId [[my jget tiledLayer] getCell $i_column $i_row]
+        if {[expr {$cellTypeId < 0}]} {
+            set cellTypeId [[my jget tiledLayer] getAnimatedTile $cellTypeId]
         }
-        return $self->{geographicMapCellTypeFactory}->get($self->{cellTypeIdToGeographicMapCellType}->[$cellTypeId]);
+        return [[my jget geographicMapCellTypeFactory] get [[my jget cellTypeIdToGeographicMapCellType] get $cellTypeId]]
+    }
+    
+
+    method getCellTypeFromMapCellTypeInt {cellTypeId} {
+        return [[my jget cellTypeIdToGeographicMapCellType] get $cellTypeId]
+    }
+    
+
+    method getForegroundBasicColor {} {
+        return [my jget foregroundBasicColor]
+    }
+    
+
+    method setForegroundBasicColor {foregroundBasicColor} {
+        my jset foregroundBasicColor $foregroundBasicColor
+    }
+    
+
+    method getBackgroundBasicColor {} {
+        return [my jget backgroundBasicColor]
+    }
+    
+
+    method setBackgroundBasicColor {backgroundBasicColor} {
+        my jset backgroundBasicColor $backgroundBasicColor
+    }
 }
 
-
-sub getCellTypeFromMapCellTypeInt {
-    my ($self, $cellTypeId) = @_;
-        return $self->{cellTypeIdToGeographicMapCellType}->[$cellTypeId];
+namespace eval ::SimpleGeographicMap {
 }
 
-
-sub getForegroundBasicColor {
-    my ($self) = @_;
-        return $self->{foregroundBasicColor};
-}
-
-
-sub setForegroundBasicColor {
-    my ($self, $foregroundBasicColor) = @_;
-        $self->{foregroundBasicColor} = $foregroundBasicColor;
-}
-
-
-sub getBackgroundBasicColor {
-    my ($self) = @_;
-        return $self->{backgroundBasicColor};
-}
-
-
-sub setBackgroundBasicColor {
-    my ($self, $backgroundBasicColor) = @_;
-        $self->{backgroundBasicColor} = $backgroundBasicColor;
-}
-
-use java::lang::Object ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellTypeFactory ();
-
-1;
 

@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AnalogLocationInputProcessor}
 
+if {[info object isa class ::DirectionalAnalogLocationInputProcessor]} {
+    oo::define ::DirectionalAnalogLocationInputProcessor superclass ::AnalogLocationInputProcessor
+} else {
 oo::class create ::DirectionalAnalogLocationInputProcessor {
     superclass ::AnalogLocationInputProcessor
+}
 }
 
 oo::define ::DirectionalAnalogLocationInputProcessor {

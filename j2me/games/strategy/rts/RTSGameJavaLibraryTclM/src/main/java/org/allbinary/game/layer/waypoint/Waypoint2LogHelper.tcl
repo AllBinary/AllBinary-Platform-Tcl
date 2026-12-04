@@ -11,139 +11,133 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.waypoint
 
-package org::allbinary::game::layer::waypoint::Waypoint2LogHelper;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::waypoint::Waypoint2LogHelper'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::Waypoint2LogHelper]} {
+    oo::define ::Waypoint2LogHelper superclass ::JObject
+} else {
+oo::class create ::Waypoint2LogHelper {
+    superclass ::JObject
+}
 }
 
+oo::define ::Waypoint2LogHelper {
+    method initFields_Waypoint2LogHelper {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::waypoint::Waypoint2LogHelper::instance;
+    constructor {} {
+        next
+        my initFields_Waypoint2LogHelper
+    }
+    
+    
+
+    method initRange {associatedAdvancedRTSGameLayer closeRange sensorRange} {
+    }
+    
+
+    method processPossibleTarget {associatedAdvancedRTSGameLayer unitWaypointBehavior2 layerInterface anotherTargetDistance isShorterThanCurrentTargetDistance isCurrentTargetDestroyed} {
+    }
+    
+
+    method processSetTarget {associatedAdvancedRTSGameLayer unitWaypointBehavior2 layerInterface anotherTargetDistance} {
+    }
+    
+
+    method processPossibleTargetCloser {associatedAdvancedRTSGameLayer unitWaypointBehavior2 layerInterface anotherTargetDistance} {
+    }
+    
+
+    method setTarget {associatedAdvancedRTSGameLayer unitWaypointBehavior2 layerInterface anotherTargetDistance} {
+    }
+    
+
+    method setTargetPath {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method setTargetPathIgnoreNewPath {associatedAdvancedRTSGameLayer unitWaypointBehavior2} {
+    }
+    
+
+    method processWaypoint {associatedAdvancedRTSGameLayer unitWaypointBehavior2 targetLayer size} {
+    }
+    
+
+    method processWaypointTracked {associatedAdvancedRTSGameLayer unitWaypointBehavior2} {
+    }
+    
+
+    method processWaypointTrackedVisit {associatedAdvancedRTSGameLayer geographicMapCellPosition} {
+    }
+    
+
+    method processWaypointTrackedWithoutProgress {associatedAdvancedRTSGameLayer reason} {
+    }
+    
+
+    method wander {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method targetDestroyed {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method processTargeting {associatedAdvancedRTSGameLayer dx dy} {
+    }
+    
+
+    method processTargetingNonWayPoint {associatedAdvancedRTSGameLayer dx dy} {
+    }
+    
+
+    method removeWaypoint {associatedAdvancedRTSGameLayer unitWaypointBehavior2 waypointLayer reason} {
+    }
+    
+
+    method removeWaypointList {associatedAdvancedRTSGameLayer unitWaypointBehavior2 list} {
+    }
+    
+
+    method removeWaypointClear {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method clearTarget {associatedAdvancedRTSGameLayer} {
+    }
+    
+
+    method addWaypointFromUser {associatedAdvancedRTSGameLayer advancedRTSGameLayer} {
+    }
+    
+
+    method targetMovedSoRetarget {associatedAdvancedRTSGameLayer} {
+    }
 }
 
-
-sub initRange {
-    my ($self, $associatedAdvancedRTSGameLayer, $closeRange, $sensorRange) = @_;
+namespace eval ::Waypoint2LogHelper {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::Waypoint2LogHelper new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::Waypoint2LogHelper::staticGet_instance]
+    }
 }
 
-
-sub processPossibleTarget {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2, $layerInterface, $anotherTargetDistance, $isShorterThanCurrentTargetDistance, $isCurrentTargetDestroyed) = @_;
-}
-
-
-sub processSetTarget {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2, $layerInterface, $anotherTargetDistance) = @_;
-}
-
-
-sub processPossibleTargetCloser {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2, $layerInterface, $anotherTargetDistance) = @_;
-}
-
-
-sub setTarget {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2, $layerInterface, $anotherTargetDistance) = @_;
-}
-
-
-sub setTargetPath {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub setTargetPathIgnoreNewPath {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2) = @_;
-}
-
-
-sub processWaypoint {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2, $targetLayer, $size) = @_;
-}
-
-
-sub processWaypointTracked {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2) = @_;
-}
-
-
-sub processWaypointTrackedVisit {
-    my ($self, $associatedAdvancedRTSGameLayer, $geographicMapCellPosition) = @_;
-}
-
-
-sub processWaypointTrackedWithoutProgress {
-    my ($self, $associatedAdvancedRTSGameLayer, $reason) = @_;
-}
-
-
-sub wander {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub targetDestroyed {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub processTargeting {
-    my ($self, $associatedAdvancedRTSGameLayer, $dx, $dy) = @_;
-}
-
-
-sub processTargetingNonWayPoint {
-    my ($self, $associatedAdvancedRTSGameLayer, $dx, $dy) = @_;
-}
-
-
-sub removeWaypoint {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2, $waypointLayer, $reason) = @_;
-}
-
-
-sub removeWaypointList {
-    my ($self, $associatedAdvancedRTSGameLayer, $unitWaypointBehavior2, $list) = @_;
-}
-
-
-sub removeWaypointClear {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub clearTarget {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-
-sub addWaypointFromUser {
-    my ($self, $associatedAdvancedRTSGameLayer, $advancedRTSGameLayer) = @_;
-}
-
-
-sub targetMovedSoRetarget {
-    my ($self, $associatedAdvancedRTSGameLayer) = @_;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::util::BasicArrayList ();
-
-1;
 

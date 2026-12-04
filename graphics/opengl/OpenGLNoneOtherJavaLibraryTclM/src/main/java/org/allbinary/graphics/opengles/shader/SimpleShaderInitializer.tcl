@@ -12,9 +12,14 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.opengles.shader
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ShaderInitializer}
 
+if {[info object isa class ::SimpleShaderInitializer]} {
+    oo::define ::SimpleShaderInitializer superclass ::ShaderInitializer
+} else {
 oo::class create ::SimpleShaderInitializer {
     superclass ::ShaderInitializer
+}
 }
 
 oo::define ::SimpleShaderInitializer {

@@ -11,264 +11,225 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PlayerGameInput}
 
-package org::allbinary::game::input::ScrollMapPlayerGameInput;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use parent -norequire,'org::allbinary::game::input::PlayerGameInput';
-
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{inputProcessorArray} = [(undef) x ('org::allbinary::game::input::InputFactory'->getInstance()->{MAX})];
-    $self->{border} = 150;
-    $self->{inputList} = undef;
-    $self->{isSingleKeyProcessing} = 'org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance()->{SINGLE_KEY_REPEAT_PRESS}) || 'org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::InputFeatureFactory'->getInstance()->{SINGLE_KEY_PRESS});
-    $self->{geographicMapInterface} = undef;
-    $self->{maxBottom} = 0;
-    $self->{maxRight} = 0;
-    $self->{scrollMapEvent} = 'org::allbinary::layer::event::ScrollMapEvent'->new($self);
+if {[info object isa class ::ScrollMapPlayerGameInput]} {
+    oo::define ::ScrollMapPlayerGameInput superclass ::PlayerGameInput
+} else {
+oo::class create ::ScrollMapPlayerGameInput {
+    superclass ::PlayerGameInput
+}
 }
 
+oo::define ::ScrollMapPlayerGameInput {
+    method initFields_ScrollMapPlayerGameInput {} {
+        my jset inputProcessorArray {}
+        my jset border 0
+        my jset inputList {}
+        my jset isSingleKeyProcessing false
+        my jset geographicMapInterface {}
+        my jset maxBottom 0
+        my jset maxRight 0
+        my jset scrollMapEvent {}
+        my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {}]
+        my jset border 150
+        
+        my jset isSingleKeyProcessing [expr {[[::Features::getInstance] isFeature [[::InputFeatureFactory::getInstance] jget SINGLE_KEY_REPEAT_PRESS]] || [[::Features::getInstance] isFeature [[::InputFeatureFactory::getInstance] jget SINGLE_KEY_PRESS]]}]
+        
+        my jset maxBottom 0
+        my jset maxRight 0
+        my jset scrollMapEvent [::ScrollMapEvent new [self]]
+        return
+    }
+    
 
-sub new {
-    my ($class, $geographicMapInterface, $list, $playerInputId) = @_;
-    my $self = $class->SUPER::new($list, 'org::allbinary::util::BasicArrayListD'->new(), $playerInputId);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->initInputProcessors();
-        $self->{geographicMapInterface} = $geographicMapInterface;
-        $self->{inputList} = $list;
-        $self->init();
-    return $self;
-}
+    constructor {geographicMapInterface list playerInputId} {
+        next $list [::BasicArrayListD new] $playerInputId
+        my initFields_ScrollMapPlayerGameInput
+        my initInputProcessors
+        my jset geographicMapInterface $geographicMapInterface
+        my jset inputList $list
+        my init
+    }
+    
 
+    method move {dx dy} {
+        set terrainTiledLayer [[my jget geographicMapInterface] getAllBinaryTiledLayer]
+        $terrainTiledLayer moveDXY [expr {-$dx}] [expr {-$dy}]
+        [my jget scrollMapEvent] setDxDy [expr {-$dx}] [expr {-$dy}]
+        [::ScrollMapEventHandler::getInstance] fireEvent [my jget scrollMapEvent]
+    }
+    
 
-# throws Exception
-sub move {
-    my ($self, $dx, $dy) = @_;
-        my $terrainTiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
-        $terrainTiledLayer->moveDXY(-$dx, -$dy);
-        $self->{scrollMapEvent}->setDxDy(-$dx, -$dy);
-        'org::allbinary::layer::event::ScrollMapEventHandler'->getInstance()->fireEvent($self->{scrollMapEvent});
-}
+    method init {} {
+        my jset maxBottom [my getSpecialHeight]
+        my jset maxRight [my getSpecialWidth]
+    }
+    
 
-
-sub init {
-    my ($self) = @_;
-        $self->{maxBottom} = $self->getSpecialHeight();
-        $self->{maxRight} = $self->getSpecialWidth();
-}
-
-
-# throws Exception
-sub scrollMiddleX {
-    my ($self) = @_;
-        my $terrainTiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        $self->move(-$terrainTiledLayer->getXP(), 0);
-        if ($terrainTiledLayer->getWidth() < $displayInfo->getLastWidth()) {
-            my $diffX = (POSIX::floor((($displayInfo->getLastWidth() - $terrainTiledLayer->getWidth())) / (2 ** (1))));
-            $self->move(-$diffX, 0);
+    method scrollMiddleX {} {
+        set terrainTiledLayer [[my jget geographicMapInterface] getAllBinaryTiledLayer]
+        set displayInfo [::DisplayInfoSingleton::getInstance]
+        my move [expr {-[$terrainTiledLayer getXP]}] 0
+        if {[expr {[$terrainTiledLayer getWidth] < [$displayInfo getLastWidth]}]} {
+            set diffX ([expr {([expr {[$displayInfo getLastWidth] - [$terrainTiledLayer getWidth]}]) >> 1}])
+            my move [expr {-$diffX}] 0
         } else {
-            my $diffX = (POSIX::floor((($terrainTiledLayer->getWidth() - $displayInfo->getLastWidth())) / (2 ** (1))));
-            $self->move($diffX, 0);
+            set diffX ([expr {([expr {[$terrainTiledLayer getWidth] - [$displayInfo getLastWidth]}]) >> 1}])
+            my move $diffX 0
         }
-}
+    }
+    
 
-
-# throws Exception
-sub scrollY {
-    my ($self, $anchor) = @_;
-        my $terrainTiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        if ($anchor == $javax::microedition::lcdui::Graphics::TOP) {
-            $self->{logUtil}->putF("Top", $self, "scrollY");
-        } elsif ($anchor == $javax::microedition::lcdui::Graphics::BOTTOM) {
-            $self->{logUtil}->putF("Bottom", $self, "scrollY");
-            my $diffY = ($terrainTiledLayer->getHeight() - $displayInfo->getLastHeight());
-            $self->move(0, $diffY);
-        } elsif ($anchor == $javax::microedition::lcdui::Graphics::VCENTER) {
-            $self->{logUtil}->putF("Center", $self, "scrollY");
-            my $diffY = ($terrainTiledLayer->getHeight() - $displayInfo->getLastHeight()) / 2;
-            $self->move(0, $diffY);
+    method scrollY {anchor} {
+        set terrainTiledLayer [[my jget geographicMapInterface] getAllBinaryTiledLayer]
+        set displayInfo [::DisplayInfoSingleton::getInstance]
+        if {[expr {$anchor == [::Graphics::staticGet_TOP]}]} {
+            [my jget logUtil] putF "Top" [self] "scrollY"
+        } elseif {[expr {$anchor == [::Graphics::staticGet_BOTTOM]}]} {
+            [my jget logUtil] putF "Bottom" [self] "scrollY"
+            set diffY ([expr {[$terrainTiledLayer getHeight] - [$displayInfo getLastHeight]}])
+            my move 0 $diffY
+        } elseif {[expr {$anchor == [::Graphics::staticGet_VCENTER]}]} {
+            [my jget logUtil] putF "Center" [self] "scrollY"
+            set diffY [expr {([expr {[$terrainTiledLayer getHeight] - [$displayInfo getLastHeight]}]) / 2}]
+            my move 0 $diffY
         } else {
-            die ("No Such Anchor Supported");
+            error [jexception Exception "No Such Anchor Supported"]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub up {
-    my ($self) = @_;
-        my $y = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP() - 10;
-        if ($self->keepOnMapMinY($y)) {
-            $self->move(0, -10);
+    method up {} {
+        set y [expr {[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP] - 10}]
+        if {[my keepOnMapMinY $y]} {
+            my move 0 [expr {-10}]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub down {
-    my ($self) = @_;
-        my $y = -$self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP() + 10;
-        if ($self->keepOnMapMaxY($y)) {
-            $self->move(0, 10);
+    method down {} {
+        set y [expr {[expr {-[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP]}] + 10}]
+        if {[my keepOnMapMaxY $y]} {
+            my move 0 10
         }
-}
+    }
+    
 
-
-# throws Exception
-sub right {
-    my ($self) = @_;
-        my $x = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP() + 10;
-        if ($self->keepOnMapMinX($x)) {
-            $self->move(10, 0);
+    method right {} {
+        set x [expr {[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP] + 10}]
+        if {[my keepOnMapMinX $x]} {
+            my move 10 0
         }
-}
+    }
+    
 
-
-# throws Exception
-sub left {
-    my ($self) = @_;
-        my $x = -$self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP() - 10;
-        if ($self->keepOnMapMaxX($x)) {
-            $self->move(-10, 0);
+    method left {} {
+        set x [expr {[expr {-[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP]}] - 10}]
+        if {[my keepOnMapMaxX $x]} {
+            my move [expr {-10}] 0
         }
-}
+    }
+    
 
+    method initInputProcessors {} {
+        [my jget inputProcessorArray] set [::Canvas::staticGet_UP] [::ScrollMapUpGameInputProcessor new [self]]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_DOWN] [::ScrollMapDownGameInputProcessor new [self]]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM9] [::ScrollMapRightGameInputProcessor new [self]]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM7] [::ScrollMapLeftGameInputProcessor new [self]]
+        ::GameInputProcessorUtil::init [my jget inputProcessorArray]
+    }
+    
 
-sub initInputProcessors {
-    my ($self) = @_;
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::UP] = 'org::allbinary::game::input::ScrollMapUpGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::DOWN] = 'org::allbinary::game::input::ScrollMapDownGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM9] = 'org::allbinary::game::input::ScrollMapRightGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM7] = 'org::allbinary::game::input::ScrollMapLeftGameInputProcessor'->new($self);
-        'org::allbinary::game::input::GameInputProcessorUtil'->init($self->{inputProcessorArray});
-}
+    method processInputKey {key} {
+        [[my jget inputProcessorArray] get $key] processEvent [::AllBinaryGameLayerManager::getNullInstance] [::GameKeyEvent::staticGet_NONE]
+    }
+    
 
-
-# throws Exception
-sub processInputKey {
-    my ($self, $key) = @_;
-        $self->{inputProcessorArray}->[$key]->processEvent('org::allbinary::game::layer::AllBinaryGameLayerManager'->getNullInstance(), $org::allbinary::game::input::event::GameKeyEvent::NONE);
-}
-
-
-# throws Exception
-sub processInput {
-    my ($self, $layerManager) = @_;
+    method processInput {layerManager} {
         try {
-            my $size = $self->{inputList}->size();
-            my $key = 0;
-            for (my $index = 0; $index < $size; $index++) {
-                my $gameKeyEvent = $self->{inputList}->get($index);
-                $key = $gameKeyEvent->getKey();
-                $self->processInputKey($key);
+            set size [[my jget inputList] size]
+            set key 0
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set gameKeyEvent [[my jget inputList] get $index]
+                set key [$gameKeyEvent getKey]
+                my processInputKey $key
             }
-            if ($self->{isSingleKeyProcessing}) {
-                $self->clear();
+            if {[my jget isSingleKeyProcessing]} {
+                my clear
             } else {
-                $self->update();
+                my update
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, $self->{gameInputStrings}->{PROCESS_INPUT}, $e);
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget PROCESS_INPUT] $e
         }
-}
+    }
+    
 
-
-sub getSpecialHeight {
-    my ($self) = @_;
-        my $terrainTiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        if ($terrainTiledLayer->getHeight() > $displayInfo->getLastHeight()) {
-            return $terrainTiledLayer->getHeight() - $displayInfo->getLastHeight();
+    method getSpecialHeight {} {
+        set terrainTiledLayer [[my jget geographicMapInterface] getAllBinaryTiledLayer]
+        set displayInfo [::DisplayInfoSingleton::getInstance]
+        if {[expr {[$terrainTiledLayer getHeight] > [$displayInfo getLastHeight]}]} {
+            return [expr {[$terrainTiledLayer getHeight] - [$displayInfo getLastHeight]}]
         } else {
-            return $displayInfo->getLastHeight() - $terrainTiledLayer->getHeight() + $terrainTiledLayer->getCellHeight();
+            return [expr {[expr {[$displayInfo getLastHeight] - [$terrainTiledLayer getHeight]}] + [$terrainTiledLayer getCellHeight]}]
         }
-}
+    }
+    
 
-
-sub getSpecialWidth {
-    my ($self) = @_;
-        my $terrainTiledLayer = $self->{geographicMapInterface}->getAllBinaryTiledLayer();
-        my $displayInfo = 'org::allbinary::graphics::displayable::DisplayInfoSingleton'->getInstance();
-        if ($terrainTiledLayer->getWidth() > $displayInfo->getLastWidth()) {
-            return $terrainTiledLayer->getWidth() - $displayInfo->getLastWidth();
+    method getSpecialWidth {} {
+        set terrainTiledLayer [[my jget geographicMapInterface] getAllBinaryTiledLayer]
+        set displayInfo [::DisplayInfoSingleton::getInstance]
+        if {[expr {[$terrainTiledLayer getWidth] > [$displayInfo getLastWidth]}]} {
+            return [expr {[$terrainTiledLayer getWidth] - [$displayInfo getLastWidth]}]
         } else {
-            return $displayInfo->getLastWidth() - $terrainTiledLayer->getWidth() + $terrainTiledLayer->getCellWidth();
+            return [expr {[expr {[$displayInfo getLastWidth] - [$terrainTiledLayer getWidth]}] + [$terrainTiledLayer getCellWidth]}]
         }
-}
+    }
+    
 
-
-sub keepOnMapMaxY {
-    my ($self, $newY) = @_;
-        my $y = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP();
-        if ($y > $self->{maxBottom} + $self->{border}) {
-            return 0;
+    method keepOnMapMaxY {newY} {
+        set y [[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP]
+        if {[expr {$y > [jint [expr {[my jget maxBottom] + [my jget border]}]]}]} {
+            return false
         } else {
-            return 1;
+            return true
         }
-}
+    }
+    
 
-
-sub keepOnMapMinY {
-    my ($self, $newY) = @_;
-        my $y = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getYP();
-        if ($y < -$self->{border}) {
-            return 0;
+    method keepOnMapMinY {newY} {
+        set y [[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP]
+        if {[expr {$y < [expr {-[my jget border]}]}]} {
+            return false
         } else {
-            return 1;
+            return true
         }
-}
+    }
+    
 
-
-sub keepOnMapMaxX {
-    my ($self, $newX) = @_;
-        my $x = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getXP();
-        if ($x < -$self->{maxRight} - $self->{border}) {
-            return 0;
+    method keepOnMapMaxX {newX} {
+        set x [[[my jget geographicMapInterface] getAllBinaryTiledLayer] getXP]
+        if {[expr {$x < [jint [expr {[expr {-[my jget maxRight]}] - [my jget border]}]]}]} {
+            return false
         } else {
-            return 1;
+            return true
         }
-}
+    }
+    
 
-
-sub keepOnMapMinX {
-    my ($self, $newX) = @_;
-        my $x = $self->{geographicMapInterface}->getAllBinaryTiledLayer()->getXP();
-        if ($x > $self->{border}) {
-            return 0;
+    method keepOnMapMinX {newX} {
+        set x [[[my jget geographicMapInterface] getAllBinaryTiledLayer] getXP]
+        if {[expr {$x > [my jget border]}]} {
+            return false
         } else {
-            return 1;
+            return true
         }
+    }
 }
 
-use java::lang::Object ();
-use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::InputFeatureFactory ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::graphics::displayable::DisplayInfoSingleton ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::layer::event::ScrollMapEvent ();
-use org::allbinary::layer::event::ScrollMapEventHandler ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::game::input::PlayerGameInput ();
-use org::allbinary::game::input::InputFactory ();
-use org::allbinary::game::input::ScrollMapUpGameInputProcessor ();
-use org::allbinary::game::input::ScrollMapDownGameInputProcessor ();
-use org::allbinary::game::input::ScrollMapRightGameInputProcessor ();
-use org::allbinary::game::input::ScrollMapLeftGameInputProcessor ();
-use org::allbinary::game::input::GameInputProcessorUtil ();
+namespace eval ::ScrollMapPlayerGameInput {
+}
 
-1;
 

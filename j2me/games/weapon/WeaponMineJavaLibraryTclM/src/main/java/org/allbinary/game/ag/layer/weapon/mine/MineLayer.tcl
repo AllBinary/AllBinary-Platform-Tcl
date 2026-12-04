@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.weapon.mine
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::SimpleWeaponLayer}
 
+if {[info object isa class ::MineLayer]} {
+    oo::define ::MineLayer superclass ::SimpleWeaponLayer
+} else {
 oo::class create ::MineLayer {
     superclass ::SimpleWeaponLayer
+}
 }
 
 oo::define ::MineLayer {

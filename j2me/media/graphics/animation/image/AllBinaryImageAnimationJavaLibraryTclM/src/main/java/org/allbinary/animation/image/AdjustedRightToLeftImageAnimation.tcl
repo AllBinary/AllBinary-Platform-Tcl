@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RightToLeftImageAnimation}
 
+if {[info object isa class ::AdjustedRightToLeftImageAnimation]} {
+    oo::define ::AdjustedRightToLeftImageAnimation superclass ::RightToLeftImageAnimation
+} else {
 oo::class create ::AdjustedRightToLeftImageAnimation {
     superclass ::RightToLeftImageAnimation
+}
 }
 
 oo::define ::AdjustedRightToLeftImageAnimation {

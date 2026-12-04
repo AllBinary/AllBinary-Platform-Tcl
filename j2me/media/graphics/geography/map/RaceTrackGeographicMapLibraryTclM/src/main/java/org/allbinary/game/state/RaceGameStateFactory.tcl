@@ -11,43 +11,58 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.state
 
-package org::allbinary::game::state::RaceGameStateFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT} };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{START_GAME_STATE} = 'org::allbinary::game::state::GameStateFactory'->getInstance()->createGameState("START_GAME_STATE");
-    $self->{YELLOW_LIGHT_GAME_STATE} = 'org::allbinary::game::state::GameStateFactory'->getInstance()->createGameState("YELLOW_LIGHT_GAME_STATE");
-    $self->{RED_LIGHT_GAME_STATE} = 'org::allbinary::game::state::GameStateFactory'->getInstance()->createGameState("RED_LIGHT_GAME_STATE");
+if {[info object isa class ::RaceGameStateFactory]} {
+    oo::define ::RaceGameStateFactory superclass ::JObject
+} else {
+oo::class create ::RaceGameStateFactory {
+    superclass ::JObject
+}
 }
 
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    _init_fields($self);
-    return $self;
+oo::define ::RaceGameStateFactory {
+    method initFields_RaceGameStateFactory {} {
+        my jset START_GAME_STATE {}
+        my jset YELLOW_LIGHT_GAME_STATE {}
+        my jset RED_LIGHT_GAME_STATE {}
+        my jset START_GAME_STATE [[::GameStateFactory::getInstance] createGameState "START_GAME_STATE"]
+        my jset YELLOW_LIGHT_GAME_STATE [[::GameStateFactory::getInstance] createGameState "YELLOW_LIGHT_GAME_STATE"]
+        my jset RED_LIGHT_GAME_STATE [[::GameStateFactory::getInstance] createGameState "RED_LIGHT_GAME_STATE"]
+        return
+    }
+
+    constructor {} {
+        next
+        my initFields_RaceGameStateFactory
+    }
+    
 }
 
-
-sub getInstance {
-    my ($class) = @_;
-        if ($org::allbinary::game::state::RaceGameStateFactory::instance == 'org::allbinary::logic::NullUtil'->getInstance()->{NULL_OBJECT}) {
-            $org::allbinary::game::state::RaceGameStateFactory::instance = 'org::allbinary::game::state::RaceGameStateFactory'->new();
+namespace eval ::RaceGameStateFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [[::NullUtil::getInstance] jget NULL_OBJECT]
         }
-        return $org::allbinary::game::state::RaceGameStateFactory::instance;
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        if {[expr {[::RaceGameStateFactory::staticGet_instance] eq [[::NullUtil::getInstance] jget NULL_OBJECT]}]} {
+            ::RaceGameStateFactory::staticSet_instance [::RaceGameStateFactory new]
+        }
+        return [::RaceGameStateFactory::staticGet_instance]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::logic::NullUtil ();
-use org::allbinary::game::state::GameStateFactory ();
-
-1;
 

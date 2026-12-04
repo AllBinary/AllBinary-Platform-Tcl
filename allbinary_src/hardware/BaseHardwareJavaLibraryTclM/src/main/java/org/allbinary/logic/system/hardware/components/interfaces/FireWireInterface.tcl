@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.hardware.components.interfaces
 
+if {[info object isa class ::FireWireInterface]} {
+    oo::define ::FireWireInterface superclass ::JObject
+} else {
 oo::class create ::FireWireInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::FireWireInterface {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.collision
 
+if {[info object isa class ::CollidableBaseBehaviorFactory]} {
+    oo::define ::CollidableBaseBehaviorFactory superclass ::JObject
+} else {
 oo::class create ::CollidableBaseBehaviorFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::CollidableBaseBehaviorFactory {

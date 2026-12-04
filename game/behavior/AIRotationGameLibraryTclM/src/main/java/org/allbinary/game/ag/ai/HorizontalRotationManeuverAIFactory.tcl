@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.ai
 
+if {[info object isa class ::HorizontalRotationManeuverAIFactory]} {
+    oo::define ::HorizontalRotationManeuverAIFactory superclass ::JObject
+} else {
 oo::class create ::HorizontalRotationManeuverAIFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::HorizontalRotationManeuverAIFactory {

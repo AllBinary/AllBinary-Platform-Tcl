@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.points
 
+if {[info object isa class ::PointsLayerFactory]} {
+    oo::define ::PointsLayerFactory superclass ::JObject
+} else {
 oo::class create ::PointsLayerFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::PointsLayerFactory {

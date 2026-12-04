@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.math
 
+if {[info object isa class ::NoDecimalTrigTable]} {
+    oo::define ::NoDecimalTrigTable superclass ::JObject
+} else {
 oo::class create ::NoDecimalTrigTable {
     superclass ::JObject
+}
 }
 
 oo::define ::NoDecimalTrigTable {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.motion.button
 
+if {[info object isa class ::TouchScreenType]} {
+    oo::define ::TouchScreenType superclass ::JObject
+} else {
 oo::class create ::TouchScreenType {
     superclass ::JObject
+}
 }
 
 oo::define ::TouchScreenType {

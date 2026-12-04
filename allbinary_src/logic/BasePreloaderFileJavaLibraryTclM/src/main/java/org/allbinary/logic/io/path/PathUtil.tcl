@@ -14,8 +14,12 @@
 # package org.allbinary.logic.io.path
 
 #Used to correct user input for paths
+if {[info object isa class ::PathUtil]} {
+    oo::define ::PathUtil superclass ::JObject
+} else {
 oo::class create ::PathUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::PathUtil {

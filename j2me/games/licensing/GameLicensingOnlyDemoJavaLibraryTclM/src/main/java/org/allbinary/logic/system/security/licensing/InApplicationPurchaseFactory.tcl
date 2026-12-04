@@ -5,8 +5,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.system.security.licensing
 
+if {[info object isa class ::InApplicationPurchaseFactory]} {
+    oo::define ::InApplicationPurchaseFactory superclass ::JObject
+} else {
 oo::class create ::InApplicationPurchaseFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::InApplicationPurchaseFactory {

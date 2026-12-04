@@ -11,34 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.input
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ScrollMapGameInputProcessor}
 
-package org::allbinary::game::input::ScrollMapLeftGameInputProcessor;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::input::ScrollMapGameInputProcessor';
-
-
-
-sub new {
-    my ($class, $scrollMapPlayerGameInput) = @_;
-    my $self = $class->SUPER::new($scrollMapPlayerGameInput);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::ScrollMapLeftGameInputProcessor]} {
+    oo::define ::ScrollMapLeftGameInputProcessor superclass ::ScrollMapGameInputProcessor
+} else {
+oo::class create ::ScrollMapLeftGameInputProcessor {
+    superclass ::ScrollMapGameInputProcessor
+}
 }
 
+oo::define ::ScrollMapLeftGameInputProcessor {
+    method initFields_ScrollMapLeftGameInputProcessor {} {
+        return
+    }
+    
 
-# throws Exception
-sub processEvent {
-    my ($self, $allbinaryLayerManager, $gameKeyEvent) = @_;
-        $self->{scrollMapPlayerGameInput}->left();
+    constructor {scrollMapPlayerGameInput} {
+        next $scrollMapPlayerGameInput
+        my initFields_ScrollMapLeftGameInputProcessor
+    }
+    
+
+    method processEvent {allbinaryLayerManager gameKeyEvent} {
+        [my jget scrollMapPlayerGameInput] left
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::game::input::ScrollMapGameInputProcessor ();
+namespace eval ::ScrollMapLeftGameInputProcessor {
+}
 
-1;
 

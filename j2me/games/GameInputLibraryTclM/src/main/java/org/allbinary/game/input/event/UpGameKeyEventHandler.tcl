@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::UpGameKeyEventHandlerBase}
 
+if {[info object isa class ::UpGameKeyEventHandler]} {
+    oo::define ::UpGameKeyEventHandler superclass ::UpGameKeyEventHandlerBase
+} else {
 oo::class create ::UpGameKeyEventHandler {
     superclass ::UpGameKeyEventHandlerBase
+}
 }
 
 oo::define ::UpGameKeyEventHandler {

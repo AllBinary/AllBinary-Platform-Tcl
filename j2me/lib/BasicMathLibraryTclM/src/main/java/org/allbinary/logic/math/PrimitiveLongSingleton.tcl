@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
 
+if {[info object isa class ::PrimitiveLongSingleton]} {
+    oo::define ::PrimitiveLongSingleton superclass ::JObject
+} else {
 oo::class create ::PrimitiveLongSingleton {
     superclass ::JObject
+}
 }
 
 oo::define ::PrimitiveLongSingleton {

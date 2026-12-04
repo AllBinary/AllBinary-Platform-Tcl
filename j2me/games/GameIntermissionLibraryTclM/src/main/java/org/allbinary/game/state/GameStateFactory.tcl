@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.state
 
+if {[info object isa class ::GameStateFactory]} {
+    oo::define ::GameStateFactory superclass ::JObject
+} else {
 oo::class create ::GameStateFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::GameStateFactory {

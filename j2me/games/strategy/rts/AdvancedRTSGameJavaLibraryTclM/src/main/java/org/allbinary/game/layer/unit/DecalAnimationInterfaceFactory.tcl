@@ -11,49 +11,60 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
 
-package org::allbinary::game::layer::unit::DecalAnimationInterfaceFactory;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'java::lang::Object';
-
-tie our $instance, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::unit::DecalAnimationInterfaceFactory'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = bless({}, $class);
-    return $self;
+if {[info object isa class ::DecalAnimationInterfaceFactory]} {
+    oo::define ::DecalAnimationInterfaceFactory superclass ::JObject
+} else {
+oo::class create ::DecalAnimationInterfaceFactory {
+    superclass ::JObject
+}
 }
 
+oo::define ::DecalAnimationInterfaceFactory {
+    method initFields_DecalAnimationInterfaceFactory {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::unit::DecalAnimationInterfaceFactory::instance;
-}
+    constructor {} {
+        next
+        my initFields_DecalAnimationInterfaceFactory
+    }
+    
+    
 
-
-# throws Exception
-sub getAnimationFactory {
-    my ($self, $basicGameResources, $basicColor) = @_;
-        my $animationInterfaceFactoryInterface = undef;
-        if ($basicColor == 'org::allbinary::graphics::color::BasicColorFactory'->getInstance()->{RED}) {
-            $animationInterfaceFactoryInterface = 'org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get($basicGameResources->{RESOURCE});
+    method getAnimationFactory {basicGameResources basicColor} {
+        set animationInterfaceFactoryInterface {}
+        if {[expr {$basicColor eq [[::BasicColorFactory::getInstance] jget RED]}]} {
+            set animationInterfaceFactoryInterface [[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [$basicGameResources jget RESOURCE]]
         } else {
-            $animationInterfaceFactoryInterface = 'org::allbinary::animation::NullRotationAnimationFactory'->getFactoryInstance();
+            set animationInterfaceFactoryInterface [::NullRotationAnimationFactory::getFactoryInstance]
         }
-        return $animationInterfaceFactoryInterface;
+        return $animationInterfaceFactoryInterface
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use org::allbinary::game::layer::resources::BasicGameResources ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::animation::NullRotationAnimationFactory ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::color::BasicColorFactory ();
+namespace eval ::DecalAnimationInterfaceFactory {
+    variable instanceValue {}
+    variable instanceSet 0
+    proc staticGet_instance {} {
+        variable instanceValue
+        variable instanceSet
+        if {!$instanceSet} {
+            set instanceSet 1
+            set instanceValue [::DecalAnimationInterfaceFactory new]
+        }
+        return $instanceValue
+    }
+    proc staticSet_instance {value} {
+        variable instanceValue
+        variable instanceSet
+        set instanceSet 1
+        set instanceValue $value
+    }
+    proc getInstance {} {
+        return [::DecalAnimationInterfaceFactory::staticGet_instance]
+    }
+}
 
-1;
 

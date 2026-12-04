@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
 
+if {[info object isa class ::PrimitiveFloatUtil]} {
+    oo::define ::PrimitiveFloatUtil superclass ::JObject
+} else {
 oo::class create ::PrimitiveFloatUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::PrimitiveFloatUtil {

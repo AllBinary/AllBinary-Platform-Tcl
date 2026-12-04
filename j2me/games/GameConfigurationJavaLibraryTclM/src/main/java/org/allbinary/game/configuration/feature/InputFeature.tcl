@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.configuration.feature
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Feature}
 
+if {[info object isa class ::InputFeature]} {
+    oo::define ::InputFeature superclass ::Feature
+} else {
 oo::class create ::InputFeature {
     superclass ::Feature
+}
 }
 
 oo::define ::InputFeature {

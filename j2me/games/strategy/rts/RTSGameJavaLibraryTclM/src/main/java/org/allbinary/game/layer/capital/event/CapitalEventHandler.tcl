@@ -10,34 +10,36 @@
 #  
 # Created By: Travis Berthelot  
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.capital.event
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicEventHandler}
 
-package org::allbinary::game::layer::capital::event::CapitalEventHandler;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::logic::util::event::handler::BasicEventHandler';
-
-
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::CapitalEventHandler]} {
+    oo::define ::CapitalEventHandler superclass ::BasicEventHandler
+} else {
+oo::class create ::CapitalEventHandler {
+    superclass ::BasicEventHandler
+}
 }
 
+oo::define ::CapitalEventHandler {
+    method initFields_CapitalEventHandler {} {
+        return
+    }
+    
 
-# throws Exception
-sub process {
-    my ($self, $eventObject, $eventListenerInterface) = @_;
-        my $capitalEventListenerInterface = ($eventListenerInterface);
-        $capitalEventListenerInterface->onCapitalChangeEvent($eventObject);
+    constructor {} {
+        next
+        my initFields_CapitalEventHandler
+    }
+    
+
+    method process {eventObject eventListenerInterface} {
+        set capitalEventListenerInterface ($eventListenerInterface)
+        $capitalEventListenerInterface onCapitalChangeEvent $eventObject
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::logic::util::event::AllBinaryEventObject ();
-use org::allbinary::logic::util::event::EventListenerInterface ();
-use org::allbinary::logic::util::event::handler::BasicEventHandler ();
+namespace eval ::CapitalEventHandler {
+}
 
-1;
 

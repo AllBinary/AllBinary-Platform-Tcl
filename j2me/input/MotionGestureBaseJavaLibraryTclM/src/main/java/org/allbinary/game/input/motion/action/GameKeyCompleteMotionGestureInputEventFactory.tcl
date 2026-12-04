@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input.motion.action
 
+if {[info object isa class ::GameKeyCompleteMotionGestureInputEventFactory]} {
+    oo::define ::GameKeyCompleteMotionGestureInputEventFactory superclass ::JObject
+} else {
 oo::class create ::GameKeyCompleteMotionGestureInputEventFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::GameKeyCompleteMotionGestureInputEventFactory {

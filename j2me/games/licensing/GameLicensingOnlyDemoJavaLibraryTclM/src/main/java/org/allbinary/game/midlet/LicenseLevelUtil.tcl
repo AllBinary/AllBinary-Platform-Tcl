@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.midlet
 
+if {[info object isa class ::LicenseLevelUtil]} {
+    oo::define ::LicenseLevelUtil superclass ::JObject
+} else {
 oo::class create ::LicenseLevelUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::LicenseLevelUtil {

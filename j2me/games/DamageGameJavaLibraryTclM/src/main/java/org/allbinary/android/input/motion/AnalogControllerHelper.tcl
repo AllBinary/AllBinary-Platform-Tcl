@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.android.input.motion
 
+if {[info object isa class ::AnalogControllerHelper]} {
+    oo::define ::AnalogControllerHelper superclass ::JObject
+} else {
 oo::class create ::AnalogControllerHelper {
     superclass ::JObject
+}
 }
 
 oo::define ::AnalogControllerHelper {

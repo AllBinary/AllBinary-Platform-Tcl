@@ -11,37 +11,35 @@
 # Created By: Travis Berthelot
 #  
 # Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ScrollCurrentSelectionForm}
 
-package org::allbinary::game::displayable::canvas::PreGameScrollSelectionForm;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::graphics::form::ScrollCurrentSelectionForm';
-
-
-
-sub new {
-    my ($class, $title, $items, $formPaintableFactory, $backgroundBasicColor, $foregroundBasicColor) = @_;
-    my $self = $class->SUPER::new($title, $items, $formPaintableFactory, 0, 3, 0, $backgroundBasicColor, $foregroundBasicColor);
-        # super(...) made $self above
-    return $self;
+if {[info object isa class ::PreGameScrollSelectionForm]} {
+    oo::define ::PreGameScrollSelectionForm superclass ::ScrollCurrentSelectionForm
+} else {
+oo::class create ::PreGameScrollSelectionForm {
+    superclass ::ScrollCurrentSelectionForm
+}
 }
 
+oo::define ::PreGameScrollSelectionForm {
+    method initFields_PreGameScrollSelectionForm {} {
+        return
+    }
+    
 
-# throws Exception
-sub init {
-    my ($self, $rectangle) = @_;
-        $self->SUPER::init($rectangle, 'org::allbinary::graphics::form::FormTypeFactory'->getInstance()->{TEMP_HORIZONTAL_FORM});
+    constructor {title items formPaintableFactory backgroundBasicColor foregroundBasicColor} {
+        next $title $items $formPaintableFactory 0 3 false $backgroundBasicColor $foregroundBasicColor
+        my initFields_PreGameScrollSelectionForm
+    }
+    
+
+    method init {rectangle} {
+        next $rectangle [[::FormTypeFactory::getInstance] jget TEMP_HORIZONTAL_FORM]
+    }
 }
 
-use java::lang::Object ();
-use org::allbinary::graphics::form::item::ABCustomItem ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::color::BasicColor ();
-use org::allbinary::graphics::form::FormTypeFactory ();
-use org::allbinary::graphics::form::ItemPaintableFactory ();
-use org::allbinary::graphics::form::ScrollCurrentSelectionForm ();
+namespace eval ::PreGameScrollSelectionForm {
+}
 
-1;
 

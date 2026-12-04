@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.thread
 
+if {[info object isa class ::PriorityRunnable]} {
+    oo::define ::PriorityRunnable superclass ::JObject
+} else {
 oo::class create ::PriorityRunnable {
     superclass ::JObject
+}
 }
 
 oo::define ::PriorityRunnable {

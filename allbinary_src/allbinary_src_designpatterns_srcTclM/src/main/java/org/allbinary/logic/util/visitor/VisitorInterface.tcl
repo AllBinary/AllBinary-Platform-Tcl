@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.util.visitor
 
+if {[info object isa class ::VisitorInterface]} {
+    oo::define ::VisitorInterface superclass ::JObject
+} else {
 oo::class create ::VisitorInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::VisitorInterface {

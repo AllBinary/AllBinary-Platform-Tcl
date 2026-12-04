@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.input
 
+if {[info object isa class ::PlatformKeyFactory]} {
+    oo::define ::PlatformKeyFactory superclass ::JObject
+} else {
 oo::class create ::PlatformKeyFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::PlatformKeyFactory {

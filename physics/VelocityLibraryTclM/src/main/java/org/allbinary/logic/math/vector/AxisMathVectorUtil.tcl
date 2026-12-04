@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math.vector
 
+if {[info object isa class ::AxisMathVectorUtil]} {
+    oo::define ::AxisMathVectorUtil superclass ::JObject
+} else {
 oo::class create ::AxisMathVectorUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::AxisMathVectorUtil {

@@ -11,550 +11,531 @@
 # Created By: Travis Berthelot
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::ImageCacheBase ::Processor ::Processor ::Processor ::Processor}
 
-package org::allbinary::image::ImageCache;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use Time::HiRes ();
-use parent -norequire,'org::allbinary::image::ImageCacheBase';
-
-tie our $NULL_IMAGE_CACHE, 'java::lang::LazyStatic', sub { 'org::allbinary::image::ImageCache'->new() };
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{tsUtil} = 'org::allbinary::TsUtil'->getInstance();
-    $self->{concurrentImageLoadingProcessor} = 'org::allbinary::thread::ConcurrentImageLoadingProcessor'->new($self);
-    $self->{commonStrings} = 'org::allbinary::string::CommonStrings'->getInstance();
-    $self->{commonSeps} = 'org::allbinary::string::CommonSeps'->getInstance();
-    $self->{resourceUtil} = 'org::allbinary::data::resource::ResourceUtil'->getInstance();
-    $self->{gameGlobalsFactory} = 'org::allbinary::canvas::GameGlobalsFactory'->getInstance();
-    $self->{gdResources} = 'org::allbinary::game::gd::resource::GDResources'->getInstance();
-    $self->{loadNowList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{loadSoonList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{loadList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{loadAfterList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{lock} = 'org::allbinary::thread::SynchObject'->new();
-    $self->{firstTime} = 1;
-    $self->{totalLoaded} = 0;
-    $self->{progressEnded} = 0;
-    $self->{hasAnyLazyAnimationFactories} = 0;
-    $self->{processor} = 'org::allbinary::image::FirstProcessor'->new();
-    $self->{endProcessor} = 'org::allbinary::canvas::Processor'->getInstance();
-    $self->{LOAD_IMAGE_FOR_ANIMATION} = "Load Image Animation";
+if {[info object isa class ::ImageCache]} {
+    oo::define ::ImageCache superclass ::ImageCacheBase
+} else {
+oo::class create ::ImageCache {
+    superclass ::ImageCacheBase
+}
 }
 
+oo::define ::ImageCache {
+    method initFields_ImageCache {} {
+        my jset tsUtil {}
+        my jset concurrentImageLoadingProcessor {}
+        my jset commonStrings {}
+        my jset commonSeps {}
+        my jset resourceUtil {}
+        my jset gameGlobalsFactory {}
+        my jset gdResources {}
+        my jset loadNowList {}
+        my jset loadSoonList {}
+        my jset loadList {}
+        my jset loadAfterList {}
+        my jset lock {}
+        my jset firstTime false
+        my jset totalLoaded 0
+        my jset progressEnded false
+        my jset hasAnyLazyAnimationFactories false
+        my jset processor {}
+        my jset endProcessor {}
+        my jset LOAD_IMAGE_FOR_ANIMATION {}
+        my jset tsUtil [::TsUtil::getInstance]
+        my jset concurrentImageLoadingProcessor [::ConcurrentImageLoadingProcessor new [self]]
+        my jset commonStrings [::CommonStrings::getInstance]
+        my jset commonSeps [::CommonSeps::getInstance]
+        my jset resourceUtil [::ResourceUtil::getInstance]
+        my jset gameGlobalsFactory [::GameGlobalsFactory::getInstance]
+        my jset gdResources [::GDResources::getInstance]
+        my jset loadNowList [::BasicArrayListD new]
+        my jset loadSoonList [::BasicArrayListD new]
+        my jset loadList [::BasicArrayListD new]
+        my jset loadAfterList [::BasicArrayListD new]
+        my jset lock [::SynchObject new]
+        my jset firstTime true
+        my jset totalLoaded 0
+        my jset progressEnded false
+        my jset hasAnyLazyAnimationFactories false
+        my jset processor [::ImageCache_FirstProcessor new]
+        my jset endProcessor [::Processor::getInstance]
+        my jset LOAD_IMAGE_FOR_ANIMATION "Load Image Animation"
+        return
+    }
+    
 
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    _init_fields($self);
-    return $self;
-}
+    constructor {} {
+        next
+        my initFields_ImageCache
+    }
+    
 
-
-sub firstProcess {
-    my ($self) = @_;
-        my $logUtil = 'org::allbinary::logic::communication::log::LogUtil'->getInstance();
-        my $isHTML = 'org::allbinary::J2MEUtil'->isHTML();
-        if ($isHTML) {
-            $self->{processor} = 'org::allbinary::canvas::Processor'->getInstance();
-            $self->{endProcessor} = 'org::allbinary::image::HTMLEndProcessor'->new();
+    method firstProcess {} {
+        set logUtil [::LogUtil::getInstance]
+        set isHTML [::J2MEUtil::isHTML]
+        if {$isHTML} {
+            my jset processor [::Processor::getInstance]
+            my jset endProcessor [::ImageCache_HTMLEndProcessor new]
         } else {
-            $self->{processor} = 'org::allbinary::image::NotHTMLProcessor'->new();
-            $self->{endProcessor} = 'org::allbinary::image::NotHTMLEndProcessor'->new();
+            my jset processor [::ImageCache_NotHTMLProcessor new]
+            my jset endProcessor [::ImageCache_NotHTMLEndProcessor new]
             try {
-                $self->runTask();
-            } catch ($e) {
-                $logUtil->putF($self->{commonStrings}->{EXCEPTION}, $self, $self->{commonStrings}->{END_METHOD_NAME});
+                my runTask
+            } on error {e} {
+                $logUtil putF [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget END_METHOD_NAME]
             }
         }
-}
+    }
+    
 
+    method addListener {renderer} {
+    }
+    
 
-sub addListener {
-    my ($self, $renderer) = @_;
-}
-
-
-# throws Exception
-sub waitForLoadNow {
-    my ($self) = @_;
-        if ($self->{firstTime}) {
-            my $abToGBUtil = 'org::allbinary::game::canvas::ABToGBUtil'->getInstance();
-            my $abCanvas = $abToGBUtil->{abCanvas};
-            while ($self->{loadNowList}->isEmpty() && (!$abCanvas->isInitialized() || ($abCanvas->isInitialized() && $self->{hasAnyLazyAnimationFactories})) && !$self->{progressEnded}) {
-                Time::HiRes::sleep((120) / 1000);
+    method waitForLoadNow {} {
+        if {[my jget firstTime]} {
+            set abToGBUtil [::ABToGBUtil::getInstance]
+            set abCanvas [$abToGBUtil jget abCanvas]
+            while {[expr {[expr {[[my jget loadNowList] isEmpty] && ([expr {[expr {![$abCanvas isInitialized]}] || ([expr {[$abCanvas isInitialized] && [my jget hasAnyLazyAnimationFactories]}])}])}] && [expr {![my jget progressEnded]}]}]} {
+                ::Thread::sleep 120
             }
-            $self->{firstTime} = 0;
+            my jset firstTime false
         }
-}
+    }
+    
 
-
-# throws Exception
-sub loadImageForAnimation {
-    my ($self) = @_;
-        my $lazyImageRotationAnimation = undef;
-        {; # synchronized ($self->{lock})
-            if ($self->{loadNowList}->isEmpty()) {
-                $self->{endProcessor}->process();
-                if ($self->{loadSoonList}->isEmpty()) {
-                    if ($self->{loadAfterList}->isEmpty()) {
-                        if ($self->{firstTime}) {
-                        } elsif ($self->{gameGlobalsFactory}->{newCanvas}) {
+    method loadImageForAnimation {} {
+        set lazyImageRotationAnimation {}
+        if {1} {
+            if {[[my jget loadNowList] isEmpty]} {
+                [my jget endProcessor] process
+                if {[[my jget loadSoonList] isEmpty]} {
+                    if {[[my jget loadAfterList] isEmpty]} {
+                        if {[my jget firstTime]} {
+                        } elseif {[[my jget gameGlobalsFactory] jget newCanvas]} {
                         } else {
-                            $self->loadNextImage();
+                            my loadNextImage
                         }
-                        return;
+                        return
                     } else {
-                        $lazyImageRotationAnimation = $self->{loadAfterList}->get(0);
-                        if ($self->loadImageForLazyAnimation($lazyImageRotationAnimation)) {
-                            $self->{loadAfterList}->remove($lazyImageRotationAnimation);
+                        set lazyImageRotationAnimation [[my jget loadAfterList] get 0]
+                        if {[my loadImageForLazyAnimation $lazyImageRotationAnimation]} {
+                            [my jget loadAfterList] remove $lazyImageRotationAnimation
                         }
                     }
                 } else {
-                    $lazyImageRotationAnimation = $self->{loadSoonList}->get(0);
-                    if ($self->loadImageForLazyAnimation($lazyImageRotationAnimation)) {
-                        $self->{loadSoonList}->remove($lazyImageRotationAnimation);
+                    set lazyImageRotationAnimation [[my jget loadSoonList] get 0]
+                    if {[my loadImageForLazyAnimation $lazyImageRotationAnimation]} {
+                        [my jget loadSoonList] remove $lazyImageRotationAnimation
                     }
                 }
-                return;
+                return
             }
-            $lazyImageRotationAnimation = $self->{loadNowList}->get(0);
+            set lazyImageRotationAnimation [[my jget loadNowList] get 0]
         }
-        if ($self->loadImageForLazyAnimation($lazyImageRotationAnimation)) {
-            {; # synchronized ($self->{lock})
-                $self->{loadNowList}->remove($lazyImageRotationAnimation);
+        if {[my loadImageForLazyAnimation $lazyImageRotationAnimation]} {
+            if {1} {
+                [my jget loadNowList] remove $lazyImageRotationAnimation
             }
-            if ($lazyImageRotationAnimation->{layoutIndex} != 0) {
-                my $list = $self->getAssociated($lazyImageRotationAnimation);
-                {; # synchronized ($self->{lock})
-                    my $size = $list->size();
-                    if ($size > 0) {
-                        $self->{loadSoonList}->addAllList($list);
+            if {[expr {[$lazyImageRotationAnimation jget layoutIndex] != 0}]} {
+                set list [my getAssociated $lazyImageRotationAnimation]
+                if {1} {
+                    set size [$list size]
+                    if {[expr {$size > 0}]} {
+                        [my jget loadSoonList] addAllList $list
                     }
                 }
             }
-            my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-            my $isHTML = 'org::allbinary::J2MEUtil'->isHTML();
-            if ($self->{loadNowList}->isEmpty() && (!$isHTML || $self->{firstTime})) {
-                $progressCanvas->endFromInitialLazyLoadingComplete();
+            set progressCanvas [::ProgressCanvasFactory::getInstance]
+            set isHTML [::J2MEUtil::isHTML]
+            if {[expr {[[my jget loadNowList] isEmpty] && ([expr {[expr {!$isHTML}] || [my jget firstTime]}])}]} {
+                $progressCanvas endFromInitialLazyLoadingComplete
             } else {
-                if ($self->{totalLoaded} % 10 == 0) {
-                    $progressCanvas->addNormalPortion(1, $self->{LOAD_IMAGE_FOR_ANIMATION});
+                if {[expr {[jrem [my jget totalLoaded] 10] == 0}]} {
+                    $progressCanvas addNormalPortion 1 [my jget LOAD_IMAGE_FOR_ANIMATION]
                 }
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub loadImages {
-    my ($self) = @_;
-        while (!$self->{loadList}->isEmpty() || !$self->{loadNowList}->isEmpty()) {
-            $self->loadImageForAnimations();
-            $self->loadNextImage();
+    method loadImages {} {
+        while {[expr {[expr {![[my jget loadList] isEmpty]}] || [expr {![[my jget loadNowList] isEmpty]}]}]} {
+            my loadImageForAnimations
+            my loadNextImage
         }
-}
+    }
+    
 
-
-# throws Exception
-sub loadImageForAnimations {
-    my ($self) = @_;
-        while (!$self->{loadNowList}->isEmpty()) {
-            $self->loadImageForAnimation();
+    method loadImageForAnimations {} {
+        while {[expr {![[my jget loadNowList] isEmpty]}]} {
+            my loadImageForAnimation
         }
-}
+    }
+    
 
-
-# throws Exception
-sub loadRemainingAnimations {
-    my ($self) = @_;
-        while (!$self->{loadAfterList}->isEmpty() || !$self->{loadNowList}->isEmpty()) {
-            while (!$self->{loadNowList}->isEmpty()) {
-                $self->loadImageForAnimation();
+    method loadRemainingAnimations {} {
+        while {[expr {[expr {![[my jget loadAfterList] isEmpty]}] || [expr {![[my jget loadNowList] isEmpty]}]}]} {
+            while {[expr {![[my jget loadNowList] isEmpty]}]} {
+                my loadImageForAnimation
             }
-            my $lazyImageRotationAnimation = undef;
-            {; # synchronized ($self->{lock})
-                if (!$self->{loadAfterList}->isEmpty()) {
-                    $lazyImageRotationAnimation = $self->{loadAfterList}->removeAt(0);
+            set lazyImageRotationAnimation {}
+            if {1} {
+                if {[expr {![[my jget loadAfterList] isEmpty]}]} {
+                    set lazyImageRotationAnimation [[my jget loadAfterList] removeAt 0]
                 }
             }
-            if (defined($lazyImageRotationAnimation)) {
-                $self->loadImageForLazyAnimation($lazyImageRotationAnimation);
+            if {[expr {$lazyImageRotationAnimation ne {}}]} {
+                my loadImageForLazyAnimation $lazyImageRotationAnimation
             }
         }
-}
+    }
+    
 
-
-# throws Exception
-sub loadImageForLazyAnimation {
-    my ($self, $lazyImageRotationAnimation) = @_;
-        my $image = $lazyImageRotationAnimation->{animationInterfaceFactoryInterface}->getImage();
-        if ($self->loadImage($image)) {
-            $lazyImageRotationAnimation->setRealAnimation();
-            return 1;
+    method loadImageForLazyAnimation {lazyImageRotationAnimation} {
+        set image [[$lazyImageRotationAnimation jget animationInterfaceFactoryInterface] getImage]
+        if {[my loadImage $image]} {
+            $lazyImageRotationAnimation setRealAnimation
+            return true
         }
-        return 0;
-}
+        return false
+    }
+    
 
-
-# throws Exception
-sub loadNextImage {
-    my ($self) = @_;
-        my $image = undef;
-        {; # synchronized ($self->{lock})
-            if ($self->{loadList}->size() == 0) {
-                return;
+    method loadNextImage {} {
+        set image {}
+        if {1} {
+            if {[expr {[[my jget loadList] size] == 0}]} {
+                return
             }
-            $image = $self->{loadList}->removeAt(0);
+            set image [[my jget loadList] removeAt 0]
         }
-        $self->loadImage($image);
-}
+        my loadImage $image
+    }
+    
 
-
-# throws Exception
-sub loadImage {
-    my ($self, $image) = @_;
-        if ($image->isReady()) {
-            return 1;
+    method loadImage {image} {
+        if {[$image isReady]} {
+            return true
         } else {
-            if (defined($image->getImage())) {
-                if ($image->setReady()) {
-                    if ($image->isReady()) {
-                        $self->{totalLoaded}++;
-                        return 1;
+            if {[expr {[$image getImage] ne {}}]} {
+                if {[$image setReady]} {
+                    if {[$image isReady]} {
+                        my jpostinc totalLoaded 1
+                        return true
                     }
                 }
             } else {
-                my $key = $image->getName();
-                my $image2 = $self->creatImage($key);
-                if ($image2->isReady()) {
-                    $self->init($image, $image2);
-                    return 1;
+                set key [$image getName]
+                set image2 [my creatImage $key]
+                if {[$image2 isReady]} {
+                    my init $image $image2
+                    return true
                 } else {
-                    $image->setImage($image2->getImage());
+                    $image setImage [$image2 getImage]
                 }
             }
         }
-        return 0;
-}
+        return false
+    }
+    
 
+    method init {image image2} {
+        $image init [$image2 getImage]
+    }
+    
 
-# throws Exception
-sub init {
-    my ($self, $image, $image2) = @_;
-        $image->init($image2->getImage());
-}
+    method creatImage {key} {
+        set inputStream [[my jget resourceUtil] getResourceAsStream $key]
+        set image [[::ImageFactory::getInstance] createImageFromInputStream $inputStream]
+        $image setName $key
+        return $image
+    }
+    
 
-
-# throws Exception
-sub creatImage {
-    my ($self, $key) = @_;
-        my $inputStream = $self->{resourceUtil}->getResourceAsStream($key);
-        my $image = 'org::allbinary::image::ImageFactory'->getInstance()->createImageFromInputStream($inputStream);
-        $image->setName($key);
-        return $image;
-}
-
-
-# throws Exception
-sub get {
-    my ($self, $caller, $width, $height) = @_;
-        my $foundIndex = $self->getIndexWH($width, $height);
-        my $image = $self->getFromAvailable($foundIndex, $width, $height);
-        if ($image == $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
-            $self->{volume} += $width * $height;
-            if ($self->{volume} > 32000) {
-                $self->{tsUtil}->gc();
-                $self->{volume} = 0;
+    method get {caller width height} {
+        set foundIndex [my getIndexWH $width $height]
+        set image [my getFromAvailable $foundIndex $width $height]
+        if {[expr {$image eq [::NullImage::staticGet_NULL_IMAGE]}]} {
+            my jset volume [expr {[my jget volume] + [jint [expr {$width * $height}]]}]
+            if {[expr {[my jget volume] > 32000}]} {
+                [my jget tsUtil] gc
+                my jset volume 0
             }
-            $image = $self->createImage($caller, $width, $height);
-            if ($self->{nextIndex} > scalar(@{$self->{widths}}) - 1) {
-                if ($foundIndex == -1) {
-                    $foundIndex = $self->{nextIndex};
-                    $self->{widths}->[$self->{nextIndex}] = $width;
-                    $self->{heights}->[$self->{nextIndex}] = $height;
-                    $self->{nextIndex}++;
+            set image [my createImage $caller $width $height]
+            if {[expr {[my jget nextIndex] > [jint [expr {[[my jget widths] length] - 1}]]}]} {
+                if {[expr {$foundIndex == [expr {-1}]}]} {
+                    set foundIndex [my jget nextIndex]
+                    [my jget widths] set [my jget nextIndex] $width
+                    [my jget heights] set [my jget nextIndex] $height
+                    my jpostinc nextIndex 1
                 }
-                $self->{listOfList}->[$foundIndex]->add($image);
+                [[my jget listOfList] get $foundIndex] add $image
             }
         }
-        return $image;
-}
+        return $image
+    }
+    
 
-
-# throws Exception
-sub getWithKey {
-    my ($self, $key) = @_;
-        my $image = $self->getImage($key);
-        if ($image == $javax::microedition::lcdui::NullImage::NULL_IMAGE) {
-            my $inputStream = undef;
+    method getWithKey {key} {
+        set image [my getImage $key]
+        if {[expr {$image eq [::NullImage::staticGet_NULL_IMAGE]}]} {
+            set inputStream {}
             try {
-                $image = $self->createImageFromInputStream($key, $inputStream);
-            } catch ($e) {
-                $self->{logUtil}->put("Exception: Trying Again After GC", $self, $self->{commonStrings}->{GET}, $e);
-                $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("InputStream: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($inputStream))->toString(), $self, $self->{commonStrings}->{GET});
-                $self->{tsUtil}->gc();
-                $self->{tsUtil}->gc();
-                $self->{logUtil}->putF('org::allbinary::system::Memory'->getInfo(), $self, $self->{commonStrings}->{GET});
-                Time::HiRes::sleep((100) / 1000);
-                $image = $self->createImageFromInputStream($key, $inputStream);
+                set image [my createImageFromInputStream $key $inputStream]
+            } on error {e} {
+                [my jget logUtil] put "Exception: Trying Again After GC" [self] [[my jget commonStrings] jget GET] $e
+                [my jget logUtil] putF [[[[::StringMaker new] append "InputStream: "] append [[::StringUtil::getInstance] toString1 $inputStream]] toString] [self] [[my jget commonStrings] jget GET]
+                [my jget tsUtil] gc
+                [my jget tsUtil] gc
+                [my jget logUtil] putF [::Memory::getInfo] [self] [[my jget commonStrings] jget GET]
+                ::Thread::sleep 100
+                set image [my createImageFromInputStream $key $inputStream]
             }
-            $self->{hashtable}->put($key, $image);
+            [my jget hashtable] put $key $image
         }
-        return $image;
-}
+        return $image
+    }
+    
 
-
-sub getIndex {
-    my ($self, $key) = @_;
-        my $gdResources = 'org::allbinary::game::gd::resource::GDResources'->getInstance();
-        my $resourceStringArray = $gdResources->{resourceStringArray};
-        my $size = scalar(@{$resourceStringArray});
-        for (my $index = 0; $index < $size; $index++) {
-            if ($resourceStringArray->[$index] eq $key) {
-                return $index;
-            }
-        }
-        $self->{logUtil}->putF('org::allbinary::logic::string::StringMaker'->new()->append("unable to find key: ")->append('org::allbinary::logic::string::StringUtil'->getInstance()->toString($key))->toString(), $self, $self->{commonStrings}->{RUN});
-        die ("RuntimeException");
-}
-
-
-# throws Exception
-sub createImageFromInputStream {
-    my ($self, $key, $inputStream) = @_;
-        my $gdLazyResources = 'org::allbinary::game::gd::resource::GDLazyResources'->getInstance();
-        my $resourceStringArray = $gdLazyResources->{requiredResourcesBeforeLoadingArray};
-        my $size = scalar(@{$resourceStringArray});
-        for (my $index = 0; $index < $size; $index++) {
-            if ($key eq $resourceStringArray->[$index]) {
-                return $self->creatImage($key);
+    method getIndex {key} {
+        set gdResources [::GDResources::getInstance]
+        set resourceStringArray [$gdResources jget resourceStringArray]
+        set size [$resourceStringArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            if {[expr {[$resourceStringArray get $index] eq $key}]} {
+                return $index
             }
         }
-        $self->runTask();
-        my $index = $self->getIndex($key);
-        my $width = $gdLazyResources->{imageResourceWidthArray}->[$index];
-        my $height = $gdLazyResources->{imageResourceHeightArray}->[$index];
-        my $image = $self->createImageLater($key, $width, $height);
-        {; # synchronized ($self->{lock})
-            $self->{loadList}->add($image);
+        [my jget logUtil] putF [[[[::StringMaker new] append "unable to find key: "] append [[::StringUtil::getInstance] toString1 $key]] toString] [self] [[my jget commonStrings] jget RUN]
+        error [jexception RuntimeException {}]
+    }
+    
+
+    method createImageFromInputStream {key inputStream} {
+        set gdLazyResources [::GDLazyResources::getInstance]
+        set resourceStringArray [$gdLazyResources jget requiredResourcesBeforeLoadingArray]
+        set size [$resourceStringArray length]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            if {[expr {$key eq [$resourceStringArray get $index]}]} {
+                return [my creatImage $key]
+            }
         }
-        return $image;
-}
+        my runTask
+        set index [my getIndex $key]
+        set width [[$gdLazyResources jget imageResourceWidthArray] get $index]
+        set height [[$gdLazyResources jget imageResourceHeightArray] get $index]
+        set image [my createImageLater $key $width $height]
+        if {1} {
+            [my jget loadList] add $image
+        }
+        return $image
+    }
+    
 
+    method createImageLater {key width height} {
+        return [::Image::createImageLater $key $width $height]
+    }
+    
 
-# throws Exception
-sub createImageLater {
-    my ($self, $key, $width, $height) = @_;
-        return 'javax::microedition::lcdui::Image'->createImageLater($key, $width, $height);
-}
-
-
-sub getAssociated {
-    my ($self, $lazyImageRotationAnimation) = @_;
-        my $list = 'org::allbinary::util::BasicArrayListD'->new();
-        {; # synchronized ($self->{lock})
-            my $lazyImageRotationAnimation2 = undef;
-            my $size = $self->{loadAfterList}->size();
-            for (my $index = 0; $index < $size; $index++) {
-                $lazyImageRotationAnimation2 = $self->{loadAfterList}->get($index);
-                if ($lazyImageRotationAnimation2->{instanceId} == $lazyImageRotationAnimation->{instanceId}) {
-                    $list->add($lazyImageRotationAnimation2);
+    method getAssociated {lazyImageRotationAnimation} {
+        set list [::BasicArrayListD new]
+        if {1} {
+            set lazyImageRotationAnimation2 {}
+            set size [[my jget loadAfterList] size]
+            for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+                set lazyImageRotationAnimation2 [[my jget loadAfterList] get $index]
+                if {[expr {[$lazyImageRotationAnimation2 jget instanceId] == [$lazyImageRotationAnimation jget instanceId]}]} {
+                    $list add $lazyImageRotationAnimation2
                 }
             }
-            my $size2 = $list->size();
-            for (my $index = 0; $index < $size2; $index++) {
-                $self->{loadAfterList}->remove($list->get($index));
+            set size2 [$list size]
+            for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
+                [my jget loadAfterList] remove [$list get $index]
             }
         }
-        return $list;
-}
+        return $list
+    }
+    
 
-
-sub add {
-    my ($self, $lazyImageRotationAnimation) = @_;
-        {; # synchronized ($self->{lock})
-            $self->{loadAfterList}->add($lazyImageRotationAnimation);
+    method add {lazyImageRotationAnimation} {
+        if {1} {
+            [my jget loadAfterList] add $lazyImageRotationAnimation
         }
-}
+    }
+    
 
-
-# throws Exception
-sub insertFirst {
-    my ($self, $lazyImageRotationAnimation) = @_;
-        if ($self->{loadNowList}->contains($lazyImageRotationAnimation)) {
+    method insertFirst {lazyImageRotationAnimation} {
+        if {[[my jget loadNowList] contains $lazyImageRotationAnimation]} {
         } else {
-            {; # synchronized ($self->{lock})
-                $self->{loadNowList}->add($lazyImageRotationAnimation);
-                $self->{loadAfterList}->remove($lazyImageRotationAnimation);
+            if {1} {
+                [my jget loadNowList] add $lazyImageRotationAnimation
+                [my jget loadAfterList] remove $lazyImageRotationAnimation
             }
         }
-        $self->runTask();
+        my runTask
+    }
+    
+
+    method progressEnded {} {
+        my jset progressEnded true
+    }
+    
+
+    method runTask {} {
+        [my jget processor] process
+    }
+    
+
+    method initProgress {} {
+        if {[my jget firstTime]} {
+            my jset firstTime false
+        }
+    }
+    
+
+    method isLazy {} {
+        return true
+    }
 }
 
-
-sub progressEnded {
-    my ($self) = @_;
-        $self->{progressEnded} = 1;
+namespace eval ::ImageCache {
+    variable NULL_IMAGE_CACHEValue {}
+    variable NULL_IMAGE_CACHESet 0
+    proc staticGet_NULL_IMAGE_CACHE {} {
+        variable NULL_IMAGE_CACHEValue
+        variable NULL_IMAGE_CACHESet
+        if {!$NULL_IMAGE_CACHESet} {
+            set NULL_IMAGE_CACHESet 1
+            set NULL_IMAGE_CACHEValue [::ImageCache new]
+        }
+        return $NULL_IMAGE_CACHEValue
+    }
+    proc staticSet_NULL_IMAGE_CACHE {value} {
+        variable NULL_IMAGE_CACHEValue
+        variable NULL_IMAGE_CACHESet
+        set NULL_IMAGE_CACHESet 1
+        set NULL_IMAGE_CACHEValue $value
+    }
 }
 
-
-# throws Exception
-sub runTask {
-    my ($self) = @_;
-        $self->{processor}->process();
+if {[info object isa class ::ImageCache_NotHTMLProcessor]} {
+    oo::define ::ImageCache_NotHTMLProcessor superclass ::Processor
+} else {
+oo::class create ::ImageCache_NotHTMLProcessor {
+    superclass ::Processor
+}
 }
 
+oo::define ::ImageCache_NotHTMLProcessor {
+    method initFields_ImageCache_NotHTMLProcessor {} {
+        return
+    }
 
-sub initProgress {
-    my ($self) = @_;
-        if ($self->{firstTime}) {
-            $self->{firstTime} = 0;
+    constructor {} {
+        next
+        my initFields_ImageCache_NotHTMLProcessor
+    }
+        
+
+        method process {} {
+            [my jget concurrentImageLoadingProcessor] runTask
         }
 }
 
-
-sub isLazy {
-    my ($self) = @_;
-        return 1;
+namespace eval ::ImageCache_NotHTMLProcessor {
 }
-{
-    package org::allbinary::image::NotHTMLProcessor;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use Time::HiRes ();
-    use parent -norequire,'org::allbinary::canvas::Processor';
-    
 
-    sub new {
-        my ($class) = @_;
-        my $self = $class->SUPER::new();
-        return $self;
-    }
-    
+if {[info object isa class ::ImageCache_NotHTMLEndProcessor]} {
+    oo::define ::ImageCache_NotHTMLEndProcessor superclass ::Processor
+} else {
+oo::class create ::ImageCache_NotHTMLEndProcessor {
+    superclass ::Processor
+}
+}
 
-    sub process {
-        my ($self) = @_;
-            $self->{concurrentImageLoadingProcessor}->runTask();
-    }
+oo::define ::ImageCache_NotHTMLEndProcessor {
+    method initFields_ImageCache_NotHTMLEndProcessor {} {
+        return
     }
 
-{
-    package org::allbinary::image::NotHTMLEndProcessor;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use Time::HiRes ();
-    use parent -norequire,'org::allbinary::canvas::Processor';
-    
-
-    sub new {
-        my ($class) = @_;
-        my $self = $class->SUPER::new();
-        return $self;
+    constructor {} {
+        next
+        my initFields_ImageCache_NotHTMLEndProcessor
     }
-    
+        
 
-    sub process {
-        my ($self) = @_;
-            my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-            $progressCanvas->endIfPaintedSinceStart();
+        method process {} {
+            set progressCanvas [::ProgressCanvasFactory::getInstance]
+            $progressCanvas endIfPaintedSinceStart
+        }
+}
+
+namespace eval ::ImageCache_NotHTMLEndProcessor {
+}
+
+if {[info object isa class ::ImageCache_HTMLEndProcessor]} {
+    oo::define ::ImageCache_HTMLEndProcessor superclass ::Processor
+} else {
+oo::class create ::ImageCache_HTMLEndProcessor {
+    superclass ::Processor
+}
+}
+
+oo::define ::ImageCache_HTMLEndProcessor {
+    method initFields_ImageCache_HTMLEndProcessor {} {
+        return
     }
+
+    constructor {} {
+        next
+        my initFields_ImageCache_HTMLEndProcessor
     }
+        
 
-{
-    package org::allbinary::image::HTMLEndProcessor;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use Time::HiRes ();
-    use parent -norequire,'org::allbinary::canvas::Processor';
-    
-
-    sub new {
-        my ($class) = @_;
-        my $self = $class->SUPER::new();
-        return $self;
-    }
-    
-
-    sub process {
-        my ($self) = @_;
-            my $size = $self->{gdResources}->{currentLayoutRequiredTotal};
-            if ($size == 0) {
-                my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-                $progressCanvas->endIfPaintedSinceStart();
-            } elsif ($self->{totalLoaded} > int($size / 12)) {
-                my $progressCanvas = 'org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory'->getInstance();
-                $progressCanvas->endIfPaintedSinceStart();
-                $self->{endProcessor} = 'org::allbinary::image::NotHTMLEndProcessor'->new();
+        method process {} {
+            set size [[my jget gdResources] jget currentLayoutRequiredTotal]
+            if {[expr {$size == 0}]} {
+                set progressCanvas [::ProgressCanvasFactory::getInstance]
+                $progressCanvas endIfPaintedSinceStart
+            } elseif {[expr {[my jget totalLoaded] > [jdiv $size 12]}]} {
+                set progressCanvas [::ProgressCanvasFactory::getInstance]
+                $progressCanvas endIfPaintedSinceStart
+                my jset endProcessor [::ImageCache_NotHTMLEndProcessor new]
             }
-    }
-    }
+        }
+}
 
-{
-    package org::allbinary::image::FirstProcessor;
-    use strict;
-    use warnings;
-    use feature 'try';
-    no warnings 'experimental::try';
-    use Time::HiRes ();
-    use parent -norequire,'org::allbinary::canvas::Processor';
-    
+namespace eval ::ImageCache_HTMLEndProcessor {
+}
 
-    sub new {
-        my ($class) = @_;
-        my $self = $class->SUPER::new();
-        return $self;
-    }
-    
+if {[info object isa class ::ImageCache_FirstProcessor]} {
+    oo::define ::ImageCache_FirstProcessor superclass ::Processor
+} else {
+oo::class create ::ImageCache_FirstProcessor {
+    superclass ::Processor
+}
+}
 
-    sub process {
-        my ($self) = @_;
-            $self->firstProcess();
-    }
+oo::define ::ImageCache_FirstProcessor {
+    method initFields_ImageCache_FirstProcessor {} {
+        return
     }
 
+    constructor {} {
+        next
+        my initFields_ImageCache_FirstProcessor
+    }
+        
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-# use java::io::InputStream ();
-use javax::microedition::lcdui::Image ();
-use javax::microedition::lcdui::NullImage ();
-use org::allbinary::J2MEUtil ();
-use org::allbinary::TsUtil ();
-use org::allbinary::animation::image::LazyImageRotationAnimation ();
-use org::allbinary::canvas::GameGlobalsFactory ();
-use org::allbinary::canvas::Processor ();
-use org::allbinary::logic::communication::log::LogUtil ();
-use org::allbinary::string::CommonStrings ();
-use org::allbinary::logic::string::StringMaker ();
-use org::allbinary::data::resource::ResourceUtil ();
-use org::allbinary::game::canvas::ABToGBUtil ();
-use org::allbinary::game::displayable::canvas::AllBinaryGameCanvas ();
-use org::allbinary::game::gd::resource::GDLazyResources ();
-use org::allbinary::game::gd::resource::GDResources ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvas ();
-use org::allbinary::graphics::canvas::transition::progress::ProgressCanvasFactory ();
-use org::allbinary::string::CommonSeps ();
-use org::allbinary::logic::string::StringUtil ();
-use org::allbinary::system::Memory ();
-use org::allbinary::thread::BaseImageLoadingProcessor ();
-use org::allbinary::thread::ConcurrentImageLoadingProcessor ();
-use org::allbinary::thread::SynchObject ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::logic::ABSystemWrapper ();
-use org::allbinary::image::ImageCacheBase ();
-use java::lang::Thread ();
-use org::allbinary::image::ImageFactory ();
+        method process {} {
+            my firstProcess
+        }
+}
 
-1;
+namespace eval ::ImageCache_FirstProcessor {
+}
+
 

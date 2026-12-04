@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer.weapon
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::CollidableDestroyableDamageableBehavior}
 
+if {[info object isa class ::CollidableDamageWeaponBehavior]} {
+    oo::define ::CollidableDamageWeaponBehavior superclass ::CollidableDestroyableDamageableBehavior
+} else {
 oo::class create ::CollidableDamageWeaponBehavior {
     superclass ::CollidableDestroyableDamageableBehavior
+}
 }
 
 oo::define ::CollidableDamageWeaponBehavior {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.logic.math
 
+if {[info object isa class ::MathData]} {
+    oo::define ::MathData superclass ::JObject
+} else {
 oo::class create ::MathData {
     superclass ::JObject
+}
 }
 
 oo::define ::MathData {

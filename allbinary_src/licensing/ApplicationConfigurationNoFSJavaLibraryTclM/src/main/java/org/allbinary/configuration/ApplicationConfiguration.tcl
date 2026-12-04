@@ -1,8 +1,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.configuration
 
+if {[info object isa class ::ApplicationConfiguration]} {
+    oo::define ::ApplicationConfiguration superclass ::JObject
+} else {
 oo::class create ::ApplicationConfiguration {
     superclass ::JObject
+}
 }
 
 oo::define ::ApplicationConfiguration {

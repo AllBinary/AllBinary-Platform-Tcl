@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.image.opengles
 
+if {[info object isa class ::OpenGLImageSpecificFactory]} {
+    oo::define ::OpenGLImageSpecificFactory superclass ::JObject
+} else {
 oo::class create ::OpenGLImageSpecificFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::OpenGLImageSpecificFactory {

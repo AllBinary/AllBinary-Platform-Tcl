@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.game.displayable.canvas
 
+if {[info object isa class ::FormUtil]} {
+    oo::define ::FormUtil superclass ::JObject
+} else {
 oo::class create ::FormUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::FormUtil {

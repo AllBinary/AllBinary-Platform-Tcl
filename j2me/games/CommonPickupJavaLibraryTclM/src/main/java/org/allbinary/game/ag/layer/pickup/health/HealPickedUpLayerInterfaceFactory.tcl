@@ -12,9 +12,14 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.game.ag.layer.pickup.health
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PickedUpLayerInterfaceFactory}
 
+if {[info object isa class ::HealPickedUpLayerInterfaceFactory]} {
+    oo::define ::HealPickedUpLayerInterfaceFactory superclass ::PickedUpLayerInterfaceFactory
+} else {
 oo::class create ::HealPickedUpLayerInterfaceFactory {
     superclass ::PickedUpLayerInterfaceFactory
+}
 }
 
 oo::define ::HealPickedUpLayerInterfaceFactory {

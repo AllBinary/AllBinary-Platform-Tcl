@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.color
 
+if {[info object isa class ::BasicColorUtil]} {
+    oo::define ::BasicColorUtil superclass ::JObject
+} else {
 oo::class create ::BasicColorUtil {
     superclass ::JObject
+}
 }
 
 oo::define ::BasicColorUtil {

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.input.gyro
 
+if {[info object isa class ::GyroSensorFactory]} {
+    oo::define ::GyroSensorFactory superclass ::JObject
+} else {
 oo::class create ::GyroSensorFactory {
     superclass ::JObject
+}
 }
 
 oo::define ::GyroSensorFactory {

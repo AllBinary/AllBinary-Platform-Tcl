@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.globals
 
+if {[info object isa class ::UrlGlobalsInterface]} {
+    oo::define ::UrlGlobalsInterface superclass ::JObject
+} else {
 oo::class create ::UrlGlobalsInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::UrlGlobalsInterface {

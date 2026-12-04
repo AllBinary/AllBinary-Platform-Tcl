@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.graphics
 
+if {[info object isa class ::IdentifierInterface]} {
+    oo::define ::IdentifierInterface superclass ::JObject
+} else {
 oo::class create ::IdentifierInterface {
     superclass ::JObject
+}
 }
 
 oo::define ::IdentifierInterface {

@@ -11,40 +11,55 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::LinePathAnimation}
 
-package org::allbinary::game::layer::LinePathRelativeAnimation;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use parent -norequire,'org::allbinary::game::layer::LinePathAnimation';
-
-tie our $instanceC, 'java::lang::LazyStatic', sub { 'org::allbinary::game::layer::LinePathRelativeAnimation'->new() };
-
-sub new {
-    my ($class) = @_;
-    my $self = $class->SUPER::new();
-    return $self;
+if {[info object isa class ::LinePathRelativeAnimation]} {
+    oo::define ::LinePathRelativeAnimation superclass ::LinePathAnimation
+} else {
+oo::class create ::LinePathRelativeAnimation {
+    superclass ::LinePathAnimation
+}
 }
 
+oo::define ::LinePathRelativeAnimation {
+    method initFields_LinePathRelativeAnimation {} {
+        return
+    }
 
-sub getInstance {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::LinePathRelativeAnimation::instanceC;
+    constructor {} {
+        next
+        my initFields_LinePathRelativeAnimation
+    }
+    
+    
+
+    method paint {graphics point nextPoint tiledLayer} {
+        $graphics drawLine [expr {[$nextPoint getX] - [$tiledLayer getXP]}] [expr {[$nextPoint getY] - [$tiledLayer getYP]}] [expr {[$point getX] - [$tiledLayer getXP]}] [expr {[$point getY] - [$tiledLayer getYP]}]
+    }
 }
 
-
-sub paint {
-    my ($self, $graphics, $point, $nextPoint, $tiledLayer) = @_;
-        $graphics->drawLine($nextPoint->getX() - $tiledLayer->getXP(), $nextPoint->getY() - $tiledLayer->getYP(), $point->getX() - $tiledLayer->getXP(), $point->getY() - $tiledLayer->getYP());
+namespace eval ::LinePathRelativeAnimation {
+    variable instanceCValue {}
+    variable instanceCSet 0
+    proc staticGet_instanceC {} {
+        variable instanceCValue
+        variable instanceCSet
+        if {!$instanceCSet} {
+            set instanceCSet 1
+            set instanceCValue [::LinePathRelativeAnimation new]
+        }
+        return $instanceCValue
+    }
+    proc staticSet_instanceC {value} {
+        variable instanceCValue
+        variable instanceCSet
+        set instanceCSet 1
+        set instanceCValue $value
+    }
+    proc getInstance {} {
+        return [::LinePathRelativeAnimation::staticGet_instanceC]
+    }
 }
 
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::layer::Layer ();
-use org::allbinary::game::layer::LinePathAnimation ();
-
-1;
 

@@ -13,8 +13,12 @@
 # Generated Code Do Not Modify
 # package org.allbinary.animation.image
 
+if {[info object isa class ::AnimationFactoryInitializationVisitor]} {
+    oo::define ::AnimationFactoryInitializationVisitor superclass ::JObject
+} else {
 oo::class create ::AnimationFactoryInitializationVisitor {
     superclass ::JObject
+}
 }
 
 oo::define ::AnimationFactoryInitializationVisitor {

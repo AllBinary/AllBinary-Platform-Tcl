@@ -11,948 +11,825 @@
 # Created By: Travis Berthelot 
 #   
 # Generated Code Do Not Modify
+# package org.allbinary.game.layer.unit
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::AdvancedRTSGameLayer}
 
-package org::allbinary::game::layer::unit::UnitLayer;
-use strict;
-use warnings;
-use feature 'try';
-no warnings 'experimental::try';
-use POSIX ();
-use List::Util ();
-use parent -norequire,'org::allbinary::game::layer::AdvancedRTSGameLayer','org::allbinary::game::layer::building::event::BuildingEventListenerInterface','org::allbinary::game::tracking::TrackingEventListenerInterface';
-
-tie our $partialPositionList, 'java::lang::LazyStatic', sub { 'org::allbinary::util::BasicArrayListS'->new(4) };
-our $SENSOR_RANGE_MULTIPLIER = 6;
-our $MOVE = "Moving";
-
-sub _init_fields {
-    my ($self) = @_;
-    $self->{basicColorFactory} = 'org::allbinary::graphics::color::BasicColorFactory'->getInstance();
-    $self->{groupCommonFactory} = 'org::allbinary::game::identification::GroupCommonFactory'->getInstance();
-    $self->{layerPartialCellPositionsUtil} = 'org::allbinary::game::layer::geographic::map::LayerPartialCellPositionsUtil'->getInstance();
-    $self->{layerDistanceUtil} = 'org::allbinary::math::LayerDistanceUtil'->getInstance();
-    $self->{angleFactory} = 'org::allbinary::math::AngleFactory'->getInstance();
-    $self->{cellPositionFactory} = 'org::allbinary::graphics::CellPositionFactory'->getInstance();
-    $self->{maxResourceLoad} = undef;
-    $self->{vehicleProperties} = undef;
-    $self->{accelerationBasicDecimal} = 'org::allbinary::logic::math::BasicDecimal'->new(1600);
-    $self->{decelerationBasicDecimal} = 'org::allbinary::logic::math::BasicDecimal'->new(-1000);
-    $self->{trackingEvent} = undef;
-    $self->{damageFloaters} = undef;
-    $self->{damageFloatersPaintableInterface} = undef;
-    $self->{healthBar} = undef;
-    $self->{moveSoundInterface} = undef;
-    $self->{initResourceAnimation} = undef;
-    $self->{resourceAnimation} = 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance()->getInstance(0);
-    $self->{initPathAnimation} = undef;
-    $self->{pathAnimation} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
-    $self->{captionAnimationHelper} = 'org::allbinary::animation::caption::CaptionAnimationHelper'->new('org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory'->getInstance()->get('org::allbinary::game::layer::LayerCaptionResources'->getInstance()->{RESOURCE})->getInstance(0), -23, -25, 6, 0);
-    $self->{decalAnimation} = undef;
-    $self->{waypointLayerInterfaceFactoryInterface} = undef;
-    $self->{resourceLoad} = 0;
-    $self->{weaponRange} = 0;
-    $self->{rtsLogHelper} = 'org::allbinary::game::layer::RTSLayerLogHelper'->getInstance();
-    $self->{rotationAnimationInterfaceP} = undef;
-    $self->{movementAngle} = $self->{angleFactory}->{NOT_ANGLE};
-    $self->{steeringInsideGeographicMapCellPosition} = $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    $self->{sensorGeographicMapCellPositionList} = 'org::allbinary::util::BasicArrayListD'->new();
-    $self->{CAPITAL_EVENT} = 'org::allbinary::game::layer::capital::event::CapitalEvent'->new($self);
+if {[info object isa class ::UnitLayer]} {
+    oo::define ::UnitLayer superclass ::AdvancedRTSGameLayer
+} else {
+oo::class create ::UnitLayer {
+    superclass ::AdvancedRTSGameLayer
+}
 }
 
+oo::define ::UnitLayer {
+    method initFields_UnitLayer {} {
+        my jset basicColorFactory {}
+        my jset groupCommonFactory {}
+        my jset layerPartialCellPositionsUtil {}
+        my jset layerDistanceUtil {}
+        my jset angleFactory {}
+        my jset cellPositionFactory {}
+        my jset maxResourceLoad 0
+        my jset vehicleProperties {}
+        my jset accelerationBasicDecimal {}
+        my jset decelerationBasicDecimal {}
+        my jset trackingEvent {}
+        my jset damageFloaters {}
+        my jset damageFloatersPaintableInterface {}
+        my jset healthBar {}
+        my jset moveSoundInterface {}
+        my jset initResourceAnimation {}
+        my jset resourceAnimation {}
+        my jset initPathAnimation {}
+        my jset pathAnimation {}
+        my jset captionAnimationHelper {}
+        my jset decalAnimation {}
+        my jset waypointLayerInterfaceFactoryInterface {}
+        my jset resourceLoad 0
+        my jset weaponRange 0
+        my jset rtsLogHelper {}
+        my jset rotationAnimationInterfaceP {}
+        my jset movementAngle {}
+        my jset steeringInsideGeographicMapCellPosition {}
+        my jset sensorGeographicMapCellPositionList {}
+        my jset CAPITAL_EVENT {}
+        my jset basicColorFactory [::BasicColorFactory::getInstance]
+        my jset groupCommonFactory [::GroupCommonFactory::getInstance]
+        my jset layerPartialCellPositionsUtil [::LayerPartialCellPositionsUtil::getInstance]
+        my jset layerDistanceUtil [::LayerDistanceUtil::getInstance]
+        my jset angleFactory [::AngleFactory::getInstance]
+        my jset cellPositionFactory [::CellPositionFactory::getInstance]
+        
+        
+        my jset accelerationBasicDecimal [::BasicDecimal new 1600]
+        my jset decelerationBasicDecimal [::BasicDecimal new [expr {-1000}]]
+        
+        my jset damageFloaters {}
+        my jset damageFloatersPaintableInterface {}
+        my jset healthBar {}
+        
+        
+        my jset resourceAnimation [[::NullIndexedAnimationFactory::getFactoryInstance] getInstance 0]
+        
+        my jset pathAnimation [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
+        my jset captionAnimationHelper [::CaptionAnimationHelper new [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::LayerCaptionResources::getInstance] jget RESOURCE]] getInstance 0] [expr {-23}] [expr {-25}] 6 0]
+        
+        
+        my jset resourceLoad 0
+        my jset weaponRange 0
+        my jset rtsLogHelper [::RTSLayerLogHelper::getInstance]
+        
+        my jset movementAngle [[my jget angleFactory] jget NOT_ANGLE]
+        my jset steeringInsideGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
+        my jset sensorGeographicMapCellPositionList [::BasicArrayListD new]
+        my jset CAPITAL_EVENT [::CapitalEvent new [self]]
+        return
+    }
+    
 
-sub new {
-    my ($class, $remoteInfo, $parentLayer, $advancedRTSProperties, $groupInterface, $rootName, $name, $vehicleProperties, $healthInterface, $maxResourceLoad, $moveSoundInterface, $waypointLayerInterfaceFactoryInterface, $animationInterfaceFactoryInterface, $emptyAnimationInterfaceFactoryInterface, $baseAnimationInterfaceFactoryInterface, $buildAnimationInterfaceFactoryInterface, $verticleBuildAnimationInterfaceFactoryInterface, $decalAnimationInterfaceFactoryInterface, $resourceAnimationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $direction, $x, $y, $z, $viewPosition) = @_;
-    my $self = $class->SUPER::new($remoteInfo, $parentLayer, $advancedRTSProperties, $groupInterface, $rootName, $name, $healthInterface, 'org::allbinary::game::input::form::WaypointRTSFormInput'->new($groupInterface, 1), $animationInterfaceFactoryInterface, $emptyAnimationInterfaceFactoryInterface, $baseAnimationInterfaceFactoryInterface, $buildAnimationInterfaceFactoryInterface, $verticleBuildAnimationInterfaceFactoryInterface, $proceduralAnimationInterfaceFactoryInterface, $rectangle, $x, $y, $viewPosition);
-    _init_fields($self);
-        # super(...) made $self above
-        $self->setCollidableInferface('org::allbinary::game::layer::unit::CollidableUnitBehavior'->new(1));
-        $self->{waypointLayerInterfaceFactoryInterface} = $waypointLayerInterfaceFactoryInterface;
-        $self->{maxResourceLoad} = int($maxResourceLoad);
-        $self->{moveSoundInterface} = $moveSoundInterface;
-        if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance()->{DAMAGE_FLOATERS})) {
-            $self->{damageFloaters} = 'org::allbinary::game::combat::damage::PtsDamageFloaters'->new($self);
-            $self->{damageFloatersPaintableInterface} = $self->{damageFloaters};
+    constructor {remoteInfo parentLayer advancedRTSProperties groupInterface rootName name vehicleProperties healthInterface maxResourceLoad moveSoundInterface waypointLayerInterfaceFactoryInterface animationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface decalAnimationInterfaceFactoryInterface resourceAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle direction x y z viewPosition} {
+        next $remoteInfo $parentLayer $advancedRTSProperties $groupInterface $rootName $name $healthInterface [::WaypointRTSFormInput new $groupInterface true] $animationInterfaceFactoryInterface $emptyAnimationInterfaceFactoryInterface $baseAnimationInterfaceFactoryInterface $buildAnimationInterfaceFactoryInterface $verticleBuildAnimationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y $viewPosition
+        my initFields_UnitLayer
+        my setCollidableInferface [::CollidableUnitBehavior new true]
+        my jset waypointLayerInterfaceFactoryInterface $waypointLayerInterfaceFactoryInterface
+        my jset maxResourceLoad [$maxResourceLoad shortValue]
+        my jset moveSoundInterface $moveSoundInterface
+        if {[[::Features::getInstance] isFeature [[::GameFeatureFactory::getInstance] jget DAMAGE_FLOATERS]]} {
+            my jset damageFloaters [::PtsDamageFloaters new [self]]
+            my jset damageFloatersPaintableInterface [my jget damageFloaters]
         } else {
-            $self->{damageFloatersPaintableInterface} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
-            $self->{damageFloaters} = 'org::allbinary::game::combat::damage::DamageFloaters'->new();
+            my jset damageFloatersPaintableInterface [::NullPaintable::getInstance]
+            my jset damageFloaters [::DamageFloaters new]
         }
-        if ('org::allbinary::game::configuration::feature::Features'->getInstance()->isFeature('org::allbinary::game::configuration::feature::GameFeatureFactory'->getInstance()->{HEALTH_BARS})) {
-            $self->{healthBar} = 'org::allbinary::game::health::HealthBar'->new($self, $self->getHealthInterface(), 'org::allbinary::game::health::HealthBarTwodAnimation'->new($self, 'org::allbinary::game::graphics::hud::BasicHudFactory'->getInstance()->{BOTTOMLEFT}), -1);
+        if {[[::Features::getInstance] isFeature [[::GameFeatureFactory::getInstance] jget HEALTH_BARS]]} {
+            my jset healthBar [::HealthBar new [self] [my getHealthInterface] [::HealthBarTwodAnimation new [self] [[::BasicHudFactory::getInstance] jget BOTTOMLEFT]] [expr {-1}]]
         } else {
-            $self->{healthBar} = 'org::allbinary::graphics::paint::NullPaintable'->getInstance();
+            my jset healthBar [::NullPaintable::getInstance]
         }
-        $self->{decalAnimation} = $decalAnimationInterfaceFactoryInterface->getInstance(0);
-        $self->{initResourceAnimation} = $resourceAnimationInterfaceFactoryInterface->getInstance(0);
-        $self->{initResourceAnimation}->setFrameByDirection($direction);
-        $self->{decalAnimation}->setFrameByDirection($direction);
-        $self->{rotationAnimationInterfaceP} = $self->{indexedButShouldBeRotationAnimationInterface};
-        $self->{rotationAnimationInterfaceP}->setFrameByDirection($direction);
-        $self->setMaxLevel(12);
-        $self->{vehicleProperties} = $vehicleProperties;
-        $self->{trackingEvent} = 'org::allbinary::game::tracking::TrackingEvent'->new($self);
-        $self->{initPathAnimation} = 'org::allbinary::game::layer::PathAnimation'->new($self, 'org::allbinary::game::layer::LinePathRelativeAnimation'->getInstance());
-    return $self;
-}
+        my jset decalAnimation [$decalAnimationInterfaceFactoryInterface getInstance 0]
+        my jset initResourceAnimation [$resourceAnimationInterfaceFactoryInterface getInstance 0]
+        [my jget initResourceAnimation] setFrameByDirection $direction
+        [my jget decalAnimation] setFrameByDirection $direction
+        my jset rotationAnimationInterfaceP [my jget indexedButShouldBeRotationAnimationInterface]
+        [my jget rotationAnimationInterfaceP] setFrameByDirection $direction
+        my setMaxLevel 12
+        my jset vehicleProperties $vehicleProperties
+        my jset trackingEvent [::TrackingEvent new [self]]
+        my jset initPathAnimation [::PathAnimation new [self] [::LinePathRelativeAnimation::getInstance]]
+    }
+    
 
+    method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
+        next $allBinaryGameLayerManager
+        [my jget initPathAnimation] setAllBinaryGameLayerManager $allBinaryGameLayerManager
+    }
+    
 
-# throws Exception
-sub setAllBinaryGameLayerManager {
-    my ($self, $allBinaryGameLayerManager) = @_;
-        $self->SUPER::setAllBinaryGameLayerManager($allBinaryGameLayerManager);
-        $self->{initPathAnimation}->setAllBinaryGameLayerManager($allBinaryGameLayerManager);
-}
+    method updateWaypointBehavior {geographicMapInterface} {
+        set hashtable [[::StdUtil::getInstance] createHashtable]
+        $hashtable put [[my jget groupCommonFactory] jget ID] [my getGroupInterface]
+        $hashtable put [::Layer::staticGet_ID] [self]
+        $hashtable put [::AllBinaryGameLayerManager::staticGet_ID] [my jget allBinaryGameLayerManagerP]
+        my setWaypointBehavior [::UnitWaypointBehavior2 new [self] [[my jget waypointLayerInterfaceFactoryInterface] getNextInstance $hashtable [my jget x] [my jget y] [my jget z]]]
+        set features [::Features::getInstance]
+        set waypoint [expr {[::J2MEUtil::isHTML] ? [::MultipassNoCacheWaypoint new [self] [::AttackSound::getInstance]] : [::NoCacheWaypoint new [self] [::AttackSound::getInstance]]}]
+        [my getWaypointBehavior] setWaypoint $waypoint
+        next $geographicMapInterface
+        my initRangeHack
+    }
+    
 
+    method construct {rtsPlayerLayerInterface} {
+        next $rtsPlayerLayerInterface
+        [::TrackingEventHandler::getInstance] addListenerInterface [self]
+        [::WaypointEventHandlerFactory::getInstance [[my getGroupInterface] get 0]] addListenerInterface [my getUnitWaypointBehavior]
+        [::BuildingEventHandler::getInstance] addListenerInterface [self]
+        [my getUnitWaypointBehavior] setCurrentPathGeographicMapCellPosition [my getCurrentGeographicMapCellPosition]
+        my updateSensorGeographicMapCellPositionList
+        [my getUnitWaypointBehavior] setLastPathGeographicMapCellPosition [[my getUnitWaypointBehavior] getCurrentPathGeographicMapCellPosition]
+    }
+    
 
-# throws Exception
-sub updateWaypointBehavior {
-    my ($self, $geographicMapInterface) = @_;
-        my $hashtable = 'org::allbinary::logic::StdUtil'->getInstance()->createHashtable();
-        $hashtable->put($self->{groupCommonFactory}->{ID}, $self->getGroupInterface());
-        $hashtable->put($org::allbinary::layer::Layer::ID, $self);
-        $hashtable->put($org::allbinary::game::layer::AllBinaryGameLayerManager::ID, $self->{allBinaryGameLayerManagerP});
-        $self->setWaypointBehavior('org::allbinary::game::layer::unit::UnitWaypointBehavior2'->new($self, $self->{waypointLayerInterfaceFactoryInterface}->getNextInstance($hashtable, $self->{x}, $self->{y}, $self->{z})));
-        my $features = 'org::allbinary::game::configuration::feature::Features'->getInstance();
-        my $waypoint = ('org::allbinary::J2MEUtil'->isHTML() ? 'org::allbinary::game::layer::waypoint::MultipassNoCacheWaypoint'->new($self, 'org::allbinary::media::audio::AttackSound'->getInstance()) : 'org::allbinary::game::layer::waypoint::NoCacheWaypoint'->new($self, 'org::allbinary::media::audio::AttackSound'->getInstance()));
-        $self->getWaypointBehavior()->setWaypoint($waypoint);
-        $self->SUPER::updateWaypointBehavior($geographicMapInterface);
-        $self->initRangeHack();
-}
-
-
-# throws Exception
-sub construct {
-    my ($self, $rtsPlayerLayerInterface) = @_;
-        $self->SUPER::construct($rtsPlayerLayerInterface);
-        'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->addListenerInterface($self);
-        'org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory'->getInstance($self->getGroupInterface()->[0])->addListenerInterface($self->getUnitWaypointBehavior());
-        'org::allbinary::game::layer::building::event::BuildingEventHandler'->getInstance()->addListenerInterface($self);
-        $self->getUnitWaypointBehavior()->setCurrentPathGeographicMapCellPosition($self->getCurrentGeographicMapCellPosition());
-        $self->updateSensorGeographicMapCellPositionList();
-        $self->getUnitWaypointBehavior()->setLastPathGeographicMapCellPosition($self->getUnitWaypointBehavior()->getCurrentPathGeographicMapCellPosition());
-}
-
-
-# throws Exception
-sub updateSensorGeographicMapCellPositionList {
-    my ($self) = @_;
-        if ('org::allbinary::game::input::form::VisibleCellPositionsSingleton'->getInstance()->shouldProcess()) {
-            my $currentGeographicMapCellPosition = $self->getCurrentGeographicMapCellPosition();
-            $self->{sensorGeographicMapCellPositionList}->clear();
-            $self->{sensorGeographicMapCellPositionList}->add($currentGeographicMapCellPosition);
-            my $sensorRange = $self->{weaponRange} * $org::allbinary::game::layer::unit::UnitLayer::SENSOR_RANGE_MULTIPLIER;
-            my $geographicMapCompositeInterface = $self->{allBinaryGameLayerManagerP};
-            my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-            my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-            my $totalCells = ($sensorRange / $tiledLayer->getCellHeight()) / 2;
-            my $geographicMapCellPositionFactory = $geographicMapInterface->getGeographicMapCellPositionFactory();
-            my $column = $currentGeographicMapCellPosition->getColumn();
-            my $row = $currentGeographicMapCellPosition->getRow();
-            my $lastColumn = $column + $totalCells;
-            my $lastRow = $row + $totalCells;
-            if ($lastColumn > $tiledLayer->getColumns()) {
-                $lastColumn = $tiledLayer->getColumns();
+    method updateSensorGeographicMapCellPositionList {} {
+        if {[[::VisibleCellPositionsSingleton::getInstance] shouldProcess]} {
+            set currentGeographicMapCellPosition [my getCurrentGeographicMapCellPosition]
+            [my jget sensorGeographicMapCellPositionList] clear
+            [my jget sensorGeographicMapCellPositionList] add $currentGeographicMapCellPosition
+            set sensorRange [jint [expr {[my jget weaponRange] * [::UnitLayer::staticGet_SENSOR_RANGE_MULTIPLIER]}]]
+            set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
+            set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+            set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+            set totalCells [expr {([expr {$sensorRange / [$tiledLayer getCellHeight]}]) / 2}]
+            set geographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
+            set column [$currentGeographicMapCellPosition getColumn]
+            set row [$currentGeographicMapCellPosition getRow]
+            set lastColumn [jint [expr {$column + $totalCells}]]
+            set lastRow [jint [expr {$row + $totalCells}]]
+            if {[expr {$lastColumn > [$tiledLayer getColumns]}]} {
+                set lastColumn [$tiledLayer getColumns]
             }
-            if ($lastRow > $tiledLayer->getRows()) {
-                $lastRow = $tiledLayer->getRows();
+            if {[expr {$lastRow > [$tiledLayer getRows]}]} {
+                set lastRow [$tiledLayer getRows]
             }
-            my $firstColumn = $column - $totalCells;
-            my $firstRow = $row - $totalCells;
-            if ($firstColumn < 0) {
-                $firstColumn = 0;
+            set firstColumn [jint [expr {$column - $totalCells}]]
+            set firstRow [jint [expr {$row - $totalCells}]]
+            if {[expr {$firstColumn < 0}]} {
+                set firstColumn 0
             }
-            if ($firstRow < 0) {
-                $firstRow = 0;
+            if {[expr {$firstRow < 0}]} {
+                set firstRow 0
             }
-            for (my $index = $lastColumn - 1; $index >= $firstColumn; $index--) {
-                for (my $index2 = $lastRow - 1; $index2 >= $firstRow; $index2--) {
-                    my $geographicMapCellPosition = $geographicMapCellPositionFactory->getAt($index, $index2);
-                    if (!$self->{sensorGeographicMapCellPositionList}->contains($geographicMapCellPosition)) {
-                        $self->{sensorGeographicMapCellPositionList}->add($geographicMapCellPosition);
+            for {set index [jint [expr {$lastColumn - 1}]]} {[expr {$index >= $firstColumn}]} {jpostincr index -1} {
+                for {set index2 [jint [expr {$lastRow - 1}]]} {[expr {$index2 >= $firstRow}]} {jpostincr index2 -1} {
+                    set geographicMapCellPosition [$geographicMapCellPositionFactory getAt $index $index2]
+                    if {[expr {![[my jget sensorGeographicMapCellPositionList] contains $geographicMapCellPosition]}]} {
+                        [my jget sensorGeographicMapCellPositionList] add $geographicMapCellPosition
                     }
                 }
             }
         }
-}
+    }
+    
 
+    method getSensorGeographicMapCellPositionList {} {
+        return [my jget sensorGeographicMapCellPositionList]
+    }
+    
 
-sub getSensorGeographicMapCellPositionList {
-    my ($self) = @_;
-        return $self->{sensorGeographicMapCellPositionList};
-}
+    method select {} {
+        my jset pathAnimation [my jget initPathAnimation]
+        next
+    }
+    
 
+    method deselect {} {
+        my jset pathAnimation [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
+        next
+    }
+    
 
-sub select {
-    my ($self) = @_;
-        $self->{pathAnimation} = $self->{initPathAnimation};
-        $self->SUPER::select();
-}
-
-
-sub deselect {
-    my ($self) = @_;
-        $self->{pathAnimation} = 'org::allbinary::animation::NullAnimationFactory'->getFactoryInstance()->getInstance(0);
-        $self->SUPER::deselect();
-}
-
-
-sub setSelected {
-    my ($self, $selected) = @_;
-        $self->SUPER::setSelected($selected);
-        if ($selected) {
-            if ($self->{debug}) {
-                $self->{rtsLogHelper} = 'org::allbinary::game::layer::RTSLayerSelectedLogHelper'->getInstance();
+    method setSelected {selected} {
+        next $selected
+        if {$selected} {
+            if {[my jget debug]} {
+                my jset rtsLogHelper [::RTSLayerSelectedLogHelper::getInstance]
             }
-            $self->{rtsLayer2LogHelper} = 'org::allbinary::game::layer::RTSLayer2SelectedLogHelper'->getInstance();
+            my jset rtsLayer2LogHelper [::RTSLayer2SelectedLogHelper::getInstance]
         } else {
-            if ($self->{debug}) {
-                $self->{rtsLogHelper} = 'org::allbinary::game::layer::RTSLayerLogHelper'->getInstance();
+            if {[my jget debug]} {
+                my jset rtsLogHelper [::RTSLayerLogHelper::getInstance]
             }
-            $self->{rtsLayer2LogHelper} = 'org::allbinary::game::layer::RTSLayer2LogHelper'->getInstance();
+            my jset rtsLayer2LogHelper [::RTSLayer2LogHelper::getInstance]
         }
-}
+    }
+    
 
-
-# throws Exception
-sub setClosestGeographicMapCellHistory {
-    my ($self, $pathsList) = @_;
-        $self->{rtsLogHelper}->setClosestGeographicMapCellHistory($self, $pathsList);
-        my $closestIndex = -1;
-        my $shortestDistance = 2147483647;
-        my $currentDistance = 2147483647;
-        for (my $index = $pathsList->size() - 1; $index >= 0; $index--) {
-            my $geographicMapCellPositionBasicArrayList = $pathsList->get($index);
-            my $geographicMapCellPosition = $geographicMapCellPositionBasicArrayList->get($geographicMapCellPositionBasicArrayList->size() - 1);
-            $currentDistance = $self->{layerDistanceUtil}->getDistanceAt($self, $geographicMapCellPosition->getMidPoint());
-            if ($currentDistance < $shortestDistance) {
-                $shortestDistance = $currentDistance;
-                $closestIndex = $index;
+    method setClosestGeographicMapCellHistory {pathsList} {
+        [my jget rtsLogHelper] setClosestGeographicMapCellHistory [self] $pathsList
+        set closestIndex [expr {-1}]
+        set shortestDistance [::Integer::staticGet_MAX_VALUE]
+        set currentDistance [::Integer::staticGet_MAX_VALUE]
+        for {set index [jint [expr {[$pathsList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            set geographicMapCellPositionBasicArrayList [$pathsList get $index]
+            set geographicMapCellPosition [$geographicMapCellPositionBasicArrayList get [jint [expr {[$geographicMapCellPositionBasicArrayList size] - 1}]]]
+            set currentDistance [[my jget layerDistanceUtil] getDistanceAt [self] [$geographicMapCellPosition getMidPoint]]
+            if {[expr {$currentDistance < $shortestDistance}]} {
+                set shortestDistance $currentDistance
+                set closestIndex $index
             }
         }
-        if ($closestIndex >= 0) {
-            my $geographicMapCellPositionBasicArrayList = $pathsList->get($closestIndex);
-            my $geographicMapCellPosition = $geographicMapCellPositionBasicArrayList->get(0);
-            $self->teleportTo($geographicMapCellPosition);
+        if {[expr {$closestIndex >= 0}]} {
+            set geographicMapCellPositionBasicArrayList [$pathsList get $closestIndex]
+            set geographicMapCellPosition [$geographicMapCellPositionBasicArrayList get 0]
+            my teleportTo $geographicMapCellPosition
         }
-}
+    }
+    
 
+    method init {geographicMapCellHistory geographicMapCellPositionBasicArrayList} {
+        $geographicMapCellHistory trackAll $geographicMapCellPositionBasicArrayList
+    }
+    
 
-# throws Exception
-sub init {
-    my ($self, $geographicMapCellHistory, $geographicMapCellPositionBasicArrayList) = @_;
-        $geographicMapCellHistory->trackAll($geographicMapCellPositionBasicArrayList);
-}
-
-
-sub onMovement {
-    my ($self, $trackingEvent) = @_;
+    method onMovement {trackingEvent} {
         try {
-            my $layerInterface = $trackingEvent->getLayerInterface();
-            if ($layerInterface->getGroupInterface()->[0] != $self->getGroupInterface()->[0]) {
-                $self->getUnitWaypointBehavior()->getPossibleTargetList()->add($layerInterface);
-                $layerInterface->onMovementFound($self->getTrackingEvent());
+            set layerInterface [$trackingEvent getLayerInterface]
+            if {[expr {[[$layerInterface getGroupInterface] get 0] != [[my getGroupInterface] get 0]}]} {
+                [[my getUnitWaypointBehavior] getPossibleTargetList] add $layerInterface
+                $layerInterface onMovementFound [my getTrackingEvent]
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "onMovement", $e);
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "onMovement" $e
         }
-}
+    }
+    
 
-
-# throws Exception
-sub onMovementFound {
-    my ($self, $trackingEvent) = @_;
-        my $layerInterface = $trackingEvent->getLayerInterface();
-        if ($layerInterface->getGroupInterface()->[0] != $self->getGroupInterface()->[0]) {
-            $self->getUnitWaypointBehavior()->getPossibleTargetList()->add($layerInterface);
+    method onMovementFound {trackingEvent} {
+        set layerInterface [$trackingEvent getLayerInterface]
+        if {[expr {[[$layerInterface getGroupInterface] get 0] != [[my getGroupInterface] get 0]}]} {
+            [[my getUnitWaypointBehavior] getPossibleTargetList] add $layerInterface
         }
-}
+    }
+    
 
+    method initRangeHack {} {
+        set basicWeaponPart [[my getPartInterfaceArray] get 0]
+        set weaponProperties [$basicWeaponPart getWeaponProperties]
+        my jset weaponRange [$weaponProperties getRange]
+        my jset initRangeAnimation [::AdjustedCircleAnimation::createW [my jget weaponRange] [my jget weaponRange] [my getWidth] [[my jget basicColorFactory] jget GREEN]]
+        set sensorRange [jint [expr {[my jget weaponRange] * [::UnitLayer::staticGet_SENSOR_RANGE_MULTIPLIER]}]]
+        my jset initSensorRangeAnimation [::AdjustedCircleAnimation::createW $sensorRange $sensorRange [my getWidth] [[my jget basicColorFactory] jget RED]]
+        [my getUnitWaypointBehavior] initRange [my jget weaponRange]
+        [my jget fireTimeHelper] jset delay ([jint [$weaponProperties getReloadTime]])
+    }
+    
 
-sub initRangeHack {
-    my ($self) = @_;
-        my $basicWeaponPart = $self->getPartInterfaceArray()->[0];
-        my $weaponProperties = $basicWeaponPart->getWeaponProperties();
-        $self->{weaponRange} = $weaponProperties->getRange();
-        $self->{initRangeAnimation} = 'org::allbinary::animation::vector::AdjustedCircleAnimation'->createW($self->{weaponRange}, $self->{weaponRange}, $self->getWidth(), $self->{basicColorFactory}->{GREEN});
-        my $sensorRange = $self->{weaponRange} * $org::allbinary::game::layer::unit::UnitLayer::SENSOR_RANGE_MULTIPLIER;
-        $self->{initSensorRangeAnimation} = 'org::allbinary::animation::vector::AdjustedCircleAnimation'->createW($sensorRange, $sensorRange, $self->getWidth(), $self->{basicColorFactory}->{RED});
-        $self->getUnitWaypointBehavior()->initRange($self->{weaponRange});
-        $self->{fireTimeHelper}->{delay} = (int($weaponProperties->getReloadTime()));
-}
-
-
-# throws Exception
-sub processBuiltTick {
-    my ($self, $allBinaryLayerManager) = @_;
-        if (!$self->getHealthInterface()->isAlive()) {
-            if ($self->isReadyForExplosion()) {
-                my $currentFrame = $self->{destroyAnimationInterface}->getFrame();
-                my $size = $self->{destroyAnimationInterface}->getSize() - 1;
-                if ($currentFrame == $size) {
-                    if (!$self->getHealthInterface()->isAlive()) {
-                        $self->setDestroyed(1);
+    method processBuiltTick {allBinaryLayerManager} {
+        if {[expr {![[my getHealthInterface] isAlive]}]} {
+            if {[my isReadyForExplosion]} {
+                set currentFrame [[my jget destroyAnimationInterface] getFrame]
+                set size [expr {[[my jget destroyAnimationInterface] getSize] - 1}]
+                if {[expr {$currentFrame == $size}]} {
+                    if {[expr {![[my getHealthInterface] isAlive]}]} {
+                        my setDestroyed true
                     }
                 } else {
-                    $self->{destroyAnimationInterface}->nextFrame();
+                    [my jget destroyAnimationInterface] nextFrame
                 }
             } else {
-                $self->setAnimationInterface($self->{destroyAnimationInterface});
-                'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::ag::weapon::media::audio::ExplosionBasicSound'->getInstance());
-                $self->{shakeListener}->onSmallShakeEvent();
-                $self->{vibration}->vibrate($self->{duration}, 0, 0);
-                $self->setReadyForExplosion(1);
+                my setAnimationInterface [my jget destroyAnimationInterface]
+                [::SecondaryPlayerQueueFactory::getInstance] add [::ExplosionBasicSound::getInstance]
+                [my jget shakeListener] onSmallShakeEvent
+                [my jget vibration] vibrate [my jget duration] 0 0
+                my setReadyForExplosion true
             }
         } else {
-            $self->SUPER::processBuiltTick($allBinaryLayerManager);
+            next $allBinaryLayerManager
         }
-        $self->{captionAnimationHelper}->tick();
-        $self->getUnitWaypointBehavior()->processTick($allBinaryLayerManager);
-}
+        [my jget captionAnimationHelper] tick
+        [my getUnitWaypointBehavior] processTick $allBinaryLayerManager
+    }
+    
 
+    method teleportTo {geographicMapCellPosition} {
+        set point [$geographicMapCellPosition getMidPoint]
+        my setPosition [expr {[$point getX] - [my getHalfWidth]}] [expr {[$point getY] - [my getHalfHeight]}] [my jget z]
+    }
+    
 
-sub teleportTo {
-    my ($self, $geographicMapCellPosition) = @_;
-        my $point = $geographicMapCellPosition->getMidPoint();
-        $self->setPosition($point->getX() - $self->getHalfWidth(), $point->getY() - $self->getHalfHeight(), $self->{z});
-}
-
-
-# throws Exception
-sub getCurrentGeographicMapCellPosition {
-    my ($self) = @_;
-        my $geographicMapCompositeInterface = $self->{allBinaryGameLayerManagerP};
-        my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-        my $geographicMapCellPosition = $geographicMapInterface->getCellPositionAtXY($self->{x} + $self->getHalfWidth(), $self->{y} + $self->getHalfHeight());
-        my $raceTrackGeographicMap = $geographicMapInterface;
-        if (!$raceTrackGeographicMap->isValid($geographicMapCellPosition)) {
-            die ("Position is not really on the map: " . $geographicMapCellPosition);
+    method getCurrentGeographicMapCellPosition {} {
+        set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
+        set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+        set geographicMapCellPosition [$geographicMapInterface getCellPositionAtXY [expr {[my jget x] + [my getHalfWidth]}] [expr {[my jget y] + [my getHalfHeight]}]]
+        set raceTrackGeographicMap $geographicMapInterface
+        if {[expr {![$raceTrackGeographicMap isValid $geographicMapCellPosition]}]} {
+            error [jexception Exception [string cat "Position is not really on the map: " [jstr $geographicMapCellPosition]]]
         }
-        return $geographicMapCellPosition;
-}
+        return $geographicMapCellPosition
+    }
+    
 
-
-# throws Exception
-sub fire {
-    my ($self, $layerManager, $gameKeyEvent) = @_;
-        if ($self->{fireTimeHelper}->isTimeTNT()) {
-            $self->fireAll($layerManager);
+    method fire {layerManager gameKeyEvent} {
+        if {[[my jget fireTimeHelper] isTimeTNT]} {
+            my fireAll $layerManager
         } else {
-            $self->reload();
+            my reload
         }
-}
+    }
+    
 
+    method left {} {
+        [my jget initResourceAnimation] previousRotation
+        [my jget decalAnimation] previousRotation
+        [my jget rotationAnimationInterfaceP] previousRotation
+    }
+    
 
-# throws Exception
-sub left {
-    my ($self) = @_;
-        $self->{initResourceAnimation}->previousRotation();
-        $self->{decalAnimation}->previousRotation();
-        $self->{rotationAnimationInterfaceP}->previousRotation();
-}
+    method right {} {
+        [my jget initResourceAnimation] nextRotation
+        [my jget decalAnimation] nextRotation
+        [my jget rotationAnimationInterfaceP] nextRotation
+    }
+    
 
-
-# throws Exception
-sub right {
-    my ($self) = @_;
-        $self->{initResourceAnimation}->nextRotation();
-        $self->{decalAnimation}->nextRotation();
-        $self->{rotationAnimationInterfaceP}->nextRotation();
-}
-
-
-sub down {
-    my ($self) = @_;
-        my $velocityProperties = $self->getVehicleProperties()->getVelocityProperties();
-        if (!$velocityProperties->isOverXYMaxForwardVelocity()) {
-            $self->accelerate($self->{decelerationBasicDecimal});
+    method down {} {
+        set velocityProperties [[my getVehicleProperties] getVelocityProperties]
+        if {[expr {![$velocityProperties isOverXYMaxForwardVelocity]}]} {
+            my accelerate [my jget decelerationBasicDecimal]
         }
-}
+    }
+    
 
-
-sub up {
-    my ($self) = @_;
-        my $velocityProperties = $self->getVehicleProperties()->getVelocityProperties();
-        if (!$velocityProperties->isOverXYMaxForwardVelocity()) {
-            $self->accelerate($self->{accelerationBasicDecimal});
+    method up {} {
+        set velocityProperties [[my getVehicleProperties] getVelocityProperties]
+        if {[expr {![$velocityProperties isOverXYMaxForwardVelocity]}]} {
+            my accelerate [my jget accelerationBasicDecimal]
         }
-}
+    }
+    
 
+    method initInputProcessors {} {
+        [my jget inputProcessorArray] set [::Canvas::staticGet_RIGHT] [::SpecialRightGameInputProcessor new [self]]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_LEFT] [::SpecialLeftGameInputProcessor new [self]]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM0] [::SpecialFireGameInputProcessor new [self]]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_POUND] [[my jget inputProcessorArray] get [::Canvas::staticGet_KEY_NUM0]]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_DOWN] [::SpecialDownGameInputProcessor new [self]]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_UP] [::SpecialUpGameInputProcessor new [self]]
+        next
+    }
+    
 
-sub initInputProcessors {
-    my ($self) = @_;
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::RIGHT] = 'org::allbinary::game::layer::special::SpecialRightGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::LEFT] = 'org::allbinary::game::layer::special::SpecialLeftGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM0] = 'org::allbinary::game::layer::special::SpecialFireGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_POUND] = $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::KEY_NUM0];
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::DOWN] = 'org::allbinary::game::layer::special::SpecialDownGameInputProcessor'->new($self);
-        $self->{inputProcessorArray}->[$javax::microedition::lcdui::Canvas::UP] = 'org::allbinary::game::layer::special::SpecialUpGameInputProcessor'->new($self);
-        $self->SUPER::initInputProcessors();
-}
-
-
-# throws Exception
-sub processInput {
-    my ($self, $layerManager) = @_;
-        my $list = $self->getGameKeyEventList();
-        my $size = $list->size();
-        for (my $index = 0; $index < $size; $index++) {
-            my $anyType = $list->get($index);
-            my $key = 'org::allbinary::game::input::event::GameKeyEventUtil'->getKey($anyType);
-            $self->{inputProcessorArray}->[$key]->processEvent($layerManager, $org::allbinary::game::input::event::GameKeyEvent::NONE);
+    method processInput {layerManager} {
+        set list [my getGameKeyEventList]
+        set size [$list size]
+        for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
+            set anyType [$list get $index]
+            set key [::GameKeyEventUtil::getKey $anyType]
+            [[my jget inputProcessorArray] get $key] processEvent $layerManager [::GameKeyEvent::staticGet_NONE]
         }
-        $list->clear();
-        $self->groundFriction();
-        $self->move();
-}
+        $list clear
+        my groundFriction
+        my move
+    }
+    
 
+    method accelerate {accelerate} {
+        [[my getVehicleProperties] getVelocityProperties] addVelocityi [$accelerate getUnscaled] [jint [[[my jget rotationAnimationInterfaceP] getAngleInfoP] getAngle]] 90
+    }
+    
 
-sub accelerate {
-    my ($self, $accelerate) = @_;
-        $self->getVehicleProperties()->getVelocityProperties()->addVelocityi($accelerate->getUnscaled(), int($self->{rotationAnimationInterfaceP}->getAngleInfoP()->getAngle()), 90);
-}
+    method fireAll {layerManager} {
+        set angleInfo [[my jget rotationAnimationInterfaceP] getAngleInfoP]
+        set angle [jint ([expr {[$angleInfo getAngle] + [my jget slightAngle]}])]
+        [my jget hashtable] put [[::SmallIntegerSingletonFactory::getInstance] getAt 1] [[::SmallIntegerSingletonFactory::getInstance] getAt [jint [[[::AngleFactory::getInstance] getAt $angle] getValue]]]
+        set salvoInterface [[my getPartInterfaceArray] get 0]
+        $salvoInterface process $layerManager [jshort $angle] [jshort 90]
+    }
+    
 
-
-# throws Exception
-sub fireAll {
-    my ($self, $layerManager) = @_;
-        my $angleInfo = $self->{rotationAnimationInterfaceP}->getAngleInfoP();
-        my $angle = int(($angleInfo->getAngle() + $self->{slightAngle}));
-        $self->{hashtable}->put('org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(1), 'org::allbinary::logic::math::SmallIntegerSingletonFactory'->getInstance()->getAt(int('org::allbinary::math::AngleFactory'->getInstance()->getAt($angle)->getValue())));
-        my $salvoInterface = $self->getPartInterfaceArray()->[0];
-        $salvoInterface->process($layerManager, ((int($angle) + 32768) % 65536 - 32768), ((int(90) + 32768) % 65536 - 32768));
-}
-
-
-sub downgrade {
-    my ($self) = @_;
-        if ($self->getLevel() > 1) {
-            $self->SUPER::downgrade();
+    method downgrade {} {
+        if {[expr {[my getLevel] > 1}]} {
+            next
         }
-}
+    }
+    
 
+    method upgrade {} {
+        next
+        my initRangeHack
+    }
+    
 
-sub upgrade {
-    my ($self) = @_;
-        $self->SUPER::upgrade();
-        $self->initRangeHack();
-}
+    method groundFriction {} {
+        set vehicleFrictionProperties [[my getVehicleProperties] getVehicleFrictionProperties]
+        [[my getVehicleProperties] getVehicleFrictionProperties] friction [[my getVehicleProperties] getVelocityProperties] [$vehicleFrictionProperties getTireFrictionNominator]
+    }
+    
 
+    method trackTo {reason} {
+        set waypointBehaviorBase [my jget waypointBehaviorBase]
+        set nextUnvisitedPathGeographicMapCellPosition [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]
+        set point [$nextUnvisitedPathGeographicMapCellPosition getMidPoint]
+        set dx [expr {([expr {[my getXP] + [my getHalfWidth]}]) - [$point getX]}]
+        set dy [expr {([expr {[my getYP] + [my getHalfHeight]}]) - [$point getY]}]
+        [my jget rtsLogHelper] trackTo [self] $nextUnvisitedPathGeographicMapCellPosition $dx $dy $reason
+        my trackToDXY $dx $dy
+    }
+    
 
-sub groundFriction {
-    my ($self) = @_;
-        my $vehicleFrictionProperties = $self->getVehicleProperties()->getVehicleFrictionProperties();
-        $self->getVehicleProperties()->getVehicleFrictionProperties()->friction($self->getVehicleProperties()->getVelocityProperties(), $vehicleFrictionProperties->getTireFrictionNominator());
-}
+    method trackToDXY {dx dy} {
+        set angleOfTarget 0
+        my trackToDXYTargetAngle $dx $dy $angleOfTarget
+    }
+    
 
-
-# throws Exception
-sub trackTo {
-    my ($self, $reason) = @_;
-        my $waypointBehaviorBase = $self->{waypointBehaviorBase};
-        my $nextUnvisitedPathGeographicMapCellPosition = $waypointBehaviorBase->getNextUnvisitedPathGeographicMapCellPosition();
-        my $point = $nextUnvisitedPathGeographicMapCellPosition->getMidPoint();
-        my $dx = ($self->getXP() + $self->getHalfWidth()) - $point->getX();
-        my $dy = ($self->getYP() + $self->getHalfHeight()) - $point->getY();
-        $self->{rtsLogHelper}->trackTo($self, $nextUnvisitedPathGeographicMapCellPosition, $dx, $dy, $reason);
-        $self->trackToDXY($dx, $dy);
-}
-
-
-# throws Exception
-sub trackToDXY {
-    my ($self, $dx, $dy) = @_;
-        my $angleOfTarget = 0;
-        $self->trackToDXYTargetAngle($dx, $dy, $angleOfTarget);
-}
-
-
-# throws Exception
-sub turnTo {
-    my ($self, $dx, $dy, $targetAngle) = @_;
-        my $waypointBehaviorBase = $self->{waypointBehaviorBase};
-        my $nextUnvisitedPathGeographicMapCellPosition = $waypointBehaviorBase->getNextUnvisitedPathGeographicMapCellPosition();
-        my $evading = 0;
-        if ($self->getUnitWaypointBehavior()->getSensorAction() == 'org::allbinary::game::layer::SensorActionFactory'->getInstance()->{EVADE}) {
-            $self->{rtsLogHelper}->evade($self);
-            $evading = 1;
-            $targetAngle += 180;
+    method turnTo {dx dy targetAngle} {
+        set waypointBehaviorBase [my jget waypointBehaviorBase]
+        set nextUnvisitedPathGeographicMapCellPosition [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]
+        set evading false
+        if {[expr {[[my getUnitWaypointBehavior] getSensorAction] == [[::SensorActionFactory::getInstance] jget EVADE]}]} {
+            [my jget rtsLogHelper] evade [self]
+            set evading true
+            set targetAngle [jint [expr {$targetAngle + 180}]]
         }
-        my $angleInfo = $self->{rotationAnimationInterfaceP}->getAngleInfoP();
-        my $angle = 'org::allbinary::math::FrameUtil'->getInstance()->adjustAngleToFrameAngle($angleInfo->getAngle() - 270);
-        $self->{rtsLogHelper}->turnTo($self, $dx, $dy, $angleInfo, $angle, $self->{movementAngle}, $evading, $targetAngle);
-        my $gameKeyEventFactory = 'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance();
-        if ($dx == 0 && $dy == 0) {
-            $self->{rtsLogHelper}->doneMoving($self);
-            return 1;
-        } elsif ((int($self->{movementAngle}->getValue())) == $angle) {
-            if ($dx > 0 && $self->{movementAngle} == $self->{angleFactory}->{LEFT}) {
-                $self->{rtsLogHelper}->movingLeft($self);
-                return 0;
+        set angleInfo [[my jget rotationAnimationInterfaceP] getAngleInfoP]
+        set angle [[::FrameUtil::getInstance] adjustAngleToFrameAngle [expr {[$angleInfo getAngle] - 270}]]
+        [my jget rtsLogHelper] turnTo [self] $dx $dy $angleInfo $angle [my jget movementAngle] $evading $targetAngle
+        set gameKeyEventFactory [::GameKeyEventFactory::getInstance]
+        if {[expr {[expr {$dx == 0}] && [expr {$dy == 0}]}]} {
+            [my jget rtsLogHelper] doneMoving [self]
+            return true
+        } elseif {[expr {([jint [[my jget movementAngle] getValue]]) == $angle}]} {
+            if {[expr {[expr {$dx > 0}] && [expr {[my jget movementAngle] eq [[my jget angleFactory] jget LEFT]}]}]} {
+                [my jget rtsLogHelper] movingLeft [self]
+                return false
             }
-            if ($dx < 0 && $self->{movementAngle} == $self->{angleFactory}->{RIGHT}) {
-                $self->{rtsLogHelper}->movingRight($self);
-                return 0;
+            if {[expr {[expr {$dx < 0}] && [expr {[my jget movementAngle] eq [[my jget angleFactory] jget RIGHT]}]}]} {
+                [my jget rtsLogHelper] movingRight [self]
+                return false
             }
-            if ($dy > 0 && $self->{movementAngle} == $self->{angleFactory}->{UP}) {
-                $self->{rtsLogHelper}->movingUp($self);
-                return 0;
+            if {[expr {[expr {$dy > 0}] && [expr {[my jget movementAngle] eq [[my jget angleFactory] jget UP]}]}]} {
+                [my jget rtsLogHelper] movingUp [self]
+                return false
             }
-            if ($dy < 0 && $self->{movementAngle} == $self->{angleFactory}->{DOWN}) {
-                $self->{rtsLogHelper}->movingDown($self);
-                return 0;
+            if {[expr {[expr {$dy < 0}] && [expr {[my jget movementAngle] eq [[my jget angleFactory] jget DOWN]}]}]} {
+                [my jget rtsLogHelper] movingDown [self]
+                return false
             }
-            $self->{rtsLogHelper}->currentMoveEnded($self);
-            if ($self->{movementAngle} == $self->{angleFactory}->{LEFT} || $self->{movementAngle} == $self->{angleFactory}->{RIGHT}) {
-                $self->handleDeltalY($dx, $dy);
-            } elsif ($self->{movementAngle} == $self->{angleFactory}->{UP} || $self->{movementAngle} == $self->{angleFactory}->{DOWN}) {
-                $self->handleDeltalX($dx, $dy);
+            [my jget rtsLogHelper] currentMoveEnded [self]
+            if {[expr {[expr {[my jget movementAngle] eq [[my jget angleFactory] jget LEFT]}] || [expr {[my jget movementAngle] eq [[my jget angleFactory] jget RIGHT]}]}]} {
+                my handleDeltalY $dx $dy
+            } elseif {[expr {[expr {[my jget movementAngle] eq [[my jget angleFactory] jget UP]}] || [expr {[my jget movementAngle] eq [[my jget angleFactory] jget DOWN]}]}]} {
+                my handleDeltalX $dx $dy
             }
-            return 1;
+            return true
         } else {
-            if ($nextUnvisitedPathGeographicMapCellPosition != $org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-                if ($self->{steeringInsideGeographicMapCellPosition} != $nextUnvisitedPathGeographicMapCellPosition) {
-                    if (abs($dx) > abs($dy) && $dy != 0) {
-                        $self->handleDeltalY($dx, $dy);
-                    } elsif ($dx != 0) {
-                        $self->handleDeltalX($dx, $dy);
+            if {[expr {$nextUnvisitedPathGeographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
+                if {[expr {[my jget steeringInsideGeographicMapCellPosition] ne $nextUnvisitedPathGeographicMapCellPosition}]} {
+                    if {[expr {[expr {[expr {abs($dx)}] > [expr {abs($dy)}]}] && [expr {$dy != 0}]}]} {
+                        my handleDeltalY $dx $dy
+                    } elseif {[expr {$dx != 0}]} {
+                        my handleDeltalX $dx $dy
                     } else {
-                        $self->handleDeltalY($dx, $dy);
+                        my handleDeltalY $dx $dy
                     }
                 }
-                my $deltaAngle2 = $self->{movementAngle}->getValue() - $angle;
-                if ($deltaAngle2 > 0) {
-                    $self->{rtsLogHelper}->rotateRight($self);
-                    $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::RIGHT));
+                set deltaAngle2 [expr {[[my jget movementAngle] getValue] - $angle}]
+                if {[expr {$deltaAngle2 > 0}]} {
+                    [my jget rtsLogHelper] rotateRight [self]
+                    [my getGameKeyEventList] add [$gameKeyEventFactory getInstanceForKey [self] [::Canvas::staticGet_RIGHT]]
                 } else {
-                    $self->{rtsLogHelper}->rotateLeft($self);
-                    $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::LEFT));
+                    [my jget rtsLogHelper] rotateLeft [self]
+                    [my getGameKeyEventList] add [$gameKeyEventFactory getInstanceForKey [self] [::Canvas::staticGet_LEFT]]
                 }
-                return 1;
+                return true
             } else {
-                $self->{rtsLogHelper}->noRotation($self);
+                [my jget rtsLogHelper] noRotation [self]
             }
-            return 0;
+            return false
         }
-}
+    }
+    
 
-
-sub handleDeltalX {
-    my ($self, $dx, $dy) = @_;
-        my $waypointBehaviorBase = $self->{waypointBehaviorBase};
-        my $nextUnvisitedPathGeographicMapCellPosition = $waypointBehaviorBase->getNextUnvisitedPathGeographicMapCellPosition();
-        if ($dx > 0) {
-            $self->{movementAngle} = $self->{angleFactory}->{LEFT};
-            $self->{steeringInsideGeographicMapCellPosition} = $nextUnvisitedPathGeographicMapCellPosition;
+    method handleDeltalX {dx dy} {
+        set waypointBehaviorBase [my jget waypointBehaviorBase]
+        set nextUnvisitedPathGeographicMapCellPosition [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]
+        if {[expr {$dx > 0}]} {
+            my jset movementAngle [[my jget angleFactory] jget LEFT]
+            my jset steeringInsideGeographicMapCellPosition $nextUnvisitedPathGeographicMapCellPosition
         } else {
-            $self->{movementAngle} = $self->{angleFactory}->{RIGHT};
-            $self->{steeringInsideGeographicMapCellPosition} = $nextUnvisitedPathGeographicMapCellPosition;
+            my jset movementAngle [[my jget angleFactory] jget RIGHT]
+            my jset steeringInsideGeographicMapCellPosition $nextUnvisitedPathGeographicMapCellPosition
         }
-        $self->{rtsLogHelper}->handle($self, $self->{movementAngle});
-}
+        [my jget rtsLogHelper] handle [self] [my jget movementAngle]
+    }
+    
 
-
-sub handleDeltalY {
-    my ($self, $dx, $dy) = @_;
-        my $waypointBehaviorBase = $self->{waypointBehaviorBase};
-        my $nextUnvisitedPathGeographicMapCellPosition = $waypointBehaviorBase->getNextUnvisitedPathGeographicMapCellPosition();
-        if ($dy > 0) {
-            $self->{movementAngle} = $self->{angleFactory}->{UP};
-            $self->{steeringInsideGeographicMapCellPosition} = $nextUnvisitedPathGeographicMapCellPosition;
+    method handleDeltalY {dx dy} {
+        set waypointBehaviorBase [my jget waypointBehaviorBase]
+        set nextUnvisitedPathGeographicMapCellPosition [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]
+        if {[expr {$dy > 0}]} {
+            my jset movementAngle [[my jget angleFactory] jget UP]
+            my jset steeringInsideGeographicMapCellPosition $nextUnvisitedPathGeographicMapCellPosition
         } else {
-            $self->{movementAngle} = $self->{angleFactory}->{DOWN};
-            $self->{steeringInsideGeographicMapCellPosition} = $nextUnvisitedPathGeographicMapCellPosition;
+            my jset movementAngle [[my jget angleFactory] jget DOWN]
+            my jset steeringInsideGeographicMapCellPosition $nextUnvisitedPathGeographicMapCellPosition
         }
-        $self->{rtsLogHelper}->handle($self, $self->{movementAngle});
-}
+        [my jget rtsLogHelper] handle [self] [my jget movementAngle]
+    }
+    
 
-
-# throws Exception
-sub trackToDXYTargetAngle {
-    my ($self, $dx, $dy, $targetAngle) = @_;
-        my $list = $self->getUnitWaypointBehavior()->getSteeringVisitorList();
-        if ($list->size() > 0) {
-            for (my $index = $list->size() - 1; $index >= 0; $index--) {
-                my $steeringVisitor = $list->get($index);
-                my $anyType = $steeringVisitor->visit($self);
-                if (!defined($anyType)) {
-                    $list->removeAt($index);
+    method trackToDXYTargetAngle {dx dy targetAngle} {
+        set list [[my getUnitWaypointBehavior] getSteeringVisitorList]
+        if {[expr {[$list size] > 0}]} {
+            for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+                set steeringVisitor [$list get $index]
+                set anyType [$steeringVisitor visit [self]]
+                if {[expr {$anyType eq {}}]} {
+                    $list removeAt $index
                 }
             }
-            $self->fireOrMove();
-        } elsif (!$self->turnTo($dx, $dy, $targetAngle)) {
-            $self->fireOrMove();
+            my fireOrMove
+        } elseif {[expr {![my turnTo $dx $dy $targetAngle]}]} {
+            my fireOrMove
         }
-}
+    }
+    
 
-
-# throws Exception
-sub fireOrMove {
-    my ($self) = @_;
-        my $gameKeyEventFactory = 'org::allbinary::game::input::event::GameKeyEventFactory'->getInstance();
-        if ($self->getUnitWaypointBehavior()->needToMove()) {
-            $self->{rtsLayer2LogHelper}->steeringUp($self);
-            if ($self->{showMoreCaptionStates} && !$self->{captionAnimationHelper}->isShowing()) {
-                $self->{captionAnimationHelper}->update($org::allbinary::game::layer::unit::UnitLayer::MOVE, $self->{basicColorFactory}->{GREEN});
+    method fireOrMove {} {
+        set gameKeyEventFactory [::GameKeyEventFactory::getInstance]
+        if {[[my getUnitWaypointBehavior] needToMove]} {
+            [my jget rtsLayer2LogHelper] steeringUp [self]
+            if {[expr {[my jget showMoreCaptionStates] && [expr {![[my jget captionAnimationHelper] isShowing]}]}]} {
+                [my jget captionAnimationHelper] update [::UnitLayer::staticGet_MOVE] [[my jget basicColorFactory] jget GREEN]
             }
-            $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::UP));
+            [my getGameKeyEventList] add [$gameKeyEventFactory getInstanceForKey [self] [::Canvas::staticGet_UP]]
         } else {
-            $self->{captionAnimationHelper}->update('org::allbinary::string::CommonPhoneStrings'->getInstance()->{FIRE}, $self->{basicColorFactory}->{RED});
-            $self->{rtsLayer2LogHelper}->steeringFireOrStop($self);
-            $self->allStop();
-            $self->getGameKeyEventList()->add($gameKeyEventFactory->getInstanceForKey($self, $javax::microedition::lcdui::Canvas::KEY_NUM0));
-            'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->fireEvent($self->getTrackingEvent());
+            [my jget captionAnimationHelper] update [[::CommonPhoneStrings::getInstance] jget FIRE] [[my jget basicColorFactory] jget RED]
+            [my jget rtsLayer2LogHelper] steeringFireOrStop [self]
+            my allStop
+            [my getGameKeyEventList] add [$gameKeyEventFactory getInstanceForKey [self] [::Canvas::staticGet_KEY_NUM0]]
+            [::TrackingEventHandler::getInstance] fireEvent [my getTrackingEvent]
         }
-}
+    }
+    
 
-
-sub move {
-    my ($self) = @_;
+    method move {} {
         try {
-            my $velocityProperties = $self->getVehicleProperties()->getVelocityProperties();
-            my $velocityXScaled = int($velocityProperties->getVelocityXBasicDecimalP()->getScaled());
-            my $velocityYScaled = int($velocityProperties->getVelocityYBasicDecimalP()->getScaled());
-            $self->getUnitWaypointBehavior()->move();
-            if ($velocityXScaled != 0 || $velocityYScaled != 0) {
-                $self->getUnitWaypointBehavior()->setMoving(1);
-                my $geographicMapCompositeInterface = $self->{allBinaryGameLayerManagerP};
-                my $geographicMapInterface = $geographicMapCompositeInterface->getGeographicMapInterface()->[0];
-                $self->{layerPartialCellPositionsUtil}->getAllDXY($geographicMapInterface, $self, $velocityXScaled, $velocityYScaled, 'org::allbinary::game::layer::unit::UnitLayer'->getPartialpositionlist());
-                my $cellPosition = 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance()->getCellPositionWithDrop('org::allbinary::game::layer::unit::UnitLayer'->getPartialpositionlist());
-                if ($cellPosition == $self->{cellPositionFactory}->{NONE}) {
-                    my $tiledLayer = $geographicMapInterface->getAllBinaryTiledLayer();
-                    my $tiledLayerUtil = 'org::allbinary::game::layer::TiledLayerUtil'->getInstance();
-                    my $x = $self->{x} + $velocityXScaled;
-                    my $y = $self->{y} + $velocityYScaled;
-                    $x = $tiledLayerUtil->keepOnMapX($tiledLayer, $x, $self->getWidth());
-                    $y = $tiledLayerUtil->keepOnMapY($tiledLayer, $y, $self->getHeight());
-                    $self->setPosition($x, $y, $self->{z});
+            set velocityProperties [[my getVehicleProperties] getVelocityProperties]
+            set velocityXScaled [[$velocityProperties getVelocityXBasicDecimalP] getScaled]
+            set velocityYScaled [[$velocityProperties getVelocityYBasicDecimalP] getScaled]
+            [my getUnitWaypointBehavior] move
+            if {[expr {[expr {$velocityXScaled != 0}] || [expr {$velocityYScaled != 0}]}]} {
+                [my getUnitWaypointBehavior] setMoving true
+                set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
+                set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
+                [my jget layerPartialCellPositionsUtil] getAllDXY $geographicMapInterface [self] [jint $velocityXScaled] [jint $velocityYScaled] [::UnitLayer::getPartialpositionlist]
+                set cellPosition [[::DropCellPositionHistory::getInstance] getCellPositionWithDrop [::UnitLayer::getPartialpositionlist]]
+                if {[expr {$cellPosition eq [[my jget cellPositionFactory] jget NONE]}]} {
+                    set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
+                    set tiledLayerUtil [::TiledLayerUtil::getInstance]
+                    set x [expr {[my jget x] + [jint $velocityXScaled]}]
+                    set y [expr {[my jget y] + [jint $velocityYScaled]}]
+                    set x [$tiledLayerUtil keepOnMapX $tiledLayer $x [my getWidth]]
+                    set y [$tiledLayerUtil keepOnMapY $tiledLayer $y [my getHeight]]
+                    my setPosition $x $y [my jget z]
                 } else {
-                    my $allbinaryLayer = 'org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory'->getInstance()->getLayerInterface($cellPosition);
-                    $self->getUnitWaypointBehavior()->setMovingFromStopped(0);
-                    $self->getUnitWaypointBehavior()->addBuildingChase($allbinaryLayer, $cellPosition);
+                    set allbinaryLayer [[::DropCellPositionHistory::getInstance] getLayerInterface $cellPosition]
+                    [my getUnitWaypointBehavior] setMovingFromStopped false
+                    [my getUnitWaypointBehavior] addBuildingChase $allbinaryLayer $cellPosition
                 }
             }
-            if ($self->getUnitWaypointBehavior()->isMoving()) {
-                'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->fireEvent($self->getTrackingEvent());
+            if {[[my getUnitWaypointBehavior] isMoving]} {
+                [::TrackingEventHandler::getInstance] fireEvent [my getTrackingEvent]
             } else {
-                $self->getUnitWaypointBehavior()->setMovingFromStopped(0);
+                [my getUnitWaypointBehavior] setMovingFromStopped false
             }
-            if ($self->getUnitWaypointBehavior()->isMovingFromStopped() && $self->isVisible()) {
-                'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add($self->{moveSoundInterface});
+            if {[expr {[[my getUnitWaypointBehavior] isMovingFromStopped] && [my isVisible]}]} {
+                [::SecondaryPlayerQueueFactory::getInstance] add [my jget moveSoundInterface]
             }
-        } catch ($e) {
-            $self->{logUtil}->put($self->{commonStrings}->{EXCEPTION}, $self, "move", $e);
+        } on error {e} {
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "move" $e
         }
-}
+    }
+    
 
+    method allStop {} {
+        set velocityProperties [[my getVehicleProperties] getVelocityProperties]
+        [$velocityProperties getVelocityXBasicDecimalP] setint 0
+        [$velocityProperties getVelocityYBasicDecimalP] setint 0
+    }
+    
 
-sub allStop {
-    my ($self) = @_;
-        my $velocityProperties = $self->getVehicleProperties()->getVelocityProperties();
-        $velocityProperties->getVelocityXBasicDecimalP()->setint(0);
-        $velocityProperties->getVelocityYBasicDecimalP()->setint(0);
-}
-
-
-sub paint {
-    my ($self, $graphics) = @_;
-        if ($self->isVisible()) {
-            $self->SUPER::paint($graphics);
-            my $viewPosition = $self->getViewPosition();
-            my $viewX = $viewPosition->getX();
-            my $viewY = $viewPosition->getY();
-            $self->{decalAnimation}->paintXY($graphics, $viewX, $viewY);
-            $self->{rangeAnimation}->paintXY($graphics, $viewX, $viewY);
-            $self->{sensorRangeAnimation}->paintXY($graphics, $viewX, $viewY);
-            $self->{damageFloatersPaintableInterface}->paint($graphics);
-            $self->{healthBar}->paint($graphics);
-            $self->{captionAnimationHelper}->paintXY($graphics, $viewX, $viewY);
-            $self->{pathAnimation}->paintXY($graphics, $viewX, $viewY);
-            $self->{resourceAnimation}->paintXY($graphics, $viewX, $viewY);
+    method paint {graphics} {
+        if {[my isVisible]} {
+            next $graphics
+            set viewPosition [my getViewPosition]
+            set viewX [$viewPosition getX]
+            set viewY [$viewPosition getY]
+            [my jget decalAnimation] paintXY $graphics $viewX $viewY
+            [my jget rangeAnimation] paintXY $graphics $viewX $viewY
+            [my jget sensorRangeAnimation] paintXY $graphics $viewX $viewY
+            [my jget damageFloatersPaintableInterface] paint $graphics
+            [my jget healthBar] paint $graphics
+            [my jget captionAnimationHelper] paintXY $graphics $viewX $viewY
+            [my jget pathAnimation] paintXY $graphics $viewX $viewY
+            [my jget resourceAnimation] paintXY $graphics $viewX $viewY
         }
-}
+    }
+    
 
+    method onBuildingEvent {event} {
+        set buildingLayer [$event getRtsLayer]
+        [my getUnitWaypointBehavior] moveAwayFromBuilding $buildingLayer
+    }
+    
 
-# throws Exception
-sub onBuildingEvent {
-    my ($self, $event) = @_;
-        my $buildingLayer = $event->getRtsLayer();
-        $self->getUnitWaypointBehavior()->moveAwayFromBuilding($buildingLayer);
-}
+    method getVehicleProperties {} {
+        return [my jget vehicleProperties]
+    }
+    
 
-
-sub getVehicleProperties {
-    my ($self) = @_;
-        return $self->{vehicleProperties};
-}
-
-
-# throws Exception
-sub damage {
-    my ($self, $damage, $damageType) = @_;
-        $self->SUPER::damage($damage, $damageType);
-        $self->{damageFloaters}->add($damage);
-        if ($damage > 0) {
-            $self->getHealthInterface()->damage($damage);
+    method damage {damage damageType} {
+        next $damage $damageType
+        [my jget damageFloaters] add $damage
+        if {[expr {$damage > 0}]} {
+            [my getHealthInterface] damage $damage
         }
-}
+    }
+    
 
+    method getDamage {damageType} {
+        return 0
+    }
+    
 
-# throws Exception
-sub getDamage {
-    my ($self, $damageType) = @_;
-        return 0;
-}
-
-
-# throws Exception
-sub setDestroyed {
-    my ($self, $destroyed) = @_;
-        $self->{logUtil}->putF($self->{commonStrings}->{START}, $self, "setDestroyed");
-        $self->SUPER::setDestroyed($destroyed);
-        if ($self->isDestroyed()) {
-            'org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory'->getInstance($self->getGroupInterface()->[0])->removeListener($self->getUnitWaypointBehavior());
-            'org::allbinary::game::tracking::TrackingEventHandler'->getInstance()->removeListener($self);
-            'org::allbinary::game::layer::building::event::BuildingEventHandler'->getInstance()->removeListener($self);
-            if (!$self->getHealthInterface()->isAlive()) {
-                my $damage = $self->getHealthInterface()->getMaxHealth();
-                if ($damage > 10) {
-                    'org::allbinary::media::audio::SecondaryPlayerQueueFactory'->getInstance()->add('org::allbinary::ag::weapon::media::audio::ExplosionBasicSound'->getInstance());
-                    if ($damage < 100) {
-                        $self->{shakeListener}->onSmallShakeEvent();
-                        $self->{vibration}->vibrate($self->{duration}, 0, 0);
-                    } elsif ($damage < 1000) {
-                        $self->{shakeListener}->onMediumShakeEvent();
-                        $self->{vibration}->vibrate($self->{duration} * 2, 0, 0);
-                    } elsif ($damage < 3000) {
-                        $self->{shakeListener}->onLargeShakeEvent();
-                        $self->{vibration}->vibrate($self->{duration} * 4, 0, 0);
+    method setDestroyed {destroyed} {
+        [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "setDestroyed"
+        next $destroyed
+        if {[my isDestroyed]} {
+            [::WaypointEventHandlerFactory::getInstance [[my getGroupInterface] get 0]] removeListener [my getUnitWaypointBehavior]
+            [::TrackingEventHandler::getInstance] removeListener [self]
+            [::BuildingEventHandler::getInstance] removeListener [self]
+            if {[expr {![[my getHealthInterface] isAlive]}]} {
+                set damage [[my getHealthInterface] getMaxHealth]
+                if {[expr {$damage > 10}]} {
+                    [::SecondaryPlayerQueueFactory::getInstance] add [::ExplosionBasicSound::getInstance]
+                    if {[expr {$damage < 100}]} {
+                        [my jget shakeListener] onSmallShakeEvent
+                        [my jget vibration] vibrate [my jget duration] 0 0
+                    } elseif {[expr {$damage < 1000}]} {
+                        [my jget shakeListener] onMediumShakeEvent
+                        [my jget vibration] vibrate [expr {[my jget duration] * 2}] 0 0
+                    } elseif {[expr {$damage < 3000}]} {
+                        [my jget shakeListener] onLargeShakeEvent
+                        [my jget vibration] vibrate [expr {[my jget duration] * 4}] 0 0
                     }
                 }
             }
         }
-}
+    }
+    
 
+    method getLoad {} {
+        return [my jget resourceLoad]
+    }
+    
 
-sub getLoad {
-    my ($self) = @_;
-        return $self->{resourceLoad};
-}
+    method clearResourceAnimation {} {
+        my jset resourceAnimation [[::NullIndexedAnimationFactory::getFactoryInstance] getInstance 0]
+    }
+    
 
-
-# throws Exception
-sub clearResourceAnimation {
-    my ($self) = @_;
-        $self->{resourceAnimation} = 'org::allbinary::animation::NullIndexedAnimationFactory'->getFactoryInstance()->getInstance(0);
-}
-
-
-# throws Exception
-sub setLoad {
-    my ($self, $resource) = @_;
-        if ($resource > 0) {
-            $self->{resourceAnimation} = $self->{initResourceAnimation};
+    method setLoad {resource} {
+        if {[expr {$resource > 0}]} {
+            my jset resourceAnimation [my jget initResourceAnimation]
         } else {
-            $self->clearResourceAnimation();
+            my clearResourceAnimation
         }
-        $self->{resourceLoad} = $resource;
-}
+        my jset resourceLoad $resource
+    }
+    
 
+    method addLoad {resource} {
+        my jset resourceLoad [jint [expr {[my jget resourceLoad] + $resource}]]
+    }
+    
 
-sub addLoad {
-    my ($self, $resource) = @_;
-        $self->{resourceLoad} += $resource;
-}
-
-
-# throws Exception
-sub handleCost {
-    my ($self, $ownerLayer) = @_;
-        if ($self->getLoad() > 0) {
-            $self->{CAPITAL_EVENT}->setValue($self->getLoad());
-            'org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory'->getInstance($ownerLayer->getGroupInterface()->[0])->fireEvent($self->{CAPITAL_EVENT});
-            $self->setLoad(0);
+    method handleCost {ownerLayer} {
+        if {[expr {[my getLoad] > 0}]} {
+            [my jget CAPITAL_EVENT] setValue [my getLoad]
+            [::CapitalEventHandlerFactory::getInstance [[$ownerLayer getGroupInterface] get 0]] fireEvent [my jget CAPITAL_EVENT]
+            my setLoad 0
         }
+    }
+    
+
+    method createHudPaintable {} {
+        set rtsLayerHudPaintable [::RTSLayerHudPaintable::getInstance]
+        $rtsLayerHudPaintable setBasicColorP [[my jget allBinaryGameLayerManagerP] getForegroundBasicColor]
+        $rtsLayerHudPaintable setRtsLayer [self]
+        return $rtsLayerHudPaintable
+    }
+    
+
+    method getHudPaintable {} {
+        set rtsLayerHudPaintable [::RTSLayerHudPaintable::getInstance]
+        return $rtsLayerHudPaintable
+    }
+    
+
+    method getType {} {
+        return 1
+    }
+    
+    
+
+    method getUnitWaypointBehavior {} {
+        return [my getWaypointBehavior]
+    }
+    
+
+    method getTrackingEvent {} {
+        return [my jget trackingEvent]
+    }
+    
+
+    method getCaptionAnimationHelper {} {
+        return [my jget captionAnimationHelper]
+    }
+    
+
+    method isSelfUpgradeable {} {
+        return false
+    }
+    
+
+    method getMaxResourceLoad {} {
+        return [my jget maxResourceLoad]
+    }
+    
 }
 
-
-sub createHudPaintable {
-    my ($self) = @_;
-        my $rtsLayerHudPaintable = 'org::allbinary::game::layer::RTSLayerHudPaintable'->getInstance();
-        $rtsLayerHudPaintable->setBasicColorP($self->{allBinaryGameLayerManagerP}->getForegroundBasicColor());
-        $rtsLayerHudPaintable->setRtsLayer($self);
-        return $rtsLayerHudPaintable;
+namespace eval ::UnitLayer {
+    variable partialPositionListValue {}
+    variable partialPositionListSet 0
+    proc staticGet_partialPositionList {} {
+        variable partialPositionListValue
+        variable partialPositionListSet
+        if {!$partialPositionListSet} {
+            set partialPositionListSet 1
+            set partialPositionListValue [::BasicArrayListS new 4]
+        }
+        return $partialPositionListValue
+    }
+    proc staticSet_partialPositionList {value} {
+        variable partialPositionListValue
+        variable partialPositionListSet
+        set partialPositionListSet 1
+        set partialPositionListValue $value
+    }
+    variable SENSOR_RANGE_MULTIPLIERValue {}
+    variable SENSOR_RANGE_MULTIPLIERSet 0
+    proc staticGet_SENSOR_RANGE_MULTIPLIER {} {
+        variable SENSOR_RANGE_MULTIPLIERValue
+        variable SENSOR_RANGE_MULTIPLIERSet
+        if {!$SENSOR_RANGE_MULTIPLIERSet} {
+            set SENSOR_RANGE_MULTIPLIERSet 1
+            set SENSOR_RANGE_MULTIPLIERValue 6
+        }
+        return $SENSOR_RANGE_MULTIPLIERValue
+    }
+    proc staticSet_SENSOR_RANGE_MULTIPLIER {value} {
+        variable SENSOR_RANGE_MULTIPLIERValue
+        variable SENSOR_RANGE_MULTIPLIERSet
+        set SENSOR_RANGE_MULTIPLIERSet 1
+        set SENSOR_RANGE_MULTIPLIERValue $value
+    }
+    variable MOVEValue {}
+    variable MOVESet 0
+    proc staticGet_MOVE {} {
+        variable MOVEValue
+        variable MOVESet
+        if {!$MOVESet} {
+            set MOVESet 1
+            set MOVEValue "Moving"
+        }
+        return $MOVEValue
+    }
+    proc staticSet_MOVE {value} {
+        variable MOVEValue
+        variable MOVESet
+        set MOVESet 1
+        set MOVEValue $value
+    }
+    proc getStaticType {} {
+        return 1
+    }
+    proc getPartialpositionlist {} {
+        return [::UnitLayer::staticGet_partialPositionList]
+    }
 }
 
-
-sub getHudPaintable {
-    my ($self) = @_;
-        my $rtsLayerHudPaintable = 'org::allbinary::game::layer::RTSLayerHudPaintable'->getInstance();
-        return $rtsLayerHudPaintable;
-}
-
-
-sub getType {
-    my ($self) = @_;
-        return 1;
-}
-
-
-sub getStaticType {
-    my ($class) = @_;
-        return 1;
-}
-
-
-sub getUnitWaypointBehavior {
-    my ($self) = @_;
-        return $self->getWaypointBehavior();
-}
-
-
-sub getTrackingEvent {
-    my ($self) = @_;
-        return $self->{trackingEvent};
-}
-
-
-sub getCaptionAnimationHelper {
-    my ($self) = @_;
-        return $self->{captionAnimationHelper};
-}
-
-
-sub isSelfUpgradeable {
-    my ($self) = @_;
-        return 0;
-}
-
-
-sub getMaxResourceLoad {
-    my ($self) = @_;
-        return $self->{maxResourceLoad};
-}
-
-
-sub getPartialpositionlist {
-    my ($class) = @_;
-        return $org::allbinary::game::layer::unit::UnitLayer::partialPositionList;
-}
-
-use java::lang::Object ();
-use java::lang::LazyStatic ();
-use javax::microedition::lcdui::Canvas ();
-use javax::microedition::lcdui::Graphics ();
-use org::allbinary::J2MEUtil ();
-use org::allbinary::ag::weapon::media::audio::ExplosionBasicSound ();
-use org::allbinary::animation::Animation ();
-use org::allbinary::animation::AnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::FeaturedAnimationInterfaceFactoryInterfaceFactory ();
-use org::allbinary::animation::IndexedAnimation ();
-use org::allbinary::animation::NullAnimationFactory ();
-use org::allbinary::animation::NullIndexedAnimationFactory ();
-use org::allbinary::animation::ProceduralAnimationInterfaceFactoryInterface ();
-use org::allbinary::animation::RotationAnimation ();
-use org::allbinary::animation::caption::CaptionAnimationHelper ();
-use org::allbinary::animation::caption::CaptionAnimationHelperBase ();
-use org::allbinary::animation::vector::AdjustedCircleAnimation ();
-use org::allbinary::direction::Direction ();
-use org::allbinary::game::combat::damage::DamageFloaters ();
-use org::allbinary::game::combat::damage::PtsDamageFloaters ();
-use org::allbinary::game::combat::weapon::WeaponProperties ();
-use org::allbinary::game::configuration::feature::Features ();
-use org::allbinary::game::configuration::feature::GameFeatureFactory ();
-use org::allbinary::game::graphics::hud::BasicHudFactory ();
-use org::allbinary::game::health::Health ();
-use org::allbinary::game::health::HealthBar ();
-use org::allbinary::game::health::HealthBarTwodAnimation ();
-use org::allbinary::game::identification::Group ();
-use org::allbinary::game::identification::GroupCommonFactory ();
-use org::allbinary::game::input::event::GameKeyEvent ();
-use org::allbinary::game::input::event::GameKeyEventFactory ();
-use org::allbinary::game::input::event::GameKeyEventUtil ();
-use org::allbinary::game::input::form::VisibleCellPositionsSingleton ();
-use org::allbinary::game::input::form::WaypointRTSFormInput ();
-use org::allbinary::game::layer::AdvancedRTSGameLayer ();
-use org::allbinary::game::layer::AdvancedRTSProperties ();
-use org::allbinary::game::layer::AllBinaryGameLayerManager ();
-use org::allbinary::game::layer::AllBinaryTiledLayer ();
-use org::allbinary::game::layer::LayerCaptionResources ();
-use org::allbinary::game::layer::LinePathRelativeAnimation ();
-use org::allbinary::game::layer::PathAnimation ();
-use org::allbinary::game::layer::PathFindingLayerInterface ();
-use org::allbinary::game::layer::RTSLayer2LogHelper ();
-use org::allbinary::game::layer::RTSLayer2SelectedLogHelper ();
-use org::allbinary::game::layer::RTSLayerEvent ();
-use org::allbinary::game::layer::RTSLayerHudPaintable ();
-use org::allbinary::game::layer::RTSLayerLogHelper ();
-use org::allbinary::game::layer::RTSLayerSelectedLogHelper ();
-use org::allbinary::game::layer::RTSPlayerLayerInterface ();
-use org::allbinary::game::layer::SelectionHudPaintable ();
-use org::allbinary::game::layer::SensorActionFactory ();
-use org::allbinary::game::layer::SteeringVisitor ();
-use org::allbinary::game::layer::TiledLayerUtil ();
-use org::allbinary::game::layer::VehicleFrictionProperties ();
-use org::allbinary::game::layer::VehicleProperties ();
-use org::allbinary::game::layer::WaypointBehaviorBase ();
-use org::allbinary::game::layer::building::BuildingLayer ();
-use org::allbinary::game::layer::building::event::BuildingEventHandler ();
-use org::allbinary::game::layer::building::event::BuildingEventListenerInterface ();
-use org::allbinary::game::layer::capital::event::CapitalEvent ();
-use org::allbinary::game::layer::capital::event::CapitalEventHandlerFactory ();
-use org::allbinary::game::layer::geographic::map::LayerPartialCellPositionsUtil ();
-use org::allbinary::game::layer::special::SpecialDownGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialFireGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialLeftGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialRightGameInputProcessor ();
-use org::allbinary::game::layer::special::SpecialUpGameInputProcessor ();
-use org::allbinary::game::layer::waypoint::MultipassNoCacheWaypoint ();
-use org::allbinary::game::layer::waypoint::NoCacheWaypoint ();
-use org::allbinary::game::layer::waypoint::WaypointBase ();
-use org::allbinary::game::layer::waypoint::event::WaypointEventHandlerFactory ();
-use org::allbinary::game::multiplayer::layer::RemoteInfo ();
-use org::allbinary::game::part::weapon::BasicWeaponPart ();
-use org::allbinary::game::part::weapon::SalvoInterface ();
-use org::allbinary::game::physics::velocity::VelocityProperties ();
-use org::allbinary::game::tracking::TrackingEvent ();
-use org::allbinary::game::tracking::TrackingEventHandler ();
-use org::allbinary::game::tracking::TrackingEventListenerInterface ();
-use org::allbinary::graphics::CellPositionFactory ();
-use org::allbinary::graphics::GPoint ();
-use org::allbinary::graphics::Rectangle ();
-use org::allbinary::graphics::color::BasicColorFactory ();
-use org::allbinary::graphics::paint::NullPaintable ();
-use org::allbinary::graphics::paint::Paintable ();
-use org::allbinary::layer::AllBinaryLayer ();
-use org::allbinary::layer::AllBinaryLayerManager ();
-use org::allbinary::layer::Layer ();
-use org::allbinary::layer::LayerInterfaceFactoryInterface ();
-use org::allbinary::logic::StdUtil ();
-use org::allbinary::logic::math::BasicDecimal ();
-use org::allbinary::logic::math::SmallIntegerSingletonFactory ();
-use org::allbinary::math::AngleFactory ();
-use org::allbinary::math::AngleInfo ();
-use org::allbinary::math::FrameUtil ();
-use org::allbinary::math::LayerDistanceUtil ();
-use org::allbinary::math::NamedAngle ();
-use org::allbinary::media::audio::AttackSound ();
-use org::allbinary::media::audio::SecondaryPlayerQueueFactory ();
-use org::allbinary::media::audio::Sound ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMap ();
-use org::allbinary::media::graphics::geography::map::BasicGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellHistory ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCellPosition ();
-use org::allbinary::media::graphics::geography::map::GeographicMapCompositeInterface ();
-use org::allbinary::media::graphics::geography::map::SimpleGeographicMapCellPositionFactory ();
-use org::allbinary::media::graphics::geography::map::drop::DropCellPositionHistory ();
-use org::allbinary::media::graphics::geography::map::racetrack::RaceTrackGeographicMap ();
-use org::allbinary::string::CommonPhoneStrings ();
-use org::allbinary::util::ABHashtable ();
-use org::allbinary::util::BasicArrayList ();
-use org::allbinary::util::BasicArrayListD ();
-use org::allbinary::util::BasicArrayListS ();
-use org::allbinary::view::ViewPositionBase ();
-use org::allbinary::game::layer::unit::CollidableUnitBehavior ();
-use org::allbinary::game::layer::unit::UnitWaypointBehavior2 ();
-
-1;
 
