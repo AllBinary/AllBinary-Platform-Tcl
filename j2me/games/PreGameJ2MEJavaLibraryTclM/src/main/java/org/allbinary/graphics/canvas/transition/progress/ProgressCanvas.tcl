@@ -59,7 +59,17 @@ oo::define ::ProgressCanvas {
         my jset background true
         my jset paintable [my jget GAUGE_PAINTABLE]
         my jset inProgress false
-        my jset IN_GAME_PROCESSOR [::Processor new]
+        my jset IN_GAME_PROCESSOR [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+        
+
+        method process {} {
+            [my jget pathFindingThreadPool] runAPriorityTask
+        }
+    method janoninit {} {
+            my jset pathFindingThreadPool [::PathFindingThreadPool::getInstance]
+        return
+    }
+    }; $jo janoninit; return $jo}} ::Processor]
         my jset inGameProcessor [::Processor::getInstance]
         my jset progressEndListener [::ProgressEndListener::staticGet_instance]
         my jset backgroundLabel "Background AI Game Loading..."

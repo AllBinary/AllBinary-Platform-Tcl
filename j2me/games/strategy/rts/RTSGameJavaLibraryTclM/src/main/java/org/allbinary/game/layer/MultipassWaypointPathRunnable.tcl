@@ -44,7 +44,13 @@ oo::define ::MultipassWaypointPathRunnable {
         my jset FIRST_RUNNABLE [::MultipassWaypointPathRunnable_FirstRunnable new [self]]
         my jset SECOND_RUNNABLE [::MultipassWaypointPathRunnable_SecondRunnable new [self]]
         my jset END_RUNNABLE [::MultipassWaypointPathRunnable_EndRunnable new [self]]
-        my jset ALREADY_ENDED_RUNNABLE [::ARunnable new]
+        my jset ALREADY_ENDED_RUNNABLE [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+        
+
+        method run {} {
+            error [jexception RuntimeException {}]
+        }
+    }; return $jo}} ::ARunnable]
         my jset currentPassRunnable [my jget FIRST_RUNNABLE]
         return
     }

@@ -145,7 +145,18 @@ oo::define ::ImageUtil {
 
     method drawTransformedImage {image parent dx dy width height} {
         set imageCanvas [::Canvas new $parent [::SWT::staticGet_NONE]]
-        $imageCanvas addPaintListener [::PaintListener new]
+        $imageCanvas addPaintListener [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+            
+
+            method paintControl {event} {
+                set gc [$event jget gc]
+                set affineTransform [::Transform new [$gc getDevice]]
+                $affineTransform translate $dx $dy
+                $gc setAntialias [::SWT::staticGet_ON]
+                $gc setInterpolation [::SWT::staticGet_HIGH]
+                $gc drawImage $image 0 0 [[$image getBounds] jget width] [[$image getBounds] jget height] 0 0 $width $height
+            }
+        }; return $jo}} ::PaintListener]
         return $imageCanvas
     }
     

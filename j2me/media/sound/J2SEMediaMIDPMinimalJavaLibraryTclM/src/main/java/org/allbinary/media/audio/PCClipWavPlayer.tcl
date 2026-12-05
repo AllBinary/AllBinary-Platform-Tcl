@@ -55,7 +55,17 @@ oo::define ::PCClipWavPlayer {
     
 
     method close {} {
-        [::MusicThreadPool::getInstance] runTask [::ARunnable new]
+        [::MusicThreadPool::getInstance] runTask [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+            
+
+            method run {} {
+                try {
+                    my close2
+                } on error {e} {
+                    ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
+                }
+            }
+        }; return $jo}} ::ARunnable]
     }
     
 
@@ -72,7 +82,17 @@ oo::define ::PCClipWavPlayer {
     
 
     method start {} {
-        [::MusicThreadPool::getInstance] runTask [::ARunnable new]
+        [::MusicThreadPool::getInstance] runTask [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+            
+
+            method run {} {
+                try {
+                    my start2
+                } on error {e} {
+                    ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
+                }
+            }
+        }; return $jo}} ::ARunnable]
     }
     
 
@@ -93,7 +113,17 @@ oo::define ::PCClipWavPlayer {
     
 
     method stop {} {
-        [::MusicThreadPool::getInstance] runTask [::ARunnable new]
+        [::MusicThreadPool::getInstance] runTask [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+            
+
+            method run {} {
+                try {
+                    my stop2
+                } on error {e} {
+                    ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
+                }
+            }
+        }; return $jo}} ::ARunnable]
     }
     
 

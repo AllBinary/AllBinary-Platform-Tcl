@@ -44,7 +44,12 @@ namespace eval ::NullShaderComposite {
         variable instanceSet
         if {!$instanceSet} {
             set instanceSet 1
-            set instanceValue [::NullShaderComposite new [[::OpenGLCapabilities::getInstance] jget VERSION_2_0] [jarrayfrom [list [::Shader new] [::Shader new]]] [::CompositeShaderUpdater::getInstance] [::ShaderInitializer::getInstance] [::ModelViewProjection::getInstance] [::NullOpenGLProcessorFactory::getInstance] [::NullOpenGLProcessorFactory::getInstance] [::NullOpenGLProcessorFactory::getInstance]]
+            set instanceValue [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+        
+
+        method init {gl} {
+        }
+    }; return $jo}} ::NullShaderComposite [[::OpenGLCapabilities::getInstance] jget VERSION_2_0] [jarrayfrom [list [::Shader new] [::Shader new]]] [::CompositeShaderUpdater::getInstance] [::ShaderInitializer::getInstance] [::ModelViewProjection::getInstance] [::NullOpenGLProcessorFactory::getInstance] [::NullOpenGLProcessorFactory::getInstance] [::NullOpenGLProcessorFactory::getInstance]]
         }
         return $instanceValue
     }

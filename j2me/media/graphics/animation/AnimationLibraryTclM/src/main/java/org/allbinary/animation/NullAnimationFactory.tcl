@@ -25,7 +25,12 @@ oo::define ::NullAnimationFactory {
     method initFields_NullAnimationFactory {} {
         my jset NULL_ANIMATION {}
         my jset EMPTY_ARRAY {}
-        my jset NULL_ANIMATION [::Animation new]
+        my jset NULL_ANIMATION [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+        
+
+        method paintXY {graphics x y} {
+        }
+    }; return $jo}} ::Animation]
         my jset EMPTY_ARRAY [jarray 0 {}]
         return
     }

@@ -31,12 +31,6 @@ oo::define ::CapitalEventHandlerFactory {
         my initFields_CapitalEventHandlerFactory
     }
     
-    # Java initializer
-    method staticInitializer {} {
-        for {set index [jint [expr {[[::CapitalEventHandlerFactory::staticGet_capitalEventHandlerArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            [::CapitalEventHandlerFactory::staticGet_capitalEventHandlerArray] set $index [::CapitalEventHandler new]
-        }
-    }
     
     
 }
@@ -45,6 +39,7 @@ namespace eval ::CapitalEventHandlerFactory {
     variable capitalEventHandlerArrayValue {}
     variable capitalEventHandlerArraySet 0
     proc staticGet_capitalEventHandlerArray {} {
+        jclinit
         variable capitalEventHandlerArrayValue
         variable capitalEventHandlerArraySet
         if {!$capitalEventHandlerArraySet} {
@@ -54,10 +49,22 @@ namespace eval ::CapitalEventHandlerFactory {
         return $capitalEventHandlerArrayValue
     }
     proc staticSet_capitalEventHandlerArray {value} {
+        jclinit
         variable capitalEventHandlerArrayValue
         variable capitalEventHandlerArraySet
         set capitalEventHandlerArraySet 1
         set capitalEventHandlerArrayValue $value
+    }
+    variable jclinitDone 0
+    proc jclinit {} {
+        variable jclinitDone
+        if {$jclinitDone} {return}
+        set jclinitDone 1
+        # Java static initializer
+        for {set index [jint [expr {[[::CapitalEventHandlerFactory::staticGet_capitalEventHandlerArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
+            [::CapitalEventHandlerFactory::staticGet_capitalEventHandlerArray] set $index [::CapitalEventHandler new]
+        }
+        return
     }
     proc getInstance {groupInterface} {
         set groupId [jint [$groupInterface getGroupId]]

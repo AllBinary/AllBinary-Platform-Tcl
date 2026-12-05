@@ -25,7 +25,12 @@ oo::class create ::SWTJOGLProcessor {
 oo::define ::SWTJOGLProcessor {
     method initFields_SWTJOGLProcessor {} {
         my jset glHolder {}
-        my jset glHolder [::GLHolder new]
+        my jset glHolder [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+        
+
+        method run {renderer} {
+        }
+    }; return $jo}} ::GLHolder]
         return
     }
 

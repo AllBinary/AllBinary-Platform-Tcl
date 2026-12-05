@@ -47,12 +47,48 @@ oo::define ::TestingInputSingleton {
     method initInputProcessorsForTestInput {aTestInputInterface} {
         set testInputInterface $aTestInputInterface
         my jset testInputPaintable $testInputInterface
-        [my jget inputProcessorArray] set [::Canvas::staticGet_UP] [::GameInputProcessor new]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_DOWN] [::GameInputProcessor new]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_LEFT] [::GameInputProcessor new]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_RIGHT] [::GameInputProcessor new]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM7] [::GameInputProcessor new]
-        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM9] [::GameInputProcessor new]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_UP] [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+            
+
+            method processEvent {allbinaryLayerManager gameKeyEvent} {
+                $testInputInterface up
+            }
+        }; return $jo}} ::GameInputProcessor]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_DOWN] [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+            
+
+            method processEvent {allbinaryLayerManager gameKeyEvent} {
+                $testInputInterface down
+            }
+        }; return $jo}} ::GameInputProcessor]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_LEFT] [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+            
+
+            method processEvent {allbinaryLayerManager gameKeyEvent} {
+                $testInputInterface left
+            }
+        }; return $jo}} ::GameInputProcessor]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_RIGHT] [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+            
+
+            method processEvent {allbinaryLayerManager gameKeyEvent} {
+                $testInputInterface right
+            }
+        }; return $jo}} ::GameInputProcessor]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM7] [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+            
+
+            method processEvent {allbinaryLayerManager gameKeyEvent} {
+                $testInputInterface strafeLeft
+            }
+        }; return $jo}} ::GameInputProcessor]
+        [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_NUM9] [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
+            
+
+            method processEvent {allbinaryLayerManager gameKeyEvent} {
+                $testInputInterface strafeRight
+            }
+        }; return $jo}} ::GameInputProcessor]
         ::GameInputProcessorUtil::init [my jget inputProcessorArray]
     }
     
