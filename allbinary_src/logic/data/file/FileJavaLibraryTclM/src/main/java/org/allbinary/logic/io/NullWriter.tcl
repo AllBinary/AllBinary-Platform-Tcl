@@ -23,30 +23,40 @@ oo::class create ::NullWriter {
 }
 
 oo::define ::NullWriter {
+    method initDefaults_NullWriter {} {
+    }
     method initFields_NullWriter {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullWriter
         next
         my initFields_NullWriter
     }
     
-
-    method write {c} {
+    method write {args} {
+        if {[llength $args] == 1 && [joverload $args {INT}]} {
+            lassign $args c
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {array_CHAR INT INT}]} {
+            lassign $args cbuf off len
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {String}]} {
+            lassign $args str
+            return
+        }
+        if {[llength $args] == 3 && [joverload $args {String INT INT}]} {
+            lassign $args str off len
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method write {cbuf off len} {
-    }
     
-
-    method write {str} {
-    }
     
-
-    method write {str off len} {
-    }
     
 
     method flush {} {
@@ -56,6 +66,7 @@ oo::define ::NullWriter {
     method close {} {
     }
 }
+jregisterclass {org.allbinary.logic.io.NullWriter} ::NullWriter
 
 namespace eval ::NullWriter {
     variable NULL_WRITERValue {}

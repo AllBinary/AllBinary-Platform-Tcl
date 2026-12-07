@@ -22,11 +22,13 @@ oo::class create ::BufferedWriterUtil {
 }
 
 oo::define ::BufferedWriterUtil {
-    method initFields_BufferedWriterUtil {} {
+    method initDefaults_BufferedWriterUtil {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset commonLabels {}
         my jset REMOVING_OLD {}
+    }
+    method initFields_BufferedWriterUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset commonLabels [::CommonLabels::getInstance]
@@ -35,13 +37,15 @@ oo::define ::BufferedWriterUtil {
     }
 
     constructor {} {
+        my initDefaults_BufferedWriterUtil
         next
         my initFields_BufferedWriterUtil
     }
     
     
-
-    method overwrite {path data} {
+    method overwrite {args} {
+        if {[llength $args] == 2 && [joverload $args {String String}]} {
+            lassign $args path data
         set abFile [::AbFile::createAbFile $path]
         if {[$abFile exists]} {
             [my jget logUtil] putF [string cat [my jget REMOVING_OLD] $path] [self] [[my jget commonStrings] jget CREATE]
@@ -52,19 +56,19 @@ oo::define ::BufferedWriterUtil {
             if {[$abFileDirectory exists]} {
             } else {
                 set stringBuilder [::StringMaker new]
-                [my jget logUtil] putF [[[[$stringBuilder append [[my jget commonStrings] jget CREATE]] append [[my jget commonLabels] jget COLON_SEP]] append $name] toString] [self] [[my jget commonStrings] jget CREATE]
+                [my jget logUtil] putF [jstr [[[$stringBuilder append [[my jget commonStrings] jget CREATE]] append [[my jget commonLabels] jget COLON_SEP]] append $name]] [self] [[my jget commonStrings] jget CREATE]
                 set result [$abFileDirectory mkdirs]
                 $stringBuilder delete 0 [$stringBuilder length]
-                [my jget logUtil] putF [[[$stringBuilder append [[my jget commonLabels] jget RESULT_]] appendboolean $result] toString] [self] [[my jget commonStrings] jget CREATE]
+                [my jget logUtil] putF [jstr [[$stringBuilder append [[my jget commonLabels] jget RESULT_]] appendboolean $result]] [self] [[my jget commonStrings] jget CREATE]
             }
         }
         my write $abFile $data
-    }
-    
-
-    method overwrite {abFile data} {
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {AbFile String}]} {
+            lassign $args abFile data
         if {[$abFile exists]} {
-            [my jget logUtil] putF [string cat [my jget REMOVING_OLD] [jstr [$abFile getPath]]] [self] [[my jget commonStrings] jget CREATE]
+            [my jget logUtil] putF [string cat [my jget REMOVING_OLD] [$abFile getPath]] [self] [[my jget commonStrings] jget CREATE]
             $abFile delete
         } else {
             set name [[::AbPathData::getInstance] removeNameFromPath [$abFile getAbsolutePath]]
@@ -72,14 +76,18 @@ oo::define ::BufferedWriterUtil {
             if {[$abFileDirectory exists]} {
             } else {
                 set stringBuilder [::StringMaker new]
-                [my jget logUtil] putF [[[[$stringBuilder append [[my jget commonStrings] jget CREATE]] append [[my jget commonLabels] jget COLON_SEP]] append $name] toString] [self] [[my jget commonStrings] jget CREATE]
+                [my jget logUtil] putF [jstr [[[$stringBuilder append [[my jget commonStrings] jget CREATE]] append [[my jget commonLabels] jget COLON_SEP]] append $name]] [self] [[my jget commonStrings] jget CREATE]
                 set result [$abFileDirectory mkdirs]
                 $stringBuilder delete 0 [$stringBuilder length]
-                [my jget logUtil] putF [[[$stringBuilder append [[my jget commonLabels] jget RESULT_]] appendboolean $result] toString] [self] [[my jget commonStrings] jget CREATE]
+                [my jget logUtil] putF [jstr [[$stringBuilder append [[my jget commonLabels] jget RESULT_]] appendboolean $result]] [self] [[my jget commonStrings] jget CREATE]
             }
         }
         my write $abFile $data
+            return
+        }
+        return [next {*}$args]
     }
+    
     
 
     method write {abFile data} {
@@ -89,6 +97,7 @@ oo::define ::BufferedWriterUtil {
         $fileOut flush
     }
 }
+jregisterclass {org.allbinary.logic.io.BufferedWriterUtil} ::BufferedWriterUtil
 
 namespace eval ::BufferedWriterUtil {
     variable instanceValue {}

@@ -10,230 +10,308 @@ oo::class create ::GL11 {
 }
 
 oo::define ::GL11 {
+    method initDefaults_GL11 {} {
+    }
     method initFields_GL11 {} {
         return
     }
     
 
     method glBindBuffer {target buffer} {
-        error [jexception AbstractMethodError glBindBuffer]
+        ::error [jexception AbstractMethodError glBindBuffer]
     }
     
 
     method glBufferData {target size data usage} {
-        error [jexception AbstractMethodError glBufferData]
+        ::error [jexception AbstractMethodError glBufferData]
     }
     
 
     method glBufferSubData {target offset size data} {
-        error [jexception AbstractMethodError glBufferSubData]
+        ::error [jexception AbstractMethodError glBufferSubData]
     }
     
-
-    method glClipPlanef {plane equation offset} {
-        error [jexception AbstractMethodError glClipPlanef]
+    method glClipPlanef {args} {
+        if {[llength $args] == 3} {
+            lassign $args plane equation offset
+        ::error [jexception AbstractMethodError glClipPlanef]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args plane equation
+        ::error [jexception AbstractMethodError glClipPlanef]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glClipPlanef {plane equation} {
-        error [jexception AbstractMethodError glClipPlanef]
-    }
     
 
     method glColor4ub {red green blue alpha} {
-        error [jexception AbstractMethodError glColor4ub]
+        ::error [jexception AbstractMethodError glColor4ub]
     }
     
 
     method glColorPointer {size type stride offset} {
-        error [jexception AbstractMethodError glColorPointer]
+        ::error [jexception AbstractMethodError glColorPointer]
     }
     
-
-    method glDeleteBuffers {n buffers offset} {
-        error [jexception AbstractMethodError glDeleteBuffers]
+    method glDeleteBuffers {args} {
+        if {[llength $args] == 3} {
+            lassign $args n buffers offset
+        ::error [jexception AbstractMethodError glDeleteBuffers]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args n buffers
+        ::error [jexception AbstractMethodError glDeleteBuffers]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glDeleteBuffers {n buffers} {
-        error [jexception AbstractMethodError glDeleteBuffers]
-    }
     
 
     method glDrawElements {mode count type offset} {
-        error [jexception AbstractMethodError glDrawElements]
+        ::error [jexception AbstractMethodError glDrawElements]
     }
     
-
-    method glGenBuffers {n buffers offset} {
-        error [jexception AbstractMethodError glGenBuffers]
+    method glGenBuffers {args} {
+        if {[llength $args] == 3} {
+            lassign $args n buffers offset
+        ::error [jexception AbstractMethodError glGenBuffers]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args n buffers
+        ::error [jexception AbstractMethodError glGenBuffers]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGenBuffers {n buffers} {
-        error [jexception AbstractMethodError glGenBuffers]
+    
+    method glGetBufferParameteriv {args} {
+        if {[llength $args] == 4} {
+            lassign $args target pname params offset
+        ::error [jexception AbstractMethodError glGetBufferParameteriv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args target pname params
+        ::error [jexception AbstractMethodError glGetBufferParameteriv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGetBufferParameteriv {target pname params offset} {
-        error [jexception AbstractMethodError glGetBufferParameteriv]
+    
+    method glGetClipPlanef {args} {
+        if {[llength $args] == 3} {
+            lassign $args pname eqn offset
+        ::error [jexception AbstractMethodError glGetClipPlanef]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args pname eqn
+        ::error [jexception AbstractMethodError glGetClipPlanef]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGetBufferParameteriv {target pname params} {
-        error [jexception AbstractMethodError glGetBufferParameteriv]
+    
+    method glGetFloatv {args} {
+        if {[llength $args] == 3} {
+            lassign $args pname params offset
+        ::error [jexception AbstractMethodError glGetFloatv]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args pname params
+        ::error [jexception AbstractMethodError glGetFloatv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGetClipPlanef {pname eqn offset} {
-        error [jexception AbstractMethodError glGetClipPlanef]
+    
+    method glGetLightfv {args} {
+        if {[llength $args] == 4} {
+            lassign $args light pname params offset
+        ::error [jexception AbstractMethodError glGetLightfv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args light pname params
+        ::error [jexception AbstractMethodError glGetLightfv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGetClipPlanef {pname eqn} {
-        error [jexception AbstractMethodError glGetClipPlanef]
+    
+    method glGetMaterialfv {args} {
+        if {[llength $args] == 4} {
+            lassign $args face pname params offset
+        ::error [jexception AbstractMethodError glGetMaterialfv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args face pname params
+        ::error [jexception AbstractMethodError glGetMaterialfv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGetFloatv {pname params offset} {
-        error [jexception AbstractMethodError glGetFloatv]
+    
+    method glGetTexEnviv {args} {
+        if {[llength $args] == 4} {
+            lassign $args env pname params offset
+        ::error [jexception AbstractMethodError glGetTexEnviv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args env pname params
+        ::error [jexception AbstractMethodError glGetTexEnviv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGetFloatv {pname params} {
-        error [jexception AbstractMethodError glGetFloatv]
+    
+    method glGetTexParameterfv {args} {
+        if {[llength $args] == 4} {
+            lassign $args target pname params offset
+        ::error [jexception AbstractMethodError glGetTexParameterfv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args target pname params
+        ::error [jexception AbstractMethodError glGetTexParameterfv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGetLightfv {light pname params offset} {
-        error [jexception AbstractMethodError glGetLightfv]
+    
+    method glGetTexParameteriv {args} {
+        if {[llength $args] == 4} {
+            lassign $args target pname params offset
+        ::error [jexception AbstractMethodError glGetTexParameteriv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args target pname params
+        ::error [jexception AbstractMethodError glGetTexParameteriv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGetLightfv {light pname params} {
-        error [jexception AbstractMethodError glGetLightfv]
-    }
-    
-
-    method glGetMaterialfv {face pname params offset} {
-        error [jexception AbstractMethodError glGetMaterialfv]
-    }
-    
-
-    method glGetMaterialfv {face pname params} {
-        error [jexception AbstractMethodError glGetMaterialfv]
-    }
-    
-
-    method glGetTexEnviv {env pname params offset} {
-        error [jexception AbstractMethodError glGetTexEnviv]
-    }
-    
-
-    method glGetTexEnviv {env pname params} {
-        error [jexception AbstractMethodError glGetTexEnviv]
-    }
-    
-
-    method glGetTexParameterfv {target pname params offset} {
-        error [jexception AbstractMethodError glGetTexParameterfv]
-    }
-    
-
-    method glGetTexParameterfv {target pname params} {
-        error [jexception AbstractMethodError glGetTexParameterfv]
-    }
-    
-
-    method glGetTexParameteriv {target pname params offset} {
-        error [jexception AbstractMethodError glGetTexParameteriv]
-    }
-    
-
-    method glGetTexParameteriv {target pname params} {
-        error [jexception AbstractMethodError glGetTexParameteriv]
-    }
     
 
     method glIsBuffer {buffer} {
-        error [jexception AbstractMethodError glIsBuffer]
+        ::error [jexception AbstractMethodError glIsBuffer]
     }
     
 
     method glIsEnabled {cap} {
-        error [jexception AbstractMethodError glIsEnabled]
+        ::error [jexception AbstractMethodError glIsEnabled]
     }
     
 
     method glIsTexture {texture} {
-        error [jexception AbstractMethodError glIsTexture]
+        ::error [jexception AbstractMethodError glIsTexture]
     }
     
 
     method glNormalPointer {type stride offset} {
-        error [jexception AbstractMethodError glNormalPointer]
+        ::error [jexception AbstractMethodError glNormalPointer]
     }
     
 
     method glPointParameterf {pname param} {
-        error [jexception AbstractMethodError glPointParameterf]
+        ::error [jexception AbstractMethodError glPointParameterf]
     }
     
-
-    method glPointParameterfv {pname params offset} {
-        error [jexception AbstractMethodError glPointParameterfv]
+    method glPointParameterfv {args} {
+        if {[llength $args] == 3} {
+            lassign $args pname params offset
+        ::error [jexception AbstractMethodError glPointParameterfv]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args pname params
+        ::error [jexception AbstractMethodError glPointParameterfv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glPointParameterfv {pname params} {
-        error [jexception AbstractMethodError glPointParameterfv]
-    }
     
 
     method glTexCoordPointer {size type stride offset} {
-        error [jexception AbstractMethodError glTexCoordPointer]
+        ::error [jexception AbstractMethodError glTexCoordPointer]
     }
     
 
     method glTexEnvi {target pname param} {
-        error [jexception AbstractMethodError glTexEnvi]
+        ::error [jexception AbstractMethodError glTexEnvi]
     }
     
-
-    method glTexEnviv {target pname params offset} {
-        error [jexception AbstractMethodError glTexEnviv]
+    method glTexEnviv {args} {
+        if {[llength $args] == 4} {
+            lassign $args target pname params offset
+        ::error [jexception AbstractMethodError glTexEnviv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args target pname params
+        ::error [jexception AbstractMethodError glTexEnviv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glTexEnviv {target pname params} {
-        error [jexception AbstractMethodError glTexEnviv]
+    
+    method glTexParameterfv {args} {
+        if {[llength $args] == 4} {
+            lassign $args target pname params offset
+        ::error [jexception AbstractMethodError glTexParameterfv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args target pname params
+        ::error [jexception AbstractMethodError glTexParameterfv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glTexParameterfv {target pname params offset} {
-        error [jexception AbstractMethodError glTexParameterfv]
+    
+    method glTexParameteriv {args} {
+        if {[llength $args] == 4} {
+            lassign $args target pname params offset
+        ::error [jexception AbstractMethodError glTexParameteriv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args target pname params
+        ::error [jexception AbstractMethodError glTexParameteriv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glTexParameterfv {target pname params} {
-        error [jexception AbstractMethodError glTexParameterfv]
-    }
-    
-
-    method glTexParameteriv {target pname params offset} {
-        error [jexception AbstractMethodError glTexParameteriv]
-    }
-    
-
-    method glTexParameteriv {target pname params} {
-        error [jexception AbstractMethodError glTexParameteriv]
-    }
     
 
     method glVertexPointer {size type stride offset} {
-        error [jexception AbstractMethodError glVertexPointer]
+        ::error [jexception AbstractMethodError glVertexPointer]
     }
 }
+jregisterclass {javax.microedition.khronos.opengles.GL11} ::GL11 {::GL10}
 
 namespace eval ::GL11 {
     variable GL_ACTIVE_TEXTUREValue {}

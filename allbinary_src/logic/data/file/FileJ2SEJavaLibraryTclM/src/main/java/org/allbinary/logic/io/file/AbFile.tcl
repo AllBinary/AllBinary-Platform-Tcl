@@ -22,8 +22,10 @@ oo::class create ::AbFile {
 }
 
 oo::define ::AbFile {
-    method initFields_AbFile {} {
+    method initDefaults_AbFile {} {
         my jset file {}
+    }
+    method initFields_AbFile {} {
         
         return
     }
@@ -33,8 +35,8 @@ oo::define ::AbFile {
     
     
     
-
     constructor {file} {
+        my initDefaults_AbFile
         next
         my initFields_AbFile
         my jset file $file
@@ -200,35 +202,50 @@ oo::define ::AbFile {
         return [[my jget file] setReadOnly]
     }
     
-
-    method setWritable {writable ownerOnly} {
+    method setWritable {args} {
+        if {[llength $args] == 2} {
+            lassign $args writable ownerOnly
         return [[my jget file] setExecutable $writable $ownerOnly]
-    }
-    
-
-    method setWritable {writable} {
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args writable
         return [[my jget file] setWritable $writable]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method setReadable {readable ownerOnly} {
+    
+    method setReadable {args} {
+        if {[llength $args] == 2} {
+            lassign $args readable ownerOnly
         return [[my jget file] setReadable $readable $ownerOnly]
-    }
-    
-
-    method setReadable {readable} {
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args readable
         return [[my jget file] setReadable $readable]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method setExecutable {executable ownerOnly} {
+    
+    method setExecutable {args} {
+        if {[llength $args] == 2} {
+            lassign $args executable ownerOnly
         return [[my jget file] setExecutable $executable $ownerOnly]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args executable
+        return [[my jget file] setExecutable $executable]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method setExecutable {executable} {
-        return [[my jget file] setExecutable $executable]
-    }
     
 
     method canExecute {} {
@@ -267,9 +284,10 @@ oo::define ::AbFile {
     
 
     method toString {} {
-        return [[my jget file] toString]
+        return [jstr [my jget file]]
     }
 }
+jregisterclass {org.allbinary.logic.io.file.AbFile} ::AbFile {::AbFileInterface}
 
 namespace eval ::AbFile {
     variable NULL_FILEValue {}

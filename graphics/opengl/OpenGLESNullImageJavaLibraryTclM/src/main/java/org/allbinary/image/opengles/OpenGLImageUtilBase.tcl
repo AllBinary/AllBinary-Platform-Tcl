@@ -22,35 +22,44 @@ oo::class create ::OpenGLImageUtilBase {
 }
 
 oo::define ::OpenGLImageUtilBase {
+    method initDefaults_OpenGLImageUtilBase {} {
+    }
     method initFields_OpenGLImageUtilBase {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLImageUtilBase
         next
         my initFields_OpenGLImageUtilBase
     }
     
-
-    method paint {alphaBitmap originalBitmap index} {
-        error [jexception RuntimeException {}]
+    method paint {args} {
+        if {[llength $args] == 3} {
+            lassign $args alphaBitmap originalBitmap index
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        if {[llength $args] == 4} {
+            lassign $args colorBitmap originalBitmap alpha basicColor
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method paint {colorBitmap originalBitmap alpha basicColor} {
-        error [jexception RuntimeException {}]
-    }
     
 
     method createImage {name} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method createImageFromInputStream {inputStream} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLImageUtilBase} ::OpenGLImageUtilBase
 
 namespace eval ::OpenGLImageUtilBase {
 }

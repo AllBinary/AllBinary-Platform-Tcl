@@ -22,11 +22,14 @@ oo::class create ::PointsUtil {
 }
 
 oo::define ::PointsUtil {
+    method initDefaults_PointsUtil {} {
+    }
     method initFields_PointsUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PointsUtil
         next
         my initFields_PointsUtil
     }
@@ -52,13 +55,14 @@ oo::define ::PointsUtil {
         return $newPoints
     }
     
-
-    method adjust {points both} {
+    method adjust {args} {
+        if {[llength $args] == 2} {
+            lassign $args points both
         return [my adjust $points $both $both]
-    }
-    
-
-    method adjust {points x y} {
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args points x y
         set newPoints [jarrayof [$points length] {jarray 2 0}]
         for {set index2 0} {[expr {$index2 < [$points length]}]} {jpostincr index2 1} {
             if {[expr {[[$points get $index2] get 0] != 1000}]} {
@@ -70,8 +74,13 @@ oo::define ::PointsUtil {
             }
         }
         return $newPoints
+            return
+        }
+        return [next {*}$args]
     }
+    
 }
+jregisterclass {org.allbinary.vector.PointsUtil} ::PointsUtil
 
 namespace eval ::PointsUtil {
     variable instanceValue {}

@@ -23,27 +23,36 @@ oo::class create ::NullOutputStream {
 }
 
 oo::define ::NullOutputStream {
+    method initDefaults_NullOutputStream {} {
+    }
     method initFields_NullOutputStream {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullOutputStream
         next
         my initFields_NullOutputStream
     }
     
-
-    method write {b} {
+    method write {args} {
+        if {[llength $args] == 1} {
+            lassign $args b
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args b off len
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method write {b off len} {
-    }
     
 
     method close {} {
     }
 }
+jregisterclass {org.allbinary.logic.io.NullOutputStream} ::NullOutputStream
 
 namespace eval ::NullOutputStream {
     variable NULL_OUTPUT_STREAMValue {}

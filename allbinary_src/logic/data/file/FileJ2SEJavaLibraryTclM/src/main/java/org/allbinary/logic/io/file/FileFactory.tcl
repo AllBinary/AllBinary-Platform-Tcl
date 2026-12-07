@@ -22,25 +22,33 @@ oo::class create ::FileFactory {
 }
 
 oo::define ::FileFactory {
+    method initDefaults_FileFactory {} {
+    }
     method initFields_FileFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_FileFactory
         next
         my initFields_FileFactory
     }
     
     
-
-    method getInstance {filePath} {
+    method getInstance {args} {
+        if {[llength $args] == 1} {
+            lassign $args filePath
         return [::AbFile::createAbFileFromRawPath $filePath]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args file childFilePath
+        return [::AbFile::createAbFileWithChild $file $childFilePath]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method getInstance {file childFilePath} {
-        return [::AbFile::createAbFileWithChild $file $childFilePath]
-    }
     
 
     method isFile {path} {
@@ -52,6 +60,7 @@ oo::define ::FileFactory {
         }
     }
 }
+jregisterclass {org.allbinary.logic.io.file.FileFactory} ::FileFactory
 
 namespace eval ::FileFactory {
     variable instanceValue {}

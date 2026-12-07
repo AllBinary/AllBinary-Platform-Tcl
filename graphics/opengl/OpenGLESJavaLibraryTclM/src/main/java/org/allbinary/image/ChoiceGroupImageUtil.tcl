@@ -22,11 +22,14 @@ oo::class create ::ChoiceGroupImageUtil {
 }
 
 oo::define ::ChoiceGroupImageUtil {
+    method initDefaults_ChoiceGroupImageUtil {} {
+    }
     method initFields_ChoiceGroupImageUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ChoiceGroupImageUtil
         next
         my initFields_ChoiceGroupImageUtil
     }
@@ -47,8 +50,9 @@ oo::define ::ChoiceGroupImageUtil {
         }
     }
     
-
-    method update {gl} {
+    method update {args} {
+        if {[llength $args] == 1 && [joverload $args {GL}]} {
+            lassign $args gl
         set features [::Features::getInstance]
         set choiceGroupFactory [::ChoiceGroupImageFactory::getInstance]
         set imageArray [$choiceGroupFactory getImageArray]
@@ -60,10 +64,10 @@ oo::define ::ChoiceGroupImageUtil {
             }
         }
         $choiceGroupFactory init $imageArray
-    }
-    
-
-    method update {graphics} {
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {Graphics}]} {
+            lassign $args graphics
         set features [::Features::getInstance]
         set choiceGroupFactory [::ChoiceGroupImageFactory::getInstance]
         set imageArray [$choiceGroupFactory getImageArray]
@@ -75,8 +79,13 @@ oo::define ::ChoiceGroupImageUtil {
             }
         }
         $choiceGroupFactory init $imageArray
+            return
+        }
+        return [next {*}$args]
     }
+    
 }
+jregisterclass {org.allbinary.image.ChoiceGroupImageUtil} ::ChoiceGroupImageUtil
 
 namespace eval ::ChoiceGroupImageUtil {
     variable instanceValue {}

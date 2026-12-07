@@ -10,115 +10,148 @@ oo::class create ::GL11Ext {
 }
 
 oo::define ::GL11Ext {
+    method initDefaults_GL11Ext {} {
+    }
     method initFields_GL11Ext {} {
         return
     }
     
 
     method glTexParameterfv {target pname param offset} {
-        error [jexception AbstractMethodError glTexParameterfv]
+        ::error [jexception AbstractMethodError glTexParameterfv]
     }
     
 
     method glCurrentPaletteMatrixOES {matrixpaletteindex} {
-        error [jexception AbstractMethodError glCurrentPaletteMatrixOES]
+        ::error [jexception AbstractMethodError glCurrentPaletteMatrixOES]
     }
     
 
     method glDrawTexfOES {x y z width height} {
-        error [jexception AbstractMethodError glDrawTexfOES]
+        ::error [jexception AbstractMethodError glDrawTexfOES]
     }
     
-
-    method glDrawTexfvOES {coords offset} {
-        error [jexception AbstractMethodError glDrawTexfvOES]
+    method glDrawTexfvOES {args} {
+        if {[llength $args] == 2} {
+            lassign $args coords offset
+        ::error [jexception AbstractMethodError glDrawTexfvOES]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args coords
+        ::error [jexception AbstractMethodError glDrawTexfvOES]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glDrawTexfvOES {coords} {
-        error [jexception AbstractMethodError glDrawTexfvOES]
-    }
     
 
     method glDrawTexiOES {x y z width height} {
-        error [jexception AbstractMethodError glDrawTexiOES]
+        ::error [jexception AbstractMethodError glDrawTexiOES]
     }
     
-
-    method glDrawTexivOES {coords offset} {
-        error [jexception AbstractMethodError glDrawTexivOES]
+    method glDrawTexivOES {args} {
+        if {[llength $args] == 2} {
+            lassign $args coords offset
+        ::error [jexception AbstractMethodError glDrawTexivOES]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args coords
+        ::error [jexception AbstractMethodError glDrawTexivOES]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glDrawTexivOES {coords} {
-        error [jexception AbstractMethodError glDrawTexivOES]
-    }
     
 
     method glDrawTexsOES {x y z width height} {
-        error [jexception AbstractMethodError glDrawTexsOES]
+        ::error [jexception AbstractMethodError glDrawTexsOES]
     }
     
-
-    method glDrawTexsvOES {coords offset} {
-        error [jexception AbstractMethodError glDrawTexsvOES]
+    method glDrawTexsvOES {args} {
+        if {[llength $args] == 2} {
+            lassign $args coords offset
+        ::error [jexception AbstractMethodError glDrawTexsvOES]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args coords
+        ::error [jexception AbstractMethodError glDrawTexsvOES]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glDrawTexsvOES {coords} {
-        error [jexception AbstractMethodError glDrawTexsvOES]
-    }
     
 
     method glDrawTexxOES {x y z width height} {
-        error [jexception AbstractMethodError glDrawTexxOES]
+        ::error [jexception AbstractMethodError glDrawTexxOES]
     }
     
-
-    method glDrawTexxvOES {coords offset} {
-        error [jexception AbstractMethodError glDrawTexxvOES]
+    method glDrawTexxvOES {args} {
+        if {[llength $args] == 2} {
+            lassign $args coords offset
+        ::error [jexception AbstractMethodError glDrawTexxvOES]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args coords
+        ::error [jexception AbstractMethodError glDrawTexxvOES]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glDrawTexxvOES {coords} {
-        error [jexception AbstractMethodError glDrawTexxvOES]
-    }
     
 
     method glEnable {cap} {
-        error [jexception AbstractMethodError glEnable]
+        ::error [jexception AbstractMethodError glEnable]
     }
     
 
     method glEnableClientState {array} {
-        error [jexception AbstractMethodError glEnableClientState]
+        ::error [jexception AbstractMethodError glEnableClientState]
     }
     
 
     method glLoadPaletteFromModelViewMatrixOES {} {
-        error [jexception AbstractMethodError glLoadPaletteFromModelViewMatrixOES]
+        ::error [jexception AbstractMethodError glLoadPaletteFromModelViewMatrixOES]
     }
     
-
-    method glMatrixIndexPointerOES {size type stride pointer} {
-        error [jexception AbstractMethodError glMatrixIndexPointerOES]
+    method glMatrixIndexPointerOES {args} {
+        if {[llength $args] == 4 && [joverload $args {INT INT INT Buffer}]} {
+            lassign $args size type stride pointer
+        ::error [jexception AbstractMethodError glMatrixIndexPointerOES]
+            return
+        }
+        if {[llength $args] == 4 && [joverload $args {INT INT INT INT}]} {
+            lassign $args size type stride offset
+        ::error [jexception AbstractMethodError glMatrixIndexPointerOES]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glMatrixIndexPointerOES {size type stride offset} {
-        error [jexception AbstractMethodError glMatrixIndexPointerOES]
+    
+    method glWeightPointerOES {args} {
+        if {[llength $args] == 4 && [joverload $args {INT INT INT Buffer}]} {
+            lassign $args size type stride pointer
+        ::error [jexception AbstractMethodError glWeightPointerOES]
+            return
+        }
+        if {[llength $args] == 4 && [joverload $args {INT INT INT INT}]} {
+            lassign $args size type stride offset
+        ::error [jexception AbstractMethodError glWeightPointerOES]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glWeightPointerOES {size type stride pointer} {
-        error [jexception AbstractMethodError glWeightPointerOES]
-    }
-    
-
-    method glWeightPointerOES {size type stride offset} {
-        error [jexception AbstractMethodError glWeightPointerOES]
-    }
 }
+jregisterclass {javax.microedition.khronos.opengles.GL11Ext} ::GL11Ext {::GL}
 
 namespace eval ::GL11Ext {
     variable GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OESValue {}

@@ -23,11 +23,14 @@ oo::class create ::ImageFactory {
 }
 
 oo::define ::ImageFactory {
+    method initDefaults_ImageFactory {} {
+    }
     method initFields_ImageFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ImageFactory
         next
         my initFields_ImageFactory
     }
@@ -43,17 +46,23 @@ oo::define ::ImageFactory {
         return [[::MIDPUtil::getInstance] createImageWH $width $height]
     }
     
-
-    method createImageFromInputStream {key inputStream} {
+    method createImageFromInputStream {args} {
+        if {[llength $args] == 2} {
+            lassign $args key inputStream
         set image [[::MIDPUtil::getInstance] createImageFromInputStream $inputStream]
         return $image
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args inputStream
+        return [[::MIDPUtil::getInstance] createImageFromInputStream $inputStream]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method createImageFromInputStream {inputStream} {
-        return [[::MIDPUtil::getInstance] createImageFromInputStream $inputStream]
-    }
 }
+jregisterclass {org.allbinary.image.ImageFactory} ::ImageFactory
 
 namespace eval ::ImageFactory {
     variable instanceValue {}

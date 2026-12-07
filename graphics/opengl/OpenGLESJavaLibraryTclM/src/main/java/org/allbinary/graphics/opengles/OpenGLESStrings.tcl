@@ -22,70 +22,79 @@ oo::class create ::OpenGLESStrings {
 }
 
 oo::define ::OpenGLESStrings {
+    method initDefaults_OpenGLESStrings {} {
+    }
     method initFields_OpenGLESStrings {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESStrings
         next
         my initFields_OpenGLESStrings
     }
     
 
     method set {gl} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method initFont {gl width height} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method update {gl width height} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method drawChar {gl graphics character x y anchor} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method drawChars {gl graphics data offset length x y anchor} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method drawString {gl graphics string x y anchor} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method drawSubstring {gl graphics string offset len x y anchor} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method charWidth {ch} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method charsWidth {ch offset length} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
-
-    method stringWidth {string} {
-        error [jexception RuntimeException {}]
+    method stringWidth {args} {
+        if {[llength $args] == 1} {
+            lassign $args string
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args string offset len
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method stringWidth {string offset len} {
-        error [jexception RuntimeException {}]
-    }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLESStrings} ::OpenGLESStrings
 
 namespace eval ::OpenGLESStrings {
 }

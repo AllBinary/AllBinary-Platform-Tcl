@@ -23,24 +23,31 @@ oo::class create ::NullReader {
 }
 
 oo::define ::NullReader {
+    method initDefaults_NullReader {} {
+    }
     method initFields_NullReader {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullReader
         next
         my initFields_NullReader
     }
     
-
-    method read {} {
+    method read {args} {
+        if {[llength $args] == 0} {
         return [expr {-1}]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args cbuf off len
+        return [expr {-1}]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method read {cbuf off len} {
-        return [expr {-1}]
-    }
     
 
     method ready {} {
@@ -56,6 +63,7 @@ oo::define ::NullReader {
     method close {} {
     }
 }
+jregisterclass {org.allbinary.logic.io.NullReader} ::NullReader
 
 namespace eval ::NullReader {
     variable NULL_READERValue {}

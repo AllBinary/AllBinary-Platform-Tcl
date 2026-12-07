@@ -22,11 +22,14 @@ oo::class create ::NullGL10 {
 }
 
 oo::define ::NullGL10 {
+    method initDefaults_NullGL10 {} {
+    }
     method initFields_NullGL10 {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullGL10
         next
         my initFields_NullGL10
     }
@@ -116,15 +119,20 @@ oo::define ::NullGL10 {
         return
     }
     
-
-    method glDeleteTextures {n textures offset} {
+    method glDeleteTextures {args} {
+        if {[llength $args] == 3} {
+            lassign $args n textures offset
         return
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args n textures
+        return
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glDeleteTextures {n textures} {
-        return
-    }
     
 
     method glDepthFunc {func} {
@@ -186,15 +194,20 @@ oo::define ::NullGL10 {
         return
     }
     
-
-    method glFogfv {pname params offset} {
+    method glFogfv {args} {
+        if {[llength $args] == 3} {
+            lassign $args pname params offset
         return
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args pname params
+        return
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glFogfv {pname params} {
-        return
-    }
     
 
     method glFrontFace {mode} {
@@ -206,30 +219,40 @@ oo::define ::NullGL10 {
         return
     }
     
-
-    method glGenTextures {n textures offset} {
+    method glGenTextures {args} {
+        if {[llength $args] == 3} {
+            lassign $args n textures offset
         return
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args n textures
+        return
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGenTextures {n textures} {
-        return
-    }
     
 
     method glGetError {} {
         return 0
     }
     
-
-    method glGetIntegerv {pname params offset} {
+    method glGetIntegerv {args} {
+        if {[llength $args] == 3} {
+            lassign $args pname params offset
         return
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args pname params
+        return
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGetIntegerv {pname params} {
-        return
-    }
     
 
     method glGetString {name} {
@@ -246,30 +269,40 @@ oo::define ::NullGL10 {
         return
     }
     
-
-    method glLightModelfv {pname params offset} {
+    method glLightModelfv {args} {
+        if {[llength $args] == 3} {
+            lassign $args pname params offset
         return
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args pname params
+        return
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glLightModelfv {pname params} {
-        return
-    }
     
 
     method glLightf {light pname param} {
         return
     }
     
-
-    method glLightfv {light pname params offset} {
+    method glLightfv {args} {
+        if {[llength $args] == 4} {
+            lassign $args light pname params offset
         return
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args light pname params
+        return
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glLightfv {light pname params} {
-        return
-    }
     
 
     method glLineWidth {width} {
@@ -281,15 +314,20 @@ oo::define ::NullGL10 {
         return
     }
     
-
-    method glLoadMatrixf {m offset} {
+    method glLoadMatrixf {args} {
+        if {[llength $args] == 2} {
+            lassign $args m offset
         return
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args m
+        return
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glLoadMatrixf {m} {
-        return
-    }
     
 
     method glLogicOp {opcode} {
@@ -301,30 +339,40 @@ oo::define ::NullGL10 {
         return
     }
     
-
-    method glMaterialfv {face pname params offset} {
+    method glMaterialfv {args} {
+        if {[llength $args] == 4} {
+            lassign $args face pname params offset
         return
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args face pname params
+        return
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glMaterialfv {face pname params} {
-        return
-    }
     
 
     method glMatrixMode {mode} {
         return
     }
     
-
-    method glMultMatrixf {m offset} {
+    method glMultMatrixf {args} {
+        if {[llength $args] == 2} {
+            lassign $args m offset
         return
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args m
+        return
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glMultMatrixf {m} {
-        return
-    }
     
 
     method glMultiTexCoord4f {target s t r q} {
@@ -436,15 +484,20 @@ oo::define ::NullGL10 {
         return
     }
     
-
-    method glTexEnvfv {target pname params offset} {
+    method glTexEnvfv {args} {
+        if {[llength $args] == 4} {
+            lassign $args target pname params offset
         return
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args target pname params
+        return
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glTexEnvfv {target pname params} {
-        return
-    }
     
 
     method glTexImage2D {target level internalformat width height border format type pixels} {
@@ -501,6 +554,7 @@ oo::define ::NullGL10 {
         return
     }
 }
+jregisterclass {org.allbinary.device.NullGL10} ::NullGL10 {::GL10}
 
 namespace eval ::NullGL10 {
     variable NULL_GL10Value {}

@@ -10,480 +10,533 @@ oo::class create ::GL10 {
 }
 
 oo::define ::GL10 {
+    method initDefaults_GL10 {} {
+    }
     method initFields_GL10 {} {
         return
     }
     
 
     method glActiveTexture {texture} {
-        error [jexception AbstractMethodError glActiveTexture]
+        ::error [jexception AbstractMethodError glActiveTexture]
     }
     
 
     method glAlphaFunc {func ref} {
-        error [jexception AbstractMethodError glAlphaFunc]
+        ::error [jexception AbstractMethodError glAlphaFunc]
     }
     
 
     method glBindTexture {target texture} {
-        error [jexception AbstractMethodError glBindTexture]
+        ::error [jexception AbstractMethodError glBindTexture]
     }
     
 
     method glBlendFunc {sfactor dfactor} {
-        error [jexception AbstractMethodError glBlendFunc]
+        ::error [jexception AbstractMethodError glBlendFunc]
     }
     
 
     method glClear {mask} {
-        error [jexception AbstractMethodError glClear]
+        ::error [jexception AbstractMethodError glClear]
     }
     
 
     method glClearColor {red green blue alpha} {
-        error [jexception AbstractMethodError glClearColor]
+        ::error [jexception AbstractMethodError glClearColor]
     }
     
 
     method glClearDepthf {depth} {
-        error [jexception AbstractMethodError glClearDepthf]
+        ::error [jexception AbstractMethodError glClearDepthf]
     }
     
 
     method glClearStencil {s} {
-        error [jexception AbstractMethodError glClearStencil]
+        ::error [jexception AbstractMethodError glClearStencil]
     }
     
 
     method glClientActiveTexture {texture} {
-        error [jexception AbstractMethodError glClientActiveTexture]
+        ::error [jexception AbstractMethodError glClientActiveTexture]
     }
     
 
     method glColor4f {red green blue alpha} {
-        error [jexception AbstractMethodError glColor4f]
+        ::error [jexception AbstractMethodError glColor4f]
     }
     
 
     method glColorMask {red green blue alpha} {
-        error [jexception AbstractMethodError glColorMask]
+        ::error [jexception AbstractMethodError glColorMask]
     }
     
 
     method glColorPointer {size type stride pointer} {
-        error [jexception AbstractMethodError glColorPointer]
+        ::error [jexception AbstractMethodError glColorPointer]
     }
     
 
     method glCompressedTexImage2D {target level internalformat width height border imageSize data} {
-        error [jexception AbstractMethodError glCompressedTexImage2D]
+        ::error [jexception AbstractMethodError glCompressedTexImage2D]
     }
     
 
     method glCompressedTexSubImage2D {target level xoffset yoffset width height format imageSize data} {
-        error [jexception AbstractMethodError glCompressedTexSubImage2D]
+        ::error [jexception AbstractMethodError glCompressedTexSubImage2D]
     }
     
 
     method glCopyTexImage2D {target level internalformat x y width height border} {
-        error [jexception AbstractMethodError glCopyTexImage2D]
+        ::error [jexception AbstractMethodError glCopyTexImage2D]
     }
     
 
     method glCopyTexSubImage2D {target level xoffset yoffset x y width height} {
-        error [jexception AbstractMethodError glCopyTexSubImage2D]
+        ::error [jexception AbstractMethodError glCopyTexSubImage2D]
     }
     
 
     method glCullFace {mode} {
-        error [jexception AbstractMethodError glCullFace]
+        ::error [jexception AbstractMethodError glCullFace]
     }
     
-
-    method glDeleteTextures {n textures offset} {
-        error [jexception AbstractMethodError glDeleteTextures]
+    method glDeleteTextures {args} {
+        if {[llength $args] == 3} {
+            lassign $args n textures offset
+        ::error [jexception AbstractMethodError glDeleteTextures]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args n textures
+        ::error [jexception AbstractMethodError glDeleteTextures]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glDeleteTextures {n textures} {
-        error [jexception AbstractMethodError glDeleteTextures]
-    }
     
 
     method glDepthFunc {func} {
-        error [jexception AbstractMethodError glDepthFunc]
+        ::error [jexception AbstractMethodError glDepthFunc]
     }
     
 
     method glDepthMask {flag} {
-        error [jexception AbstractMethodError glDepthMask]
+        ::error [jexception AbstractMethodError glDepthMask]
     }
     
 
     method glDepthRangef {zNear zFar} {
-        error [jexception AbstractMethodError glDepthRangef]
+        ::error [jexception AbstractMethodError glDepthRangef]
     }
     
 
     method glDisable {cap} {
-        error [jexception AbstractMethodError glDisable]
+        ::error [jexception AbstractMethodError glDisable]
     }
     
 
     method glDisableClientState {array} {
-        error [jexception AbstractMethodError glDisableClientState]
+        ::error [jexception AbstractMethodError glDisableClientState]
     }
     
 
     method glDrawArrays {mode first count} {
-        error [jexception AbstractMethodError glDrawArrays]
+        ::error [jexception AbstractMethodError glDrawArrays]
     }
     
 
     method glDrawElements {mode count type indices} {
-        error [jexception AbstractMethodError glDrawElements]
+        ::error [jexception AbstractMethodError glDrawElements]
     }
     
 
     method glEnable {cap} {
-        error [jexception AbstractMethodError glEnable]
+        ::error [jexception AbstractMethodError glEnable]
     }
     
 
     method glEnableClientState {array} {
-        error [jexception AbstractMethodError glEnableClientState]
+        ::error [jexception AbstractMethodError glEnableClientState]
     }
     
 
     method glFinish {} {
-        error [jexception AbstractMethodError glFinish]
+        ::error [jexception AbstractMethodError glFinish]
     }
     
 
     method glFlush {} {
-        error [jexception AbstractMethodError glFlush]
+        ::error [jexception AbstractMethodError glFlush]
     }
     
 
     method glFogf {pname param} {
-        error [jexception AbstractMethodError glFogf]
+        ::error [jexception AbstractMethodError glFogf]
     }
     
-
-    method glFogfv {pname params offset} {
-        error [jexception AbstractMethodError glFogfv]
+    method glFogfv {args} {
+        if {[llength $args] == 3} {
+            lassign $args pname params offset
+        ::error [jexception AbstractMethodError glFogfv]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args pname params
+        ::error [jexception AbstractMethodError glFogfv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glFogfv {pname params} {
-        error [jexception AbstractMethodError glFogfv]
-    }
     
 
     method glFrontFace {mode} {
-        error [jexception AbstractMethodError glFrontFace]
+        ::error [jexception AbstractMethodError glFrontFace]
     }
     
 
     method glFrustumf {left right bottom top zNear zFar} {
-        error [jexception AbstractMethodError glFrustumf]
+        ::error [jexception AbstractMethodError glFrustumf]
     }
     
-
-    method glGenTextures {n textures offset} {
-        error [jexception AbstractMethodError glGenTextures]
+    method glGenTextures {args} {
+        if {[llength $args] == 3} {
+            lassign $args n textures offset
+        ::error [jexception AbstractMethodError glGenTextures]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args n textures
+        ::error [jexception AbstractMethodError glGenTextures]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGenTextures {n textures} {
-        error [jexception AbstractMethodError glGenTextures]
-    }
     
 
     method glGetError {} {
-        error [jexception AbstractMethodError glGetError]
+        ::error [jexception AbstractMethodError glGetError]
     }
     
-
-    method glGetIntegerv {pname params offset} {
-        error [jexception AbstractMethodError glGetIntegerv]
+    method glGetIntegerv {args} {
+        if {[llength $args] == 3} {
+            lassign $args pname params offset
+        ::error [jexception AbstractMethodError glGetIntegerv]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args pname params
+        ::error [jexception AbstractMethodError glGetIntegerv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glGetIntegerv {pname params} {
-        error [jexception AbstractMethodError glGetIntegerv]
-    }
     
 
     method glGetString {name} {
-        error [jexception AbstractMethodError glGetString]
+        ::error [jexception AbstractMethodError glGetString]
     }
     
 
     method glHint {target mode} {
-        error [jexception AbstractMethodError glHint]
+        ::error [jexception AbstractMethodError glHint]
     }
     
 
     method glLightModelf {pname param} {
-        error [jexception AbstractMethodError glLightModelf]
+        ::error [jexception AbstractMethodError glLightModelf]
     }
     
-
-    method glLightModelfv {pname params offset} {
-        error [jexception AbstractMethodError glLightModelfv]
+    method glLightModelfv {args} {
+        if {[llength $args] == 3} {
+            lassign $args pname params offset
+        ::error [jexception AbstractMethodError glLightModelfv]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args pname params
+        ::error [jexception AbstractMethodError glLightModelfv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glLightModelfv {pname params} {
-        error [jexception AbstractMethodError glLightModelfv]
-    }
     
 
     method glLightf {light pname param} {
-        error [jexception AbstractMethodError glLightf]
+        ::error [jexception AbstractMethodError glLightf]
     }
     
-
-    method glLightfv {light pname params offset} {
-        error [jexception AbstractMethodError glLightfv]
+    method glLightfv {args} {
+        if {[llength $args] == 4} {
+            lassign $args light pname params offset
+        ::error [jexception AbstractMethodError glLightfv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args light pname params
+        ::error [jexception AbstractMethodError glLightfv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glLightfv {light pname params} {
-        error [jexception AbstractMethodError glLightfv]
-    }
     
 
     method glLineWidth {width} {
-        error [jexception AbstractMethodError glLineWidth]
+        ::error [jexception AbstractMethodError glLineWidth]
     }
     
 
     method glLoadIdentity {} {
-        error [jexception AbstractMethodError glLoadIdentity]
+        ::error [jexception AbstractMethodError glLoadIdentity]
     }
     
-
-    method glLoadMatrixf {m offset} {
-        error [jexception AbstractMethodError glLoadMatrixf]
+    method glLoadMatrixf {args} {
+        if {[llength $args] == 2} {
+            lassign $args m offset
+        ::error [jexception AbstractMethodError glLoadMatrixf]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args m
+        ::error [jexception AbstractMethodError glLoadMatrixf]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glLoadMatrixf {m} {
-        error [jexception AbstractMethodError glLoadMatrixf]
-    }
     
 
     method glLogicOp {opcode} {
-        error [jexception AbstractMethodError glLogicOp]
+        ::error [jexception AbstractMethodError glLogicOp]
     }
     
 
     method glMaterialf {face pname param} {
-        error [jexception AbstractMethodError glMaterialf]
+        ::error [jexception AbstractMethodError glMaterialf]
     }
     
-
-    method glMaterialfv {face pname params offset} {
-        error [jexception AbstractMethodError glMaterialfv]
+    method glMaterialfv {args} {
+        if {[llength $args] == 4} {
+            lassign $args face pname params offset
+        ::error [jexception AbstractMethodError glMaterialfv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args face pname params
+        ::error [jexception AbstractMethodError glMaterialfv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glMaterialfv {face pname params} {
-        error [jexception AbstractMethodError glMaterialfv]
-    }
     
 
     method glMatrixMode {mode} {
-        error [jexception AbstractMethodError glMatrixMode]
+        ::error [jexception AbstractMethodError glMatrixMode]
     }
     
-
-    method glMultMatrixf {m offset} {
-        error [jexception AbstractMethodError glMultMatrixf]
+    method glMultMatrixf {args} {
+        if {[llength $args] == 2} {
+            lassign $args m offset
+        ::error [jexception AbstractMethodError glMultMatrixf]
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args m
+        ::error [jexception AbstractMethodError glMultMatrixf]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glMultMatrixf {m} {
-        error [jexception AbstractMethodError glMultMatrixf]
-    }
     
 
     method glMultiTexCoord4f {target s t r q} {
-        error [jexception AbstractMethodError glMultiTexCoord4f]
+        ::error [jexception AbstractMethodError glMultiTexCoord4f]
     }
     
 
     method glNormal3f {nx ny nz} {
-        error [jexception AbstractMethodError glNormal3f]
+        ::error [jexception AbstractMethodError glNormal3f]
     }
     
 
     method glNormalPointer {type stride pointer} {
-        error [jexception AbstractMethodError glNormalPointer]
+        ::error [jexception AbstractMethodError glNormalPointer]
     }
     
 
     method glOrthof {left right bottom top zNear zFar} {
-        error [jexception AbstractMethodError glOrthof]
+        ::error [jexception AbstractMethodError glOrthof]
     }
     
 
     method glPixelStorei {pname param} {
-        error [jexception AbstractMethodError glPixelStorei]
+        ::error [jexception AbstractMethodError glPixelStorei]
     }
     
 
     method glPointSize {size} {
-        error [jexception AbstractMethodError glPointSize]
+        ::error [jexception AbstractMethodError glPointSize]
     }
     
 
     method glPolygonOffset {factor units} {
-        error [jexception AbstractMethodError glPolygonOffset]
+        ::error [jexception AbstractMethodError glPolygonOffset]
     }
     
 
     method glPopMatrix {} {
-        error [jexception AbstractMethodError glPopMatrix]
+        ::error [jexception AbstractMethodError glPopMatrix]
     }
     
 
     method glPushMatrix {} {
-        error [jexception AbstractMethodError glPushMatrix]
+        ::error [jexception AbstractMethodError glPushMatrix]
     }
     
 
     method glReadPixels {x y width height format type pixels} {
-        error [jexception AbstractMethodError glReadPixels]
+        ::error [jexception AbstractMethodError glReadPixels]
     }
     
 
     method glRotatef {angle x y z} {
-        error [jexception AbstractMethodError glRotatef]
+        ::error [jexception AbstractMethodError glRotatef]
     }
     
 
     method glRotatex {angle x y z} {
-        error [jexception AbstractMethodError glRotatex]
+        ::error [jexception AbstractMethodError glRotatex]
     }
     
 
     method glSampleCoverage {value invert} {
-        error [jexception AbstractMethodError glSampleCoverage]
+        ::error [jexception AbstractMethodError glSampleCoverage]
     }
     
 
     method glScalef {x y z} {
-        error [jexception AbstractMethodError glScalef]
+        ::error [jexception AbstractMethodError glScalef]
     }
     
 
     method glScalex {x y z} {
-        error [jexception AbstractMethodError glScalex]
+        ::error [jexception AbstractMethodError glScalex]
     }
     
 
     method glScissor {x y width height} {
-        error [jexception AbstractMethodError glScissor]
+        ::error [jexception AbstractMethodError glScissor]
     }
     
 
     method glShadeModel {mode} {
-        error [jexception AbstractMethodError glShadeModel]
+        ::error [jexception AbstractMethodError glShadeModel]
     }
     
 
     method glStencilFunc {func ref mask} {
-        error [jexception AbstractMethodError glStencilFunc]
+        ::error [jexception AbstractMethodError glStencilFunc]
     }
     
 
     method glStencilMask {mask} {
-        error [jexception AbstractMethodError glStencilMask]
+        ::error [jexception AbstractMethodError glStencilMask]
     }
     
 
     method glStencilOp {fail zfail zpass} {
-        error [jexception AbstractMethodError glStencilOp]
+        ::error [jexception AbstractMethodError glStencilOp]
     }
     
 
     method glTexCoordPointer {size type stride pointer} {
-        error [jexception AbstractMethodError glTexCoordPointer]
+        ::error [jexception AbstractMethodError glTexCoordPointer]
     }
     
 
     method glTexEnvf {target pname param} {
-        error [jexception AbstractMethodError glTexEnvf]
+        ::error [jexception AbstractMethodError glTexEnvf]
     }
     
-
-    method glTexEnvfv {target pname params offset} {
-        error [jexception AbstractMethodError glTexEnvfv]
+    method glTexEnvfv {args} {
+        if {[llength $args] == 4} {
+            lassign $args target pname params offset
+        ::error [jexception AbstractMethodError glTexEnvfv]
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args target pname params
+        ::error [jexception AbstractMethodError glTexEnvfv]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method glTexEnvfv {target pname params} {
-        error [jexception AbstractMethodError glTexEnvfv]
-    }
     
 
     method glTexImage2D {target level internalformat width height border format type pixels} {
-        error [jexception AbstractMethodError glTexImage2D]
+        ::error [jexception AbstractMethodError glTexImage2D]
     }
     
 
     method glTexParameterf {target pname param} {
-        error [jexception AbstractMethodError glTexParameterf]
+        ::error [jexception AbstractMethodError glTexParameterf]
     }
     
 
     method glTexParameteri {target pname param} {
-        error [jexception AbstractMethodError glTexParameteri]
+        ::error [jexception AbstractMethodError glTexParameteri]
     }
     
 
     method glTexSubImage2D {target level xoffset yoffset width height format type pixels} {
-        error [jexception AbstractMethodError glTexSubImage2D]
+        ::error [jexception AbstractMethodError glTexSubImage2D]
     }
     
 
     method glTranslatef {x y z} {
-        error [jexception AbstractMethodError glTranslatef]
+        ::error [jexception AbstractMethodError glTranslatef]
     }
     
 
     method glVertexPointer {size type stride pointer} {
-        error [jexception AbstractMethodError glVertexPointer]
+        ::error [jexception AbstractMethodError glVertexPointer]
     }
     
 
     method glViewport {x y width height} {
-        error [jexception AbstractMethodError glViewport]
+        ::error [jexception AbstractMethodError glViewport]
     }
     
 
     method glBegin {i} {
-        error [jexception AbstractMethodError glBegin]
+        ::error [jexception AbstractMethodError glBegin]
     }
     
 
     method glEnd {} {
-        error [jexception AbstractMethodError glEnd]
+        ::error [jexception AbstractMethodError glEnd]
     }
     
 
     method glVertex3f {f f2 f3} {
-        error [jexception AbstractMethodError glVertex3f]
+        ::error [jexception AbstractMethodError glVertex3f]
     }
     
 
     method glPolygonMode {i i1} {
-        error [jexception AbstractMethodError glPolygonMode]
+        ::error [jexception AbstractMethodError glPolygonMode]
     }
 }
+jregisterclass {javax.microedition.khronos.opengles.GL10} ::GL10 {::GL}
 
 namespace eval ::GL10 {
     variable GL_ADDValue {}

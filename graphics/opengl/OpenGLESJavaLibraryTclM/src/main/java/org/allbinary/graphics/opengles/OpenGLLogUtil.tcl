@@ -10,10 +10,12 @@ oo::class create ::OpenGLLogUtil {
 }
 
 oo::define ::OpenGLLogUtil {
-    method initFields_OpenGLLogUtil {} {
+    method initDefaults_OpenGLLogUtil {} {
         my jset MAX_TEXTURE {}
         my jset LOG_ERROR {}
         my jset IMAGE {}
+    }
+    method initFields_OpenGLLogUtil {} {
         my jset MAX_TEXTURE " Max Texture Size: "
         my jset LOG_ERROR "logError"
         my jset IMAGE " Image: "
@@ -21,13 +23,15 @@ oo::define ::OpenGLLogUtil {
     }
 
     constructor {} {
+        my initDefaults_OpenGLLogUtil
         next
         my initFields_OpenGLLogUtil
     }
     
     
-
-    method logError {gl} {
+    method logError {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
         set error [$gl glGetError]
         if {[expr {$error != [::GL10::staticGet_GL_NO_ERROR]}]} {
             set stringBuffer [::StringMaker new]
@@ -35,20 +39,20 @@ oo::define ::OpenGLLogUtil {
             $stringBuffer appendint $error
             if {[expr {$error == 1281}]} {
                 $stringBuffer append [my jget MAX_TEXTURE]
-                set maxTextureSize [jarray 1 0]
+                set maxTextureSize [jarray 1 0 {INT}]
                 $gl glGetIntegerv [::GL10::staticGet_GL_MAX_TEXTURE_SIZE] $maxTextureSize 0
                 $stringBuffer appendint [$maxTextureSize get 0]
             }
             if {[expr {$error == 1280}]} {
-                ::PreLogUtil::put [$stringBuffer toString] [self] [[::OpenGLStrings::getInstance] jget SET]
+                ::PreLogUtil::put [jstr $stringBuffer] [self] [[::OpenGLStrings::getInstance] jget SET]
             } else {
-                ::ForcedLogUtil::log [$stringBuffer toString] [self]
+                ::ForcedLogUtil::log [jstr $stringBuffer] [self]
             }
         }
-    }
-    
-
-    method logError {gl image} {
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args gl image
         set error [$gl glGetError]
         if {[expr {$error != [::GL10::staticGet_GL_NO_ERROR]}]} {
             set stringBuffer [::StringMaker new]
@@ -56,16 +60,21 @@ oo::define ::OpenGLLogUtil {
             $stringBuffer appendint $error
             if {[expr {$error == 1281}]} {
                 $stringBuffer append [my jget MAX_TEXTURE]
-                set maxTextureSize [jarray 1 0]
+                set maxTextureSize [jarray 1 0 {INT}]
                 $gl glGetIntegerv [::GL10::staticGet_GL_MAX_TEXTURE_SIZE] $maxTextureSize 0
                 $stringBuffer appendint [$maxTextureSize get 0]
             }
             $stringBuffer append [my jget IMAGE]
-            $stringBuffer append [$image toString]
-            ::PreLogUtil::put [$stringBuffer toString] [self] [my jget LOG_ERROR]
+            $stringBuffer append [jstr $image]
+            ::PreLogUtil::put [jstr $stringBuffer] [self] [my jget LOG_ERROR]
         }
+            return
+        }
+        return [next {*}$args]
     }
+    
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLLogUtil} ::OpenGLLogUtil
 
 namespace eval ::OpenGLLogUtil {
     variable instanceValue {}

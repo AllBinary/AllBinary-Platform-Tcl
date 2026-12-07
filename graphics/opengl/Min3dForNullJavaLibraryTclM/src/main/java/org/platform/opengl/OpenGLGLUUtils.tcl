@@ -10,11 +10,14 @@ oo::class create ::OpenGLGLUUtils {
 }
 
 oo::define ::OpenGLGLUUtils {
+    method initDefaults_OpenGLGLUUtils {} {
+    }
     method initFields_OpenGLGLUUtils {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLGLUUtils
         next
         my initFields_OpenGLGLUUtils
     }
@@ -22,19 +25,25 @@ oo::define ::OpenGLGLUUtils {
     
 
     method makeByteBuffer {bmp flip} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
-
-    method texImage2D {gl glVersion target level generateMipMap openGLESImage border flip} {
-        error [jexception RuntimeException {}]
+    method texImage2D {args} {
+        if {[llength $args] == 8 && [joverload $args {GL10 String INT INT BOOLEAN OpenGLESImage INT BOOLEAN}]} {
+            lassign $args gl glVersion target level generateMipMap openGLESImage border flip
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        if {[llength $args] == 8 && [joverload $args {GL10 String INT INT BOOLEAN OpenGLBitmap INT BOOLEAN}]} {
+            lassign $args gl glVersion target level generateMipMap bitmap border flip
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method texImage2D {gl glVersion target level generateMipMap bitmap border flip} {
-        error [jexception RuntimeException {}]
-    }
 }
+jregisterclass {org.platform.opengl.OpenGLGLUUtils} ::OpenGLGLUUtils
 
 namespace eval ::OpenGLGLUUtils {
     variable instanceValue {}

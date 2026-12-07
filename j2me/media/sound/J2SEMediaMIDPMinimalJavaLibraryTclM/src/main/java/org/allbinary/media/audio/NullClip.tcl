@@ -22,22 +22,33 @@ oo::class create ::NullClip {
 }
 
 oo::define ::NullClip {
+    method initDefaults_NullClip {} {
+    }
     method initFields_NullClip {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullClip
         next
         my initFields_NullClip
     }
     
-
-    method open {format data offset bufferSize} {
+    method open {args} {
+        if {[llength $args] == 4} {
+            lassign $args format data offset bufferSize
+            return
+        }
+        if {[llength $args] == 1} {
+            lassign $args stream
+            return
+        }
+        if {[llength $args] == 0} {
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method open {stream} {
-    }
     
 
     method getFrameLength {} {
@@ -131,9 +142,6 @@ oo::define ::NullClip {
         return [::Info new [jclassname [self]] [::NullAudioFormat::staticGet_NULL_AUDIO_FORMAT]]
     }
     
-
-    method open {} {
-    }
     
 
     method close {} {
@@ -146,7 +154,7 @@ oo::define ::NullClip {
     
 
     method getControls {} {
-        return [jarray 0 {}]
+        return [jarray 0 {} {ClassOrInterfaceType}]
     }
     
 
@@ -167,6 +175,7 @@ oo::define ::NullClip {
     method removeLineListener {listener} {
     }
 }
+jregisterclass {org.allbinary.media.audio.NullClip} ::NullClip {::Clip}
 
 namespace eval ::NullClip {
     variable NULL_CONTROLValue {}
