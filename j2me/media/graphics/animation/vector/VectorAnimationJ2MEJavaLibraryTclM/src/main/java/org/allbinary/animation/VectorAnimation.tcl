@@ -23,25 +23,28 @@ oo::class create ::VectorAnimation {
 }
 
 oo::define ::VectorAnimation {
-    method initFields_VectorAnimation {} {
+    method initDefaults_VectorAnimation {} {
         my jset currentPoints {}
         my jset circularIndexUtil {}
+    }
+    method initFields_VectorAnimation {} {
         my jset currentPoints [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY_ARRAY]
         my jset circularIndexUtil [::CircularIndexUtil::createInstance 0]
         return
     }
     
     
-
     constructor {currentPoints basicColor animationBehavior} {
+        my initDefaults_VectorAnimation
         next $animationBehavior
         my initFields_VectorAnimation
         my setPoints $currentPoints
         my setBasicColorP $basicColor
     }
     
-
-    method setBasicColorP {basicColor} {
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
         set changed false
         if {[expr {[expr {[my getBasicColorP] eq {}}] || [expr {[[my getBasicColorP] intValue] != [$basicColor intValue]}]}]} {
             set changed true
@@ -50,6 +53,9 @@ oo::define ::VectorAnimation {
         if {$changed} {
             my updateModifiers
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -138,7 +144,8 @@ oo::define ::VectorAnimation {
                     jpostincr index -1
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "paintVectors" $e
         }
     }
@@ -175,6 +182,7 @@ oo::define ::VectorAnimation {
         return [next]
     }
 }
+jregisterclass {org.allbinary.animation.VectorAnimation} ::VectorAnimation
 
 namespace eval ::VectorAnimation {
     proc createVectorAnimation {currentPoints2 basicColor animationBehavior} {

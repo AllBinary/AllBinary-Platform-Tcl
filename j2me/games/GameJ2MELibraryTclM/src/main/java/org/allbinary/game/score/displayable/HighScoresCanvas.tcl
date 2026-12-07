@@ -23,7 +23,7 @@ oo::class create ::HighScoresCanvas {
 }
 
 oo::define ::HighScoresCanvas {
-    method initFields_HighScoresCanvas {} {
+    method initDefaults_HighScoresCanvas {} {
         my jset paintable {}
         my jset highScoreCommandsFactory {}
         my jset waitPaintable {}
@@ -35,6 +35,8 @@ oo::define ::HighScoresCanvas {
         my jset highScoresCanvasInputProcessor {}
         my jset currentCommand {}
         my jset hasPainted false
+    }
+    method initFields_HighScoresCanvas {} {
         my jset paintable [::NullPaintable::getInstance]
         my jset highScoreCommandsFactory [::HighScoreCommandsFactory::getInstance]
         my jset waitPaintable [::SimpleTextPaintable new [[my jget commonStrings] jget PLEASE_WAIT_FOR_SERVER] [[::BasicColorFactory::getInstance] jget WHITE]]
@@ -49,8 +51,8 @@ oo::define ::HighScoresCanvas {
         return
     }
     
-
     constructor {commandListener allBinaryGameLayerManager gameInfo paintable highScoresFactoryInterface highScoresCanvasInputProcessorFactoryInterface} {
+        my initDefaults_HighScoresCanvas
         next $commandListener [::HighScoresCanvas::staticGet_NAME] [$allBinaryGameLayerManager getBackgroundBasicColor] [$allBinaryGameLayerManager getForegroundBasicColor]
         my initFields_HighScoresCanvas
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -90,8 +92,9 @@ oo::define ::HighScoresCanvas {
         [my jget highScoresCanvasInputProcessor] close
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget colorFillPaintable] paint $graphics
         [my jget paintable] paint $graphics
         if {[expr {[my jget waitPaintable] ne [my jget paintable]}]} {
@@ -99,13 +102,17 @@ oo::define ::HighScoresCanvas {
         }
         next $graphics
         my jset hasPainted true
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method executeUpdate {} {
         try {
             [my jget highScoresFactoryInterface] fetchHighScores [my getGameInfo] [self]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget UPDATE] $e
         }
     }
@@ -126,7 +133,8 @@ oo::define ::HighScoresCanvas {
             [my jget highScoresHelper] setHighScoresArray $highScoresArray
             my updateCommand [my jget currentCommand]
             my setPaintable [my getHighScoresPaintable]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget UPDATE] $e
         }
     }
@@ -171,6 +179,7 @@ oo::define ::HighScoresCanvas {
         [my jget repaintBehavior] onChangeRepaint [self]
     }
 }
+jregisterclass {org.allbinary.game.score.displayable.HighScoresCanvas} ::HighScoresCanvas
 
 namespace eval ::HighScoresCanvas {
     variable NAMEValue {}

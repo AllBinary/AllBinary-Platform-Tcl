@@ -23,14 +23,16 @@ oo::class create ::UpGameKeyEventHandlerBase {
 }
 
 oo::define ::UpGameKeyEventHandlerBase {
-    method initFields_UpGameKeyEventHandlerBase {} {
+    method initDefaults_UpGameKeyEventHandlerBase {} {
         my jset list {}
+    }
+    method initFields_UpGameKeyEventHandlerBase {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
-
     constructor {} {
+        my initDefaults_UpGameKeyEventHandlerBase
         next
         my initFields_UpGameKeyEventHandlerBase
     }
@@ -66,7 +68,8 @@ oo::define ::UpGameKeyEventHandlerBase {
             try {
                 set playerGameInput [[[my jget list] jget objectArray] get $index]
                 $playerGameInput onUpGameKeyEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
@@ -91,13 +94,15 @@ oo::define ::UpGameKeyEventHandlerBase {
                 set eventListenerInterface [[my jget list] get $index]
                 $stringBuffer append [::UpGameKeyEventHandlerBase::staticGet_LISTENER_LABEL]
                 $stringBuffer append [$eventListenerInterface toString]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget TOSTRING] $e
             }
         }
         return [$stringBuffer toString]
     }
 }
+jregisterclass {org.allbinary.game.input.event.UpGameKeyEventHandlerBase} ::UpGameKeyEventHandlerBase
 
 namespace eval ::UpGameKeyEventHandlerBase {
     variable TOTAL_LISTENERSValue {}

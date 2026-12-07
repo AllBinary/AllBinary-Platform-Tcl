@@ -23,7 +23,7 @@ oo::class create ::FormInputProcessor {
 }
 
 oo::define ::FormInputProcessor {
-    method initFields_FormInputProcessor {} {
+    method initDefaults_FormInputProcessor {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset gameKeyEventFactory {}
@@ -32,6 +32,8 @@ oo::define ::FormInputProcessor {
         my jset inputFactory {}
         my jset platformKeyFactory {}
         my jset allBinaryGameCanvas {}
+    }
+    method initFields_FormInputProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset gameKeyEventFactory [::GameKeyEventFactory::getInstance]
@@ -43,8 +45,8 @@ oo::define ::FormInputProcessor {
         return
     }
     
-
     constructor {allBinaryGameCanvas} {
+        my initDefaults_FormInputProcessor
         next
         my initFields_FormInputProcessor
         my jset allBinaryGameCanvas $allBinaryGameCanvas
@@ -57,13 +59,15 @@ oo::define ::FormInputProcessor {
             set input [[my jget inputFactory] getInstanceById $keyCode]
             set gameKeyEvent [[my jget gameKeyEventFactory] getInstanceForInput [my jget allBinaryGameCanvas] $input]
             [my jget downKeyEventHandler] fireEventForGameKeyEvent $gameKeyEvent
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT] $e
         }
     }
     
-
-    method keyReleasedByDevice {canvas keyCode deviceId} {
+    method keyReleasedByDevice {args} {
+        if {[llength $args] == 3} {
+            lassign $args canvas keyCode deviceId
         try {
             set input [[my jget inputFactory] getInstanceById $keyCode]
             if {[[my jget platformKeyFactory] isEnter $input]} {
@@ -74,11 +78,16 @@ oo::define ::FormInputProcessor {
                 [my jget upGameKeyEventHandler] fireEvent $gameKeyEvent
                 [[my jget upGameKeyEventHandler] getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT] $e
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.FormInputProcessor} ::FormInputProcessor
 
 namespace eval ::FormInputProcessor {
 }

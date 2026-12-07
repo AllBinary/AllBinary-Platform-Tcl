@@ -22,11 +22,13 @@ oo::class create ::Features {
 }
 
 oo::define ::Features {
-    method initFields_Features {} {
+    method initDefaults_Features {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset list {}
         my jset defaultList {}
+    }
+    method initFields_Features {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
@@ -35,8 +37,8 @@ oo::define ::Features {
     }
     
     
-
     constructor {} {
+        my initDefaults_Features
         next
         my initFields_Features
         my jset list [::BasicArrayListD new]
@@ -103,7 +105,8 @@ oo::define ::Features {
             my addDefault [$touchFeatureFactory jget TOUCH_ENABLED]
             my addDefault [[::MainFeatureFactory::getInstance] jget FULL_SCREEN]
             my addDefault [[::MainFeatureFactory::getInstance] jget LOAD_ONDEMAND]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget INIT] $e
         }
     }
@@ -127,6 +130,7 @@ oo::define ::Features {
         }
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.Features} ::Features
 
 namespace eval ::Features {
     variable SINGLETONValue {}

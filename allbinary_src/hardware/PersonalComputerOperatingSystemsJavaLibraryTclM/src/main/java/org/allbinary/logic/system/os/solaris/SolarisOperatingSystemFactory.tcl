@@ -22,15 +22,17 @@ oo::class create ::SolarisOperatingSystemFactory {
 }
 
 oo::define ::SolarisOperatingSystemFactory {
-    method initFields_SolarisOperatingSystemFactory {} {
+    method initDefaults_SolarisOperatingSystemFactory {} {
         my jset logUtil {}
+    }
+    method initFields_SolarisOperatingSystemFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_SolarisOperatingSystemFactory
         next
         my initFields_SolarisOperatingSystemFactory
     }
@@ -47,11 +49,12 @@ oo::define ::SolarisOperatingSystemFactory {
                 if {[$operatingSystems isUnknownSpecificOSAllowed]} {
                     set operatingSystemInterface [::SolarisOS new]
                 } else {
-                    error [jexception Exception [string cat "Specific Solaris OS Not Supported: " $osName]]
+                    ::error [jexception Exception [string cat "Specific Solaris OS Not Supported: " $osName]]
                 }
             }
             return $operatingSystemInterface
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
                 set commonStrings [::CommonStrings::getInstance]
                 [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
@@ -60,6 +63,7 @@ oo::define ::SolarisOperatingSystemFactory {
         }
     }
 }
+jregisterclass {org.allbinary.logic.system.os.solaris.SolarisOperatingSystemFactory} ::SolarisOperatingSystemFactory
 
 namespace eval ::SolarisOperatingSystemFactory {
     variable instanceValue {}

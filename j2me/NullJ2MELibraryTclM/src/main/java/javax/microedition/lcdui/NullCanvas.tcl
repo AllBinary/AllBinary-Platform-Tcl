@@ -15,7 +15,6 @@ oo::define ::NullCanvas {
         return
     }
     
-
     constructor {} {
         next
         my initFields_NullCanvas

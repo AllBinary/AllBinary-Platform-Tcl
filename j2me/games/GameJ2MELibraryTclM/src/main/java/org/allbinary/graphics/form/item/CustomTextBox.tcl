@@ -23,16 +23,18 @@ oo::class create ::CustomTextBox {
 }
 
 oo::define ::CustomTextBox {
-    method initFields_CustomTextBox {} {
+    method initDefaults_CustomTextBox {} {
         my jset textFieldItem {}
         my jset inputFactory {}
+    }
+    method initFields_CustomTextBox {} {
         
         my jset inputFactory [::InputFactory::getInstance]
         return
     }
     
-
     constructor {cmdListener label text maxSize constraints font backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_CustomTextBox
         next $cmdListener $label $backgroundBasicColor $foregroundBasicColor
         my initFields_CustomTextBox
         set stringUtil [::StringUtil::getInstance]
@@ -78,7 +80,8 @@ oo::define ::CustomTextBox {
             } else {
                 [my jget textFieldItem] keyPressed $keyCode
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget KEY_PRESSED] $e
         }
     }
@@ -87,16 +90,20 @@ oo::define ::CustomTextBox {
     method keyReleasedByDevice {keyCode deviceId} {
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         $graphics setColor [my jget backgroundColor]
         $graphics fillRect 0 0 [[my jget displayInfo] getLastWidth] [[my jget displayInfo] getLastHeight]
         $graphics setColor [my jget foregroundColor]
         if {[expr {![::J2MEUtil::isJ2ME]}]} {
             $graphics drawString [my getTitle] 8 1 0
         }
-        my paintXY $graphics 8 [expr {[[$graphics getFont] getHeight] + 2}]
+        my paintXY $graphics 8 [jint [expr {[[$graphics getFont] getHeight] + 2}]]
         next $graphics
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -109,6 +116,7 @@ oo::define ::CustomTextBox {
         return [my jget textFieldItem]
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.CustomTextBox} ::CustomTextBox
 
 namespace eval ::CustomTextBox {
 }

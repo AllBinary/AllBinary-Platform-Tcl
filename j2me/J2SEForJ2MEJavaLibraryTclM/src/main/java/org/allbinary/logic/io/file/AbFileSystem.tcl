@@ -23,15 +23,18 @@ oo::class create ::AbFileSystem {
 }
 
 oo::define ::AbFileSystem {
-    method initFields_AbFileSystem {} {
+    method initDefaults_AbFileSystem {} {
         my jset logUtil {}
         my jset commonStrings {}
+    }
+    method initFields_AbFileSystem {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_AbFileSystem
         next
         my initFields_AbFileSystem
     }
@@ -58,14 +61,15 @@ oo::define ::AbFileSystem {
         }
     }
     
-
-    method readAsString {fileName} {
-        set bytes [jarray 1000000 0]
+    method readAsString {args} {
+        if {[llength $args] == 1} {
+            lassign $args fileName
+        set bytes [jarray 1000000 0 {BYTE}]
         return [my readAsString $fileName $bytes]
-    }
-    
-
-    method readAsString {fileName bytes} {
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args fileName bytes
         set closeable [[::NullUtil::getInstance] jget NULL_OBJECT]
         try {
             set idFile [::FileInputStream new $fileName]
@@ -74,29 +78,36 @@ oo::define ::AbFileSystem {
             if {[expr {$size > 0}]} {
                 return [jfromchars $bytes 0 $size]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "readAsString" $e
         } finally {
             my close $closeable
         }
         return [[::StringUtil::getInstance] jget EMPTY_STRING]
+            return
+        }
+        return [next {*}$args]
     }
+    
     
 
     method close {closeable} {
         try {
             if {[expr {$closeable ne {}}]} {
-                set inputStream ($closeable)
+                set inputStream $closeable
                 $inputStream close
             }
             return true
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CLOSE] $e
             return false
         }
     }
     
 }
+jregisterclass {org.allbinary.logic.io.file.AbFileSystem} ::AbFileSystem
 
 namespace eval ::AbFileSystem {
     variable instanceValue {}

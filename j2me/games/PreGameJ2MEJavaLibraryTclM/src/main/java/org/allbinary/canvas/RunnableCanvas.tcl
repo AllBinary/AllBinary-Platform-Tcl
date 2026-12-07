@@ -23,7 +23,7 @@ oo::class create ::RunnableCanvas {
 }
 
 oo::define ::RunnableCanvas {
-    method initFields_RunnableCanvas {} {
+    method initDefaults_RunnableCanvas {} {
         my jset nullUtil {}
         my jset stdUtil {}
         my jset systemWrapper {}
@@ -45,13 +45,15 @@ oo::define ::RunnableCanvas {
         my jset PROCESS_LOOP_SLEEP {}
         my jset pauseWait 0
         my jset notified false
+    }
+    method initFields_RunnableCanvas {} {
         my jset nullUtil [::NullUtil::getInstance]
         my jset stdUtil [::StdUtil::getInstance]
         my jset systemWrapper [::ABSystemWrapper::getInstance]
         my jset tsUtil [::TsUtil::getInstance]
         my jset thread [::NullThread::staticGet_NULL_THREAD]
         my jset currentThread [::NullThread::staticGet_NULL_THREAD]
-        my jset running false
+        
         my jset loopTimeHelper [::TimeDelayHelper new [[::NullWaitGameRunnable::getInstance] jget WAIT]]
         my jset runnableCanvasRefreshHelper [::Processor::getInstance]
         my jset commonLabels [::CommonLabels::getInstance]
@@ -69,11 +71,11 @@ oo::define ::RunnableCanvas {
         return
     }
     
-
     constructor {commandListener childNameList hasParam} {
+        my initDefaults_RunnableCanvas
         next [[::CommonStrings::getInstance] jget UNKNOWN] $childNameList
         my initFields_RunnableCanvas
-        [my jget logUtil] putF [[[[::StringMaker new] append "RunnableCanvas delay: "] appendint [jint [[my jget loopTimeHelper] jget delay]]] toString] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        [my jget logUtil] putF [[[[::StringMaker new] append "RunnableCanvas delay: "] appendint [[my jget loopTimeHelper] jget delay]] toString] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         my jset runnableCanvasRefreshHelper [::RunnableCanvasRefreshHelper new [self]]
         if {[expr {$commandListener ne {}}]} {
             my initCommands $commandListener
@@ -106,9 +108,11 @@ oo::define ::RunnableCanvas {
         my jset running $running
         if {[expr {![my jget running]}]} {
             my jset thread [::NullThread::staticGet_NULL_THREAD]
-            if {1} {
+            set jmonitorN83738 [self]
+            ::JThreads::enter $jmonitorN83738
+            try {
                 [my jget threadObjectUtil] notifyObject [self]
-            }
+            } finally {::JThreads::leave $jmonitorN83738}
         }
         [my jget logUtil] putF [[[[::StringMaker new] append [my jget IS_RUNNING]] appendboolean [my jget running]] toString] [self] [my jget SET_RUNNING]
     }
@@ -141,7 +145,7 @@ oo::define ::RunnableCanvas {
     method setWait {wait} {
         [my jget loopTimeHelper] jset delay $wait
         my jset pauseWait [jlong [expr {$wait * 3}]]
-        [my jget logUtil] putF [[[[::StringMaker new] append "setWait - delay: "] appendint [jint [[my jget loopTimeHelper] jget delay]]] toString] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        [my jget logUtil] putF [[[[::StringMaker new] append "setWait - delay: "] appendint [[my jget loopTimeHelper] jget delay]] toString] [self] [[my jget commonStrings] jget CONSTRUCTOR]
     }
     
 
@@ -163,7 +167,8 @@ oo::define ::RunnableCanvas {
     method showNotify {} {
         try {
             my stopWaiting
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "showNotify" $e
         }
     }
@@ -171,9 +176,11 @@ oo::define ::RunnableCanvas {
 
     method stopWaiting {} {
         my jset notified true
-        if {1} {
+        set jmonitorN85073 [self]
+        ::JThreads::enter $jmonitorN85073
+        try {
             [my jget threadObjectUtil] notifyObject [self]
-        }
+        } finally {::JThreads::leave $jmonitorN85073}
         my repaint
     }
     
@@ -250,6 +257,7 @@ oo::define ::RunnableCanvas {
         return [expr {-1}]
     }
 }
+jregisterclass {org.allbinary.canvas.RunnableCanvas} ::RunnableCanvas
 
 namespace eval ::RunnableCanvas {
 }

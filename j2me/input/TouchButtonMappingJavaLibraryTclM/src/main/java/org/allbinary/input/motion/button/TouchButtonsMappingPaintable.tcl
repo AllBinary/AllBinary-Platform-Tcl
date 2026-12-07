@@ -23,11 +23,13 @@ oo::class create ::TouchButtonsMappingPaintable {
 }
 
 oo::define ::TouchButtonsMappingPaintable {
-    method initFields_TouchButtonsMappingPaintable {} {
+    method initDefaults_TouchButtonsMappingPaintable {} {
         my jset logUtil {}
         my jset foregroundColor 0
         my jset paintableTable {}
         my jset touchButtonLocationHelper {}
+    }
+    method initFields_TouchButtonsMappingPaintable {} {
         my jset logUtil [::LogUtil::getInstance]
         
         my jset paintableTable [jarrayof 0 {jarray 0 {}}]
@@ -35,22 +37,26 @@ oo::define ::TouchButtonsMappingPaintable {
         return
     }
     
-
     constructor {basicColor} {
+        my initDefaults_TouchButtonsMappingPaintable
         next
         my initFields_TouchButtonsMappingPaintable
         my jset foregroundColor [$basicColor intValue]
         my init
     }
     
-
-    method init {} {
+    method init {args} {
+        if {[llength $args] == 0} {
         try {
             my jset paintableTable [my createPaintableTable]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "updateRectangle" $e
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -79,6 +85,7 @@ oo::define ::TouchButtonsMappingPaintable {
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonsMappingPaintable} ::TouchButtonsMappingPaintable
 
 namespace eval ::TouchButtonsMappingPaintable {
 }

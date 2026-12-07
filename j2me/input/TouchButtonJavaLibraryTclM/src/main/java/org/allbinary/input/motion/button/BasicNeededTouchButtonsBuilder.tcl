@@ -23,13 +23,16 @@ oo::class create ::BasicNeededTouchButtonsBuilder {
 }
 
 oo::define ::BasicNeededTouchButtonsBuilder {
-    method initFields_BasicNeededTouchButtonsBuilder {} {
+    method initDefaults_BasicNeededTouchButtonsBuilder {} {
         my jset logUtil {}
+    }
+    method initFields_BasicNeededTouchButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_BasicNeededTouchButtonsBuilder
         next
         my initFields_BasicNeededTouchButtonsBuilder
     }
@@ -52,12 +55,14 @@ oo::define ::BasicNeededTouchButtonsBuilder {
             $list add $LEFT
             $list add $RIGHT
             return $list
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_LIST] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.BasicNeededTouchButtonsBuilder} ::BasicNeededTouchButtonsBuilder
 
 namespace eval ::BasicNeededTouchButtonsBuilder {
 }

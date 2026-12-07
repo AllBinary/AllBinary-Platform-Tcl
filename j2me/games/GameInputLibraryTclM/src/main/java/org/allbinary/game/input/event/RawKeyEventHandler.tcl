@@ -22,17 +22,19 @@ oo::class create ::RawKeyEventHandler {
 }
 
 oo::define ::RawKeyEventHandler {
-    method initFields_RawKeyEventHandler {} {
+    method initDefaults_RawKeyEventHandler {} {
         my jset logUtil {}
         my jset eventListenerInterfaceList {}
+    }
+    method initFields_RawKeyEventHandler {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_RawKeyEventHandler
         next
         my initFields_RawKeyEventHandler
         my jset eventListenerInterfaceList [::BasicArrayListD new]
@@ -85,7 +87,8 @@ oo::define ::RawKeyEventHandler {
             try {
                 set eventListenerInterface [[my jget eventListenerInterfaceList] get $index]
                 my process $keyCode $deviceId $repeated $eventListenerInterface
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 set commonStrings [::CommonStrings::getInstance]
                 [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
@@ -115,7 +118,8 @@ oo::define ::RawKeyEventHandler {
                 set eventListenerInterface [[my jget eventListenerInterfaceList] get $index]
                 $stringBuffer append [::RawKeyEventHandler::staticGet_LISTENER_LABEL]
                 $stringBuffer append [$eventListenerInterface toString]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 set commonStrings [::CommonStrings::getInstance]
                 [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget TOSTRING] $e
             }
@@ -124,6 +128,7 @@ oo::define ::RawKeyEventHandler {
         return [$stringBuffer toString]
     }
 }
+jregisterclass {org.allbinary.game.input.event.RawKeyEventHandler} ::RawKeyEventHandler
 
 namespace eval ::RawKeyEventHandler {
     variable instanceValue {}

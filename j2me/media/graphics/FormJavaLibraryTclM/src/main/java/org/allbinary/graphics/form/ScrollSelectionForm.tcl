@@ -23,7 +23,7 @@ oo::class create ::ScrollSelectionForm {
 }
 
 oo::define ::ScrollSelectionForm {
-    method initFields_ScrollSelectionForm {} {
+    method initDefaults_ScrollSelectionForm {} {
         my jset rectangleCollisionUtil {}
         my jset border 0
         my jset halfBorder 0
@@ -32,6 +32,8 @@ oo::define ::ScrollSelectionForm {
         my jset formTypeItemIndexDx {}
         my jset paintable {}
         my jset adjustedExtraBorder 0
+    }
+    method initFields_ScrollSelectionForm {} {
         my jset rectangleCollisionUtil [::RectangleCollisionUtil::getInstance]
         
         
@@ -46,19 +48,20 @@ oo::define ::ScrollSelectionForm {
     
     
     
-
     constructor {title items formPaintableFactory border adjustedExtraBorder backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_ScrollSelectionForm
         next $title $items $backgroundBasicColor $foregroundBasicColor
         my initFields_ScrollSelectionForm
         my jset adjustedExtraBorder $adjustedExtraBorder
         my jset buttonBasicColor $foregroundBasicColor
         my jset border $border
-        my jset halfBorder ([expr {$border >> 1}])
+        my jset halfBorder [expr {$border >> 1}]
         my jset paintable [$formPaintableFactory getInstanceItemPaintable [self]]
     }
     
-
-    method init {rectangle formType} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args rectangle formType
         next $rectangle $formType
         set formTypeFactory [::FormTypeFactory::getInstance]
         if {[expr {$formType eq [$formTypeFactory jget HORIZONTAL_FORM]}]} {
@@ -72,8 +75,11 @@ oo::define ::ScrollSelectionForm {
             my jset formTypeItemIndexDx [::ScrollSelectionFormTempHorizontalDx new [self]]
         } elseif {[expr {$formType eq [$formTypeFactory jget NULL_FORM_TYPE]}]} {
         } else {
-            error [jexception Exception [$formTypeFactory jget UNK]]
+            ::error [jexception Exception [$formTypeFactory jget UNK]]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -187,7 +193,7 @@ oo::define ::ScrollSelectionForm {
                 }
             } elseif {[expr {[my jget formType] == [$formTypeFactory jget NULL_FORM_TYPE]}]} {
             } else {
-                error [jexception Exception [$formTypeFactory jget UNK]]
+                ::error [jexception Exception [$formTypeFactory jget UNK]]
             }
         }
         return [expr {-1}]
@@ -214,7 +220,7 @@ oo::define ::ScrollSelectionForm {
             }
         } elseif {[expr {[my jget formType] == [$formTypeFactory jget NULL_FORM_TYPE]}]} {
         } else {
-            error [jexception Exception [$formTypeFactory jget UNK]]
+            ::error [jexception Exception [$formTypeFactory jget UNK]]
         }
         set max [jint [expr {[my size] - 1}]]
         if {[expr {$index < 0}]} {
@@ -229,15 +235,16 @@ oo::define ::ScrollSelectionForm {
     
 
     method isInForm {point} {
-        if {[[my jget rectangleCollisionUtil] isInside [my jget x] [expr {[my jget y] - [my jget halfBorder]}] [expr {[[my jget rectangle] getMaxX] + [my jget border]}] [expr {[[my jget rectangle] getMaxY] + [my jget border]}] [$point getX] [$point getY]]} {
+        if {[[my jget rectangleCollisionUtil] isInside [my jget x] [expr {[my jget y] - [my jget halfBorder]}] [jint [expr {[[my jget rectangle] getMaxX] + [my jget border]}]] [jint [expr {[[my jget rectangle] getMaxY] + [my jget border]}]] [$point getX] [$point getY]]} {
             [my jget logUtil] putF [[[[::StringMaker new] append [[::StringUtil::getInstance] toString1 $point]] append [::ScrollSelectionForm::staticGet_INSIDE_FORM]] toString] [self] [::ScrollSelectionForm::staticGet_IS_IN_FORM]
             return true
         }
         return false
     }
     
-
-    method paintItem {graphics index item x y} {
+    method paintItem {args} {
+        if {[llength $args] == 5} {
+            lassign $args graphics index item x y
         $item paintXY $graphics $x $y
         set width [$item getMinimumWidth]
         set height [$item getMinimumHeight]
@@ -245,6 +252,9 @@ oo::define ::ScrollSelectionForm {
         set adjustedBorder 3
         $graphics drawRect [jint [expr {[jint [expr {$x - [my jget halfBorder]}]] - $adjustedBorder}]] [jint [expr {[jint [expr {$y - [my jget halfBorder]}]] - $adjustedBorder}]] [jint [expr {[jint [expr {$width + [my jget border]}]] + [my jget adjustedExtraBorder]}]] [jint [expr {[jint [expr {$height + [my jget border]}]] + [my jget adjustedExtraBorder]}]]
         return [[my jget scrollSelectionFormFormTypeItemIndexPaintable] paint $graphics $index $item $x $y]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -259,9 +269,12 @@ oo::define ::ScrollSelectionForm {
         return 0
     }
     
-
-    method getDx {} {
+    method getDx {args} {
+        if {[llength $args] == 0} {
         return [my jget x]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -279,6 +292,7 @@ oo::define ::ScrollSelectionForm {
         return [my jget buttonBasicColor]
     }
 }
+jregisterclass {org.allbinary.graphics.form.ScrollSelectionForm} ::ScrollSelectionForm
 
 namespace eval ::ScrollSelectionForm {
     variable NULL_SCROLL_SELECTION_FORMValue {}
@@ -376,7 +390,8 @@ namespace eval ::ScrollSelectionForm {
                 $logUtil putF [$commonStrings jget EXCEPTION] $logUtil [$commonStrings jget EXCEPTION]
                 return [::PaintableForm::getNullPaintableForm]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             set logUtil [::LogUtil::getInstance]
             $logUtil put [$commonStrings jget EXCEPTION] $logUtil [$commonStrings jget EXCEPTION] $e
@@ -385,13 +400,13 @@ namespace eval ::ScrollSelectionForm {
     }
     proc getNullScrollSelectionForm {} {
         if {[expr {[::ScrollSelectionForm::staticGet_NULL_SCROLL_SELECTION_FORM] eq [[::NullUtil::getInstance] jget NULL_OBJECT]}]} {
-            ::ScrollSelectionForm::staticSet_NULL_SCROLL_SELECTION_FORM [::ScrollSelectionForm::createForm [[::StringUtil::getInstance] jget EMPTY_STRING] [jarray 0 {}] [::ItemPaintableFactory::getInstance] 0 [[::BasicColorFactory::getInstance] jget BLACK] [[::BasicColorFactory::getInstance] jget WHITE]]
+            ::ScrollSelectionForm::staticSet_NULL_SCROLL_SELECTION_FORM [::ScrollSelectionForm::createForm [[::StringUtil::getInstance] jget EMPTY_STRING] [jarray 0 {} {ClassOrInterfaceType}] [::ItemPaintableFactory::getInstance] 0 [[::BasicColorFactory::getInstance] jget BLACK] [[::BasicColorFactory::getInstance] jget WHITE]]
         }
         return [::ScrollSelectionForm::staticGet_NULL_SCROLL_SELECTION_FORM]
     }
     proc getNullScrollSelectionFormHorizontal {} {
         if {[expr {[::ScrollSelectionForm::staticGet_NULL_SCROLL_SELECTION_HORIZONTAL_FORM] eq [[::NullUtil::getInstance] jget NULL_OBJECT]}]} {
-            ::ScrollSelectionForm::staticSet_NULL_SCROLL_SELECTION_HORIZONTAL_FORM [::ScrollSelectionForm::createForm [[::StringUtil::getInstance] jget EMPTY_STRING] [jarray 0 {}] [::ItemPaintableFactory::getInstance] 0 [[::BasicColorFactory::getInstance] jget BLACK] [[::BasicColorFactory::getInstance] jget WHITE]]
+            ::ScrollSelectionForm::staticSet_NULL_SCROLL_SELECTION_HORIZONTAL_FORM [::ScrollSelectionForm::createForm [[::StringUtil::getInstance] jget EMPTY_STRING] [jarray 0 {} {ClassOrInterfaceType}] [::ItemPaintableFactory::getInstance] 0 [[::BasicColorFactory::getInstance] jget BLACK] [[::BasicColorFactory::getInstance] jget WHITE]]
         }
         return [::ScrollSelectionForm::staticGet_NULL_SCROLL_SELECTION_HORIZONTAL_FORM]
     }

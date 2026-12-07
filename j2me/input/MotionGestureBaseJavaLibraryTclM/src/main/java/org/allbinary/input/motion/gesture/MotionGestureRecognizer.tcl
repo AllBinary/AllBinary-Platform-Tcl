@@ -22,7 +22,7 @@ oo::class create ::MotionGestureRecognizer {
 }
 
 oo::define ::MotionGestureRecognizer {
-    method initFields_MotionGestureRecognizer {} {
+    method initDefaults_MotionGestureRecognizer {} {
         my jset logUtil {}
         my jset j2seMath {}
         my jset origin {}
@@ -33,6 +33,8 @@ oo::define ::MotionGestureRecognizer {
         my jset movedMotionGesturesHandler {}
         my jset scrolledMotionGesturesHandler {}
         my jset motionEventCircularPool {}
+    }
+    method initFields_MotionGestureRecognizer {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset j2seMath [::J2SEMath::getInstance]
         my jset origin [[::PointFactory::getInstance] jget ZERO_ZERO]
@@ -46,8 +48,8 @@ oo::define ::MotionGestureRecognizer {
         return
     }
     
-
     constructor {id} {
+        my initDefaults_MotionGestureRecognizer
         next
         my initFields_MotionGestureRecognizer
         my jset motionEventCircularPool [::MotionEventCircularPool::createPool $id]
@@ -58,7 +60,8 @@ oo::define ::MotionGestureRecognizer {
             set motionGesturesHandler [::BasicMotionGesturesHandler::getInstance]
             set movedMotionGesturesHandler [::MovedMotionGesturesHandler::getInstance]
             set scrolledMotionGesturesHandler [::ScrolledMotionGesturesHandler::getInstance]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
@@ -97,7 +100,7 @@ oo::define ::MotionGestureRecognizer {
         [my jget line] setP1 [my jget previous]
         [my jget line] setP2 $current
         set minimumMotionGesture [[::MotionGestureConfigurationFactory::getInstance] getMinimumMotionGesture]
-        if {[expr {[expr {[[my jget j2seMath] abs [expr {double([[my jget line] getDeltaX])}]] < $minimumMotionGesture}] && [expr {[[my jget j2seMath] abs [expr {double([[my jget line] getDeltaY])}]] < $minimumMotionGesture}]}]} {
+        if {[expr {[expr {[[my jget j2seMath] abs [expr {double([[my jget line] getDeltaX])}]] < [expr {double($minimumMotionGesture)}]}] && [expr {[[my jget j2seMath] abs [expr {double([[my jget line] getDeltaY])}]] < [expr {double($minimumMotionGesture)}]}]}]} {
             my jset intermediate $current
             return
         }
@@ -109,31 +112,31 @@ oo::define ::MotionGestureRecognizer {
         set diagonalToleranceHigher 12.0
         set diagonalToleranceLower 12.0
         if {[$conf isDiagonalMotionGestureAllowed]} {
-            set diagonalToleranceHigher [expr {double(([expr {90 - [$conf getDiagonalTolerance]}]))}]
+            set diagonalToleranceHigher [expr {double([jint [expr {90 - [$conf getDiagonalTolerance]}]])}]
             set diagonalToleranceLower [expr {double([$conf getDiagonalTolerance])}]
         }
         if {[expr {$absGradient > [expr {tan([expr {toRadians($diagonalToleranceHigher)}])}]}]} {
-            if {[expr {[[my jget line] getDeltaY] > 0}]} {
+            if {[expr {[[my jget line] getDeltaY] > 0.0}]} {
                 set newMotionGesture [$touchMotionGestureFactory jget UP]
             } else {
                 set newMotionGesture [$touchMotionGestureFactory jget DOWN]
             }
         } else {
             if {[expr {$absGradient < [expr {tan([expr {toRadians($diagonalToleranceLower)}])}]}]} {
-                if {[expr {[[my jget line] getDeltaX] > 0}]} {
+                if {[expr {[[my jget line] getDeltaX] > 0.0}]} {
                     set newMotionGesture [$touchMotionGestureFactory jget LEFT]
                 } else {
                     set newMotionGesture [$touchMotionGestureFactory jget RIGHT]
                 }
             } else {
                 if {[expr {$gradient > 0.0}]} {
-                    if {[expr {[[my jget line] getDeltaX] > 0}]} {
+                    if {[expr {[[my jget line] getDeltaX] > 0.0}]} {
                         set newMotionGesture [$touchMotionGestureFactory jget DIAGONAL_UP_LEFT]
                     } else {
                         set newMotionGesture [$touchMotionGestureFactory jget DIAGONAL_DOWN_RIGHT]
                     }
                 } else {
-                    if {[expr {[[my jget line] getDeltaX] > 0}]} {
+                    if {[expr {[[my jget line] getDeltaX] > 0.0}]} {
                         set newMotionGesture [$touchMotionGestureFactory jget DIAGONAL_DOWN_LEFT]
                     } else {
                         set newMotionGesture [$touchMotionGestureFactory jget DIAGONAL_UP_RIGHT]
@@ -180,6 +183,7 @@ oo::define ::MotionGestureRecognizer {
         return [my jget motionGesturesHandler]
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.MotionGestureRecognizer} ::MotionGestureRecognizer
 
 namespace eval ::MotionGestureRecognizer {
 }

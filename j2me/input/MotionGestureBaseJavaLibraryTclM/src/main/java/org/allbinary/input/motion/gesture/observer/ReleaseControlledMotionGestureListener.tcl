@@ -22,13 +22,15 @@ oo::class create ::ReleaseControlledMotionGestureListener {
 }
 
 oo::define ::ReleaseControlledMotionGestureListener {
-    method initFields_ReleaseControlledMotionGestureListener {} {
+    method initDefaults_ReleaseControlledMotionGestureListener {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset currentMotionGesture {}
         my jset isMouseGestureOccurring false
         my jset motionGestureCollection {}
         my jset signed {}
+    }
+    method initFields_ReleaseControlledMotionGestureListener {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset currentMotionGesture [[::TouchMotionGestureFactory::getInstance] jget NO_MOTION]
@@ -38,8 +40,8 @@ oo::define ::ReleaseControlledMotionGestureListener {
         return
     }
     
-
     constructor {signed} {
+        my initDefaults_ReleaseControlledMotionGestureListener
         next
         my initFields_ReleaseControlledMotionGestureListener
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -111,7 +113,8 @@ oo::define ::ReleaseControlledMotionGestureListener {
             my jset isMouseGestureOccurring false
             [my jget signed] onMotionGestureCompleted [my jget motionGestureCollection]
             [my jget motionGestureCollection] clear
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [[::StringUtil::getInstance] toString1 [$ev getMotionGesture]]] toString] [self] "release" $e
         }
     }
@@ -134,6 +137,7 @@ oo::define ::ReleaseControlledMotionGestureListener {
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.observer.ReleaseControlledMotionGestureListener} ::ReleaseControlledMotionGestureListener
 
 namespace eval ::ReleaseControlledMotionGestureListener {
 }

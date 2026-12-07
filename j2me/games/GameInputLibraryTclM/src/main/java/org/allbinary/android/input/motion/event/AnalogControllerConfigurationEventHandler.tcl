@@ -23,15 +23,17 @@ oo::class create ::AnalogControllerConfigurationEventHandler {
 }
 
 oo::define ::AnalogControllerConfigurationEventHandler {
-    method initFields_AnalogControllerConfigurationEventHandler {} {
+    method initDefaults_AnalogControllerConfigurationEventHandler {} {
         my jset list {}
+    }
+    method initFields_AnalogControllerConfigurationEventHandler {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_AnalogControllerConfigurationEventHandler
         next
         my initFields_AnalogControllerConfigurationEventHandler
     }
@@ -61,7 +63,8 @@ oo::define ::AnalogControllerConfigurationEventHandler {
             try {
                 set playerGameInput [[[my jget list] jget objectArray] get $index]
                 $playerGameInput onAnalogControllerConfigurationEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
@@ -70,10 +73,11 @@ oo::define ::AnalogControllerConfigurationEventHandler {
     
 
     method process {eventObject eventListenerInterface} {
-        set analogControllerConfigurationEventListenerInterface ($eventListenerInterface)
+        set analogControllerConfigurationEventListenerInterface $eventListenerInterface
         $analogControllerConfigurationEventListenerInterface onAnalogControllerConfigurationEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventHandler} ::AnalogControllerConfigurationEventHandler
 
 namespace eval ::AnalogControllerConfigurationEventHandler {
     variable instanceValue {}

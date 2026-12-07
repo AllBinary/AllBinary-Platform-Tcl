@@ -23,15 +23,17 @@ oo::class create ::VectorBaseRotationAnimation {
 }
 
 oo::define ::VectorBaseRotationAnimation {
-    method initFields_VectorBaseRotationAnimation {} {
+    method initDefaults_VectorBaseRotationAnimation {} {
         my jset currentPoints {}
+    }
+    method initFields_VectorBaseRotationAnimation {} {
         my jset currentPoints [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY_ARRAY]
         return
     }
     
-
     constructor {angleInfo currentPoints basicColor animationBehavior} {
-        next $angleInfo [::CircularIndexUtil::createInstance [expr {360 / [[$angleInfo getAngleIncrementInfo] getAngleIncrement]}]] $animationBehavior
+        my initDefaults_VectorBaseRotationAnimation
+        next $angleInfo [::CircularIndexUtil::createInstance [jdiv 360 [jint [[$angleInfo getAngleIncrementInfo] getAngleIncrement]]]] $animationBehavior
         my initFields_VectorBaseRotationAnimation
         my setPoints $currentPoints
         my setBasicColorP $basicColor
@@ -98,7 +100,8 @@ oo::define ::VectorBaseRotationAnimation {
                     jpostincr index -1
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "paintVectors" $e
         }
     }
@@ -119,11 +122,16 @@ oo::define ::VectorBaseRotationAnimation {
         return [next]
     }
     
-
-    method setBasicColorP {basicColor} {
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
         next $basicColor
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.animation.VectorBaseRotationAnimation} ::VectorBaseRotationAnimation
 
 namespace eval ::VectorBaseRotationAnimation {
 }

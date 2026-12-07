@@ -23,7 +23,7 @@ oo::class create ::GameCommandCanvas {
 }
 
 oo::define ::GameCommandCanvas {
-    method initFields_GameCommandCanvas {} {
+    method initDefaults_GameCommandCanvas {} {
         my jset repaintProcessor {}
         my jset gameInputStrings {}
         my jset foregroundBasicColor {}
@@ -43,6 +43,8 @@ oo::define ::GameCommandCanvas {
         my jset menuForm {}
         my jset isSingleKeyRepeatableProcessing false
         my jset fontHeight 0
+    }
+    method initFields_GameCommandCanvas {} {
         my jset repaintProcessor [[::ScreenRepaintProcessorFactory::getInstance] create [self]]
         my jset gameInputStrings [::GameInputStrings::getInstance]
         
@@ -65,8 +67,8 @@ oo::define ::GameCommandCanvas {
         return
     }
     
-
     constructor {cmdListener name backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_GameCommandCanvas
         next $name [[::CanvasStrings::getInstance] jget EMPTY_CHILD_NAME_LIST]
         my initFields_GameCommandCanvas
         my jset repaintBehavior [::RepaintBehavior::getInstance]
@@ -79,8 +81,9 @@ oo::define ::GameCommandCanvas {
             try {
                 my initMenu
                 [my jget repaintProcessor] process
-            } on error {e} {
-                error [jexception RuntimeException {}]
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                ::error [jexception RuntimeException {}]
             }
         }
     }
@@ -89,12 +92,13 @@ oo::define ::GameCommandCanvas {
     method updateMeasurement {graphics} {
         try {
             set font [$graphics getFont]
-            [my jget logUtil] putF [[[[[[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[my jget canvasStrings] jget FD_WIDTH]] appendint [jint [::MyFontProcessor::defaultCharWidth $font]]] append [[my jget canvasStrings] jget FD_HEIGHT]] appendint [jint [$font getHeight]]] toString] [self] [[my jget canvasStrings] jget UPDATE_MEASUREMENT]
+            [my jget logUtil] putF [[[[[[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[my jget canvasStrings] jget FD_WIDTH]] appendint [::MyFontProcessor::defaultCharWidth $font]] append [[my jget canvasStrings] jget FD_HEIGHT]] appendint [$font getHeight]] toString] [self] [[my jget canvasStrings] jget UPDATE_MEASUREMENT]
             my jset fontHeight [$font getHeight]
             set rectangle [my createRectangle [[my jget menuForm] size]]
             [my jget menuForm] init $rectangle [[::FormTypeFactory::getInstance] jget VERTICAL_CENTER_FORM]
             my update
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget canvasStrings] jget ON_DISPLAY_CHANGE_EVENT] $e
         }
         my jset myFontProcessor [::MyFontProcessor::getInstance]
@@ -139,9 +143,9 @@ oo::define ::GameCommandCanvas {
 
     method createRectangle {size} {
         set height [jint [expr {$size * [my jget fontHeight]}]]
-        set startY [expr {([expr {[expr {[[my jget displayInfo] getLastHeight] * 2}] / 3}]) - $height}]
+        set startY [jint [expr {[jdiv [jint [expr {[[my jget displayInfo] getLastHeight] * 2}]] 3] - $height}]]
         set pointFactory [::PointFactory::getInstance]
-        set rectangle [::Rectangle new [$pointFactory createXY 30 $startY] [expr {[[my jget displayInfo] getLastWidth] - 30}] $startY]
+        set rectangle [::Rectangle new [$pointFactory createXY 30 $startY] [jint [expr {[[my jget displayInfo] getLastWidth] - 30}]] $startY]
         return $rectangle
     }
     
@@ -161,9 +165,12 @@ oo::define ::GameCommandCanvas {
         [::DisplayChangeEventHandler::getInstance] removeListener [self]
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         [my jget repaintProcessor] process
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -215,7 +222,8 @@ oo::define ::GameCommandCanvas {
             } else {
                 [my jget logUtil] putF [[[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode] toString] [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put "Key Event Error" [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT] $e
         }
     }
@@ -231,16 +239,21 @@ oo::define ::GameCommandCanvas {
             } else {
                 [my jget logUtil] putF [[[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode] toString] [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put "Key Event Error" [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT] $e
         }
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget myFontProcessor] process $graphics
         [my jget menuPaintable] paint $graphics
         [my jget repaintBehavior] repaint [self]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -253,6 +266,7 @@ oo::define ::GameCommandCanvas {
         return [my jget menuInputProcessor]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameCommandCanvas} ::GameCommandCanvas
 
 namespace eval ::GameCommandCanvas {
     variable idValue {}

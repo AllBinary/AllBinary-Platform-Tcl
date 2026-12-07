@@ -23,12 +23,14 @@ oo::class create ::AllBinaryMediaManager {
 }
 
 oo::define ::AllBinaryMediaManager {
+    method initDefaults_AllBinaryMediaManager {} {
+    }
     method initFields_AllBinaryMediaManager {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_AllBinaryMediaManager
         next
         my initFields_AllBinaryMediaManager
     }
@@ -42,6 +44,7 @@ oo::define ::AllBinaryMediaManager {
     
     
 }
+jregisterclass {org.allbinary.media.audio.AllBinaryMediaManager} ::AllBinaryMediaManager
 
 namespace eval ::AllBinaryMediaManager {
     variable THISValue {}
@@ -106,7 +109,8 @@ namespace eval ::AllBinaryMediaManager {
                 set inputStream [[::ResourceUtil::getInstance] getResourceAsStream $resource]
                 set bufferedInputStream [::BufferedInputStream new $inputStream]
                 return [::PCClipWavPlayer new $bufferedInputStream]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 set logUtil [::LogUtil::getInstance]
                 set commonString [::CommonStrings::getInstance]
                 $logUtil put [$commonString jget EXCEPTION] [::AllBinaryMediaManager::staticGet_THIS] [::AllBinaryMediaManager::staticGet_CREATE_PLAYER] $e
@@ -117,10 +121,10 @@ namespace eval ::AllBinaryMediaManager {
         }
     }
     proc createPlayerFromInputStream {stream type} {
-        error [::MediaException new "No Impl"]
+        ::error [::MediaException new "No Impl"]
     }
     proc playTone {frequency time volume} {
-        error [::MediaException new "No Impl"]
+        ::error [::MediaException new "No Impl"]
     }
     proc isInitialized {} {
         return true

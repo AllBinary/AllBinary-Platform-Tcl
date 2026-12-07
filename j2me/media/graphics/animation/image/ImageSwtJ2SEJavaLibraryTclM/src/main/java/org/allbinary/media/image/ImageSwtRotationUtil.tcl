@@ -39,7 +39,6 @@ oo::define ::ImageSwtRotationUtil {
     }
     
     
-
     constructor {} {
         next
         my initFields_ImageSwtRotationUtil

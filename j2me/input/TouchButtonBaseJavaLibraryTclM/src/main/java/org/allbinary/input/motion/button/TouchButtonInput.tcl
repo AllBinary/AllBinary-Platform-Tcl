@@ -23,11 +23,13 @@ oo::class create ::TouchButtonInput {
 }
 
 oo::define ::TouchButtonInput {
-    method initFields_TouchButtonInput {} {
+    method initDefaults_TouchButtonInput {} {
         my jset logUtil {}
         my jset gameKeyEventFactory {}
         my jset TOUCH_BUTTON_SOURCE_ID 0
         my jset gameKeyEvent {}
+    }
+    method initFields_TouchButtonInput {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset gameKeyEventFactory [::GameKeyEventFactory::getInstance]
         my jset TOUCH_BUTTON_SOURCE_ID [[my jget gameKeyEventFactory] jget TOUCH_BUTTON_SOURCE_ID]
@@ -35,8 +37,8 @@ oo::define ::TouchButtonInput {
         return
     }
     
-
     constructor {id name} {
+        my initDefaults_TouchButtonInput
         next $id $name
         my initFields_TouchButtonInput
         set inputFactory [::InputFactory::getInstance]
@@ -48,7 +50,8 @@ oo::define ::TouchButtonInput {
         try {
             set gameKey [$inputToGameKeyMapping getInstance [my getId]]
             my jset gameKeyEvent [[my jget gameKeyEventFactory] getInstanceForInput [self] $gameKey]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget UPDATE] $e
         }
@@ -64,6 +67,7 @@ oo::define ::TouchButtonInput {
         return [my jget gameKeyEvent]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonInput} ::TouchButtonInput
 
 namespace eval ::TouchButtonInput {
 }

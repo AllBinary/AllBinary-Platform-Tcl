@@ -23,16 +23,18 @@ oo::class create ::DemoGameStartupRunnable {
 }
 
 oo::define ::DemoGameStartupRunnable {
-    method initFields_DemoGameStartupRunnable {} {
+    method initDefaults_DemoGameStartupRunnable {} {
         my jset logUtil {}
         my jset demoCanvas {}
+    }
+    method initFields_DemoGameStartupRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {demoCanvas} {
+        my initDefaults_DemoGameStartupRunnable
         next
         my initFields_DemoGameStartupRunnable
         my jset demoCanvas $demoCanvas
@@ -46,7 +48,8 @@ oo::define ::DemoGameStartupRunnable {
             [my jget demoCanvas] create
             [my jget demoCanvas] start
             my setRunning false
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             my setRunning false
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
@@ -58,6 +61,7 @@ oo::define ::DemoGameStartupRunnable {
         return [::DemoGameStartupRunnable::staticGet_TYPE]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.DemoGameStartupRunnable} ::DemoGameStartupRunnable
 
 namespace eval ::DemoGameStartupRunnable {
     variable TYPEValue {}

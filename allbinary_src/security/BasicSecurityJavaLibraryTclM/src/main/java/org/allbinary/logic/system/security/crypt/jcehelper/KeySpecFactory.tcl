@@ -22,10 +22,12 @@ oo::class create ::KeySpecFactory {
 }
 
 oo::define ::KeySpecFactory {
-    method initFields_KeySpecFactory {} {
+    method initDefaults_KeySpecFactory {} {
         my jset DES {}
         my jset DESEDE {}
         my jset BLOWFISH {}
+    }
+    method initFields_KeySpecFactory {} {
         my jset DES "DES"
         my jset DESEDE "DESede"
         my jset BLOWFISH "Blowfish"
@@ -33,8 +35,8 @@ oo::define ::KeySpecFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_KeySpecFactory
         next
         my initFields_KeySpecFactory
     }
@@ -48,15 +50,17 @@ oo::define ::KeySpecFactory {
             } elseif {[expr {[$tsUtil compareTo $algorithm [my jget DESEDE]] == 0}]} {
                 return [::DESedeKeySpec new $keyData]
             } else {
-                error [jexception RuntimeException {}]
+                ::error [jexception RuntimeException {}]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
-            error [jexception RuntimeException {}]
+            ::error [jexception RuntimeException {}]
         }
     }
 }
+jregisterclass {org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory} ::KeySpecFactory
 
 namespace eval ::KeySpecFactory {
     variable instanceValue {}

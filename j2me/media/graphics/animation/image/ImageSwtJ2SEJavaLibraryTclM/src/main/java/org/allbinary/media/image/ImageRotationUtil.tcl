@@ -31,7 +31,6 @@ oo::define ::ImageRotationUtil {
     }
     
     
-
     constructor {} {
         next
         my initFields_ImageRotationUtil

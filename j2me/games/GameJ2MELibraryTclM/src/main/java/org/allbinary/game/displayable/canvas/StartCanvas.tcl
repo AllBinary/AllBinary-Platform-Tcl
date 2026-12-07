@@ -23,7 +23,7 @@ oo::class create ::StartCanvas {
 }
 
 oo::define ::StartCanvas {
-    method initFields_StartCanvas {} {
+    method initDefaults_StartCanvas {} {
         my jset basicColorFactory {}
         my jset features {}
         my jset openGLFeatureFactory {}
@@ -58,6 +58,8 @@ oo::define ::StartCanvas {
         my jset gameKeyEventFactory {}
         my jset SET_STATE {}
         my jset baseGameStatistics {}
+    }
+    method initFields_StartCanvas {} {
         my jset basicColorFactory [::BasicColorFactory::getInstance]
         my jset features [::Features::getInstance]
         my jset openGLFeatureFactory [::OpenGLFeatureFactory::getInstance]
@@ -79,7 +81,7 @@ oo::define ::StartCanvas {
         my jset menuInputProcessor [::NoMenuInputProcessor::getInstance]
         my jset menuForm [::ScrollSelectionForm::getNullScrollSelectionForm]
         
-        my jset initialized false
+        
         my jset defaultPaintableInterface [::NullPaintable::getInstance]
         my jset paintableInterface [::NullPaintable::getInstance]
         
@@ -95,8 +97,8 @@ oo::define ::StartCanvas {
         return
     }
     
-
     constructor {abeClientInformation commandListener highScoresFactoryInterface paintable overlayPaintable gameInitializationInterfaceFactoryInterface isContinue} {
+        my initDefaults_StartCanvas
         next $commandListener [[::CurrentDisplayableFactory::getInstance] jget DEFAULT_CHILD_NAME_LIST] true
         my initFields_StartCanvas
         my setWait [[::NullWaitGameRunnable::getInstance] jget WAIT]
@@ -131,7 +133,8 @@ oo::define ::StartCanvas {
                 $scrollSelectionForm init $rectangle $formType
             }
             [my jget overlayPaintable] init
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget canvasStrings] jget ON_DISPLAY_CHANGE_EVENT] $e
         }
     }
@@ -140,7 +143,7 @@ oo::define ::StartCanvas {
     method getCustomCommands {} {
         set gameCommandsFactory [::GameCommandsFactory::getInstance]
         if {[::J2MEUtil::isHTML]} {
-            set commandArray [jarrayfrom [list [$gameCommandsFactory jget START_COMMAND] [[::HighScoreCommands::getInstance] jget DISPLAY] [::GameInputMappingCanvas::staticGet_DISPLAY] [$gameCommandsFactory jget DISPLAY_ABOUT]]]
+            set commandArray [jarrayfrom [list [$gameCommandsFactory jget START_COMMAND] [[::HighScoreCommands::getInstance] jget DISPLAY] [::GameInputMappingCanvas::staticGet_DISPLAY] [$gameCommandsFactory jget DISPLAY_ABOUT]] {ClassOrInterfaceType}]
             return $commandArray
         } else {
             set commandList [::BasicArrayListD new]
@@ -162,7 +165,8 @@ oo::define ::StartCanvas {
                     $commandList add [$gameCommandsFactory jget DISPLAY_LOAD_FORM]
                     $commandList add [::GameInputMappingCanvas::staticGet_DISPLAY]
                 }
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             }
             $commandList add [$gameCommandsFactory jget DISPLAY_ABOUT]
             set commandArray [$commandList toArray]
@@ -251,8 +255,9 @@ oo::define ::StartCanvas {
         }
     }
     
-
-    method addGameKeyEvent {keyCode repeated} {
+    method addGameKeyEvent {args} {
+        if {[llength $args] == 2} {
+            lassign $args keyCode repeated
         try {
             set gameKey [[my jget inputToGameKeyMapping] getInstanceForCanvas [self] $keyCode]
             if {[expr {$gameKey ne [my jget NONE]}]} {
@@ -261,13 +266,18 @@ oo::define ::StartCanvas {
             } else {
                 [my jget logUtil] putF [[[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode] toString] [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put "Key Event Error" [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT] $e
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method removeGameKeyEvent {keyCode repeated} {
+    method removeGameKeyEvent {args} {
+        if {[llength $args] == 2} {
+            lassign $args keyCode repeated
         try {
             set gameKey [[my jget inputToGameKeyMapping] getInstanceForCanvas [self] $keyCode]
             if {[expr {$gameKey ne [my jget NONE]}]} {
@@ -276,9 +286,13 @@ oo::define ::StartCanvas {
             } else {
                 [my jget logUtil] putF [[[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode] toString] [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put "Key Event Error" [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT] $e
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -329,14 +343,18 @@ oo::define ::StartCanvas {
     method setHighScoreSubmitted {isNotUsed} {
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget paintableInterface] paint $graphics
         [my jget paintedSpecialAnimationInterface] paintXY $graphics 0 0
         [my jget highScoresPaintable] paint $graphics
         [my getBasicGameDemoPaintable] paint $graphics
         [my jget overlayPaintable] paint $graphics
         [my jget progressPaintable] paint $graphics
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -390,17 +408,21 @@ oo::define ::StartCanvas {
     
 
     method getNextRandom {} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
-
-    method createGameLayerManager {randomValue} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+    method createGameLayerManager {args} {
+        if {[llength $args] == 1} {
+            lassign $args randomValue
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method createRunnable {randomLevel} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -418,8 +440,8 @@ oo::define ::StartCanvas {
         [my jget overlayPaintable] update
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         [my getMenuInputProcessor] processInputList
         my preDemoProcess
         if {[expr {[my jget state] == 0}]} {
@@ -429,6 +451,9 @@ oo::define ::StartCanvas {
             }
             set demoGameMidlet [my getCustomCommandListener]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -471,7 +496,8 @@ oo::define ::StartCanvas {
                 }
                 my end
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget RUN] $e
         }
         [my jget logUtil] putF [[my jget commonStrings] jget END_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
@@ -481,12 +507,13 @@ oo::define ::StartCanvas {
     method setRunning {running} {
         next $running
         try {
-            if {[expr {([expr {[[my jget features] isDefault [[my jget openGLFeatureFactory] jget OPENGL]] || [::J2MEUtil::isHTML]}]) && [expr {!$running}]}]} {
+            if {[expr {[expr {[[my jget features] isDefault [[my jget openGLFeatureFactory] jget OPENGL]] || [::J2MEUtil::isHTML]}] && [expr {!$running}]}]} {
                 set currentDisplayableFactory [::CurrentDisplayableFactory::getInstance]
                 $currentDisplayableFactory clearRunnable
                 my end
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [my jget SET_RUNNING] $e
         }
     }
@@ -656,6 +683,7 @@ oo::define ::StartCanvas {
         return [next]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.StartCanvas} ::StartCanvas
 
 namespace eval ::StartCanvas {
     variable idValue {}

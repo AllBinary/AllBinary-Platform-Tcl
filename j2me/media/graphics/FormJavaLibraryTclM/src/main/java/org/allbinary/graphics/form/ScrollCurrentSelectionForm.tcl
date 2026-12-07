@@ -23,7 +23,7 @@ oo::class create ::ScrollCurrentSelectionForm {
 }
 
 oo::define ::ScrollCurrentSelectionForm {
-    method initFields_ScrollCurrentSelectionForm {} {
+    method initDefaults_ScrollCurrentSelectionForm {} {
         my jset moveForSmallScreen false
         my jset updateMyFontProcessor {}
         my jset myFontProcessor {}
@@ -32,26 +32,29 @@ oo::define ::ScrollCurrentSelectionForm {
         my jset dx 0
         my jset dy 0
         my jset maxWidth 0
+    }
+    method initFields_ScrollCurrentSelectionForm {} {
         
         my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset myFontProcessor [my jget updateMyFontProcessor]
         my jset processor [::Processor::getInstance]
         my jset preItemIndexDx [::ItemIndexDx::getInstance]
-        my jset dx 0
-        my jset dy 0
+        
+        
         my jset maxWidth 0
         return
     }
     
-
     constructor {title items formPaintableFactory border adjustedExtraBorder moveForSmallScreen backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_ScrollCurrentSelectionForm
         next $title $items $formPaintableFactory $border $adjustedExtraBorder $backgroundBasicColor $foregroundBasicColor
         my initFields_ScrollCurrentSelectionForm
         my jset moveForSmallScreen $moveForSmallScreen
     }
     
-
-    method init {rectangle formType} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args rectangle formType
         next $rectangle $formType
         set formTypeFactory [::FormTypeFactory::getInstance]
         if {[expr {$formType eq [$formTypeFactory jget TEMP_HORIZONTAL_FORM]}]} {
@@ -68,6 +71,9 @@ oo::define ::ScrollCurrentSelectionForm {
             [my jget logUtil] putF [$formTypeFactory jget UNK] [self] [[my jget commonStrings] jget INIT]
         }
         my jset myFontProcessor [my jget updateMyFontProcessor]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -77,7 +83,7 @@ oo::define ::ScrollCurrentSelectionForm {
     
 
     method processTempHorizontalForm {} {
-        my jset dx [expr {[expr {[my jget x] - 30}] + ([expr {[[my jget rectangle] getWidth] >> 1}])}]
+        my jset dx [expr {[expr {[my jget x] - 30}] + [expr {[[my jget rectangle] getWidth] >> 1}]}]
         my jset dy [my jget y]
     }
     
@@ -90,8 +96,8 @@ oo::define ::ScrollCurrentSelectionForm {
             set item [my get $index]
             set totalWidth [jint [expr {$totalWidth + [expr {[$item getMinimumWidth] + [my jget border]}]}]]
         }
-        my jset dx [expr {[expr {[my jget x] + ([expr {[[my jget rectangle] getWidth] >> 1}])}] - ([expr {$totalWidth >> 1}])}]
-        my jset dy [expr {[my jget y] + ([expr {[[my jget rectangle] getHeight] >> 1}])}]
+        my jset dx [expr {[expr {[my jget x] + [expr {[[my jget rectangle] getWidth] >> 1}]}] - [expr {$totalWidth >> 1}]}]
+        my jset dy [expr {[my jget y] + [expr {[[my jget rectangle] getHeight] >> 1}]}]
         if {[my jget moveForSmallScreen]} {
             set maxTitleHeight 175
             if {[expr {[my jget dy] < $maxTitleHeight}]} {
@@ -112,9 +118,9 @@ oo::define ::ScrollCurrentSelectionForm {
             }
             set totalHeight [jint [expr {$totalHeight + [expr {[$item2 getMinimumHeight] + [my jget border]}]}]]
         }
-        my jset dx ([expr {([expr {[[my jget rectangle] getWidth] - [my jget maxWidth]}]) / 2}])
+        my jset dx [jdiv [jint [expr {[[my jget rectangle] getWidth] - [my jget maxWidth]}]] 2]
         if {[expr {[my size] > 0}]} {
-            my jset dy [expr {[my jget y] + ([expr {([expr {[[my jget rectangle] getHeight] - $totalHeight}]) / 2}])}]
+            my jset dy [expr {[my jget y] + [jdiv [jint [expr {[[my jget rectangle] getHeight] - $totalHeight}]] 2]}]
             if {[my jget moveForSmallScreen]} {
                 set maxTitleHeight 175
                 if {[expr {[my jget dy] < $maxTitleHeight}]} {
@@ -143,12 +149,15 @@ oo::define ::ScrollCurrentSelectionForm {
     
 
     method getDiffX {item} {
-        return ([expr {([expr {[my jget maxWidth] - [$item getMinimumWidth]}]) >> 1}])
+        return [expr {[jint [expr {[my jget maxWidth] - [$item getMinimumWidth]}]] >> 1}]
     }
     
-
-    method getDx {} {
+    method getDx {args} {
+        if {[llength $args] == 0} {
         return [my jget dx]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -156,8 +165,9 @@ oo::define ::ScrollCurrentSelectionForm {
         return [my jget dy]
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         try {
             [my jget processor] process
             set delta 0
@@ -182,14 +192,19 @@ oo::define ::ScrollCurrentSelectionForm {
                 } elseif {[expr {[my jget formType] == [$formTypeFactory jget VERTICAL_CENTER_FORM]}]} {
                     set deltaY $delta
                 } else {
-                    error [jexception Exception [$formTypeFactory jget UNK]]
+                    ::error [jexception Exception [$formTypeFactory jget UNK]]
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget canvasStrings] jget PAINT] $e
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.form.ScrollCurrentSelectionForm} ::ScrollCurrentSelectionForm
 
 namespace eval ::ScrollCurrentSelectionForm {
 }

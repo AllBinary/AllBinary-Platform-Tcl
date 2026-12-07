@@ -22,22 +22,25 @@ oo::class create ::BasicCrypt {
 }
 
 oo::define ::BasicCrypt {
-    method initFields_BasicCrypt {} {
+    method initDefaults_BasicCrypt {} {
         my jset byteUtil {}
         my jset key {}
+    }
+    method initFields_BasicCrypt {} {
         my jset byteUtil [::ByteUtil::getInstance]
         
         return
     }
     
-
     constructor {keyAsString} {
+        my initDefaults_BasicCrypt
         next
         my initFields_BasicCrypt
         set key [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY]
         try {
             set key [[::TsUtil::getInstance] getByteArray $keyAsString]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] [self] "AbCrypt(alg,key)" $e
         }
@@ -48,7 +51,8 @@ oo::define ::BasicCrypt {
     method encrypt {array} {
         try {
             return [my mutilate $array]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::putOE "Encrypt Failed" [self] "encrypt" $e
             return [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY]
         }
@@ -58,7 +62,8 @@ oo::define ::BasicCrypt {
     method decrypt {array} {
         try {
             return [my mutilate $array]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::putOE "decrypt Failed" [self] "decrypt" $e
             return [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY]
         }
@@ -74,6 +79,7 @@ oo::define ::BasicCrypt {
         return $array
     }
 }
+jregisterclass {org.allbinary.logic.system.security.crypt.jcehelper.BasicCrypt} ::BasicCrypt
 
 namespace eval ::BasicCrypt {
 }

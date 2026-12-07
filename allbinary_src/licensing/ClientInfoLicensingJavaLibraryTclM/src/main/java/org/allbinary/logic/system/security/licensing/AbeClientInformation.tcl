@@ -24,14 +24,16 @@ oo::class create ::AbeClientInformation {
 }
 
 oo::define ::AbeClientInformation {
-    method initFields_AbeClientInformation {} {
+    method initDefaults_AbeClientInformation {} {
         my jset logUtil {}
+    }
+    method initFields_AbeClientInformation {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
-
     constructor {name version specialName shortName} {
+        my initDefaults_AbeClientInformation
         next $name $version $specialName $shortName
         my initFields_AbeClientInformation
     }
@@ -50,13 +52,15 @@ oo::define ::AbeClientInformation {
             }
             set commonStrings [::CommonStrings::getInstance]
             ::PreLogUtil::put [[[[::StringMaker new] append "Special Name: "] append [my getSpecialName]] toString] [self] [$commonStrings jget CONSTRUCTOR]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set logUtil [::LogUtil::getInstance]
             set commonStrings [::CommonStrings::getInstance]
             $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.AbeClientInformation} ::AbeClientInformation
 
 namespace eval ::AbeClientInformation {
 }

@@ -22,15 +22,17 @@ oo::class create ::LinuxOperatingSystemFactory {
 }
 
 oo::define ::LinuxOperatingSystemFactory {
-    method initFields_LinuxOperatingSystemFactory {} {
+    method initDefaults_LinuxOperatingSystemFactory {} {
         my jset logUtil {}
+    }
+    method initFields_LinuxOperatingSystemFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_LinuxOperatingSystemFactory
         next
         my initFields_LinuxOperatingSystemFactory
     }
@@ -47,11 +49,12 @@ oo::define ::LinuxOperatingSystemFactory {
                 if {[$operatingSystems isUnknownSpecificOSAllowed]} {
                     set operatingSystemInterface [::LinuxOS new]
                 } else {
-                    error [jexception Exception [string cat "Specific Linux OS Not Supported: " $osName]]
+                    ::error [jexception Exception [string cat "Specific Linux OS Not Supported: " $osName]]
                 }
             }
             return $operatingSystemInterface
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
                 set commonStrings [::CommonStrings::getInstance]
                 [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
@@ -60,6 +63,7 @@ oo::define ::LinuxOperatingSystemFactory {
         }
     }
 }
+jregisterclass {org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory} ::LinuxOperatingSystemFactory
 
 namespace eval ::LinuxOperatingSystemFactory {
     variable instanceValue {}

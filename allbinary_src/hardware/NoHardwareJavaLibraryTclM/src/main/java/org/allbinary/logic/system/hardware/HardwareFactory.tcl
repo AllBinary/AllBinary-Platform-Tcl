@@ -22,15 +22,17 @@ oo::class create ::HardwareFactory {
 }
 
 oo::define ::HardwareFactory {
-    method initFields_HardwareFactory {} {
+    method initDefaults_HardwareFactory {} {
         my jset SINGLETON {}
+    }
+    method initFields_HardwareFactory {} {
         my jset SINGLETON [::NoHardware::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_HardwareFactory
         next
         my initFields_HardwareFactory
     }
@@ -39,11 +41,13 @@ oo::define ::HardwareFactory {
     method getInstance {os} {
         try {
             return [my jget SINGLETON]
-        } on error {e} {
-            error $e
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.HardwareFactory} ::HardwareFactory
 
 namespace eval ::HardwareFactory {
     variable instanceValue {}

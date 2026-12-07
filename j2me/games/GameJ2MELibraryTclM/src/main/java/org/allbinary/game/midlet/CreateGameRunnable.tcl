@@ -22,12 +22,14 @@ oo::class create ::CreateGameRunnable {
 }
 
 oo::define ::CreateGameRunnable {
-    method initFields_CreateGameRunnable {} {
+    method initDefaults_CreateGameRunnable {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset demoGameMidlet {}
         my jset hashtable {}
         my jset startGameMidletEvent {}
+    }
+    method initFields_CreateGameRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
@@ -36,8 +38,8 @@ oo::define ::CreateGameRunnable {
         return
     }
     
-
     constructor {demoGameMidlet hashtable} {
+        my initDefaults_CreateGameRunnable
         next
         my initFields_CreateGameRunnable
         my jset demoGameMidlet $demoGameMidlet
@@ -57,11 +59,13 @@ oo::define ::CreateGameRunnable {
             [my jget demoGameMidlet] startGameCanvasRunnableInterface
             [::DemoGameMidletEventHandler::getInstance] fireEvent [my jget startGameMidletEvent]
             [my jget logUtil] putF [[my jget commonStrings] jget END_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget RUN] $e
         }
     }
 }
+jregisterclass {org.allbinary.game.midlet.CreateGameRunnable} ::CreateGameRunnable
 
 namespace eval ::CreateGameRunnable {
 }

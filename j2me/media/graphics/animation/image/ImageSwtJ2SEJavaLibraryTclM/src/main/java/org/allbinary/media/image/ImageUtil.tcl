@@ -22,12 +22,14 @@ oo::class create ::ImageUtil {
 }
 
 oo::define ::ImageUtil {
-    method initFields_ImageUtil {} {
+    method initDefaults_ImageUtil {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset commonSeps {}
         my jset IIOIMAGE_POOL_NAME {}
         my jset CREATE_BUFFERED_IMAGE {}
+    }
+    method initFields_ImageUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset commonSeps [::CommonSeps::getInstance]
@@ -37,13 +39,14 @@ oo::define ::ImageUtil {
     }
     
     
-
     constructor {} {
+        my initDefaults_ImageUtil
         next
         my initFields_ImageUtil
         try {
             [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
         }
     }
@@ -51,20 +54,20 @@ oo::define ::ImageUtil {
 
     method create {width height} {
         set display [[::BareMain::staticGet_shell] getDisplay]
-        return [::Image new $display $width $height]
+        return [::EclipseImage new $display $width $height]
     }
     
 
     method createBufferedImage {bufferedImageArray percent scale} {
         set size [$bufferedImageArray length]
-        set scaledBufferedImageArray [jarray $size {}]
+        set scaledBufferedImageArray [jarray $size {} {ClassOrInterfaceType}]
         set bufferedImage {}
         set imageData {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set bufferedImage [$bufferedImageArray get $index]
             set imageData [$bufferedImage getImageData]
-            set newWidth [jint ([expr {[expr {[$imageData jget width] * $percent}] / 100}])]
-            set newHeight [jint ([expr {[expr {[$imageData jget height] * $percent}] / 100}])]
+            set newWidth [jdiv [jint [expr {[$imageData jget width] * $percent}]] 100]
+            set newHeight [jdiv [jint [expr {[$imageData jget height] * $percent}]] 100]
             $scaledBufferedImageArray set $index [my createBufferedImage5 $bufferedImage $newWidth $newHeight $scale]
         }
         return $scaledBufferedImageArray
@@ -73,14 +76,14 @@ oo::define ::ImageUtil {
 
     method createBufferedImage2 {bufferedImageArray percent scale} {
         set size [$bufferedImageArray length]
-        set scaledBufferedImageArray [jarray $size {}]
+        set scaledBufferedImageArray [jarray $size {} {ClassOrInterfaceType}]
         set bufferedImage {}
         set imageData {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set bufferedImage [$bufferedImageArray get $index]
             set imageData [$bufferedImage getImageData]
-            set newWidth [jint ([expr {[$imageData jget width] * $percent}])]
-            set newHeight [jint ([expr {[$imageData jget height] * $percent}])]
+            set newWidth [jint [jd2i [expr {[expr {double([$imageData jget width])}] * $percent}]]]
+            set newHeight [jint [jd2i [expr {[expr {double([$imageData jget height])}] * $percent}]]]
             $scaledBufferedImageArray set $index [my createBufferedImage5 $bufferedImage $newWidth $newHeight $scale]
         }
         return $scaledBufferedImageArray
@@ -89,7 +92,7 @@ oo::define ::ImageUtil {
 
     method createBufferedImage3 {bufferedImageArray width height scale} {
         set size [$bufferedImageArray length]
-        set scaledBufferedImageArray [jarray $size {}]
+        set scaledBufferedImageArray [jarray $size {} {ClassOrInterfaceType}]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             $scaledBufferedImageArray set $index [my createBufferedImage5 [$bufferedImageArray get $index] $width $height $scale]
         }
@@ -109,8 +112,8 @@ oo::define ::ImageUtil {
 
     method createBufferedImage6 {bufferedImage newWidth newHeight scale allowTranslate} {
         set imageData [$bufferedImage getImageData]
-        set width [$imageData jget width]
-        set height [$imageData jget height]
+        set width [expr {double([$imageData jget width])}]
+        set height [expr {double([$imageData jget height])}]
         set d_newWidth [expr {double($newWidth)}]
         set d_newHeight [expr {double($newHeight)}]
         set widthRatio [expr {$d_newWidth / $width}]
@@ -125,11 +128,11 @@ oo::define ::ImageUtil {
         set dx 0.0
         set dy 0.0
         if {[expr {[expr {!$scale}] && $allowTranslate}]} {
-            set dx [expr {([expr {[expr {double($newWidth)}] - $width}]) / 2.0}]
-            set dy [expr {([expr {[expr {double($newHeight)}] - $height}]) / 2.0}]
+            set dx [expr {[expr {[expr {double($newWidth)}] - $width}] / 2.0}]
+            set dy [expr {[expr {[expr {double($newHeight)}] - $height}] / 2.0}]
             [my jget logUtil] putF [[[[[[::StringMaker new] append "Translate dx: "] appendfloat $dx] append " dy: "] appendfloat $dy] toString] [self] [my jget CREATE_BUFFERED_IMAGE]
         }
-        set newBufferedImage [::Image new [[::BareMain::staticGet_shell] getDisplay] $newWidth $newHeight]
+        set newBufferedImage [::EclipseImage new [[::BareMain::staticGet_shell] getDisplay] $newWidth $newHeight]
         set gc [::GC new $newBufferedImage]
         set affineTransform [::Transform new [$gc getDevice]]
         $affineTransform scale $ratioX $ratioY
@@ -144,7 +147,7 @@ oo::define ::ImageUtil {
     
 
     method drawTransformedImage {image parent dx dy width height} {
-        set imageCanvas [::Canvas new $parent [::SWT::staticGet_NONE]]
+        set imageCanvas [::EclipseCanvas new $parent [::SWT::staticGet_NONE]]
         $imageCanvas addPaintListener [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
             
 
@@ -167,14 +170,15 @@ oo::define ::ImageUtil {
         set imageData [$bufferedImage getImageData]
         $stringBuffer append " org.eclipse.swt.graphics.Image: "
         $stringBuffer append [$commonLabels jget WIDTH_LABEL]
-        $stringBuffer appendint [jint [$imageData jget width]]
+        $stringBuffer appendint [$imageData jget width]
         $stringBuffer append [$commonLabels jget HEIGHT_LABEL]
-        $stringBuffer appendint [jint [$imageData jget height]]
+        $stringBuffer appendint [$imageData jget height]
         $stringBuffer append " Type: "
-        $stringBuffer appendint [jint [$imageData jget type]]
+        $stringBuffer appendint [$imageData jget type]
         return [$stringBuffer toString]
     }
 }
+jregisterclass {org.allbinary.media.image.ImageUtil} ::ImageUtil
 
 namespace eval ::ImageUtil {
     variable instanceValue {}

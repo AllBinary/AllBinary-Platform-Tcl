@@ -23,7 +23,7 @@ oo::class create ::GameMidlet {
 }
 
 oo::define ::GameMidlet {
-    method initFields_GameMidlet {} {
+    method initDefaults_GameMidlet {} {
         my jset enumerationUtil {}
         my jset basicColorFactory {}
         my jset features {}
@@ -52,6 +52,8 @@ oo::define ::GameMidlet {
         my jset isFullScreen false
         my jset resized false
         my jset startedBefore false
+    }
+    method initFields_GameMidlet {} {
         my jset enumerationUtil [::EnumerationUtil::getInstance]
         my jset basicColorFactory [::BasicColorFactory::getInstance]
         my jset features [::Features::getInstance]
@@ -77,14 +79,14 @@ oo::define ::GameMidlet {
         my jset allbinaryGameCanvasRunnableInterface [::NullGameCanvasRunnable::staticGet_NULL_GAME_CANVAS_RUNNABLE]
         my jset thread [::NullThread::staticGet_NULL_THREAD]
         
-        my jset isFullScreen false
-        my jset resized false
+        
+        
         my jset startedBefore false
         return
     }
     
-
     constructor {clientInformationFactory} {
+        my initDefaults_GameMidlet
         next $clientInformationFactory
         my initFields_GameMidlet
         [::SmallIntegerSingletonFactory::getInstance] initWithRange 0x291 6
@@ -97,23 +99,26 @@ oo::define ::GameMidlet {
         my init
     }
     
-
-    method init {} {
+    method init {args} {
+        if {[llength $args] == 0} {
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method setDemo {} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
     method createGame {} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
     method mediaShutdown {} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -186,7 +191,8 @@ oo::define ::GameMidlet {
             }
             next true
             ::PreLogUtil::put [[my jget commonStrings] jget END] [self] $METHOD_NAME
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] $METHOD_NAME $e
         }
         [my jget logUtil] putF [[my jget commonStrings] jget END] [self] $METHOD_NAME
@@ -211,7 +217,8 @@ oo::define ::GameMidlet {
                     [my jget logUtil] putF "GameCanvasRunnableInterface is not current displayable" [self] $START_APP
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "startApp" $e
             my destroyApp false
             my notifyDestroyed
@@ -443,7 +450,8 @@ oo::define ::GameMidlet {
                 }
                 my updateFullScreen
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [$command getLabel]] toString] [self] [[my jget midletStrings] jget COMMAND_ACTION] $e
             if {[expr {$command ne [[::GameCommandsFactory::getInstance] jget EXIT_COMMAND]}]} {
                 my exitProgress false
@@ -484,19 +492,19 @@ oo::define ::GameMidlet {
     
 
     method getHelpPaintable {} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
     method createHighScoresCanvas {} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
     method startGameCanvasRunnableInterface {} {
         set threadFactoryUtil [::ThreadFactoryUtil::getInstance]
         my jset thread [$threadFactoryUtil getInstanceGameCanvasRunnable [my jget allbinaryGameCanvasRunnableInterface]]
-        [my jget logUtil] putF [[[[::StringMaker new] append "Thread Priority: "] appendint [jint [[my jget thread] getPriority]]] toString] [self] "startGameCanvasRunnableInterface"
+        [my jget logUtil] putF [[[[::StringMaker new] append "Thread Priority: "] appendint [[my jget thread] getPriority]] toString] [self] "startGameCanvasRunnableInterface"
         [my jget allbinaryGameCanvasRunnableInterface] setThread [my jget thread]
         $threadFactoryUtil start [my jget thread]
     }
@@ -534,10 +542,13 @@ oo::define ::GameMidlet {
         my jset allbinaryGameCanvasRunnableInterface $gameCanvasRunnableInterface
     }
     
-
-    method createGameLayerManager {} {
+    method createGameLayerManager {args} {
+        if {[llength $args] == 0} {
         set gameInfo [::GameInfo new [[::GameTypeFactory::getInstance] jget SINGLE_PLAYER] [::GameMode::staticGet_SERVER] [[::PlayerTypesFactory::getInstance] jget PLAYER_TYPE_ONE] 1 1]
         return [::AllBinaryGameLayerManager new [[my jget basicColorFactory] jget BLACK] [[my jget basicColorFactory] jget WHITE] $gameInfo]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -546,11 +557,14 @@ oo::define ::GameMidlet {
         return [[::GameOptionsFormFactory::getInstance] init [self] "Game Options" [$layerManager getBackgroundBasicColor] [$layerManager getForegroundBasicColor]]
     }
     
-
-    method save {} {
+    method save {args} {
+        if {[llength $args] == 0} {
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget SAVE]
         set hashtable [my getCurrentStateHashtable]
         [::GamePersistanceSingleton::getInstance] save [my jget abeClientInformation] $hashtable
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -604,6 +618,7 @@ oo::define ::GameMidlet {
         return false
     }
 }
+jregisterclass {org.allbinary.game.midlet.GameMidlet} ::GameMidlet
 
 namespace eval ::GameMidlet {
 }

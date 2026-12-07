@@ -23,14 +23,16 @@ oo::class create ::HighScoreRunnable {
 }
 
 oo::define ::HighScoreRunnable {
-    method initFields_HighScoreRunnable {} {
+    method initDefaults_HighScoreRunnable {} {
         my jset highScoresCanvas {}
+    }
+    method initFields_HighScoreRunnable {} {
         
         return
     }
     
-
     constructor {highScoresCanvas} {
+        my initDefaults_HighScoreRunnable
         next
         my initFields_HighScoreRunnable
         my jset highScoresCanvas $highScoresCanvas
@@ -60,11 +62,13 @@ oo::define ::HighScoreRunnable {
             $stringMaker delete 0 [$stringMaker length]
             $logUtil putF [[[$stringMaker append "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: "] appendlong $currentTimeMillis] toString] [self] [$commonStrings jget RUN]
             $highScoresCanvas executeUpdate
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
     }
 }
+jregisterclass {org.allbinary.game.score.displayable.HighScoreRunnable} ::HighScoreRunnable
 
 namespace eval ::HighScoreRunnable {
 }

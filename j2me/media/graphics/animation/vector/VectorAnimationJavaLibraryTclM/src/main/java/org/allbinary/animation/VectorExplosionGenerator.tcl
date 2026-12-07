@@ -22,11 +22,13 @@ oo::class create ::VectorExplosionGenerator {
 }
 
 oo::define ::VectorExplosionGenerator {
-    method initFields_VectorExplosionGenerator {} {
+    method initDefaults_VectorExplosionGenerator {} {
         my jset RANDOM {}
         my jset ROTATION {}
         my jset vectorAnimationUtil {}
         my jset randomRotationFactory {}
+    }
+    method initFields_VectorExplosionGenerator {} {
         my jset RANDOM [::VectorExplosionType new]
         my jset ROTATION [::VectorExplosionType new]
         my jset vectorAnimationUtil [::VectorAnimationUtil::getInstance]
@@ -35,8 +37,8 @@ oo::define ::VectorExplosionGenerator {
     }
     
     
-
     constructor {} {
+        my initDefaults_VectorExplosionGenerator
         next
         my initFields_VectorExplosionGenerator
     }
@@ -80,8 +82,9 @@ oo::define ::VectorExplosionGenerator {
                 $pointsBasicArrayList removeAt 0
             }
             return $pointsBasicArrayList
-        } on error {e} {
-            error $e
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         }
     }
     
@@ -120,7 +123,7 @@ oo::define ::VectorExplosionGenerator {
 
     method createPointsBasicArrayList {points} {
         if {[expr {[$points length] == 0}]} {
-            error [jexception Exception "Not Points Provided"]
+            ::error [jexception Exception "Not Points Provided"]
         }
         set firstPointBasicArrayList [::BasicArrayListS new [$points length]]
         set pointFactory [::PointFactory::getInstance]
@@ -130,6 +133,7 @@ oo::define ::VectorExplosionGenerator {
         return $firstPointBasicArrayList
     }
 }
+jregisterclass {org.allbinary.animation.VectorExplosionGenerator} ::VectorExplosionGenerator
 
 namespace eval ::VectorExplosionGenerator {
     variable instanceValue {}

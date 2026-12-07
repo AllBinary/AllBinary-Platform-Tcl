@@ -22,18 +22,20 @@ oo::class create ::AbCrypt {
 }
 
 oo::define ::AbCrypt {
-    method initFields_AbCrypt {} {
+    method initDefaults_AbCrypt {} {
         my jset tsUtil {}
         my jset secretComposite {}
         my jset algorithm {}
+    }
+    method initFields_AbCrypt {} {
         my jset tsUtil [::TsUtil::getInstance]
         my jset secretComposite [::BaseSecretComposite::staticGet_NULL_SECRET_COMPOSITE]
         
         return
     }
     
-
     constructor {algorithm} {
+        my initDefaults_AbCrypt
         next
         my initFields_AbCrypt
         my jset algorithm $algorithm
@@ -45,7 +47,8 @@ oo::define ::AbCrypt {
         try {
             try {
                 ::Security::addProvider [::BouncyCastleProvider new]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e
             }
             set key [[my jget tsUtil] getByteArray $keyAsString]
@@ -54,7 +57,8 @@ oo::define ::AbCrypt {
             set secretKey [$keyFactory generateSecret $keySpec]
             set cipher [::Cipher::getInstance [my jget algorithm]]
             my jset secretComposite [::SecretComposite new $secretKey $cipher $key]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::putOE "init Failed" [self] [$commonStrings jget INIT] $e
         }
     }
@@ -63,7 +67,8 @@ oo::define ::AbCrypt {
     method encrypt {array} {
         try {
             return [[my jget secretComposite] encrypt $array]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::putOE "Encrypt Failed" [self] "encrypt" $e
             return [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY]
         }
@@ -73,12 +78,14 @@ oo::define ::AbCrypt {
     method decrypt {array} {
         try {
             return [[my jget secretComposite] decrypt $array]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::putOE "decrypt Failed" [self] "decrypt" $e
             return [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY]
         }
     }
 }
+jregisterclass {org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt} ::AbCrypt
 
 namespace eval ::AbCrypt {
 }

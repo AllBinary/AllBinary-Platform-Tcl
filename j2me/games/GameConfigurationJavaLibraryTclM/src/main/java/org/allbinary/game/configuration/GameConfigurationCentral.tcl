@@ -22,7 +22,7 @@ oo::class create ::GameConfigurationCentral {
 }
 
 oo::define ::GameConfigurationCentral {
-    method initFields_GameConfigurationCentral {} {
+    method initDefaults_GameConfigurationCentral {} {
         my jset logUtil {}
         my jset SCALE {}
         my jset ORIENTATION {}
@@ -40,6 +40,8 @@ oo::define ::GameConfigurationCentral {
         my jset MAX_GAME_OBJECTS {}
         my jset MAX_LAYERS {}
         my jset gameControlFidelity 0
+    }
+    method initFields_GameConfigurationCentral {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -61,8 +63,8 @@ oo::define ::GameConfigurationCentral {
     }
     
     
-
     constructor {} {
+        my initDefaults_GameConfigurationCentral
         next
         my initFields_GameConfigurationCentral
         set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
@@ -100,7 +102,8 @@ oo::define ::GameConfigurationCentral {
             } else {
                 [my jget logUtil] putF "No Game Configuration To Load" [self] [$commonStrings jget LOAD]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget LOAD] $e
         }
     }
@@ -174,6 +177,7 @@ oo::define ::GameConfigurationCentral {
         return [$stringBuffer toString]
     }
 }
+jregisterclass {org.allbinary.game.configuration.GameConfigurationCentral} ::GameConfigurationCentral
 
 namespace eval ::GameConfigurationCentral {
     variable SINGLETONValue {}

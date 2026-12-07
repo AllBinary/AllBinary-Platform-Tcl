@@ -22,15 +22,17 @@ oo::class create ::StreamUtil {
 }
 
 oo::define ::StreamUtil {
-    method initFields_StreamUtil {} {
+    method initDefaults_StreamUtil {} {
         my jset logUtil {}
+    }
+    method initFields_StreamUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_StreamUtil
         next
         my initFields_StreamUtil
     }
@@ -55,8 +57,9 @@ oo::define ::StreamUtil {
         try {
             my get $inputStream $outputStream $byteArray
             return [$outputStream toByteArray]
-        } on error {e} {
-            error $e
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         } finally {
             my close $outputStream
         }
@@ -69,13 +72,15 @@ oo::define ::StreamUtil {
                 $closeable close
             }
             return true
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CLOSE] $e
             return false
         }
     }
 }
+jregisterclass {org.allbinary.logic.io.StreamUtil} ::StreamUtil
 
 namespace eval ::StreamUtil {
     variable instanceValue {}

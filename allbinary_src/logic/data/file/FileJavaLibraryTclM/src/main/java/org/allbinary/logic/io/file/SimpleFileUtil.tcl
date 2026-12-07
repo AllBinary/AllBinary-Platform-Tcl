@@ -22,13 +22,15 @@ oo::class create ::SimpleFileUtil {
 }
 
 oo::define ::SimpleFileUtil {
-    method initFields_SimpleFileUtil {} {
+    method initDefaults_SimpleFileUtil {} {
         my jset logUtil {}
         my jset NULL_WRITER {}
         my jset NULL_READER {}
         my jset commonStrings {}
         my jset nullUtil {}
         my jset streamUtil {}
+    }
+    method initFields_SimpleFileUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset NULL_WRITER [::SimpleFileUtil::nullWriter]
         my jset NULL_READER [::SimpleFileUtil::nullReader]
@@ -39,6 +41,7 @@ oo::define ::SimpleFileUtil {
     }
 
     constructor {} {
+        my initDefaults_SimpleFileUtil
         next
         my initFields_SimpleFileUtil
     }
@@ -63,7 +66,8 @@ oo::define ::SimpleFileUtil {
             set outputStream2 [::ByteArrayOutputStream new $max]
             set byteArray [[my jget streamUtil] getByteArray $inputStream $outputStream2 $byteArray1]
             [my jget streamUtil] close $inputStream
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget streamUtil] close $inputStream
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget ADD] $e
         }
@@ -86,7 +90,7 @@ oo::define ::SimpleFileUtil {
                     set returnLine 0
                 }
             }
-            set s [jfromchars $byteArray $startIndex ([jint [expr {[jint [expr {[jint [expr {$index + $includeReturnLine}]] - $returnLine}]] - $startIndex}]])]
+            set s [jfromchars $byteArray $startIndex [jint [expr {[jint [expr {[jint [expr {$index + $includeReturnLine}]] - $returnLine}]] - $startIndex}]]]
             $stringList add $s
             jpostincr index 1
         }
@@ -103,6 +107,7 @@ oo::define ::SimpleFileUtil {
         return [$stringMaker toString]
     }
 }
+jregisterclass {org.allbinary.logic.io.file.SimpleFileUtil} ::SimpleFileUtil
 
 namespace eval ::SimpleFileUtil {
     variable instanceValue {}

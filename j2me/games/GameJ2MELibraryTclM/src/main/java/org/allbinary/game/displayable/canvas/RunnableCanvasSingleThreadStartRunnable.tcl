@@ -23,16 +23,18 @@ oo::class create ::RunnableCanvasSingleThreadStartRunnable {
 }
 
 oo::define ::RunnableCanvasSingleThreadStartRunnable {
-    method initFields_RunnableCanvasSingleThreadStartRunnable {} {
+    method initDefaults_RunnableCanvasSingleThreadStartRunnable {} {
         my jset logUtil {}
         my jset runnableCanvas {}
+    }
+    method initFields_RunnableCanvasSingleThreadStartRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {demoCanvas} {
+        my initDefaults_RunnableCanvasSingleThreadStartRunnable
         next
         my initFields_RunnableCanvasSingleThreadStartRunnable
         my jset runnableCanvas $demoCanvas
@@ -42,7 +44,8 @@ oo::define ::RunnableCanvasSingleThreadStartRunnable {
     method run {} {
         try {
             [my jget runnableCanvas] run
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
@@ -53,6 +56,7 @@ oo::define ::RunnableCanvasSingleThreadStartRunnable {
         [my jget runnableCanvas] processLoopSleep
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.RunnableCanvasSingleThreadStartRunnable} ::RunnableCanvasSingleThreadStartRunnable
 
 namespace eval ::RunnableCanvasSingleThreadStartRunnable {
 }

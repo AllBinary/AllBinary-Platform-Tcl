@@ -22,18 +22,20 @@ oo::class create ::PlayerQueue {
 }
 
 oo::define ::PlayerQueue {
-    method initFields_PlayerQueue {} {
+    method initDefaults_PlayerQueue {} {
         my jset commonStrings {}
         my jset list {}
         my jset max 0
+    }
+    method initFields_PlayerQueue {} {
         my jset commonStrings [::CommonStrings::getInstance]
         my jset list [::BasicArrayListD new]
         
         return
     }
     
-
     constructor {max} {
+        my initDefaults_PlayerQueue
         next
         my initFields_PlayerQueue
         my jset max $max
@@ -45,7 +47,8 @@ oo::define ::PlayerQueue {
             if {[expr {![[my jget list] contains $sound]}]} {
                 [my jget list] add $sound
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget ADD]
         }
     }
@@ -66,7 +69,8 @@ oo::define ::PlayerQueue {
                 set played true
             }
             return $played
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set resource [[::StringUtil::getInstance] jget EMPTY_STRING]
             if {[expr {$sound ne {}}]} {
                 set resource [$sound getResource]
@@ -86,6 +90,7 @@ oo::define ::PlayerQueue {
         return [[[[::StringMaker new] append [::PlayerQueue::staticGet_TOTAL]] appendint [[my jget list] size]] toString]
     }
 }
+jregisterclass {org.allbinary.media.audio.PlayerQueue} ::PlayerQueue
 
 namespace eval ::PlayerQueue {
     variable TOTALValue {}

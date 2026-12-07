@@ -23,16 +23,18 @@ oo::class create ::ImageCache {
 }
 
 oo::define ::ImageCache {
-    method initFields_ImageCache {} {
+    method initDefaults_ImageCache {} {
         my jset commonStrings {}
         my jset tsUtil {}
+    }
+    method initFields_ImageCache {} {
         my jset commonStrings [::CommonStrings::getInstance]
         my jset tsUtil [::TsUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_ImageCache
         next
         my initFields_ImageCache
     }
@@ -52,11 +54,12 @@ oo::define ::ImageCache {
             }
         }
         [my jget logUtil] putF [[[[::StringMaker new] append "unable to find key: "] append [[::StringUtil::getInstance] toString1 $key]] toString] [self] [[my jget commonStrings] jget RUN]
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
-
-    method get {caller width height} {
+    method get {args} {
+        if {[llength $args] == 3} {
+            lassign $args caller width height
         set foundIndex [my getIndexWH $width $height]
         set image [my getFromAvailable $foundIndex $width $height]
         if {[expr {$image eq [::NullImage::staticGet_NULL_IMAGE]}]} {
@@ -78,6 +81,9 @@ oo::define ::ImageCache {
             }
         }
         return $image
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -87,11 +93,12 @@ oo::define ::ImageCache {
             set resourceUtil [::ResourceUtil::getInstance]
             set resourceInputStream [$resourceUtil getResourceAsStream $key]
             if {[expr {$resourceInputStream eq {}}]} {
-                error [jexception RuntimeException [[[[::StringMaker new] append "Image resource is not available for key: "] append [[::StringUtil::getInstance] toString1 $key]] toString]]
+                ::error [jexception RuntimeException [[[[::StringMaker new] append "Image resource is not available for key: "] append [[::StringUtil::getInstance] toString1 $key]] toString]]
             }
             try {
                 set image [my createImageFromInputStream $key $resourceInputStream]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put "Exception: Trying Again After GC" [self] [[my jget commonStrings] jget GET] $e
                 [my jget logUtil] putF [[[[::StringMaker new] append "InputStream: "] append [[::StringUtil::getInstance] toString1 $resourceInputStream]] toString] [self] [[my jget commonStrings] jget GET]
                 [my jget tsUtil] gc
@@ -126,6 +133,7 @@ oo::define ::ImageCache {
         return false
     }
 }
+jregisterclass {org.allbinary.image.ImageCache} ::ImageCache
 
 namespace eval ::ImageCache {
     variable NULL_IMAGE_CACHEValue {}

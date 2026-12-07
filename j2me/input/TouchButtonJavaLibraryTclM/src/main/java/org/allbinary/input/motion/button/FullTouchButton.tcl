@@ -23,13 +23,15 @@ oo::class create ::FullTouchButton {
 }
 
 oo::define ::FullTouchButton {
+    method initDefaults_FullTouchButton {} {
+    }
     method initFields_FullTouchButton {} {
         return
     }
     
     
-
     constructor {touchButtonInput animationInterface hintAnimationInterface rawRectangle cellPosition xBorder yBorder} {
+        my initDefaults_FullTouchButton
         next $touchButtonInput $animationInterface $hintAnimationInterface $rawRectangle $cellPosition $xBorder $yBorder
         my initFields_FullTouchButton
     }
@@ -38,18 +40,20 @@ oo::define ::FullTouchButton {
     method updateRectangle {} {
         try {
             set pointFactory [::PointFactory::getInstance]
-            set x [expr {[[my jget rawRectangle] getWidth] * [[my jget cellPositionP] getColumn]}]
-            set y [expr {[[my jget rawRectangle] getHeight] * [[my jget cellPositionP] getRow]}]
-            my jset rectangleP [::Rectangle new [$pointFactory createXY $x $y] [expr {[[my jget rawRectangle] getWidth] + ([expr {2 * [my jget xBorder]}])}] [expr {[[my jget rawRectangle] getHeight] + ([expr {2 * [my jget yBorder]}])}]]
+            set x [jint [expr {[[my jget rawRectangle] getWidth] * [[my jget cellPositionP] getColumn]}]]
+            set y [jint [expr {[[my jget rawRectangle] getHeight] * [[my jget cellPositionP] getRow]}]]
+            my jset rectangleP [::Rectangle new [$pointFactory createXY $x $y] [expr {[[my jget rawRectangle] getWidth] + [expr {2 * [my jget xBorder]}]}] [expr {[[my jget rawRectangle] getHeight] + [expr {2 * [my jget yBorder]}]}]]
             set point [[my jget rectangleP] getPoint]
             my jset animationX [expr {[$point getX] + [my jget xBorder]}]
             my jset animationY [expr {[$point getY] + [my jget yBorder]}]
             my jset hintAnimationY [expr {[expr {[my jget animationY] - [[my jget rectangleP] getHeight]}] >> 1}]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "updateRectangle" $e
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.FullTouchButton} ::FullTouchButton
 
 namespace eval ::FullTouchButton {
     proc createButton {touchButtonInput touchButtonResource rawRectangle cellPosition xBorder yBorder} {

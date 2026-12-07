@@ -22,11 +22,13 @@ oo::class create ::BasicEventHandler {
 }
 
 oo::define ::BasicEventHandler {
-    method initFields_BasicEventHandler {} {
+    method initDefaults_BasicEventHandler {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset eventStrings {}
         my jset eventListenerInterfaceList {}
+    }
+    method initFields_BasicEventHandler {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset eventStrings [::EventStrings::getInstance]
@@ -34,8 +36,8 @@ oo::define ::BasicEventHandler {
         return
     }
     
-
     constructor {} {
+        my initDefaults_BasicEventHandler
         next
         my initFields_BasicEventHandler
         my jset eventListenerInterfaceList [::BasicArrayListD new]
@@ -98,7 +100,8 @@ oo::define ::BasicEventHandler {
             try {
                 set eventListenerInterface [[my jget eventListenerInterfaceList] get $index]
                 my process $eventObject $eventListenerInterface
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget eventStrings] jget FIRE_EVENT] $e
             }
             jpostincr index 1
@@ -127,7 +130,8 @@ oo::define ::BasicEventHandler {
                 set eventListenerInterface [[my jget eventListenerInterfaceList] get $index]
                 $stringBuffer append [[my jget eventStrings] jget LISTENER_LABEL]
                 $stringBuffer append [$eventListenerInterface toString]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget TOSTRING] $e
             }
             jpostincr index 1
@@ -135,6 +139,7 @@ oo::define ::BasicEventHandler {
         return [$stringBuffer toString]
     }
 }
+jregisterclass {org.allbinary.logic.util.event.handler.BasicEventHandler} ::BasicEventHandler
 
 namespace eval ::BasicEventHandler {
 }

@@ -23,25 +23,27 @@ oo::class create ::CheatGameInputProcessor {
 }
 
 oo::define ::CheatGameInputProcessor {
-    method initFields_CheatGameInputProcessor {} {
+    method initDefaults_CheatGameInputProcessor {} {
         my jset PROCESS_GAME {}
         my jset gameCanvas {}
         my jset gameKeyFactory {}
+    }
+    method initFields_CheatGameInputProcessor {} {
         my jset PROCESS_GAME "processGame"
         
         my jset gameKeyFactory [::GameKeyFactory::getInstance]
         return
     }
     
-
     constructor {gameCanvas} {
+        my initDefaults_CheatGameInputProcessor
         next [::BasicArrayListD new] [::BasicArrayListD new] [expr {-1}]
         my initFields_CheatGameInputProcessor
         my jset gameCanvas $gameCanvas
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         try {
             set gameLayerManager [[my jget gameCanvas] getLayerManager]
             set list [my getGameKeyEventList]
@@ -77,11 +79,16 @@ oo::define ::CheatGameInputProcessor {
                 }
             }
             $list clear
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget UPDATE] $e
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.CheatGameInputProcessor} ::CheatGameInputProcessor
 
 namespace eval ::CheatGameInputProcessor {
     variable inputProcessorValue {}

@@ -22,7 +22,7 @@ oo::class create ::AbPath {
 }
 
 oo::define ::AbPath {
-    method initFields_AbPath {} {
+    method initDefaults_AbPath {} {
         my jset commonSeps {}
         my jset abPathData {}
         my jset abPathUtil {}
@@ -32,6 +32,8 @@ oo::define ::AbPath {
         my jset nameP {}
         my jset hasSchemaP false
         my jset numberOfSeps 0
+    }
+    method initFields_AbPath {} {
         my jset commonSeps [::CommonSeps::getInstance]
         my jset abPathData [::AbPathData::getInstance]
         my jset abPathUtil [::PathUtil::getInstance]
@@ -45,8 +47,8 @@ oo::define ::AbPath {
     }
     
     
-
     constructor {aPath name} {
+        my initDefaults_AbPath
         next
         my initFields_AbPath
         set stringValidationUtil [::StringValidationUtil::getInstance]
@@ -71,7 +73,7 @@ oo::define ::AbPath {
     
 
     method getSchema {aPath} {
-        set beginIndex [string first [[my jget commonSeps] jget COLON] $aPath]
+        set beginIndex [jstringfind $aPath [[my jget commonSeps] jget COLON] first]
         if {[expr {$beginIndex >= 0}]} {
             my jset hasSchemaP true
             return [jsubstring $aPath 0 $beginIndex]
@@ -92,14 +94,14 @@ oo::define ::AbPath {
         if {[expr {![my hasSchema]}]} {
             set tempPath [[my jget abPathUtil] adjustStart $tempPath]
         } else {
-            set beginIndex [string first [[my jget commonSeps] jget COLON] $tempPath]
+            set beginIndex [jstringfind $tempPath [[my jget commonSeps] jget COLON] first]
             if {[expr {$beginIndex >= 0}]} {
                 jpostincr beginIndex 1
                 while {[expr {[expr {[scan [string index $tempPath $beginIndex] %c] == [[my jget abPathData] jget SEPARATORCHAR]}] || [expr {[scan [string index $tempPath $beginIndex] %c] == [$filePathData jget SEPARATORCHAR]}]}]} {
                     jpostincr beginIndex 1
                     my jpostinc numberOfSeps 1
                     if {[expr {[my jget numberOfSeps] > 2}]} {
-                        error [jexception Exception "Should Not Have More Than Two Seps"]
+                        ::error [jexception Exception "Should Not Have More Than Two Seps"]
                     }
                 }
                 set tempPath [jsubstring $tempPath $beginIndex [string length $tempPath]]
@@ -142,7 +144,7 @@ oo::define ::AbPath {
             $stringBuffer append [my jget nameP]
             return [$stringBuffer toString]
         } else {
-            return [string cat [jstr [::FilePathUtil::adjust [my getPath]]] [my jget nameP]]
+            return [string cat [::FilePathUtil::adjust [my getPath]] [my jget nameP]]
         }
     }
     
@@ -156,6 +158,7 @@ oo::define ::AbPath {
         my jset path $path
     }
 }
+jregisterclass {org.allbinary.logic.io.path.AbPath} ::AbPath
 
 namespace eval ::AbPath {
     variable NETWORK_SEPValue {}
@@ -179,8 +182,9 @@ namespace eval ::AbPath {
         try {
             set EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]
             return [::AbPath new $EMPTY_STRING $EMPTY_STRING]
-        } on error {ex} {
-            error [jexception RuntimeException {}]
+        } on error {ex jcatchOptions} {
+            set ex [jcaughtThrowable $ex $jcatchOptions]
+            ::error [jexception RuntimeException {}]
         }
     }
 }

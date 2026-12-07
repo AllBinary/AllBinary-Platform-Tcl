@@ -22,16 +22,18 @@ oo::class create ::Sound {
 }
 
 oo::define ::Sound {
-    method initFields_Sound {} {
+    method initDefaults_Sound {} {
         my jset resource {}
         my jset player {}
+    }
+    method initFields_Sound {} {
         
         my jset player [::NoPlayer::staticGet_NO_PLAYER]
         return
     }
     
-
     constructor {resource} {
+        my initDefaults_Sound
         next
         my initFields_Sound
         my jset resource $resource
@@ -65,12 +67,14 @@ oo::define ::Sound {
     method run {} {
         try {
             [my jget player] start
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             ::PreLogUtil::put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN]
         }
     }
 }
+jregisterclass {org.allbinary.media.audio.Sound} ::Sound
 
 namespace eval ::Sound {
 }

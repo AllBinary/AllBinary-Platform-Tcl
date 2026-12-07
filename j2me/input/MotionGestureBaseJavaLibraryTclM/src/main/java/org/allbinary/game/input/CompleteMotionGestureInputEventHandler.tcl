@@ -23,15 +23,17 @@ oo::class create ::CompleteMotionGestureInputEventHandler {
 }
 
 oo::define ::CompleteMotionGestureInputEventHandler {
-    method initFields_CompleteMotionGestureInputEventHandler {} {
+    method initDefaults_CompleteMotionGestureInputEventHandler {} {
         my jset list {}
+    }
+    method initFields_CompleteMotionGestureInputEventHandler {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_CompleteMotionGestureInputEventHandler
         next
         my initFields_CompleteMotionGestureInputEventHandler
     }
@@ -61,7 +63,8 @@ oo::define ::CompleteMotionGestureInputEventHandler {
             try {
                 set completeMotionGestureInputEventListener [[[my jget list] jget objectArray] get $index]
                 $completeMotionGestureInputEventListener onCompleteMotionGestureInputEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
@@ -74,6 +77,7 @@ oo::define ::CompleteMotionGestureInputEventHandler {
         $completeMotionGestureInputEventListenerInterface onCompleteMotionGestureInputEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.game.input.CompleteMotionGestureInputEventHandler} ::CompleteMotionGestureInputEventHandler
 
 namespace eval ::CompleteMotionGestureInputEventHandler {
     variable SINGLETONValue {}

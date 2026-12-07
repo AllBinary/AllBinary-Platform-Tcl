@@ -23,14 +23,16 @@ oo::class create ::TextItemUserIdentifierVisitor {
 }
 
 oo::define ::TextItemUserIdentifierVisitor {
-    method initFields_TextItemUserIdentifierVisitor {} {
+    method initDefaults_TextItemUserIdentifierVisitor {} {
         my jset logUtil {}
+    }
+    method initFields_TextItemUserIdentifierVisitor {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_TextItemUserIdentifierVisitor
         next
         my initFields_TextItemUserIdentifierVisitor
     }
@@ -48,7 +50,8 @@ oo::define ::TextItemUserIdentifierVisitor {
             } else {
                 try {
                     [::TextNotificationUtil::getInstance] fireError "Only Letters & Numbers Allowed"
-                } on error {e} {
+                } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                     set commonStrings [::CommonStrings::getInstance]
                     [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget VISIT] $e
                 }
@@ -62,9 +65,10 @@ oo::define ::TextItemUserIdentifierVisitor {
 
     method isLetter {charValue} {
         set value [jint $charValue]
-        return [expr {([expr {[expr {$value > 64}] && [expr {$value < 91}]}]) || ([expr {[expr {$value > 96}] && [expr {$value < 123}]}])}]
+        return [expr {[expr {[expr {$value > 64}] && [expr {$value < 91}]}] || [expr {[expr {$value > 96}] && [expr {$value < 123}]}]}]
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.validation.TextItemUserIdentifierVisitor} ::TextItemUserIdentifierVisitor
 
 namespace eval ::TextItemUserIdentifierVisitor {
 }

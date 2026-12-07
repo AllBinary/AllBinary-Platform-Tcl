@@ -23,18 +23,20 @@ oo::class create ::PCClipWavPlayer {
 }
 
 oo::define ::PCClipWavPlayer {
-    method initFields_PCClipWavPlayer {} {
+    method initDefaults_PCClipWavPlayer {} {
         my jset logUtil {}
         my jset audioInputStream {}
         my jset clip {}
+    }
+    method initFields_PCClipWavPlayer {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
         return
     }
     
-
     constructor {inputStream} {
+        my initDefaults_PCClipWavPlayer
         next
         my initFields_PCClipWavPlayer
         set audioInputStream [::AudioInputStream new [::ByteArrayInputStream new [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY]] [::NullAudioFormat::staticGet_NULL_AUDIO_FORMAT] 0]
@@ -44,9 +46,10 @@ oo::define ::PCClipWavPlayer {
             set clip [my create $audioInputStream]
             if {[expr {$clip eq {}}]} {
                 [my jget logUtil] put "Clip was null" [self] [[my jget commonStrings] jget CONSTRUCTOR] [jexception Exception {}]
-                error [jexception RuntimeException {}]
+                ::error [jexception RuntimeException {}]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
         }
         my jset audioInputStream $audioInputStream
@@ -61,7 +64,8 @@ oo::define ::PCClipWavPlayer {
             method run {} {
                 try {
                     my close2
-                } on error {e} {
+                } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                     ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
                 }
             }
@@ -88,7 +92,8 @@ oo::define ::PCClipWavPlayer {
             method run {} {
                 try {
                     my start2
-                } on error {e} {
+                } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                     ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
                 }
             }
@@ -119,7 +124,8 @@ oo::define ::PCClipWavPlayer {
             method run {} {
                 try {
                     my stop2
-                } on error {e} {
+                } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                     ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
                 }
             }
@@ -132,19 +138,23 @@ oo::define ::PCClipWavPlayer {
         next
     }
     
-
-    method getControl {controlType} {
+    method getControl {args} {
+        if {[llength $args] == 1} {
+            lassign $args controlType
         return [::NullControl new]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method getControls {} {
-        return [jarray 0 {}]
+        return [jarray 0 {} {ClassOrInterfaceType}]
     }
     
 
     method setVolume {leftVolume rightVolume} {
-        my setVolumeF [expr {([expr {double($leftVolume)}]) / 100.0}]
+        my setVolumeF [expr {[expr {double($leftVolume)}] / 100.0}]
     }
     
 
@@ -156,7 +166,7 @@ oo::define ::PCClipWavPlayer {
 
     method setVolumeF {volume} {
         if {[expr {[expr {$volume < 0.0}] || [expr {$volume > 1.0}]}]} {
-            error [jexception IllegalArgumentException [string cat "Volume: " [jstr $volume]]]
+            ::error [jexception IllegalArgumentException [string cat "Volume: " [jstr $volume]]]
         }
         set masterGainFloatControl [[my jget clip] getControl [[::FloatControl::staticGet_Type] jget MASTER_GAIN]]
         $masterGainFloatControl setValue [expr {20.0 * [expr {double([expr {log10($volume)}])}]}]
@@ -164,11 +174,12 @@ oo::define ::PCClipWavPlayer {
     
 
     method getDuration {} {
-        return [expr {[[my jget clip] getMicrosecondLength] / 1000}]
+        return [jdiv [[my jget clip] getMicrosecondLength] 1000]
     }
     
-
-    method update {event} {
+    method update {args} {
+        if {[llength $args] == 1} {
+            lassign $args event
         if {[[$event getType] equals [[::LineEvent::staticGet_Type] jget STOP]]} {
             set size [[my jget listenersList] size]
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
@@ -176,8 +187,12 @@ oo::define ::PCClipWavPlayer {
                 $listener playerUpdate [self] [::PlayerListener::staticGet_END_OF_MEDIA] {}
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.media.audio.PCClipWavPlayer} ::PCClipWavPlayer
 
 namespace eval ::PCClipWavPlayer {
 }

@@ -23,12 +23,14 @@ oo::class create ::GameKeyCompleteMotionGestureInputEvent {
 }
 
 oo::define ::GameKeyCompleteMotionGestureInputEvent {
-    method initFields_GameKeyCompleteMotionGestureInputEvent {} {
+    method initDefaults_GameKeyCompleteMotionGestureInputEvent {} {
         my jset gameKeyEventFactory {}
         my jset SOURCE_ID 0
         my jset gameKey {}
         my jset gameKeyEvent {}
         my jset inputToGameKeyMapping {}
+    }
+    method initFields_GameKeyCompleteMotionGestureInputEvent {} {
         my jset gameKeyEventFactory [::GameKeyEventFactory::getInstance]
         my jset SOURCE_ID [[my jget gameKeyEventFactory] jget MOTION_GESTURE_SOURCE_ID]
         my jset gameKey [::GameKey::staticGet_NULL_GAME_KEY]
@@ -37,8 +39,8 @@ oo::define ::GameKeyCompleteMotionGestureInputEvent {
         return
     }
     
-
     constructor {name motionGestureInput inputToGameKeyMapping} {
+        my initDefaults_GameKeyCompleteMotionGestureInputEvent
         next $name $motionGestureInput
         my initFields_GameKeyCompleteMotionGestureInputEvent
         my jset inputToGameKeyMapping $inputToGameKeyMapping
@@ -56,7 +58,8 @@ oo::define ::GameKeyCompleteMotionGestureInputEvent {
         try {
             my setGameKey [[my jget inputToGameKeyMapping] getInstance [[my getMotionGestureInput] getId]]
             my setGameKeyEvent [[my jget gameKeyEventFactory] getInstanceForInput [self] [my getGameKey]]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget UPDATE] $e
         }
@@ -82,6 +85,7 @@ oo::define ::GameKeyCompleteMotionGestureInputEvent {
         return [my jget gameKey]
     }
 }
+jregisterclass {org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent} ::GameKeyCompleteMotionGestureInputEvent
 
 namespace eval ::GameKeyCompleteMotionGestureInputEvent {
 }

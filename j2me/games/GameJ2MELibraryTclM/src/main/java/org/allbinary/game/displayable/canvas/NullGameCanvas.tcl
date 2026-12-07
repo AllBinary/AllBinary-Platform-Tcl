@@ -23,8 +23,10 @@ oo::class create ::NullGameCanvas {
 }
 
 oo::define ::NullGameCanvas {
-    method initFields_NullGameCanvas {} {
+    method initDefaults_NullGameCanvas {} {
         my jset runningNull false
+    }
+    method initFields_NullGameCanvas {} {
         my jset runningNull true
         return
     }
@@ -32,8 +34,8 @@ oo::define ::NullGameCanvas {
     
     
     
-
     constructor {gameLayerManager} {
+        my initDefaults_NullGameCanvas
         next [::NullCommandListener::staticGet_NULL_COMMAND_LISTENER] $gameLayerManager [::NoHighScoresFactory::getInstance] [::BasicBuildGameInitializerFactory::staticGet_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY] false
         my initFields_NullGameCanvas
         next 1200
@@ -54,14 +56,20 @@ oo::define ::NullGameCanvas {
         return [my jget runningNull]
     }
     
-
-    method pause {} {
+    method pause {args} {
+        if {[llength $args] == 0} {
         my setPaused true
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method unPause {} {
+    method unPause {args} {
+        if {[llength $args] == 0} {
         my setPaused false
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -78,14 +86,18 @@ oo::define ::NullGameCanvas {
     method draw {graphics} {
     }
     
-
-    method run {} {
+    method run {args} {
+        if {[llength $args] == 0} {
         try {
             [my jget logUtil] putF [[my jget commonStrings] jget START_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
             [my jget logUtil] putF [[my jget commonStrings] jget END_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget RUN] $e
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -93,6 +105,7 @@ oo::define ::NullGameCanvas {
         return [::NullGameCanvas::staticGet_TYPE]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.NullGameCanvas} ::NullGameCanvas
 
 namespace eval ::NullGameCanvas {
     variable instanceValue {}
@@ -149,9 +162,10 @@ namespace eval ::NullGameCanvas {
     proc createNull {} {
         try {
             return [::NullGameCanvas new [::AllBinaryGameLayerManager::getNullInstance]]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [::LogUtil::getInstance] put [[::CommonStrings::getInstance] jget EXCEPTION] "NullGameCanvas" [[::CommonStrings::getInstance] jget GET_INSTANCE] $e
-            error [jexception RuntimeException {}]
+            ::error [jexception RuntimeException {}]
         }
     }
     proc getInstance {} {

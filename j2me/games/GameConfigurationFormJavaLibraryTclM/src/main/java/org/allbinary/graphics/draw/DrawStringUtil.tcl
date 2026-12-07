@@ -22,15 +22,18 @@ oo::class create ::DrawStringUtil {
 }
 
 oo::define ::DrawStringUtil {
-    method initFields_DrawStringUtil {} {
+    method initDefaults_DrawStringUtil {} {
         my jset EMPTY_STRING {}
         my jset anchor 0
+    }
+    method initFields_DrawStringUtil {} {
         my jset EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
 
     constructor {} {
+        my initDefaults_DrawStringUtil
         next
         my initFields_DrawStringUtil
     }
@@ -38,10 +41,11 @@ oo::define ::DrawStringUtil {
     
 
     method drawCenterString {graphics string offset length x y} {
-        set width ([expr {[[$graphics getFont] substringWidth $string $offset $length] >> 1}])
+        set width [expr {[[$graphics getFont] substringWidth $string $offset $length] >> 1}]
         try {
             $graphics drawSubstring $string $offset $length [jint [expr {$x - $width}]] $y [my jget anchor]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::put [[[[[[[[::StringMaker new] append "Exception: stringLength: "] appendint [string length $string]] append " offset: "] appendint $offset] append " currentLength: "] appendint $length] toString] [self] "drawCenterString"
         }
     }
@@ -55,7 +59,7 @@ oo::define ::DrawStringUtil {
                 set width [[$graphics getFont] stringWidth $string]
                 set minTotalLines 1
                 if {[expr {$width > $maxWidth}]} {
-                    set minTotalLines [jint [expr {([jdiv $width $maxWidth]) + 1}]]
+                    set minTotalLines [jint [expr {[jdiv $width $maxWidth] + 1}]]
                 }
                 set linePortion [jdiv [string length $string] $minTotalLines]
                 set offset 0
@@ -73,7 +77,7 @@ oo::define ::DrawStringUtil {
                             set currentLength $linePortion
                         }
                     }
-                    my drawCenterString $graphics $string $offset $currentLength $x [jint [expr {$y + ([jint [expr {([jint [expr {$index + [jpostincr extraLines 1]}]]) * $charHeight}]])}]]
+                    my drawCenterString $graphics $string $offset $currentLength $x [jint [expr {$y + [jint [expr {[jint [expr {$index + [jpostincr extraLines 1]}]] * $charHeight}]]}]]
                     set offset [jint [expr {$offset + $currentLength}]]
                     set currentLength $linePortion
                 }
@@ -82,6 +86,7 @@ oo::define ::DrawStringUtil {
         }
     }
 }
+jregisterclass {org.allbinary.graphics.draw.DrawStringUtil} ::DrawStringUtil
 
 namespace eval ::DrawStringUtil {
     variable instanceValue {}

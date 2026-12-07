@@ -22,18 +22,20 @@ oo::class create ::SaveHighScoreRunnable {
 }
 
 oo::define ::SaveHighScoreRunnable {
-    method initFields_SaveHighScoreRunnable {} {
+    method initDefaults_SaveHighScoreRunnable {} {
         my jset progressCanvas {}
         my jset isLast false
         my jset textBox {}
+    }
+    method initFields_SaveHighScoreRunnable {} {
         my jset progressCanvas [::ProgressCanvasFactory::getInstance]
         
         
         return
     }
     
-
     constructor {isLast textBox} {
+        my initDefaults_SaveHighScoreRunnable
         next
         my initFields_SaveHighScoreRunnable
         my jset isLast $isLast
@@ -49,13 +51,15 @@ oo::define ::SaveHighScoreRunnable {
             } else {
                 [my jget textBox] saveHighScore
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             $logUtil put [$commonStrings jget EXCEPTION] [self] "run" $e
             [my jget progressCanvas] end
         }
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.SaveHighScoreRunnable} ::SaveHighScoreRunnable
 
 namespace eval ::SaveHighScoreRunnable {
 }

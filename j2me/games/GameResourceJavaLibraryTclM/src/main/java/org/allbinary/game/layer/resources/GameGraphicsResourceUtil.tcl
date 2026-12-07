@@ -22,11 +22,13 @@ oo::class create ::GameGraphicsResourceUtil {
 }
 
 oo::define ::GameGraphicsResourceUtil {
-    method initFields_GameGraphicsResourceUtil {} {
+    method initDefaults_GameGraphicsResourceUtil {} {
         my jset logUtil {}
         my jset SPRITE {}
         my jset QUARTER {}
         my jset name {}
+    }
+    method initFields_GameGraphicsResourceUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset SPRITE "_sprite"
         my jset QUARTER "_quarter"
@@ -35,13 +37,14 @@ oo::define ::GameGraphicsResourceUtil {
     }
     
     
-
     constructor {} {
+        my initDefaults_GameGraphicsResourceUtil
         next
         my initFields_GameGraphicsResourceUtil
         try {
             my jset name [my getString]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
@@ -79,12 +82,12 @@ oo::define ::GameGraphicsResourceUtil {
                 $stringBuffer append [my jget QUARTER]
                 $stringBuffer append [my jget SPRITE]
             } else {
-                error [jexception Exception "None/Unknown Sub Image Resource Type Specified"]
+                ::error [jexception Exception "None/Unknown Sub Image Resource Type Specified"]
             }
         } elseif {[[::OpenGLFeatureUtil::getInstance] isAnyThreed]} {
             $stringBuffer append [[::CanvasStrings::getInstance] jget OBJ_MODEL]
         } else {
-            error [jexception Exception "None/Unknown Main Image Resource Type Specified"]
+            ::error [jexception Exception "None/Unknown Main Image Resource Type Specified"]
         }
         return [$stringBuffer toString]
     }
@@ -94,6 +97,7 @@ oo::define ::GameGraphicsResourceUtil {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.game.layer.resources.GameGraphicsResourceUtil} ::GameGraphicsResourceUtil
 
 namespace eval ::GameGraphicsResourceUtil {
     variable instanceValue {}

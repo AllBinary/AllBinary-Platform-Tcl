@@ -23,7 +23,7 @@ oo::class create ::DirectionalAnalogLocationInputProcessor {
 }
 
 oo::define ::DirectionalAnalogLocationInputProcessor {
-    method initFields_DirectionalAnalogLocationInputProcessor {} {
+    method initDefaults_DirectionalAnalogLocationInputProcessor {} {
         my jset logUtil {}
         my jset inputProcessorArray {}
         my jset gameKeyFactory {}
@@ -33,6 +33,8 @@ oo::define ::DirectionalAnalogLocationInputProcessor {
         my jset downGameKeyEvent {}
         my jset leftTriggerGameKeyEvent {}
         my jset rightTriggerGameKeyEvent {}
+    }
+    method initFields_DirectionalAnalogLocationInputProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
         
         my jset gameKeyFactory [::GameKeyFactory::getInstance]
@@ -45,8 +47,8 @@ oo::define ::DirectionalAnalogLocationInputProcessor {
         return
     }
     
-
     constructor {inputProcessorArray} {
+        my initDefaults_DirectionalAnalogLocationInputProcessor
         next
         my initFields_DirectionalAnalogLocationInputProcessor
         my jset inputProcessorArray $inputProcessorArray
@@ -57,14 +59,16 @@ oo::define ::DirectionalAnalogLocationInputProcessor {
             my jset downGameKeyEvent [[::GameKeyEventFactory::getInstance] getInstanceForInput [self] [[my jget gameKeyFactory] jget DOWN]]
             my jset leftTriggerGameKeyEvent [[::GameKeyEventFactory::getInstance] getInstanceForInput [self] [[my jget gameKeyFactory] jget KEY_NUM0]]
             my jset rightTriggerGameKeyEvent [[::GameKeyEventFactory::getInstance] getInstanceForInput [self] [[my jget gameKeyFactory] jget KEY_NUM5]]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
     }
     
-
-    method process {allbinaryLayerManager analogLocationInput} {
+    method process {args} {
+        if {[llength $args] == 2} {
+            lassign $args allbinaryLayerManager analogLocationInput
         try {
             set customGPoint {}
             set customGPoint [$analogLocationInput getCustomGPoint]
@@ -88,10 +92,14 @@ oo::define ::DirectionalAnalogLocationInputProcessor {
             if {[expr {$rightTrigger > 0}]} {
                 [[my jget inputProcessorArray] get [[my jget rightTriggerGameKeyEvent] getKey]] processAnalog $allbinaryLayerManager [my jget rightTriggerGameKeyEvent] $rightTrigger
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put "Unable to process analog input" [self] [$commonStrings jget PROCESS] $e
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -99,6 +107,7 @@ oo::define ::DirectionalAnalogLocationInputProcessor {
         return 0
     }
 }
+jregisterclass {org.allbinary.input.DirectionalAnalogLocationInputProcessor} ::DirectionalAnalogLocationInputProcessor
 
 namespace eval ::DirectionalAnalogLocationInputProcessor {
 }

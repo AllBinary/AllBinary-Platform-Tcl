@@ -22,16 +22,18 @@ oo::class create ::GameFeatureItemCommandListener {
 }
 
 oo::define ::GameFeatureItemCommandListener {
-    method initFields_GameFeatureItemCommandListener {} {
+    method initDefaults_GameFeatureItemCommandListener {} {
         my jset logUtil {}
         my jset gameOptionsForm {}
+    }
+    method initFields_GameFeatureItemCommandListener {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {gameOptionsForm} {
+        my initDefaults_GameFeatureItemCommandListener
         next
         my initFields_GameFeatureItemCommandListener
         my jset gameOptionsForm $gameOptionsForm
@@ -45,12 +47,14 @@ oo::define ::GameFeatureItemCommandListener {
             if {[jinstanceof $item ::GameConfigurationGauge]} {
                 [::GameConfigurationUtil::getInstance] change [my jget gameOptionsForm] $item
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [[::MidletStrings::getInstance] jget COMMAND_ACTION] $e
         }
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.GameFeatureItemCommandListener} ::GameFeatureItemCommandListener
 
 namespace eval ::GameFeatureItemCommandListener {
 }

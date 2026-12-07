@@ -22,7 +22,7 @@ oo::class create ::HighScoreNamePersistanceSingleton {
 }
 
 oo::define ::HighScoreNamePersistanceSingleton {
-    method initFields_HighScoreNamePersistanceSingleton {} {
+    method initDefaults_HighScoreNamePersistanceSingleton {} {
         my jset logUtil {}
         my jset tsUtil {}
         my jset commonStrings {}
@@ -30,6 +30,8 @@ oo::define ::HighScoreNamePersistanceSingleton {
         my jset RECORD_ID {}
         my jset name {}
         my jset nameBasicArrayList {}
+    }
+    method initFields_HighScoreNamePersistanceSingleton {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset tsUtil [::TsUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
@@ -41,6 +43,7 @@ oo::define ::HighScoreNamePersistanceSingleton {
     }
 
     constructor {} {
+        my initDefaults_HighScoreNamePersistanceSingleton
         next
         my initFields_HighScoreNamePersistanceSingleton
     }
@@ -73,8 +76,9 @@ oo::define ::HighScoreNamePersistanceSingleton {
             [my jget logUtil] putF [[[[::StringMaker new] append "Deleting: "] appendint $deleteId] toString] [self] [[my jget commonStrings] jget delete]
             set recordStore [::RecordStore::openRecordStore [my getRecordId $abeClientInformation] true]
             $recordStore deleteRecord $deleteId
-        } on error {e} {
-            error $e
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         } finally {
             if {[expr {$recordStore ne {}}]} {
                 ::PreLogUtil::put "Closing RecordStore" [self] [[my jget commonStrings] jget delete]
@@ -112,7 +116,8 @@ oo::define ::HighScoreNamePersistanceSingleton {
                     [my jget nameBasicArrayList] add [$smallIntegerSingletonFactory getAt $id]
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             my save $abeClientInformation $gameInfo [my jget name]
             [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [[::ExceptionUtil::getInstance] getStackTrace $e]] toString] [self] [[my jget commonStrings] jget LOAD]
         } finally {
@@ -121,7 +126,8 @@ oo::define ::HighScoreNamePersistanceSingleton {
                     ::PreLogUtil::put "Closing RecordStore" [self] [[my jget commonStrings] jget LOAD]
                     $recordStore closeRecordStore
                 }
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget LOAD] $e
             }
         }
@@ -140,7 +146,8 @@ oo::define ::HighScoreNamePersistanceSingleton {
             set savedGameBytes [$byteArrayOutputStream toByteArray]
             $recordStore addRecord $savedGameBytes 0 [$savedGameBytes length]
             my jset name $name
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget SAVE] $e
         } finally {
             try {
@@ -148,12 +155,14 @@ oo::define ::HighScoreNamePersistanceSingleton {
                     ::PreLogUtil::put "Closing RecordStore" [self] [[my jget commonStrings] jget SAVE]
                     $recordStore closeRecordStore
                 }
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget SAVE] $e
             }
         }
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoreNamePersistanceSingleton} ::HighScoreNamePersistanceSingleton
 
 namespace eval ::HighScoreNamePersistanceSingleton {
     variable SINGLETONValue {}

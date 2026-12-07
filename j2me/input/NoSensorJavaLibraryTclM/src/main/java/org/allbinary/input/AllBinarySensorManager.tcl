@@ -22,12 +22,14 @@ oo::class create ::AllBinarySensorManager {
 }
 
 oo::define ::AllBinarySensorManager {
-    method initFields_AllBinarySensorManager {} {
+    method initDefaults_AllBinarySensorManager {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset ORIENTATION_SENSOR_INPUT {}
         my jset ORIENTATION_TYPE {}
         my jset list {}
+    }
+    method initFields_AllBinarySensorManager {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset ORIENTATION_SENSOR_INPUT "Orientation Sensor Input"
@@ -37,14 +39,15 @@ oo::define ::AllBinarySensorManager {
     }
     
     
-
     constructor {} {
+        my initDefaults_AllBinarySensorManager
         next
         my initFields_AllBinarySensorManager
         try {
             ::GyroSensorFactory::init
             ::AccelerometerSensorFactory::init
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
         }
     }
@@ -62,6 +65,7 @@ oo::define ::AllBinarySensorManager {
     method shutdown {} {
     }
 }
+jregisterclass {org.allbinary.input.AllBinarySensorManager} ::AllBinarySensorManager
 
 namespace eval ::AllBinarySensorManager {
     variable instanceValue {}

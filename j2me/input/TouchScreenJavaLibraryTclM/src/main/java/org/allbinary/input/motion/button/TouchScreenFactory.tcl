@@ -22,28 +22,31 @@ oo::class create ::TouchScreenFactory {
 }
 
 oo::define ::TouchScreenFactory {
-    method initFields_TouchScreenFactory {} {
+    method initDefaults_TouchScreenFactory {} {
         my jset logUtil {}
         my jset touch false
         my jset multiTouch false
         my jset multiTouchDistinct false
         my jset touchScreenType {}
+    }
+    method initFields_TouchScreenFactory {} {
         my jset logUtil [::LogUtil::getInstance]
-        my jset touch false
-        my jset multiTouch false
-        my jset multiTouchDistinct false
+        
+        
+        
         my jset touchScreenType [[::TouchScreenTypesFactory::getInstance] jget NOTOUCH]
         return
     }
     
-
     constructor {} {
+        my initDefaults_TouchScreenFactory
         next
         my initFields_TouchScreenFactory
         try {
             my setTouch true
             my setMultiTouch false
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [::TouchScreenFactory::staticGet_SINGLETON] [$commonStrings jget GET_INSTANCE] $e
         }
@@ -104,6 +107,7 @@ oo::define ::TouchScreenFactory {
         return [$stringBuffer toString]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchScreenFactory} ::TouchScreenFactory
 
 namespace eval ::TouchScreenFactory {
     variable SINGLETONValue {}

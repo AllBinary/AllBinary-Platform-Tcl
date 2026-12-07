@@ -23,15 +23,18 @@ oo::class create ::GameKeyFromMotionGestureEventListener {
 }
 
 oo::define ::GameKeyFromMotionGestureEventListener {
-    method initFields_GameKeyFromMotionGestureEventListener {} {
+    method initDefaults_GameKeyFromMotionGestureEventListener {} {
         my jset logUtil {}
         my jset previousGameKeyEvent {}
+    }
+    method initFields_GameKeyFromMotionGestureEventListener {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset previousGameKeyEvent [::GameKeyEvent::staticGet_NONE]
         return
     }
 
     constructor {} {
+        my initDefaults_GameKeyFromMotionGestureEventListener
         next
         my initFields_GameKeyFromMotionGestureEventListener
     }
@@ -55,12 +58,14 @@ oo::define ::GameKeyFromMotionGestureEventListener {
                     [::DownGameKeyEventHandler::getInstance] fireEvent $gameKeyEvent
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "onCompleteMotionGestureInputEvent" $e
         }
     }
 }
+jregisterclass {org.allbinary.game.input.motion.action.GameKeyFromMotionGestureEventListener} ::GameKeyFromMotionGestureEventListener
 
 namespace eval ::GameKeyFromMotionGestureEventListener {
 }

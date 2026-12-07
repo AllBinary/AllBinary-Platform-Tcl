@@ -23,7 +23,7 @@ oo::class create ::AllBinaryMidlet {
 }
 
 oo::define ::AllBinaryMidlet {
-    method initFields_AllBinaryMidlet {} {
+    method initDefaults_AllBinaryMidlet {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset SET_DISPLAY {}
@@ -32,6 +32,8 @@ oo::define ::AllBinaryMidlet {
         my jset SETTING_NO_TITLE {}
         my jset hashtable {}
         my jset midletDestroyed false
+    }
+    method initFields_AllBinaryMidlet {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset SET_DISPLAY "setDisplay"
@@ -39,13 +41,13 @@ oo::define ::AllBinaryMidlet {
         my jset _DISPLAY_ " Display: "
         my jset SETTING_NO_TITLE "Setting: No Title, Display: "
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
-        my jset midletDestroyed false
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_AllBinaryMidlet
         next
         my initFields_AllBinaryMidlet
         [my jget logUtil] putF [[my jget commonStrings] jget CONSTRUCTOR] [self] "AllBinaryMidlet::AllBinaryMidlet"
@@ -103,7 +105,8 @@ oo::define ::AllBinaryMidlet {
             [my jget logUtil] putF [[my jget commonStrings] jget START] [self] $METHOD_NAME
             ::PreLogUtil::put [::Memory::getInfo] [self] $METHOD_NAME
             my setDestroyed true
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] $METHOD_NAME $e
         }
     }
@@ -130,6 +133,7 @@ oo::define ::AllBinaryMidlet {
     method commandAction {command displayable} {
     }
 }
+jregisterclass {org.allbinary.midlet.AllBinaryMidlet} ::AllBinaryMidlet
 
 namespace eval ::AllBinaryMidlet {
     variable NULL_ALLBINARY_MIDLETValue {}

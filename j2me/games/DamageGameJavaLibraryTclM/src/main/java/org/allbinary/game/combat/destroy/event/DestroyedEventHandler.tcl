@@ -23,24 +23,30 @@ oo::class create ::DestroyedEventHandler {
 }
 
 oo::define ::DestroyedEventHandler {
-    method initFields_DestroyedEventHandler {} {
+    method initDefaults_DestroyedEventHandler {} {
         my jset list {}
+    }
+    method initFields_DestroyedEventHandler {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_DestroyedEventHandler
         next
         my initFields_DestroyedEventHandler
     }
     
-
-    method addListener {collidableDestroyableDamageableLayer} {
+    method addListener {args} {
+        if {[llength $args] == 1} {
+            lassign $args collidableDestroyableDamageableLayer
         if {[expr {![[my jget list] contains $collidableDestroyableDamageableLayer]}]} {
             [my jget list] add $collidableDestroyableDamageableLayer
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -49,10 +55,14 @@ oo::define ::DestroyedEventHandler {
         next
     }
     
-
-    method removeListener {eventListenerInterface} {
+    method removeListener {args} {
+        if {[llength $args] == 1} {
+            lassign $args eventListenerInterface
         [my jget list] remove $eventListenerInterface
         next $eventListenerInterface
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -61,19 +71,25 @@ oo::define ::DestroyedEventHandler {
             try {
                 set collidableDestroyableDamageableLayer [[[my jget list] jget objectArray] get $index]
                 $collidableDestroyableDamageableLayer onDestroyed $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
         next $eventObject
     }
     
-
-    method process {eventObject eventListenerInterface} {
+    method process {args} {
+        if {[llength $args] == 2} {
+            lassign $args eventObject eventListenerInterface
         set destroyedEventListenerInterface $eventListenerInterface
         $destroyedEventListenerInterface onDestroyed $eventObject
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.combat.destroy.event.DestroyedEventHandler} ::DestroyedEventHandler
 
 namespace eval ::DestroyedEventHandler {
     variable instanceValue {}

@@ -23,11 +23,13 @@ oo::class create ::NumberTextFieldItemValidator {
 }
 
 oo::define ::NumberTextFieldItemValidator {
-    method initFields_NumberTextFieldItemValidator {} {
+    method initDefaults_NumberTextFieldItemValidator {} {
         my jset textFieldItem {}
         my jset min 0
         my jset max 0
         my jset maxChars 0
+    }
+    method initFields_NumberTextFieldItemValidator {} {
         
         
         
@@ -35,8 +37,8 @@ oo::define ::NumberTextFieldItemValidator {
         return
     }
     
-
     constructor {textFieldItem maxChars min max} {
+        my initDefaults_NumberTextFieldItemValidator
         next
         my initFields_NumberTextFieldItemValidator
         my jset textFieldItem $textFieldItem
@@ -63,7 +65,8 @@ oo::define ::NumberTextFieldItemValidator {
         if {[expr {[expr {$textLength > 0}] && [expr {$textLength < [my jget maxChars]}]}]} {
             try {
                 string trim [[my jget textFieldItem] getString]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 set result [[::BooleanFactory::getInstance] jget FALSE]
             }
         } else {
@@ -95,7 +98,8 @@ oo::define ::NumberTextFieldItemValidator {
                     $stringMaker delete 0 [$stringMaker length]
                     $list add [[[$stringMaker append $name] append " is to large"] toString]
                 }
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 $stringMaker delete 0 [$stringMaker length]
                 $list add [[[$stringMaker append $name] append " is not a number"] toString]
             }
@@ -111,6 +115,7 @@ oo::define ::NumberTextFieldItemValidator {
         return $list
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.validation.NumberTextFieldItemValidator} ::NumberTextFieldItemValidator
 
 namespace eval ::NumberTextFieldItemValidator {
 }

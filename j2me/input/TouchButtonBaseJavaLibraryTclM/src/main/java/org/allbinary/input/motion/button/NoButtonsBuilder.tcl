@@ -23,13 +23,16 @@ oo::class create ::NoButtonsBuilder {
 }
 
 oo::define ::NoButtonsBuilder {
-    method initFields_NoButtonsBuilder {} {
+    method initDefaults_NoButtonsBuilder {} {
         my jset logUtil {}
+    }
+    method initFields_NoButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_NoButtonsBuilder
         next
         my initFields_NoButtonsBuilder
     }
@@ -40,12 +43,14 @@ oo::define ::NoButtonsBuilder {
             [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
             set list [[::BasicArrayListUtil::getInstance] getImmutableInstance]
             return $list
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_LIST] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.NoButtonsBuilder} ::NoButtonsBuilder
 
 namespace eval ::NoButtonsBuilder {
 }

@@ -23,12 +23,14 @@ oo::class create ::PooledThread {
 }
 
 oo::define ::PooledThread {
-    method initFields_PooledThread {} {
+    method initDefaults_PooledThread {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset threadObjectUtil {}
         my jset threadPool {}
         my jset INTERRUPT_EXCEPTION {}
+    }
+    method initFields_PooledThread {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset threadObjectUtil [::ThreadObjectUtil::getInstance]
@@ -37,8 +39,8 @@ oo::define ::PooledThread {
         return
     }
     
-
     constructor {threadPool} {
+        my initDefaults_PooledThread
         next [$threadPool createName]
         my initFields_PooledThread
         [my jget logUtil] putF [[my jget commonStrings] jget CONSTRUCTOR] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -54,7 +56,8 @@ oo::define ::PooledThread {
                 set task2 [[my jget threadPool] getTask]
                 [my jget threadPool] jset runningTask true
                 [my jget threadPool] startTask $task2
-            } on error {ex} {
+            } on error {ex jcatchOptions} {
+            set ex [jcaughtThrowable $ex $jcatchOptions]
                 set logUtil [::LogUtil::getInstance]
                 $logUtil putF [my jget INTERRUPT_EXCEPTION] [self] [[my jget commonStrings] jget RUN]
                 break
@@ -66,7 +69,8 @@ oo::define ::PooledThread {
                 $task2 run
                 [my jget threadPool] completedTask $task2
                 [my jget threadPool] jset runningTask false
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 set logUtil [::LogUtil::getInstance]
                 $logUtil put [[[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [[::StringUtil::getInstance] toString1 $task2]] toString] [self] [[my jget commonStrings] jget RUN] $e
             }
@@ -74,6 +78,7 @@ oo::define ::PooledThread {
         [my jget threadPool] threadStopped
     }
 }
+jregisterclass {org.allbinary.thread.PooledThread} ::PooledThread
 
 namespace eval ::PooledThread {
 }

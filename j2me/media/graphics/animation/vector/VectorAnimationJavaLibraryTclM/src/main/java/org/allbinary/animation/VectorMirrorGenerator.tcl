@@ -22,23 +22,26 @@ oo::class create ::VectorMirrorGenerator {
 }
 
 oo::define ::VectorMirrorGenerator {
-    method initFields_VectorMirrorGenerator {} {
+    method initDefaults_VectorMirrorGenerator {} {
         my jset logUtil {}
         my jset vectorAnimationUtil {}
+    }
+    method initFields_VectorMirrorGenerator {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset vectorAnimationUtil [::VectorAnimationUtil::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_VectorMirrorGenerator
         next
         my initFields_VectorMirrorGenerator
     }
     
-
-    method getInstance {points width} {
+    method getInstance {args} {
+        if {[llength $args] == 2 && [joverload $args {array_ArrayType INT}]} {
+            lassign $args points width
         try {
             set pointFactory [::PointFactory::getInstance]
             set pointBasicArrayList {}
@@ -60,21 +63,27 @@ oo::define ::VectorMirrorGenerator {
             }
             set newPoints [[my jget vectorAnimationUtil] toAnimationArrayFromListOfPointList $pointsBasicArrayList]
             return $newPoints
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
             return [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY_ARRAY]
         }
-    }
-    
-
-    method getInstance {pointBasicArrayList width} {
+            return
+        }
+        if {[llength $args] == 2 && [joverload $args {BasicArrayList INT}]} {
+            lassign $args pointBasicArrayList width
         set graphicsPipe [::BasicGraphicsPipeline new $pointBasicArrayList]
         $graphicsPipe createMatrix
         $graphicsPipe mirror $width
         return [$graphicsPipe getMatrix]
+            return
+        }
+        return [next {*}$args]
     }
+    
 }
+jregisterclass {org.allbinary.animation.VectorMirrorGenerator} ::VectorMirrorGenerator
 
 namespace eval ::VectorMirrorGenerator {
     variable instanceValue {}

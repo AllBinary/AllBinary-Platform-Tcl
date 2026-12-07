@@ -22,18 +22,21 @@ oo::class create ::DatabaseEncoder {
 }
 
 oo::define ::DatabaseEncoder {
+    method initDefaults_DatabaseEncoder {} {
+    }
     method initFields_DatabaseEncoder {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_DatabaseEncoder
         next
         my initFields_DatabaseEncoder
     }
     
     
 }
+jregisterclass {org.allbinary.logic.system.security.crypt.DatabaseEncoder} ::DatabaseEncoder
 
 namespace eval ::DatabaseEncoder {
     proc encode {value} {
@@ -47,7 +50,8 @@ namespace eval ::DatabaseEncoder {
                 }
             }
             return [$stringBuffer toString]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] "DatabaseEncoder" "decode" $e
             return [[::StringUtil::getInstance] jget EMPTY_STRING]
@@ -58,14 +62,15 @@ namespace eval ::DatabaseEncoder {
             set tokenizer [::Tokenizer new [[::CommonSeps::getInstance] jget SPACE]]
             set vector [$tokenizer getTokensFromString $value [::BasicArrayListD new]]
             set size [$vector size]
-            set decode [jarray $size 0]
+            set decode [jarray $size 0 {BYTE}]
             set byteOfData {}
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
                 set byteOfData [[$vector jget objectArray] get $index]
                 $decode set $index [::Byte::parseByte $byteOfData]
             }
             return $decode
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             ::PreLogUtil::putSE [$commonStrings jget EXCEPTION] "DatabaseEncoder" "decode" $e
             return [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY]

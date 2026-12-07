@@ -22,13 +22,16 @@ oo::class create ::CompleteMotionGestureInputToGameMotionGestureInput {
 }
 
 oo::define ::CompleteMotionGestureInputToGameMotionGestureInput {
-    method initFields_CompleteMotionGestureInputToGameMotionGestureInput {} {
+    method initDefaults_CompleteMotionGestureInputToGameMotionGestureInput {} {
         my jset logUtil {}
+    }
+    method initFields_CompleteMotionGestureInputToGameMotionGestureInput {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_CompleteMotionGestureInputToGameMotionGestureInput
         next
         my initFields_CompleteMotionGestureInputToGameMotionGestureInput
     }
@@ -68,11 +71,13 @@ oo::define ::CompleteMotionGestureInputToGameMotionGestureInput {
             set list [::BasicArrayListD new]
             $list add [$touchMotionGestureFactory jget RELEASED]
             $motionGestureConfiguration addMotionGestureAction $list [::ReleaseTouchInputToGameKeyEventAction::getInstance]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput} ::CompleteMotionGestureInputToGameMotionGestureInput
 
 namespace eval ::CompleteMotionGestureInputToGameMotionGestureInput {
     variable instanceValue {}

@@ -23,23 +23,28 @@ oo::class create ::GameCanvasPauseRunnable {
 }
 
 oo::define ::GameCanvasPauseRunnable {
-    method initFields_GameCanvasPauseRunnable {} {
+    method initDefaults_GameCanvasPauseRunnable {} {
         my jset logUtil {}
         my jset allBinaryGameCanvas {}
+    }
+    method initFields_GameCanvasPauseRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {allBinaryGameCanvas} {
+        my initDefaults_GameCanvasPauseRunnable
         next
         my initFields_GameCanvasPauseRunnable
         my jset allBinaryGameCanvas $allBinaryGameCanvas
     }
     
-
-    method run {} {
+    method run {args} {
+        if {[llength $args] == 0} {
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -50,12 +55,14 @@ oo::define ::GameCanvasPauseRunnable {
             if {$isOpenGL} {
                 [my jget allBinaryGameCanvas] processSleep
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameCanvasPauseRunnable} ::GameCanvasPauseRunnable
 
 namespace eval ::GameCanvasPauseRunnable {
 }

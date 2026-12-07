@@ -23,11 +23,13 @@ oo::class create ::PopupMenuInputProcessor {
 }
 
 oo::define ::PopupMenuInputProcessor {
-    method initFields_PopupMenuInputProcessor {} {
+    method initDefaults_PopupMenuInputProcessor {} {
         my jset rectangleCollisionUtil {}
         my jset CLICK_DELAY 0
         my jset clickTimeHelper {}
         my jset rectangle {}
+    }
+    method initFields_PopupMenuInputProcessor {} {
         my jset rectangleCollisionUtil [::RectangleCollisionUtil::getInstance]
         my jset CLICK_DELAY 120
         my jset clickTimeHelper [::TimeDelayHelper new [my jget CLICK_DELAY]]
@@ -35,16 +37,20 @@ oo::define ::PopupMenuInputProcessor {
         return
     }
     
-
     constructor {gameKeyEventList playerInputId gameCanvas rectangle} {
+        my initDefaults_PopupMenuInputProcessor
         next $gameKeyEventList $playerInputId $gameCanvas
         my initFields_PopupMenuInputProcessor
         my jset rectangle $rectangle
     }
     
-
-    method init {rectangle} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args rectangle
         my jset rectangle $rectangle
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -80,7 +86,8 @@ oo::define ::PopupMenuInputProcessor {
             } else {
                 return [expr {-1}]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::GameInputStrings::getInstance] jget PROCESS_INPUT] $e
             return [expr {-1}]
         }
@@ -108,7 +115,7 @@ oo::define ::PopupMenuInputProcessor {
         if {[expr {$motionGestureInput eq [$touchMotionGestureFactory jget RELEASED]}]} {
             set point [$motionGestureEvent getCurrentPoint]
             set rectPoint [[my jget rectangle] getPoint]
-            if {[[my jget rectangleCollisionUtil] isInside [$rectPoint getX] [$rectPoint getY] [expr {[[my jget rectangle] getMaxX] + 20}] [[my jget rectangle] getMaxY] [$point getX] [$point getY]]} {
+            if {[[my jget rectangleCollisionUtil] isInside [$rectPoint getX] [$rectPoint getY] [jint [expr {[[my jget rectangle] getMaxX] + 20}]] [[my jget rectangle] getMaxY] [$point getX] [$point getY]]} {
                 if {[[my jget clickTimeHelper] isTimeTNT]} {
                     set gameCanvas [my getCanvas]
                     $gameCanvas toggleMenu
@@ -117,6 +124,7 @@ oo::define ::PopupMenuInputProcessor {
         }
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.PopupMenuInputProcessor} ::PopupMenuInputProcessor
 
 namespace eval ::PopupMenuInputProcessor {
 }

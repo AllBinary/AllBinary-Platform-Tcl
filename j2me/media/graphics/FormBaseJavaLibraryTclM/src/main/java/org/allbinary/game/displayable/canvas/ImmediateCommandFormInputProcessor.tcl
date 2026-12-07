@@ -23,16 +23,18 @@ oo::class create ::ImmediateCommandFormInputProcessor {
 }
 
 oo::define ::ImmediateCommandFormInputProcessor {
-    method initFields_ImmediateCommandFormInputProcessor {} {
+    method initDefaults_ImmediateCommandFormInputProcessor {} {
         my jset timeHelper {}
         my jset gameCommandCanvas {}
+    }
+    method initFields_ImmediateCommandFormInputProcessor {} {
         my jset timeHelper [::TimeDelayHelper new 25]
         
         return
     }
     
-
     constructor {gameKeyEventList playerInputId gameCommandCanvas form} {
+        my initDefaults_ImmediateCommandFormInputProcessor
         next $gameKeyEventList $playerInputId $gameCommandCanvas $form
         my initFields_ImmediateCommandFormInputProcessor
         my jset gameCommandCanvas $gameCommandCanvas
@@ -46,7 +48,8 @@ oo::define ::ImmediateCommandFormInputProcessor {
                 my processInputList
                 [[my jget gameCommandCanvas] jget repaintBehavior] onChangeRepaint [my getCanvas]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget ON_PRESS_GAME_KEY] $e
         }
     }
@@ -59,7 +62,8 @@ oo::define ::ImmediateCommandFormInputProcessor {
                 my processInputList
                 [[my jget gameCommandCanvas] jget repaintBehavior] onChangeRepaint [my getCanvas]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget ON_DOWN_GAME_KEY] $e
         }
     }
@@ -72,7 +76,8 @@ oo::define ::ImmediateCommandFormInputProcessor {
                 my processInputList
                 [[my jget gameCommandCanvas] jget repaintBehavior] onChangeRepaint [my getCanvas]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget ON_UP_GAME_KEY] $e
         }
     }
@@ -85,11 +90,13 @@ oo::define ::ImmediateCommandFormInputProcessor {
                 my processInputList
                 [[my jget gameCommandCanvas] jget repaintBehavior] onChangeRepaint [my getCanvas]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "onMotionGestureEvent" $e
         }
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.ImmediateCommandFormInputProcessor} ::ImmediateCommandFormInputProcessor
 
 namespace eval ::ImmediateCommandFormInputProcessor {
 }

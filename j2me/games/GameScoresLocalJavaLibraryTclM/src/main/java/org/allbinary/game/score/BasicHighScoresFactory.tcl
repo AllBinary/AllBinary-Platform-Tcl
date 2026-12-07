@@ -11,7 +11,7 @@ oo::class create ::BasicHighScoresFactory {
 }
 
 oo::define ::BasicHighScoresFactory {
-    method initFields_BasicHighScoresFactory {} {
+    method initDefaults_BasicHighScoresFactory {} {
         my jset logUtil {}
         my jset abeClientInformation {}
         my jset highScoresArray {}
@@ -19,9 +19,11 @@ oo::define ::BasicHighScoresFactory {
         my jset SCORES {}
         my jset PERSONAL_HIGH_SCORES {}
         my jset FETCH {}
+    }
+    method initFields_BasicHighScoresFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         
-        my jset highScoresArray [jarray 1 {}]
+        my jset highScoresArray [jarray 1 {} {ClassOrInterfaceType}]
         my jset TOP "Top"
         my jset SCORES "Scores"
         my jset PERSONAL_HIGH_SCORES "Personal Top Scores"
@@ -29,8 +31,8 @@ oo::define ::BasicHighScoresFactory {
         return
     }
     
-
     constructor {abeClientInformation softwareInformation} {
+        my initDefaults_BasicHighScoresFactory
         next
         my initFields_BasicHighScoresFactory
         my jset abeClientInformation $abeClientInformation
@@ -47,7 +49,8 @@ oo::define ::BasicHighScoresFactory {
         try {
             [my jget highScoresArray] set 0 [::RecordStoreHighScores::getInstance [my jget abeClientInformation] $gameInfo [my jget TOP] [my jget PERSONAL_HIGH_SCORES] [my jget SCORES] [::ScoreComparator new true]]
             $highScoresResultsListener setHighScoresArray [my jget highScoresArray]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [my jget FETCH] $e
         }
     }
@@ -58,6 +61,7 @@ oo::define ::BasicHighScoresFactory {
     }
     
 }
+jregisterclass {org.allbinary.game.score.BasicHighScoresFactory} ::BasicHighScoresFactory
 
 namespace eval ::BasicHighScoresFactory {
     proc loaded {index2} {

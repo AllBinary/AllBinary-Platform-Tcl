@@ -23,11 +23,13 @@ oo::class create ::GameFrameRunnable {
 }
 
 oo::define ::GameFrameRunnable {
-    method initFields_GameFrameRunnable {} {
+    method initDefaults_GameFrameRunnable {} {
         my jset logUtil {}
         my jset gameTickDisplayInfoSingleton {}
         my jset allBinaryGameCanvas {}
         my jset gameTickTimeDelayHelper {}
+    }
+    method initFields_GameFrameRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset gameTickDisplayInfoSingleton [::GameTickDisplayInfoSingleton::getInstance]
         
@@ -35,15 +37,15 @@ oo::define ::GameFrameRunnable {
         return
     }
     
-
     constructor {allBinaryGameCanvas} {
+        my initDefaults_GameFrameRunnable
         next
         my initFields_GameFrameRunnable
         my jset allBinaryGameCanvas $allBinaryGameCanvas
     }
     
-
-    method run {} {
+    method run {args} {
+        if {[llength $args] == 0} {
         try {
             set allBinaryGameCanvas [my jget allBinaryGameCanvas]
             [$allBinaryGameCanvas getLoopTimeHelperP] setStartTime [[my jget gameTickTimeDelayHelper] setStartTime]
@@ -52,12 +54,17 @@ oo::define ::GameFrameRunnable {
             if {[expr {[expr {![$allBinaryGameCanvas isRunning]}] || [$allBinaryGameCanvas isPaused]}]} {
                 $allBinaryGameCanvas notifyDonePainting
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameFrameRunnable} ::GameFrameRunnable
 
 namespace eval ::GameFrameRunnable {
 }

@@ -23,15 +23,17 @@ oo::class create ::PressGameKeyEventHandler {
 }
 
 oo::define ::PressGameKeyEventHandler {
-    method initFields_PressGameKeyEventHandler {} {
+    method initDefaults_PressGameKeyEventHandler {} {
         my jset list {}
+    }
+    method initFields_PressGameKeyEventHandler {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_PressGameKeyEventHandler
         next
         my initFields_PressGameKeyEventHandler
     }
@@ -61,7 +63,8 @@ oo::define ::PressGameKeyEventHandler {
             try {
                 set playerGameInput [[[my jget list] jget objectArray] get $index]
                 $playerGameInput onPressGameKeyEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
@@ -70,10 +73,11 @@ oo::define ::PressGameKeyEventHandler {
     
 
     method process {eventObject eventListenerInterface} {
-        set pressGameKeyEventListenerInterface ($eventListenerInterface)
+        set pressGameKeyEventListenerInterface $eventListenerInterface
         $pressGameKeyEventListenerInterface onPressGameKeyEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.game.input.event.PressGameKeyEventHandler} ::PressGameKeyEventHandler
 
 namespace eval ::PressGameKeyEventHandler {
     variable instanceValue {}

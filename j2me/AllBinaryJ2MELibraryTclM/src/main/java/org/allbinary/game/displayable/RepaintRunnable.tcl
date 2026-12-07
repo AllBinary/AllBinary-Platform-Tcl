@@ -23,14 +23,16 @@ oo::class create ::RepaintRunnable {
 }
 
 oo::define ::RepaintRunnable {
-    method initFields_RepaintRunnable {} {
+    method initDefaults_RepaintRunnable {} {
         my jset canvas {}
+    }
+    method initFields_RepaintRunnable {} {
         
         return
     }
     
-
     constructor {canvas} {
+        my initDefaults_RepaintRunnable
         next
         my initFields_RepaintRunnable
         my jset canvas $canvas
@@ -41,13 +43,15 @@ oo::define ::RepaintRunnable {
         try {
             [my jget canvas] repaint
             [::DisplayInfoSingleton::getInstance] process
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             set logUtil [::LogUtil::getInstance]
             $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
     }
 }
+jregisterclass {org.allbinary.game.displayable.RepaintRunnable} ::RepaintRunnable
 
 namespace eval ::RepaintRunnable {
 }

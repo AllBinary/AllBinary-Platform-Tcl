@@ -22,16 +22,18 @@ oo::class create ::ScoreComparator {
 }
 
 oo::define ::ScoreComparator {
-    method initFields_ScoreComparator {} {
+    method initDefaults_ScoreComparator {} {
         my jset logUtil {}
         my jset isHighestBest false
+    }
+    method initFields_ScoreComparator {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {isHighestBest} {
+        my initDefaults_ScoreComparator
         next
         my initFields_ScoreComparator
         my jset isHighestBest $isHighestBest
@@ -55,7 +57,8 @@ oo::define ::ScoreComparator {
             $inputStreamTwo readUTF
             set scoreOne [$inputStreamOne readLong]
             set scoreTwo [$inputStreamTwo readLong]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "compare" $e
         }
@@ -88,6 +91,7 @@ oo::define ::ScoreComparator {
         }
     }
 }
+jregisterclass {org.allbinary.game.score.ScoreComparator} ::ScoreComparator
 
 namespace eval ::ScoreComparator {
 }

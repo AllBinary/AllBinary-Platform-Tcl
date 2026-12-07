@@ -24,7 +24,7 @@ oo::class create ::CommandFormInputProcessor {
 }
 
 oo::define ::CommandFormInputProcessor {
-    method initFields_CommandFormInputProcessor {} {
+    method initDefaults_CommandFormInputProcessor {} {
         my jset MOTION_GESTURE_SOURCE_ID 0
         my jset CLICK_DELAY 0
         my jset clickTimeHelper {}
@@ -35,6 +35,8 @@ oo::define ::CommandFormInputProcessor {
         my jset hasPressed false
         my jset PROCESS_COMMAND {}
         my jset NAME_LABEL {}
+    }
+    method initFields_CommandFormInputProcessor {} {
         my jset MOTION_GESTURE_SOURCE_ID [[::GameKeyEventFactory::getInstance] jget MOTION_GESTURE_SOURCE_ID]
         my jset CLICK_DELAY 150
         my jset clickTimeHelper [::TimeDelayHelper new [my jget CLICK_DELAY]]
@@ -48,8 +50,8 @@ oo::define ::CommandFormInputProcessor {
         return
     }
     
-
     constructor {gameKeyEventList playerInputId gameCanvas form} {
+        my initDefaults_CommandFormInputProcessor
         next $gameKeyEventList $playerInputId $gameCanvas
         my initFields_CommandFormInputProcessor
         my jset form $form
@@ -110,7 +112,8 @@ oo::define ::CommandFormInputProcessor {
             } else {
                 return [expr {-1}]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget PROCESS_INPUT] $e
             return [expr {-1}]
         }
@@ -167,6 +170,7 @@ oo::define ::CommandFormInputProcessor {
         return [[[[[::StringMaker new] append [next]] append [my jget NAME_LABEL]] append [[my jget form] toString]] toString]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.CommandFormInputProcessor} ::CommandFormInputProcessor
 
 namespace eval ::CommandFormInputProcessor {
 }

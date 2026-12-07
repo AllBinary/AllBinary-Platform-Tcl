@@ -39,7 +39,6 @@ oo::define ::ImageScaleUtil {
     }
     
     
-
     constructor {} {
         next
         my initFields_ImageScaleUtil

@@ -23,18 +23,20 @@ oo::class create ::GameInputProcessorComposite {
 }
 
 oo::define ::GameInputProcessorComposite {
-    method initFields_GameInputProcessorComposite {} {
+    method initDefaults_GameInputProcessorComposite {} {
         my jset name {}
         my jset gameInputProcessorInterface {}
         my jset NAME_LABEL {}
+    }
+    method initFields_GameInputProcessorComposite {} {
         
         
         my jset NAME_LABEL " GameInputProcessorInterface: "
         return
     }
     
-
     constructor {name gameInputProcessorInterface} {
+        my initDefaults_GameInputProcessorComposite
         next [::BasicArrayListD new] [::BasicArrayListD new] [expr {-1}]
         my initFields_GameInputProcessorComposite
         my jset name $name
@@ -46,7 +48,8 @@ oo::define ::GameInputProcessorComposite {
         try {
             set list [my getGameKeyEventList]
             [my jget gameInputProcessorInterface] onInput $list
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget UPDATE] $e
         }
     }
@@ -56,6 +59,7 @@ oo::define ::GameInputProcessorComposite {
         return [[[[[::StringMaker new] append [next]] append [my jget NAME_LABEL]] append [my jget name]] toString]
     }
 }
+jregisterclass {org.allbinary.game.input.GameInputProcessorComposite} ::GameInputProcessorComposite
 
 namespace eval ::GameInputProcessorComposite {
 }

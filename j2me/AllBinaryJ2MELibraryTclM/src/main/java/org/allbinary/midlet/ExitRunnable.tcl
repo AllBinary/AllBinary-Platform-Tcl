@@ -22,12 +22,14 @@ oo::class create ::ExitRunnable {
 }
 
 oo::define ::ExitRunnable {
-    method initFields_ExitRunnable {} {
+    method initDefaults_ExitRunnable {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset midlet {}
         my jset processor {}
         my jset isProgress false
+    }
+    method initFields_ExitRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
@@ -36,8 +38,8 @@ oo::define ::ExitRunnable {
         return
     }
     
-
     constructor {midlet processor isProgress} {
+        my initDefaults_ExitRunnable
         next
         my initFields_ExitRunnable
         my jset midlet $midlet
@@ -54,16 +56,19 @@ oo::define ::ExitRunnable {
             [my jget midlet] notifyDestroyed
             [my jget logUtil] putF [[my jget commonStrings] jget END_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
             [my jget processor] process
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget RUN] $e
             try {
                 [my jget processor] process
-            } on error {e2} {
+            } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget RUN] $e
             }
         }
     }
 }
+jregisterclass {org.allbinary.midlet.ExitRunnable} ::ExitRunnable
 
 namespace eval ::ExitRunnable {
 }

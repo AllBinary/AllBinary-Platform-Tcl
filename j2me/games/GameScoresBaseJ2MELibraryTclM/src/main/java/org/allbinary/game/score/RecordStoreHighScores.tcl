@@ -23,7 +23,7 @@ oo::class create ::RecordStoreHighScores {
 }
 
 oo::define ::RecordStoreHighScores {
-    method initFields_RecordStoreHighScores {} {
+    method initDefaults_RecordStoreHighScores {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset platformRecordIdUtil {}
@@ -33,6 +33,8 @@ oo::define ::RecordStoreHighScores {
         my jset gameInfo {}
         my jset abeClientInformation {}
         my jset recordComparatorInterface {}
+    }
+    method initFields_RecordStoreHighScores {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset platformRecordIdUtil [::PlatformRecordIdUtil::getInstance]
@@ -45,8 +47,8 @@ oo::define ::RecordStoreHighScores {
         return
     }
     
-
     constructor {abeClientInformation gameInfo name heading columnTwoHeading recordComparatorInterface} {
+        my initDefaults_RecordStoreHighScores
         next $name $heading $columnTwoHeading
         my initFields_RecordStoreHighScores
         my jset abeClientInformation $abeClientInformation
@@ -56,9 +58,13 @@ oo::define ::RecordStoreHighScores {
     }
     
     
-
-    method getRecordId {abeClientInformation} {
+    method getRecordId {args} {
+        if {[llength $args] == 1} {
+            lassign $args abeClientInformation
         return [[my jget platformRecordIdUtil] getRecordId $abeClientInformation [[[[[::StringMaker new] append [[::CommonSeps::getInstance] jget UNDERSCORE]] append [my getName]] append [my jget RECORD_ID]] toString]]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -74,7 +80,8 @@ oo::define ::RecordStoreHighScores {
             set highScoreBytes [$newHighScore getAsBytes]
             set recordId [$recordStore addRecord $highScoreBytes 0 [$highScoreBytes length]]
             my load
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget ADD] $e
         } finally {
             try {
@@ -82,7 +89,8 @@ oo::define ::RecordStoreHighScores {
                     ::PreLogUtil::put "Closing RecordStore" [self] [[my jget commonStrings] jget ADD]
                     $recordStore closeRecordStore
                 }
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget ADD] $e
             }
         }
@@ -94,7 +102,7 @@ oo::define ::RecordStoreHighScores {
         try {
             set recordStore [::RecordStore::openRecordStore [my getRecordId [my jget abeClientInformation]] true]
             set recordEnum [$recordStore enumerateRecords [::NullRecordFilter::staticGet_NULL_RECORD_FILTER] [::NullRecordComparator::staticGet_NULL_RECORD_COMPARATOR] true]
-            set scoreComparator ([my jget recordComparatorInterface])
+            set scoreComparator [my jget recordComparatorInterface]
             set bestHighScore [::HighScore new [expr {-1}] "none" [::GameInfo::staticGet_NONE] [$scoreComparator getBestScore]]
             set recordAsBytes {}
             set byteArrayInputStream {}
@@ -117,7 +125,8 @@ oo::define ::RecordStoreHighScores {
                 [my jget logUtil] putF [[[[::StringMaker new] append "Removing Lowest HighScore: "] appendlong [$bestHighScore getScore]] toString] [self] [[my jget commonStrings] jget LOAD]
                 $recordStore deleteRecord [$bestHighScore getId]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "removeLowestHighScore" $e
         } finally {
             try {
@@ -125,7 +134,8 @@ oo::define ::RecordStoreHighScores {
                     ::PreLogUtil::put "Closing RecordStore" [self] "removeLowestHighScore"
                     $recordStore closeRecordStore
                 }
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "removeLowestHighScore" $e
             }
         }
@@ -162,13 +172,15 @@ oo::define ::RecordStoreHighScores {
                             }
                         }
                         $list addAt $lastIndex $newHighScore
-                    } on error {e} {
+                    } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                         [my jget logUtil] put "EOF" [self] [[my jget commonStrings] jget LOAD] $e
-                        error $e
+                        ::error $e
                     }
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put "No High Scores" [self] [[my jget commonStrings] jget LOAD] $e
         } finally {
             try {
@@ -176,7 +188,8 @@ oo::define ::RecordStoreHighScores {
                     ::PreLogUtil::put "Closing RecordStore" [self] [[my jget commonStrings] jget LOAD]
                     $recordStore closeRecordStore
                 }
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget LOAD] $e
             }
         }
@@ -211,9 +224,10 @@ oo::define ::RecordStoreHighScores {
             }
             [my jget logUtil] putF "Not a High Score" [self] "isBestScore"
             return false
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget ADD] $e
-            error $e
+            ::error $e
         }
     }
     
@@ -231,6 +245,7 @@ oo::define ::RecordStoreHighScores {
         return [$stringBuffer toString]
     }
 }
+jregisterclass {org.allbinary.game.score.RecordStoreHighScores} ::RecordStoreHighScores
 
 namespace eval ::RecordStoreHighScores {
     variable hashTableValue {}

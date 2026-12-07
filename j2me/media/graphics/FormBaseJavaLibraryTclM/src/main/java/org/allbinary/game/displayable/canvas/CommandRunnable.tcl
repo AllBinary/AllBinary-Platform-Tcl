@@ -22,11 +22,13 @@ oo::class create ::CommandRunnable {
 }
 
 oo::define ::CommandRunnable {
-    method initFields_CommandRunnable {} {
+    method initDefaults_CommandRunnable {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset commandFormInputProcessor {}
         my jset command {}
+    }
+    method initFields_CommandRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
@@ -34,8 +36,8 @@ oo::define ::CommandRunnable {
         return
     }
     
-
     constructor {commandFormInputProcessor command} {
+        my initDefaults_CommandRunnable
         next
         my initFields_CommandRunnable
         my jset commandFormInputProcessor $commandFormInputProcessor
@@ -50,11 +52,13 @@ oo::define ::CommandRunnable {
             set commandListener [$canvas getCustomCommandListener]
             $commandListener commandAction [my jget command] $canvas
             [my jget logUtil] putF [[my jget commonStrings] jget END_RUNNABLE] [self] [[my jget commonStrings] jget RUN]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget RUN] $e
         }
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.CommandRunnable} ::CommandRunnable
 
 namespace eval ::CommandRunnable {
 }

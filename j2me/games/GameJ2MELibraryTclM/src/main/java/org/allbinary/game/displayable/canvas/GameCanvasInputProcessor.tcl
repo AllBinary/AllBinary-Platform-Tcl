@@ -23,7 +23,7 @@ oo::class create ::GameCanvasInputProcessor {
 }
 
 oo::define ::GameCanvasInputProcessor {
-    method initFields_GameCanvasInputProcessor {} {
+    method initDefaults_GameCanvasInputProcessor {} {
         my jset logUtil {}
         my jset allBinaryGameCanvas {}
         my jset downGameKeyEventHandler {}
@@ -33,6 +33,8 @@ oo::define ::GameCanvasInputProcessor {
         my jset inputToGameKeyMapping {}
         my jset NONE {}
         my jset gameKeyEventFactory {}
+    }
+    method initFields_GameCanvasInputProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
         
         my jset downGameKeyEventHandler [::DownGameKeyEventHandler::getInstance]
@@ -45,8 +47,8 @@ oo::define ::GameCanvasInputProcessor {
         return
     }
     
-
     constructor {allBinaryGameCanvas} {
+        my initDefaults_GameCanvasInputProcessor
         next
         my initFields_GameCanvasInputProcessor
         my jset allBinaryGameCanvas $allBinaryGameCanvas
@@ -67,14 +69,19 @@ oo::define ::GameCanvasInputProcessor {
             set keyCodeAsInteger [[my jget smallIntegerSingletonFactory] getAtNoThrow $keyCode]
             [my jget downKeyEventHandler] fireEventI $keyCodeAsInteger
             [[my jget downKeyEventHandler] getInstanceForDevice $deviceId] fireEventI $keyCodeAsInteger
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put "Key Event Error" [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT] $e
         }
     }
     
-
-    method keyReleasedByDevice {canvas keyCode deviceId} {
+    method keyReleasedByDevice {args} {
+        if {[llength $args] == 3} {
+            lassign $args canvas keyCode deviceId
         my removeGameKeyEvent $canvas $keyCode $deviceId false
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -89,11 +96,13 @@ oo::define ::GameCanvasInputProcessor {
             } else {
                 [my jget logUtil] putF [[[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode] toString] [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put "Key Event Error" [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT] $e
         }
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameCanvasInputProcessor} ::GameCanvasInputProcessor
 
 namespace eval ::GameCanvasInputProcessor {
 }

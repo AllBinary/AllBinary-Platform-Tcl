@@ -23,14 +23,16 @@ oo::class create ::KeyValuePersistance {
 }
 
 oo::define ::KeyValuePersistance {
-    method initFields_KeyValuePersistance {} {
+    method initDefaults_KeyValuePersistance {} {
         my jset tsUtil {}
+    }
+    method initFields_KeyValuePersistance {} {
         my jset tsUtil [::TsUtil::getInstance]
         return
     }
     
-
     constructor {recordId} {
+        my initDefaults_KeyValuePersistance
         next $recordId
         my initFields_KeyValuePersistance
     }
@@ -73,8 +75,9 @@ oo::define ::KeyValuePersistance {
                     [my jget idList] add [$smallIntegerSingletonFactory getAt $id]
                 }
             }
-        } on error {e} {
-            error $e
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         } finally {
             if {[expr {$recordStore ne {}}]} {
                 ::PreLogUtil::put [[my jget persistanceStrings] jget CLOSING_RECORDSTORE] [self] [[my jget persistanceStrings] jget LOAD_ALL]
@@ -106,8 +109,9 @@ oo::define ::KeyValuePersistance {
             set tsUtil [::TsUtil::getInstance]
             set savedGameBytes [$tsUtil getByteArray [$byteArrayOutputStream toString]]
             $recordStore addRecord $savedGameBytes 0 [$savedGameBytes length]
-        } on error {e} {
-            error $e
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         } finally {
             if {[expr {$recordStore ne {}}]} {
                 ::PreLogUtil::put [[my jget persistanceStrings] jget CLOSING_RECORDSTORE] [self] [[my jget commonStrings] jget SAVE]
@@ -122,6 +126,7 @@ oo::define ::KeyValuePersistance {
         return $hashtable
     }
 }
+jregisterclass {org.allbinary.game.configuration.persistance.KeyValuePersistance} ::KeyValuePersistance
 
 namespace eval ::KeyValuePersistance {
 }

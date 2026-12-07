@@ -22,21 +22,24 @@ oo::class create ::DrawVerticalStringUtil {
 }
 
 oo::define ::DrawVerticalStringUtil {
-    method initFields_DrawVerticalStringUtil {} {
+    method initDefaults_DrawVerticalStringUtil {} {
         my jset EMPTY_STRING {}
         my jset anchor 0
         my jset charHeight 0
         my jset offsetY 0
         my jset offsetXArray {}
+    }
+    method initFields_DrawVerticalStringUtil {} {
         my jset EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
-        my jset charHeight 0
-        my jset offsetY 0
+        
+        
         my jset offsetXArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY]
         return
     }
 
     constructor {} {
+        my initDefaults_DrawVerticalStringUtil
         next
         my initFields_DrawVerticalStringUtil
     }
@@ -54,16 +57,16 @@ oo::define ::DrawVerticalStringUtil {
             my jset charHeight [jint [expr {[my jget charHeight] + 2}]]
             if {[::AndroidUtil::isAndroid]} {
             } else {
-                my jset offsetY [jint [expr {2 + ([jdiv [jint [expr {[my jget charHeight] * 2}]] 3])}]]
+                my jset offsetY [jint [expr {2 + [jdiv [jint [expr {[my jget charHeight] * 2}]] 3]}]]
             }
         }
         set size [string length $string]
         set aChar 0
-        set offsetXArray [jarray $size 0]
+        set offsetXArray [jarray $size 0 {INT}]
         for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set aChar [scan [string index $string $index] %c]
             if {[$openGLFeatureUtil isAnyThreed]} {
-                $offsetXArray set $index [expr {[$font charWidth $aChar] / 2}]
+                $offsetXArray set $index [jdiv [$font charWidth $aChar] 2]
             }
         }
         my jset offsetXArray $offsetXArray
@@ -75,16 +78,17 @@ oo::define ::DrawVerticalStringUtil {
         set aChar 0
         for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set aChar [scan [string index $string $index] %c]
-            $graphics drawChar $aChar [jint [expr {$x + [[my jget offsetXArray] get $index]}]] [jint [expr {[jint [expr {$y + ([jint [expr {[my jget charHeight] * $index}]])}]] + [my jget offsetY]}]] $anchor
+            $graphics drawChar $aChar [jint [expr {$x + [[my jget offsetXArray] get $index]}]] [jint [expr {[jint [expr {$y + [jint [expr {[my jget charHeight] * $index}]]}]] + [my jget offsetY]}]] $anchor
         }
     }
     
 
     method drawCenterString {graphics string offset length x y} {
-        set width ([expr {[[$graphics getFont] substringWidth $string $offset $length] >> 1}])
+        set width [expr {[[$graphics getFont] substringWidth $string $offset $length] >> 1}]
         try {
             $graphics drawSubstring $string $offset $length [jint [expr {$x - $width}]] $y [my jget anchor]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::put [[[[[[[[::StringMaker new] append "Exception: stringLength: "] appendint [string length $string]] append " offset: "] appendint $offset] append " currentLength: "] appendint $length] toString] [self] "drawCenterString"
         }
     }
@@ -98,7 +102,7 @@ oo::define ::DrawVerticalStringUtil {
                 set width [[$graphics getFont] stringWidth $string]
                 set minTotalLines 1
                 if {[expr {$width > $maxWidth}]} {
-                    set minTotalLines [jint [expr {([jdiv $width $maxWidth]) + 1}]]
+                    set minTotalLines [jint [expr {[jdiv $width $maxWidth] + 1}]]
                 }
                 set linePortion [jdiv [string length $string] $minTotalLines]
                 set offset 0
@@ -116,7 +120,7 @@ oo::define ::DrawVerticalStringUtil {
                             set currentLength $linePortion
                         }
                     }
-                    my drawCenterString $graphics $string $offset $currentLength $x [jint [expr {$y + ([jint [expr {([jint [expr {$index + [jpostincr extraLines 1]}]]) * [my jget charHeight]}]])}]]
+                    my drawCenterString $graphics $string $offset $currentLength $x [jint [expr {$y + [jint [expr {[jint [expr {$index + [jpostincr extraLines 1]}]] * [my jget charHeight]}]]}]]
                     set offset [jint [expr {$offset + $currentLength}]]
                     set currentLength $linePortion
                 }
@@ -125,6 +129,7 @@ oo::define ::DrawVerticalStringUtil {
         }
     }
 }
+jregisterclass {org.allbinary.graphics.draw.DrawVerticalStringUtil} ::DrawVerticalStringUtil
 
 namespace eval ::DrawVerticalStringUtil {
     variable instanceValue {}

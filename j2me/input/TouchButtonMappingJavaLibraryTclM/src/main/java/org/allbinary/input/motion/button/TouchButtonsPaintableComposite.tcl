@@ -23,7 +23,7 @@ oo::class create ::TouchButtonsPaintableComposite {
 }
 
 oo::define ::TouchButtonsPaintableComposite {
-    method initFields_TouchButtonsPaintableComposite {} {
+    method initDefaults_TouchButtonsPaintableComposite {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset inputMappingInterface {}
@@ -34,6 +34,8 @@ oo::define ::TouchButtonsPaintableComposite {
         my jset RELEASE {}
         my jset FAST_REPEAT {}
         my jset IGNORE {}
+    }
+    method initFields_TouchButtonsPaintableComposite {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
@@ -47,8 +49,8 @@ oo::define ::TouchButtonsPaintableComposite {
         return
     }
     
-
     constructor {inputMappingInterface basicColor} {
+        my initDefaults_TouchButtonsPaintableComposite
         next
         my initFields_TouchButtonsPaintableComposite
         my jset inputMappingInterface $inputMappingInterface
@@ -85,16 +87,21 @@ oo::define ::TouchButtonsPaintableComposite {
             my jset released false
             [my jget logUtil] putF [[[[[[::StringMaker new] append "GameKey: "] append [[::StringUtil::getInstance] toString1 $gameKey]] append " MotionGestureInput: "] append [[::StringUtil::getInstance] toString1 $motionGestureInput]] toString] [self] [my jget METHOD_NAME]
             [my jget inputMappingInterface] processInputMapping $gameKey $motionGestureInput
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [my jget METHOD_NAME] $e
         }
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         [::CompleteMotionGestureInputEventHandler::getInstance] removeListener [self]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonsPaintableComposite} ::TouchButtonsPaintableComposite
 
 namespace eval ::TouchButtonsPaintableComposite {
 }

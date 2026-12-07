@@ -23,16 +23,18 @@ oo::class create ::LastKeyAIVisitor {
 }
 
 oo::define ::LastKeyAIVisitor {
-    method initFields_LastKeyAIVisitor {} {
+    method initDefaults_LastKeyAIVisitor {} {
         my jset logUtil {}
         my jset TRUE {}
+    }
+    method initFields_LastKeyAIVisitor {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset TRUE [[::BooleanFactory::getInstance] jget TRUE]
         return
     }
     
-
     constructor {} {
+        my initDefaults_LastKeyAIVisitor
         next
         my initFields_LastKeyAIVisitor
     }
@@ -45,13 +47,15 @@ oo::define ::LastKeyAIVisitor {
             if {[expr {$key != [expr {-1}]}]} {
                 $basicAI processKeyAI $key
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget VISIT] $e
         }
         return [my jget TRUE]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.LastKeyAIVisitor} ::LastKeyAIVisitor
 
 namespace eval ::LastKeyAIVisitor {
 }

@@ -22,10 +22,12 @@ oo::class create ::Life {
 }
 
 oo::define ::Life {
-    method initFields_Life {} {
+    method initDefaults_Life {} {
         my jset lives 0
         my jset startLives 0
         my jset maxlives 0
+    }
+    method initFields_Life {} {
         
         
         
@@ -33,13 +35,13 @@ oo::define ::Life {
     }
     
     
-
     constructor {lives maxlives} {
+        my initDefaults_Life
         next
         my initFields_Life
         my jset maxlives $maxlives
         if {[expr {$lives > [my jget maxlives]}]} {
-            error [jexception Exception "To Many Lives"]
+            ::error [jexception Exception "To Many Lives"]
         }
         my jset lives $lives
         my jset startLives $lives
@@ -64,7 +66,7 @@ oo::define ::Life {
     method add {lives} {
         if {[expr {![my reachedLimit]}]} {
             if {[expr {[jint [expr {[my jget lives] + $lives}]] <= [jint [my getMaxlives]]}]} {
-                my jset lives [jshort ([jint [expr {[my jget lives] + $lives}]])]
+                my jset lives [jshort [jint [expr {[my jget lives] + $lives}]]]
             } else {
                 my jset lives [my getMaxlives]
             }
@@ -98,7 +100,7 @@ oo::define ::Life {
     method deaths {lives} {
         if {[expr {![my reachedLimit]}]} {
             if {[expr {[jint [expr {[my jget lives] - $lives}]] >= 0}]} {
-                my jset lives [jshort ([jint [expr {[my jget lives] - $lives}]])]
+                my jset lives [jshort [jint [expr {[my jget lives] - $lives}]]]
             } else {
                 my jset lives 0
             }
@@ -115,6 +117,7 @@ oo::define ::Life {
         my jset startLives $startLives
     }
 }
+jregisterclass {org.allbinary.game.ag.life.Life} ::Life
 
 namespace eval ::Life {
     variable NO_LIFEValue {}
@@ -137,8 +140,9 @@ namespace eval ::Life {
     proc createLife {} {
         try {
             return [::Life new [jshort 0] [jshort 0]]
-        } on error {e} {
-            error [jexception RuntimeException {}]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error [jexception RuntimeException {}]
         }
     }
 }

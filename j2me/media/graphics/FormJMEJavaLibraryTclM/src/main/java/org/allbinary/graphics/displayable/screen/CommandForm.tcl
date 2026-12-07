@@ -23,11 +23,13 @@ oo::class create ::CommandForm {
 }
 
 oo::define ::CommandForm {
-    method initFields_CommandForm {} {
+    method initDefaults_CommandForm {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset repaintProcessor {}
         my jset commandStack {}
+    }
+    method initFields_CommandForm {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset repaintProcessor [[::ScreenRepaintProcessorFactory::getInstance] create [self]]
@@ -36,14 +38,15 @@ oo::define ::CommandForm {
     }
     
     
-
     constructor {commandListener formTitle backgrounBasicColor foregroundBasicColor} {
+        my initDefaults_CommandForm
         next $formTitle
         my initFields_CommandForm
         my jset commandStack [[::StdUtil::getInstance] createStack]
         try {
             [my jget repaintProcessor] process
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
         }
     }
@@ -86,6 +89,7 @@ oo::define ::CommandForm {
         }
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.screen.CommandForm} ::CommandForm
 
 namespace eval ::CommandForm {
     variable NULL_COMMAND_FORMValue {}

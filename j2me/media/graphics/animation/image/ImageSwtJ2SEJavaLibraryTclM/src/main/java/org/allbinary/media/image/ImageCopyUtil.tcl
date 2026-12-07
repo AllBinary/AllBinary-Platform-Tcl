@@ -49,7 +49,6 @@ oo::define ::ImageCopyUtil {
     }
     
     
-
     constructor {} {
         next
         my initFields_ImageCopyUtil

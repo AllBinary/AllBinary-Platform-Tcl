@@ -23,16 +23,18 @@ oo::class create ::VirtualKeyboardEventHandler {
 }
 
 oo::define ::VirtualKeyboardEventHandler {
-    method initFields_VirtualKeyboardEventHandler {} {
+    method initDefaults_VirtualKeyboardEventHandler {} {
         my jset SHOW_EVENT {}
         my jset HIDE_EVENT {}
+    }
+    method initFields_VirtualKeyboardEventHandler {} {
         my jset SHOW_EVENT [::VirtualKeyboardEvent new [[::BooleanFactory::getInstance] jget TRUE]]
         my jset HIDE_EVENT [::VirtualKeyboardEvent new [[::BooleanFactory::getInstance] jget FALSE]]
         return
     }
     
-
     constructor {} {
+        my initDefaults_VirtualKeyboardEventHandler
         next
         my initFields_VirtualKeyboardEventHandler
     }
@@ -49,7 +51,8 @@ oo::define ::VirtualKeyboardEventHandler {
         try {
             ::Thread::sleep 120
             my fireEvent [my jget SHOW_EVENT]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "open" $e
         }
     }
@@ -59,11 +62,13 @@ oo::define ::VirtualKeyboardEventHandler {
         try {
             ::Thread::sleep 120
             my fireEvent [my jget HIDE_EVENT]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CLOSE] $e
         }
     }
 }
+jregisterclass {org.allbinary.input.event.VirtualKeyboardEventHandler} ::VirtualKeyboardEventHandler
 
 namespace eval ::VirtualKeyboardEventHandler {
     variable gameKeyEventHandlerValue {}

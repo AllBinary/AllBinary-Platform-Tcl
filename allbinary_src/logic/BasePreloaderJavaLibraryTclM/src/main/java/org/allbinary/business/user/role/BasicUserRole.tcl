@@ -22,12 +22,14 @@ oo::class create ::BasicUserRole {
 }
 
 oo::define ::BasicUserRole {
-    method initFields_BasicUserRole {} {
+    method initDefaults_BasicUserRole {} {
         my jset m_int_RoleId 0
         my jset role {}
         my jset displayValue {}
         my jset sessionTimeout 0
         my jset sessionInactivityTimeout 0
+    }
+    method initFields_BasicUserRole {} {
         
         
         
@@ -36,14 +38,33 @@ oo::define ::BasicUserRole {
         return
     }
     
-
-    constructor {aRole a_int_RoleId aSessionTimeout aSessionInactivityTimeout} {
-        # this($aRole $aRole $a_int_RoleId $aSessionTimeout $aSessionInactivityTimeout): TclOO classes have one constructor
+    constructor {args} {
+        my initDefaults_BasicUserRole
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 4} {
+                lassign $jctorArgs aRole a_int_RoleId aSessionTimeout aSessionInactivityTimeout
+                lappend jctorCalls [list jctor_BasicUserRole_1 {*}$jctorArgs]
+                set jctorArgs [list $aRole $aRole $a_int_RoleId $aSessionTimeout $aSessionInactivityTimeout]
+                continue
+            }
+            if {[llength $jctorArgs] == 5} {
+                lassign $jctorArgs aRole aDisplayValue a_int_RoleId aSessionTimeout aSessionInactivityTimeout
+                lappend jctorCalls [list jctor_BasicUserRole_2 {*}$jctorArgs]
+                next 
+                my initFields_BasicUserRole
+                break
+            }
+            ::error "No matching BasicUserRole constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_BasicUserRole_1 {aRole a_int_RoleId aSessionTimeout aSessionInactivityTimeout} {
+        
     }
     
-
-    # Java constructor: TclOO classes have one constructor
-    method constructor5 {aRole aDisplayValue a_int_RoleId aSessionTimeout aSessionInactivityTimeout} {
+    method jctor_BasicUserRole_2 {aRole aDisplayValue a_int_RoleId aSessionTimeout aSessionInactivityTimeout} {
         my jset m_int_RoleId $a_int_RoleId
         my jset role $aRole
         my jset displayValue $aDisplayValue
@@ -85,6 +106,7 @@ oo::define ::BasicUserRole {
         return [my getRole]
     }
 }
+jregisterclass {org.allbinary.business.user.role.BasicUserRole} ::BasicUserRole
 
 namespace eval ::BasicUserRole {
 }

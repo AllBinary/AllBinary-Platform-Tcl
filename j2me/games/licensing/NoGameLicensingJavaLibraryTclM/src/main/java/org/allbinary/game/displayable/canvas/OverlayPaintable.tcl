@@ -23,14 +23,16 @@ oo::class create ::OverlayPaintable {
 }
 
 oo::define ::OverlayPaintable {
-    method initFields_OverlayPaintable {} {
+    method initDefaults_OverlayPaintable {} {
         my jset logUtil {}
+    }
+    method initFields_OverlayPaintable {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_OverlayPaintable
         next
         my initFields_OverlayPaintable
     }
@@ -38,7 +40,8 @@ oo::define ::OverlayPaintable {
 
     method update {} {
         try {
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget UPDATE] $e
         }
@@ -48,6 +51,7 @@ oo::define ::OverlayPaintable {
     method paint {graphics} {
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.OverlayPaintable} ::OverlayPaintable
 
 namespace eval ::OverlayPaintable {
 }

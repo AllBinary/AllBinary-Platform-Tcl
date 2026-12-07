@@ -24,16 +24,18 @@ oo::class create ::InputPersistance {
 }
 
 oo::define ::InputPersistance {
-    method initFields_InputPersistance {} {
+    method initDefaults_InputPersistance {} {
         my jset tsUtil {}
         my jset hashtableUtil {}
+    }
+    method initFields_InputPersistance {} {
         my jset tsUtil [::TsUtil::getInstance]
         my jset hashtableUtil [::HashtableUtil::getInstance]
         return
     }
     
-
     constructor {name} {
+        my initDefaults_InputPersistance
         next $name
         my initFields_InputPersistance
     }
@@ -102,8 +104,9 @@ oo::define ::InputPersistance {
                 } else {
                 }
             }
-        } on error {e} {
-            error $e
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         } finally {
             if {[expr {$recordStore ne {}}]} {
                 ::PreLogUtil::put [[my jget persistanceStrings] jget CLOSING_RECORDSTORE] [self] [[my jget persistanceStrings] jget LOAD_ALL]
@@ -143,8 +146,9 @@ oo::define ::InputPersistance {
             }
             set savedGameBytes [$byteArrayOutputStream toByteArray]
             $recordStore addRecord $savedGameBytes 0 [$savedGameBytes length]
-        } on error {e} {
-            error $e
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         } finally {
             if {[expr {$recordStore ne {}}]} {
                 ::PreLogUtil::put [[my jget persistanceStrings] jget CLOSING_RECORDSTORE] [self] [[my jget commonStrings] jget SAVE]
@@ -153,6 +157,7 @@ oo::define ::InputPersistance {
         }
     }
 }
+jregisterclass {org.allbinary.game.input.InputPersistance} ::InputPersistance
 
 namespace eval ::InputPersistance {
 }

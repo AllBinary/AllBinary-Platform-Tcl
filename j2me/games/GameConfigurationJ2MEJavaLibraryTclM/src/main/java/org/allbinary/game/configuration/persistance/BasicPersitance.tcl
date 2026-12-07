@@ -22,7 +22,7 @@ oo::class create ::BasicPersitance {
 }
 
 oo::define ::BasicPersitance {
-    method initFields_BasicPersitance {} {
+    method initDefaults_BasicPersitance {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset persistanceStrings {}
@@ -30,6 +30,8 @@ oo::define ::BasicPersitance {
         my jset recordId {}
         my jset valueList {}
         my jset idList {}
+    }
+    method initFields_BasicPersitance {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset persistanceStrings [::PersistanceStrings::getInstance]
@@ -40,8 +42,8 @@ oo::define ::BasicPersitance {
         return
     }
     
-
     constructor {recordId} {
+        my initDefaults_BasicPersitance
         next
         my initFields_BasicPersitance
         my jset recordId $recordId
@@ -69,8 +71,9 @@ oo::define ::BasicPersitance {
             [my jget logUtil] putF [[[[::StringMaker new] append [[my jget persistanceStrings] jget DELETING_WITH_ID]] appendint $deleteId] toString] [self] [[my jget commonStrings] jget delete]
             set recordStore [::RecordStore::openRecordStore [my getRecordId $abeClientInformation] true]
             $recordStore deleteRecord $deleteId
-        } on error {e} {
-            error $e
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         } finally {
             if {[expr {$recordStore ne {}}]} {
                 ::PreLogUtil::put [[my jget persistanceStrings] jget CLOSING_RECORDSTORE] [self] [[my jget commonStrings] jget delete]
@@ -100,6 +103,7 @@ oo::define ::BasicPersitance {
         [my jget idList] clear
     }
 }
+jregisterclass {org.allbinary.game.configuration.persistance.BasicPersitance} ::BasicPersitance
 
 namespace eval ::BasicPersitance {
 }

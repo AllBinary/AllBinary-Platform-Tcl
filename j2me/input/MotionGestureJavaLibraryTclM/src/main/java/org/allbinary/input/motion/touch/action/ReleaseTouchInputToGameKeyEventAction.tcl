@@ -23,30 +23,37 @@ oo::class create ::ReleaseTouchInputToGameKeyEventAction {
 }
 
 oo::define ::ReleaseTouchInputToGameKeyEventAction {
-    method initFields_ReleaseTouchInputToGameKeyEventAction {} {
+    method initDefaults_ReleaseTouchInputToGameKeyEventAction {} {
         my jset NONE {}
+    }
+    method initFields_ReleaseTouchInputToGameKeyEventAction {} {
         my jset NONE [[::GameKeyFactory::getInstance] jget NONE]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ReleaseTouchInputToGameKeyEventAction
         next "Release Action" [[::TouchMotionGestureFactory::getInstance] jget RELEASED] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
         my initFields_ReleaseTouchInputToGameKeyEventAction
         try {
             my setGameKey [my jget NONE]
             my setGameKeyEvent [[::GameKeyEventFactory::getInstance] getInstanceForInput [self] [my jget NONE]]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.input.motion.touch.action.ReleaseTouchInputToGameKeyEventAction} ::ReleaseTouchInputToGameKeyEventAction
 
 namespace eval ::ReleaseTouchInputToGameKeyEventAction {
     variable instanceValue {}

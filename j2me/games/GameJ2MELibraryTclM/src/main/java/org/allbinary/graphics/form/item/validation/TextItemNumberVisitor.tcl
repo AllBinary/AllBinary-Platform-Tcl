@@ -23,14 +23,16 @@ oo::class create ::TextItemNumberVisitor {
 }
 
 oo::define ::TextItemNumberVisitor {
-    method initFields_TextItemNumberVisitor {} {
+    method initDefaults_TextItemNumberVisitor {} {
         my jset logUtil {}
+    }
+    method initFields_TextItemNumberVisitor {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_TextItemNumberVisitor
         next
         my initFields_TextItemNumberVisitor
     }
@@ -45,7 +47,8 @@ oo::define ::TextItemNumberVisitor {
             } else {
                 try {
                     [::TextNotificationUtil::getInstance] fireError "Numbers Only"
-                } on error {e} {
+                } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                     set commonStrings [::CommonStrings::getInstance]
                     [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget VISIT] $e
                 }
@@ -56,6 +59,7 @@ oo::define ::TextItemNumberVisitor {
         }
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.validation.TextItemNumberVisitor} ::TextItemNumberVisitor
 
 namespace eval ::TextItemNumberVisitor {
 }

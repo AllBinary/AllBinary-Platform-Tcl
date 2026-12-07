@@ -22,11 +22,13 @@ oo::class create ::OperatingSystemFactory {
 }
 
 oo::define ::OperatingSystemFactory {
-    method initFields_OperatingSystemFactory {} {
+    method initDefaults_OperatingSystemFactory {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset genericOperatingSystem {}
         my jset hasDetected false
+    }
+    method initFields_OperatingSystemFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset genericOperatingSystem [::NoOperatingSystem::staticGet_NO_OPERATING_SYSTEM]
@@ -35,8 +37,8 @@ oo::define ::OperatingSystemFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_OperatingSystemFactory
         next
         my initFields_OperatingSystemFactory
     }
@@ -52,30 +54,31 @@ oo::define ::OperatingSystemFactory {
             if {[expr {![my jget hasDetected]}]} {
                 [my jget logUtil] putF [string cat "osName: " $osName] [self] [[my jget commonStrings] jget GET_INSTANCE]
                 my jset hasDetected true
-                if {[expr {[string first [$operatingSystems jget LINUX] $osName] >= 0}]} {
+                if {[expr {[jstringfind $osName [$operatingSystems jget LINUX] first] >= 0}]} {
                     if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
                         [my jget logUtil] putF "Found a Linux OS" [self] [[my jget commonStrings] jget GET_INSTANCE]
                     }
                     my jset genericOperatingSystem [[::LinuxOperatingSystemFactory::getInstance] getOperatingSystemInstance]
-                } elseif {[expr {[string first [$operatingSystems jget WINDOWS] $osName] >= 0}]} {
+                } elseif {[expr {[jstringfind $osName [$operatingSystems jget WINDOWS] first] >= 0}]} {
                     if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
                         [my jget logUtil] putF "Found a Windows OS" [self] [[my jget commonStrings] jget GET_INSTANCE]
                     }
                     my jset genericOperatingSystem [[::WindowsOperatingSystemFactory::getInstance] getOperatingSystemInstance]
-                } elseif {[expr {[string first [$operatingSystems jget SOLARIS] $osName] >= 0}]} {
+                } elseif {[expr {[jstringfind $osName [$operatingSystems jget SOLARIS] first] >= 0}]} {
                     if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
                         [my jget logUtil] putF "Found a Solaris OS" [self] [[my jget commonStrings] jget GET_INSTANCE]
                     }
                     my jset genericOperatingSystem [[::SolarisOperatingSystemFactory::getInstance] getOperatingSystemInstance]
                 } else {
-                    error [jexception Exception [[[[::StringMaker new] append "OS Not Supported: "] append $osName] toString]]
+                    ::error [jexception Exception [[[[::StringMaker new] append "OS Not Supported: "] append $osName] toString]]
                 }
                 set log [::LogFactory::getInstanceF [[[[::StringMaker new] append "OperatingSystem Info: "] append [[::StringUtil::getInstance] toString1 [my jget genericOperatingSystem]]] toString] [self] [[my jget commonStrings] jget GET_INSTANCE]]
                 puts [jstr [$log toString]]
                 [my jget logUtil] putL $log
             }
             return [my jget genericOperatingSystem]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_INSTANCE] $e
             }
@@ -83,6 +86,7 @@ oo::define ::OperatingSystemFactory {
         }
     }
 }
+jregisterclass {org.allbinary.logic.system.os.OperatingSystemFactory} ::OperatingSystemFactory
 
 namespace eval ::OperatingSystemFactory {
     variable instanceValue {}

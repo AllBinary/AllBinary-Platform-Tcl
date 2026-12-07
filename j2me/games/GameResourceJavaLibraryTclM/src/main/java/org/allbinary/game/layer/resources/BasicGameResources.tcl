@@ -22,18 +22,20 @@ oo::class create ::BasicGameResources {
 }
 
 oo::define ::BasicGameResources {
-    method initFields_BasicGameResources {} {
+    method initDefaults_BasicGameResources {} {
         my jset logUtil {}
         my jset RESOURCE {}
         my jset RESOURCE_DESTROY {}
+    }
+    method initFields_BasicGameResources {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset RESOURCE [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset RESOURCE_DESTROY [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
     
-
     constructor {} {
+        my initDefaults_BasicGameResources
         next
         my initFields_BasicGameResources
     }
@@ -45,9 +47,10 @@ oo::define ::BasicGameResources {
             if {[expr {[expr {$scale > 1}] && [expr {[jint [expr {$scale - 1}]] < [$SIZE length]}]}]} {
                 my append $ROOT [$SIZE get [jint [expr {$scale - 1}]]]
             } else {
-                error [jexception Exception [[[[::StringMaker new] append "Invalid Value: "] appendint $scale] toString]]
+                ::error [jexception Exception [[[[::StringMaker new] append "Invalid Value: "] appendint $scale] toString]]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e
         }
@@ -75,6 +78,7 @@ oo::define ::BasicGameResources {
         return [[::GameGraphicsResourceUtil::getInstance] getName]
     }
 }
+jregisterclass {org.allbinary.game.layer.resources.BasicGameResources} ::BasicGameResources
 
 namespace eval ::BasicGameResources {
     variable stringBufferValue {}

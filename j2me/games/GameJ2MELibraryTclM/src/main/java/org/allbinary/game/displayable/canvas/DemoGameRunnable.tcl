@@ -23,18 +23,20 @@ oo::class create ::DemoGameRunnable {
 }
 
 oo::define ::DemoGameRunnable {
-    method initFields_DemoGameRunnable {} {
+    method initDefaults_DemoGameRunnable {} {
         my jset logUtil {}
         my jset demoCanvas {}
         my jset gameTickTimeDelayHelper {}
+    }
+    method initFields_DemoGameRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
         
         my jset gameTickTimeDelayHelper [::GameTickTimeDelayHelperFactory::getInstance]
         return
     }
     
-
     constructor {demoCanvas} {
+        my initDefaults_DemoGameRunnable
         next
         my initFields_DemoGameRunnable
         my jset demoCanvas $demoCanvas
@@ -45,7 +47,8 @@ oo::define ::DemoGameRunnable {
         try {
             [[my jget demoCanvas] getLoopTimeHelperP] setStartTime [[my jget gameTickTimeDelayHelper] setStartTime]
             [my jget demoCanvas] processGame
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
@@ -56,6 +59,7 @@ oo::define ::DemoGameRunnable {
         [my jget demoCanvas] processLoopSleep
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.DemoGameRunnable} ::DemoGameRunnable
 
 namespace eval ::DemoGameRunnable {
 }

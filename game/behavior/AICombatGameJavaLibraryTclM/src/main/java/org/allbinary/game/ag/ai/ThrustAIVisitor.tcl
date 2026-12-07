@@ -23,16 +23,18 @@ oo::class create ::ThrustAIVisitor {
 }
 
 oo::define ::ThrustAIVisitor {
-    method initFields_ThrustAIVisitor {} {
+    method initDefaults_ThrustAIVisitor {} {
         my jset logUtil {}
         my jset TRUE {}
+    }
+    method initFields_ThrustAIVisitor {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset TRUE [[::BooleanFactory::getInstance] jget TRUE]
         return
     }
     
-
     constructor {} {
+        my initDefaults_ThrustAIVisitor
         next
         my initFields_ThrustAIVisitor
     }
@@ -42,13 +44,15 @@ oo::define ::ThrustAIVisitor {
         try {
             set basicAI $anyType
             $basicAI processKeyAI [::Canvas::staticGet_UP]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget VISIT] $e
         }
         return [my jget TRUE]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.ThrustAIVisitor} ::ThrustAIVisitor
 
 namespace eval ::ThrustAIVisitor {
 }

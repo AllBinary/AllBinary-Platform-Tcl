@@ -23,13 +23,16 @@ oo::class create ::SingleKeyPressGameKeyFromMotionGestureEventListener {
 }
 
 oo::define ::SingleKeyPressGameKeyFromMotionGestureEventListener {
-    method initFields_SingleKeyPressGameKeyFromMotionGestureEventListener {} {
+    method initDefaults_SingleKeyPressGameKeyFromMotionGestureEventListener {} {
         my jset logUtil {}
+    }
+    method initFields_SingleKeyPressGameKeyFromMotionGestureEventListener {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_SingleKeyPressGameKeyFromMotionGestureEventListener
         next
         my initFields_SingleKeyPressGameKeyFromMotionGestureEventListener
     }
@@ -45,12 +48,14 @@ oo::define ::SingleKeyPressGameKeyFromMotionGestureEventListener {
             set gameKeyCompleteMotionGestureInputEvent $completeMotionGestureInputEvent
             set gameKeyEvent [$gameKeyCompleteMotionGestureInputEvent getGameKeyEvent]
             [::PressGameKeyEventHandler::getInstance] fireEvent $gameKeyEvent
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "onCompleteMotionGestureInputEvent" $e
         }
     }
 }
+jregisterclass {org.allbinary.game.input.motion.action.SingleKeyPressGameKeyFromMotionGestureEventListener} ::SingleKeyPressGameKeyFromMotionGestureEventListener
 
 namespace eval ::SingleKeyPressGameKeyFromMotionGestureEventListener {
 }

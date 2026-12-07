@@ -22,7 +22,7 @@ oo::class create ::DisplayInfoSingleton {
 }
 
 oo::define ::DisplayInfoSingleton {
-    method initFields_DisplayInfoSingleton {} {
+    method initDefaults_DisplayInfoSingleton {} {
         my jset logUtil {}
         my jset commonLabels {}
         my jset commonSeps {}
@@ -61,6 +61,8 @@ oo::define ::DisplayInfoSingleton {
         my jset FULL {}
         my jset LAST {}
         my jset LAST_HALF {}
+    }
+    method initFields_DisplayInfoSingleton {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonLabels [::CommonLabels::getInstance]
         my jset commonSeps [::CommonSeps::getInstance]
@@ -68,20 +70,20 @@ oo::define ::DisplayInfoSingleton {
         my jset ORIENTATION "ORIENTATION"
         my jset ADJUSTING_FOR_SCALING_IN_PORTRAIT "Adjusting for Scaling in portrait display ratio: "
         my jset ADJUSTING_FOR_SCALING_IN_LANDSCAPE "Adjusting for Scaling in landscape display ratio: "
-        my jset last [jarray 4 0]
-        my jset lastHalf [jarray 4 0]
-        my jset full [jarray 4 0]
-        my jset top 0
-        my jset left 0
-        my jset xOffset 0
-        my jset yOffset 0
-        my jset scaleLargestTo 0.0
+        my jset last [jarray 4 0 {INT}]
+        my jset lastHalf [jarray 4 0 {INT}]
+        my jset full [jarray 4 0 {INT}]
+        
+        
+        
+        
+        
         my jset WIDTH 0
         my jset HEIGHT 1
         my jset CUSTOM_WIDTH 2
         my jset CUSTOM_HEIGHT 3
         my jset scalableListener [::BaseScalable new]
-        my jset displayRatio 0.0
+        
         my jset ratio 1.0
         my jset SET_LAST_SIZE_METHOD_NAME "setLastSize"
         my jset FULL_WIDTH " FullWidth: "
@@ -103,8 +105,8 @@ oo::define ::DisplayInfoSingleton {
     }
     
     
-
     constructor {} {
+        my initDefaults_DisplayInfoSingleton
         next
         my initFields_DisplayInfoSingleton
         set size [[my jget last] length]
@@ -162,8 +164,8 @@ oo::define ::DisplayInfoSingleton {
         [my jget logUtil] putF [[[[[[$stringMaker append [my jget FULL_WIDTH]] appendint $aFullWidth] append [my jget FULL_HEIGHT]] appendint $aFullHeight] append [my toString]] toString] [self] [my jget SET_LAST_SIZE_METHOD_NAME]
         set operatingSystemInterface [[::OperatingSystemFactory::getInstance] getOperatingSystemInstance]
         if {[$operatingSystemInterface isOverScan]} {
-            set aLastWidth [expr {[expr {$aLastWidth * [$operatingSystemInterface getOverScanXPercent]}] / 100}]
-            set aLastHeight [expr {[expr {$aLastHeight * [$operatingSystemInterface getOverScanYPercent]}] / 100}]
+            set aLastWidth [jdiv [jint [expr {$aLastWidth * [$operatingSystemInterface getOverScanXPercent]}]] 100]
+            set aLastHeight [jdiv [jint [expr {$aLastHeight * [$operatingSystemInterface getOverScanYPercent]}]] 100]
         }
         if {[$operatingSystemInterface isScalable]} {
             if {[my isPortraitWH $aLastWidth $aLastHeight]} {
@@ -172,8 +174,8 @@ oo::define ::DisplayInfoSingleton {
                     my jset ratio [expr {[expr {double($aLastHeight)}] / [my jget scaleLargestTo]}]
                     $stringMaker delete 0 [$stringMaker length]
                     [my jget logUtil] putF [[[$stringMaker append [my jget ADJUSTING_FOR_SCALING_IN_PORTRAIT]] appendfloat [my jget displayRatio]] toString] [self] [my jget SET_LAST_SIZE_METHOD_NAME]
-                    set aLastWidth [jint [jd2i ([expr {[expr {double($aLastWidth)}] * [my jget displayRatio]}])]]
-                    set aLastHeight [jint [jd2i ([expr {[expr {double($aLastHeight)}] * [my jget displayRatio]}])]]
+                    set aLastWidth [jint [jd2i [expr {[expr {double($aLastWidth)}] * [my jget displayRatio]}]]]
+                    set aLastHeight [jint [jd2i [expr {[expr {double($aLastHeight)}] * [my jget displayRatio]}]]]
                     [my jget scalableListener] scale [my jget ratio]
                 } else {
                     my jset ratio 1.0
@@ -185,8 +187,8 @@ oo::define ::DisplayInfoSingleton {
                     my jset ratio [expr {[expr {double($aLastWidth)}] / [my jget scaleLargestTo]}]
                     $stringMaker delete 0 [$stringMaker length]
                     [my jget logUtil] putF [[[$stringMaker append [my jget ADJUSTING_FOR_SCALING_IN_LANDSCAPE]] appendfloat [my jget displayRatio]] toString] [self] [my jget SET_LAST_SIZE_METHOD_NAME]
-                    set aLastWidth [jint [jd2i ([expr {[expr {double($aLastWidth)}] * [my jget displayRatio]}])]]
-                    set aLastHeight [jint [jd2i ([expr {[expr {double($aLastHeight)}] * [my jget displayRatio]}])]]
+                    set aLastWidth [jint [jd2i [expr {[expr {double($aLastWidth)}] * [my jget displayRatio]}]]]
+                    set aLastHeight [jint [jd2i [expr {[expr {double($aLastHeight)}] * [my jget displayRatio]}]]]
                     [my jget scalableListener] scale [my jget ratio]
                 } else {
                     my jset ratio 1.0
@@ -203,9 +205,9 @@ oo::define ::DisplayInfoSingleton {
         [my jget full] set [my jget WIDTH] $aFullWidth
         [my jget full] set [my jget HEIGHT] $aFullHeight
         [my jget last] set [my jget WIDTH] $aLastWidth
-        [my jget lastHalf] set [my jget WIDTH] ([expr {[[my jget last] get [my jget WIDTH]] >> 1}])
+        [my jget lastHalf] set [my jget WIDTH] [expr {[[my jget last] get [my jget WIDTH]] >> 1}]
         [my jget last] set [my jget HEIGHT] $aLastHeight
-        [my jget lastHalf] set [my jget HEIGHT] ([expr {[[my jget last] get [my jget HEIGHT]] >> 1}])
+        [my jget lastHalf] set [my jget HEIGHT] [expr {[[my jget last] get [my jget HEIGHT]] >> 1}]
         [::SWTJOGLProcessor::getInstance] setCustom $aLastWidth $aLastHeight [my jget ratio]
         my add [my jget SET_LAST_SIZE_METHOD_NAME]
     }
@@ -240,7 +242,8 @@ oo::define ::DisplayInfoSingleton {
                 my processForced
             }
             [my jget list] clear
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [my jget FIRE_METHOD_NAME] $e
         }
     }
@@ -253,7 +256,8 @@ oo::define ::DisplayInfoSingleton {
             [::DisplayChangeEventHandler::getInstance] fireEvent [my jget displayChangeEvent]
             [::LastDisplayChangeEventHandler::getInstance] fireEvent [my jget displayChangeEvent]
             $swtJOGLProcessor onSurfaceChanged
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [my jget FIRE_METHOD_NAME] $e
         }
     }
@@ -274,8 +278,8 @@ oo::define ::DisplayInfoSingleton {
                 [my jget logUtil] putF [[$stringMaker append [my jget UPDATE_FROM_ORIENTATION_CHANGE]] toString] [self] [[my jget commonStrings] jget UPDATE]
                 set operatingSystemInterface [[::OperatingSystemFactory::getInstance] getOperatingSystemInstance]
                 if {[$operatingSystemInterface isOverScan]} {
-                    set aLastWidth [expr {[expr {$aLastWidth * [$operatingSystemInterface getOverScanXPercent]}] / 100}]
-                    set aLastHeight [expr {[expr {$aLastHeight * [$operatingSystemInterface getOverScanYPercent]}] / 100}]
+                    set aLastWidth [jdiv [jint [expr {$aLastWidth * [$operatingSystemInterface getOverScanXPercent]}]] 100]
+                    set aLastHeight [jdiv [jint [expr {$aLastHeight * [$operatingSystemInterface getOverScanYPercent]}]] 100]
                 }
                 if {[$operatingSystemInterface isScalable]} {
                     if {[my isPortraitWH $aLastWidth $aLastHeight]} {
@@ -284,8 +288,8 @@ oo::define ::DisplayInfoSingleton {
                             my jset ratio [expr {[expr {double($aLastHeight)}] / [my jget scaleLargestTo]}]
                             $stringMaker delete 0 [$stringMaker length]
                             [my jget logUtil] putF [[[$stringMaker append [my jget ADJUSTING_FOR_SCALING_IN_PORTRAIT]] appendfloat [my jget displayRatio]] toString] [self] [[my jget commonStrings] jget UPDATE]
-                            set aLastWidth [jint [jd2i ([expr {[expr {double($aLastWidth)}] * [my jget displayRatio]}])]]
-                            set aLastHeight [jint [jd2i ([expr {[expr {double($aLastHeight)}] * [my jget displayRatio]}])]]
+                            set aLastWidth [jint [jd2i [expr {[expr {double($aLastWidth)}] * [my jget displayRatio]}]]]
+                            set aLastHeight [jint [jd2i [expr {[expr {double($aLastHeight)}] * [my jget displayRatio]}]]]
                             [my jget scalableListener] scale [my jget ratio]
                         } else {
                             my jset ratio 1.0
@@ -297,8 +301,8 @@ oo::define ::DisplayInfoSingleton {
                             my jset ratio [expr {[expr {double($aLastWidth)}] / [my jget scaleLargestTo]}]
                             $stringMaker delete 0 [$stringMaker length]
                             [my jget logUtil] putF [[[$stringMaker append [my jget ADJUSTING_FOR_SCALING_IN_LANDSCAPE]] appendfloat [my jget displayRatio]] toString] [self] [[my jget commonStrings] jget UPDATE]
-                            set aLastWidth [jint [jd2i ([expr {[expr {double($aLastWidth)}] * [my jget displayRatio]}])]]
-                            set aLastHeight [jint [jd2i ([expr {[expr {double($aLastHeight)}] * [my jget displayRatio]}])]]
+                            set aLastWidth [jint [jd2i [expr {[expr {double($aLastWidth)}] * [my jget displayRatio]}]]]
+                            set aLastHeight [jint [jd2i [expr {[expr {double($aLastHeight)}] * [my jget displayRatio]}]]]
                             [my jget scalableListener] scale [my jget ratio]
                         } else {
                             my jset ratio 1.0
@@ -315,9 +319,9 @@ oo::define ::DisplayInfoSingleton {
                 [my jget full] set [my jget WIDTH] $aFullWidth
                 [my jget full] set [my jget HEIGHT] $aFullHeight
                 [my jget last] set [my jget WIDTH] $aLastWidth
-                [my jget lastHalf] set [my jget WIDTH] ([expr {[[my jget last] get [my jget WIDTH]] >> 1}])
+                [my jget lastHalf] set [my jget WIDTH] [expr {[[my jget last] get [my jget WIDTH]] >> 1}]
                 [my jget last] set [my jget HEIGHT] $aLastHeight
-                [my jget lastHalf] set [my jget HEIGHT] ([expr {[[my jget last] get [my jget HEIGHT]] >> 1}])
+                [my jget lastHalf] set [my jget HEIGHT] [expr {[[my jget last] get [my jget HEIGHT]] >> 1}]
                 [::SWTJOGLProcessor::getInstance] setCustom $aLastWidth $aLastHeight [my jget ratio]
                 my add [[my jget commonStrings] jget UPDATE]
             }
@@ -414,9 +418,9 @@ oo::define ::DisplayInfoSingleton {
 
     method setCustom {width height} {
         [my jget last] set [my jget CUSTOM_WIDTH] $width
-        [my jget lastHalf] set [my jget CUSTOM_WIDTH] ([expr {[[my jget last] get [my jget CUSTOM_WIDTH]] >> 1}])
+        [my jget lastHalf] set [my jget CUSTOM_WIDTH] [expr {[[my jget last] get [my jget CUSTOM_WIDTH]] >> 1}]
         [my jget last] set [my jget CUSTOM_HEIGHT] $height
-        [my jget lastHalf] set [my jget CUSTOM_HEIGHT] ([expr {[[my jget last] get [my jget CUSTOM_HEIGHT]] >> 1}])
+        [my jget lastHalf] set [my jget CUSTOM_HEIGHT] [expr {[[my jget last] get [my jget CUSTOM_HEIGHT]] >> 1}]
     }
     
 
@@ -454,6 +458,7 @@ oo::define ::DisplayInfoSingleton {
         return [my jget yOffset]
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.DisplayInfoSingleton} ::DisplayInfoSingleton
 
 namespace eval ::DisplayInfoSingleton {
     variable SINGLETONValue {}

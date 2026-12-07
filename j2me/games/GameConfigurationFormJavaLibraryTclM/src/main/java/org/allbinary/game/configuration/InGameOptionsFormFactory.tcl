@@ -22,15 +22,18 @@ oo::class create ::InGameOptionsFormFactory {
 }
 
 oo::define ::InGameOptionsFormFactory {
-    method initFields_InGameOptionsFormFactory {} {
+    method initDefaults_InGameOptionsFormFactory {} {
         my jset logUtil {}
         my jset SINGLETON {}
+    }
+    method initFields_InGameOptionsFormFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset SINGLETON [::CommandForm::getNullCommandForm]
         return
     }
 
     constructor {} {
+        my initDefaults_InGameOptionsFormFactory
         next
         my initFields_InGameOptionsFormFactory
     }
@@ -43,7 +46,8 @@ oo::define ::InGameOptionsFormFactory {
                 $initInterface init
                 my jset SINGLETON [::InGameOptionsForm new $commandListener $title $backgrounBasicColor $foregroundBasicColor]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e
         }
@@ -54,6 +58,7 @@ oo::define ::InGameOptionsFormFactory {
         return [my jget SINGLETON]
     }
 }
+jregisterclass {org.allbinary.game.configuration.InGameOptionsFormFactory} ::InGameOptionsFormFactory
 
 namespace eval ::InGameOptionsFormFactory {
     variable instanceValue {}

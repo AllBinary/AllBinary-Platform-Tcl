@@ -22,23 +22,26 @@ oo::class create ::NoGameNotificationHudSingleton {
 }
 
 oo::define ::NoGameNotificationHudSingleton {
-    method initFields_NoGameNotificationHudSingleton {} {
+    method initDefaults_NoGameNotificationHudSingleton {} {
         my jset logUtil {}
         my jset gameNotificationHud {}
+    }
+    method initFields_NoGameNotificationHudSingleton {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset gameNotificationHud [::GameNotificationHud::staticGet_NULL_GAME_NOTIFICATION]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NoGameNotificationHudSingleton
         next
         my initFields_NoGameNotificationHudSingleton
         try {
             set basicHudFactory [::BasicHudFactory::getInstance]
             my jset gameNotificationHud [::NoGameGameNotificationHud new]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
@@ -49,6 +52,7 @@ oo::define ::NoGameNotificationHudSingleton {
         return [my jget gameNotificationHud]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.notification.NoGameNotificationHudSingleton} ::NoGameNotificationHudSingleton
 
 namespace eval ::NoGameNotificationHudSingleton {
     variable instanceValue {}

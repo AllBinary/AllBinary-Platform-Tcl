@@ -22,10 +22,12 @@ oo::class create ::PickupBehavior {
 }
 
 oo::define ::PickupBehavior {
-    method initFields_PickupBehavior {} {
+    method initDefaults_PickupBehavior {} {
         my jset logUtil {}
         my jset countedIndex 0
         my jset ownerLayerInterface {}
+    }
+    method initFields_PickupBehavior {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -33,8 +35,8 @@ oo::define ::PickupBehavior {
     }
     
     
-
     constructor {ownerLayerInterface countedIndex} {
+        my initDefaults_PickupBehavior
         next
         my initFields_PickupBehavior
         my jset ownerLayerInterface $ownerLayerInterface
@@ -48,7 +50,8 @@ oo::define ::PickupBehavior {
             if {[[$healthInterfaceCompositeInterface getHealthInterface] isAlive]} {
                 $pickupProcessorInterface process [my jget ownerLayerInterface]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "doPickup" $e
         }
@@ -71,7 +74,8 @@ oo::define ::PickupBehavior {
                 my doPickup $pickupProcessorInterface
             }
             $pickupLayerInterface setPickedUp
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] [self] "doPickup" $e
         }
@@ -79,7 +83,7 @@ oo::define ::PickupBehavior {
     
 
     method add {countedPickedUpLayerInterfaceFactoryInterface} {
-        set partIndex [expr {[$countedPickedUpLayerInterfaceFactoryInterface getId] + [my jget countedIndex]}]
+        set partIndex [jint [expr {[$countedPickedUpLayerInterfaceFactoryInterface getId] + [my jget countedIndex]}]]
         my addAt $countedPickedUpLayerInterfaceFactoryInterface $partIndex
     }
     
@@ -87,7 +91,7 @@ oo::define ::PickupBehavior {
     method addAt {countedPickedUpLayerInterfaceFactoryInterface partIndex} {
         set collidableDestroyableDamageableLayer [my jget ownerLayerInterface]
         set countedLayerInterfaceFactory [[$collidableDestroyableDamageableLayer getPartInterfaceArray] get $partIndex]
-        $countedLayerInterfaceFactory setTotal [expr {[$countedLayerInterfaceFactory getTotal] + [$countedPickedUpLayerInterfaceFactoryInterface getTotal]}]
+        $countedLayerInterfaceFactory setTotal [jint [expr {[$countedLayerInterfaceFactory getTotal] + [$countedPickedUpLayerInterfaceFactoryInterface getTotal]}]]
     }
     
 
@@ -136,6 +140,7 @@ oo::define ::PickupBehavior {
         return [my jget countedIndex]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.PickupBehavior} ::PickupBehavior
 
 namespace eval ::PickupBehavior {
     variable NULL_PICKUP_BEHAVIORValue {}

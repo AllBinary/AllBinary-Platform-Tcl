@@ -22,10 +22,12 @@ oo::class create ::EmulatorCustomRenderer {
 }
 
 oo::define ::EmulatorCustomRenderer {
-    method initFields_EmulatorCustomRenderer {} {
+    method initDefaults_EmulatorCustomRenderer {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset renderStrings {}
+    }
+    method initFields_EmulatorCustomRenderer {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset renderStrings [::RendererStrings::getInstance]
@@ -33,6 +35,7 @@ oo::define ::EmulatorCustomRenderer {
     }
 
     constructor {} {
+        my initDefaults_EmulatorCustomRenderer
         next
         my initFields_EmulatorCustomRenderer
     }
@@ -48,12 +51,14 @@ oo::define ::EmulatorCustomRenderer {
                     ::PreLogUtil::put $WAIT_FOR_EMULATOR [self] [[my jget renderStrings] jget ON_SURFACE_CREATED]
                     ::Thread::sleep 180
                 }
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED] $e
             }
         }
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.renderer.EmulatorCustomRenderer} ::EmulatorCustomRenderer
 
 namespace eval ::EmulatorCustomRenderer {
 }

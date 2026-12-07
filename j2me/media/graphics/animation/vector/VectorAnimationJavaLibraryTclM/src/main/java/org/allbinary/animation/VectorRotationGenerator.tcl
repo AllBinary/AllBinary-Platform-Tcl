@@ -22,10 +22,12 @@ oo::class create ::VectorRotationGenerator {
 }
 
 oo::define ::VectorRotationGenerator {
-    method initFields_VectorRotationGenerator {} {
+    method initDefaults_VectorRotationGenerator {} {
         my jset logUtil {}
         my jset vectorAnimationUtil {}
         my jset angleFactory {}
+    }
+    method initFields_VectorRotationGenerator {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset vectorAnimationUtil [::VectorAnimationUtil::getInstance]
         my jset angleFactory [::AngleFactory::getInstance]
@@ -33,8 +35,8 @@ oo::define ::VectorRotationGenerator {
     }
     
     
-
     constructor {} {
+        my initDefaults_VectorRotationGenerator
         next
         my initFields_VectorRotationGenerator
     }
@@ -63,7 +65,8 @@ oo::define ::VectorRotationGenerator {
             }
             set newPoints [[my jget vectorAnimationUtil] toAnimationArrayFromListOfPointListWithPointsPerFrame $pointsBasicArrayList [$pointBasicArrayList size]]
             return $newPoints
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
             return [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY_ARRAY]
@@ -74,12 +77,13 @@ oo::define ::VectorRotationGenerator {
     method getListAtAngle {width height pointBasicArrayList angle} {
         set graphicsPipe [::BasicGraphicsPipeline new $pointBasicArrayList]
         $graphicsPipe createMatrix
-        $graphicsPipe translate [expr {-([expr {$width >> 1}])}] [expr {-([expr {$height >> 1}])}]
+        $graphicsPipe translate [expr {-[expr {$width >> 1}]}] [expr {-[expr {$height >> 1}]}]
         $graphicsPipe rotateToAngle $angle
-        $graphicsPipe translate ([expr {$width >> 1}]) ([expr {$height >> 1}])
+        $graphicsPipe translate [expr {$width >> 1}] [expr {$height >> 1}]
         return [$graphicsPipe getMatrix]
     }
 }
+jregisterclass {org.allbinary.animation.VectorRotationGenerator} ::VectorRotationGenerator
 
 namespace eval ::VectorRotationGenerator {
     variable instanceValue {}

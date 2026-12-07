@@ -11,13 +11,15 @@ oo::class create ::MultipleScrollSelectionHorizontalForm {
 }
 
 oo::define ::MultipleScrollSelectionHorizontalForm {
-    method initFields_MultipleScrollSelectionHorizontalForm {} {
+    method initDefaults_MultipleScrollSelectionHorizontalForm {} {
         my jset rectPaintable {}
         my jset multipleScrollSelectionHorizontalFormTypeItemIndexPaintable {}
         my jset backgroundColor 0
         my jset myFontProcessor {}
         my jset logged false
         my jset fontHeight 0
+    }
+    method initFields_MultipleScrollSelectionHorizontalForm {} {
         my jset rectPaintable [::NullPaintable::getInstance]
         my jset multipleScrollSelectionHorizontalFormTypeItemIndexPaintable [::ItemIndexPaintable::getInstance]
         my jset backgroundColor [[[::BasicColorFactory::getInstance] jget TRANSPARENT_GREY] intValue]
@@ -28,8 +30,8 @@ oo::define ::MultipleScrollSelectionHorizontalForm {
     }
     
     
-
     constructor {title items formPaintableFactory border backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_MultipleScrollSelectionHorizontalForm
         next $title $items $formPaintableFactory $border 3 $backgroundBasicColor $foregroundBasicColor
         my initFields_MultipleScrollSelectionHorizontalForm
         if {[expr {[::J2MEUtil::isJ2ME] || [::J2MEUtil::isHTML]}]} {
@@ -38,14 +40,19 @@ oo::define ::MultipleScrollSelectionHorizontalForm {
         }
     }
     
-
-    method fillRect {graphics} {
+    method fillRect {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         $graphics setColor [my jget backgroundColor]
         $graphics fillRect [my jget x] [my jget y] [[my jget rectangle] getWidth] [[my jget rectangle] getHeight]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method init {rectangle formType} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args rectangle formType
         next $rectangle $formType
         set formTypeFactory [::FormTypeFactory::getInstance]
         if {[expr {$formType eq [$formTypeFactory jget HORIZONTAL_FORM]}]} {
@@ -54,8 +61,11 @@ oo::define ::MultipleScrollSelectionHorizontalForm {
             my jset multipleScrollSelectionHorizontalFormTypeItemIndexPaintable [::MultipleScrollSelectionFormVerticalPaintable new [self]]
         } elseif {[expr {$formType eq [$formTypeFactory jget NULL_FORM_TYPE]}]} {
         } else {
-            error [jexception Exception [$formTypeFactory jget UNK]]
+            ::error [jexception Exception [$formTypeFactory jget UNK]]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -85,8 +95,9 @@ oo::define ::MultipleScrollSelectionHorizontalForm {
         return [my getSelectedIndex]
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         try {
             [my jget myFontProcessor] process $graphics
             set start [my getStartIndex]
@@ -102,16 +113,21 @@ oo::define ::MultipleScrollSelectionHorizontalForm {
                     if {[my jget logged]} {
                     } else {
                         my jset logged true
-                        ::PreLogUtil::put [[[[::StringMaker new] append "painting beyond maxx: "] appendint [jint [[my jget rectangle] getMaxX]]] toString] [self] [[my jget canvasStrings] jget PAINT]
+                        ::PreLogUtil::put [[[[::StringMaker new] append "painting beyond maxx: "] appendint [[my jget rectangle] getMaxX]] toString] [self] [[my jget canvasStrings] jget PAINT]
                     }
                 }
                 set dx [[my jget multipleScrollSelectionHorizontalFormTypeItemIndexPaintable] paint $graphics $index $item $dx $dy]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget canvasStrings] jget PAINT]
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm} ::MultipleScrollSelectionHorizontalForm
 
 namespace eval ::MultipleScrollSelectionHorizontalForm {
     proc createForm {title items rectangle formType border backgroundBasicColor foregroundBasicColor} {

@@ -23,7 +23,7 @@ oo::class create ::PersistentInputMapping {
 }
 
 oo::define ::PersistentInputMapping {
-    method initFields_PersistentInputMapping {} {
+    method initDefaults_PersistentInputMapping {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset enumerationUtil {}
@@ -31,6 +31,8 @@ oo::define ::PersistentInputMapping {
         my jset inputMappingEventListenerInterface {}
         my jset inputPersistance {}
         my jset inputMappingEvent {}
+    }
+    method initFields_PersistentInputMapping {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset enumerationUtil [::EnumerationUtil::getInstance]
@@ -42,8 +44,8 @@ oo::define ::PersistentInputMapping {
     }
     
     
-
     constructor {name} {
+        my initDefaults_PersistentInputMapping
         next
         my initFields_PersistentInputMapping
         my jset inputPersistance [::InputPersistance new $name]
@@ -91,7 +93,8 @@ oo::define ::PersistentInputMapping {
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget INIT]
         try {
             [my jget inputPersistance] loadAll $abeClientInformation
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget INIT] $e
             [my jget inputPersistance] deleteRecoreStore $abeClientInformation
             my setDefault $abeClientInformation
@@ -139,14 +142,15 @@ oo::define ::PersistentInputMapping {
     
 
     method isDelete {input} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
     method isSystemInput {input} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
 }
+jregisterclass {org.allbinary.game.input.mapping.PersistentInputMapping} ::PersistentInputMapping
 
 namespace eval ::PersistentInputMapping {
     variable instanceValue {}

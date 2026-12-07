@@ -22,14 +22,16 @@ oo::class create ::GameOptionsFormFactory {
 }
 
 oo::define ::GameOptionsFormFactory {
-    method initFields_GameOptionsFormFactory {} {
+    method initDefaults_GameOptionsFormFactory {} {
         my jset logUtil {}
+    }
+    method initFields_GameOptionsFormFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameOptionsFormFactory
         next
         my initFields_GameOptionsFormFactory
     }
@@ -39,13 +41,15 @@ oo::define ::GameOptionsFormFactory {
     method init {commandListener title backgrounBasicColor foregroundBasicColor} {
         try {
             return [::GameOptionsForm new $commandListener $title $backgrounBasicColor $foregroundBasicColor]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget INIT] $e
             return [::CommandForm::getNullCommandForm]
         }
     }
 }
+jregisterclass {org.allbinary.game.configuration.GameOptionsFormFactory} ::GameOptionsFormFactory
 
 namespace eval ::GameOptionsFormFactory {
     variable instanceValue {}

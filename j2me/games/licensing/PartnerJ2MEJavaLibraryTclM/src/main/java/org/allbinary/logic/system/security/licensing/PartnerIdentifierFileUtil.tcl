@@ -22,15 +22,18 @@ oo::class create ::PartnerIdentifierFileUtil {
 }
 
 oo::define ::PartnerIdentifierFileUtil {
-    method initFields_PartnerIdentifierFileUtil {} {
+    method initDefaults_PartnerIdentifierFileUtil {} {
         my jset logUtil {}
         my jset FILE_NAME {}
+    }
+    method initFields_PartnerIdentifierFileUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset FILE_NAME "partner.txt"
         return
     }
 
     constructor {} {
+        my initDefaults_PartnerIdentifierFileUtil
         next
         my initFields_PartnerIdentifierFileUtil
     }
@@ -42,7 +45,7 @@ oo::define ::PartnerIdentifierFileUtil {
             set resourceUtil [::ResourceUtil::getInstance]
             set inputStream [$resourceUtil getResourceAsStream [my jget FILE_NAME]]
             set inputStreamReader [::InputStreamReader new $inputStream]
-            set chars [jarray 30 0]
+            set chars [jarray 30 0 {CHAR}]
             set size [$inputStreamReader read $chars]
             set partnerString [[::StringUtil::getInstance] jget EMPTY_STRING]
             if {[expr {$size > 0}]} {
@@ -50,13 +53,15 @@ oo::define ::PartnerIdentifierFileUtil {
             }
             $inputStreamReader close
             return $partnerString
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET] $e
             return [[::StringUtil::getInstance] jget NULL_STRING]
         }
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil} ::PartnerIdentifierFileUtil
 
 namespace eval ::PartnerIdentifierFileUtil {
     variable instanceValue {}

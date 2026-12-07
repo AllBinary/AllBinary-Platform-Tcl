@@ -23,7 +23,7 @@ oo::class create ::GameInputMappingCanvas {
 }
 
 oo::define ::GameInputMappingCanvas {
-    method initFields_GameInputMappingCanvas {} {
+    method initDefaults_GameInputMappingCanvas {} {
         my jset paintable {}
         my jset helpPaintable {}
         my jset colorFillPaintable {}
@@ -33,6 +33,8 @@ oo::define ::GameInputMappingCanvas {
         my jset selectedGameKey {}
         my jset selectedInput {}
         my jset inputFactory {}
+    }
+    method initFields_GameInputMappingCanvas {} {
         
         
         
@@ -45,13 +47,13 @@ oo::define ::GameInputMappingCanvas {
         return
     }
     
-
     constructor {abeClientInformation commandListener allBinaryGameLayerManager helpPaintable} {
+        my initDefaults_GameInputMappingCanvas
         next $commandListener [::GameInputMappingCanvas::staticGet_NAME] [$allBinaryGameLayerManager getBackgroundBasicColor] [$allBinaryGameLayerManager getForegroundBasicColor]
         my initFields_GameInputMappingCanvas
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         if {[expr {$helpPaintable eq {}}]} {
-            error [jexception Exception "Help Paintable Exception"]
+            ::error [jexception Exception "Help Paintable Exception"]
         }
         my jset abeClientInformation $abeClientInformation
         my jset helpPaintable $helpPaintable
@@ -106,7 +108,8 @@ oo::define ::GameInputMappingCanvas {
             set gameKey [[my jget inputToGameKeyMapping] getInstanceForCanvas [self] $keyCode]
             set input [[my jget inputFactory] getInstanceById $keyCode]
             my processInputMapping $gameKey $input
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put "Key Event Error" [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT] $e
         }
     }
@@ -202,28 +205,39 @@ oo::define ::GameInputMappingCanvas {
         }
     }
     
-
-    method setDefault {} {
+    method setDefault {args} {
+        if {[llength $args] == 0} {
         [my jget inputMapping] setDefault [my jget abeClientInformation]
         [my jget helpPaintable] update [my jget NONE] [my jget NONE]
         [my jget repaintBehavior] onChangeRepaint [self]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         [my jget inputMapping] update [my jget abeClientInformation]
         [my jget helpPaintable] update [my jget selectedGameKey] [my jget selectedInput]
         [my jget repaintBehavior] onChangeRepaint [self]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget colorFillPaintable] paint $graphics
         [my jget helpPaintable] paint $graphics
         [my jget paintable] paint $graphics
         next $graphics
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameInputMappingCanvas} ::GameInputMappingCanvas
 
 namespace eval ::GameInputMappingCanvas {
     variable NAMEValue {}

@@ -23,13 +23,15 @@ oo::class create ::AnimationDamageFloaters {
 }
 
 oo::define ::AnimationDamageFloaters {
-    method initFields_AnimationDamageFloaters {} {
+    method initDefaults_AnimationDamageFloaters {} {
         my jset logUtil {}
         my jset layerInterface {}
         my jset animationInterfaceArray {}
         my jset circularIndexUtil {}
         my jset dx 0
         my jset dy 0
+    }
+    method initFields_AnimationDamageFloaters {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -39,8 +41,8 @@ oo::define ::AnimationDamageFloaters {
         return
     }
     
-
     constructor {layerInterface animationInterfaceArray dx dy} {
+        my initDefaults_AnimationDamageFloaters
         next
         my initFields_AnimationDamageFloaters
         my jset animationInterfaceArray $animationInterfaceArray
@@ -68,19 +70,21 @@ oo::define ::AnimationDamageFloaters {
             set y [$viewPosition getY]
             for {set index 0} {[expr {$index < [[my jget animationInterfaceArray] length]}]} {jpostincr index 1} {
                 set animationInterface [[my jget animationInterfaceArray] get $index]
-                if {[expr {[$animationInterface getFrame] < [expr {[$animationInterface getAnimationSize] - 1}]}]} {
-                    set delta [expr {[$animationInterface getFrame] * 20}]
+                if {[expr {[$animationInterface getFrame] < [jint [expr {[$animationInterface getAnimationSize] - 1}]]}]} {
+                    set delta [jint [expr {[$animationInterface getFrame] * 20}]]
                     $animationInterface paintXY $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {[jint [expr {$y - $delta}]] + [my jget dy]}]]
                     $animationInterface nextFrame
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             set canvasStrings [::CanvasStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$canvasStrings jget PAINT] $e
         }
     }
 }
+jregisterclass {org.allbinary.game.combat.damage.AnimationDamageFloaters} ::AnimationDamageFloaters
 
 namespace eval ::AnimationDamageFloaters {
 }

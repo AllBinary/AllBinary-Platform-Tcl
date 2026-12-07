@@ -22,16 +22,18 @@ oo::class create ::GameFeatureItemStateListener {
 }
 
 oo::define ::GameFeatureItemStateListener {
-    method initFields_GameFeatureItemStateListener {} {
+    method initDefaults_GameFeatureItemStateListener {} {
         my jset logUtil {}
         my jset gameOptionsForm {}
+    }
+    method initFields_GameFeatureItemStateListener {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {gameOptionsForm} {
+        my initDefaults_GameFeatureItemStateListener
         next
         my initFields_GameFeatureItemStateListener
         my jset gameOptionsForm $gameOptionsForm
@@ -62,12 +64,14 @@ oo::define ::GameFeatureItemStateListener {
                     $gameFeatureUtil updateMultiple $item
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "itemStateChanged" $e
         }
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.GameFeatureItemStateListener} ::GameFeatureItemStateListener
 
 namespace eval ::GameFeatureItemStateListener {
     variable toggleListValue {}

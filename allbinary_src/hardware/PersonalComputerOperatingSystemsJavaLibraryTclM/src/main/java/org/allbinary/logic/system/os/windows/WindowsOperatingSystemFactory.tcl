@@ -22,15 +22,17 @@ oo::class create ::WindowsOperatingSystemFactory {
 }
 
 oo::define ::WindowsOperatingSystemFactory {
-    method initFields_WindowsOperatingSystemFactory {} {
+    method initDefaults_WindowsOperatingSystemFactory {} {
         my jset logUtil {}
+    }
+    method initFields_WindowsOperatingSystemFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_WindowsOperatingSystemFactory
         next
         my initFields_WindowsOperatingSystemFactory
     }
@@ -57,11 +59,12 @@ oo::define ::WindowsOperatingSystemFactory {
                 if {[$operatingSystems isUnknownSpecificOSAllowed]} {
                     set operatingSystemInterface [::WindowsOS new]
                 } else {
-                    error [jexception Exception [string cat "Specific Windows OS Not Supported: " $osName]]
+                    ::error [jexception Exception [string cat "Specific Windows OS Not Supported: " $osName]]
                 }
             }
             return $operatingSystemInterface
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             if {[[::LogConfigTypes::staticGet_LOGGING] contains [[::LogConfigTypeFactory::getInstance] jget FACTORYERROR]]} {
                 set commonStrings [::CommonStrings::getInstance]
                 [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget GET_INSTANCE] $e
@@ -70,6 +73,7 @@ oo::define ::WindowsOperatingSystemFactory {
         }
     }
 }
+jregisterclass {org.allbinary.logic.system.os.windows.WindowsOperatingSystemFactory} ::WindowsOperatingSystemFactory
 
 namespace eval ::WindowsOperatingSystemFactory {
     variable instanceValue {}

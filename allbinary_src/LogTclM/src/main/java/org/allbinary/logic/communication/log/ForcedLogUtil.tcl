@@ -22,22 +22,27 @@ oo::class create ::ForcedLogUtil {
 }
 
 oo::define ::ForcedLogUtil {
+    method initDefaults_ForcedLogUtil {} {
+    }
     method initFields_ForcedLogUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ForcedLogUtil
         next
         my initFields_ForcedLogUtil
     }
     
 }
+jregisterclass {org.allbinary.logic.communication.log.ForcedLogUtil} ::ForcedLogUtil
 
 namespace eval ::ForcedLogUtil {
     proc log {message anyType} {
         try {
-            error [jexception Exception $message]
-        } on error {e} {
+            ::error [jexception Exception $message]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             ::PreLogUtil::putOE [[::CommonStrings::getInstance] jget EXCEPTION] $anyType "log" $e
         }
     }

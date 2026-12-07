@@ -23,24 +23,30 @@ oo::class create ::ViewPositionEventHandler {
 }
 
 oo::define ::ViewPositionEventHandler {
-    method initFields_ViewPositionEventHandler {} {
+    method initDefaults_ViewPositionEventHandler {} {
         my jset list {}
+    }
+    method initFields_ViewPositionEventHandler {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ViewPositionEventHandler
         next
         my initFields_ViewPositionEventHandler
     }
     
-
-    method addListener {layerInterface} {
+    method addListener {args} {
+        if {[llength $args] == 1} {
+            lassign $args layerInterface
         if {[expr {![[my jget list] contains $layerInterface]}]} {
             [my jget list] add $layerInterface
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -49,10 +55,14 @@ oo::define ::ViewPositionEventHandler {
         next
     }
     
-
-    method removeListener {eventListenerInterface} {
+    method removeListener {args} {
+        if {[llength $args] == 1} {
+            lassign $args eventListenerInterface
         [my jget list] remove $eventListenerInterface
         next $eventListenerInterface
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -61,7 +71,8 @@ oo::define ::ViewPositionEventHandler {
             try {
                 set layerInterface [[[my jget list] jget objectArray] get $index]
                 $layerInterface onChangeEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
@@ -70,10 +81,11 @@ oo::define ::ViewPositionEventHandler {
     
 
     method process {eventObject eventListenerInterface} {
-        set viewPositionEventListenerInterface ($eventListenerInterface)
+        set viewPositionEventListenerInterface $eventListenerInterface
         $viewPositionEventListenerInterface onChangeEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.view.event.ViewPositionEventHandler} ::ViewPositionEventHandler
 
 namespace eval ::ViewPositionEventHandler {
     variable SINGLETONValue {}

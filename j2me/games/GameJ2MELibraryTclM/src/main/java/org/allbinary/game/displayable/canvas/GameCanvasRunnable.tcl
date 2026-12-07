@@ -23,11 +23,13 @@ oo::class create ::GameCanvasRunnable {
 }
 
 oo::define ::GameCanvasRunnable {
-    method initFields_GameCanvasRunnable {} {
+    method initDefaults_GameCanvasRunnable {} {
         my jset logUtil {}
         my jset gameTickDisplayInfoSingleton {}
         my jset allBinaryGameCanvas {}
         my jset gameTickTimeDelayHelper {}
+    }
+    method initFields_GameCanvasRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset gameTickDisplayInfoSingleton [::GameTickDisplayInfoSingleton::getInstance]
         
@@ -35,23 +37,27 @@ oo::define ::GameCanvasRunnable {
         return
     }
     
-
     constructor {allBinaryGameCanvas} {
+        my initDefaults_GameCanvasRunnable
         next
         my initFields_GameCanvasRunnable
         my jset allBinaryGameCanvas $allBinaryGameCanvas
     }
     
-
-    method run {} {
+    method run {args} {
+        if {[llength $args] == 0} {
         try {
             [[my jget allBinaryGameCanvas] getLoopTimeHelperP] setStartTime [[my jget gameTickTimeDelayHelper] setStartTime]
             [my jget gameTickDisplayInfoSingleton] update
             [my jget allBinaryGameCanvas] processGame
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -59,6 +65,7 @@ oo::define ::GameCanvasRunnable {
         [my jget allBinaryGameCanvas] processLoopSleep
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameCanvasRunnable} ::GameCanvasRunnable
 
 namespace eval ::GameCanvasRunnable {
 }

@@ -22,23 +22,25 @@ oo::class create ::CellPositionFactory {
 }
 
 oo::define ::CellPositionFactory {
-    method initFields_CellPositionFactory {} {
+    method initDefaults_CellPositionFactory {} {
         my jset logUtil {}
         my jset NONE {}
         my jset cellPositionArray {}
         my jset columns 0
         my jset rows 0
+    }
+    method initFields_CellPositionFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset NONE [::CellPosition new [expr {-1}] [expr {-1}] [expr {-1}] [expr {-1}]]
         my jset cellPositionArray [jarrayof 0 {jarray 0 {}}]
-        my jset columns 0
-        my jset rows 0
+        
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_CellPositionFactory
         next
         my initFields_CellPositionFactory
     }
@@ -66,7 +68,8 @@ oo::define ::CellPositionFactory {
     method getInstanceColRow {i_column i_row} {
         try {
             return [[[my jget cellPositionArray] get $i_column] get $i_row]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [[[[[[[[[[::StringMaker new] append "columns: "] appendint [my getColumns]] append " rows: "] appendint [my getRows]] append " col: "] appendint $i_column] append " row: "] appendint $i_row] toString] [self] [$commonStrings jget GET_INSTANCE] $e
             return [my jget NONE]
@@ -93,6 +96,7 @@ oo::define ::CellPositionFactory {
         return [my jget rows]
     }
 }
+jregisterclass {org.allbinary.graphics.CellPositionFactory} ::CellPositionFactory
 
 namespace eval ::CellPositionFactory {
     variable SINGLETONValue {}

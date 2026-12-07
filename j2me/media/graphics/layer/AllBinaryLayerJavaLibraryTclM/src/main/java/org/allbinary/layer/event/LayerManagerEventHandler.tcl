@@ -23,10 +23,12 @@ oo::class create ::LayerManagerEventHandler {
 }
 
 oo::define ::LayerManagerEventHandler {
-    method initFields_LayerManagerEventHandler {} {
+    method initDefaults_LayerManagerEventHandler {} {
         my jset list {}
         my jset CREATE {}
         my jset DELETE {}
+    }
+    method initFields_LayerManagerEventHandler {} {
         my jset list [::BasicArrayListD new]
         my jset CREATE "Create"
         my jset DELETE "Delete"
@@ -34,8 +36,8 @@ oo::define ::LayerManagerEventHandler {
     }
     
     
-
     constructor {} {
+        my initDefaults_LayerManagerEventHandler
         next
         my initFields_LayerManagerEventHandler
     }
@@ -65,7 +67,8 @@ oo::define ::LayerManagerEventHandler {
             try {
                 set layerManagerEventListener [[[my jget list] jget objectArray] get $index]
                 $layerManagerEventListener onCreateLayerManagerEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
@@ -78,7 +81,8 @@ oo::define ::LayerManagerEventHandler {
             try {
                 set layerManagerEventListener [[[my jget list] jget objectArray] get $index]
                 $layerManagerEventListener onDeleteLayerManagerEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
@@ -89,9 +93,10 @@ oo::define ::LayerManagerEventHandler {
         while {[expr {$listenerIndex < [$eventListenerInterfaceList size]}]} {
             try {
                 set eventListenerInterface [[$eventListenerInterfaceList jget objectArray] get $listenerIndex]
-                set layerManagerEventListenerInterface ($eventListenerInterface)
+                set layerManagerEventListenerInterface $eventListenerInterface
                 $layerManagerEventListenerInterface onDeleteLayerManagerEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
             jpostincr listenerIndex 1
@@ -100,10 +105,11 @@ oo::define ::LayerManagerEventHandler {
     
 
     method process {eventObject eventListenerInterface} {
-        set layerManagerEventListenerInterface ($eventListenerInterface)
+        set layerManagerEventListenerInterface $eventListenerInterface
         $layerManagerEventListenerInterface onCreateLayerManagerEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.layer.event.LayerManagerEventHandler} ::LayerManagerEventHandler
 
 namespace eval ::LayerManagerEventHandler {
     variable instanceValue {}

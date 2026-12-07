@@ -22,13 +22,16 @@ oo::class create ::NumberStringHudFactory {
 }
 
 oo::define ::NumberStringHudFactory {
-    method initFields_NumberStringHudFactory {} {
+    method initDefaults_NumberStringHudFactory {} {
         my jset NULL_NUMBER_STRING_HUD {}
+    }
+    method initFields_NumberStringHudFactory {} {
         my jset NULL_NUMBER_STRING_HUD [my createHud]
         return
     }
 
     constructor {} {
+        my initDefaults_NumberStringHudFactory
         next
         my initFields_NumberStringHudFactory
     }
@@ -38,14 +41,16 @@ oo::define ::NumberStringHudFactory {
     method createHud {} {
         try {
             return [::NumberStringHud new [[::StringUtil::getInstance] jget EMPTY_STRING] 9 [[::BasicHudFactory::getInstance] jget ABSOLUTE] 1 0 [[::BasicColorFactory::getInstance] jget NULL_COLOR]]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set logUtil [::LogUtil::getInstance]
             set commonStrings [::CommonStrings::getInstance]
             $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
-            error [jexception RuntimeException {}]
+            ::error [jexception RuntimeException {}]
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory} ::NumberStringHudFactory
 
 namespace eval ::NumberStringHudFactory {
     variable instanceValue {}

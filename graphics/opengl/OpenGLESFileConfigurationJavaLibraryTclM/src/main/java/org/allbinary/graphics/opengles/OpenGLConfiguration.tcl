@@ -22,7 +22,7 @@ oo::class create ::OpenGLConfiguration {
 }
 
 oo::define ::OpenGLConfiguration {
-    method initFields_OpenGLConfiguration {} {
+    method initDefaults_OpenGLConfiguration {} {
         my jset logUtil {}
         my jset FILE {}
         my jset commonStrings {}
@@ -32,6 +32,8 @@ oo::define ::OpenGLConfiguration {
         my jset imageColor {}
         my jset color {}
         my jset versionSelector {}
+    }
+    method initFields_OpenGLConfiguration {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset FILE "OpenGLConfiguration.dat"
         my jset commonStrings [::CommonStrings::getInstance]
@@ -45,8 +47,8 @@ oo::define ::OpenGLConfiguration {
     }
     
     
-
     constructor {} {
+        my initDefaults_OpenGLConfiguration
         next
         my initFields_OpenGLConfiguration
         try {
@@ -55,7 +57,8 @@ oo::define ::OpenGLConfiguration {
             } else {
                 my write
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
         }
     }
@@ -72,7 +75,7 @@ oo::define ::OpenGLConfiguration {
         } elseif {[expr {$openGLValue == 1}]} {
             my setOpenGL true
         } else {
-            error [jexception Exception "Invalid OpenGL Setting"]
+            ::error [jexception Exception "Invalid OpenGL Setting"]
         }
         set version [$dataInputStream readUTF]
         if {[expr {[[my jget tsUtil] compareTo $version [[$openGLFeatureFactory jget OPENGL_AUTO_SELECT] getName]] == 0}]} {
@@ -80,7 +83,7 @@ oo::define ::OpenGLConfiguration {
         } elseif {[expr {[[my jget tsUtil] compareTo $version [[$openGLFeatureFactory jget OPENGL_MINIMUM] getName]] == 0}]} {
             my setVersionSelector [$openGLFeatureFactory jget OPENGL_MINIMUM]
         } else {
-            error [jexception Exception [string cat "OpenGLConfiguration: Error reading version selector: " $version]]
+            ::error [jexception Exception [string cat "OpenGLConfiguration: Error reading version selector: " $version]]
         }
         set type [$dataInputStream readUTF]
         if {[expr {[[my jget tsUtil] compareTo $type [[$openGLFeatureFactory jget OPENGL_AS_GAME_THREAD] getName]] == 0}]} {
@@ -88,7 +91,7 @@ oo::define ::OpenGLConfiguration {
         } elseif {[expr {[[my jget tsUtil] compareTo $type [[$openGLFeatureFactory jget OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS] getName]] == 0}]} {
             my setType [$openGLFeatureFactory jget OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS]
         } else {
-            error [jexception Exception "OpenGLConfiguration: Error reading image color"]
+            ::error [jexception Exception "OpenGLConfiguration: Error reading image color"]
         }
         set imageColor [$dataInputStream readUTF]
         if {[expr {[[my jget tsUtil] compareTo $imageColor [[$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444] getName]] == 0}]} {
@@ -98,7 +101,7 @@ oo::define ::OpenGLConfiguration {
         } elseif {[expr {[[my jget tsUtil] compareTo $imageColor [[$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444] getName]] == 0}]} {
             my setImageColor [$openGLFeatureFactory jget IMAGE_COLOR_DEPTH_4444]
         } else {
-            error [jexception Exception [string cat "OpenGLConfiguration: Error reading image color: " $imageColor]]
+            ::error [jexception Exception [string cat "OpenGLConfiguration: Error reading image color: " $imageColor]]
         }
         set color [$dataInputStream readUTF]
         if {[expr {[[my jget tsUtil] compareTo $color [[$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_4444] getName]] == 0}]} {
@@ -108,7 +111,7 @@ oo::define ::OpenGLConfiguration {
         } elseif {[expr {[[my jget tsUtil] compareTo $color [[$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_8888] getName]] == 0}]} {
             my setColor [$openGLFeatureFactory jget OPENGL_COLOR_DEPTH_8888]
         } else {
-            error [jexception Exception [string cat "OpenGLConfiguration: Error reading color: " $color]]
+            ::error [jexception Exception [string cat "OpenGLConfiguration: Error reading color: " $color]]
         }
         ::PreLogUtil::put [string cat "Read Configuration: " [my toString]] [self] "read"
     }
@@ -132,8 +135,9 @@ oo::define ::OpenGLConfiguration {
             $dataOutputStream writeUTF [[my getImageColor] getName]
             $dataOutputStream writeUTF [[my getColor] getName]
             $dataOutputStream flush
-        } on error {e} {
-            error $e
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         } finally {
             [::StreamUtil::getInstance] close $closeable
         }
@@ -301,6 +305,7 @@ oo::define ::OpenGLConfiguration {
         return [$stringBuffer toString]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLConfiguration} ::OpenGLConfiguration
 
 namespace eval ::OpenGLConfiguration {
     variable instanceValue {}

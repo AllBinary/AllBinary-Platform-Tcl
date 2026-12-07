@@ -22,7 +22,7 @@ oo::class create ::BasicHud {
 }
 
 oo::define ::BasicHud {
-    method initFields_BasicHud {} {
+    method initDefaults_BasicHud {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset canvasStrings {}
@@ -42,6 +42,8 @@ oo::define ::BasicHud {
         my jset updateMaxWidth 0
         my jset updateMaxHeight 0
         my jset offsetY 0
+    }
+    method initFields_BasicHud {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset canvasStrings [::CanvasStrings::getInstance]
@@ -49,23 +51,23 @@ oo::define ::BasicHud {
         my jset displayInfo [::DisplayInfoSingleton::getInstance]
         my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset myFontProcessor [my jget updateMyFontProcessor]
-        my jset location 0
-        my jset direction 0
-        my jset bufferZone 0
-        my jset bufferZoneY 0
+        
+        
+        
+        
         my jset hudGraphicsPosition [::HudGraphicsPosition::staticGet_NULL_HUD_GRAPHICS_POSITION]
-        my jset x 0
-        my jset y 0
+        
+        
         my jset basicColor [[::BasicColorFactory::getInstance] jget BLACK]
         
-        my jset updateMaxWidth 0
-        my jset updateMaxHeight 0
-        my jset offsetY 0
+        
+        
+        
         return
     }
     
-
     constructor {location direction bufferZone basicColor} {
+        my initDefaults_BasicHud
         next
         my initFields_BasicHud
         my setLocation $location
@@ -82,7 +84,8 @@ oo::define ::BasicHud {
             my jset hudGraphicsPosition [my getHudGraphicsPositionWH [[my jget displayInfo] getLastWidth] [[my jget displayInfo] getLastHeight] [my jget updateMaxWidth] [my jget updateMaxHeight]]
             my jset x [[[my jget hudGraphicsPosition] getPoint] getX]
             my setY [[[my jget hudGraphicsPosition] getPoint] getY]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [[my jget canvasStrings] jget ON_DISPLAY_CHANGE_EVENT] $e
         }
@@ -122,11 +125,11 @@ oo::define ::BasicHud {
             set y [my jget bufferZoneY]
             set anchor [expr {[::Graphics::staticGet_TOP] & [::Graphics::staticGet_RIGHT]}]
         } elseif {[expr {[$basicHudFactory jget TOPCENTER] == [my getLocation]}]} {
-            set x ([jdiv ([jint [expr {$width - $maxWidth}]]) 2])
+            set x [jdiv [jint [expr {$width - $maxWidth}]] 2]
             set y [my jget bufferZoneY]
             set anchor [expr {[::Graphics::staticGet_TOP] & [::Graphics::staticGet_HCENTER]}]
         } elseif {[expr {[$basicHudFactory jget BOTTOMCENTER] == [my getLocation]}]} {
-            set x ([jdiv ([jint [expr {$width - $maxWidth}]]) 2])
+            set x [jdiv [jint [expr {$width - $maxWidth}]] 2]
             set y [jint [expr {[jint [expr {$height - $maxHeight}]] - [my jget bufferZone]}]]
             set anchor [expr {[::Graphics::staticGet_BOTTOM] & [::Graphics::staticGet_HCENTER]}]
         } elseif {[expr {[$basicHudFactory jget ABSOLUTE] == [my getLocation]}]} {
@@ -267,6 +270,7 @@ oo::define ::BasicHud {
         $graphics drawString $string [my jget x] $y [[my jget hudGraphicsPosition] getAnchor]
     }
 }
+jregisterclass {org.allbinary.game.graphics.hud.BasicHud} ::BasicHud
 
 namespace eval ::BasicHud {
 }

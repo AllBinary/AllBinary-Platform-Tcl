@@ -23,14 +23,16 @@ oo::class create ::DownGameKeyEventHandlerBase {
 }
 
 oo::define ::DownGameKeyEventHandlerBase {
-    method initFields_DownGameKeyEventHandlerBase {} {
+    method initDefaults_DownGameKeyEventHandlerBase {} {
         my jset list {}
+    }
+    method initFields_DownGameKeyEventHandlerBase {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
-
     constructor {} {
+        my initDefaults_DownGameKeyEventHandlerBase
         next
         my initFields_DownGameKeyEventHandlerBase
     }
@@ -66,7 +68,8 @@ oo::define ::DownGameKeyEventHandlerBase {
             try {
                 set playerGameInput [[[my jget list] jget objectArray] get $index]
                 $playerGameInput onDownGameKeyEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
@@ -93,7 +96,8 @@ oo::define ::DownGameKeyEventHandlerBase {
                 set eventListenerInterface [[my jget list] get $index]
                 $stringBuffer append [::DownGameKeyEventHandlerBase::staticGet_LISTENER_LABEL]
                 $stringBuffer append [$eventListenerInterface toString]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget TOSTRING] $e
             }
             jpostincr index 1
@@ -101,6 +105,7 @@ oo::define ::DownGameKeyEventHandlerBase {
         return [$stringBuffer toString]
     }
 }
+jregisterclass {org.allbinary.game.input.event.DownGameKeyEventHandlerBase} ::DownGameKeyEventHandlerBase
 
 namespace eval ::DownGameKeyEventHandlerBase {
     variable TOTAL_LISTENERSValue {}
