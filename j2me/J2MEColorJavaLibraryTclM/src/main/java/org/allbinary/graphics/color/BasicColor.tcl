@@ -22,7 +22,7 @@ oo::class create ::BasicColor {
 }
 
 oo::define ::BasicColor {
-    method initFields_BasicColor {} {
+    method initDefaults_BasicColor {} {
         my jset name {}
         my jset value 0
         my jset redComponent 0.0
@@ -33,6 +33,8 @@ oo::define ::BasicColor {
         my jset green 0
         my jset blue 0
         my jset alpha 0
+    }
+    method initFields_BasicColor {} {
         
         
         
@@ -46,8 +48,8 @@ oo::define ::BasicColor {
         return
     }
     
-
     constructor {alphaValue value name} {
+        my initDefaults_BasicColor
         next
         my initFields_BasicColor
         my jset name $name
@@ -62,18 +64,18 @@ oo::define ::BasicColor {
         } else {
             set tempValue $value
         }
-        set alphaInt ([expr {([expr {$tempValue >> 24}]) & 255}])
+        set alphaInt [expr {[expr {$tempValue >> 24}] & 255}]
         my jset alpha [jshort $alphaInt]
-        my jset alphaComponent [expr {([expr {double($alphaInt)}]) / 255.0}]
-        set redInt ([expr {([expr {$tempValue >> 16}]) & 255}])
+        my jset alphaComponent [expr {[expr {double($alphaInt)}] / 255.0}]
+        set redInt [expr {[expr {$tempValue >> 16}] & 255}]
         my jset red [jshort $redInt]
-        my jset redComponent [expr {([expr {double($redInt)}]) / 255.0}]
-        set greenInt ([expr {([expr {$tempValue >> 8}]) & 255}])
+        my jset redComponent [expr {[expr {double($redInt)}] / 255.0}]
+        set greenInt [expr {[expr {$tempValue >> 8}] & 255}]
         my jset green [jshort $greenInt]
-        my jset greenComponent [expr {([expr {double($greenInt)}]) / 255.0}]
-        set blueInt ([expr {($tempValue) & 255}])
+        my jset greenComponent [expr {[expr {double($greenInt)}] / 255.0}]
+        set blueInt [expr {$tempValue & 255}]
         my jset blue [jshort $blueInt]
-        my jset blueComponent [expr {([expr {double($blueInt)}]) / 255.0}]
+        my jset blueComponent [expr {[expr {double($blueInt)}] / 255.0}]
         my jset value $tempValue
     }
     
@@ -101,7 +103,7 @@ oo::define ::BasicColor {
         $stringBuffer appendshort [my jget blue]
         $stringBuffer append " Value: "
         $stringBuffer appendint [my jget value]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -129,6 +131,7 @@ oo::define ::BasicColor {
         return [my jget alphaComponent]
     }
 }
+jregisterclass {org.allbinary.graphics.color.BasicColor} ::BasicColor
 
 namespace eval ::BasicColor {
 }

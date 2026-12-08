@@ -23,7 +23,7 @@ oo::class create ::CollidableDestroyableDamageableLayer {
 }
 
 oo::define ::CollidableDestroyableDamageableLayer {
-    method initFields_CollidableDestroyableDamageableLayer {} {
+    method initDefaults_CollidableDestroyableDamageableLayer {} {
         my jset groupInterface {}
         my jset readyForExplosion false
         my jset initWidth 0
@@ -37,13 +37,15 @@ oo::define ::CollidableDestroyableDamageableLayer {
         my jset isDraggable false
         my jset isDragged false
         my jset isDropped false
+    }
+    method initFields_CollidableDestroyableDamageableLayer {} {
         
-        my jset readyForExplosion false
         
         
-        my jset initX 0
-        my jset initY 0
-        my jset initZ 0
+        
+        
+        
+        
         my jset partInterfaceArrayP [::PartInterfaceUtil::getZeroArray]
         
         my jset allBinaryGameLayerManagerP [::AllBinaryGameLayerManager::getNullInstance]
@@ -54,8 +56,8 @@ oo::define ::CollidableDestroyableDamageableLayer {
     }
     
     
-
     constructor {groupInterface name layerInfo viewPosition} {
+        my initDefaults_CollidableDestroyableDamageableLayer
         next $name $layerInfo $viewPosition [::CollidableNeverCollideBehaviorFactory::getInstance]
         my initFields_CollidableDestroyableDamageableLayer
         my jset initWidth [$layerInfo getWidth]
@@ -76,24 +78,28 @@ oo::define ::CollidableDestroyableDamageableLayer {
         my jset initZ $z
     }
     
-
-    method paint {graphics} {
-        next $graphics
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
+        my [jsupermethod [self class] paint] $graphics
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method damage {damage damageType} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
     method getDamage {damageType} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
     method isDestroyed {} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -110,7 +116,7 @@ oo::define ::CollidableDestroyableDamageableLayer {
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
         my jset allBinaryGameLayerManagerP $allBinaryGameLayerManager
         if {[expr {[my jget allBinaryGameLayerManagerP] eq {}}]} {
-            error [jexception RuntimeException {}]
+            ::error [jexception RuntimeException {}]
         }
     }
     
@@ -248,18 +254,18 @@ oo::define ::CollidableDestroyableDamageableLayer {
     method toStringAppend {stringBuffer} {
         set commonSeps [::CommonSeps::getInstance]
         set positionStrings [::PositionStrings::getInstance]
-        next $stringBuffer
+        my [jsupermethod [self class] toStringAppend] $stringBuffer
         $stringBuffer append [$commonSeps jget NEW_LINE]
         set groupInterfaceArray [my getGroupInterface]
         set size [$groupInterfaceArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            $stringBuffer append [[$groupInterfaceArray get $index] toString]
+            $stringBuffer append [jstr [$groupInterfaceArray get $index]]
             $stringBuffer append [$commonSeps jget COMMA]
         }
         set pickupBehavior [my getPickupBehavior]
         if {[expr {$pickupBehavior ne {}}]} {
             $stringBuffer append [$commonSeps jget NEW_LINE]
-            $stringBuffer append [$pickupBehavior toString]
+            $stringBuffer append [jstr $pickupBehavior]
         }
         $stringBuffer append [$commonSeps jget NEW_LINE]
         $stringBuffer append [::CollidableDestroyableDamageableLayer::staticGet_READYFOREXPLOSION]
@@ -279,9 +285,10 @@ oo::define ::CollidableDestroyableDamageableLayer {
     method toString {} {
         set stringBuffer [::StringMaker new]
         my toStringAppend $stringBuffer
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer} ::CollidableDestroyableDamageableLayer {::DestroyableInterface ::DamageableInterface ::PickupCompositeInterface ::SpecialGameInputInterface}
 
 namespace eval ::CollidableDestroyableDamageableLayer {
     variable NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYERValue {}

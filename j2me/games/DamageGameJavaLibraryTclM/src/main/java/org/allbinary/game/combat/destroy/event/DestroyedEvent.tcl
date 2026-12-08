@@ -23,16 +23,18 @@ oo::class create ::DestroyedEvent {
 }
 
 oo::define ::DestroyedEvent {
-    method initFields_DestroyedEvent {} {
+    method initDefaults_DestroyedEvent {} {
         my jset allBinaryGameCanvas {}
         my jset allBinaryLayerInterface {}
+    }
+    method initFields_DestroyedEvent {} {
         my jset allBinaryGameCanvas [::NullGameCanvas::getInstance]
         my jset allBinaryLayerInterface [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]
         return
     }
     
-
     constructor {combatGameCanvas} {
+        my initDefaults_DestroyedEvent
         next [::DestroyedEventHandler::getInstance]
         my initFields_DestroyedEvent
         my setAllBinaryGameCanvas $combatGameCanvas
@@ -63,12 +65,13 @@ oo::define ::DestroyedEvent {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "DestroyedEvent: \n"
         $stringBuffer append "AllBinaryLayerInterface: "
-        $stringBuffer append [[my jget allBinaryLayerInterface] toString]
+        $stringBuffer append [jstr [my jget allBinaryLayerInterface]]
         $stringBuffer append "\nAllBinaryGameCanvas: "
         $stringBuffer append [[::StringUtil::getInstance] toString1 [my getAllBinaryGameCanvas]]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.combat.destroy.event.DestroyedEvent} ::DestroyedEvent
 
 namespace eval ::DestroyedEvent {
 }

@@ -85,7 +85,7 @@ oo::define ::TouchButtonsPaintableComposite {
                 return
             }
             my jset released false
-            [my jget logUtil] putF [[[[[[::StringMaker new] append "GameKey: "] append [[::StringUtil::getInstance] toString1 $gameKey]] append " MotionGestureInput: "] append [[::StringUtil::getInstance] toString1 $motionGestureInput]] toString] [self] [my jget METHOD_NAME]
+            [my jget logUtil] putF [jstr [[[[[::StringMaker new] append "GameKey: "] append [[::StringUtil::getInstance] toString1 $gameKey]] append " MotionGestureInput: "] append [[::StringUtil::getInstance] toString1 $motionGestureInput]]] [self] [my jget METHOD_NAME]
             [my jget inputMappingInterface] processInputMapping $gameKey $motionGestureInput
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -101,7 +101,7 @@ oo::define ::TouchButtonsPaintableComposite {
         return [next {*}$args]
     }
 }
-jregisterclass {org.allbinary.input.motion.button.TouchButtonsPaintableComposite} ::TouchButtonsPaintableComposite
+jregisterclass {org.allbinary.input.motion.button.TouchButtonsPaintableComposite} ::TouchButtonsPaintableComposite {::CompleteMotionGestureInputEventListenerInterface}
 
 namespace eval ::TouchButtonsPaintableComposite {
 }

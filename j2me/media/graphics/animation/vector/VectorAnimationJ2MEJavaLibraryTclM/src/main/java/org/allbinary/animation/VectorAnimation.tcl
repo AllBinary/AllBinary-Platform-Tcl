@@ -46,10 +46,10 @@ oo::define ::VectorAnimation {
         if {[llength $args] == 1} {
             lassign $args basicColor
         set changed false
-        if {[expr {[expr {[my getBasicColorP] eq {}}] || [expr {[[my getBasicColorP] intValue] != [$basicColor intValue]}]}]} {
+        if {[expr {[expr {[my getBasicColorP] eq {}}] || [expr {[junbox [my getBasicColorP] intValue] != [junbox $basicColor intValue]}]}]} {
             set changed true
         }
-        next $basicColor
+        my [jsupermethod [self class] setBasicColorP] $basicColor
         if {$changed} {
             my updateModifiers
         }
@@ -61,10 +61,10 @@ oo::define ::VectorAnimation {
 
     method changeBasicColor {basicColor} {
         set changed false
-        if {[expr {[expr {[my getChangeBasicColor] eq {}}] || [expr {[[my getChangeBasicColor] intValue] != [$basicColor intValue]}]}]} {
+        if {[expr {[expr {[my getChangeBasicColor] eq {}}] || [expr {[junbox [my getChangeBasicColor] intValue] != [junbox $basicColor intValue]}]}]} {
             set changed true
         }
-        next $basicColor
+        my [jsupermethod [self class] changeBasicColor] $basicColor
         if {$changed} {
             my updateModifiers
         }
@@ -76,7 +76,7 @@ oo::define ::VectorAnimation {
         if {[expr {[my jget alphaP] != $alpha}]} {
             set changed true
         }
-        next $alpha
+        my [jsupermethod [self class] setAlpha] $alpha
         if {$changed} {
             my updateModifiers
         }
@@ -179,10 +179,10 @@ oo::define ::VectorAnimation {
     
 
     method getBasicColorP {} {
-        return [next]
+        return [my [jsupermethod [self class] getBasicColorP]]
     }
 }
-jregisterclass {org.allbinary.animation.VectorAnimation} ::VectorAnimation
+jregisterclass {org.allbinary.animation.VectorAnimation} ::VectorAnimation {::VectorAnimationInterface}
 
 namespace eval ::VectorAnimation {
     proc createVectorAnimation {currentPoints2 basicColor animationBehavior} {

@@ -22,10 +22,12 @@ oo::class create ::BasicArrayListUtil {
 }
 
 oo::define ::BasicArrayListUtil {
-    method initFields_BasicArrayListUtil {} {
+    method initDefaults_BasicArrayListUtil {} {
         my jset NULL_ARRAY_OF_ARRAY {}
         my jset myRandomFactory {}
         my jset immutableInstance {}
+    }
+    method initFields_BasicArrayListUtil {} {
         my jset NULL_ARRAY_OF_ARRAY [jarrayof 0 {jarray 0 {}}]
         my jset myRandomFactory [::MyRandomFactory::getInstance]
         my jset immutableInstance [::ImmutableBasicArrayList new "Immutable" 0]
@@ -33,6 +35,7 @@ oo::define ::BasicArrayListUtil {
     }
 
     constructor {} {
+        my initDefaults_BasicArrayListUtil
         next
         my initFields_BasicArrayListUtil
     }
@@ -75,7 +78,7 @@ oo::define ::BasicArrayListUtil {
             $stringBuffer append $S_LABEL
             $stringBuffer appendint [$usedList size]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -84,6 +87,7 @@ oo::define ::BasicArrayListUtil {
     }
     
 }
+jregisterclass {org.allbinary.util.BasicArrayListUtil} ::BasicArrayListUtil
 
 namespace eval ::BasicArrayListUtil {
     variable instanceValue {}
@@ -119,7 +123,7 @@ namespace eval ::BasicArrayListUtil {
         $list add [$commonPhoneStrings jget EIGHT]
         $list add [$commonPhoneStrings jget NINE]
         [::BasicArrayListUtil::getInstance] reverse $list
-        puts [jstr [$list toString]]
+        puts [jstr [jstr $list]]
     }
 }
 

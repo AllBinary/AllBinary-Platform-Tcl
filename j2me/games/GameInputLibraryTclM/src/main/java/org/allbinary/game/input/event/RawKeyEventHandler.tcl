@@ -117,7 +117,7 @@ oo::define ::RawKeyEventHandler {
             try {
                 set eventListenerInterface [[my jget eventListenerInterfaceList] get $index]
                 $stringBuffer append [::RawKeyEventHandler::staticGet_LISTENER_LABEL]
-                $stringBuffer append [$eventListenerInterface toString]
+                $stringBuffer append [jstr $eventListenerInterface]
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
                 set commonStrings [::CommonStrings::getInstance]
@@ -125,7 +125,7 @@ oo::define ::RawKeyEventHandler {
             }
             jpostincr index 1
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 jregisterclass {org.allbinary.game.input.event.RawKeyEventHandler} ::RawKeyEventHandler

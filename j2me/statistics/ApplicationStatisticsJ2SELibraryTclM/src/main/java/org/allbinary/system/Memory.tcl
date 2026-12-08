@@ -23,16 +23,20 @@ oo::class create ::Memory {
 }
 
 oo::define ::Memory {
+    method initDefaults_Memory {} {
+    }
     method initFields_Memory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_Memory
         next
         my initFields_Memory
     }
     
 }
+jregisterclass {org.allbinary.system.Memory} ::Memory
 
 namespace eval ::Memory {
     proc getInfo {} {
@@ -43,7 +47,7 @@ namespace eval ::Memory {
         $stringBuffer appendlong [[::Runtime::getRuntime] maxMemory]
         $stringBuffer append " Total: "
         $stringBuffer appendlong [[::Runtime::getRuntime] totalMemory]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 

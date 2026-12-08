@@ -141,7 +141,7 @@ oo::define ::DemoCanvas {
         if {[llength $args] == 1} {
             lassign $args displayChangeEvent
         try {
-            [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonLabels] jget START_LABEL]] append [[my jget displayInfo] toString]] toString] [self] [[my jget canvasStrings] jget ON_DISPLAY_CHANGE_EVENT]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonLabels] jget START_LABEL]] append [jstr [my jget displayInfo]]]] [self] [[my jget canvasStrings] jget ON_DISPLAY_CHANGE_EVENT]
             set scrollSelectionForm [my getMenuForm]
             if {[expr {$scrollSelectionForm ne {}}]} {
                 set formType [[::FormTypeFactory::getInstance] getFormType]
@@ -226,7 +226,7 @@ oo::define ::DemoCanvas {
         set items [$commandTextItemArrayFactory getInstance [my getCommandStack] [[my jget basicColorFactory] jget BLACK] [[my jget basicColorFactory] jget WHITE]]
         set formType [[::FormTypeFactory::getInstance] getFormType]
         set rectangle [[my jget formUtil] createFormRectangle]
-        ::PreLogUtil::put [[[[::StringMaker new] append [[my jget commonLabels] jget START_LABEL]] append [[my jget displayInfo] toString]] toString] [self] "initMenu"
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append [[my jget commonLabels] jget START_LABEL]] append [jstr [my jget displayInfo]]]] [self] "initMenu"
         set scrollSelectionForm [::CommandCurrentSelectionFormFactory::getInstance [[::StringUtil::getInstance] jget EMPTY_STRING] $items $rectangle $formType 15 true [[my jget basicColorFactory] jget BLACK] [[my jget basicColorFactory] jget WHITE]]
         my setMenuForm $scrollSelectionForm
         set formType2 [[::FormTypeFactory::getInstance] getFormType]
@@ -305,7 +305,7 @@ oo::define ::DemoCanvas {
             } else {
                 if {[expr {[my jget lastKeyNotMapped] != $keyCode}]} {
                     my jset lastKeyNotMapped $keyCode
-                    [my jget logUtil] putF [[[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode] toString] [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT]
+                    [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode]] [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT]
                 }
             }
         } on error {e jcatchOptions} {
@@ -326,7 +326,7 @@ oo::define ::DemoCanvas {
                 set gameKeyEvent [[my jget gameKeyEventFactory] getInstanceForInput [self] $gameKey]
                 [::UpGameKeyEventHandler::getInstance] fireEvent $gameKeyEvent
             } else {
-                [my jget logUtil] putF [[[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode] toString] [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT]
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode]] [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT]
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -370,7 +370,7 @@ oo::define ::DemoCanvas {
     
 
     method isGameOver {} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonStrings] jget NOT_IMPLEMENTED]] append " since not a game"] toString] [self] "isGameOver"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonStrings] jget NOT_IMPLEMENTED]] append " since not a game"]] [self] "isGameOver"
         return false
     }
     
@@ -444,7 +444,7 @@ oo::define ::DemoCanvas {
     
 
     method updateDemoState {} {
-        ::PreLogUtil::put [[[::SmallIntegerSingletonFactory::getInstance] createInstance [my jget state]] toString] [self] [my jget SET_STATE]
+        ::PreLogUtil::put [jstr [[::SmallIntegerSingletonFactory::getInstance] createInstance [my jget state]]] [self] [my jget SET_STATE]
         [my getBasicGameDemoPaintable] setState [my jget state]
         if {[expr {[my jget state] == 0}]} {
             my jset highScoresPaintable [::NullPaintable::getInstance]
@@ -499,7 +499,7 @@ oo::define ::DemoCanvas {
     method start {args} {
         if {[llength $args] == 0} {
         set gameCanvas [my jget gameCanvas]
-        ::PreLogUtil::put [[[[::StringMaker new] append "Game Thread in DemoCanvas: "] append [[my jget stringUtil] toString1 $gameCanvas]] toString] [self] [[my jget commonStrings] jget START]
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append "Game Thread in DemoCanvas: "] append [[my jget stringUtil] toString1 $gameCanvas]]] [self] [[my jget commonStrings] jget START]
         my jset canvasThread [[my jget threadFactoryUtil] getInstanceGameCanvasRunnable $gameCanvas]
         [my jget gameCanvas] setThread [my jget canvasThread]
         [my jget threadFactoryUtil] start [my jget canvasThread]
@@ -525,7 +525,7 @@ oo::define ::DemoCanvas {
     
     method process {args} {
         if {[llength $args] == 0} {
-        next
+        my [jsupermethod [self class] process]
         [my getMenuInputProcessor] processInputList
         my preDemoProcess
         if {[expr {[my jget state] == 0}]} {
@@ -665,7 +665,7 @@ oo::define ::DemoCanvas {
     
 
     method setRunning {running} {
-        next $running
+        my [jsupermethod [self class] setRunning] $running
         try {
             set features [::Features::getInstance]
             set openGLFeatureFactory [::OpenGLFeatureFactory::getInstance]
@@ -687,7 +687,7 @@ oo::define ::DemoCanvas {
     method end {} {
         set progressCanvas [::ProgressCanvasFactory::getInstance]
         set features [::Features::getInstance]
-        [my jget baseGameStatistics] add [[[[[::StringMaker new] append [::DemoCanvas::staticGet_BOT_GAME_STATS]] append [[my jget baseGameStatistics] toString]] append [[::CommonSeps::getInstance] jget NEW_LINE]] toString]
+        [my jget baseGameStatistics] add [jstr [[[[::StringMaker new] append [::DemoCanvas::staticGet_BOT_GAME_STATS]] append [jstr [my jget baseGameStatistics]]] append [[::CommonSeps::getInstance] jget NEW_LINE]]]
         [my jget baseGameStatistics] init
         if {[$features isFeature [[::MainFeatureFactory::getInstance] jget LOAD_ONDEMAND]]} {
             $progressCanvas start
@@ -858,15 +858,15 @@ oo::define ::DemoCanvas {
     
 
     method getTitle {} {
-        return [next]
+        return [my [jsupermethod [self class] getTitle]]
     }
     
 
     method isPaused {} {
-        return [next]
+        return [my [jsupermethod [self class] isPaused]]
     }
 }
-jregisterclass {org.allbinary.game.displayable.canvas.DemoCanvas} ::DemoCanvas
+jregisterclass {org.allbinary.game.displayable.canvas.DemoCanvas} ::DemoCanvas {::GameCanvasRunnableInterface ::MenuListener ::DisplayChangeEventListener ::DemoPaintableInterface}
 
 namespace eval ::DemoCanvas {
     variable idValue {}

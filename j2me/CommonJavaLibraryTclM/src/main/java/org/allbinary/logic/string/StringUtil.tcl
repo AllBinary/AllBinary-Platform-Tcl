@@ -22,25 +22,27 @@ oo::class create ::StringUtil {
 }
 
 oo::define ::StringUtil {
-    method initFields_StringUtil {} {
+    method initDefaults_StringUtil {} {
         my jset INIT_STRING {}
         my jset NULL_STRING {}
         my jset EMPTY_STRING {}
         my jset ONE_EMPTY_STRING_ARRAY {}
         my jset ONE_EMPTY_STRING_ARRAY_OF_ARRAYS {}
         my jset stringArray {}
+    }
+    method initFields_StringUtil {} {
         my jset INIT_STRING ""
         my jset NULL_STRING "null"
         my jset EMPTY_STRING ""
-        my jset ONE_EMPTY_STRING_ARRAY [jarrayfrom [list [my jget EMPTY_STRING]]]
+        my jset ONE_EMPTY_STRING_ARRAY [jarrayfrom [list [my jget EMPTY_STRING]] {ClassOrInterfaceType}]
         my jset ONE_EMPTY_STRING_ARRAY_OF_ARRAYS [jarrayof 0 {jarray 0 {}}]
-        my jset stringArray [jarray 0 {}]
+        my jset stringArray [jarray 0 {} {ClassOrInterfaceType}]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_StringUtil
         next
         my initFields_StringUtil
     }
@@ -70,12 +72,13 @@ oo::define ::StringUtil {
 
     method toString1 {anyType} {
         if {[expr {$anyType ne {}}]} {
-            return [$anyType toString]
+            return [jstr $anyType]
         } else {
             return [my jget NULL_STRING]
         }
     }
 }
+jregisterclass {org.allbinary.logic.string.StringUtil} ::StringUtil
 
 namespace eval ::StringUtil {
     variable instanceValue {}

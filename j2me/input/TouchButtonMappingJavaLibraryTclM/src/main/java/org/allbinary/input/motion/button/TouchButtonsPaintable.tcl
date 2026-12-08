@@ -23,11 +23,13 @@ oo::class create ::TouchButtonsPaintable {
 }
 
 oo::define ::TouchButtonsPaintable {
-    method initFields_TouchButtonsPaintable {} {
+    method initDefaults_TouchButtonsPaintable {} {
         my jset foregroundBasicColor {}
         my jset foregroundColor 0
         my jset basicSetColorUtil {}
         my jset touchButtonFactory {}
+    }
+    method initFields_TouchButtonsPaintable {} {
         
         
         my jset basicSetColorUtil [::BasicColorSetUtil::getInstance]
@@ -35,12 +37,12 @@ oo::define ::TouchButtonsPaintable {
         return
     }
     
-
     constructor {basicColor} {
+        my initDefaults_TouchButtonsPaintable
         next
         my initFields_TouchButtonsPaintable
         my jset foregroundBasicColor $basicColor
-        my jset foregroundColor [$basicColor intValue]
+        my jset foregroundColor [junbox $basicColor intValue]
     }
     
 
@@ -58,6 +60,7 @@ oo::define ::TouchButtonsPaintable {
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonsPaintable} ::TouchButtonsPaintable
 
 namespace eval ::TouchButtonsPaintable {
 }

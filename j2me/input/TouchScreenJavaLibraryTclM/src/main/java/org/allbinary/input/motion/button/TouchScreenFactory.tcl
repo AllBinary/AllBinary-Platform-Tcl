@@ -104,7 +104,7 @@ oo::define ::TouchScreenFactory {
         $stringBuffer appendboolean [my isMultiTouchDistinct]
         $stringBuffer append " TouchScreenType: "
         $stringBuffer append [[::StringUtil::getInstance] toString1 [my getTouchScreenType]]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 jregisterclass {org.allbinary.input.motion.button.TouchScreenFactory} ::TouchScreenFactory

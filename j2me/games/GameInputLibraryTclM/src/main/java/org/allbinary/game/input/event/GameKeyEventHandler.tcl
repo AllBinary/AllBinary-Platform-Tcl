@@ -22,12 +22,14 @@ oo::class create ::GameKeyEventHandler {
 }
 
 oo::define ::GameKeyEventHandler {
-    method initFields_GameKeyEventHandler {} {
+    method initDefaults_GameKeyEventHandler {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset pressGameKeyEventHandler {}
         my jset upGameKeyEventHandler {}
         my jset downGameKeyEventHandler {}
+    }
+    method initFields_GameKeyEventHandler {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset pressGameKeyEventHandler [::PressGameKeyEventHandler::getInstance]
@@ -37,6 +39,7 @@ oo::define ::GameKeyEventHandler {
     }
 
     constructor {} {
+        my initDefaults_GameKeyEventHandler
         next
         my initFields_GameKeyEventHandler
     }
@@ -51,7 +54,7 @@ oo::define ::GameKeyEventHandler {
     
 
     method addListenerForPlayer {eventListenerInterface playerInputId} {
-        [my jget logUtil] putF [$eventListenerInterface toString] [self] [[my jget commonStrings] jget ADD_LISTENER]
+        [my jget logUtil] putF [jstr $eventListenerInterface] [self] [[my jget commonStrings] jget ADD_LISTENER]
         [my jget pressGameKeyEventHandler] addListenerSingleThreaded $eventListenerInterface
         [[my jget upGameKeyEventHandler] getInstanceForPlayer $playerInputId] addListenerSingleThreaded $eventListenerInterface
         [[my jget downGameKeyEventHandler] getInstanceForPlayer $playerInputId] addListenerSingleThreaded $eventListenerInterface
@@ -59,7 +62,7 @@ oo::define ::GameKeyEventHandler {
     
 
     method addListener {eventListenerInterface} {
-        [my jget logUtil] putF [$eventListenerInterface toString] [self] [[my jget commonStrings] jget ADD_LISTENER]
+        [my jget logUtil] putF [jstr $eventListenerInterface] [self] [[my jget commonStrings] jget ADD_LISTENER]
         [my jget pressGameKeyEventHandler] addListenerSingleThreaded $eventListenerInterface
         [my jget upGameKeyEventHandler] addListenerSingleThreaded $eventListenerInterface
         [my jget downGameKeyEventHandler] addListenerSingleThreaded $eventListenerInterface
@@ -67,12 +70,13 @@ oo::define ::GameKeyEventHandler {
     
 
     method removeListener {eventListenerInterface} {
-        [my jget logUtil] putF [$eventListenerInterface toString] [self] [[my jget commonStrings] jget REMOVE_LISTENER]
+        [my jget logUtil] putF [jstr $eventListenerInterface] [self] [[my jget commonStrings] jget REMOVE_LISTENER]
         [my jget pressGameKeyEventHandler] removeListenerSingleThreaded $eventListenerInterface
         [my jget upGameKeyEventHandler] removeListenerSingleThreaded $eventListenerInterface
         [my jget downGameKeyEventHandler] removeListenerSingleThreaded $eventListenerInterface
     }
 }
+jregisterclass {org.allbinary.game.input.event.GameKeyEventHandler} ::GameKeyEventHandler
 
 namespace eval ::GameKeyEventHandler {
     variable instanceValue {}

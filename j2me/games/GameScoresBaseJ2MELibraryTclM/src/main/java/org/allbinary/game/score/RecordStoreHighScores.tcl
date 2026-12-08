@@ -61,7 +61,7 @@ oo::define ::RecordStoreHighScores {
     method getRecordId {args} {
         if {[llength $args] == 1} {
             lassign $args abeClientInformation
-        return [[my jget platformRecordIdUtil] getRecordId $abeClientInformation [[[[[::StringMaker new] append [[::CommonSeps::getInstance] jget UNDERSCORE]] append [my getName]] append [my jget RECORD_ID]] toString]]
+        return [[my jget platformRecordIdUtil] getRecordId $abeClientInformation [jstr [[[[::StringMaker new] append [[::CommonSeps::getInstance] jget UNDERSCORE]] append [my getName]] append [my jget RECORD_ID]]]]
             return
         }
         return [next {*}$args]
@@ -71,7 +71,7 @@ oo::define ::RecordStoreHighScores {
     method addHighScore {newHighScore} {
         set recordStore [::NullRecordStore::staticGet_NULL_RECORD_STORE]
         try {
-            [my jget logUtil] putF [[[[::StringMaker new] append "Adding HighScore: "] appendlong [$newHighScore getScore]] toString] [self] [[my jget commonStrings] jget ADD]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Adding HighScore: "] appendlong [$newHighScore getScore]]] [self] [[my jget commonStrings] jget ADD]
             if {[my isTooManyHighScores]} {
                 [my jget logUtil] putF "Removing Lowest Score" [self] [[my jget commonStrings] jget ADD]
                 my removeLowestHighScore
@@ -122,7 +122,7 @@ oo::define ::RecordStoreHighScores {
                 }
             }
             if {[expr {[$bestHighScore getId] != [expr {-1}]}]} {
-                [my jget logUtil] putF [[[[::StringMaker new] append "Removing Lowest HighScore: "] appendlong [$bestHighScore getScore]] toString] [self] [[my jget commonStrings] jget LOAD]
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append "Removing Lowest HighScore: "] appendlong [$bestHighScore getScore]]] [self] [[my jget commonStrings] jget LOAD]
                 $recordStore deleteRecord [$bestHighScore getId]
             }
         } on error {e jcatchOptions} {
@@ -200,7 +200,7 @@ oo::define ::RecordStoreHighScores {
         if {[expr {[expr {[my getList] ne {}}] && [expr {[[my getList] size] < [my jget MAXHIGHSCORES]}]}]} {
             return false
         } else {
-            [my jget logUtil] putF [[[[::StringMaker new] append "HighScores RecordStore Max Reached: "] appendint [my jget MAXHIGHSCORES]] toString] [self] "isTooManyHighScores"
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "HighScores RecordStore Max Reached: "] appendint [my jget MAXHIGHSCORES]]] [self] "isTooManyHighScores"
             return true
         }
     }
@@ -234,7 +234,7 @@ oo::define ::RecordStoreHighScores {
 
     method toString {} {
         set stringBuffer [::StringMaker new]
-        $stringBuffer append [next]
+        $stringBuffer append [my [jsupermethod [self class] toString]]
         set list [my getList]
         set size [$list size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
@@ -242,7 +242,7 @@ oo::define ::RecordStoreHighScores {
             $stringBuffer append [$highScore getScoreString]
             $stringBuffer append [[::CommonSeps::getInstance] jget COMMA_SEP]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 jregisterclass {org.allbinary.game.score.RecordStoreHighScores} ::RecordStoreHighScores

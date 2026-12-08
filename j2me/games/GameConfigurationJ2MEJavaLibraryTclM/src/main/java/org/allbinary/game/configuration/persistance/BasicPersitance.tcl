@@ -59,7 +59,7 @@ oo::define ::BasicPersitance {
         set size [[my jget idList] size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set integer [[[my jget idList] jget objectArray] get $index]
-            my delete $abeClientInformation [$integer intValue]
+            my delete $abeClientInformation [junbox $integer intValue]
         }
         my clear
     }
@@ -68,7 +68,7 @@ oo::define ::BasicPersitance {
     method delete {abeClientInformation deleteId} {
         set recordStore [::NullRecordStore::staticGet_NULL_RECORD_STORE]
         try {
-            [my jget logUtil] putF [[[[::StringMaker new] append [[my jget persistanceStrings] jget DELETING_WITH_ID]] appendint $deleteId] toString] [self] [[my jget commonStrings] jget delete]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget persistanceStrings] jget DELETING_WITH_ID]] appendint $deleteId]] [self] [[my jget commonStrings] jget delete]
             set recordStore [::RecordStore::openRecordStore [my getRecordId $abeClientInformation] true]
             $recordStore deleteRecord $deleteId
         } on error {e jcatchOptions} {

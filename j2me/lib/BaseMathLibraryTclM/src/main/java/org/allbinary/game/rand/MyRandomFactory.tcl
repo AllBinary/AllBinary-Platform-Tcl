@@ -23,17 +23,19 @@ oo::class create ::MyRandomFactory {
 }
 
 oo::define ::MyRandomFactory {
-    method initFields_MyRandomFactory {} {
+    method initDefaults_MyRandomFactory {} {
         my jset mathUtil {}
         my jset rand {}
+    }
+    method initFields_MyRandomFactory {} {
         my jset mathUtil [::MathUtil::getInstance]
         
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_MyRandomFactory
         next
         my initFields_MyRandomFactory
         my jset rand [::Random new [clock milliseconds]]
@@ -46,8 +48,8 @@ oo::define ::MyRandomFactory {
     
 
     method getNextInt {range} {
-        set div [jint [expr {([jdiv [::Integer::staticGet_MAX_VALUE] $range]) + 1}]]
-        return ([jdiv [[my jget rand] nextInt] $div])
+        set div [jint [expr {[jdiv [::Integer::staticGet_MAX_VALUE] $range] + 1}]]
+        return [jdiv [[my jget rand] nextInt] $div]
     }
     
 
@@ -109,6 +111,7 @@ oo::define ::MyRandomFactory {
     }
     
 }
+jregisterclass {org.allbinary.game.rand.MyRandomFactory} ::MyRandomFactory
 
 namespace eval ::MyRandomFactory {
     variable instanceValue {}
@@ -139,10 +142,10 @@ namespace eval ::MyRandomFactory {
         for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
             [$stringBuilder appendint [$randomFactory getAbsoluteNextInt 3]] append [$commonSeps jget COMMA]
         }
-        puts [jstr [$stringBuilder toString]]
+        puts [jstr [jstr $stringBuilder]]
         $stringBuilder delete 0 [$stringBuilder length]
-        set intArray [jarray 52 0]
-        set intArray2 [jarray 52 0]
+        set intArray [jarray 52 0 {INT}]
+        set intArray2 [jarray 52 0 {INT}]
         set size [$intArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             $intArray set $index $index
@@ -152,12 +155,12 @@ namespace eval ::MyRandomFactory {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             [$stringBuilder appendint [$intArray get $index]] append [$commonSeps jget COMMA]
         }
-        puts [jstr [$stringBuilder toString]]
+        puts [jstr [jstr $stringBuilder]]
         $stringBuilder delete 0 [$stringBuilder length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             [$stringBuilder appendint [$intArray2 get $index]] append [$commonSeps jget COMMA]
         }
-        puts [jstr [$stringBuilder toString]]
+        puts [jstr [jstr $stringBuilder]]
         set found false
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set found false
@@ -167,7 +170,7 @@ namespace eval ::MyRandomFactory {
                 }
             }
             if {[expr {!$found}]} {
-                error [jexception RuntimeException {}]
+                ::error [jexception RuntimeException {}]
             }
         }
     }

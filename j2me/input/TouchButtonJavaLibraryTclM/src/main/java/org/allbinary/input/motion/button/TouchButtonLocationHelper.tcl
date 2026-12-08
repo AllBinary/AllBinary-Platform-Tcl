@@ -22,13 +22,15 @@ oo::class create ::TouchButtonLocationHelper {
 }
 
 oo::define ::TouchButtonLocationHelper {
-    method initFields_TouchButtonLocationHelper {} {
+    method initDefaults_TouchButtonLocationHelper {} {
         my jset totalColumns 0
         my jset totalRows 0
         my jset columnsRemainder 0
         my jset rowsRemainder 0
         my jset columnsRemainderHalf 0
         my jset rowsRemainderHalf 0
+    }
+    method initFields_TouchButtonLocationHelper {} {
         
         
         
@@ -38,18 +40,18 @@ oo::define ::TouchButtonLocationHelper {
         return
     }
     
-
     constructor {} {
+        my initDefaults_TouchButtonLocationHelper
         next
         my initFields_TouchButtonLocationHelper
         set buttonSize [[::CommonButtons::getInstance] jget STANDARD_BUTTON_SIZE]
         set displayInfo [::DisplayInfoSingleton::getInstance]
         my jset totalColumns [expr {round([expr {[expr {double([$displayInfo getLastWidth])}] / [expr {double($buttonSize)}]}])}]
         my jset totalRows [expr {round([expr {[expr {double([$displayInfo getLastHeight])}] / [expr {double($buttonSize)}]}])}]
-        my jset columnsRemainder [expr {[$displayInfo getLastWidth] % $buttonSize}]
-        my jset columnsRemainderHalf ([expr {[my jget columnsRemainder] >> 1}])
-        my jset rowsRemainder [expr {[$displayInfo getLastHeight] % $buttonSize}]
-        my jset rowsRemainderHalf ([expr {[my jget rowsRemainder] >> 1}])
+        my jset columnsRemainder [jrem [$displayInfo getLastWidth] $buttonSize]
+        my jset columnsRemainderHalf [expr {[my jget columnsRemainder] >> 1}]
+        my jset rowsRemainder [jrem [$displayInfo getLastHeight] $buttonSize]
+        my jset rowsRemainderHalf [expr {[my jget rowsRemainder] >> 1}]
     }
     
 
@@ -97,9 +99,10 @@ oo::define ::TouchButtonLocationHelper {
         $stringBuffer appendint [my jget columnsRemainderHalf]
         $stringBuffer append " rowsRemainderHalf: "
         $stringBuffer appendint [my jget rowsRemainderHalf]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonLocationHelper} ::TouchButtonLocationHelper
 
 namespace eval ::TouchButtonLocationHelper {
 }

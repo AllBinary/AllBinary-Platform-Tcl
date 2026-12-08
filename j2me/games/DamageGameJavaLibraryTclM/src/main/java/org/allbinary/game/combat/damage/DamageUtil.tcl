@@ -22,17 +22,19 @@ oo::class create ::DamageUtil {
 }
 
 oo::define ::DamageUtil {
-    method initFields_DamageUtil {} {
+    method initDefaults_DamageUtil {} {
         my jset logUtil {}
         my jset COLLIDE {}
+    }
+    method initFields_DamageUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset COLLIDE "collide"
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_DamageUtil
         next
         my initFields_DamageUtil
     }
@@ -49,15 +51,16 @@ oo::define ::DamageUtil {
         if {[expr {$damage > 20000}]} {
             set stringBuffer [::StringMaker new]
             $stringBuffer append "Collision "
-            $stringBuffer append [$collidableInterfaceCompositeInterface1 toString]
+            $stringBuffer append [jstr $collidableInterfaceCompositeInterface1]
             $stringBuffer append " with: "
-            $stringBuffer append [$collidableInterfaceCompositeInterface toString]
+            $stringBuffer append [jstr $collidableInterfaceCompositeInterface]
             $stringBuffer append " damage: "
             $stringBuffer appendint $damage
-            [my jget logUtil] putF [$stringBuffer toString] $collidableInterfaceCompositeInterface1 [my jget COLLIDE]
+            [my jget logUtil] putF [jstr $stringBuffer] $collidableInterfaceCompositeInterface1 [my jget COLLIDE]
         }
     }
 }
+jregisterclass {org.allbinary.game.combat.damage.DamageUtil} ::DamageUtil
 
 namespace eval ::DamageUtil {
     variable instanceValue {}

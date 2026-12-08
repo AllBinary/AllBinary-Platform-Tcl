@@ -22,15 +22,18 @@ oo::class create ::HighScoresHelperBase {
 }
 
 oo::define ::HighScoresHelperBase {
-    method initFields_HighScoresHelperBase {} {
+    method initDefaults_HighScoresHelperBase {} {
         my jset logUtil {}
         my jset highScoresArrayP {}
+    }
+    method initFields_HighScoresHelperBase {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset highScoresArrayP [[::LastFetchHighScoresFactory::getInstance] jget highScoresArray]
         return
     }
 
     constructor {} {
+        my initDefaults_HighScoresHelperBase
         next
         my initFields_HighScoresHelperBase
     }
@@ -39,7 +42,7 @@ oo::define ::HighScoresHelperBase {
     method setHighScoresArray {highScoresArrayP} {
         if {[expr {$highScoresArrayP ne {}}]} {
             set commonStrings [::CommonStrings::getInstance]
-            [my jget logUtil] putF [[[[::StringMaker new] append [$commonStrings jget START]] appendint [$highScoresArrayP length]] toString] [self] "setHighScoresArray"
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [$commonStrings jget START]] appendint [$highScoresArrayP length]]] [self] "setHighScoresArray"
         } else {
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] putF [$commonStrings jget START] [self] "setHighScoresArray"
@@ -54,7 +57,7 @@ oo::define ::HighScoresHelperBase {
     
 
     method isAnyHighScores {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -75,6 +78,7 @@ oo::define ::HighScoresHelperBase {
     method selectHighScores {} {
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresHelperBase} ::HighScoresHelperBase {::HighScoresHelperBaseInterface}
 
 namespace eval ::HighScoresHelperBase {
 }

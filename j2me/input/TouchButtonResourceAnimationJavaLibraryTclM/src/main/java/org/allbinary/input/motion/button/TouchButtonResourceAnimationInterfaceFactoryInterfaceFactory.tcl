@@ -23,20 +23,26 @@ oo::class create ::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory 
 }
 
 oo::define ::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
+    method initDefaults_TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {} {
+    }
     method initFields_TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {} {
         return
     }
     
     
-
     constructor {name} {
+        my initDefaults_TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
         next $name [[::StdUtil::getInstance] createHashtable] [[::StdUtil::getInstance] createHashtable] [[::StdUtil::getInstance] createHashtable]
         my initFields_TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
     }
     
-
-    method init {level} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args level
         my initImageCache [::ImageCacheFactory::getInstance] $level
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -45,7 +51,7 @@ oo::define ::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
             return
         }
         set portion 140
-        set loadingString [[[[::StringMaker new] append [my toString]] append " Loading: "] toString]
+        set loadingString [jstr [[[::StringMaker new] append [jstr [self]]] append " Loading: "]]
         set index 0
         set progressCanvas [::ProgressCanvasFactory::getInstance]
         $progressCanvas addPortion $portion $loadingString [jpostincr index 1]
@@ -114,7 +120,7 @@ oo::define ::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
         } else {
             my add [$touchButtonStartResource jget HINT] $nullAnimationFactory
         }
-        next $level
+        my [jsupermethod [self class] init] $level
     }
     
 
@@ -123,19 +129,23 @@ oo::define ::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
         if {[expr {$level == [[$resourceLoadingLevelFactory jget LOAD_TOUCH] getLevel]}]} {
             return true
         } else {
-            return [next $level]
+            return [my [jsupermethod [self class] isLoadingLevel] $level]
         }
     }
     
-
-    method isFeature {} {
+    method isFeature {args} {
+        if {[llength $args] == 0} {
         if {[expr {![[::Features::getInstance] isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]}]} {
             return true
         } else {
             return false
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory} ::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
 
 namespace eval ::TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
     proc createFactory {} {

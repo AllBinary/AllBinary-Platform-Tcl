@@ -23,12 +23,14 @@ oo::class create ::HighScoresCanvasLevelChangeInputProcessor {
 }
 
 oo::define ::HighScoresCanvasLevelChangeInputProcessor {
-    method initFields_HighScoresCanvasLevelChangeInputProcessor {} {
+    method initDefaults_HighScoresCanvasLevelChangeInputProcessor {} {
         my jset displayInfoSingleton {}
         my jset INSTRUCTIONS {}
         my jset myFontProcessor {}
         my jset anchor 0
         my jset fontHeight 0
+    }
+    method initFields_HighScoresCanvasLevelChangeInputProcessor {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
         my jset INSTRUCTIONS "(Right = Next Track, Left = Previous Track)"
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
@@ -37,8 +39,8 @@ oo::define ::HighScoresCanvasLevelChangeInputProcessor {
         return
     }
     
-
     constructor {highScoresCanvas} {
+        my initDefaults_HighScoresCanvasLevelChangeInputProcessor
         next $highScoresCanvas
         my initFields_HighScoresCanvasLevelChangeInputProcessor
     }
@@ -60,8 +62,8 @@ oo::define ::HighScoresCanvasLevelChangeInputProcessor {
         [::GameKeyEventHandler::getInstance] removeListener [self]
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         set list [my getGameKeyEventList]
         set size [$list size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
@@ -75,16 +77,20 @@ oo::define ::HighScoresCanvasLevelChangeInputProcessor {
             [my getHighScoresCanvas] executeUpdate
         }
         $list clear
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method paint {graphics} {
         [my jget myFontProcessor] process $graphics
         set width [[my jget displayInfoSingleton] getLastWidth]
-        set topScoresWidth ([expr {[[$graphics getFont] stringWidth [my jget INSTRUCTIONS]] >> 1}])
-        $graphics drawString [my jget INSTRUCTIONS] [jint [expr {([expr {$width >> 1}]) - $topScoresWidth}]] [jint [expr {[my jget fontHeight] * 2}]] [my jget anchor]
+        set topScoresWidth [expr {[[$graphics getFont] stringWidth [my jget INSTRUCTIONS]] >> 1}]
+        $graphics drawString [my jget INSTRUCTIONS] [jint [expr {[expr {$width >> 1}] - $topScoresWidth}]] [jint [expr {[my jget fontHeight] * 2}]] [my jget anchor]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresCanvasLevelChangeInputProcessor} ::HighScoresCanvasLevelChangeInputProcessor {::UpdateMyFontInterface}
 
 namespace eval ::HighScoresCanvasLevelChangeInputProcessor {
 }

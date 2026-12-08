@@ -23,83 +23,85 @@ oo::class create ::AllBinaryLayer {
 }
 
 oo::define ::AllBinaryLayer {
-    method initFields_AllBinaryLayer {} {
+    method initDefaults_AllBinaryLayer {} {
         my jset viewPositionEvent {}
         my jset halfWidth 0
         my jset halfHeight 0
         my jset name {}
         my jset viewPosition {}
+    }
+    method initFields_AllBinaryLayer {} {
         my jset viewPositionEvent [::ViewPositionEvent new [self]]
-        my jset halfWidth 0
-        my jset halfHeight 0
+        
+        
         
         my jset viewPosition [::ViewPositionBase::staticGet_NULL_VIEW_POSITION]
         return
     }
     
-
     constructor {name rectangle viewPosition} {
+        my initDefaults_AllBinaryLayer
         next [$rectangle getWidth] [$rectangle getHeight]
         my initFields_AllBinaryLayer
         set localName {}
-        set localName [[[[[::StringMaker new] append $name] append [[::CommonSeps::getInstance] jget COLON]] append [::Integer::toHexString [[::TsUtil::getInstance] hashCode1 [self]]]] toString]
+        set localName [jstr [[[[::StringMaker new] append $name] append [[::CommonSeps::getInstance] jget COLON]] append [::Integer::toHexString [[::TsUtil::getInstance] hashCode1 [self]]]]]
         my jset name $localName
         set point [$rectangle getPoint]
         my setPosition [$point getX] [$point getY] [$point getZ]
-        my setHalfWidth ([expr {[my getWidth] >> 1}])
-        my setHalfHeight ([expr {[my getHeight] >> 1}])
+        my setHalfWidth [expr {[my getWidth] >> 1}]
+        my setHalfHeight [expr {[my getHeight] >> 1}]
         my jset viewPosition $viewPosition
         [my jget viewPosition] setAllbinaryLayer [self]
     }
     
 
     method setPosition {x y z} {
-        next $x $y $z
+        my [jsupermethod [self class] setPosition] $x $y $z
     }
     
 
     method moveDXYZ {dx dy dz} {
-        next $dx $dy $dz
+        my [jsupermethod [self class] moveDXYZ] $dx $dy $dz
     }
     
 
     method getXP {} {
-        return [next]
+        return [my [jsupermethod [self class] getXP]]
     }
     
 
     method getYP {} {
-        return [next]
+        return [my [jsupermethod [self class] getYP]]
     }
     
 
     method getZP {} {
-        return [next]
+        return [my [jsupermethod [self class] getZP]]
     }
     
 
     method getWidth {} {
-        return [next]
+        return [my [jsupermethod [self class] getWidth]]
     }
     
 
     method getHeight {} {
-        return [next]
+        return [my [jsupermethod [self class] getHeight]]
     }
     
 
     method setVisible {visible} {
-        next $visible
+        my [jsupermethod [self class] setVisible] $visible
     }
     
 
     method isVisible {} {
-        return [next]
+        return [my [jsupermethod [self class] isVisible]]
     }
     
 
     method paint {graphics} {
-        next $graphics
+        my [jsupermethod [self class] paint] $graphics
     }
     
 
@@ -122,7 +124,7 @@ oo::define ::AllBinaryLayer {
     
 
     method getZ2 {} {
-        return [jint ([expr {[my getZP] + [my getDepth]}])]
+        return [jint [jlong [expr {[my getZP] + [my getDepth]}]]]
     }
     
 
@@ -235,9 +237,10 @@ oo::define ::AllBinaryLayer {
     method toString {} {
         set stringBuffer [::StringMaker new]
         my toStringAppend $stringBuffer
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.layer.AllBinaryLayer} ::AllBinaryLayer {::LayerInterface}
 
 namespace eval ::AllBinaryLayer {
     variable NULL_ALLBINARY_LAYERValue {}

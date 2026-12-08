@@ -56,7 +56,7 @@ oo::define ::GameInputProcessorComposite {
     
 
     method toString {} {
-        return [[[[[::StringMaker new] append [next]] append [my jget NAME_LABEL]] append [my jget name]] toString]
+        return [jstr [[[[::StringMaker new] append [my [jsupermethod [self class] toString]]] append [my jget NAME_LABEL]] append [my jget name]]]
     }
 }
 jregisterclass {org.allbinary.game.input.GameInputProcessorComposite} ::GameInputProcessorComposite

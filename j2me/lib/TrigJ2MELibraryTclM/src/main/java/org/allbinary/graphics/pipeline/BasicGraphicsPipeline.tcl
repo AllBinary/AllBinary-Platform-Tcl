@@ -22,16 +22,18 @@ oo::class create ::BasicGraphicsPipeline {
 }
 
 oo::define ::BasicGraphicsPipeline {
-    method initFields_BasicGraphicsPipeline {} {
+    method initDefaults_BasicGraphicsPipeline {} {
         my jset pointBasicArrayList {}
         my jset noDecimalTrigTable {}
+    }
+    method initFields_BasicGraphicsPipeline {} {
         
         my jset noDecimalTrigTable [::NoDecimalTrigTable::getInstance]
         return
     }
     
-
     constructor {points} {
+        my initDefaults_BasicGraphicsPipeline
         next
         my initFields_BasicGraphicsPipeline
         my jset pointBasicArrayList $points
@@ -55,7 +57,7 @@ oo::define ::BasicGraphicsPipeline {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set secondPoint [[[my jget pointBasicArrayList] jget objectArray] get $index]
             if {[expr {[$secondPoint getX] != 1000}]} {
-                $newBasicArrayList add [$pointFactory createXY [expr {[$secondPoint getX] + $x}] [expr {[$secondPoint getY] + $y}]]
+                $newBasicArrayList add [$pointFactory createXY [jint [expr {[$secondPoint getX] + $x}]] [jint [expr {[$secondPoint getY] + $y}]]]
             } else {
                 $newBasicArrayList add $secondPoint
             }
@@ -85,9 +87,9 @@ oo::define ::BasicGraphicsPipeline {
             if {[expr {[$secondPoint getX] != 1000}]} {
                 set sin [[my jget noDecimalTrigTable] sin $angle]
                 set cos [[my jget noDecimalTrigTable] cos $angle]
-                set y [expr {[$secondPoint getY] * $sin}]
-                set secondX [expr {([expr {[$secondPoint getX] * $cos}]) - $y}]
-                set secondY [expr {([expr {[$secondPoint getX] * $sin}]) + ([expr {[$secondPoint getY] * $cos}])}]
+                set y [jlong [expr {[$secondPoint getY] * $sin}]]
+                set secondX [jlong [expr {[jlong [expr {[$secondPoint getX] * $cos}]] - $y}]]
+                set secondY [jlong [expr {[jlong [expr {[$secondPoint getX] * $sin}]] + [jlong [expr {[$secondPoint getY] * $cos}]]}]]
                 set point [$pointFactory createXY [jdiv [jint $secondX] 10000] [jdiv [jint $secondY] 10000]]
                 $newBasicArrayList add $point
             } else {
@@ -100,7 +102,7 @@ oo::define ::BasicGraphicsPipeline {
 
     method mirror {width} {
         set pointFactory [::PointFactory::getInstance]
-        set halfWidth ([expr {$width >> 1}])
+        set halfWidth [expr {$width >> 1}]
         set newBasicArrayList [::BasicArrayListD new]
         set secondPoint {}
         set newX 0
@@ -111,9 +113,9 @@ oo::define ::BasicGraphicsPipeline {
             if {[expr {[$secondPoint getX] != 1000}]} {
                 set newX 0
                 if {[expr {[$secondPoint getX] > $halfWidth}]} {
-                    set newX [expr {$halfWidth - ([expr {[$secondPoint getX] - $halfWidth}])}]
+                    set newX [jint [expr {$halfWidth - [jint [expr {[$secondPoint getX] - $halfWidth}]]}]]
                 } else {
-                    set newX [expr {$halfWidth + ([expr {$halfWidth - [$secondPoint getX]}])}]
+                    set newX [jint [expr {$halfWidth + [jint [expr {$halfWidth - [$secondPoint getX]}]]}]]
                 }
                 set point [$pointFactory createXY $newX [$secondPoint getY]]
                 $newBasicArrayList add $point
@@ -129,6 +131,7 @@ oo::define ::BasicGraphicsPipeline {
         return [my jget pointBasicArrayList]
     }
 }
+jregisterclass {org.allbinary.graphics.pipeline.BasicGraphicsPipeline} ::BasicGraphicsPipeline
 
 namespace eval ::BasicGraphicsPipeline {
 }

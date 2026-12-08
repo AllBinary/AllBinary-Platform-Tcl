@@ -22,13 +22,16 @@ oo::class create ::NumberOnOwnGroupSequenceAIFactory {
 }
 
 oo::define ::NumberOnOwnGroupSequenceAIFactory {
-    method initFields_NumberOnOwnGroupSequenceAIFactory {} {
+    method initDefaults_NumberOnOwnGroupSequenceAIFactory {} {
         my jset logUtil {}
+    }
+    method initFields_NumberOnOwnGroupSequenceAIFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_NumberOnOwnGroupSequenceAIFactory
         next
         my initFields_NumberOnOwnGroupSequenceAIFactory
     }
@@ -51,20 +54,21 @@ oo::define ::NumberOnOwnGroupSequenceAIFactory {
         $stringBuffer appendint [$artificialIntelligenceInterface length]
         $stringBuffer append " + 1"
         set commonStrings [::CommonStrings::getInstance]
-        [my jget logUtil] putF [$stringBuffer toString] [self] [$commonStrings jget GET_INSTANCE]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] [$commonStrings jget GET_INSTANCE]
         if {[expr {[jint [expr {[$artificialIntelligenceInterface length] - 1}]] > [$list size]}]} {
-            error [jexception Exception "Not enough AI properties."]
+            ::error [jexception Exception "Not enough AI properties."]
         }
         if {[expr {[jint [expr {[$artificialIntelligenceInterface length] - 1}]] < [$list size]}]} {
-            error [jexception Exception "Too Many AI properties."]
+            ::error [jexception Exception "Too Many AI properties."]
         }
-        set numberOnSameTeam [jarray [$list size] {}]
+        set numberOnSameTeam [jarray [$list size] {} {ClassOrInterfaceType}]
         for {set index 0} {[expr {$index < [$numberOnSameTeam length]}]} {jpostincr index 1} {
             $numberOnSameTeam set $index [[$list jget objectArray] get $index]
         }
         return [::NumberOnOwnGroupSequenceAI new $numberOnSameTeam $artificialIntelligenceInterface $ownerLayerInterface $gameInput]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAIFactory} ::NumberOnOwnGroupSequenceAIFactory
 
 namespace eval ::NumberOnOwnGroupSequenceAIFactory {
 }

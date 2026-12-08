@@ -22,13 +22,16 @@ oo::class create ::ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
 }
 
 oo::define ::ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
-    method initFields_ArtificialIntelligenceInterfaceFactoryInterfaceFactory {} {
+    method initDefaults_ArtificialIntelligenceInterfaceFactoryInterfaceFactory {} {
         my jset list {}
+    }
+    method initFields_ArtificialIntelligenceInterfaceFactoryInterfaceFactory {} {
         my jset list [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_ArtificialIntelligenceInterfaceFactoryInterfaceFactory
         next
         my initFields_ArtificialIntelligenceInterfaceFactoryInterfaceFactory
     }
@@ -42,7 +45,7 @@ oo::define ::ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
 
     method getInstanceFromCollection {hashtable} {
         set typeInteger [$hashtable get [::BasicAI::staticGet_ID]]
-        set type [$typeInteger intValue]
+        set type [junbox $typeInteger intValue]
         set artificialIntelligenceInterfaceFactoryInterface [[[my jget list] jget objectArray] get [jint [expr {$type - 1}]]]
         return $artificialIntelligenceInterfaceFactoryInterface
     }
@@ -52,6 +55,7 @@ oo::define ::ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
         [my jget list] add $artificialIntelligenceInterfaceFactoryInterface
     }
 }
+jregisterclass {org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterfaceFactory} ::ArtificialIntelligenceInterfaceFactoryInterfaceFactory
 
 namespace eval ::ArtificialIntelligenceInterfaceFactoryInterfaceFactory {
     variable SINGLETONValue {}

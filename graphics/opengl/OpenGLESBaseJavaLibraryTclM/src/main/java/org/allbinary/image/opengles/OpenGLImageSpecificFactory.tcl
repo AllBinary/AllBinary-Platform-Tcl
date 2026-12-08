@@ -22,15 +22,18 @@ oo::class create ::OpenGLImageSpecificFactory {
 }
 
 oo::define ::OpenGLImageSpecificFactory {
-    method initFields_OpenGLImageSpecificFactory {} {
+    method initDefaults_OpenGLImageSpecificFactory {} {
         my jset imageFactory {}
         my jset updating false
+    }
+    method initFields_OpenGLImageSpecificFactory {} {
         my jset imageFactory [::OpenGLImageFactory::staticGet_NULL_OPENGL_IMAGE_FACTORY]
         my jset updating false
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLImageSpecificFactory
         next
         my initFields_OpenGLImageSpecificFactory
     }
@@ -39,7 +42,7 @@ oo::define ::OpenGLImageSpecificFactory {
 
     method setImageFactory {imageFactory} {
         my jset imageFactory $imageFactory
-        ::PreLogUtil::put [[[[::StringMaker new] append "Selected Image Factory: "] append [[::StringUtil::getInstance] toString1 [my jget imageFactory]]] toString] [self] "setImageFactory"
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append "Selected Image Factory: "] append [[::StringUtil::getInstance] toString1 [my jget imageFactory]]]] [self] "setImageFactory"
     }
     
 
@@ -47,6 +50,7 @@ oo::define ::OpenGLImageSpecificFactory {
         return [my jget imageFactory]
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLImageSpecificFactory} ::OpenGLImageSpecificFactory
 
 namespace eval ::OpenGLImageSpecificFactory {
     variable instanceValue {}

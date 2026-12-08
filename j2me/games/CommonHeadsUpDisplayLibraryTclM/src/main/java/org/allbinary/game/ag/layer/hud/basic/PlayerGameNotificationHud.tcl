@@ -72,7 +72,7 @@ oo::define ::PlayerGameNotificationHud {
 
     method updateMeasurement {graphics} {
         try {
-            next $graphics
+            my [jsupermethod [self class] updateMeasurement] $graphics
             set font [$graphics getFont]
             my jset width [$font stringWidth [my jget string]]
             [my jget processor] process
@@ -100,10 +100,10 @@ oo::define ::PlayerGameNotificationHud {
     method add {args} {
         if {[llength $args] == 4} {
             lassign $args string seconds basicColor permanent
-        if {[$permanent booleanValue]} {
+        if {[junbox $permanent booleanValue]} {
             if {[expr {[my jget lastString] ne $string}]} {
                 my jset lastString $string
-                [my jget logUtil] putF [[[[::StringMaker new] append [my jget PERMANENT_GAME_NOTIFICATION]] append $string] toString] [self] [[my jget commonStrings] jget ADD]
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append [my jget PERMANENT_GAME_NOTIFICATION]] append $string]] [self] [[my jget commonStrings] jget ADD]
             }
             [my jget permanentGameNotification] add $string $seconds $basicColor
             [my jget circularIndexUtil] setSize [[my jget permanentGameNotification] getSize]
@@ -146,7 +146,7 @@ oo::define ::PlayerGameNotificationHud {
         [my jget point] setX [my getX]
         [my jget point] setY [my getY]
         set time [[[my jget gameNotification] jget timeList] removeAt 0]
-        set iTime [jint [expr {[$time intValue] * 1000}]]
+        set iTime [jint [expr {[junbox $time intValue] * 1000}]]
         if {[expr {$iTime == 0}]} {
             set iTime 500
         }
@@ -168,7 +168,7 @@ oo::define ::PlayerGameNotificationHud {
         [my jget point] setX [my getX]
         [my jget point] setY [my getY]
         set time [[[[my jget permanentGameNotification] jget timeList] jget objectArray] get $index]
-        [my jget timeDelayHelper] jset delay [jint [expr {[$time intValue] * 1000}]]
+        [my jget timeDelayHelper] jset delay [jint [expr {[junbox $time intValue] * 1000}]]
         my setBasicColorP [[[[my jget permanentGameNotification] jget colorList] jget objectArray] get $index]
         [my jget circularIndexUtil] next
     }
@@ -182,10 +182,10 @@ oo::define ::PlayerGameNotificationHud {
 
     method paint {graphics} {
         [my jget myFontProcessor] process $graphics
-        next $graphics [my jget string]
+        my [jsupermethod [self class] paintString] $graphics [my jget string]
     }
 }
-jregisterclass {org.allbinary.game.ag.layer.hud.basic.PlayerGameNotificationHud} ::PlayerGameNotificationHud
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.PlayerGameNotificationHud} ::PlayerGameNotificationHud {::UpdateMyFontInterface}
 
 namespace eval ::PlayerGameNotificationHud {
 }

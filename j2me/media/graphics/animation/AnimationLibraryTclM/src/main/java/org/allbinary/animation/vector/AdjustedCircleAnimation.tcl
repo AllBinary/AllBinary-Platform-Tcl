@@ -23,18 +23,20 @@ oo::class create ::AdjustedCircleAnimation {
 }
 
 oo::define ::AdjustedCircleAnimation {
+    method initDefaults_AdjustedCircleAnimation {} {
+        my jset xAdjustment 0
+        my jset yAdjustment 0
+    }
     method initFields_AdjustedCircleAnimation {} {
-        my jset xAdjustment 0
-        my jset yAdjustment 0
-        my jset xAdjustment 0
-        my jset yAdjustment 0
+        
+        
         return
     }
     
     
     
-
     constructor {width height basicColor} {
+        my initDefaults_AdjustedCircleAnimation
         next $width $height $basicColor
         my initFields_AdjustedCircleAnimation
     }
@@ -45,16 +47,20 @@ oo::define ::AdjustedCircleAnimation {
         my jset yAdjustment $yAdjustment
     }
     
-
-    method init {innerWidth} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args innerWidth
         if {[::AndroidUtil::isAndroid]} {
-            set widthPortion ([jdiv ([jint [expr {([jdiv $innerWidth 3]) * 10}]]) 7])
-            my jset xAdjustment [expr {-([expr {([expr {[my jget width] >> 1}]) - $widthPortion}])}]
+            set widthPortion [jdiv [jint [expr {[jdiv $innerWidth 3] * 10}]] 7]
+            my jset xAdjustment [expr {-[expr {[expr {[my jget width] >> 1}] - $widthPortion}]}]
             my jset yAdjustment [my jget xAdjustment]
         } else {
-            my jset xAdjustment [expr {-([expr {([expr {[my jget width] >> 1}]) - $innerWidth}])}]
+            my jset xAdjustment [expr {-[expr {[expr {[my jget width] >> 1}] - $innerWidth}]}]
             my jset yAdjustment [my jget xAdjustment]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -63,6 +69,7 @@ oo::define ::AdjustedCircleAnimation {
         $graphics drawArc [jint [expr {$x + [my jget xAdjustment]}]] [jint [expr {$y + [my jget yAdjustment]}]] [my jget width] [my jget height] 0 [my jget TOTAL_ANGLE]
     }
 }
+jregisterclass {org.allbinary.animation.vector.AdjustedCircleAnimation} ::AdjustedCircleAnimation
 
 namespace eval ::AdjustedCircleAnimation {
     proc createAnimation {width height xAdjustment yAdjustment basicColor} {

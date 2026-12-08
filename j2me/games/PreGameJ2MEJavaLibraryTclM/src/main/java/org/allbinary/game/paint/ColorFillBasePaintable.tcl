@@ -23,16 +23,18 @@ oo::class create ::ColorFillBasePaintable {
 }
 
 oo::define ::ColorFillBasePaintable {
-    method initFields_ColorFillBasePaintable {} {
+    method initDefaults_ColorFillBasePaintable {} {
         my jset basicColor {}
         my jset colorP 0
+    }
+    method initFields_ColorFillBasePaintable {} {
         my jset basicColor [[::BasicColorFactory::getInstance] jget WHITE]
-        my jset colorP 0
+        
         return
     }
     
-
     constructor {basicColor} {
+        my initDefaults_ColorFillBasePaintable
         next
         my initFields_ColorFillBasePaintable
         my setBasicColorP $basicColor
@@ -41,7 +43,7 @@ oo::define ::ColorFillBasePaintable {
 
     method setBasicColorP {basicColor} {
         my jset basicColor $basicColor
-        my setColor [[my getBasicColorP] intValue]
+        my setColor [junbox [my getBasicColorP] intValue]
     }
     
 
@@ -54,15 +56,20 @@ oo::define ::ColorFillBasePaintable {
         return [my jget colorP]
     }
     
-
-    method setColor {color} {
+    method setColor {args} {
+        if {[llength $args] == 1} {
+            lassign $args color
         my jset colorP $color
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method paint {graphics} {
     }
 }
+jregisterclass {org.allbinary.game.paint.ColorFillBasePaintable} ::ColorFillBasePaintable {::ColorCompositeInterface}
 
 namespace eval ::ColorFillBasePaintable {
 }

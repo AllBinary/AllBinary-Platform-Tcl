@@ -23,12 +23,14 @@ oo::class create ::MotionGestureEvent {
 }
 
 oo::define ::MotionGestureEvent {
-    method initFields_MotionGestureEvent {} {
+    method initDefaults_MotionGestureEvent {} {
         my jset motionGesture {}
         my jset id 0
         my jset previousPoint {}
         my jset currentPoint {}
         my jset commonLabels {}
+    }
+    method initFields_MotionGestureEvent {} {
         my jset motionGesture [[::TouchMotionGestureFactory::getInstance] jget NO_MOTION]
         
         my jset previousPoint [[::PointFactory::getInstance] jget ZERO_ZERO]
@@ -37,8 +39,8 @@ oo::define ::MotionGestureEvent {
         return
     }
     
-
     constructor {source id motionGesture} {
+        my initDefaults_MotionGestureEvent
         next $source
         my initFields_MotionGestureEvent
         my jset id $id
@@ -85,8 +87,8 @@ oo::define ::MotionGestureEvent {
         $stringBuffer append [::MotionGestureEvent::staticGet_PREVIOUS]
         $stringBuffer append [$stringUtil toString1 [my jget previousPoint]]
         $stringBuffer append [::MotionGestureEvent::staticGet_HASHCODE]
-        $stringBuffer appendint [jint [[::TsUtil::getInstance] hashCode1 [self]]]
-        return [$stringBuffer toString]
+        $stringBuffer appendint [[::TsUtil::getInstance] hashCode1 [self]]
+        return [jstr $stringBuffer]
     }
     
 
@@ -94,6 +96,7 @@ oo::define ::MotionGestureEvent {
         return [my jget id]
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.observer.MotionGestureEvent} ::MotionGestureEvent
 
 namespace eval ::MotionGestureEvent {
     variable PREVIOUSValue {}

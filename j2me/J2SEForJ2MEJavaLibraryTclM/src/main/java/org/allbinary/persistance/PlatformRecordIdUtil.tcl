@@ -22,13 +22,16 @@ oo::class create ::PlatformRecordIdUtil {
 }
 
 oo::define ::PlatformRecordIdUtil {
-    method initFields_PlatformRecordIdUtil {} {
+    method initDefaults_PlatformRecordIdUtil {} {
         my jset PLATFORM_SHORT_NAME {}
+    }
+    method initFields_PlatformRecordIdUtil {} {
         my jset PLATFORM_SHORT_NAME "JSE"
         return
     }
 
     constructor {} {
+        my initDefaults_PlatformRecordIdUtil
         next
         my initFields_PlatformRecordIdUtil
     }
@@ -36,9 +39,10 @@ oo::define ::PlatformRecordIdUtil {
     
 
     method getRecordId {abeClientInformation baseRecordId} {
-        return [[[[[[::StringMaker new] append [$abeClientInformation toShortString]] append [[::CommonSeps::getInstance] jget UNDERSCORE]] append [my jget PLATFORM_SHORT_NAME]] append $baseRecordId] toString]
+        return [jstr [[[[[::StringMaker new] append [$abeClientInformation toShortString]] append [[::CommonSeps::getInstance] jget UNDERSCORE]] append [my jget PLATFORM_SHORT_NAME]] append $baseRecordId]]
     }
 }
+jregisterclass {org.allbinary.persistance.PlatformRecordIdUtil} ::PlatformRecordIdUtil
 
 namespace eval ::PlatformRecordIdUtil {
     variable instanceValue {}

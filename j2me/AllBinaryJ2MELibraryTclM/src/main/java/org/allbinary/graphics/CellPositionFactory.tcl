@@ -53,7 +53,7 @@ oo::define ::CellPositionFactory {
         $stringBuffer appendint $columns
         $stringBuffer append " rows: "
         $stringBuffer appendint $rows
-        [my jget logUtil] putF [$stringBuffer toString] [self] [$commonStrings jget INIT]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] [$commonStrings jget INIT]
         my jset cellPositionArray [jarrayof $columns {jarray $rows {}}]
         my jset columns $columns
         my jset rows $rows
@@ -71,7 +71,7 @@ oo::define ::CellPositionFactory {
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
-            [my jget logUtil] put [[[[[[[[[[::StringMaker new] append "columns: "] appendint [my getColumns]] append " rows: "] appendint [my getRows]] append " col: "] appendint $i_column] append " row: "] appendint $i_row] toString] [self] [$commonStrings jget GET_INSTANCE] $e
+            [my jget logUtil] put [jstr [[[[[[[[[::StringMaker new] append "columns: "] appendint [my getColumns]] append " rows: "] appendint [my getRows]] append " col: "] appendint $i_column] append " row: "] appendint $i_row]] [self] [$commonStrings jget GET_INSTANCE] $e
             return [my jget NONE]
         }
     }

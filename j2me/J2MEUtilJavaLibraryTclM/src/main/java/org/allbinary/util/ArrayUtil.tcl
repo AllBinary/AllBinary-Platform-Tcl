@@ -10,13 +10,16 @@ oo::class create ::ArrayUtil {
 }
 
 oo::define ::ArrayUtil {
-    method initFields_ArrayUtil {} {
+    method initDefaults_ArrayUtil {} {
         my jset mathUtil {}
+    }
+    method initFields_ArrayUtil {} {
         my jset mathUtil [::MathUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_ArrayUtil
         next
         my initFields_ArrayUtil
     }
@@ -29,63 +32,63 @@ oo::define ::ArrayUtil {
     
 
     method copyOfType {original newLength newType} {
-        set copy [jarray $newLength {}]
+        set copy [jarray $newLength {} {ClassOrInterfaceType}]
         jarraycopy $original 0 $copy 0 [[my jget mathUtil] min [$original length] $newLength]
         return $copy
     }
     
 
     method copyOfbyte {original newLength} {
-        set copy [jarray $newLength 0]
+        set copy [jarray $newLength 0 {BYTE}]
         jarraycopy $original 0 $copy 0 [[my jget mathUtil] min [$original length] $newLength]
         return $copy
     }
     
 
     method copyOfshort {original newLength} {
-        set copy [jarray $newLength 0]
+        set copy [jarray $newLength 0 {SHORT}]
         jarraycopy $original 0 $copy 0 [[my jget mathUtil] min [$original length] $newLength]
         return $copy
     }
     
 
     method copyOfint {original newLength} {
-        set copy [jarray $newLength 0]
+        set copy [jarray $newLength 0 {INT}]
         jarraycopy $original 0 $copy 0 [[my jget mathUtil] min [$original length] $newLength]
         return $copy
     }
     
 
     method copyOflong {original newLength} {
-        set copy [jarray $newLength 0]
+        set copy [jarray $newLength 0 {LONG}]
         jarraycopy $original 0 $copy 0 [[my jget mathUtil] min [$original length] $newLength]
         return $copy
     }
     
 
     method copyOfchar {original newLength} {
-        set copy [jarray $newLength 0]
+        set copy [jarray $newLength 0 {CHAR}]
         jarraycopy $original 0 $copy 0 [[my jget mathUtil] min [$original length] $newLength]
         return $copy
     }
     
 
     method copyOffloat {original newLength} {
-        set copy [jarray $newLength 0.0]
+        set copy [jarray $newLength 0.0 {FLOAT}]
         jarraycopy $original 0 $copy 0 [[my jget mathUtil] min [$original length] $newLength]
         return $copy
     }
     
 
     method copyOfdouble {original newLength} {
-        set copy [jarray $newLength 0.0]
+        set copy [jarray $newLength 0.0 {DOUBLE}]
         jarraycopy $original 0 $copy 0 [[my jget mathUtil] min [$original length] $newLength]
         return $copy
     }
     
 
     method copyOfboolean {original newLength} {
-        set copy [jarray $newLength false]
+        set copy [jarray $newLength false {BOOLEAN}]
         jarraycopy $original 0 $copy 0 [[my jget mathUtil] min [$original length] $newLength]
         return $copy
     }
@@ -110,8 +113,8 @@ oo::define ::ArrayUtil {
         set rowIndex 0
         for {set y 0} {[expr {$y <= [jdiv $length 2]}]} {jpostincr y 1} {
             for {set x 0} {[expr {$x < $width}]} {jpostincr x 1} {
-                set rowIndex ([jint [expr {([jint [expr {$length - $y}]]) * $width}]])
-                set index [jint [expr {$x + ([jint [expr {$y * $width}]])}]]
+                set rowIndex [jint [expr {[jint [expr {$length - $y}]] * $width}]]
+                set index [jint [expr {$x + [jint [expr {$y * $width}]]}]]
                 set temp [$intArray get $index]
                 $intArray set $index [$intArray get [jint [expr {$rowIndex + $x}]]]
                 $intArray set [jint [expr {$rowIndex + $x}]] $temp
@@ -134,7 +137,7 @@ oo::define ::ArrayUtil {
             $stringBuffer append [$commonSeps jget BRACE_CLOSE]
             $stringBuffer append [$commonSeps jget NEW_LINE]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -145,7 +148,7 @@ oo::define ::ArrayUtil {
             $stringBuffer append [[::StringUtil::getInstance] toString1 [$objectArray get $index]]
             $stringBuffer append [$commonSeps jget COMMA_SEP]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -156,9 +159,10 @@ oo::define ::ArrayUtil {
             $stringBuffer appendbyte [$byteArray get $index]
             $stringBuffer append [$commonSeps jget COMMA_SEP]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.util.ArrayUtil} ::ArrayUtil
 
 namespace eval ::ArrayUtil {
     variable instanceValue {}

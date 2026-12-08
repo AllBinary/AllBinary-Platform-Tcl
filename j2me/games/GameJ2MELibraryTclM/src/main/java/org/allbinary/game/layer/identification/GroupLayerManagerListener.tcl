@@ -23,17 +23,19 @@ oo::class create ::GroupLayerManagerListener {
 }
 
 oo::define ::GroupLayerManagerListener {
-    method initFields_GroupLayerManagerListener {} {
+    method initDefaults_GroupLayerManagerListener {} {
         my jset logUtil {}
         my jset list {}
+    }
+    method initFields_GroupLayerManagerListener {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset list [::BasicArrayListD new]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_GroupLayerManagerListener
         next
         my initFields_GroupLayerManagerListener
         [::LayerManagerEventHandler::getInstance] addListener [self]
@@ -88,7 +90,7 @@ oo::define ::GroupLayerManagerListener {
             if {[expr {$id != $index}]} {
                 set groupSize [my getGroupSizeById $index]
                 if {[expr {$groupSize != 0}]} {
-                    [my jget logUtil] putF [[[[::StringMaker new] append "Group Size: "] appendint $groupSize] toString] [self] "areAllOtherGroupsEmpty"
+                    [my jget logUtil] putF [jstr [[[::StringMaker new] append "Group Size: "] appendint $groupSize]] [self] "areAllOtherGroupsEmpty"
                     return false
                 }
             }
@@ -130,11 +132,15 @@ oo::define ::GroupLayerManagerListener {
         return true
     }
     
-
-    method init {total} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args total
         while {[expr {[[my jget list] size] <= [jint [expr {$total + 1}]]}]} {
             [my jget list] add [::BasicArrayListD new]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -153,7 +159,7 @@ oo::define ::GroupLayerManagerListener {
             set id [jint [[$groupInterfaceArray get $index] getGroupId]]
             set groupList [[[my jget list] jget objectArray] get $id]
             if {[expr {$groupList eq {}}]} {
-                [my jget logUtil] putF [[[[::StringMaker new] append "id: "] appendint $id] toString] [self] "onCreateLayerManagerEvent"
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append "id: "] appendint $id]] [self] "onCreateLayerManagerEvent"
             }
             if {[expr {![$groupList contains $layerInterface]}]} {
                 $groupList add $layerInterface
@@ -192,9 +198,10 @@ oo::define ::GroupLayerManagerListener {
             $stringBuffer appendint [$groupList size]
             $stringBuffer append $SPACE
         }
-        [my jget logUtil] putF [$stringBuffer toString] [self] "log"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "log"
     }
 }
+jregisterclass {org.allbinary.game.layer.identification.GroupLayerManagerListener} ::GroupLayerManagerListener
 
 namespace eval ::GroupLayerManagerListener {
     variable SINGLETONValue {}

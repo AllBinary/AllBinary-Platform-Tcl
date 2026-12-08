@@ -82,13 +82,13 @@ oo::define ::HighScoresCanvas {
     
 
     method open {} {
-        next
+        my [jsupermethod [self class] open]
         [my jget highScoresCanvasInputProcessor] open
     }
     
 
     method close {} {
-        next
+        my [jsupermethod [self class] close]
         [my jget highScoresCanvasInputProcessor] close
     }
     
@@ -100,7 +100,7 @@ oo::define ::HighScoresCanvas {
         if {[expr {[my jget waitPaintable] ne [my jget paintable]}]} {
             [my jget highScoresCanvasInputProcessor] paint $graphics
         }
-        next $graphics
+        my [jsupermethod [self class] paint] $graphics
         my jset hasPainted true
             return
         }
@@ -126,7 +126,7 @@ oo::define ::HighScoresCanvas {
     method setHighScoresArray {highScoresArray} {
         try {
             if {[expr {$highScoresArray ne {}}]} {
-                [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonStrings] jget START]] appendint [$highScoresArray length]] toString] [self] "setHighScoresArray"
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonStrings] jget START]] appendint [$highScoresArray length]]] [self] "setHighScoresArray"
             } else {
                 [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "setHighScoresArray"
             }
@@ -141,7 +141,7 @@ oo::define ::HighScoresCanvas {
     
 
     method updateCommand {command} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[my jget stringUtil] toString1 $command]] toString] [self] [[my jget commonStrings] jget UPDATE]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[my jget stringUtil] toString1 $command]]] [self] [[my jget commonStrings] jget UPDATE]
         set gameCommandsFactory [::GameCommandsFactory::getInstance]
         if {[[my jget highScoreCommandsFactory] isHighScoreCommand $command]} {
             set index [[my jget highScoreCommandsFactory] getIndex $command]
@@ -163,7 +163,7 @@ oo::define ::HighScoresCanvas {
         }
         my jset currentCommand $command
         my close
-        next
+        my [jsupermethod [self class] initMenu]
         my open
         [my jget repaintBehavior] onChangeRepaint [self]
     }
@@ -179,7 +179,7 @@ oo::define ::HighScoresCanvas {
         [my jget repaintBehavior] onChangeRepaint [self]
     }
 }
-jregisterclass {org.allbinary.game.score.displayable.HighScoresCanvas} ::HighScoresCanvas
+jregisterclass {org.allbinary.game.score.displayable.HighScoresCanvas} ::HighScoresCanvas {::HighScoresResultsListener}
 
 namespace eval ::HighScoresCanvas {
     variable NAMEValue {}

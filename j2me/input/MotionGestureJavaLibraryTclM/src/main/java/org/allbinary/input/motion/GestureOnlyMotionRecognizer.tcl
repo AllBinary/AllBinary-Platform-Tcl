@@ -23,19 +23,21 @@ oo::class create ::GestureOnlyMotionRecognizer {
 }
 
 oo::define ::GestureOnlyMotionRecognizer {
-    method initFields_GestureOnlyMotionRecognizer {} {
+    method initDefaults_GestureOnlyMotionRecognizer {} {
         my jset motionGestureRecognizer {}
         my jset id 0
+    }
+    method initFields_GestureOnlyMotionRecognizer {} {
         
         
         return
     }
     
-
     constructor {} {
+        my initDefaults_GestureOnlyMotionRecognizer
         next
         my initFields_GestureOnlyMotionRecognizer
-        my jset id [GestureOnlyMotionRecognizer jpostinc index 1]
+        my jset id [jstaticinc ::GestureOnlyMotionRecognizer index 1 true]
         my jset motionGestureRecognizer [::MotionGestureRecognizer new [my jget id]]
     }
     
@@ -55,14 +57,19 @@ oo::define ::GestureOnlyMotionRecognizer {
         [my jget motionGestureRecognizer] processReleasedMotionEvent $point $deviceId $modifiers
     }
     
-
-    method processDraggedMotionEvent {x y deviceId modifiers} {
+    method processDraggedMotionEvent {args} {
+        if {[llength $args] == 4} {
+            lassign $args x y deviceId modifiers
         set point [[::GestureOnlyMotionRecognizer::staticGet_pointCircularPool] getNextInstance]
         $point setX $x
         $point setY $y
         [my jget motionGestureRecognizer] processDraggedMotionEvent $point $deviceId $modifiers
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.input.motion.GestureOnlyMotionRecognizer} ::GestureOnlyMotionRecognizer
 
 namespace eval ::GestureOnlyMotionRecognizer {
     variable indexValue {}

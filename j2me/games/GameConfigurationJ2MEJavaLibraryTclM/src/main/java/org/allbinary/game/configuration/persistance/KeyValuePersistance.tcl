@@ -59,7 +59,7 @@ oo::define ::KeyValuePersistance {
             while {[$recordEnum hasNextElement]} {
                 set id [$recordEnum nextRecordId]
                 $stringBuffer delete 0 [$stringBuffer length]
-                [my jget logUtil] putF [[[$stringBuffer append [[my jget persistanceStrings] jget LOADING_ID]] appendint $id] toString] [self] [[my jget persistanceStrings] jget LOAD_ALL]
+                [my jget logUtil] putF [jstr [[$stringBuffer append [[my jget persistanceStrings] jget LOADING_ID]] appendint $id]] [self] [[my jget persistanceStrings] jget LOAD_ALL]
                 set recordAsBytes [[my jget tsUtil] getRecord $recordStore $id]
                 if {[expr {$recordAsBytes ne {}}]} {
                     set byteArrayInputStream [::ByteArrayInputStream new $recordAsBytes]
@@ -90,7 +90,7 @@ oo::define ::KeyValuePersistance {
     method save {abeClientInformation hashtable} {
         set recordStore [::NullRecordStore::staticGet_NULL_RECORD_STORE]
         try {
-            [my jget logUtil] putF [[[[::StringMaker new] append [[my jget persistanceStrings] jget SAVING]] append [[::StringUtil::getInstance] toString1 $hashtable]] toString] [self] [[my jget commonStrings] jget SAVE]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget persistanceStrings] jget SAVING]] append [[::StringUtil::getInstance] toString1 $hashtable]]] [self] [[my jget commonStrings] jget SAVE]
             set recordStore [::RecordStore::openRecordStore [my getRecordId $abeClientInformation] true]
             set byteArrayOutputStream [::ByteArrayOutputStream new]
             set outputStream [::DataOutputStream new $byteArrayOutputStream]
@@ -107,7 +107,7 @@ oo::define ::KeyValuePersistance {
                 $outputStream writeUTF $value
             }
             set tsUtil [::TsUtil::getInstance]
-            set savedGameBytes [$tsUtil getByteArray [$byteArrayOutputStream toString]]
+            set savedGameBytes [$tsUtil getByteArray [jstr $byteArrayOutputStream]]
             $recordStore addRecord $savedGameBytes 0 [$savedGameBytes length]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

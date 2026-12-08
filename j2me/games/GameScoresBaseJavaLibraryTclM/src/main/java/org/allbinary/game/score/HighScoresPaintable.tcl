@@ -23,24 +23,26 @@ oo::class create ::HighScoresPaintable {
 }
 
 oo::define ::HighScoresPaintable {
-    method initFields_HighScoresPaintable {} {
+    method initDefaults_HighScoresPaintable {} {
         my jset displayInfoSingleton {}
         my jset myFontProcessor {}
         my jset basicColor {}
         my jset highScores {}
         my jset anchor 0
         my jset charHeight 0
+    }
+    method initFields_HighScoresPaintable {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset basicColor [[::BasicColorFactory::getInstance] jget WHITE]
         my jset highScores [::NullHighScoresSingletonFactory::getInstance]
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
-        my jset charHeight 0
+        
         return
     }
     
-
     constructor {} {
+        my initDefaults_HighScoresPaintable
         next
         my initFields_HighScoresPaintable
     }
@@ -63,11 +65,11 @@ oo::define ::HighScoresPaintable {
         [my jget myFontProcessor] process $graphics
         set width [[my jget displayInfoSingleton] getLastWidth]
         set height [[my jget displayInfoSingleton] getLastHeight]
-        $graphics setColor [[my getBasicColorP] intValue]
+        $graphics setColor [junbox [my getBasicColorP] intValue]
         set heading [[my jget highScores] getHeading]
-        set topScoresWidth ([expr {[[$graphics getFont] stringWidth $heading] >> 1}])
+        set topScoresWidth [expr {[[$graphics getFont] stringWidth $heading] >> 1}]
         set charHeight [my jget charHeight]
-        $graphics drawString $heading [jint [expr {([expr {$width >> 1}]) - $topScoresWidth}]] $charHeight [my jget anchor]
+        $graphics drawString $heading [jint [expr {[expr {$width >> 1}] - $topScoresWidth}]] $charHeight [my jget anchor]
         $graphics drawString [[my jget highScores] getColumnOneHeading] 10 [jint [expr {$charHeight * 3}]] [my jget anchor]
         set columnTwoHeading [[my jget highScores] getColumnTwoHeading]
         set columnTwoHeadingWidth [[$graphics getFont] stringWidth $columnTwoHeading]
@@ -78,7 +80,7 @@ oo::define ::HighScoresPaintable {
         set size [$list size]
         set vectorIndex 0
         set highScore {}
-        while {[expr {[expr {$vectorIndex < $size}] && [expr {[jint [expr {$charHeight * $index}]] < [jint [expr {$height - ([jint [expr {$charHeight * 2}]])}]]}]}]} {
+        while {[expr {[expr {$vectorIndex < $size}] && [expr {[jint [expr {$charHeight * $index}]] < [jint [expr {$height - [jint [expr {$charHeight * 2}]]}]]}]}]} {
             set highScore [[$list jget objectArray] get $vectorIndex]
             set nextScoreWidth [[$graphics getFont] stringWidth [$highScore getScoreString]]
             if {[expr {$nextScoreWidth > $largestSecondColumnWidth}]} {
@@ -87,7 +89,7 @@ oo::define ::HighScoresPaintable {
             jpostincr vectorIndex 1
         }
         set vectorIndex 0
-        while {[expr {[expr {$vectorIndex < $size}] && [expr {[jint [expr {$charHeight * $index}]] < [jint [expr {$height - ([jint [expr {$charHeight * 2}]])}]]}]}]} {
+        while {[expr {[expr {$vectorIndex < $size}] && [expr {[jint [expr {$charHeight * $index}]] < [jint [expr {$height - [jint [expr {$charHeight * 2}]]}]]}]}]} {
             set highScore [[$list jget objectArray] get $vectorIndex]
             $graphics drawString [$highScore getName] 10 [jint [expr {$charHeight * $index}]] [my jget anchor]
             $graphics drawString [$highScore getScoreString] [jint [expr {[jint [expr {$width - 10}]] - $largestSecondColumnWidth}]] [jint [expr {$charHeight * $index}]] [my jget anchor]
@@ -111,6 +113,7 @@ oo::define ::HighScoresPaintable {
         my jset highScores $highScores
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresPaintable} ::HighScoresPaintable {::ColorChangeListener ::UpdateMyFontInterface}
 
 namespace eval ::HighScoresPaintable {
 }

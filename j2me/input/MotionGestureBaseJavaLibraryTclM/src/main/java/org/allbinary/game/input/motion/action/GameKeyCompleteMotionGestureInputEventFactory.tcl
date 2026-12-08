@@ -22,15 +22,18 @@ oo::class create ::GameKeyCompleteMotionGestureInputEventFactory {
 }
 
 oo::define ::GameKeyCompleteMotionGestureInputEventFactory {
-    method initFields_GameKeyCompleteMotionGestureInputEventFactory {} {
+    method initDefaults_GameKeyCompleteMotionGestureInputEventFactory {} {
         my jset logUtil {}
         my jset eventList {}
+    }
+    method initFields_GameKeyCompleteMotionGestureInputEventFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset eventList [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_GameKeyCompleteMotionGestureInputEventFactory
         next
         my initFields_GameKeyCompleteMotionGestureInputEventFactory
     }
@@ -43,13 +46,14 @@ oo::define ::GameKeyCompleteMotionGestureInputEventFactory {
     
 
     method updateAll {} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] appendint [[my jget eventList] size]] toString] [self] "updateAll"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] appendint [[my jget eventList] size]]] [self] "updateAll"
         for {set index [jint [expr {[[my jget eventList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set gameKeyCompleteMotionGestureInputEvent [[[my jget eventList] jget objectArray] get $index]
             $gameKeyCompleteMotionGestureInputEvent update
         }
     }
 }
+jregisterclass {org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEventFactory} ::GameKeyCompleteMotionGestureInputEventFactory
 
 namespace eval ::GameKeyCompleteMotionGestureInputEventFactory {
     variable SINGLETONValue {}

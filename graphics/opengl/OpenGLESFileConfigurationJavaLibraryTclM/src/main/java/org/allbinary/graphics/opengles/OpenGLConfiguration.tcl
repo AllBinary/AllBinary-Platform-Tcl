@@ -113,14 +113,14 @@ oo::define ::OpenGLConfiguration {
         } else {
             ::error [jexception Exception [string cat "OpenGLConfiguration: Error reading color: " $color]]
         }
-        ::PreLogUtil::put [string cat "Read Configuration: " [my toString]] [self] "read"
+        ::PreLogUtil::put [string cat "Read Configuration: " [jstr [self]]] [self] "read"
     }
     
 
     method write {} {
         set closeable [::NullCloseable::staticGet_NULL_CLOSEABLE]
         try {
-            ::PreLogUtil::put [string cat "Write Configuration: " [my toString]] [self] "write"
+            ::PreLogUtil::put [string cat "Write Configuration: " [jstr [self]]] [self] "write"
             set fileInputStreamFactory [::FileStreamFactory::getInstance]
             set fileOutputStream [$fileInputStreamFactory getFileOutputStreamInstance [[::StringUtil::getInstance] jget EMPTY_STRING] [my jget FILE]]
             set dataOutputStream [::AbDataOutputStream new $fileOutputStream]
@@ -173,7 +173,7 @@ oo::define ::OpenGLConfiguration {
                 ::PreLogUtil::put "OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)" [self] [[my jget commonStrings] jget INIT]
             }
         }
-        ::PreLogUtil::put [my toString] [self] [[my jget commonStrings] jget INIT]
+        ::PreLogUtil::put [jstr [self]] [self] [[my jget commonStrings] jget INIT]
     }
     
 
@@ -302,7 +302,7 @@ oo::define ::OpenGLConfiguration {
         $stringBuffer append [$stringUtil toString1 [my getImageColor]]
         $stringBuffer append " Color: "
         $stringBuffer append [$stringUtil toString1 [my getColor]]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 jregisterclass {org.allbinary.graphics.opengles.OpenGLConfiguration} ::OpenGLConfiguration

@@ -75,7 +75,7 @@ oo::define ::PlayerQueue {
             if {[expr {$sound ne {}}]} {
                 set resource [$sound getResource]
             }
-            ::PreLogUtil::put [[[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append $resource] toString] [self] [[my jget commonStrings] jget PROCESS]
+            ::PreLogUtil::put [jstr [[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append $resource]] [self] [[my jget commonStrings] jget PROCESS]
             return false
         }
     }
@@ -87,7 +87,7 @@ oo::define ::PlayerQueue {
     
 
     method toString {} {
-        return [[[[::StringMaker new] append [::PlayerQueue::staticGet_TOTAL]] appendint [[my jget list] size]] toString]
+        return [jstr [[[::StringMaker new] append [::PlayerQueue::staticGet_TOTAL]] appendint [[my jget list] size]]]
     }
 }
 jregisterclass {org.allbinary.media.audio.PlayerQueue} ::PlayerQueue

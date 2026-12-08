@@ -22,16 +22,18 @@ oo::class create ::RegistrationConfiguration {
 }
 
 oo::define ::RegistrationConfiguration {
-    method initFields_RegistrationConfiguration {} {
+    method initDefaults_RegistrationConfiguration {} {
         my jset registrationCode {}
         my jset NAME {}
+    }
+    method initFields_RegistrationConfiguration {} {
         my jset registrationCode "No Registration Code"
         my jset NAME "registrationid"
         return
     }
     
-
     constructor {} {
+        my initDefaults_RegistrationConfiguration
         next
         my initFields_RegistrationConfiguration
     }
@@ -47,7 +49,7 @@ oo::define ::RegistrationConfiguration {
     
 
     method toString {} {
-        return [[[[::StringMaker new] append "Registration Code: "] append [my getRegistrationCode]] toString]
+        return [jstr [[[::StringMaker new] append "Registration Code: "] append [my getRegistrationCode]]]
     }
     
 
@@ -60,6 +62,7 @@ oo::define ::RegistrationConfiguration {
         return [my jget registrationCode]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration} ::RegistrationConfiguration
 
 namespace eval ::RegistrationConfiguration {
     variable SINGLETONValue {}

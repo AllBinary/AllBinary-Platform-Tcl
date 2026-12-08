@@ -43,11 +43,11 @@ oo::define ::BasicGameResources {
 
     method init {ROOT SIZE} {
         try {
-            set scale [[[[::GameConfigurationCentral::getInstance] jget SCALE] getValue] intValue]
+            set scale [junbox [[[::GameConfigurationCentral::getInstance] jget SCALE] getValue] intValue]
             if {[expr {[expr {$scale > 1}] && [expr {[jint [expr {$scale - 1}]] < [$SIZE length]}]}]} {
                 my append $ROOT [$SIZE get [jint [expr {$scale - 1}]]]
             } else {
-                ::error [jexception Exception [[[[::StringMaker new] append "Invalid Value: "] appendint $scale] toString]]
+                ::error [jexception Exception [jstr [[[::StringMaker new] append "Invalid Value: "] appendint $scale]]]
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -64,13 +64,13 @@ oo::define ::BasicGameResources {
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
         [::BasicGameResources::staticGet_stringBuffer] append $string
         [::BasicGameResources::staticGet_stringBuffer] append $sizeString
-        my jset RESOURCE [[::BasicGameResources::staticGet_stringBuffer] toString]
+        my jset RESOURCE [jstr [::BasicGameResources::staticGet_stringBuffer]]
         [::BasicGameResources::staticGet_stringBuffer] delete 0 [[::BasicGameResources::staticGet_stringBuffer] length]
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
         [::BasicGameResources::staticGet_stringBuffer] append $DESTROY
         [::BasicGameResources::staticGet_stringBuffer] append $string
         [::BasicGameResources::staticGet_stringBuffer] append $sizeString
-        my jset RESOURCE_DESTROY [[::BasicGameResources::staticGet_stringBuffer] toString]
+        my jset RESOURCE_DESTROY [jstr [::BasicGameResources::staticGet_stringBuffer]]
     }
     
 

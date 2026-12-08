@@ -22,16 +22,20 @@ oo::class create ::PropertyInitUtil {
 }
 
 oo::define ::PropertyInitUtil {
+    method initDefaults_PropertyInitUtil {} {
+    }
     method initFields_PropertyInitUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PropertyInitUtil
         next
         my initFields_PropertyInitUtil
     }
     
 }
+jregisterclass {org.allbinary.logic.PropertyInitUtil} ::PropertyInitUtil
 
 namespace eval ::PropertyInitUtil {
     variable instanceValue {}
@@ -54,7 +58,7 @@ namespace eval ::PropertyInitUtil {
     proc getInstance {value} {
         set commonStrings [::CommonStrings::getInstance]
         set logUtil [::LogUtil::getInstance]
-        $logUtil putF [[[[::StringMaker new] append "PropertyInitUtil: "] appendint $value] toString] $logUtil [$commonStrings jget CONSTRUCTOR]
+        $logUtil putF [jstr [[[::StringMaker new] append "PropertyInitUtil: "] appendint $value]] $logUtil [$commonStrings jget CONSTRUCTOR]
         return [::PropertyInitUtil::staticGet_instance]
     }
 }

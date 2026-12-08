@@ -12,7 +12,7 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.canvas.transition.progress
-apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RunnableCanvas}
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::RunnableCanvas ::Processor}
 
 if {[info object isa class ::ProgressCanvas]} {
     oo::define ::ProgressCanvas superclass ::RunnableCanvas
@@ -23,7 +23,7 @@ oo::class create ::ProgressCanvas {
 }
 
 oo::define ::ProgressCanvas {
-    method initFields_ProgressCanvas {} {
+    method initDefaults_ProgressCanvas {} {
         my jset hasPainted false
         my jset backgroundBasicColor {}
         my jset GAUGE_PAINTABLE {}
@@ -45,7 +45,9 @@ oo::define ::ProgressCanvas {
         my jset START_BACKGROUND {}
         my jset ADD_PORTION {}
         my jset ADD_EARLY_PORTION {}
-        my jset hasPainted false
+    }
+    method initFields_ProgressCanvas {} {
+        
         
         my jset GAUGE_PAINTABLE [::ProgressPaintable new [self]]
         my jset maxValue 100.0
@@ -54,22 +56,12 @@ oo::define ::ProgressCanvas {
         my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset myFontProcessor [my jget updateMyFontProcessor]
         my jset allbinaryMidlet [::AllBinaryMidlet::getNullInstance]
-        my jset value 0.0
+        
         my jset text [my jget TEXT]
         my jset background true
         my jset paintable [my jget GAUGE_PAINTABLE]
         my jset inProgress false
-        my jset IN_GAME_PROCESSOR [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
-        
-
-        method process {} {
-            [my jget pathFindingThreadPool] runAPriorityTask
-        }
-    method janoninit {} {
-            my jset pathFindingThreadPool [::PathFindingThreadPool::getInstance]
-        return
-    }
-    }; $jo janoninit; return $jo}} ::Processor]
+        my jset IN_GAME_PROCESSOR [::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 new]
         my jset inGameProcessor [::Processor::getInstance]
         my jset progressEndListener [::ProgressEndListener::staticGet_instance]
         my jset backgroundLabel "Background AI Game Loading..."
@@ -79,8 +71,8 @@ oo::define ::ProgressCanvas {
         return
     }
     
-
     constructor {title backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_ProgressCanvas
         next [::NullCommandListener::staticGet_NULL_COMMAND_LISTENER] [[::CanvasStrings::getInstance] jget EMPTY_CHILD_NAME_LIST] false
         my initFields_ProgressCanvas
         my jset backgroundBasicColor $backgroundBasicColor
@@ -90,17 +82,25 @@ oo::define ::ProgressCanvas {
 
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
-        [my jget gauge] setHeight [expr {[$font getHeight] + 2}]
+        [my jget gauge] setHeight [jint [expr {[$font getHeight] + 2}]]
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
     
-
-    method init {gameMidlet} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args gameMidlet
         my jset allbinaryMidlet $gameMidlet
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method update {graphics} {
+    method update {args} {
+        if {[llength $args] == 1 && [joverload $args {Graphics}]} {
+            lassign $args graphics
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -179,13 +179,13 @@ oo::define ::ProgressCanvas {
     
 
     method addEarlyPortion {value text index} {
-        my setText [[[[::StringMaker new] append $text] append [[[::SmallIntegerSingletonFactory::getInstance] getAt $index] toString]] toString]
+        my setText [jstr [[[::StringMaker new] append $text] append [jstr [[::SmallIntegerSingletonFactory::getInstance] getAt $index]]]]
         [my jget gauge] setValue [expr {[[my jget gauge] getValue] + [expr {[my getMaxValue] / [expr {double($value)}]}]}]
     }
     
 
     method addPortion {value text index} {
-        my setText [[[[::StringMaker new] append $text] append [[[::SmallIntegerSingletonFactory::getInstance] getAt $index] toString]] toString]
+        my setText [jstr [[[::StringMaker new] append $text] append [jstr [[::SmallIntegerSingletonFactory::getInstance] getAt $index]]]]
         ::PreLogUtil::put [my jget text] [self] [my jget ADD_PORTION]
         [my jget gauge] setValue [expr {[[my jget gauge] getValue] + [expr {[my getMaxValue] / [expr {double($value)}]}]}]
     }
@@ -205,15 +205,19 @@ oo::define ::ProgressCanvas {
         [my jget gauge] setValue [expr {double($value)}]
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget paintable] paint $graphics
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method paint2 {graphics} {
         [my jget myFontProcessor] process $graphics
-        $graphics setColor [[my jget backgroundBasicColor] intValue]
+        $graphics setColor [junbox [my jget backgroundBasicColor] intValue]
         $graphics fillRect 0 0 [[my jget displayInfo] getLastWidth] [[my jget displayInfo] getLastHeight]
         [my jget gauge] paintXY $graphics 0 0
         my jset hasPainted true
@@ -238,9 +242,13 @@ oo::define ::ProgressCanvas {
         return [my jget text]
     }
     
-
-    method setBackground {background} {
+    method setBackground {args} {
+        if {[llength $args] == 1} {
+            lassign $args background
         my jset background $background
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -248,8 +256,46 @@ oo::define ::ProgressCanvas {
         return [my jget background]
     }
 }
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.ProgressCanvas} ::ProgressCanvas {::PaintableInterface ::UpdateMyFontInterface}
 
 namespace eval ::ProgressCanvas {
+}
+
+if {[info object isa class ::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1]} {
+    oo::define ::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 superclass ::Processor
+} else {
+oo::class create ::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 {
+    superclass ::Processor
+}
+}
+
+oo::define ::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 {
+    method initDefaults_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 {} {
+        my jset pathFindingThreadPool {}
+    }
+    method initFields_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 {} {
+            
+        return
+    }
+        
+    constructor {} {
+        my initDefaults_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1
+            next
+            my initFields_ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1
+            my jset pathFindingThreadPool [::PathFindingThreadPool::getInstance]
+        }
+        
+        method process {args} {
+        if {[llength $args] == 0} {
+            [my jget pathFindingThreadPool] runAPriorityTask
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1} ::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1
+
+namespace eval ::ProgressCanvas_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 {
 }
 
 

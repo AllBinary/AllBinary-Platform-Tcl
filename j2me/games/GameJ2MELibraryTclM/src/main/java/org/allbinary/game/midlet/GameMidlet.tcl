@@ -67,7 +67,7 @@ oo::define ::GameMidlet {
         my jset COMMAND_NAME "command Name/Label: "
         my jset NO_COMMAND "No Command"
         my jset NO_DISPLAYABLE "No Displayable"
-        my jset COMMAND_ACTION [[[[::StringMaker new] append "GameMidlet::"] append [[my jget midletStrings] jget COMMAND_ACTION]] toString]
+        my jset COMMAND_ACTION [jstr [[[::StringMaker new] append "GameMidlet::"] append [[my jget midletStrings] jget COMMAND_ACTION]]]
         my jset PAUSE_APP_BACKGROUND "pauseAppBackground"
         my jset UN_PAUSE_APP_BACKGROUND "unPauseAppBackground"
         my jset aboutCommandProcessor [::AboutCommandProcessor::getInstance]
@@ -179,7 +179,7 @@ oo::define ::GameMidlet {
     method destroyApp {unconditional} {
         set METHOD_NAME "GameMidlet::destroyApp"
         try {
-            ::PreLogUtil::put [[::GameStatisticsFactory::getInstance] toString] [self] $METHOD_NAME
+            ::PreLogUtil::put [jstr [::GameStatisticsFactory::getInstance]] [self] $METHOD_NAME
             set gameAdState [[my jget gameAdStateFactory] getCurrentInstance]
             [$gameAdState getAdvertisements] stopAll
             if {[expr {![my isDestroyed]}]} {
@@ -189,7 +189,7 @@ oo::define ::GameMidlet {
             } else {
                 [my jget logUtil] putF "Midlet Managment Error: Midlet Should Only Be Destroyed Once" [self] $METHOD_NAME
             }
-            next true
+            my [jsupermethod [self class] destroyApp] true
             ::PreLogUtil::put [[my jget commonStrings] jget END] [self] $METHOD_NAME
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
@@ -230,13 +230,13 @@ oo::define ::GameMidlet {
         try {
             set displayableAsString [my jget NO_DISPLAYABLE]
             if {[expr {$displayable ne {}}]} {
-                set displayableAsString [$displayable toString]
+                set displayableAsString [jstr $displayable]
             }
             set label [my jget NO_COMMAND]
             if {[expr {$command ne {}}]} {
                 set label [$command getLabel]
             }
-            ::PreLogUtil::put [[[[[[::StringMaker new] append [my jget COMMAND_NAME]] append $label] append [my jget DISPLAYABLE]] append $displayableAsString] toString] [self] [my jget COMMAND_ACTION]
+            ::PreLogUtil::put [jstr [[[[[::StringMaker new] append [my jget COMMAND_NAME]] append $label] append [my jget DISPLAYABLE]] append $displayableAsString]] [self] [my jget COMMAND_ACTION]
             set gameCommandsFactory [::GameCommandsFactory::getInstance]
             set allbinaryGameCanvasRunnableInterface [my jget allbinaryGameCanvasRunnableInterface]
             set gameCanvasRunnableInterface $allbinaryGameCanvasRunnableInterface
@@ -381,7 +381,7 @@ oo::define ::GameMidlet {
                 $stringBuffer appendboolean [[my jget fullScreenUtil] isScreenChange [my jget isFullScreen]]
                 $stringBuffer append " isResized: "
                 $stringBuffer appendboolean [my isResized]
-                ::PreLogUtil::put [$stringBuffer toString] [self] [my jget COMMAND_ACTION]
+                ::PreLogUtil::put [jstr $stringBuffer] [self] [my jget COMMAND_ACTION]
                 if {[expr {[my isResized] || [[my jget fullScreenUtil] isScreenChange [my jget isFullScreen]]}]} {
                     my updateFullScreen
                 }
@@ -406,9 +406,9 @@ oo::define ::GameMidlet {
                     my setStartStateHashtable [$keyValuePersistance get $index]
                     set menuListener [my getLoadGameForm]
                     $menuListener close
-                    ::PreLogUtil::put [[::BasicMotionGesturesHandler::getInstance] toString] [self] [my jget COMMAND_ACTION]
+                    ::PreLogUtil::put [jstr [::BasicMotionGesturesHandler::getInstance]] [self] [my jget COMMAND_ACTION]
                     my commandAction [$gameCommandsFactory jget START_COMMAND] [::NullCanvas::staticGet_NULL_CANVAS]
-                    ::PreLogUtil::put [[::BasicMotionGesturesHandler::getInstance] toString] [self] [my jget COMMAND_ACTION]
+                    ::PreLogUtil::put [jstr [::BasicMotionGesturesHandler::getInstance]] [self] [my jget COMMAND_ACTION]
                 }
             } elseif {[expr {$command eq [$gameCommandsFactory jget DELETE_FILE]}]} {
                 set loadGameForm [my getLoadGameForm]
@@ -452,7 +452,7 @@ oo::define ::GameMidlet {
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [$command getLabel]] toString] [self] [[my jget midletStrings] jget COMMAND_ACTION] $e
+            [my jget logUtil] put [jstr [[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [$command getLabel]]] [self] [[my jget midletStrings] jget COMMAND_ACTION] $e
             if {[expr {$command ne [[::GameCommandsFactory::getInstance] jget EXIT_COMMAND]}]} {
                 my exitProgress false
             }
@@ -504,7 +504,7 @@ oo::define ::GameMidlet {
     method startGameCanvasRunnableInterface {} {
         set threadFactoryUtil [::ThreadFactoryUtil::getInstance]
         my jset thread [$threadFactoryUtil getInstanceGameCanvasRunnable [my jget allbinaryGameCanvasRunnableInterface]]
-        [my jget logUtil] putF [[[[::StringMaker new] append "Thread Priority: "] appendint [[my jget thread] getPriority]] toString] [self] "startGameCanvasRunnableInterface"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Thread Priority: "] appendint [[my jget thread] getPriority]]] [self] "startGameCanvasRunnableInterface"
         [my jget allbinaryGameCanvasRunnableInterface] setThread [my jget thread]
         $threadFactoryUtil start [my jget thread]
     }
@@ -517,7 +517,7 @@ oo::define ::GameMidlet {
         ::GameEventHandlerUtil::removeAllListeners
         set gameCanvasRunnableInterface [my jget allbinaryGameCanvasRunnableInterface]
         if {[expr {$gameCanvasRunnableInterface ne [::NullGameCanvasRunnable::staticGet_NULL_GAME_CANVAS_RUNNABLE]}]} {
-            [my jget logUtil] putF [[[[::StringMaker new] append "Set Running False: "] append [$gameCanvasRunnableInterface toString]] toString] [self] [[my jget gameStrings] jget STOP_GAME_CANVAS_RUNNABLE_INTERFACE]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Set Running False: "] append [jstr $gameCanvasRunnableInterface]]] [self] [[my jget gameStrings] jget STOP_GAME_CANVAS_RUNNABLE_INTERFACE]
             $gameCanvasRunnableInterface setRunning false
         } else {
             [my jget logUtil] putF "StopGame - Could Not Stop" [self] [[my jget gameStrings] jget STOP_GAME_CANVAS_RUNNABLE_INTERFACE]
@@ -618,7 +618,7 @@ oo::define ::GameMidlet {
         return false
     }
 }
-jregisterclass {org.allbinary.game.midlet.GameMidlet} ::GameMidlet
+jregisterclass {org.allbinary.game.midlet.GameMidlet} ::GameMidlet {::CommandListener}
 
 namespace eval ::GameMidlet {
 }

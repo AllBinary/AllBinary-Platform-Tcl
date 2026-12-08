@@ -23,11 +23,13 @@ oo::class create ::RotationAnimation {
 }
 
 oo::define ::RotationAnimation {
-    method initFields_RotationAnimation {} {
+    method initDefaults_RotationAnimation {} {
         my jset frameUtil {}
         my jset directionUtil {}
         my jset angleInfo {}
         my jset circularIndexUtil {}
+    }
+    method initFields_RotationAnimation {} {
         my jset frameUtil [::FrameUtil::getInstance]
         my jset directionUtil [::DirectionUtil::getInstance]
         
@@ -35,8 +37,8 @@ oo::define ::RotationAnimation {
         return
     }
     
-
     constructor {angleInfo circularIndexUtil animationBehavior} {
+        my initDefaults_RotationAnimation
         next $animationBehavior
         my initFields_RotationAnimation
         my jset angleInfo $angleInfo
@@ -114,9 +116,10 @@ oo::define ::RotationAnimation {
     
 
     method toString {} {
-        return [[[[[[[::StringMaker new] append [next]] append "circularIndexUtil: "] append [[my jget circularIndexUtil] toString]] append "angleInfo: "] append [[my jget angleInfo] toString]] toString]
+        return [jstr [[[[[[::StringMaker new] append [my [jsupermethod [self class] toString]]] append "circularIndexUtil: "] append [jstr [my jget circularIndexUtil]]] append "angleInfo: "] append [jstr [my jget angleInfo]]]]
     }
 }
+jregisterclass {org.allbinary.animation.RotationAnimation} ::RotationAnimation {::RotationAnimationInterface}
 
 namespace eval ::RotationAnimation {
 }

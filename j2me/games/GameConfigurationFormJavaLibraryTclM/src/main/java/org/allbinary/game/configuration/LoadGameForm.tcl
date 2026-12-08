@@ -23,16 +23,18 @@ oo::class create ::LoadGameForm {
 }
 
 oo::define ::LoadGameForm {
-    method initFields_LoadGameForm {} {
+    method initDefaults_LoadGameForm {} {
         my jset meUtil {}
         my jset areChoices false
+    }
+    method initFields_LoadGameForm {} {
         my jset meUtil [::MIDPUtil::getInstance]
-        my jset areChoices false
+        
         return
     }
     
-
     constructor {commandListener title backgrounBasicColor foregroundBasicColor} {
+        my initDefaults_LoadGameForm
         next $commandListener $title $backgrounBasicColor $foregroundBasicColor
         my initFields_LoadGameForm
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -50,8 +52,8 @@ oo::define ::LoadGameForm {
         my setCommandListener $cmdListener
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         set list [[::GamePersistanceSingleton::getInstance] getIds]
         my deleteAll
         if {[expr {[$list size] > 0}]} {
@@ -61,16 +63,23 @@ oo::define ::LoadGameForm {
             [my jget meUtil] appendItem [self] [::StringItem new "No Saved Games" [[::StringUtil::getInstance] jget EMPTY_STRING] [::Item::staticGet_PLAIN]]
             my jset areChoices false
         }
-        next
+        my [jsupermethod [self class] update]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method add {list name option} {
+    method add {args} {
+        if {[llength $args] == 3} {
+            lassign $args list name option
         set choiceGroup [my getChoiceGroup $list $name $option]
         if {[expr {[$list size] > 0}]} {
             $choiceGroup setSelectedIndex 0 true
         }
         [my jget meUtil] appendItem [self] $choiceGroup
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -81,8 +90,8 @@ oo::define ::LoadGameForm {
         set size [$list size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set anyType [[$list jget objectArray] get $index]
-            [my jget logUtil] putF [[[[::StringMaker new] append $ADDING_CHOICE] append [$anyType toString]] toString] [self] $METHOD_NAME
-            $choiceGroup append [$anyType toString] [::NullImage::staticGet_NULL_IMAGE]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append $ADDING_CHOICE] append [jstr $anyType]]] [self] $METHOD_NAME
+            $choiceGroup append [jstr $anyType] [::NullImage::staticGet_NULL_IMAGE]
         }
         return $choiceGroup
     }
@@ -101,13 +110,14 @@ oo::define ::LoadGameForm {
     method getSelectedText {} {
         if {[my jget areChoices]} {
             set choiceGroup [my get 0]
-            set value [[jstr [$choiceGroup getString [$choiceGroup getSelectedIndex]]] intValue]
+            set value [junbox [jstr [$choiceGroup getString [$choiceGroup getSelectedIndex]]] intValue]
             return $value
         } else {
             return [expr {-1}]
         }
     }
 }
+jregisterclass {org.allbinary.game.configuration.LoadGameForm} ::LoadGameForm
 
 namespace eval ::LoadGameForm {
 }

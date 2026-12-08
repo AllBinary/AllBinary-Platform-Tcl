@@ -22,23 +22,26 @@ oo::class create ::BooleanFactory {
 }
 
 oo::define ::BooleanFactory {
-    method initFields_BooleanFactory {} {
+    method initDefaults_BooleanFactory {} {
         my jset TRUE {}
         my jset FALSE {}
         my jset TRUE_STRING {}
         my jset FALSE_STRING {}
         my jset YES {}
         my jset NO {}
+    }
+    method initFields_BooleanFactory {} {
         my jset TRUE true
         my jset FALSE false
-        my jset TRUE_STRING [[my jget TRUE] toString]
-        my jset FALSE_STRING [[my jget FALSE] toString]
+        my jset TRUE_STRING [jstr [my jget TRUE]]
+        my jset FALSE_STRING [jstr [my jget FALSE]]
         my jset YES "yes"
         my jset NO "no"
         return
     }
 
     constructor {} {
+        my initDefaults_BooleanFactory
         next
         my initFields_BooleanFactory
     }
@@ -53,6 +56,7 @@ oo::define ::BooleanFactory {
         }
     }
 }
+jregisterclass {org.allbinary.logic.java.bool.BooleanFactory} ::BooleanFactory
 
 namespace eval ::BooleanFactory {
     variable instanceValue {}

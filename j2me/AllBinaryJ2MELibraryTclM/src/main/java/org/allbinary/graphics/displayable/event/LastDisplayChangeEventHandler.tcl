@@ -23,23 +23,26 @@ oo::class create ::LastDisplayChangeEventHandler {
 }
 
 oo::define ::LastDisplayChangeEventHandler {
+    method initDefaults_LastDisplayChangeEventHandler {} {
+    }
     method initFields_LastDisplayChangeEventHandler {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_LastDisplayChangeEventHandler
         next
         my initFields_LastDisplayChangeEventHandler
     }
     
 
     method process {eventObject eventListenerInterface} {
-        set displayChangeEventListener ($eventListenerInterface)
+        set displayChangeEventListener $eventListenerInterface
         $displayChangeEventListener onDisplayChangeEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.event.LastDisplayChangeEventHandler} ::LastDisplayChangeEventHandler
 
 namespace eval ::LastDisplayChangeEventHandler {
     variable SINGLETONValue {}

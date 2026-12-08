@@ -22,13 +22,15 @@ oo::class create ::BasicVelocityProperties {
 }
 
 oo::define ::BasicVelocityProperties {
-    method initFields_BasicVelocityProperties {} {
+    method initDefaults_BasicVelocityProperties {} {
         my jset logUtil {}
         my jset velocityXBasicDecimal {}
         my jset velocityYBasicDecimal {}
         my jset velocityZBasicDecimal {}
         my jset axisMathVectorUtil {}
         my jset directionUtil {}
+    }
+    method initFields_BasicVelocityProperties {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -38,8 +40,8 @@ oo::define ::BasicVelocityProperties {
         return
     }
     
-
     constructor {} {
+        my initDefaults_BasicVelocityProperties
         next
         my initFields_BasicVelocityProperties
         my jset velocityXBasicDecimal [::BasicDecimal new 0]
@@ -121,9 +123,9 @@ oo::define ::BasicVelocityProperties {
     
 
     method setVelocityi {magnitude angle otherAngle} {
-        set xVector ([expr {[[my jget axisMathVectorUtil] calculateX $magnitude $angle] / [[my jget velocityXBasicDecimal] getScaledFactorValue]}])
-        set yVector ([expr {[[my jget axisMathVectorUtil] calculateY $magnitude $angle] / [[my jget velocityYBasicDecimal] getScaledFactorValue]}])
-        set zVector ([expr {[[my jget axisMathVectorUtil] calculateZ $magnitude $otherAngle] / [[my jget velocityZBasicDecimal] getScaledFactorValue]}])
+        set xVector [jdiv [[my jget axisMathVectorUtil] calculateX $magnitude $angle] [[my jget velocityXBasicDecimal] getScaledFactorValue]]
+        set yVector [jdiv [[my jget axisMathVectorUtil] calculateY $magnitude $angle] [[my jget velocityYBasicDecimal] getScaledFactorValue]]
+        set zVector [jdiv [[my jget axisMathVectorUtil] calculateZ $magnitude $otherAngle] [[my jget velocityZBasicDecimal] getScaledFactorValue]]
         [my jget velocityXBasicDecimal] setlong $xVector
         [my jget velocityYBasicDecimal] setlong $yVector
         [my jget velocityZBasicDecimal] setlong $zVector
@@ -131,9 +133,9 @@ oo::define ::BasicVelocityProperties {
     
 
     method addVelocityi {magnitude angle otherAngle} {
-        set xVector ([expr {[[my jget axisMathVectorUtil] calculateX $magnitude $angle] / [[my jget velocityXBasicDecimal] getScaledFactorValue]}])
-        set yVector ([expr {[[my jget axisMathVectorUtil] calculateY $magnitude $angle] / [[my jget velocityYBasicDecimal] getScaledFactorValue]}])
-        set zVector ([expr {[[my jget axisMathVectorUtil] calculateZ $magnitude $otherAngle] / [[my jget velocityZBasicDecimal] getScaledFactorValue]}])
+        set xVector [jdiv [[my jget axisMathVectorUtil] calculateX $magnitude $angle] [[my jget velocityXBasicDecimal] getScaledFactorValue]]
+        set yVector [jdiv [[my jget axisMathVectorUtil] calculateY $magnitude $angle] [[my jget velocityYBasicDecimal] getScaledFactorValue]]
+        set zVector [jdiv [[my jget axisMathVectorUtil] calculateZ $magnitude $otherAngle] [[my jget velocityZBasicDecimal] getScaledFactorValue]]
         [my jget velocityXBasicDecimal] addlong $xVector
         [my jget velocityYBasicDecimal] addlong $yVector
         [my jget velocityZBasicDecimal] addlong $zVector
@@ -154,9 +156,10 @@ oo::define ::BasicVelocityProperties {
         $stringBuffer append [$commonSeps jget SPACE]
         $stringBuffer append [$positionStrings jget Z_LABEL]
         $stringBuffer append [$stringUtil toString1 [my jget velocityZBasicDecimal]]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.physics.velocity.BasicVelocityProperties} ::BasicVelocityProperties {::BasicVelocityInterface}
 
 namespace eval ::BasicVelocityProperties {
 }

@@ -22,23 +22,26 @@ oo::class create ::AnimationFactoryInitializationVisitor {
 }
 
 oo::define ::AnimationFactoryInitializationVisitor {
+    method initDefaults_AnimationFactoryInitializationVisitor {} {
+        my jset width 0
+        my jset height 0
+        my jset dx 0
+        my jset dy 0
+        my jset originalDx 0
+        my jset originalDy 0
+    }
     method initFields_AnimationFactoryInitializationVisitor {} {
-        my jset width 0
-        my jset height 0
-        my jset dx 0
-        my jset dy 0
-        my jset originalDx 0
-        my jset originalDy 0
-        my jset width 0
-        my jset height 0
-        my jset dx 0
-        my jset dy 0
-        my jset originalDx 0
-        my jset originalDy 0
+        
+        
+        
+        
+        
+        
         return
     }
 
     constructor {} {
+        my initDefaults_AnimationFactoryInitializationVisitor
         next
         my initFields_AnimationFactoryInitializationVisitor
     }
@@ -59,9 +62,10 @@ oo::define ::AnimationFactoryInitializationVisitor {
         $stringBuffer append [$commonSeps jget SPACE]
         $stringBuffer append [$commonLabels jget HEIGHT_LABEL]
         $stringBuffer appendint [my jget height]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.animation.image.AnimationFactoryInitializationVisitor} ::AnimationFactoryInitializationVisitor
 
 namespace eval ::AnimationFactoryInitializationVisitor {
 }

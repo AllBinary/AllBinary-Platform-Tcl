@@ -22,15 +22,17 @@ oo::class create ::Globals {
 }
 
 oo::define ::Globals {
-    method initFields_Globals {} {
+    method initDefaults_Globals {} {
         my jset logUtil {}
+    }
+    method initFields_Globals {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_Globals
         next
         my initFields_Globals
     }
@@ -47,7 +49,7 @@ oo::define ::Globals {
         $stringBuffer append $pathString
         $stringBuffer append " ClassLoader: "
         $stringBuffer append [jclassname $classLoader]
-        [my jget logUtil] putF [$stringBuffer toString] [self] [$commonStrings jget INIT]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] [$commonStrings jget INIT]
         set stringValidationUtil [::StringValidationUtil::getInstance]
         if {[$stringValidationUtil isEmpty $pathString]} {
             $stringBuffer delete 0 [$stringBuffer length]
@@ -57,14 +59,15 @@ oo::define ::Globals {
             $stringBuffer append [[::CommonSeps::getInstance] jget EQUALS]
             $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
             $stringBuffer append [::URLGLOBALS::getWebappPath]
-            [my jget logUtil] putF [$stringBuffer toString] [self] [$commonStrings jget INIT]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] [$commonStrings jget INIT]
         }
         $stringBuffer delete 0 [$stringBuffer length]
         $stringBuffer append "Webapp Path Set To: "
         $stringBuffer append [::URLGLOBALS::getWebappPath]
-        [my jget logUtil] putF [$stringBuffer toString] [self] [$commonStrings jget INIT]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] [$commonStrings jget INIT]
     }
 }
+jregisterclass {org.allbinary.globals.Globals} ::Globals
 
 namespace eval ::Globals {
     variable instanceValue {}

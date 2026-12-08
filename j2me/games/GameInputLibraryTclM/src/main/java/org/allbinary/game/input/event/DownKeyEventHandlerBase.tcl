@@ -47,19 +47,19 @@ oo::define ::DownKeyEventHandlerBase {
 
     method removeAllListeners {} {
         [my jget list] clear
-        next
+        my [jsupermethod [self class] removeAllListeners]
     }
     
 
     method removeListenerSingleThreaded {eventListenerInterface} {
         [my jget list] remove $eventListenerInterface
-        next $eventListenerInterface
+        my [jsupermethod [self class] removeListenerSingleThreaded] $eventListenerInterface
     }
     
 
     method removeListener {eventListenerInterface} {
         [my jget list] remove $eventListenerInterface
-        next $eventListenerInterface
+        my [jsupermethod [self class] removeListener] $eventListenerInterface
     }
     
 
@@ -128,7 +128,7 @@ oo::define ::DownKeyEventHandlerBase {
 
     method toString {} {
         set stringBuffer [::StringMaker new]
-        $stringBuffer append [next]
+        $stringBuffer append [my [jsupermethod [self class] toString]]
         $stringBuffer append [::DownKeyEventHandlerBase::staticGet_TOTAL_LISTENERS]
         $stringBuffer appendint [[my jget list] size]
         set eventListenerInterface {}
@@ -136,13 +136,13 @@ oo::define ::DownKeyEventHandlerBase {
             try {
                 set eventListenerInterface [[my jget list] get $index]
                 $stringBuffer append [::DownKeyEventHandlerBase::staticGet_LISTENER_LABEL]
-                $stringBuffer append [$eventListenerInterface toString]
+                $stringBuffer append [jstr $eventListenerInterface]
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget TOSTRING] $e
             }
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 jregisterclass {org.allbinary.game.input.event.DownKeyEventHandlerBase} ::DownKeyEventHandlerBase

@@ -23,14 +23,16 @@ oo::class create ::LurchRotationAI {
 }
 
 oo::define ::LurchRotationAI {
-    method initFields_LurchRotationAI {} {
+    method initDefaults_LurchRotationAI {} {
         my jset rotationAnimationInterface {}
+    }
+    method initFields_LurchRotationAI {} {
         
         return
     }
     
-
     constructor {ownerLayerInterface gameInput} {
+        my initDefaults_LurchRotationAI
         next $ownerLayerInterface $gameInput
         my initFields_LurchRotationAI
         set rotationAnimationInterfaceCompositeInterface [my getOwnerLayerInterface]
@@ -40,25 +42,29 @@ oo::define ::LurchRotationAI {
     
 
     method reverse {} {
-        next
+        my [jsupermethod [self class] reverse]
         my update
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         if {[expr {[my jget currentRelativeAngle] == 0}]} {
             set rotationAnimationInterface [my jget rotationAnimationInterface]
             set angleIncrementInfo [[$rotationAnimationInterface getAngleInfoP] getAngleIncrementInfo]
             set rotationAnimationInterfaceCompositeInterface [my getOwnerLayerInterface]
-            $rotationAnimationInterfaceCompositeInterface setFrame [[$angleIncrementInfo jget RIGHT_FRAME] intValue]
+            $rotationAnimationInterfaceCompositeInterface setFrame [junbox [$angleIncrementInfo jget RIGHT_FRAME] intValue]
         } elseif {[expr {[my jget currentRelativeAngle] == 180}]} {
             set rotationAnimationInterface [my jget rotationAnimationInterface]
             set angleIncrementInfo [[$rotationAnimationInterface getAngleInfoP] getAngleIncrementInfo]
             set rotationAnimationInterfaceCompositeInterface [my getOwnerLayerInterface]
-            $rotationAnimationInterfaceCompositeInterface setFrame [[$angleIncrementInfo jget LEFT_FRAME] intValue]
+            $rotationAnimationInterfaceCompositeInterface setFrame [junbox [$angleIncrementInfo jget LEFT_FRAME] intValue]
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.LurchRotationAI} ::LurchRotationAI
 
 namespace eval ::LurchRotationAI {
 }

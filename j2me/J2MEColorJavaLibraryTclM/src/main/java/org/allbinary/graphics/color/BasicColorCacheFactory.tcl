@@ -22,34 +22,37 @@ oo::class create ::BasicColorCacheFactory {
 }
 
 oo::define ::BasicColorCacheFactory {
-    method initFields_BasicColorCacheFactory {} {
+    method initDefaults_BasicColorCacheFactory {} {
         my jset hashtable {}
+    }
+    method initFields_BasicColorCacheFactory {} {
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_BasicColorCacheFactory
         next
         my initFields_BasicColorCacheFactory
     }
     
 
     method add {basicDefaultColor} {
-        [my jget hashtable] put [$basicDefaultColor intValue] $basicDefaultColor
+        [my jget hashtable] put [junbox $basicDefaultColor intValue] $basicDefaultColor
     }
     
 
     method getAndOrCreate {integer} {
         set basicColor [[my jget hashtable] get $integer]
         if {[expr {$basicColor eq {}}]} {
-            set basicColor [[::BasicColorFactory::getInstance] createInstance [$integer intValue]]
+            set basicColor [[::BasicColorFactory::getInstance] createInstance [junbox $integer intValue]]
             [my jget hashtable] put $integer $basicColor
         }
         return $basicColor
     }
 }
+jregisterclass {org.allbinary.graphics.color.BasicColorCacheFactory} ::BasicColorCacheFactory
 
 namespace eval ::BasicColorCacheFactory {
     variable instanceValue {}

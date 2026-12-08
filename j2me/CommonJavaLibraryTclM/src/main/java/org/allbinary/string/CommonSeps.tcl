@@ -22,7 +22,7 @@ oo::class create ::CommonSeps {
 }
 
 oo::define ::CommonSeps {
-    method initFields_CommonSeps {} {
+    method initDefaults_CommonSeps {} {
         my jset NEW_LINE {}
         my jset SEMICOLON {}
         my jset EQUALS {}
@@ -49,6 +49,8 @@ oo::define ::CommonSeps {
         my jset QUOTE_END {}
         my jset COMMENT {}
         my jset INDENT {}
+    }
+    method initFields_CommonSeps {} {
         my jset NEW_LINE "\n"
         my jset SEMICOLON ";"
         my jset EQUALS "="
@@ -57,8 +59,8 @@ oo::define ::CommonSeps {
         my jset COLON ":"
         my jset PERIOD "."
         my jset UNDERSCORE "_"
-        my jset COLON_SEP [[[[::StringMaker new] append [my jget COLON]] append [my jget SPACE]] toString]
-        my jset COMMA_SEP [[[[::StringMaker new] append [my jget COMMA]] append [my jget SPACE]] toString]
+        my jset COLON_SEP [jstr [[[::StringMaker new] append [my jget COLON]] append [my jget SPACE]]]
+        my jset COMMA_SEP [jstr [[[::StringMaker new] append [my jget COMMA]] append [my jget SPACE]]]
         my jset PARENTHESIS_OPEN "("
         my jset PARENTHESIS_CLOSE ")"
         my jset BRACE_OPEN "\{"
@@ -79,11 +81,13 @@ oo::define ::CommonSeps {
     }
 
     constructor {} {
+        my initDefaults_CommonSeps
         next
         my initFields_CommonSeps
     }
     
 }
+jregisterclass {org.allbinary.string.CommonSeps} ::CommonSeps
 
 namespace eval ::CommonSeps {
     variable instanceValue {}

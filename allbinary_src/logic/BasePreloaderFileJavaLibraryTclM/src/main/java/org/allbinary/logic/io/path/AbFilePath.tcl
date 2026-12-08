@@ -23,21 +23,24 @@ oo::class create ::AbFilePath {
 }
 
 oo::define ::AbFilePath {
+    method initDefaults_AbFilePath {} {
+    }
     method initFields_AbFilePath {} {
         return
     }
     
-
     constructor {aPath} {
+        my initDefaults_AbFilePath
         next [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING]
         my initFields_AbFilePath
         set pathData [::AbPathData::getInstance]
         set abPathUtil [::PathUtil::getInstance]
         my jset schema [my getSchema $aPath]
         my setName [$pathData getNameFromPath $aPath]
-        my setPath [$abPathUtil adjust [my getPathFromPath [[$abPathUtil removeNameFromPath $aPath] toString]]]
+        my setPath [$abPathUtil adjust [my getPathFromPath [jstr [$abPathUtil removeNameFromPath $aPath]]]]
     }
 }
+jregisterclass {org.allbinary.logic.io.path.AbFilePath} ::AbFilePath
 
 namespace eval ::AbFilePath {
 }

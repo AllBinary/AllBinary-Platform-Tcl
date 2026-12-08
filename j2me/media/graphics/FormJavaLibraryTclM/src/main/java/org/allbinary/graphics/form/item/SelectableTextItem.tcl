@@ -23,12 +23,14 @@ oo::class create ::SelectableTextItem {
 }
 
 oo::define ::SelectableTextItem {
+    method initDefaults_SelectableTextItem {} {
+    }
     method initFields_SelectableTextItem {} {
         return
     }
     
-
     constructor {label layout altText backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_SelectableTextItem
         next $label $layout $altText $backgroundBasicColor $foregroundBasicColor
         my initFields_SelectableTextItem
     }
@@ -43,11 +45,12 @@ oo::define ::SelectableTextItem {
         [my jget myFontProcessor] process $graphics
         set stringComponent [my getLabelStringComponent]
         if {[expr {$stringComponent ne {}}]} {
-            $graphics setColor [[$stringComponent getForegroundBasicColor] intValue]
+            $graphics setColor [junbox [$stringComponent getForegroundBasicColor] intValue]
         }
         $graphics drawString [my getLabel] [jint [expr {$x + 2}]] $y 0
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.SelectableTextItem} ::SelectableTextItem
 
 namespace eval ::SelectableTextItem {
 }

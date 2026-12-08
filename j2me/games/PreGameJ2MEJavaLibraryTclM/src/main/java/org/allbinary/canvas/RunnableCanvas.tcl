@@ -75,7 +75,7 @@ oo::define ::RunnableCanvas {
         my initDefaults_RunnableCanvas
         next [[::CommonStrings::getInstance] jget UNKNOWN] $childNameList
         my initFields_RunnableCanvas
-        [my jget logUtil] putF [[[[::StringMaker new] append "RunnableCanvas delay: "] appendint [[my jget loopTimeHelper] jget delay]] toString] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "RunnableCanvas delay: "] appendint [[my jget loopTimeHelper] jget delay]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
         my jset runnableCanvasRefreshHelper [::RunnableCanvasRefreshHelper new [self]]
         if {[expr {$commandListener ne {}}]} {
             my initCommands $commandListener
@@ -114,7 +114,7 @@ oo::define ::RunnableCanvas {
                 [my jget threadObjectUtil] notifyObject [self]
             } finally {::JThreads::leave $jmonitorN83738}
         }
-        [my jget logUtil] putF [[[[::StringMaker new] append [my jget IS_RUNNING]] appendboolean [my jget running]] toString] [self] [my jget SET_RUNNING]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [my jget IS_RUNNING]] appendboolean [my jget running]]] [self] [my jget SET_RUNNING]
     }
     
 
@@ -125,13 +125,13 @@ oo::define ::RunnableCanvas {
             set stringBuffer [::StringMaker new]
             $stringBuffer append [my jget THREAD]
             if {[expr {[my jget thread] ne {}}]} {
-                $stringBuffer append [[my jget thread] toString]
+                $stringBuffer append [jstr [my jget thread]]
             }
             $stringBuffer append [my jget NOT_EQUAL]
             if {[expr {[my jget currentThread] ne {}}]} {
                 $stringBuffer append [[::StringUtil::getInstance] toString1 [my jget currentThread]]
             }
-            [my jget logUtil] putF [$stringBuffer toString] [self] [my jget IS_RUNNING]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] [my jget IS_RUNNING]
             return false
         }
     }
@@ -145,7 +145,7 @@ oo::define ::RunnableCanvas {
     method setWait {wait} {
         [my jget loopTimeHelper] jset delay $wait
         my jset pauseWait [jlong [expr {$wait * 3}]]
-        [my jget logUtil] putF [[[[::StringMaker new] append "setWait - delay: "] appendint [[my jget loopTimeHelper] jget delay]] toString] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "setWait - delay: "] appendint [[my jget loopTimeHelper] jget delay]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
     }
     
 
@@ -218,12 +218,12 @@ oo::define ::RunnableCanvas {
             if {[expr {[my isRunning] && [expr {![my isSingleThread]}]}]} {
                 $stringMaker delete 0 [$stringMaker length]
                 set currentTimeMillis [[my jget systemWrapper] currentTimeMillis]
-                [my jget logUtil] putF [[[[[$stringMaker append [my jget START_PAUSE]] appendlong $currentTimeMillis] append [my jget PAUSE_SLEEP]] appendlong [my jget pauseWait]] toString] [self] [my jget PROCESS_LOOP_SLEEP]
+                [my jget logUtil] putF [jstr [[[[$stringMaker append [my jget START_PAUSE]] appendlong $currentTimeMillis] append [my jget PAUSE_SLEEP]] appendlong [my jget pauseWait]]] [self] [my jget PROCESS_LOOP_SLEEP]
                 while {[expr {[expr {[my isPaused] && [my isRunning]}] && [expr {![my isSingleThread]}]}]} {
                     my processSleep
                     if {[expr {![my isPausable]}]} {
                         $stringMaker delete 0 [$stringMaker length]
-                        [my jget logUtil] putF [[[$stringMaker append [my jget END_PAUSE]] appendlong $currentTimeMillis] toString] [self] [my jget PROCESS_LOOP_SLEEP]
+                        [my jget logUtil] putF [jstr [[$stringMaker append [my jget END_PAUSE]] appendlong $currentTimeMillis]] [self] [my jget PROCESS_LOOP_SLEEP]
                         return
                     }
                 }
@@ -257,7 +257,7 @@ oo::define ::RunnableCanvas {
         return [expr {-1}]
     }
 }
-jregisterclass {org.allbinary.canvas.RunnableCanvas} ::RunnableCanvas
+jregisterclass {org.allbinary.canvas.RunnableCanvas} ::RunnableCanvas {::RunnableInterface}
 
 namespace eval ::RunnableCanvas {
 }

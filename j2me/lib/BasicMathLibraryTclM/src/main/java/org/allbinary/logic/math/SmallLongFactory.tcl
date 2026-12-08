@@ -22,7 +22,7 @@ oo::class create ::SmallLongFactory {
 }
 
 oo::define ::SmallLongFactory {
-    method initFields_SmallLongFactory {} {
+    method initDefaults_SmallLongFactory {} {
         my jset NEGATIVE_MAX 0
         my jset POSITIVE_MAX 0
         my jset INTEGER_ARRAY {}
@@ -30,10 +30,12 @@ oo::define ::SmallLongFactory {
         my jset MIN 0
         my jset lastMin 0
         my jset lastNegativeMin 0
+    }
+    method initFields_SmallLongFactory {} {
         my jset NEGATIVE_MAX 500
         my jset POSITIVE_MAX 0x2D1
-        my jset INTEGER_ARRAY [jarray [jint [expr {[my jget NEGATIVE_MAX] + [my jget POSITIVE_MAX]}]] {}]
-        my jset STRING_ARRAY [jarray [jint [expr {[my jget NEGATIVE_MAX] + [my jget POSITIVE_MAX]}]] {}]
+        my jset INTEGER_ARRAY [jarray [jint [expr {[my jget NEGATIVE_MAX] + [my jget POSITIVE_MAX]}]] {} {ClassOrInterfaceType}]
+        my jset STRING_ARRAY [jarray [jint [expr {[my jget NEGATIVE_MAX] + [my jget POSITIVE_MAX]}]] {} {ClassOrInterfaceType}]
         my jset MIN 0
         my jset lastMin 0
         my jset lastNegativeMin 0
@@ -74,8 +76,8 @@ oo::define ::SmallLongFactory {
         }
     }
     
-
     constructor {} {
+        my initDefaults_SmallLongFactory
         next
         my initFields_SmallLongFactory
     }
@@ -85,18 +87,19 @@ oo::define ::SmallLongFactory {
         if {[expr {[jlong [expr {$index + [my jget NEGATIVE_MAX]}]] > [jint [expr {[[my jget INTEGER_ARRAY] length] - 1}]]}]} {
             return [[my jget INTEGER_ARRAY] get [jint [expr {[expr {-1}] + [my jget NEGATIVE_MAX]}]]]
         }
-        return [[my jget INTEGER_ARRAY] get [jint [expr {([jint $index]) + [my jget NEGATIVE_MAX]}]]]
+        return [[my jget INTEGER_ARRAY] get [jint [expr {[jint $index] + [my jget NEGATIVE_MAX]}]]]
     }
     
 
     method getString {index} {
         set i [jint [expr {$index + [my jget NEGATIVE_MAX]}]]
         if {[expr {[[my jget STRING_ARRAY] get $i] eq {}}]} {
-            [my jget STRING_ARRAY] set $i [[[my jget INTEGER_ARRAY] get $i] toString]
+            [my jget STRING_ARRAY] set $i [jstr [[my jget INTEGER_ARRAY] get $i]]
         }
         return [[my jget STRING_ARRAY] get $i]
     }
 }
+jregisterclass {org.allbinary.logic.math.SmallLongFactory} ::SmallLongFactory
 
 namespace eval ::SmallLongFactory {
     variable instanceValue {}

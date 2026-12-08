@@ -22,18 +22,20 @@ oo::class create ::OnDemandLoader {
 }
 
 oo::define ::OnDemandLoader {
-    method initFields_OnDemandLoader {} {
+    method initDefaults_OnDemandLoader {} {
         my jset onDemandResourcesFactory {}
         my jset gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory {}
         my jset resourceAnimationInterfaceFactoryInterfaceFactory {}
+    }
+    method initFields_OnDemandLoader {} {
         
         
         
         return
     }
     
-
     constructor {onDemandResourcesFactory gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory resourceAnimationInterfaceFactoryInterfaceFactory} {
+        my initDefaults_OnDemandLoader
         next
         my initFields_OnDemandLoader
         my jset onDemandResourcesFactory $onDemandResourcesFactory
@@ -74,7 +76,7 @@ oo::define ::OnDemandLoader {
         set portion 120
         set index 0
         set onDemandArray [$layerPlacementInterfaceBasicArrayListFactoryInterface getOnDemandResources]
-        ::PreLogUtil::put [[[[::StringMaker new] append [$commonStrings jget START]] appendint [$onDemandArray length]] toString] [self] "initLevel"
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append [$commonStrings jget START]] appendint [$onDemandArray length]]] [self] "initLevel"
         set onDemandResources {}
         for {set onDemandIndex [$onDemandArray length]} {[expr {[jpreincr onDemandIndex -1] >= 0}]} {} {
             set onDemandResources [[my jget onDemandResourcesFactory] remove [$onDemandArray get $onDemandIndex]]
@@ -84,6 +86,7 @@ oo::define ::OnDemandLoader {
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.resources.OnDemandLoader} ::OnDemandLoader
 
 namespace eval ::OnDemandLoader {
 }

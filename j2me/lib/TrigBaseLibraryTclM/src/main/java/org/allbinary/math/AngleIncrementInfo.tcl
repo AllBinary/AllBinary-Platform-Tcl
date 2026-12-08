@@ -22,13 +22,15 @@ oo::class create ::AngleIncrementInfo {
 }
 
 oo::define ::AngleIncrementInfo {
-    method initFields_AngleIncrementInfo {} {
+    method initDefaults_AngleIncrementInfo {} {
         my jset angleIncrement 0
         my jset DOWN_FRAME {}
         my jset UP_FRAME {}
         my jset LEFT_FRAME {}
         my jset RIGHT_FRAME {}
         my jset frameUtil {}
+    }
+    method initFields_AngleIncrementInfo {} {
         
         
         
@@ -38,17 +40,17 @@ oo::define ::AngleIncrementInfo {
         return
     }
     
-
     constructor {angleIncrement} {
+        my initDefaults_AngleIncrementInfo
         next
         my initFields_AngleIncrementInfo
         my jset angleIncrement $angleIncrement
         set angleFactory [::AngleFactory::getInstance]
         set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
-        my jset DOWN_FRAME [$smallIntegerSingletonFactory getAt [expr {[[$angleFactory jget DOWN] getValue] / [my jget angleIncrement]}]]
+        my jset DOWN_FRAME [$smallIntegerSingletonFactory getAt [jdiv [[$angleFactory jget DOWN] getValue] [my jget angleIncrement]]]
         my jset UP_FRAME [$smallIntegerSingletonFactory getAt [jint [[$angleFactory jget UP] getValue]]]
-        my jset LEFT_FRAME [$smallIntegerSingletonFactory getAt [expr {[[$angleFactory jget LEFT] getValue] / [my jget angleIncrement]}]]
-        my jset RIGHT_FRAME [$smallIntegerSingletonFactory getAt [expr {[[$angleFactory jget RIGHT] getValue] / [my jget angleIncrement]}]]
+        my jset LEFT_FRAME [$smallIntegerSingletonFactory getAt [jdiv [[$angleFactory jget LEFT] getValue] [my jget angleIncrement]]]
+        my jset RIGHT_FRAME [$smallIntegerSingletonFactory getAt [jdiv [[$angleFactory jget RIGHT] getValue] [my jget angleIncrement]]]
     }
     
 
@@ -63,27 +65,28 @@ oo::define ::AngleIncrementInfo {
     
 
     method toString {} {
-        return [[[[::StringMaker new] append [::AngleIncrementInfo::staticGet_INCREMENT]] appendshort [my jget angleIncrement]] toString]
+        return [jstr [[[::StringMaker new] append [::AngleIncrementInfo::staticGet_INCREMENT]] appendshort [my jget angleIncrement]]]
     }
     
 
     method getClosestGeneralDirection {angle} {
         set closestDirection [[::SmallIntegerSingletonFactory::getInstance] getAt 360]
-        if {[expr {[expr {[[my jget UP_FRAME] intValue] - $angle}] < [expr {[$closestDirection intValue] - $angle}]}]} {
+        if {[expr {[expr {[junbox [my jget UP_FRAME] intValue] - $angle}] < [expr {[junbox $closestDirection intValue] - $angle}]}]} {
             set closestDirection [my jget UP_FRAME]
         }
-        if {[expr {[expr {[[my jget DOWN_FRAME] intValue] - $angle}] < [expr {[$closestDirection intValue] - $angle}]}]} {
+        if {[expr {[expr {[junbox [my jget DOWN_FRAME] intValue] - $angle}] < [expr {[junbox $closestDirection intValue] - $angle}]}]} {
             set closestDirection [my jget DOWN_FRAME]
         }
-        if {[expr {[expr {[[my jget LEFT_FRAME] intValue] - $angle}] < [expr {[$closestDirection intValue] - $angle}]}]} {
+        if {[expr {[expr {[junbox [my jget LEFT_FRAME] intValue] - $angle}] < [expr {[junbox $closestDirection intValue] - $angle}]}]} {
             set closestDirection [my jget LEFT_FRAME]
         }
-        if {[expr {[expr {[[my jget RIGHT_FRAME] intValue] - $angle}] < [expr {[$closestDirection intValue] - $angle}]}]} {
+        if {[expr {[expr {[junbox [my jget RIGHT_FRAME] intValue] - $angle}] < [expr {[junbox $closestDirection intValue] - $angle}]}]} {
             set closestDirection [my jget RIGHT_FRAME]
         }
-        return [$closestDirection intValue]
+        return [junbox $closestDirection intValue]
     }
 }
+jregisterclass {org.allbinary.math.AngleIncrementInfo} ::AngleIncrementInfo
 
 namespace eval ::AngleIncrementInfo {
     variable INCREMENTValue {}

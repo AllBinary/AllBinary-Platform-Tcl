@@ -22,11 +22,13 @@ oo::class create ::BaseChangedGameFeatureListener {
 }
 
 oo::define ::BaseChangedGameFeatureListener {
-    method initFields_BaseChangedGameFeatureListener {} {
+    method initDefaults_BaseChangedGameFeatureListener {} {
         my jset logUtil {}
         my jset gameFeatureUtil {}
         my jset list {}
         my jset changed false
+    }
+    method initFields_BaseChangedGameFeatureListener {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset gameFeatureUtil [::GameFeatureUtil::getInstance]
         my jset list [::BasicArrayListD new]
@@ -35,6 +37,7 @@ oo::define ::BaseChangedGameFeatureListener {
     }
 
     constructor {} {
+        my initDefaults_BaseChangedGameFeatureListener
         next
         my initFields_BaseChangedGameFeatureListener
     }
@@ -46,7 +49,7 @@ oo::define ::BaseChangedGameFeatureListener {
     
 
     method onGameFeatureChange {gameFeatureEvent} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[my jget gameFeatureUtil] jget GAME_FEATURE_CHANGED]] append [$gameFeatureEvent getWhatChanged]] toString] [self] [[my jget gameFeatureUtil] jget ON_GAME_FEATURE_CHANGE]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget gameFeatureUtil] jget GAME_FEATURE_CHANGED]] append [$gameFeatureEvent getWhatChanged]]] [self] [[my jget gameFeatureUtil] jget ON_GAME_FEATURE_CHANGE]
         [my jget list] add [$gameFeatureEvent getGameOption]
         my setChanged true
     }
@@ -79,7 +82,7 @@ oo::define ::BaseChangedGameFeatureListener {
         $stringBuffer appendboolean [[::Features::getInstance] isFeature $gameFeature]
         $stringBuffer append " isChanged: "
         $stringBuffer appendboolean $isChanged
-        [my jget logUtil] putF [$stringBuffer toString] [self] "isChanged"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "isChanged"
         return $isChanged
     }
     
@@ -88,6 +91,7 @@ oo::define ::BaseChangedGameFeatureListener {
         return [my jget changed]
     }
 }
+jregisterclass {org.allbinary.game.configuration.event.BaseChangedGameFeatureListener} ::BaseChangedGameFeatureListener {::GameFeatureListenerInterface}
 
 namespace eval ::BaseChangedGameFeatureListener {
 }

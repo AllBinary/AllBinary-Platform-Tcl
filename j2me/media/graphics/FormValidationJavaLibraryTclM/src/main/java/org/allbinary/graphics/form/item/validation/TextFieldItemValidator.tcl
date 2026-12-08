@@ -23,11 +23,13 @@ oo::class create ::TextFieldItemValidator {
 }
 
 oo::define ::TextFieldItemValidator {
-    method initFields_TextFieldItemValidator {} {
+    method initDefaults_TextFieldItemValidator {} {
         my jset textFieldItem {}
         my jset min 0
         my jset max 0
         my jset allowOnEmpty false
+    }
+    method initFields_TextFieldItemValidator {} {
         
         
         
@@ -35,8 +37,8 @@ oo::define ::TextFieldItemValidator {
         return
     }
     
-
     constructor {textFieldItem min max allowOnEmpty} {
+        my initDefaults_TextFieldItemValidator
         next
         my initFields_TextFieldItemValidator
         my jset textFieldItem $textFieldItem
@@ -51,7 +53,7 @@ oo::define ::TextFieldItemValidator {
         set result [$booleanFactory jget TRUE]
         set string [[my jget textFieldItem] getString]
         set textLength [string length $string]
-        if {[expr {([expr {[expr {$textLength == 0}] && [my jget allowOnEmpty]}]) || [expr {[expr {$textLength > [my jget min]}] && [expr {$textLength < [my jget max]}]}]}]} {
+        if {[expr {[expr {[expr {$textLength == 0}] && [my jget allowOnEmpty]}] || [expr {[expr {$textLength > [my jget min]}] && [expr {$textLength < [my jget max]}]}]}]} {
         } else {
             if {[expr {$textLength < [my jget min]}]} {
                 set result [$booleanFactory jget FALSE]
@@ -72,14 +74,15 @@ oo::define ::TextFieldItemValidator {
             set label [[my jget textFieldItem] getLabel]
             set name [jsubstring $label 0 [jint [expr {[string length $label] - 2}]]]
             if {[expr {$textLength < [my jget min]}]} {
-                $list add [[[[::StringMaker new] append $name] append " is to short"] toString]
+                $list add [jstr [[[::StringMaker new] append $name] append " is to short"]]
             } elseif {[expr {$textLength > [my jget max]}]} {
-                $list add [[[[::StringMaker new] append $name] append " is to long"] toString]
+                $list add [jstr [[[::StringMaker new] append $name] append " is to long"]]
             }
         }
         return $list
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.validation.TextFieldItemValidator} ::TextFieldItemValidator
 
 namespace eval ::TextFieldItemValidator {
 }

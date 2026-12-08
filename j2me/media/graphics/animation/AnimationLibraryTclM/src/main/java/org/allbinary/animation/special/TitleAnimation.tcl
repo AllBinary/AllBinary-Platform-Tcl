@@ -23,7 +23,7 @@ oo::class create ::TitleAnimation {
 }
 
 oo::define ::TitleAnimation {
-    method initFields_TitleAnimation {} {
+    method initDefaults_TitleAnimation {} {
         my jset systemWrapper {}
         my jset deltaX 0.0
         my jset deltaY 0.0
@@ -38,10 +38,12 @@ oo::define ::TitleAnimation {
         my jset lastFrameStartTime 0
         my jset displayInfoSingleton {}
         my jset CLEAR_COLOR {}
+    }
+    method initFields_TitleAnimation {} {
         my jset systemWrapper [::ABSystemWrapper::getInstance]
-        my jset deltaX 0.0
-        my jset deltaY 0.0
-        my jset deltaZ 0.0
+        
+        
+        
         
         
         
@@ -56,8 +58,8 @@ oo::define ::TitleAnimation {
     }
     
     
-
     constructor {animationInterfaceArray basicColorArray dxArray dyArray y width animationBehavior} {
+        my initDefaults_TitleAnimation
         next $animationBehavior
         my initFields_TitleAnimation
         my jset lastFrameStartTime [[my jget systemWrapper] currentTimeMillis]
@@ -129,7 +131,7 @@ oo::define ::TitleAnimation {
 
     method reset {} {
         my setLastFrame
-        set indexedAnimationBehavior ([my getAnimationBehavior])
+        set indexedAnimationBehavior [my getAnimationBehavior]
         $indexedAnimationBehavior reset
     }
     
@@ -150,7 +152,7 @@ oo::define ::TitleAnimation {
     method paintXY {graphics ax ay} {
         set x 0
         if {[expr {[my jget widthP] != [::Integer::staticGet_MIN_VALUE]}]} {
-            set x ([expr {([expr {[[my jget displayInfoSingleton] getLastWidth] - [my jget widthP]}]) / 2}])
+            set x [jdiv [jint [expr {[[my jget displayInfoSingleton] getLastWidth] - [my jget widthP]}]] 2]
         }
         set deltaX 0
         set deltaY 0
@@ -164,6 +166,7 @@ oo::define ::TitleAnimation {
         }
     }
 }
+jregisterclass {org.allbinary.animation.special.TitleAnimation} ::TitleAnimation
 
 namespace eval ::TitleAnimation {
     proc createAnimation {animationInterfaceArray basicColorArray dxArray dyArray y width} {

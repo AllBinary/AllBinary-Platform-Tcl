@@ -22,10 +22,12 @@ oo::class create ::LayerInterfaceFactory {
 }
 
 oo::define ::LayerInterfaceFactory {
-    method initFields_LayerInterfaceFactory {} {
+    method initDefaults_LayerInterfaceFactory {} {
         my jset logUtil {}
         my jset list {}
         my jset HASHTABLE_LABEL {}
+    }
+    method initFields_LayerInterfaceFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset list [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         my jset HASHTABLE_LABEL "Hashtable: "
@@ -33,6 +35,7 @@ oo::define ::LayerInterfaceFactory {
     }
 
     constructor {} {
+        my initDefaults_LayerInterfaceFactory
         next
         my initFields_LayerInterfaceFactory
     }
@@ -46,9 +49,9 @@ oo::define ::LayerInterfaceFactory {
 
     method getNexInstance {hashtable x y z} {
         set commonStrings [::CommonStrings::getInstance]
-        [my jget logUtil] putF [[[[::StringMaker new] append [my jget HASHTABLE_LABEL]] append [[::StringUtil::getInstance] toString1 $hashtable]] toString] [self] [$commonStrings jget GET_INSTANCE]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [my jget HASHTABLE_LABEL]] append [[::StringUtil::getInstance] toString1 $hashtable]]] [self] [$commonStrings jget GET_INSTANCE]
         set typeInteger [$hashtable get [::Layer::staticGet_ID]]
-        set layerInterfaceFactoryInterface [[[my jget list] jget objectArray] get [expr {[$typeInteger intValue] - 1}]]
+        set layerInterfaceFactoryInterface [[[my jget list] jget objectArray] get [expr {[junbox $typeInteger intValue] - 1}]]
         return [$layerInterfaceFactoryInterface getNextInstance $hashtable $x $y $z]
     }
     
@@ -57,6 +60,7 @@ oo::define ::LayerInterfaceFactory {
         [my jget list] add $layerInterfaceFactoryInterface
     }
 }
+jregisterclass {org.allbinary.layer.LayerInterfaceFactory} ::LayerInterfaceFactory
 
 namespace eval ::LayerInterfaceFactory {
     variable SINGLETONValue {}

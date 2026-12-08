@@ -24,7 +24,7 @@ oo::class create ::OwnershipPaintable {
 }
 
 oo::define ::OwnershipPaintable {
-    method initFields_OwnershipPaintable {} {
+    method initDefaults_OwnershipPaintable {} {
         my jset logUtil {}
         my jset displayInfo {}
         my jset myFontProcessor {}
@@ -34,21 +34,23 @@ oo::define ::OwnershipPaintable {
         my jset anchor 0
         my jset COPYRIGHT_Y 0
         my jset beginWidth 0
+    }
+    method initFields_OwnershipPaintable {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset displayInfo [::DisplayInfoSingleton::getInstance]
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset COPYRIGHT "AllBinary Copyright (c) 2011"
         my jset basicColor [[::BasicColorFactory::getInstance] jget WHITE]
-        my jset color [[my jget basicColor] intValue]
+        my jset color [junbox [my jget basicColor] intValue]
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
-        my jset COPYRIGHT_Y 0
-        my jset beginWidth 0
+        
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_OwnershipPaintable
         next
         my initFields_OwnershipPaintable
     }
@@ -56,15 +58,15 @@ oo::define ::OwnershipPaintable {
 
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
-        my jset COPYRIGHT_Y [expr {2 * [$font getHeight]}]
-        my jset beginWidth ([expr {[$font stringWidth [my jget COPYRIGHT]] >> 1}])
+        my jset COPYRIGHT_Y [jint [expr {2 * [$font getHeight]}]]
+        my jset beginWidth [expr {[$font stringWidth [my jget COPYRIGHT]] >> 1}]
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
     
 
     method setBasicColorP {basicColor} {
         my jset basicColor $basicColor
-        my jset color [$basicColor intValue]
+        my jset color [junbox $basicColor intValue]
     }
     
 
@@ -81,6 +83,7 @@ oo::define ::OwnershipPaintable {
         $graphics drawString [my jget COPYRIGHT] [jint [expr {$halfWidth - [my jget beginWidth]}]] [jint [expr {$height - [my jget COPYRIGHT_Y]}]] [my jget anchor]
     }
 }
+jregisterclass {org.allbinary.game.paint.OwnershipPaintable} ::OwnershipPaintable {::UpdateMyFontInterface}
 
 namespace eval ::OwnershipPaintable {
     proc getInstance {} {

@@ -72,7 +72,7 @@ oo::define ::PooledThread {
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
                 set logUtil [::LogUtil::getInstance]
-                $logUtil put [[[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [[::StringUtil::getInstance] toString1 $task2]] toString] [self] [[my jget commonStrings] jget RUN] $e
+                $logUtil put [jstr [[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [[::StringUtil::getInstance] toString1 $task2]]] [self] [[my jget commonStrings] jget RUN] $e
             }
         }
         [my jget threadPool] threadStopped

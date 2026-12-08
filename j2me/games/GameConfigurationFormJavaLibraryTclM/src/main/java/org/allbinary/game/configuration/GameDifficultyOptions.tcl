@@ -23,16 +23,18 @@ oo::class create ::GameDifficultyOptions {
 }
 
 oo::define ::GameDifficultyOptions {
-    method initFields_GameDifficultyOptions {} {
+    method initDefaults_GameDifficultyOptions {} {
         my jset meUtil {}
         my jset list {}
+    }
+    method initFields_GameDifficultyOptions {} {
         my jset meUtil [::MIDPUtil::getInstance]
         
         return
     }
     
-
     constructor {commandListener title list backgrounBasicColor foregroundBasicColor} {
+        my initDefaults_GameDifficultyOptions
         next $commandListener $title $backgrounBasicColor $foregroundBasicColor
         my initFields_GameDifficultyOptions
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -45,12 +47,12 @@ oo::define ::GameDifficultyOptions {
     
 
     method open {} {
-        next
+        my [jsupermethod [self class] open]
     }
     
 
     method close {} {
-        next
+        my [jsupermethod [self class] close]
         my save
     }
     
@@ -68,20 +70,27 @@ oo::define ::GameDifficultyOptions {
         my setCommandListener $cmdListener
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         my deleteAll
         my add [my jget list] "Difficulty" [::Choice::staticGet_EXCLUSIVE]
-        next
+        my [jsupermethod [self class] update]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method add {list name option} {
+    method add {args} {
+        if {[llength $args] == 3} {
+            lassign $args list name option
         set choiceGroup [my getChoiceGroup $list $name $option]
         if {[expr {[$list size] > 0}]} {
             $choiceGroup setSelectedIndex 0 true
         }
         [my jget meUtil] appendItem [self] $choiceGroup
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -93,8 +102,8 @@ oo::define ::GameDifficultyOptions {
         set anyType {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set anyType [[$list jget objectArray] get $index]
-            [my jget logUtil] putF [[[[::StringMaker new] append $NAME] append [$anyType toString]] toString] [self] $METHOD_NAME
-            $choiceGroup append [$anyType toString] [::NullImage::staticGet_NULL_IMAGE]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append $NAME] append [jstr $anyType]]] [self] $METHOD_NAME
+            $choiceGroup append [jstr $anyType] [::NullImage::staticGet_NULL_IMAGE]
         }
         return $choiceGroup
     }
@@ -114,10 +123,11 @@ oo::define ::GameDifficultyOptions {
 
     method getSelectedText {} {
         set choiceGroup [my get 0]
-        set value [[jstr [$choiceGroup getString [$choiceGroup getSelectedIndex]]] intValue]
+        set value [junbox [jstr [$choiceGroup getString [$choiceGroup getSelectedIndex]]] intValue]
         return $value
     }
 }
+jregisterclass {org.allbinary.game.configuration.GameDifficultyOptions} ::GameDifficultyOptions
 
 namespace eval ::GameDifficultyOptions {
 }

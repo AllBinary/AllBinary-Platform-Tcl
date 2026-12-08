@@ -22,18 +22,20 @@ oo::class create ::Group {
 }
 
 oo::define ::Group {
-    method initFields_Group {} {
+    method initDefaults_Group {} {
         my jset name {}
         my jset teamId 0
         my jset string {}
+    }
+    method initFields_Group {} {
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]
         
         my jset string [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
     
-
     constructor {teamName teamId} {
+        my initDefaults_Group
         next
         my initFields_Group
         my jset teamId $teamId
@@ -54,7 +56,7 @@ oo::define ::Group {
         $stringBuffer append [my jget name]
         $stringBuffer append [$groupCommonFactory jget ID_LABEL]
         $stringBuffer appendshort [my jget teamId]
-        my jset string [$stringBuffer toString]
+        my jset string [jstr $stringBuffer]
     }
     
 
@@ -67,6 +69,7 @@ oo::define ::Group {
         return [my jget string]
     }
 }
+jregisterclass {org.allbinary.game.identification.Group} ::Group {::GroupInterface}
 
 namespace eval ::Group {
 }

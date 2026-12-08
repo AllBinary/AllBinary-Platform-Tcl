@@ -22,12 +22,14 @@ oo::class create ::PATH_GLOBALS {
 }
 
 oo::define ::PATH_GLOBALS {
-    method initFields_PATH_GLOBALS {} {
+    method initDefaults_PATH_GLOBALS {} {
         my jset DATA_PATH {}
         my jset INIT_PATH {}
         my jset VIEWS_PATH {}
         my jset LOG_PATH {}
         my jset BACKUP_PATH {}
+    }
+    method initFields_PATH_GLOBALS {} {
         
         
         
@@ -37,37 +39,38 @@ oo::define ::PATH_GLOBALS {
     }
     
     
-
     constructor {} {
+        my initDefaults_PATH_GLOBALS
         next
         my initFields_PATH_GLOBALS
         set stringBuffer [::StringMaker new]
         set abPathData [::AbPathData::getInstance]
         $stringBuffer append "data"
         $stringBuffer append [$abPathData jget SEPARATOR]
-        my jset DATA_PATH [$stringBuffer toString]
+        my jset DATA_PATH [jstr $stringBuffer]
         $stringBuffer delete 0 [$stringBuffer length]
         $stringBuffer append [my jget DATA_PATH]
         $stringBuffer append [[::CommonStrings::getInstance] jget INIT]
         $stringBuffer append [$abPathData jget SEPARATOR]
-        my jset INIT_PATH [$stringBuffer toString]
+        my jset INIT_PATH [jstr $stringBuffer]
         $stringBuffer delete 0 [$stringBuffer length]
         $stringBuffer append [my jget DATA_PATH]
         $stringBuffer append "log"
         $stringBuffer append [$abPathData jget SEPARATOR]
-        my jset LOG_PATH [$stringBuffer toString]
+        my jset LOG_PATH [jstr $stringBuffer]
         $stringBuffer delete 0 [$stringBuffer length]
         $stringBuffer append [my jget DATA_PATH]
         $stringBuffer append "backup"
         $stringBuffer append [$abPathData jget SEPARATOR]
-        my jset BACKUP_PATH [$stringBuffer toString]
+        my jset BACKUP_PATH [jstr $stringBuffer]
         $stringBuffer delete 0 [$stringBuffer length]
         $stringBuffer append [my jget INIT_PATH]
         $stringBuffer append "views"
         $stringBuffer append [$abPathData jget SEPARATOR]
-        my jset VIEWS_PATH [$stringBuffer toString]
+        my jset VIEWS_PATH [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.globals.PATH_GLOBALS} ::PATH_GLOBALS
 
 namespace eval ::PATH_GLOBALS {
     variable instanceValue {}

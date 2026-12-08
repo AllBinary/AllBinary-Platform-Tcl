@@ -23,33 +23,36 @@ oo::class create ::PrimaryThreadPool {
 }
 
 oo::define ::PrimaryThreadPool {
+    method initDefaults_PrimaryThreadPool {} {
+    }
     method initFields_PrimaryThreadPool {} {
         return
     }
     
     
-
     constructor {poolName numThreads priority} {
+        my initDefaults_PrimaryThreadPool
         next $poolName $numThreads $priority
         my initFields_PrimaryThreadPool
     }
     
 
     method runTask {task} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[::StringUtil::getInstance] toString1 $task]] appendlong [clock milliseconds]] toString] [self] [[my jget threadPoolStrings] jget ADD_TASK]
-        next $task
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::StringUtil::getInstance] toString1 $task]] appendlong [clock milliseconds]]] [self] [[my jget threadPoolStrings] jget ADD_TASK]
+        my [jsupermethod [self class] runTask] $task
     }
     
 
     method startTask {task} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[my jget threadPoolStrings] jget START_TASK]] append [[::StringUtil::getInstance] toString1 $task]] toString] [self] [[my jget commonStrings] jget RUN]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget threadPoolStrings] jget START_TASK]] append [[::StringUtil::getInstance] toString1 $task]]] [self] [[my jget commonStrings] jget RUN]
     }
     
 
     method completedTask {task} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[my jget threadPoolStrings] jget COMPLETE_TASK]] append [[::StringUtil::getInstance] toString1 $task]] toString] [self] [[my jget commonStrings] jget RUN]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget threadPoolStrings] jget COMPLETE_TASK]] append [[::StringUtil::getInstance] toString1 $task]]] [self] [[my jget commonStrings] jget RUN]
     }
 }
+jregisterclass {org.allbinary.thread.PrimaryThreadPool} ::PrimaryThreadPool
 
 namespace eval ::PrimaryThreadPool {
     variable THREAD_POOLValue {}

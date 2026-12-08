@@ -89,7 +89,7 @@ oo::define ::DrawVerticalStringUtil {
             $graphics drawSubstring $string $offset $length [jint [expr {$x - $width}]] $y [my jget anchor]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            ::PreLogUtil::put [[[[[[[[::StringMaker new] append "Exception: stringLength: "] appendint [string length $string]] append " offset: "] appendint $offset] append " currentLength: "] appendint $length] toString] [self] "drawCenterString"
+            ::PreLogUtil::put [jstr [[[[[[[::StringMaker new] append "Exception: stringLength: "] appendint [string length $string]] append " offset: "] appendint $offset] append " currentLength: "] appendint $length]] [self] "drawCenterString"
         }
     }
     

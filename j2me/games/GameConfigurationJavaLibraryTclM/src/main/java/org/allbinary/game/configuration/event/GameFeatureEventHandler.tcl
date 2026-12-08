@@ -23,12 +23,14 @@ oo::class create ::GameFeatureEventHandler {
 }
 
 oo::define ::GameFeatureEventHandler {
+    method initDefaults_GameFeatureEventHandler {} {
+    }
     method initFields_GameFeatureEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameFeatureEventHandler
         next
         my initFields_GameFeatureEventHandler
     }
@@ -36,10 +38,11 @@ oo::define ::GameFeatureEventHandler {
     
 
     method process {eventObject eventListenerInterface} {
-        set gameFeatureListenerInterface ($eventListenerInterface)
+        set gameFeatureListenerInterface $eventListenerInterface
         $gameFeatureListenerInterface onGameFeatureChange $eventObject
     }
 }
+jregisterclass {org.allbinary.game.configuration.event.GameFeatureEventHandler} ::GameFeatureEventHandler
 
 namespace eval ::GameFeatureEventHandler {
     variable gameKeyEventHandlerValue {}

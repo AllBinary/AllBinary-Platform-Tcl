@@ -22,11 +22,14 @@ oo::class create ::GameSpeed {
 }
 
 oo::define ::GameSpeed {
+    method initDefaults_GameSpeed {} {
+    }
     method initFields_GameSpeed {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GameSpeed
         next
         my initFields_GameSpeed
     }
@@ -34,16 +37,17 @@ oo::define ::GameSpeed {
 
     method getSpeed {} {
         set speedGameConfiguration [[::GameConfigurationCentral::getInstance] jget SPEED]
-        return ([expr {[expr {[[$speedGameConfiguration getMaxValue] intValue] - [[$speedGameConfiguration getValue] intValue]}] + 1}])
+        return [expr {[expr {[junbox [$speedGameConfiguration getMaxValue] intValue] - [junbox [$speedGameConfiguration getValue] intValue]}] + 1}]
     }
     
 
     method getDelay {} {
         set speedGameConfiguration [[::GameConfigurationCentral::getInstance] jget SPEED]
-        return [expr {19 * ([expr {[[$speedGameConfiguration getMaxValue] intValue] - [[$speedGameConfiguration getValue] intValue]}])}]
+        return [expr {19 * [expr {[junbox [$speedGameConfiguration getMaxValue] intValue] - [junbox [$speedGameConfiguration getValue] intValue]}]}]
     }
     
 }
+jregisterclass {org.allbinary.game.configuration.GameSpeed} ::GameSpeed
 
 namespace eval ::GameSpeed {
     variable instanceValue {}

@@ -129,7 +129,7 @@ oo::define ::AbPath {
         }
         $stringBuffer append [my getPath]
         $stringBuffer append [my jget nameP]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -142,7 +142,7 @@ oo::define ::AbPath {
             $stringBuffer append [$filePathData jget PATH_START]
             $stringBuffer append [::FilePathUtil::adjust [my getPath]]
             $stringBuffer append [my jget nameP]
-            return [$stringBuffer toString]
+            return [jstr $stringBuffer]
         } else {
             return [string cat [::FilePathUtil::adjust [my getPath]] [my jget nameP]]
         }

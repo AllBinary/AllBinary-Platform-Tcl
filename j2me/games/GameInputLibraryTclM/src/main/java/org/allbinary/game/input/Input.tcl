@@ -22,16 +22,18 @@ oo::class create ::Input {
 }
 
 oo::define ::Input {
-    method initFields_Input {} {
+    method initDefaults_Input {} {
         my jset id 0
         my jset name {}
-        my jset id 0
+    }
+    method initFields_Input {} {
+        
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
     
-
     constructor {id name} {
+        my initDefaults_Input
         next
         my initFields_Input
         my setId $id
@@ -65,9 +67,10 @@ oo::define ::Input {
         $stringBuffer append [my getName]
         $stringBuffer append " Id: "
         $stringBuffer appendint [my getId]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.input.Input} ::Input
 
 namespace eval ::Input {
 }

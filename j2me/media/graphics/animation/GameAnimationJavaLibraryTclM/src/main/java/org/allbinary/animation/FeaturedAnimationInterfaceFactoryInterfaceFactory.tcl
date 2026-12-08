@@ -23,12 +23,14 @@ oo::class create ::FeaturedAnimationInterfaceFactoryInterfaceFactory {
 }
 
 oo::define ::FeaturedAnimationInterfaceFactoryInterfaceFactory {
+    method initDefaults_FeaturedAnimationInterfaceFactoryInterfaceFactory {} {
+    }
     method initFields_FeaturedAnimationInterfaceFactoryInterfaceFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_FeaturedAnimationInterfaceFactoryInterfaceFactory
         next
         my initFields_FeaturedAnimationInterfaceFactoryInterfaceFactory
     }
@@ -43,18 +45,18 @@ oo::define ::FeaturedAnimationInterfaceFactoryInterfaceFactory {
     method getRectangleXY {resource x y} {
         set pointFactory [::PointFactory::getInstance]
         set list [my getList]
-        set scale [[[[::GameConfigurationCentral::getInstance] jget SCALE] getValue] intValue]
+        set scale [junbox [[[::GameConfigurationCentral::getInstance] jget SCALE] getValue] intValue]
         set size [[my getList] size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set featureInterface [[$list jget objectArray] get $index]
             if {[$featureInterface isFeature]} {
                 set rectangle [$featureInterface getRectangle $resource]
                 if {[expr {$rectangle ne [::RectangleFactory::staticGet_SINGLETON]}]} {
-                    return [::Rectangle new [$pointFactory createXY $x $y] ([expr {([expr {[$rectangle getWidth] * $scale}]) >> 1}]) ([expr {([expr {[$rectangle getHeight] * $scale}]) >> 1}])]
+                    return [::Rectangle new [$pointFactory createXY $x $y] [expr {[jint [expr {[$rectangle getWidth] * $scale}]] >> 1}] [expr {[jint [expr {[$rectangle getHeight] * $scale}]] >> 1}]]
                 }
             }
         }
-        error [jexception Exception [[[[::StringMaker new] append "No rectangle available for current feature selection or Resource: "] append $resource] toString]]
+        ::error [jexception Exception [jstr [[[::StringMaker new] append "No rectangle available for current feature selection or Resource: "] append $resource]]]
     }
     
 
@@ -98,7 +100,7 @@ oo::define ::FeaturedAnimationInterfaceFactoryInterfaceFactory {
             $stringBuffer append $FOR_FACTORIES
             set size2 [$resourceTypeAvailableList size]
             for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
-                $stringBuffer append [[$resourceTypeAvailableList get $index] toString]
+                $stringBuffer append [jstr [$resourceTypeAvailableList get $index]]
                 $stringBuffer append [[::CommonSeps::getInstance] jget COMMA_SEP]
             }
             $stringBuffer append $FOR_RESOURCE
@@ -113,20 +115,21 @@ oo::define ::FeaturedAnimationInterfaceFactoryInterfaceFactory {
                     $stringBuffer append $RESOURCES_LABEL
                 }
             }
-            error [jexception Exception [$stringBuffer toString]]
+            ::error [jexception Exception [jstr $stringBuffer]]
         } else {
             set stringBuffer [::StringMaker new]
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
                 set featureInterface [[$list jget objectArray] get $index]
-                $stringBuffer append [$featureInterface toString]
+                $stringBuffer append [jstr $featureInterface]
                 $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
             }
-            set result [$stringBuffer toString]
+            set result [jstr $stringBuffer]
             $stringBuffer delete 0 [$stringBuffer length]
-            error [jexception Exception [[[[[$stringBuffer append "No feature resource type available for Resource: "] append $resource] append " Resource Factories Available: "] append $result] toString]]
+            ::error [jexception Exception [jstr [[[[$stringBuffer append "No feature resource type available for Resource: "] append $resource] append " Resource Factories Available: "] append $result]]]
         }
     }
 }
+jregisterclass {org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory} ::FeaturedAnimationInterfaceFactoryInterfaceFactory
 
 namespace eval ::FeaturedAnimationInterfaceFactoryInterfaceFactory {
     variable INSTANCEValue {}

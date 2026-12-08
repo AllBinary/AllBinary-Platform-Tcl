@@ -22,13 +22,15 @@ oo::class create ::ImageSwtRotationUtil {
 }
 
 oo::define ::ImageSwtRotationUtil {
-    method initFields_ImageSwtRotationUtil {} {
+    method initDefaults_ImageSwtRotationUtil {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset imageUtil {}
         my jset gameFeatureFactory {}
         my jset features {}
         my jset NO_COPY {}
+    }
+    method initFields_ImageSwtRotationUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset imageUtil [::ImageUtil::getInstance]
@@ -40,6 +42,7 @@ oo::define ::ImageSwtRotationUtil {
     
     
     constructor {} {
+        my initDefaults_ImageSwtRotationUtil
         next
         my initFields_ImageSwtRotationUtil
     }
@@ -74,11 +77,11 @@ oo::define ::ImageSwtRotationUtil {
     
 
     method getRotatedImages {bufferedImage numberOfFrames totalAngle} {
-        set bufferedImageArray [jarray $numberOfFrames {}]
+        set bufferedImageArray [jarray $numberOfFrames {} {ClassOrInterfaceType}]
         set angle 0
         set size [$bufferedImageArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set angle [jint [expr {([jdiv $totalAngle $size]) * $index}]]
+            set angle [jint [expr {[jdiv $totalAngle $size] * $index}]]
             $bufferedImageArray set $index [my getRotatedImage $bufferedImage $angle]
         }
         return $bufferedImageArray
@@ -92,13 +95,13 @@ oo::define ::ImageSwtRotationUtil {
         if {[expr {$size < $columns}]} {
             set columns $size
         }
-        set rows ([jdiv $size $columns])
+        set rows [jdiv $size $columns]
         if {[expr {[jrem $size $columns] != 0}]} {
             jpostincr rows 1
         }
         set firstBufferedImage [$bufferedImageArray get 0]
         set imageData [$firstBufferedImage getImageData]
-        set bufferedImage [[my jget imageUtil] create [expr {[$imageData jget width] * $columns}] [expr {[$imageData jget height] * $rows}]]
+        set bufferedImage [[my jget imageUtil] create [jint [expr {[$imageData jget width] * $columns}]] [jint [expr {[$imageData jget height] * $rows}]]]
         set gc [::GC new $bufferedImage]
         $gc setAntialias [::SWT::staticGet_ON]
         $gc setInterpolation [::SWT::staticGet_HIGH]
@@ -112,13 +115,14 @@ oo::define ::ImageSwtRotationUtil {
             }
             set nextBufferedImage [$bufferedImageArray get $index]
             set imageData [$nextBufferedImage getImageData]
-            $gc drawImage $bufferedImage 0 0 [[$bufferedImage getBounds] jget width] [[$bufferedImage getBounds] jget height] [expr {[$imageData jget width] * $columnIndex}] [expr {[$imageData jget height] * $rowIndex}] [$imageData jget width] [$imageData jget height]
+            $gc drawImage $bufferedImage 0 0 [[$bufferedImage getBounds] jget width] [[$bufferedImage getBounds] jget height] [jint [expr {[$imageData jget width] * $columnIndex}]] [jint [expr {[$imageData jget height] * $rowIndex}]] [$imageData jget width] [$imageData jget height]
             jpostincr columnIndex 1
         }
         $gc dispose
         return $bufferedImage
     }
 }
+jregisterclass {org.allbinary.media.image.ImageSwtRotationUtil} ::ImageSwtRotationUtil
 
 namespace eval ::ImageSwtRotationUtil {
     variable instanceValue {}

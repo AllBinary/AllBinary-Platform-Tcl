@@ -22,12 +22,14 @@ oo::class create ::HighScores {
 }
 
 oo::define ::HighScores {
-    method initFields_HighScores {} {
+    method initDefaults_HighScores {} {
         my jset orderedHighScoresList {}
         my jset name {}
         my jset heading {}
         my jset columnOneHeading {}
         my jset columnTwoHeading {}
+    }
+    method initFields_HighScores {} {
         my jset orderedHighScoresList [::BasicArrayListD new]
         
         
@@ -36,8 +38,8 @@ oo::define ::HighScores {
         return
     }
     
-
     constructor {name heading columnTwoHeading} {
+        my initDefaults_HighScores
         next
         my initFields_HighScores
         my jset name $name
@@ -98,9 +100,10 @@ oo::define ::HighScores {
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         $stringBuffer append [[::CommonLabels::getInstance] jget TOTAL_LABEL]
         $stringBuffer appendint [[my jget orderedHighScoresList] size]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScores} ::HighScores {::HighScoresInterface}
 
 namespace eval ::HighScores {
 }

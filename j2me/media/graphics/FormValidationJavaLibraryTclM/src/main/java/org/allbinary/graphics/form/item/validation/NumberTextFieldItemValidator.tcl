@@ -91,25 +91,25 @@ oo::define ::NumberTextFieldItemValidator {
         if {[expr {[expr {$textLength > 0}] && [expr {$textLength < [my jget maxChars]}]}]} {
             try {
                 set number [$smallIntegerSingletonFactory createInstance [string trim [[my jget textFieldItem] getString]]]
-                if {[expr {[$number intValue] > [my jget min]}]} {
+                if {[expr {[junbox $number intValue] > [my jget min]}]} {
                     $stringMaker delete 0 [$stringMaker length]
-                    $list add [[[$stringMaker append $name] append " is to small"] toString]
-                } elseif {[expr {[$number intValue] > [my jget max]}]} {
+                    $list add [jstr [[$stringMaker append $name] append " is to small"]]
+                } elseif {[expr {[junbox $number intValue] > [my jget max]}]} {
                     $stringMaker delete 0 [$stringMaker length]
-                    $list add [[[$stringMaker append $name] append " is to large"] toString]
+                    $list add [jstr [[$stringMaker append $name] append " is to large"]]
                 }
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
                 $stringMaker delete 0 [$stringMaker length]
-                $list add [[[$stringMaker append $name] append " is not a number"] toString]
+                $list add [jstr [[$stringMaker append $name] append " is not a number"]]
             }
         } else {
             if {[expr {$textLength < 1}]} {
                 $stringMaker delete 0 [$stringMaker length]
-                $list add [[[$stringMaker append $name] append " is to short"] toString]
+                $list add [jstr [[$stringMaker append $name] append " is to short"]]
             } elseif {[expr {$textLength > [my jget maxChars]}]} {
                 $stringMaker delete 0 [$stringMaker length]
-                $list add [[[$stringMaker append $name] append " is to long"] toString]
+                $list add [jstr [[$stringMaker append $name] append " is to long"]]
             }
         }
         return $list

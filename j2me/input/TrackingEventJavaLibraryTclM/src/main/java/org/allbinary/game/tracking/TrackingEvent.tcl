@@ -23,14 +23,16 @@ oo::class create ::TrackingEvent {
 }
 
 oo::define ::TrackingEvent {
-    method initFields_TrackingEvent {} {
+    method initDefaults_TrackingEvent {} {
         my jset layerInterface {}
+    }
+    method initFields_TrackingEvent {} {
         my jset layerInterface [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]
         return
     }
     
-
     constructor {allBinaryLayerInterface} {
+        my initDefaults_TrackingEvent
         next $allBinaryLayerInterface
         my initFields_TrackingEvent
         if {[expr {$allBinaryLayerInterface ne [::TrackingEventHandler::getInstance]}]} {
@@ -63,10 +65,11 @@ oo::define ::TrackingEvent {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "TrackingEvent: \n"
         $stringBuffer append "LayerInterface: "
-        $stringBuffer append [[my jget layerInterface] toString]
-        return [$stringBuffer toString]
+        $stringBuffer append [jstr [my jget layerInterface]]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.tracking.TrackingEvent} ::TrackingEvent
 
 namespace eval ::TrackingEvent {
 }

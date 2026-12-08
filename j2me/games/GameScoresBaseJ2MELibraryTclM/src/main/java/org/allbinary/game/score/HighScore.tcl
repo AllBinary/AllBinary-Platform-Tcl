@@ -22,12 +22,14 @@ oo::class create ::HighScore {
 }
 
 oo::define ::HighScore {
-    method initFields_HighScore {} {
+    method initDefaults_HighScore {} {
         my jset id 0
         my jset name {}
         my jset gameInfo {}
         my jset score 0
         my jset scoreString {}
+    }
+    method initFields_HighScore {} {
         
         
         
@@ -36,8 +38,8 @@ oo::define ::HighScore {
         return
     }
     
-
     constructor {id name gameInfo score} {
+        my initDefaults_HighScore
         next
         my initFields_HighScore
         my jset id $id
@@ -89,9 +91,10 @@ oo::define ::HighScore {
 
     method toString {} {
         set commonSeps [::CommonSeps::getInstance]
-        return [[[[[[[::StringMaker new] append [my jget name]] append [$commonSeps jget COLON]] appendlong [my jget score]] append [$commonSeps jget FORWARD_SLASH]] append [my jget scoreString]] toString]
+        return [jstr [[[[[[::StringMaker new] append [my jget name]] append [$commonSeps jget COLON]] appendlong [my jget score]] append [$commonSeps jget FORWARD_SLASH]] append [my jget scoreString]]]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScore} ::HighScore
 
 namespace eval ::HighScore {
 }

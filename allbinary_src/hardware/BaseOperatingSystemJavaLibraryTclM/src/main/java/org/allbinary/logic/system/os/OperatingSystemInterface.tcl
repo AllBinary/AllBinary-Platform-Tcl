@@ -22,60 +22,63 @@ oo::class create ::OperatingSystemInterface {
 }
 
 oo::define ::OperatingSystemInterface {
+    method initDefaults_OperatingSystemInterface {} {
+    }
     method initFields_OperatingSystemInterface {} {
         return
     }
     
 
     method getName {} {
-        error [jexception AbstractMethodError getName]
+        ::error [jexception AbstractMethodError getName]
     }
     
 
     method getVersion {} {
-        error [jexception AbstractMethodError getVersion]
+        ::error [jexception AbstractMethodError getVersion]
     }
     
 
     method getArch {} {
-        error [jexception AbstractMethodError getArch]
+        ::error [jexception AbstractMethodError getArch]
     }
     
 
     method getCharacterSet {} {
-        error [jexception AbstractMethodError getCharacterSet]
+        ::error [jexception AbstractMethodError getCharacterSet]
     }
     
 
     method isOverScan {} {
-        error [jexception AbstractMethodError isOverScan]
+        ::error [jexception AbstractMethodError isOverScan]
     }
     
 
     method getOverScanXPercent {} {
-        error [jexception AbstractMethodError getOverScanXPercent]
+        ::error [jexception AbstractMethodError getOverScanXPercent]
     }
     
 
     method getOverScanYPercent {} {
-        error [jexception AbstractMethodError getOverScanYPercent]
+        ::error [jexception AbstractMethodError getOverScanYPercent]
     }
     
 
     method isScalable {} {
-        error [jexception AbstractMethodError isScalable]
+        ::error [jexception AbstractMethodError isScalable]
     }
     
 
     method isAutoHide {} {
-        error [jexception AbstractMethodError isAutoHide]
+        ::error [jexception AbstractMethodError isAutoHide]
     }
     
 
     method toString {} {
-        error [jexception AbstractMethodError toString]
+        ::error [jexception AbstractMethodError toString]
     }
 }
+jregisterclass {org.allbinary.logic.system.os.OperatingSystemInterface} ::OperatingSystemInterface
 
 namespace eval ::OperatingSystemInterface {
 }

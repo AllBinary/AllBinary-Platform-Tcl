@@ -23,15 +23,17 @@ oo::class create ::BufferedGameCanvasPaintHelper {
 }
 
 oo::define ::BufferedGameCanvasPaintHelper {
-    method initFields_BufferedGameCanvasPaintHelper {} {
+    method initDefaults_BufferedGameCanvasPaintHelper {} {
         my jset gameCanvas {}
         my jset offScreenImage {}
         my jset previousImage {}
         my jset circularIndexUtil {}
         my jset drawCircularIndexUtil {}
         my jset anchor 0
+    }
+    method initFields_BufferedGameCanvasPaintHelper {} {
         my jset gameCanvas [::NullCanvas::staticGet_NULL_CANVAS]
-        my jset offScreenImage [jarray [::BufferedGameCanvasPaintHelper::staticGet_MAX_IMAGES] {}]
+        my jset offScreenImage [jarray [::BufferedGameCanvasPaintHelper::staticGet_MAX_IMAGES] {} {ClassOrInterfaceType}]
         my jset previousImage [::NullImage::staticGet_NULL_IMAGE]
         my jset circularIndexUtil [::CircularIndexUtil::createInstance [::BufferedGameCanvasPaintHelper::staticGet_MAX_IMAGES]]
         my jset drawCircularIndexUtil [::CircularIndexUtil::createInstanceAt [jint [expr {[::BufferedGameCanvasPaintHelper::staticGet_MAX_IMAGES] - 1}]] [::BufferedGameCanvasPaintHelper::staticGet_MAX_IMAGES]]
@@ -39,27 +41,35 @@ oo::define ::BufferedGameCanvasPaintHelper {
         return
     }
     
-
     constructor {gameCanvas} {
+        my initDefaults_BufferedGameCanvasPaintHelper
         next
         my initFields_BufferedGameCanvasPaintHelper
-        error [jexception Exception "No Longer Used"]
+        ::error [jexception Exception "No Longer Used"]
     }
     
-
-    method process {} {
-        set myCanvas ([my jget gameCanvas])
+    method process {args} {
+        if {[llength $args] == 0} {
+        set myCanvas [my jget gameCanvas]
         $myCanvas draw [[[my jget offScreenImage] get [[my jget circularIndexUtil] getIndex]] getGraphics]
         [my jget circularIndexUtil] next
         [my jget drawCircularIndexUtil] next
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         my jset previousImage [[my jget offScreenImage] get [[my jget drawCircularIndexUtil] getIndex]]
         $graphics drawImage [my jget previousImage] 0 0 [my jget anchor]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.BufferedGameCanvasPaintHelper} ::BufferedGameCanvasPaintHelper
 
 namespace eval ::BufferedGameCanvasPaintHelper {
     variable MAX_IMAGESValue {}

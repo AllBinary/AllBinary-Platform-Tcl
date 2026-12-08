@@ -22,18 +22,20 @@ oo::class create ::Vertex {
 }
 
 oo::define ::Vertex {
-    method initFields_Vertex {} {
+    method initDefaults_Vertex {} {
         my jset x {}
         my jset y {}
         my jset z {}
+    }
+    method initFields_Vertex {} {
         my jset x [::BasicDecimal new 0]
         my jset y [::BasicDecimal new 0]
         my jset z [::BasicDecimal new 0]
         return
     }
     
-
     constructor {} {
+        my initDefaults_Vertex
         next
         my initFields_Vertex
     }
@@ -43,16 +45,17 @@ oo::define ::Vertex {
         set stringBuffer [::StringMaker new]
         set positionStrings [::PositionStrings::getInstance]
         $stringBuffer append [$positionStrings jget X_LABEL]
-        $stringBuffer append [[my jget x] toString]
+        $stringBuffer append [jstr [my jget x]]
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         $stringBuffer append [$positionStrings jget Y_LABEL]
-        $stringBuffer append [[my jget y] toString]
+        $stringBuffer append [jstr [my jget y]]
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         $stringBuffer append [$positionStrings jget Z_LABEL]
-        $stringBuffer append [[my jget z] toString]
-        return [$stringBuffer toString]
+        $stringBuffer append [jstr [my jget z]]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.logic.math.vector.Vertex} ::Vertex
 
 namespace eval ::Vertex {
 }

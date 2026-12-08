@@ -22,18 +22,20 @@ oo::class create ::LayerPlacer {
 }
 
 oo::define ::LayerPlacer {
-    method initFields_LayerPlacer {} {
+    method initDefaults_LayerPlacer {} {
         my jset enumerationUtil {}
         my jset layerInterfaceVisitor {}
         my jset dimension {}
+    }
+    method initFields_LayerPlacer {} {
         my jset enumerationUtil [::EnumerationUtil::getInstance]
         
         
         return
     }
     
-
     constructor {layerInterfaceVisitor dimension} {
+        my initDefaults_LayerPlacer
         next
         my initFields_LayerPlacer
         my jset layerInterfaceVisitor $layerInterfaceVisitor
@@ -65,9 +67,9 @@ oo::define ::LayerPlacer {
         while {[[my jget enumerationUtil] hasMoreElements $enumeration]} {
             set point [[my jget enumerationUtil] nextElement $enumeration]
             set layerHashtable [$hashtable get $point]
-            set x [expr {[$point getX] + [$relativePoint getX]}]
-            set y [expr {[$point getY] + [$relativePoint getY]}]
-            set z [expr {[$point getZ] + [$relativePoint getZ]}]
+            set x [jint [expr {[$point getX] + [$relativePoint getX]}]]
+            set y [jint [expr {[$point getY] + [$relativePoint getY]}]]
+            set z [jint [expr {[$point getZ] + [$relativePoint getZ]}]]
             set layerInterface [$layerInterfaceFactory getNexInstance $layerHashtable $x $y $z]
             [my jget layerInterfaceVisitor] visit $layerInterface
         }
@@ -80,20 +82,21 @@ oo::define ::LayerPlacer {
         if {[expr {$layerPlacementType eq [[::LayerPlacementTypeFactory::getInstance] jget MAP]}]} {
             set width [$layerPlacementInterface getWidth]
             set height [$layerPlacementInterface getHeight]
-            set x ([expr {([expr {[[my jget dimension] getX] - $width}]) / 2}])
-            set y ([expr {([expr {[[my jget dimension] getY] - $height}]) / 2}])
+            set x [jdiv [jint [expr {[[my jget dimension] getX] - $width}]] 2]
+            set y [jdiv [jint [expr {[[my jget dimension] getY] - $height}]] 2]
             return [$pointFactory createXY $x $y]
         } elseif {[expr {$layerPlacementType eq [[::LayerPlacementTypeFactory::getInstance] jget UP]}]} {
             set width [$layerPlacementInterface getWidth]
             set height [$layerPlacementInterface getHeight]
-            set x ([expr {([expr {[[my jget dimension] getX] - $width}]) / 2}])
+            set x [jdiv [jint [expr {[[my jget dimension] getX] - $width}]] 2]
             set y [expr {-$height}]
             return [$pointFactory createXY $x $y]
         } else {
-            error [jexception Exception "PlacementType Not Recognized"]
+            ::error [jexception Exception "PlacementType Not Recognized"]
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.LayerPlacer} ::LayerPlacer
 
 namespace eval ::LayerPlacer {
 }

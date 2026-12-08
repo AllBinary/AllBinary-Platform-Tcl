@@ -23,23 +23,25 @@ oo::class create ::CellPosition {
 }
 
 oo::define ::CellPosition {
-    method initFields_CellPosition {} {
+    method initDefaults_CellPosition {} {
         my jset id 0
         my jset column 0
         my jset row 0
+    }
+    method initFields_CellPosition {} {
         
         
         
         return
     }
     
-
     constructor {column row columns rows} {
+        my initDefaults_CellPosition
         next
         my initFields_CellPosition
         my jset column $column
         my jset row $row
-        my jset id [jint [expr {([jint [expr {$row * $columns}]]) + $column}]]
+        my jset id [jint [expr {[jint [expr {$row * $columns}]] + $column}]]
     }
     
 
@@ -64,6 +66,7 @@ oo::define ::CellPosition {
         return [my jget id]
     }
 }
+jregisterclass {org.allbinary.graphics.CellPosition} ::CellPosition
 
 namespace eval ::CellPosition {
     proc toStringCellPosition {basicGeographicMapCellPosition} {
@@ -77,7 +80,7 @@ namespace eval ::CellPosition {
         $stringBuffer append [$commonSeps jget COMMA]
         $stringBuffer appendint $i_row
         $stringBuffer append [$commonSeps jget PARENTHESIS_CLOSE]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 

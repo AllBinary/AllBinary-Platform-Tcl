@@ -23,16 +23,18 @@ oo::class create ::LayerManagerEvent {
 }
 
 oo::define ::LayerManagerEvent {
-    method initFields_LayerManagerEvent {} {
+    method initDefaults_LayerManagerEvent {} {
         my jset layerInterface {}
         my jset crud {}
+    }
+    method initFields_LayerManagerEvent {} {
         my jset layerInterface [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]
         
         return
     }
     
-
     constructor {layerManager crud} {
+        my initDefaults_LayerManagerEvent
         next $layerManager
         my initFields_LayerManagerEvent
         my jset crud $crud
@@ -53,12 +55,13 @@ oo::define ::LayerManagerEvent {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "LayerManagerEvent: \n"
         $stringBuffer append "LayerInterface: "
-        $stringBuffer append [[my getLayerInterface] toString]
+        $stringBuffer append [jstr [my getLayerInterface]]
         $stringBuffer append "\nCRUD: "
         $stringBuffer append [my jget crud]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.layer.event.LayerManagerEvent} ::LayerManagerEvent
 
 namespace eval ::LayerManagerEvent {
 }

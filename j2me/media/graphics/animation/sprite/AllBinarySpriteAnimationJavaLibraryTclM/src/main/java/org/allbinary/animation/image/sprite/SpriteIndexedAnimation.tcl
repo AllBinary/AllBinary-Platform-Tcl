@@ -23,25 +23,27 @@ oo::class create ::SpriteIndexedAnimation {
 }
 
 oo::define ::SpriteIndexedAnimation {
-    method initFields_SpriteIndexedAnimation {} {
+    method initDefaults_SpriteIndexedAnimation {} {
         my jset sprite {}
         my jset image {}
         my jset basicColorArray {}
+    }
+    method initFields_SpriteIndexedAnimation {} {
         
         
         
         return
     }
     
-
     constructor {sprite image basicColorArray animationBehavior} {
+        my initDefaults_SpriteIndexedAnimation
         next $animationBehavior
         my initFields_SpriteIndexedAnimation
         my jset sprite $sprite
         my jset image $image
         my jset basicColorArray $basicColorArray
         if {[expr {[expr {[[my jget basicColorArray] length] != 0}] && [expr {[my getSize] != [[my jget basicColorArray] length]}]}]} {
-            error [jexception Exception [[[[[[::StringMaker new] append [[::CommonLabels::getInstance] jget TOTAL_LABEL]] appendint [my getSize]] append "!="] appendint [[my jget basicColorArray] length]] toString]]
+            ::error [jexception Exception [jstr [[[[[::StringMaker new] append [[::CommonLabels::getInstance] jget TOTAL_LABEL]] appendint [my getSize]] append "!="] appendint [[my jget basicColorArray] length]]]]
         }
     }
     
@@ -50,14 +52,18 @@ oo::define ::SpriteIndexedAnimation {
         return [my getSize]
     }
     
-
-    method setBasicColorP {basicColor} {
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
         for {set index 0} {[expr {$index < [[my jget basicColorArray] length]}]} {jpostincr index 1} {
             if {[expr {$basicColor eq [[my jget basicColorArray] get $index]}]} {
                 my setFrame $index
                 break
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -143,6 +149,7 @@ oo::define ::SpriteIndexedAnimation {
     method finalize {} {
     }
 }
+jregisterclass {org.allbinary.animation.image.sprite.SpriteIndexedAnimation} ::SpriteIndexedAnimation {::ColorCompositeInterface}
 
 namespace eval ::SpriteIndexedAnimation {
 }

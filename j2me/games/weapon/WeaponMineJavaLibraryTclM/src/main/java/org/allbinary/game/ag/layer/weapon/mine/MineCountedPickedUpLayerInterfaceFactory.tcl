@@ -23,10 +23,12 @@ oo::class create ::MineCountedPickedUpLayerInterfaceFactory {
 }
 
 oo::define ::MineCountedPickedUpLayerInterfaceFactory {
-    method initFields_MineCountedPickedUpLayerInterfaceFactory {} {
+    method initDefaults_MineCountedPickedUpLayerInterfaceFactory {} {
         my jset weaponLayerCircularStaticPool {}
         my jset weaponProperties {}
         my jset smallIntegerSingletonFactory {}
+    }
+    method initFields_MineCountedPickedUpLayerInterfaceFactory {} {
         my jset weaponLayerCircularStaticPool [::MineLayerCircularStaticPool::getInstance]
         my jset weaponProperties [::WeaponProperties new [expr {-1}] [expr {-1}] 0 8000 [jshort 10]]
         my jset smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
@@ -34,8 +36,8 @@ oo::define ::MineCountedPickedUpLayerInterfaceFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_MineCountedPickedUpLayerInterfaceFactory
         next [[::PickedUpLayerTypeFactory::getInstance] jget MINE] [::IconLayerFactory::getInstance [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::MineWeaponResources::getInstance] jget DROP_ICON_RESOURCE]] getInstance 0] 10 10] [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::MineWeaponResources::getInstance] jget DROP_RESOURCE]] getInstance 0]
         my initFields_MineCountedPickedUpLayerInterfaceFactory
     }
@@ -46,14 +48,19 @@ oo::define ::MineCountedPickedUpLayerInterfaceFactory {
         return 3
     }
     
-
-    method getNextInstance {hashtable x y z} {
+    method getNextInstance {args} {
+        if {[llength $args] == 4} {
+            lassign $args hashtable x y z
         set sourceLayerInterface [$hashtable get [[my jget smallIntegerSingletonFactory] getAt 0]]
         set angle [$hashtable get [[my jget smallIntegerSingletonFactory] getAt 1]]
         set scoreableInterface $sourceLayerInterface
-        return [[my jget weaponLayerCircularStaticPool] getInstanceWeaponLayer $sourceLayerInterface $x $y $z [jint [$angle intValue]] 0 [my jget weaponProperties] $scoreableInterface]
+        return [[my jget weaponLayerCircularStaticPool] getInstanceWeaponLayer $sourceLayerInterface $x $y $z [jint [junbox $angle intValue]] 0 [my jget weaponProperties] $scoreableInterface]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInterfaceFactory} ::MineCountedPickedUpLayerInterfaceFactory
 
 namespace eval ::MineCountedPickedUpLayerInterfaceFactory {
     variable pickedUpLayerInterfaceFactoryInterfaceValue {}

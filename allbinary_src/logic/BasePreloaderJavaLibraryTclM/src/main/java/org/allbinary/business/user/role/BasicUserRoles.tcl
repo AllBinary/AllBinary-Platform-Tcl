@@ -22,13 +22,16 @@ oo::class create ::BasicUserRoles {
 }
 
 oo::define ::BasicUserRoles {
-    method initFields_BasicUserRoles {} {
+    method initDefaults_BasicUserRoles {} {
         my jset roleVector {}
+    }
+    method initFields_BasicUserRoles {} {
         my jset roleVector [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_BasicUserRoles
         next
         my initFields_BasicUserRoles
     }
@@ -40,11 +43,11 @@ oo::define ::BasicUserRoles {
         set size [$roleVector size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set userRole [$roleVector get $index]
-            if {[expr {[jcompareto $role [$userRole toString]] == 0}]} {
+            if {[expr {[jcompareto $role [jstr $userRole]] == 0}]} {
                 return $userRole
             }
         }
-        error [jexception Exception "Unable to get role - Unknown Role"]
+        ::error [jexception Exception "Unable to get role - Unknown Role"]
     }
     
 
@@ -52,6 +55,7 @@ oo::define ::BasicUserRoles {
         return [my jget roleVector]
     }
 }
+jregisterclass {org.allbinary.business.user.role.BasicUserRoles} ::BasicUserRoles
 
 namespace eval ::BasicUserRoles {
     variable instanceValue {}

@@ -22,7 +22,7 @@ oo::class create ::SmallIntegerSingletonFactory {
 }
 
 oo::define ::SmallIntegerSingletonFactory {
-    method initFields_SmallIntegerSingletonFactory {} {
+    method initDefaults_SmallIntegerSingletonFactory {} {
         my jset NEGATIVE_MAX 0
         my jset POSITIVE_MAX 0
         my jset INTEGER_ARRAY {}
@@ -30,10 +30,12 @@ oo::define ::SmallIntegerSingletonFactory {
         my jset MIN 0
         my jset lastMin 0
         my jset lastNegativeMin 0
+    }
+    method initFields_SmallIntegerSingletonFactory {} {
         my jset NEGATIVE_MAX 500
         my jset POSITIVE_MAX 0x2D1
-        my jset INTEGER_ARRAY [jarray [jint [expr {[my jget NEGATIVE_MAX] + [my jget POSITIVE_MAX]}]] {}]
-        my jset STRING_ARRAY [jarray [jint [expr {[my jget NEGATIVE_MAX] + [my jget POSITIVE_MAX]}]] {}]
+        my jset INTEGER_ARRAY [jarray [jint [expr {[my jget NEGATIVE_MAX] + [my jget POSITIVE_MAX]}]] {} {ClassOrInterfaceType}]
+        my jset STRING_ARRAY [jarray [jint [expr {[my jget NEGATIVE_MAX] + [my jget POSITIVE_MAX]}]] {} {ClassOrInterfaceType}]
         my jset MIN 0
         my jset lastMin 0
         my jset lastNegativeMin 0
@@ -48,11 +50,11 @@ oo::define ::SmallIntegerSingletonFactory {
             if {[::J2MEUtil::isJ2ME]} {
             } elseif {[::AndroidUtil::isAndroid]} {
                 set logUtil [::LogUtil::getInstance]
-                $logUtil putF [[[[::StringMaker new] append "Android InputFactory was initialized before GameMidlet: "] appendint [my jget MIN]] toString] [self] "getMin"
+                $logUtil putF [jstr [[[::StringMaker new] append "Android InputFactory was initialized before GameMidlet: "] appendint [my jget MIN]]] [self] "getMin"
                 my initWithRange 0x291 6
             } else {
                 set logUtil [::LogUtil::getInstance]
-                $logUtil putF [[[[::StringMaker new] append "InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: "] appendint [my jget MIN]] toString] [self] "getMin"
+                $logUtil putF [jstr [[[::StringMaker new] append "InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: "] appendint [my jget MIN]]] [self] "getMin"
                 my initWithRange 0x2D0 6
             }
         }
@@ -108,8 +110,8 @@ oo::define ::SmallIntegerSingletonFactory {
         }
     }
     
-
     constructor {} {
+        my initDefaults_SmallIntegerSingletonFactory
         next
         my initFields_SmallIntegerSingletonFactory
         my initWithRange 23 0
@@ -141,11 +143,12 @@ oo::define ::SmallIntegerSingletonFactory {
     method getString {index} {
         set i [jint [expr {$index + [my jget NEGATIVE_MAX]}]]
         if {[expr {[[my jget STRING_ARRAY] get $i] eq {}}]} {
-            [my jget STRING_ARRAY] set $i [[[my jget INTEGER_ARRAY] get $i] toString]
+            [my jget STRING_ARRAY] set $i [jstr [[my jget INTEGER_ARRAY] get $i]]
         }
         return [[my jget STRING_ARRAY] get $i]
     }
 }
+jregisterclass {org.allbinary.logic.math.SmallIntegerSingletonFactory} ::SmallIntegerSingletonFactory
 
 namespace eval ::SmallIntegerSingletonFactory {
     variable instanceValue {}

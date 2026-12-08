@@ -115,7 +115,7 @@ oo::define ::ReleaseControlledMotionGestureListener {
             [my jget motionGestureCollection] clear
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
-            [my jget logUtil] put [[[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [[::StringUtil::getInstance] toString1 [$ev getMotionGesture]]] toString] [self] "release" $e
+            [my jget logUtil] put [jstr [[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [[::StringUtil::getInstance] toString1 [$ev getMotionGesture]]]] [self] "release" $e
         }
     }
     
@@ -137,7 +137,7 @@ oo::define ::ReleaseControlledMotionGestureListener {
         }
     }
 }
-jregisterclass {org.allbinary.input.motion.gesture.observer.ReleaseControlledMotionGestureListener} ::ReleaseControlledMotionGestureListener
+jregisterclass {org.allbinary.input.motion.gesture.observer.ReleaseControlledMotionGestureListener} ::ReleaseControlledMotionGestureListener {::MotionGestureEventListener}
 
 namespace eval ::ReleaseControlledMotionGestureListener {
 }

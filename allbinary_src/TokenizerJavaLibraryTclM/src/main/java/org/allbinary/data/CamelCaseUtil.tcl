@@ -22,13 +22,16 @@ oo::class create ::CamelCaseUtil {
 }
 
 oo::define ::CamelCaseUtil {
-    method initFields_CamelCaseUtil {} {
+    method initDefaults_CamelCaseUtil {} {
         my jset commonSeps {}
+    }
+    method initFields_CamelCaseUtil {} {
         my jset commonSeps [::CommonSeps::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_CamelCaseUtil
         next
         my initFields_CamelCaseUtil
     }
@@ -45,12 +48,13 @@ oo::define ::CamelCaseUtil {
         set word {}
         for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
             set word [$list get $i]
-            set word [expr {[$stringValidationUtil isEmpty $word] ? $word : [[[[::StringMaker new] appendchar [::Character::toUpperCase [scan [string index $word 0] %c]]] append [string tolower [jsubstring $word 1]]] toString]}]
+            set word [expr {[$stringValidationUtil isEmpty $word] ? $word : [jstr [[[::StringMaker new] appendchar [::Character::toUpperCase [scan [string index $word 0] %c]]] append [string tolower [jsubstring $word 1]]]]}]
             $stringBuilder append $word
         }
-        return [$stringBuilder toString]
+        return [jstr $stringBuilder]
     }
 }
+jregisterclass {org.allbinary.data.CamelCaseUtil} ::CamelCaseUtil
 
 namespace eval ::CamelCaseUtil {
     variable instanceValue {}

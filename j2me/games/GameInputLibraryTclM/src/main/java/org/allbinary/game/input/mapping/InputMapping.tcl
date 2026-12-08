@@ -22,11 +22,13 @@ oo::class create ::InputMapping {
 }
 
 oo::define ::InputMapping {
-    method initFields_InputMapping {} {
+    method initDefaults_InputMapping {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset hashtable {}
         my jset mappedList {}
+    }
+    method initFields_InputMapping {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
@@ -34,8 +36,8 @@ oo::define ::InputMapping {
         return
     }
     
-
     constructor {} {
+        my initDefaults_InputMapping
         next
         my initFields_InputMapping
     }
@@ -69,7 +71,7 @@ oo::define ::InputMapping {
         $stringBuffer append [$stringUtil toString1 $input]
         $stringBuffer append " == "
         $stringBuffer append [$stringUtil toString1 $mappedToInput]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "InputMapping::remove"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "InputMapping::remove"
         set list [my getMappedInput $input]
         if {[$list contains $mappedToInput]} {
             $list remove $mappedToInput
@@ -79,20 +81,20 @@ oo::define ::InputMapping {
             $stringBuffer append [$stringUtil toString1 $input]
             $stringBuffer append " == "
             $stringBuffer append [$stringUtil toString1 $mappedToInput]
-            [my jget logUtil] putF [$stringBuffer toString] [self] "InputMapping::remove"
+            [my jget logUtil] putF [jstr $stringBuffer] [self] "InputMapping::remove"
         } else {
             $stringBuffer delete 0 [$stringBuffer length]
             $stringBuffer append "Not Deleted: "
             $stringBuffer append [$stringUtil toString1 $input]
             $stringBuffer append " == "
             $stringBuffer append [$stringUtil toString1 $mappedToInput]
-            [my jget logUtil] putF [$stringBuffer toString] [self] "InputMapping::remove"
+            [my jget logUtil] putF [jstr $stringBuffer] [self] "InputMapping::remove"
         }
     }
     
 
     method addMapping {inputToGameKeyMapping} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -125,6 +127,7 @@ oo::define ::InputMapping {
         return [my jget hashtable]
     }
 }
+jregisterclass {org.allbinary.game.input.mapping.InputMapping} ::InputMapping
 
 namespace eval ::InputMapping {
 }

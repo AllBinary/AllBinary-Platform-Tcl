@@ -22,13 +22,16 @@ oo::class create ::BaseBasicArrayListCache {
 }
 
 oo::define ::BaseBasicArrayListCache {
-    method initFields_BaseBasicArrayListCache {} {
+    method initDefaults_BaseBasicArrayListCache {} {
         my jset list {}
+    }
+    method initFields_BaseBasicArrayListCache {} {
         my jset list [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_BaseBasicArrayListCache
         next
         my initFields_BaseBasicArrayListCache
     }
@@ -38,9 +41,10 @@ oo::define ::BaseBasicArrayListCache {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "S: "
         $stringBuffer appendint [[my jget list] size]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.BaseBasicArrayListCache} ::BaseBasicArrayListCache
 
 namespace eval ::BaseBasicArrayListCache {
 }

@@ -23,14 +23,16 @@ oo::class create ::FeaturedResourceRelativeRelationshipFactory {
 }
 
 oo::define ::FeaturedResourceRelativeRelationshipFactory {
-    method initFields_FeaturedResourceRelativeRelationshipFactory {} {
+    method initDefaults_FeaturedResourceRelativeRelationshipFactory {} {
         my jset basicArrayListUtil {}
+    }
+    method initFields_FeaturedResourceRelativeRelationshipFactory {} {
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_FeaturedResourceRelativeRelationshipFactory
         next
         my initFields_FeaturedResourceRelativeRelationshipFactory
     }
@@ -49,7 +51,7 @@ oo::define ::FeaturedResourceRelativeRelationshipFactory {
                 }
             }
         }
-        error [jexception Exception [[[[::StringMaker new] append "Not available for current feature selection or Resource: "] append $resource] toString]]
+        ::error [jexception Exception [jstr [[[::StringMaker new] append "Not available for current feature selection or Resource: "] append $resource]]]
     }
     
 
@@ -64,6 +66,7 @@ oo::define ::FeaturedResourceRelativeRelationshipFactory {
         return $newList
     }
 }
+jregisterclass {org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory} ::FeaturedResourceRelativeRelationshipFactory
 
 namespace eval ::FeaturedResourceRelativeRelationshipFactory {
     variable INSTANCEValue {}

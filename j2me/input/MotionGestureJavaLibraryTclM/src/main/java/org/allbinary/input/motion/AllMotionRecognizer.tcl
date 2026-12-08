@@ -23,7 +23,7 @@ oo::class create ::AllMotionRecognizer {
 }
 
 oo::define ::AllMotionRecognizer {
-    method initFields_AllMotionRecognizer {} {
+    method initDefaults_AllMotionRecognizer {} {
         my jset logUtil {}
         my jset motionGestureRecognizer {}
         my jset touchButtonProcessing false
@@ -31,21 +31,23 @@ oo::define ::AllMotionRecognizer {
         my jset id 0
         my jset lastX 0
         my jset lastY 0
+    }
+    method initFields_AllMotionRecognizer {} {
         my jset logUtil [::LogUtil::getInstance]
         
         my jset touchButtonProcessing false
         
         
-        my jset lastX 0
-        my jset lastY 0
+        
+        
         return
     }
     
-
     constructor {} {
+        my initDefaults_AllMotionRecognizer
         next
         my initFields_AllMotionRecognizer
-        my jset id [AllMotionRecognizer jpostinc index 1]
+        my jset id [jstaticinc ::AllMotionRecognizer index 1 true]
         my jset motionGestureRecognizer [::MotionGestureRecognizer new [my jget id]]
         my jset touchButtonRecognizer [::TouchButtonRecognizer new]
     }
@@ -78,8 +80,9 @@ oo::define ::AllMotionRecognizer {
         }
     }
     
-
-    method processDraggedMotionEvent {x y deviceId modifiers} {
+    method processDraggedMotionEvent {args} {
+        if {[llength $args] == 4} {
+            lassign $args x y deviceId modifiers
         if {[my jget touchButtonProcessing]} {
             [my jget touchButtonRecognizer] pressTouchButtonInput $x $y $deviceId
         }
@@ -89,10 +92,14 @@ oo::define ::AllMotionRecognizer {
             $point setY $y
             [my jget motionGestureRecognizer] processDraggedMotionEvent $point $deviceId $modifiers
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method processMovedMotionEvent {x y deviceId modifiers} {
+    method processMovedMotionEvent {args} {
+        if {[llength $args] == 4} {
+            lassign $args x y deviceId modifiers
         if {[expr {[expr {$x != [my jget lastX]}] || [expr {$y != [my jget lastY]}]}]} {
             my jset lastX $x
             my jset lastY $y
@@ -101,14 +108,21 @@ oo::define ::AllMotionRecognizer {
             $point setY $y
             [my jget motionGestureRecognizer] processMovedMotionEvent $point $deviceId $modifiers
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method processScrolledMotionEvent {x y deviceId modifiers} {
+    method processScrolledMotionEvent {args} {
+        if {[llength $args] == 4} {
+            lassign $args x y deviceId modifiers
         set point [[::AllMotionRecognizer::staticGet_pointCircularPool] getNextInstance]
         $point setX $x
         $point setY $y
         [my jget motionGestureRecognizer] processScrolledMotionEvent $point $deviceId $modifiers
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -116,6 +130,7 @@ oo::define ::AllMotionRecognizer {
         return [my jget motionGestureRecognizer]
     }
 }
+jregisterclass {org.allbinary.input.motion.AllMotionRecognizer} ::AllMotionRecognizer
 
 namespace eval ::AllMotionRecognizer {
     variable indexValue {}

@@ -84,11 +84,11 @@ namespace eval ::SystemHardwareFactory {
         set osBuffer [::StringMaker new]
         $osBuffer append "Hardware Info: \n"
         if {[expr {[$systemHardwareFactory jget hardwareInterface] ne {}}]} {
-            $osBuffer append [[$systemHardwareFactory jget hardwareInterface] toString]
+            $osBuffer append [jstr [$systemHardwareFactory jget hardwareInterface]]
         } else {
             $osBuffer append [[::StringUtil::getInstance] jget NULL_STRING]
         }
-        return [$osBuffer toString]
+        return [jstr $osBuffer]
     }
 }
 

@@ -22,18 +22,20 @@ oo::class create ::TimeDelayHelper {
 }
 
 oo::define ::TimeDelayHelper {
-    method initFields_TimeDelayHelper {} {
+    method initDefaults_TimeDelayHelper {} {
         my jset startTime 0
         my jset elapsedTimeAtPause 0
         my jset delay 0
+    }
+    method initFields_TimeDelayHelper {} {
         my jset startTime [expr {-1}]
         my jset elapsedTimeAtPause [::Long::staticGet_MIN_VALUE]
         
         return
     }
     
-
     constructor {delay} {
+        my initDefaults_TimeDelayHelper
         next
         my initFields_TimeDelayHelper
         my jset delay $delay
@@ -152,7 +154,7 @@ oo::define ::TimeDelayHelper {
         if {[expr {$elapsed > 0}]} {
             set commonLabels [::CommonLabels::getInstance]
             set elapsedAsString [jstr $elapsed]
-            return [[[[[[[[::StringMaker new] append [$commonLabels jget START]] appendlong [my jget startTime]] append [$commonLabels jget CURRENT]] appendlong $currentTime] append [$commonLabels jget ELAPSED]] append $elapsedAsString] toString]
+            return [jstr [[[[[[[::StringMaker new] append [$commonLabels jget START]] appendlong [my jget startTime]] append [$commonLabels jget CURRENT]] appendlong $currentTime] append [$commonLabels jget ELAPSED]] append $elapsedAsString]]
         } else {
             return [[::StringUtil::getInstance] jget EMPTY_STRING]
         }
@@ -165,12 +167,13 @@ oo::define ::TimeDelayHelper {
         if {[expr {$elapsed > 0}]} {
             set commonLabels [::CommonLabels::getInstance]
             set elapsedAsString [jstr $elapsed]
-            return [[[[[[[[::StringMaker new] append [$commonLabels jget START]] appendlong [my jget startTime]] append [$commonLabels jget CURRENT]] appendlong $currentTime] append [$commonLabels jget ELAPSED]] append $elapsedAsString] toString]
+            return [jstr [[[[[[[::StringMaker new] append [$commonLabels jget START]] appendlong [my jget startTime]] append [$commonLabels jget CURRENT]] appendlong $currentTime] append [$commonLabels jget ELAPSED]] append $elapsedAsString]]
         } else {
             return [[::StringUtil::getInstance] jget EMPTY_STRING]
         }
     }
 }
+jregisterclass {org.allbinary.time.TimeDelayHelper} ::TimeDelayHelper
 
 namespace eval ::TimeDelayHelper {
 }

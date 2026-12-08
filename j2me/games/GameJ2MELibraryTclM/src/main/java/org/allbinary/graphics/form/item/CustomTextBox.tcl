@@ -50,7 +50,7 @@ oo::define ::CustomTextBox {
     
 
     method onEventRaw {keyCode deviceId repeated} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonStrings] jget START]] appendint $keyCode] toString] [self] "onEvent"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonStrings] jget START]] appendint $keyCode]] [self] "onEvent"
         my keyPressedByDevice $keyCode $deviceId
     }
     
@@ -72,7 +72,7 @@ oo::define ::CustomTextBox {
 
     method keyPressedByDevice {keyCode deviceId} {
         try {
-            [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonSeps::getInstance] jget SPACE]] appendint $keyCode] toString] [self] [[my jget gameInputStrings] jget KEY_PRESSED]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonSeps::getInstance] jget SPACE]] appendint $keyCode]] [self] [[my jget gameInputStrings] jget KEY_PRESSED]
             set platformKeyFactory [::PlatformKeyFactory::getInstance]
             set input [[my jget inputFactory] getInstanceById $keyCode]
             if {[$platformKeyFactory isSubmission $input]} {
@@ -100,7 +100,7 @@ oo::define ::CustomTextBox {
             $graphics drawString [my getTitle] 8 1 0
         }
         my paintXY $graphics 8 [jint [expr {[[$graphics getFont] getHeight] + 2}]]
-        next $graphics
+        my [jsupermethod [self class] paint] $graphics
             return
         }
         return [next {*}$args]
@@ -116,7 +116,7 @@ oo::define ::CustomTextBox {
         return [my jget textFieldItem]
     }
 }
-jregisterclass {org.allbinary.graphics.form.item.CustomTextBox} ::CustomTextBox
+jregisterclass {org.allbinary.graphics.form.item.CustomTextBox} ::CustomTextBox {::RawKeyEventListener}
 
 namespace eval ::CustomTextBox {
 }

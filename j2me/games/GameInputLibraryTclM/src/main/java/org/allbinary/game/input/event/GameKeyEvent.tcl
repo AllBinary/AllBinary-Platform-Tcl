@@ -23,23 +23,25 @@ oo::class create ::GameKeyEvent {
 }
 
 oo::define ::GameKeyEvent {
-    method initFields_GameKeyEvent {} {
+    method initDefaults_GameKeyEvent {} {
         my jset sourceId 0
         my jset repeated false
         my jset key 0
         my jset gameActionKey 0
         my jset originalKey 0
+    }
+    method initFields_GameKeyEvent {} {
         
-        my jset repeated false
         
-        my jset gameActionKey 0
-        my jset originalKey 0
+        
+        
+        
         return
     }
     
     
-
     constructor {anyType sourceId originalKey gameActionKey key repeated} {
+        my initDefaults_GameKeyEvent
         next $anyType
         my initFields_GameKeyEvent
         my jset sourceId $sourceId
@@ -74,7 +76,7 @@ oo::define ::GameKeyEvent {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "\nKey: "
         $stringBuffer appendint [my getKey]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -102,6 +104,7 @@ oo::define ::GameKeyEvent {
         return [my jget sourceId]
     }
 }
+jregisterclass {org.allbinary.game.input.event.GameKeyEvent} ::GameKeyEvent
 
 namespace eval ::GameKeyEvent {
     variable NONEValue {}

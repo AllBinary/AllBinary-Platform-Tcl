@@ -23,22 +23,24 @@ oo::class create ::BasicRandomAI {
 }
 
 oo::define ::BasicRandomAI {
-    method initFields_BasicRandomAI {} {
+    method initDefaults_BasicRandomAI {} {
         my jset i_random 0
         my jset inputProbability {}
         my jset visitor {}
         my jset keyArray {}
         my jset myRandomFactory {}
+    }
+    method initFields_BasicRandomAI {} {
         my jset i_random 0
         
         
-        my jset keyArray [jarrayfrom [list [::Canvas::staticGet_UP] [::Canvas::staticGet_DOWN] [::Canvas::staticGet_LEFT] [::Canvas::staticGet_RIGHT] [::Canvas::staticGet_KEY_NUM1] [::Canvas::staticGet_KEY_NUM7] [::Canvas::staticGet_KEY_NUM9]]]
+        my jset keyArray [jarrayfrom [list [::Canvas::staticGet_UP] [::Canvas::staticGet_DOWN] [::Canvas::staticGet_LEFT] [::Canvas::staticGet_RIGHT] [::Canvas::staticGet_KEY_NUM1] [::Canvas::staticGet_KEY_NUM7] [::Canvas::staticGet_KEY_NUM9]] {INT}]
         my jset myRandomFactory [::MyRandomFactory::getInstance]
         return
     }
     
-
     constructor {ownerLayerInterface gameInput inputProbability visitor} {
+        my initDefaults_BasicRandomAI
         next $ownerLayerInterface $gameInput
         my initFields_BasicRandomAI
         my jset inputProbability $inputProbability
@@ -51,7 +53,7 @@ oo::define ::BasicRandomAI {
             my jset i_random [[my jget myRandomFactory] getAbsoluteNextInt [[my jget inputProbability] getMax]]
             set repeat false
             set repeatLikelyhoodIntegerArray [[my jget inputProbability] getRepeatLikelyhoodIntegerArray]
-            if {[expr {[expr {[my getLastKey] != [expr {-1}]}] && [expr {[[$repeatLikelyhoodIntegerArray get [my getLastKey]] intValue] >= [my jget i_random]}]}]} {
+            if {[expr {[expr {[my getLastKey] != [expr {-1}]}] && [expr {[junbox [$repeatLikelyhoodIntegerArray get [my getLastKey]] intValue] >= [my jget i_random]}]}]} {
                 set repeat true
             }
             if {[expr {!$repeat}]} {
@@ -63,7 +65,7 @@ oo::define ::BasicRandomAI {
                     set key [[my jget keyArray] get $index]
                     set likelyhoodIntegerKeyArray [$likelyhoodIntegerArray get $key]
                     if {[expr {[expr {[$likelyhoodIntegerArray length] >= $key}] && [expr {[$likelyhoodIntegerKeyArray get 0] ne {}}]}]} {
-                        if {[expr {[expr {[my jget i_random] >= [[$likelyhoodIntegerKeyArray get 0] intValue]}] && [expr {[my jget i_random] < [[$likelyhoodIntegerKeyArray get 1] intValue]}]}]} {
+                        if {[expr {[expr {[my jget i_random] >= [junbox [$likelyhoodIntegerKeyArray get 0] intValue]}] && [expr {[my jget i_random] < [junbox [$likelyhoodIntegerKeyArray get 1] intValue]}]}]} {
                             my setLastKey $key
                             break
                         }
@@ -74,6 +76,7 @@ oo::define ::BasicRandomAI {
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.tactical.BasicRandomAI} ::BasicRandomAI
 
 namespace eval ::BasicRandomAI {
 }

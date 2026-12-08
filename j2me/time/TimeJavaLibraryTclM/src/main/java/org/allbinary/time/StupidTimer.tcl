@@ -10,11 +10,13 @@ oo::class create ::StupidTimer {
 }
 
 oo::define ::StupidTimer {
-    method initFields_StupidTimer {} {
+    method initDefaults_StupidTimer {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset nullUtil {}
         my jset threadObjectUtil {}
+    }
+    method initFields_StupidTimer {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset nullUtil [::NullUtil::getInstance]
@@ -23,6 +25,7 @@ oo::define ::StupidTimer {
     }
 
     constructor {} {
+        my initDefaults_StupidTimer
         next
         my initFields_StupidTimer
     }
@@ -30,7 +33,7 @@ oo::define ::StupidTimer {
 
     method visitBool {visitorInterface} {
         set result [$visitorInterface visit [[my jget nullUtil] jget NULL_OBJECT]]
-        set result2 [$result booleanValue]
+        set result2 [junbox $result booleanValue]
         return $result2
     }
     
@@ -38,35 +41,40 @@ oo::define ::StupidTimer {
     method visit {visitorInterface timeDelayHelper} {
         set tookTooLong false
         set WAITING_FOR "Waiting for: "
-        ::PreLogUtil::put [[[[::StringMaker new] append $WAITING_FOR] append [[::StringUtil::getInstance] toString1 $visitorInterface]] toString] [self] [[my jget commonStrings] jget VISIT]
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append $WAITING_FOR] append [[::StringUtil::getInstance] toString1 $visitorInterface]]] [self] [[my jget commonStrings] jget VISIT]
         set index 0
         while {[my visitBool $visitorInterface]} {
             if {[expr {[jrem $index 10] == 0}]} {
-                ::PreLogUtil::put [[[[::StringMaker new] append $WAITING_FOR] appendint $index] toString] [self] [[my jget commonStrings] jget VISIT]
+                ::PreLogUtil::put [jstr [[[::StringMaker new] append $WAITING_FOR] appendint $index]] [self] [[my jget commonStrings] jget VISIT]
             }
             jpostincr index 1
-            if {1} {
+            set jmonitorN67675 [self]
+            ::JThreads::enter $jmonitorN67675
+            try {
                 [my jget threadObjectUtil] waitObjectFor [self] 1800
-            }
+            } finally {::JThreads::leave $jmonitorN67675}
             if {[$timeDelayHelper isTimeTNT]} {
                 set tookTooLong true
                 break
             }
         }
         if {$tookTooLong} {
-            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget VISIT] [jexception Exception [[[[::StringMaker new] append "Took Too Long: "] append [[::StringUtil::getInstance] toString1 $visitorInterface]] toString]]
+            [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget VISIT] [jexception Exception [jstr [[[::StringMaker new] append "Took Too Long: "] append [[::StringUtil::getInstance] toString1 $visitorInterface]]]]
         } else {
-            ::PreLogUtil::put [$timeDelayHelper toString] [self] [[my jget commonStrings] jget VISIT]
+            ::PreLogUtil::put [jstr $timeDelayHelper] [self] [[my jget commonStrings] jget VISIT]
         }
     }
     
 
     method stopWaiting {} {
-        if {1} {
+        set jmonitorN68139 [self]
+        ::JThreads::enter $jmonitorN68139
+        try {
             [my jget threadObjectUtil] notifyObject [self]
-        }
+        } finally {::JThreads::leave $jmonitorN68139}
     }
 }
+jregisterclass {org.allbinary.time.StupidTimer} ::StupidTimer
 
 namespace eval ::StupidTimer {
 }

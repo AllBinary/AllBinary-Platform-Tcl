@@ -104,7 +104,7 @@ oo::define ::SimpleFileUtil {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             $stringMaker append [$stringArray get $index]
         }
-        return [$stringMaker toString]
+        return [jstr $stringMaker]
     }
 }
 jregisterclass {org.allbinary.logic.io.file.SimpleFileUtil} ::SimpleFileUtil

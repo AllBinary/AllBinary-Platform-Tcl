@@ -22,21 +22,24 @@ oo::class create ::PrimitiveLongSingleton {
 }
 
 oo::define ::PrimitiveLongSingleton {
-    method initFields_PrimitiveLongSingleton {} {
+    method initDefaults_PrimitiveLongSingleton {} {
         my jset UNK {}
         my jset NUMBER_ARRAY {}
         my jset NUMBER_CHAR_ARRAY {}
         my jset NUMBER_CHAR_ARRAYS {}
         my jset ZERO {}
-        my jset UNK [jarrayfrom [list [scan "U" %c] [scan "n" %c] [scan "k" %c]]]
-        my jset NUMBER_ARRAY [jarrayfrom [list 0 1 2 3 4 5 6 7 8 9]]
-        my jset NUMBER_CHAR_ARRAY [jarrayfrom [list [scan "0" %c] [scan "1" %c] [scan "2" %c] [scan "3" %c] [scan "4" %c] [scan "5" %c] [scan "6" %c] [scan "7" %c] [scan "8" %c] [scan "9" %c]]]
-        my jset NUMBER_CHAR_ARRAYS [jarrayfrom [list [jarrayfrom [list [scan "0" %c]]] [jarrayfrom [list [scan "1" %c]]] [jarrayfrom [list [scan "2" %c]]] [jarrayfrom [list [scan "3" %c]]] [jarrayfrom [list [scan "4" %c]]] [jarrayfrom [list [scan "5" %c]]] [jarrayfrom [list [scan "6" %c]]] [jarrayfrom [list [scan "7" %c]]] [jarrayfrom [list [scan "8" %c]]] [jarrayfrom [list [scan "9" %c]]]]]
-        my jset ZERO [jarrayfrom [list [[my jget NUMBER_CHAR_ARRAY] get 0]]]
+    }
+    method initFields_PrimitiveLongSingleton {} {
+        my jset UNK [jarrayfrom [list [scan "U" %c] [scan "n" %c] [scan "k" %c]] {CHAR}]
+        my jset NUMBER_ARRAY [jarrayfrom [list 0 1 2 3 4 5 6 7 8 9] {BYTE}]
+        my jset NUMBER_CHAR_ARRAY [jarrayfrom [list [scan "0" %c] [scan "1" %c] [scan "2" %c] [scan "3" %c] [scan "4" %c] [scan "5" %c] [scan "6" %c] [scan "7" %c] [scan "8" %c] [scan "9" %c]] {CHAR}]
+        my jset NUMBER_CHAR_ARRAYS [jarrayfrom [list [jarrayfrom [list [scan "0" %c]] {CHAR}] [jarrayfrom [list [scan "1" %c]] {CHAR}] [jarrayfrom [list [scan "2" %c]] {CHAR}] [jarrayfrom [list [scan "3" %c]] {CHAR}] [jarrayfrom [list [scan "4" %c]] {CHAR}] [jarrayfrom [list [scan "5" %c]] {CHAR}] [jarrayfrom [list [scan "6" %c]] {CHAR}] [jarrayfrom [list [scan "7" %c]] {CHAR}] [jarrayfrom [list [scan "8" %c]] {CHAR}] [jarrayfrom [list [scan "9" %c]] {CHAR}]] {CHAR}]
+        my jset ZERO [jarrayfrom [list [[my jget NUMBER_CHAR_ARRAY] get 0]] {CHAR}]
         return
     }
 
     constructor {} {
+        my initDefaults_PrimitiveLongSingleton
         next
         my initFields_PrimitiveLongSingleton
     }
@@ -50,9 +53,10 @@ oo::define ::PrimitiveLongSingleton {
                 return [[my jget NUMBER_ARRAY] get $index]
             }
         }
-        error [jexception Exception [[[[::StringMaker new] append "numberAsChar was not in array: "] appendchar $numberAsChar] toString]]
+        ::error [jexception Exception [jstr [[[::StringMaker new] append "numberAsChar was not in array: "] appendchar $numberAsChar]]]
     }
 }
+jregisterclass {org.allbinary.logic.math.PrimitiveLongSingleton} ::PrimitiveLongSingleton
 
 namespace eval ::PrimitiveLongSingleton {
     variable instanceValue {}

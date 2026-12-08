@@ -22,9 +22,11 @@ oo::class create ::ImageRotationUtil {
 }
 
 oo::define ::ImageRotationUtil {
-    method initFields_ImageRotationUtil {} {
+    method initDefaults_ImageRotationUtil {} {
         my jset imageSwtRotationUtil {}
         my jset features {}
+    }
+    method initFields_ImageRotationUtil {} {
         my jset imageSwtRotationUtil [::ImageSwtRotationUtil::getInstance]
         my jset features [::Features::getInstance]
         return
@@ -32,6 +34,7 @@ oo::define ::ImageRotationUtil {
     
     
     constructor {} {
+        my initDefaults_ImageRotationUtil
         next
         my initFields_ImageRotationUtil
     }
@@ -48,7 +51,7 @@ oo::define ::ImageRotationUtil {
                 ::PreLogUtil::put [string cat [string cat [string cat "OpenGL but image is: " [jstr $image]] " type: "] [jstr [$image getType]]] [self] "rotateImage"
             }
         }
-        set originalSwtImage ([$originalImage2 getImage])
+        set originalSwtImage [$originalImage2 getImage]
         set gc {}
         set copySwtImage {}
         if {[$image isMutable]} {
@@ -57,7 +60,7 @@ oo::define ::ImageRotationUtil {
             set gc [$swtImage getGc]
             [my jget imageSwtRotationUtil] rotateImage $originalSwtImage $copySwtImage $gc $totalAngle
         } else {
-            ::PreLogUtil::put [string cat "No rotation for: " [$image toString]] [self] "rotateImage"
+            ::PreLogUtil::put [string cat "No rotation for: " [jstr $image]] [self] "rotateImage"
         }
     }
     
@@ -66,6 +69,7 @@ oo::define ::ImageRotationUtil {
         return $originalImage
     }
 }
+jregisterclass {org.allbinary.media.image.ImageRotationUtil} ::ImageRotationUtil
 
 namespace eval ::ImageRotationUtil {
     variable instanceValue {}

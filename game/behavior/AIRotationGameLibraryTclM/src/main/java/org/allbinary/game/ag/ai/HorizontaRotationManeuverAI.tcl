@@ -23,12 +23,14 @@ oo::class create ::HorizontaRotationManeuverAI {
 }
 
 oo::define ::HorizontaRotationManeuverAI {
-    method initFields_HorizontaRotationManeuverAI {} {
+    method initDefaults_HorizontaRotationManeuverAI {} {
         my jset circularIndexUtil {}
         my jset currentSpeedDivisor 0
         my jset rotationAnimationInterface {}
         my jset baseVelocityInterface {}
         my jset velocityInterface {}
+    }
+    method initFields_HorizontaRotationManeuverAI {} {
         my jset circularIndexUtil [::CircularIndexUtil::createInstanceAt 10 [::Integer::staticGet_MAX_VALUE]]
         my jset currentSpeedDivisor 5
         
@@ -37,8 +39,8 @@ oo::define ::HorizontaRotationManeuverAI {
         return
     }
     
-
     constructor {ownerLayerInterface gameInput} {
+        my initDefaults_HorizontaRotationManeuverAI
         next $ownerLayerInterface $gameInput
         my initFields_HorizontaRotationManeuverAI
         set rotationAnimationInterfaceCompositeInterface [my getOwnerLayerInterface]
@@ -48,7 +50,7 @@ oo::define ::HorizontaRotationManeuverAI {
         my jset velocityInterface [my jget baseVelocityInterface]
         set rotationAnimationInterface [my jget rotationAnimationInterface]
         set angleIncrementInfo [[$rotationAnimationInterface getAngleInfoP] getAngleIncrementInfo]
-        $rotationAnimationInterfaceCompositeInterface setFrame [[$angleIncrementInfo jget RIGHT_FRAME] intValue]
+        $rotationAnimationInterfaceCompositeInterface setFrame [junbox [$angleIncrementInfo jget RIGHT_FRAME] intValue]
     }
     
 
@@ -56,37 +58,37 @@ oo::define ::HorizontaRotationManeuverAI {
         set rotationAnimationInterface [my jget rotationAnimationInterface]
         set angleIncrementInfo [[$rotationAnimationInterface getAngleInfoP] getAngleIncrementInfo]
         set rotationAnimationInterfaceCompositeInterface [my getOwnerLayerInterface]
-        $rotationAnimationInterfaceCompositeInterface setFrame [[$angleIncrementInfo jget RIGHT_FRAME] intValue]
+        $rotationAnimationInterfaceCompositeInterface setFrame [junbox [$angleIncrementInfo jget RIGHT_FRAME] intValue]
         set allbinaryLayer [my getOwnerLayerInterface]
         $allbinaryLayer setPosition [$allbinaryLayer getXP] 1 [$allbinaryLayer getZP]
     }
     
 
     method processAI {allBinaryLayerManager} {
-        set rotationAnimationInterface ([my jget rotationAnimationInterface])
+        set rotationAnimationInterface [my jget rotationAnimationInterface]
         set angleIncrementInfo [[$rotationAnimationInterface getAngleInfoP] getAngleIncrementInfo]
         set frame [[my jget rotationAnimationInterface] getFrame]
         set ownerLayerInterface [my getOwnerLayerInterface]
-        if {[expr {[expr {[expr {[$ownerLayerInterface getXP] - [$ownerLayerInterface getWidth]}] <= 0}] && [expr {$frame == [[$angleIncrementInfo jget LEFT_FRAME] intValue]}]}]} {
+        if {[expr {[expr {[jint [expr {[$ownerLayerInterface getXP] - [$ownerLayerInterface getWidth]}]] <= 0}] && [expr {$frame == [junbox [$angleIncrementInfo jget LEFT_FRAME] intValue]}]}]} {
             my reverse
             my drop
         }
         set displayInfo [::DisplayInfoSingleton::getInstance]
-        if {[expr {[expr {[expr {[$ownerLayerInterface getX2] + [$ownerLayerInterface getWidth]}] > [$displayInfo getLastWidth]}] && [expr {$frame == [[$angleIncrementInfo jget RIGHT_FRAME] intValue]}]}]} {
+        if {[expr {[expr {[jint [expr {[$ownerLayerInterface getX2] + [$ownerLayerInterface getWidth]}]] > [$displayInfo getLastWidth]}] && [expr {$frame == [junbox [$angleIncrementInfo jget RIGHT_FRAME] intValue]}]}]} {
             my reverse
             my accelerate
             my drop
         }
         set index [[my jget circularIndexUtil] getIndex]
         if {[expr {[expr {[jrem $index [my jget currentSpeedDivisor]] == 0}] && [expr {[jrem $index 2] == 0}]}]} {
-            next [::Canvas::staticGet_UP]
-            [my jget velocityInterface] limitMaxXYVelocity [expr {[[my jget velocityInterface] getMaxForwardVelocity] / [my jget currentSpeedDivisor]}]
+            my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_UP]
+            [my jget velocityInterface] limitMaxXYVelocity [jdiv [[my jget velocityInterface] getMaxForwardVelocity] [my jget currentSpeedDivisor]]
         }
         [my jget circularIndexUtil] next
-        if {[expr {$frame == [[$angleIncrementInfo jget LEFT_FRAME] intValue]}]} {
-            next [::Canvas::staticGet_KEY_NUM0]
-        } elseif {[expr {$frame == [[$angleIncrementInfo jget RIGHT_FRAME] intValue]}]} {
-            next [::Canvas::staticGet_KEY_POUND]
+        if {[expr {$frame == [junbox [$angleIncrementInfo jget LEFT_FRAME] intValue]}]} {
+            my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM0]
+        } elseif {[expr {$frame == [junbox [$angleIncrementInfo jget RIGHT_FRAME] intValue]}]} {
+            my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_POUND]
         }
     }
     
@@ -95,13 +97,13 @@ oo::define ::HorizontaRotationManeuverAI {
         set rotationAnimationInterface [my jget rotationAnimationInterface]
         set angleIncrementInfo [[$rotationAnimationInterface getAngleInfoP] getAngleIncrementInfo]
         set frame [[my jget rotationAnimationInterface] getFrame]
-        if {[expr {$frame == [[$angleIncrementInfo jget LEFT_FRAME] intValue]}]} {
+        if {[expr {$frame == [junbox [$angleIncrementInfo jget LEFT_FRAME] intValue]}]} {
             set rotationAnimationInterfaceCompositeInterface [my getOwnerLayerInterface]
-            $rotationAnimationInterfaceCompositeInterface setFrame [[$angleIncrementInfo jget RIGHT_FRAME] intValue]
+            $rotationAnimationInterfaceCompositeInterface setFrame [junbox [$angleIncrementInfo jget RIGHT_FRAME] intValue]
             [my jget baseVelocityInterface] zero
-        } elseif {[expr {$frame == [[$angleIncrementInfo jget RIGHT_FRAME] intValue]}]} {
+        } elseif {[expr {$frame == [junbox [$angleIncrementInfo jget RIGHT_FRAME] intValue]}]} {
             set rotationAnimationInterfaceCompositeInterface [my getOwnerLayerInterface]
-            $rotationAnimationInterfaceCompositeInterface setFrame [[$angleIncrementInfo jget LEFT_FRAME] intValue]
+            $rotationAnimationInterfaceCompositeInterface setFrame [junbox [$angleIncrementInfo jget LEFT_FRAME] intValue]
             [my jget baseVelocityInterface] zero
         }
     }
@@ -118,10 +120,10 @@ oo::define ::HorizontaRotationManeuverAI {
         set displayInfo [::DisplayInfoSingleton::getInstance]
         set ownerLayerInterface [my getOwnerLayerInterface]
         set y [$ownerLayerInterface getYP]
-        if {[expr {[expr {[$ownerLayerInterface getY2] + [$ownerLayerInterface getHeight]}] > [$displayInfo getLastHeight]}]} {
+        if {[expr {[jint [expr {[$ownerLayerInterface getY2] + [$ownerLayerInterface getHeight]}]] > [$displayInfo getLastHeight]}]} {
             set y 0
         } else {
-            set y [jint [expr {$y + [expr {[$ownerLayerInterface getHeight] + 1}]}]]
+            set y [jint [expr {$y + [jint [expr {[$ownerLayerInterface getHeight] + 1}]]}]]
         }
         $ownerLayerInterface setPosition [$ownerLayerInterface getXP] $y [$ownerLayerInterface getZP]
     }
@@ -131,6 +133,7 @@ oo::define ::HorizontaRotationManeuverAI {
         return [::ArtificialIntelligence::staticGet_AI_ID]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.HorizontaRotationManeuverAI} ::HorizontaRotationManeuverAI {::ArtificialIntelligenceTransitionInterface}
 
 namespace eval ::HorizontaRotationManeuverAI {
 }

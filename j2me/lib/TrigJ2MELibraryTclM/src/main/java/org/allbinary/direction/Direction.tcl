@@ -22,11 +22,13 @@ oo::class create ::Direction {
 }
 
 oo::define ::Direction {
-    method initFields_Direction {} {
+    method initDefaults_Direction {} {
         my jset name {}
         my jset otherName {}
         my jset value 0
         my jset frameFactor 0
+    }
+    method initFields_Direction {} {
         
         
         
@@ -34,8 +36,8 @@ oo::define ::Direction {
         return
     }
     
-
     constructor {name otherName value frameFactor} {
+        my initDefaults_Direction
         next
         my initFields_Direction
         my jset name $name
@@ -75,9 +77,10 @@ oo::define ::Direction {
         $stringBuffer append [my getOtherName]
         $stringBuffer append " Value: "
         $stringBuffer appendint [my jget value]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.direction.Direction} ::Direction
 
 namespace eval ::Direction {
     variable directionArrayValue {}
@@ -87,7 +90,7 @@ namespace eval ::Direction {
         variable directionArraySet
         if {!$directionArraySet} {
             set directionArraySet 1
-            set directionArrayValue [jarray 13 {}]
+            set directionArrayValue [jarray 13 {} {ClassOrInterfaceType}]
         }
         return $directionArrayValue
     }

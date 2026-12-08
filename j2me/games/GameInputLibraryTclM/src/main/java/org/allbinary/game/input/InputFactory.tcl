@@ -22,7 +22,7 @@ oo::class create ::InputFactory {
 }
 
 oo::define ::InputFactory {
-    method initFields_InputFactory {} {
+    method initDefaults_InputFactory {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset KEY_CODE_LABEL {}
@@ -30,19 +30,21 @@ oo::define ::InputFactory {
         my jset MAX 0
         my jset inputIntegerArray {}
         my jset NO_INPUT {}
+    }
+    method initFields_InputFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset KEY_CODE_LABEL "KeyCode: "
         my jset DEVICE_ID_LABEL "DeviceId: "
         my jset MAX [[::SmallIntegerSingletonFactory::getInstance] getMin]
-        my jset inputIntegerArray [jarray [my jget MAX] {}]
+        my jset inputIntegerArray [jarray [my jget MAX] {} {ClassOrInterfaceType}]
         my jset NO_INPUT [::Input new 0 [[my jget commonStrings] jget UNKNOWN]]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_InputFactory
         next
         my initFields_InputFactory
         set size [[my jget inputIntegerArray] length]
@@ -62,12 +64,13 @@ oo::define ::InputFactory {
             set id [expr {-$id}]
         }
         if {[expr {$id > [[my jget inputIntegerArray] length]}]} {
-            [my jget logUtil] putF [[[[::StringMaker new] append "Warning id: "] appendint $id] toString] [self] [[my jget commonStrings] jget GET_INSTANCE]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Warning id: "] appendint $id]] [self] [[my jget commonStrings] jget GET_INSTANCE]
             return [my jget NO_INPUT]
         }
         return [[my jget inputIntegerArray] get $id]
     }
 }
+jregisterclass {org.allbinary.game.input.InputFactory} ::InputFactory
 
 namespace eval ::InputFactory {
     variable instanceValue {}

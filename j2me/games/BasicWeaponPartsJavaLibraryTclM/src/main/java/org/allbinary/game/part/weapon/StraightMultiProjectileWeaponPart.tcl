@@ -23,10 +23,12 @@ oo::class create ::StraightMultiProjectileWeaponPart {
 }
 
 oo::define ::StraightMultiProjectileWeaponPart {
-    method initFields_StraightMultiProjectileWeaponPart {} {
+    method initDefaults_StraightMultiProjectileWeaponPart {} {
         my jset weaponLayerCircularStaticPool {}
         my jset total 0
         my jset noDecimalTrigTable {}
+    }
+    method initFields_StraightMultiProjectileWeaponPart {} {
         
         
         my jset noDecimalTrigTable [::NoDecimalTrigTable::getInstance]
@@ -34,8 +36,8 @@ oo::define ::StraightMultiProjectileWeaponPart {
     }
     
     
-
     constructor {animationInterface sourceLayerInterface weaponLayerCircularStaticPool total weaponProperties scoreableInterface relativeRelationship} {
+        my initDefaults_StraightMultiProjectileWeaponPart
         next $animationInterface $sourceLayerInterface $weaponProperties $scoreableInterface $relativeRelationship
         my initFields_StraightMultiProjectileWeaponPart
         my jset total $total
@@ -45,8 +47,8 @@ oo::define ::StraightMultiProjectileWeaponPart {
 
     method processScore {allbinaryLayerManager angle otherAngle weaponProperties scoreableInterface} {
         set sourceLayerInterface [my getOwnerLayerInterface]
-        set reducedWidth ([expr {[expr {[$sourceLayerInterface getWidth] * 8}] / 10}])
-        set halfWidth ([expr {$reducedWidth >> 1}])
+        set reducedWidth [jdiv [jint [expr {[$sourceLayerInterface getWidth] * 8}]] 10]
+        set halfWidth [expr {$reducedWidth >> 1}]
         set x [[my jget relativeRelationship] getX]
         set y [[my jget relativeRelationship] getY]
         set sine 0
@@ -54,19 +56,20 @@ oo::define ::StraightMultiProjectileWeaponPart {
         set cosine 0
         set beamY 0
         set weaponLayer {}
-        set increment [jdiv $reducedWidth ([jint [expr {[my jget total] - 1}]])]
+        set increment [jdiv $reducedWidth [jint [expr {[my jget total] - 1}]]]
         set next [expr {-$halfWidth}]
         for {set index 0} {[expr {$index < [my jget total]}]} {jpostincr index 1} {
-            set sine ([expr {$next * [[my jget noDecimalTrigTable] sin [jint $angle]]}])
-            set beamX [jint ([expr {$sine / [[my jget noDecimalTrigTable] jget SCALE]}])]
-            set cosine ([expr {$next * [[my jget noDecimalTrigTable] cos [jint $angle]]}])
-            set beamY [expr {-[jint ([expr {$cosine / [[my jget noDecimalTrigTable] jget SCALE]}])]}]
+            set sine [jlong [expr {$next * [[my jget noDecimalTrigTable] sin [jint $angle]]}]]
+            set beamX [jint [jdiv $sine [[my jget noDecimalTrigTable] jget SCALE]]]
+            set cosine [jlong [expr {$next * [[my jget noDecimalTrigTable] cos [jint $angle]]}]]
+            set beamY [expr {-[jint [jdiv $cosine [[my jget noDecimalTrigTable] jget SCALE]]]}]
             set weaponLayer [[my jget weaponLayerCircularStaticPool] getInstanceWeaponLayer $sourceLayerInterface [jint [expr {$x + $beamX}]] [jint [expr {$y + $beamY}]] 0 [jint $angle] [jint $otherAngle] $weaponProperties $scoreableInterface]
             $allbinaryLayerManager append $weaponLayer
             set next [jint [expr {$next + $increment}]]
         }
     }
 }
+jregisterclass {org.allbinary.game.part.weapon.StraightMultiProjectileWeaponPart} ::StraightMultiProjectileWeaponPart
 
 namespace eval ::StraightMultiProjectileWeaponPart {
     proc createStraightMultiProjectileWeaponPart {animationInterface weaponLayerCircularStaticPool} {

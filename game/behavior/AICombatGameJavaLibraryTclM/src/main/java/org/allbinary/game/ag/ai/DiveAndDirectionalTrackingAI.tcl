@@ -23,7 +23,7 @@ oo::class create ::DiveAndDirectionalTrackingAI {
 }
 
 oo::define ::DiveAndDirectionalTrackingAI {
-    method initFields_DiveAndDirectionalTrackingAI {} {
+    method initDefaults_DiveAndDirectionalTrackingAI {} {
         my jset mathUtil {}
         my jset directionFactory {}
         my jset gameTickTimeDelayHelper {}
@@ -40,6 +40,8 @@ oo::define ::DiveAndDirectionalTrackingAI {
         my jset artificialIntelligenceInterface {}
         my jset aiVistor {}
         my jset lastDirection {}
+    }
+    method initFields_DiveAndDirectionalTrackingAI {} {
         my jset mathUtil [::MathUtil::getInstance]
         my jset directionFactory [::DirectionFactory::getInstance]
         my jset gameTickTimeDelayHelper [::GameTickTimeDelayHelperFactory::getInstance]
@@ -47,9 +49,9 @@ oo::define ::DiveAndDirectionalTrackingAI {
         my jset list [::BasicArrayListD new]
         
         
-        my jset directionToKeyMap [jarrayfrom [list [::Canvas::staticGet_LEFT] [::Canvas::staticGet_DOWN] [::Canvas::staticGet_UP] [::Canvas::staticGet_RIGHT]]]
-        my jset initialDropped false
-        my jset diveP false
+        my jset directionToKeyMap [jarrayfrom [list [::Canvas::staticGet_LEFT] [::Canvas::staticGet_DOWN] [::Canvas::staticGet_UP] [::Canvas::staticGet_RIGHT]] {INT}]
+        
+        
         my jset directionOfTarget [::Direction::getInstance 0]
         my jset MIN_DISTANCE 40
         my jset lastTrackingLayerInterface [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]
@@ -59,8 +61,8 @@ oo::define ::DiveAndDirectionalTrackingAI {
         return
     }
     
-
     constructor {ownerLayerInterface artificialIntelligenceInterface gameInput visitor} {
+        my initDefaults_DiveAndDirectionalTrackingAI
         next $ownerLayerInterface $gameInput
         my initFields_DiveAndDirectionalTrackingAI
         my jset aiVistor $visitor
@@ -88,11 +90,14 @@ oo::define ::DiveAndDirectionalTrackingAI {
         [my jget list] clear
     }
     
-
-    method init {} {
+    method init {args} {
+        if {[llength $args] == 0} {
         my jset diveP false
         my jset directionOfTarget [[::DirectionFactory::getInstance] jget NOT_BORDERED_WITH]
         [::TrackingEventHandler::getInstance] addListenerInterface [self]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -111,8 +116,8 @@ oo::define ::DiveAndDirectionalTrackingAI {
         }
         set x [[my jget lastTrackingLayerInterface] getXP]
         set y [[my jget lastTrackingLayerInterface] getYP]
-        set yDistance [expr {[expr {[$ownerLayerInterface getYP] - $y}] - [$ownerLayerInterface getHeight]}]
-        set xDistance [expr {[expr {[$ownerLayerInterface getXP] - $x}] - [$ownerLayerInterface getWidth]}]
+        set yDistance [jint [expr {[jint [expr {[$ownerLayerInterface getYP] - $y}]] - [$ownerLayerInterface getHeight]}]]
+        set xDistance [jint [expr {[jint [expr {[$ownerLayerInterface getXP] - $x}]] - [$ownerLayerInterface getWidth]}]]
         set directionFactory [::DirectionFactory::getInstance]
         if {[expr {[[my jget mathUtil] abs $yDistance] > [[my jget mathUtil] abs $xDistance]}]} {
             if {[expr {$yDistance > [my jget MIN_DISTANCE]}]} {
@@ -212,7 +217,7 @@ oo::define ::DiveAndDirectionalTrackingAI {
     
 
     method attack {} {
-        next [::Canvas::staticGet_KEY_NUM1]
+        my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM1]
     }
     
 
@@ -226,25 +231,25 @@ oo::define ::DiveAndDirectionalTrackingAI {
 
     method isBeyondTarget {} {
         if {[expr {[my jget directionOfTarget] eq [[my jget directionFactory] jget DOWN]}]} {
-            if {[expr {[[my getOwnerLayerInterface] getYP] > [expr {[[my jget lastTrackingLayerInterface] getYP] + [my jget MIN_DISTANCE]}]}]} {
+            if {[expr {[[my getOwnerLayerInterface] getYP] > [jint [expr {[[my jget lastTrackingLayerInterface] getYP] + [my jget MIN_DISTANCE]}]]}]} {
                 return true
             } else {
                 return false
             }
         } elseif {[expr {[my jget directionOfTarget] eq [[my jget directionFactory] jget UP]}]} {
-            if {[expr {[[my getOwnerLayerInterface] getYP] < [expr {[[my jget lastTrackingLayerInterface] getYP] + [my jget MIN_DISTANCE]}]}]} {
+            if {[expr {[[my getOwnerLayerInterface] getYP] < [jint [expr {[[my jget lastTrackingLayerInterface] getYP] + [my jget MIN_DISTANCE]}]]}]} {
                 return true
             } else {
                 return false
             }
         } elseif {[expr {[my jget directionOfTarget] eq [[my jget directionFactory] jget RIGHT]}]} {
-            if {[expr {[[my getOwnerLayerInterface] getXP] > [expr {[[my jget lastTrackingLayerInterface] getXP] + [my jget MIN_DISTANCE]}]}]} {
+            if {[expr {[[my getOwnerLayerInterface] getXP] > [jint [expr {[[my jget lastTrackingLayerInterface] getXP] + [my jget MIN_DISTANCE]}]]}]} {
                 return true
             } else {
                 return false
             }
         } elseif {[expr {[my jget directionOfTarget] eq [[my jget directionFactory] jget LEFT]}]} {
-            if {[expr {[[my getOwnerLayerInterface] getXP] < [expr {[[my jget lastTrackingLayerInterface] getXP] + [my jget MIN_DISTANCE]}]}]} {
+            if {[expr {[[my getOwnerLayerInterface] getXP] < [jint [expr {[[my jget lastTrackingLayerInterface] getXP] + [my jget MIN_DISTANCE]}]]}]} {
                 return true
             } else {
                 return false
@@ -277,13 +282,13 @@ oo::define ::DiveAndDirectionalTrackingAI {
         my jset lastDirection $lastDirection
         set value [[my getLastDirection] getValue]
         if {[expr {$value < 4}]} {
-            next [[my jget directionToKeyMap] get $value]
+            my [jsupermethod [self class] setLastKey] [[my jget directionToKeyMap] get $value]
         }
     }
     
 
     method setLastKey {lastKey} {
-        next $lastKey
+        my [jsupermethod [self class] setLastKey] $lastKey
         if {[expr {[my getLastKey] == [::Canvas::staticGet_LEFT]}]} {
             my jset lastDirection [[::DirectionFactory::getInstance] jget LEFT]
         } elseif {[expr {[my getLastKey] == [::Canvas::staticGet_DOWN]}]} {
@@ -303,12 +308,13 @@ oo::define ::DiveAndDirectionalTrackingAI {
 
     method toString {} {
         set stringBuffer [::StringMaker new]
-        $stringBuffer append [next]
+        $stringBuffer append [my [jsupermethod [self class] toString]]
         $stringBuffer append " LastDirection: "
         $stringBuffer append [[::StringUtil::getInstance] toString1 [my getLastDirection]]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAI} ::DiveAndDirectionalTrackingAI {::TrackingEventListenerInterface ::DestroyedEventListenerInterface}
 
 namespace eval ::DiveAndDirectionalTrackingAI {
 }

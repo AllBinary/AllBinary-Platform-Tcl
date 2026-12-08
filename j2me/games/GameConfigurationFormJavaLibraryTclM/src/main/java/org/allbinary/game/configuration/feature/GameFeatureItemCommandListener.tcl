@@ -43,7 +43,7 @@ oo::define ::GameFeatureItemCommandListener {
     method commandAction {command item} {
         try {
             set itemLabel [$item getLabel]
-            [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget ITEM_LABEL]] append $itemLabel] toString] [self] [[::MidletStrings::getInstance] jget COMMAND_ACTION]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget ITEM_LABEL]] append $itemLabel]] [self] [[::MidletStrings::getInstance] jget COMMAND_ACTION]
             if {[jinstanceof $item ::GameConfigurationGauge]} {
                 [::GameConfigurationUtil::getInstance] change [my jget gameOptionsForm] $item
             }
@@ -54,7 +54,7 @@ oo::define ::GameFeatureItemCommandListener {
         }
     }
 }
-jregisterclass {org.allbinary.game.configuration.feature.GameFeatureItemCommandListener} ::GameFeatureItemCommandListener
+jregisterclass {org.allbinary.game.configuration.feature.GameFeatureItemCommandListener} ::GameFeatureItemCommandListener {::ItemCommandListener}
 
 namespace eval ::GameFeatureItemCommandListener {
 }

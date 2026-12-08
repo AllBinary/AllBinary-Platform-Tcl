@@ -22,18 +22,20 @@ oo::class create ::CircularIndexUtil {
 }
 
 oo::define ::CircularIndexUtil {
-    method initFields_CircularIndexUtil {} {
+    method initDefaults_CircularIndexUtil {} {
         my jset index 0
         my jset lastIndex 0
         my jset size 0
+    }
+    method initFields_CircularIndexUtil {} {
         my jset index 0
         my jset lastIndex 0
         my jset size 0
         return
     }
     
-
     constructor {index size} {
+        my initDefaults_CircularIndexUtil
         next
         my initFields_CircularIndexUtil
         my setSize $size
@@ -89,9 +91,10 @@ oo::define ::CircularIndexUtil {
     
 
     method toString {} {
-        return [[[[[[[[::StringMaker new] append [[::CommonLabels::getInstance] jget INDEX_LABEL]] appendint [my jget index]] append "lastIndex: "] appendint [my jget lastIndex]] append "size: "] appendint [my jget size]] toString]
+        return [jstr [[[[[[[::StringMaker new] append [[::CommonLabels::getInstance] jget INDEX_LABEL]] appendint [my jget index]] append "lastIndex: "] appendint [my jget lastIndex]] append "size: "] appendint [my jget size]]]
     }
 }
+jregisterclass {org.allbinary.util.CircularIndexUtil} ::CircularIndexUtil
 
 namespace eval ::CircularIndexUtil {
     variable NULL_CIRCULAR_INDEX_UTILValue {}

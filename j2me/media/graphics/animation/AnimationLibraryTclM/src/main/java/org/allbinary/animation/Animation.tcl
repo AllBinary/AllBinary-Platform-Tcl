@@ -22,24 +22,26 @@ oo::class create ::Animation {
 }
 
 oo::define ::Animation {
-    method initFields_Animation {} {
+    method initDefaults_Animation {} {
         my jset basicSetColorUtil {}
         my jset basicColor {}
         my jset colorP 0
         my jset changeBasicColorP {}
         my jset changeColorP 0
         my jset alphaP 0
+    }
+    method initFields_Animation {} {
         my jset basicSetColorUtil [::BasicColorSetUtil::getInstance]
         my jset basicColor [[::BasicColorFactory::getInstance] jget WHITE]
-        my jset colorP 0
+        
         my jset changeBasicColorP [[::BasicColorFactory::getInstance] jget NULL_COLOR]
-        my jset changeColorP 0
-        my jset alphaP 0
+        
+        
         return
     }
     
-
     constructor {} {
+        my initDefaults_Animation
         next
         my initFields_Animation
     }
@@ -75,7 +77,7 @@ oo::define ::Animation {
 
     method setBasicColorP {basicColor} {
         my jset basicColor $basicColor
-        my jset colorP [[my jget basicColor] intValue]
+        my jset colorP [junbox [my jget basicColor] intValue]
     }
     
 
@@ -90,7 +92,7 @@ oo::define ::Animation {
 
     method changeBasicColor {basicColor} {
         my jset changeBasicColorP $basicColor
-        my jset changeColorP [[my jget changeBasicColorP] intValue]
+        my jset changeColorP [junbox [my jget changeBasicColorP] intValue]
     }
     
 
@@ -133,6 +135,7 @@ oo::define ::Animation {
         return 0
     }
 }
+jregisterclass {org.allbinary.animation.Animation} ::Animation {::AnimationInterface ::OpenGLSurfaceChangedInterface}
 
 namespace eval ::Animation {
 }

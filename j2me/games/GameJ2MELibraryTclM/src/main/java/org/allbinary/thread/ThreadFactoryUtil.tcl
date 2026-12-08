@@ -22,13 +22,16 @@ oo::class create ::ThreadFactoryUtil {
 }
 
 oo::define ::ThreadFactoryUtil {
-    method initFields_ThreadFactoryUtil {} {
+    method initDefaults_ThreadFactoryUtil {} {
         my jset logUtil {}
+    }
+    method initFields_ThreadFactoryUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_ThreadFactoryUtil
         next
         my initFields_ThreadFactoryUtil
     }
@@ -50,17 +53,17 @@ oo::define ::ThreadFactoryUtil {
         if {[::J2MEUtil::isHTML]} {
             if {[expr {[expr {$type == [::DemoCanvas::staticGet_TYPE]}] || [expr {$type == [::AllBinaryGameCanvas::staticGet_TYPE]}]}]} {
                 set demoGameSingleThreadStartRunnable [::RunnableCanvasSingleThreadStartRunnable new $runnable]
-                ::PreLogUtil::put [[[[::StringMaker new] append "Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: "] append [[::StringUtil::getInstance] toString1 $runnable]] toString] [self] [$commonStrings jget CONSTRUCTOR]
+                ::PreLogUtil::put [jstr [[[::StringMaker new] append "Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: "] append [[::StringUtil::getInstance] toString1 $runnable]]] [self] [$commonStrings jget CONSTRUCTOR]
                 set primaryThreadPool [::PrimaryThreadPool::getInstance]
                 $primaryThreadPool runTask $demoGameSingleThreadStartRunnable
             } else {
-                ::PreLogUtil::put [[[[::StringMaker new] append "Using Pseudo Thread for Runnable under PlayN/HTML5: "] append [[::StringUtil::getInstance] toString1 $runnable]] toString] [self] [$commonStrings jget CONSTRUCTOR]
+                ::PreLogUtil::put [jstr [[[::StringMaker new] append "Using Pseudo Thread for Runnable under PlayN/HTML5: "] append [[::StringUtil::getInstance] toString1 $runnable]]] [self] [$commonStrings jget CONSTRUCTOR]
                 set primaryThreadPool [::PrimaryThreadPool::getInstance]
                 $primaryThreadPool runTask $runnable
             }
         }
-        set thread [::Thread new $runnable [$runnable toString]]
-        [my jget logUtil] putF [$thread toString] [self] [$commonStrings jget CONSTRUCTOR]
+        set thread [::Thread new $runnable [jstr $runnable]]
+        [my jget logUtil] putF [jstr $thread] [self] [$commonStrings jget CONSTRUCTOR]
         return $thread
     }
     
@@ -69,6 +72,7 @@ oo::define ::ThreadFactoryUtil {
         $thread start
     }
 }
+jregisterclass {org.allbinary.thread.ThreadFactoryUtil} ::ThreadFactoryUtil
 
 namespace eval ::ThreadFactoryUtil {
     variable instanceValue {}

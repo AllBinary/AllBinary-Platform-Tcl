@@ -22,13 +22,15 @@ oo::class create ::GameConfiguration {
 }
 
 oo::define ::GameConfiguration {
-    method initFields_GameConfiguration {} {
+    method initDefaults_GameConfiguration {} {
         my jset name {}
         my jset defaultValue {}
         my jset value {}
         my jset minValue {}
         my jset maxValue {}
         my jset modifiable {}
+    }
+    method initFields_GameConfiguration {} {
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset defaultValue [[::SmallIntegerSingletonFactory::getInstance] getAt 0]
         my jset value [::GameConfiguration::staticGet_MIN_VALUE]
@@ -38,8 +40,8 @@ oo::define ::GameConfiguration {
         return
     }
     
-
     constructor {name defaultValue minValue maxValue} {
+        my initDefaults_GameConfiguration
         next
         my initFields_GameConfiguration
         my setName $name
@@ -55,7 +57,7 @@ oo::define ::GameConfiguration {
         if {[expr {[my jget value] ne $value}]} {
             set oldValue [my jget value]
             my jset value $value
-            [::GameFeatureEventHandler::getInstance] fireEvent [::GameFeatureEvent new [self] [[[[[[[::StringMaker new] append [my jget name]] append " value: from: "] appendint [jint [$oldValue intValue]]] append " to "] appendint [jint [[my jget value] intValue]]] toString]]
+            [::GameFeatureEventHandler::getInstance] fireEvent [::GameFeatureEvent new [self] [jstr [[[[[[::StringMaker new] append [my jget name]] append " value: from: "] appendint [jint [junbox $oldValue intValue]]] append " to "] appendint [jint [junbox [my jget value] intValue]]]]]
         }
     }
     
@@ -115,16 +117,16 @@ oo::define ::GameConfiguration {
         $stringBuffer append "Name: "
         $stringBuffer append [my jget name]
         $stringBuffer append " Min: "
-        $stringBuffer appendint [jint [[my getMinValue] intValue]]
+        $stringBuffer appendint [jint [junbox [my getMinValue] intValue]]
         $stringBuffer append " Max: "
-        $stringBuffer appendint [jint [[my getMaxValue] intValue]]
+        $stringBuffer appendint [jint [junbox [my getMaxValue] intValue]]
         $stringBuffer append " Value: "
-        $stringBuffer appendint [jint [[my getValue] intValue]]
+        $stringBuffer appendint [jint [junbox [my getValue] intValue]]
         $stringBuffer append " Default: "
-        $stringBuffer appendint [jint [[my getDefaultValue] intValue]]
+        $stringBuffer appendint [jint [junbox [my getDefaultValue] intValue]]
         $stringBuffer append " Modifiable: "
-        $stringBuffer appendboolean [[my isModifiable] booleanValue]
-        return [$stringBuffer toString]
+        $stringBuffer appendboolean [junbox [my isModifiable] booleanValue]
+        return [jstr $stringBuffer]
     }
     
 
@@ -137,6 +139,7 @@ oo::define ::GameConfiguration {
         return [my jget modifiable]
     }
 }
+jregisterclass {org.allbinary.game.configuration.GameConfiguration} ::GameConfiguration
 
 namespace eval ::GameConfiguration {
     variable MIN_VALUEValue {}

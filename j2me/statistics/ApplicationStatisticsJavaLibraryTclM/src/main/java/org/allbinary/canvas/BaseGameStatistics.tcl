@@ -22,7 +22,7 @@ oo::class create ::BaseGameStatistics {
 }
 
 oo::define ::BaseGameStatistics {
-    method initFields_BaseGameStatistics {} {
+    method initDefaults_BaseGameStatistics {} {
         my jset timeDelayHelper {}
         my jset updateDelayHelper {}
         my jset totalRefreshes 0
@@ -37,25 +37,27 @@ oo::define ::BaseGameStatistics {
         my jset X_CHAR 0
         my jset CHAR_ARRAY {}
         my jset primitiveLongSingleton {}
+    }
+    method initFields_BaseGameStatistics {} {
         my jset timeDelayHelper [::TimeDelayHelper new [::Integer::staticGet_MAX_VALUE]]
         my jset updateDelayHelper [::TimeDelayHelper new 2000]
-        my jset totalRefreshes 0
-        my jset totalFrames 0
+        
+        
         my jset gameTickTimeDelayHelper [::GameTickTimeDelayHelperFactory::getInstance]
         my jset DEFAULT_SCALE_FACTOR [[::ScaleFactorFactory::getInstance] jget DEFAULT_SCALE_FACTOR]
         my jset NOT "Not enough Time to Calculate"
         my jset EMPTY_STRING [[::StringUtil::getInstance] jget EMPTY_STRING]
-        my jset STRING_ARRAY [jarrayfrom [list " Total Time: " [my jget EMPTY_STRING] " Total Frames: " [my jget EMPTY_STRING] " Frames/10 Sec: " [my jget EMPTY_STRING] " Total Paints: " [my jget EMPTY_STRING] " Paints/10 Sec: " [my jget EMPTY_STRING]]]
+        my jset STRING_ARRAY [jarrayfrom [list " Total Time: " [my jget EMPTY_STRING] " Total Frames: " [my jget EMPTY_STRING] " Frames/10 Sec: " [my jget EMPTY_STRING] " Total Paints: " [my jget EMPTY_STRING] " Paints/10 Sec: " [my jget EMPTY_STRING]] {ClassOrInterfaceType}]
         my jset SPACE_CHAR [scan " " %c]
         my jset PLUS_CHAR [scan "+" %c]
         my jset X_CHAR [scan "X" %c]
-        my jset CHAR_ARRAY [jarrayfrom [list [jarrayfrom [list [scan "F" %c] [scan "r" %c] [scan "a" %c] [scan "m" %c] [scan "e" %c] [scan "s" %c] [scan "/" %c] [scan "1" %c] [scan "0" %c] [scan " " %c] [scan "S" %c] [scan "e" %c] [scan "c" %c] [scan ":" %c]]] [jarrayfrom [list [scan "X" %c] [scan "X" %c]]] [jarrayfrom [list [scan "P" %c] [scan "a" %c] [scan "i" %c] [scan "n" %c] [scan "t" %c] [scan "s" %c] [scan "/" %c] [scan "1" %c] [scan "0" %c] [scan " " %c] [scan "S" %c] [scan "e" %c] [scan "c" %c] [scan ":" %c]]] [jarrayfrom [list [scan "X" %c] [scan "X" %c]]]]]
+        my jset CHAR_ARRAY [jarrayfrom [list [jarrayfrom [list [scan "F" %c] [scan "r" %c] [scan "a" %c] [scan "m" %c] [scan "e" %c] [scan "s" %c] [scan "/" %c] [scan "1" %c] [scan "0" %c] [scan " " %c] [scan "S" %c] [scan "e" %c] [scan "c" %c] [scan ":" %c]] {CHAR}] [jarrayfrom [list [scan "X" %c] [scan "X" %c]] {CHAR}] [jarrayfrom [list [scan "P" %c] [scan "a" %c] [scan "i" %c] [scan "n" %c] [scan "t" %c] [scan "s" %c] [scan "/" %c] [scan "1" %c] [scan "0" %c] [scan " " %c] [scan "S" %c] [scan "e" %c] [scan "c" %c] [scan ":" %c]] {CHAR}] [jarrayfrom [list [scan "X" %c] [scan "X" %c]] {CHAR}]] {CHAR}]
         my jset primitiveLongSingleton [::PrimitiveLongSingleton::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_BaseGameStatistics
         next
         my initFields_BaseGameStatistics
     }
@@ -89,7 +91,7 @@ oo::define ::BaseGameStatistics {
     method getRefreshRate {} {
         set elapsed [[my jget timeDelayHelper] getElapsed [[my jget gameTickTimeDelayHelper] jget startTime]]
         if {[expr {$elapsed > 1}]} {
-            set time [jshort ([jdiv [my jget totalRefreshes] ([expr {$elapsed >> [my jget DEFAULT_SCALE_FACTOR]}])])]
+            set time [jshort [jdiv [my jget totalRefreshes] [expr {$elapsed >> [my jget DEFAULT_SCALE_FACTOR]}]]]
             return $time
         } else {
             return 0
@@ -104,9 +106,9 @@ oo::define ::BaseGameStatistics {
 
     method to2DCharArray {} {
         set totalTime [[my jget timeDelayHelper] getElapsed [[my jget gameTickTimeDelayHelper] jget startTime]]
-        set totalTime ([expr {$totalTime >> [my jget DEFAULT_SCALE_FACTOR]}])
+        set totalTime [expr {$totalTime >> [my jget DEFAULT_SCALE_FACTOR]}]
         if {[expr {[expr {$totalTime > 0}] && [[my jget updateDelayHelper] isTime [[my jget gameTickTimeDelayHelper] jget startTime]]}]} {
-            set framesPerSec [jint ([jdiv [my jget totalFrames] $totalTime])]
+            set framesPerSec [jint [jdiv [my jget totalFrames] $totalTime]]
             if {[expr {$framesPerSec < 10}]} {
                 [[my jget CHAR_ARRAY] get 1] set 0 [my jget SPACE_CHAR]
                 [[my jget CHAR_ARRAY] get 1] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $framesPerSec]
@@ -119,7 +121,7 @@ oo::define ::BaseGameStatistics {
                 [[my jget CHAR_ARRAY] get 1] set 0 [my jget PLUS_CHAR]
                 [[my jget CHAR_ARRAY] get 1] set 1 [my jget PLUS_CHAR]
             }
-            set refreshesPerSec [jint ([jdiv [my jget totalRefreshes] $totalTime])]
+            set refreshesPerSec [jint [jdiv [my jget totalRefreshes] $totalTime]]
             if {[expr {$refreshesPerSec < 10}]} {
                 [[my jget CHAR_ARRAY] get 3] set 0 [my jget X_CHAR]
                 [[my jget CHAR_ARRAY] get 3] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $refreshesPerSec]
@@ -139,7 +141,7 @@ oo::define ::BaseGameStatistics {
 
     method toStringArray {} {
         set totalTime [[my jget timeDelayHelper] getElapsed [[my jget gameTickTimeDelayHelper] jget startTime]]
-        set totalTime ([jdiv $totalTime 10000])
+        set totalTime [jdiv $totalTime 10000]
         if {[expr {$totalTime > 0}]} {
             [my jget STRING_ARRAY] set 1 [jstr $totalTime]
             [my jget STRING_ARRAY] set 3 [jstr [my jget totalFrames]]
@@ -173,13 +175,13 @@ oo::define ::BaseGameStatistics {
             $stringBuffer appendlong [jdiv [my jget totalRefreshes] $totalTime]
             $stringBuffer append [[::CommonSeps::getInstance] jget NEW_LINE]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
     method toString {} {
         set totalTime [[my jget timeDelayHelper] getElapsed [[my jget gameTickTimeDelayHelper] jget startTime]]
-        set totalTime ([jdiv $totalTime 1000])
+        set totalTime [jdiv $totalTime 1000]
         if {[expr {$totalTime > 0}]} {
             return [my toStringAt $totalTime]
         } else {
@@ -187,6 +189,7 @@ oo::define ::BaseGameStatistics {
         }
     }
 }
+jregisterclass {org.allbinary.canvas.BaseGameStatistics} ::BaseGameStatistics
 
 namespace eval ::BaseGameStatistics {
 }

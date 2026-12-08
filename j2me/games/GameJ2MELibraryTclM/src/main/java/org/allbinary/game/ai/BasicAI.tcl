@@ -23,13 +23,15 @@ oo::class create ::BasicAI {
 }
 
 oo::define ::BasicAI {
-    method initFields_BasicAI {} {
+    method initDefaults_BasicAI {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset gameKeyEventFactory {}
         my jset ownerLayerInterface {}
         my jset gameInput {}
         my jset lastKey 0
+    }
+    method initFields_BasicAI {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset gameKeyEventFactory [::GameKeyEventFactory::getInstance]
@@ -39,8 +41,8 @@ oo::define ::BasicAI {
         return
     }
     
-
     constructor {ownerLayerInterface gameInput} {
+        my initDefaults_BasicAI
         next
         my initFields_BasicAI
         my jset ownerLayerInterface $ownerLayerInterface
@@ -49,7 +51,7 @@ oo::define ::BasicAI {
     
 
     method processAI {allBinaryLayerManager} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -91,7 +93,7 @@ oo::define ::BasicAI {
         $stringBuffer append [my getName]
         $stringBuffer append " LastKey: "
         $stringBuffer append [::CanvasUtil::getKeyName [my getLastKey]]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -99,6 +101,7 @@ oo::define ::BasicAI {
         return 1
     }
 }
+jregisterclass {org.allbinary.game.ai.BasicAI} ::BasicAI {::GameKeyEventSourceInterface}
 
 namespace eval ::BasicAI {
     variable AI_VISITORValue {}

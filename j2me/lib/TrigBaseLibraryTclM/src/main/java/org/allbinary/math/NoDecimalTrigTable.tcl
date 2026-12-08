@@ -22,12 +22,14 @@ oo::class create ::NoDecimalTrigTable {
 }
 
 oo::define ::NoDecimalTrigTable {
-    method initFields_NoDecimalTrigTable {} {
+    method initDefaults_NoDecimalTrigTable {} {
         my jset mathUtil {}
         my jset noDecimalSin {}
         my jset noDecimalCos {}
         my jset noDecimalTan {}
         my jset SCALE 0
+    }
+    method initFields_NoDecimalTrigTable {} {
         my jset mathUtil [::MathUtil::getInstance]
         
         
@@ -37,15 +39,15 @@ oo::define ::NoDecimalTrigTable {
     }
     
     
-
     constructor {} {
+        my initDefaults_NoDecimalTrigTable
         next
         my initFields_NoDecimalTrigTable
         set TOTAL_ANGLE [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]]
-        set MAX_VALUE ([::Integer::staticGet_MAX_VALUE])
-        my jset noDecimalSin [jarray $TOTAL_ANGLE 0]
-        my jset noDecimalCos [jarray $TOTAL_ANGLE 0]
-        my jset noDecimalTan [jarray [jint [expr {$TOTAL_ANGLE + 1}]] 0]
+        set MAX_VALUE [::Integer::staticGet_MAX_VALUE]
+        my jset noDecimalSin [jarray $TOTAL_ANGLE 0 {LONG}]
+        my jset noDecimalCos [jarray $TOTAL_ANGLE 0 {LONG}]
+        my jset noDecimalTan [jarray [jint [expr {$TOTAL_ANGLE + 1}]] 0 {LONG}]
         [my jget noDecimalSin] set 0 0
         [my jget noDecimalSin] set 1 174
         [my jget noDecimalSin] set 2 348
@@ -1146,46 +1148,46 @@ oo::define ::NoDecimalTrigTable {
     
 
     method antiTan {dx dy} {
-        set MAX_VALUE ([::Integer::staticGet_MAX_VALUE])
-        set MIN_VALUE ([::Integer::staticGet_MIN_VALUE])
-        set ratio ([jlong [expr {$MAX_VALUE - 1}]])
+        set MAX_VALUE [::Integer::staticGet_MAX_VALUE]
+        set MIN_VALUE [::Integer::staticGet_MIN_VALUE]
+        set ratio [jlong [expr {$MAX_VALUE - 1}]]
         if {[expr {$dy != 0}]} {
-            set dxl ($dx)
+            set dxl $dx
             set ratio [jdiv [jlong [expr {[my jget SCALE] * $dxl}]] $dy]
             if {[expr {[expr {$dx <= 0}] && [expr {$dy < 0}]}]} {
                 set ratio [[my jget mathUtil] abslong $ratio]
             }
         }
-        if {([expr {[expr {$dx >= 0}] && [expr {$dy < 0}]}])} {
+        if {[expr {[expr {$dx >= 0}] && [expr {$dy < 0}]}]} {
             for {set index 180} {[expr {$index > 90}]} {jpostincr index -1} {
                 if {[expr {$ratio <= [[my jget noDecimalTan] get $index]}]} {
                     if {[expr {$ratio > [[my jget noDecimalTan] get [jint [expr {$index - 1}]]]}]} {
-                        return ([jshort $index])
+                        return [jshort $index]
                     } elseif {[expr {[expr {[[my jget noDecimalTan] get [jint [expr {$index - 1}]]] == $MAX_VALUE}] && [expr {$ratio > $MIN_VALUE}]}]} {
-                        return ([jshort $index])
+                        return [jshort $index]
                     }
                 }
             }
-        } elseif {([expr {[expr {$dx < 0}] && [expr {$dy <= 0}]}])} {
+        } elseif {[expr {[expr {$dx < 0}] && [expr {$dy <= 0}]}]} {
             for {set index 270} {[expr {$index > 180}]} {jpostincr index -1} {
                 if {[expr {[expr {$ratio < [[my jget noDecimalTan] get $index]}] && [expr {$ratio >= [[my jget noDecimalTan] get [jint [expr {$index - 1}]]]}]}]} {
-                    return ([jshort $index])
+                    return [jshort $index]
                 }
             }
-        } elseif {([expr {[expr {$dx < 0}] && [expr {$dy > 0}]}])} {
-            for {set index ([jint [expr {[[my jget noDecimalTan] length] - 1}]])} {[expr {$index > 270}]} {jpostincr index -1} {
+        } elseif {[expr {[expr {$dx < 0}] && [expr {$dy > 0}]}]} {
+            for {set index [jint [expr {[[my jget noDecimalTan] length] - 1}]]} {[expr {$index > 270}]} {jpostincr index -1} {
                 if {[expr {$ratio < [[my jget noDecimalTan] get $index]}]} {
                     if {[expr {$ratio >= [[my jget noDecimalTan] get [jint [expr {$index - 1}]]]}]} {
-                        return ([jshort $index])
+                        return [jshort $index]
                     } elseif {[expr {[expr {[[my jget noDecimalTan] get [jint [expr {$index - 1}]]] == $MAX_VALUE}] && [expr {$ratio >= $MIN_VALUE}]}]} {
-                        return ([jshort $index])
+                        return [jshort $index]
                     }
                 }
             }
-        } elseif {([expr {[expr {$dx >= 0}] && [expr {$dy >= 0}]}])} {
+        } elseif {[expr {[expr {$dx >= 0}] && [expr {$dy >= 0}]}]} {
             for {set index 90} {[expr {$index > 0}]} {jpostincr index -1} {
                 if {[expr {[expr {$ratio < [[my jget noDecimalTan] get $index]}] && [expr {$ratio >= [[my jget noDecimalTan] get [jint [expr {$index - 1}]]]}]}]} {
-                    return ([jshort $index])
+                    return [jshort $index]
                 }
             }
         }
@@ -1198,7 +1200,7 @@ oo::define ::NoDecimalTrigTable {
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         $stringBuffer append [[::PositionStrings::getInstance] jget DX_LABEL]
         $stringBuffer appendint $dy
-        error [jexception Exception [$stringBuffer toString]]
+        ::error [jexception Exception [jstr $stringBuffer]]
     }
     
 
@@ -1206,21 +1208,21 @@ oo::define ::NoDecimalTrigTable {
         set METHOD_NAME "antiTanDebug"
         set TARGET_ANGLE " Targeting angle: "
         set stringMaker [::StringMaker new]
-        ::PreLogUtil::put [[[[[[[[[$stringMaker append "screenX: "] appendint $screenX] append " screenY: "] appendint $screenY] append " targetX: "] appendint $targetX] append " targetY: "] appendint $targetY] toString] [self] $METHOD_NAME
+        ::PreLogUtil::put [jstr [[[[[[[[$stringMaker append "screenX: "] appendint $screenX] append " screenY: "] appendint $screenY] append " targetX: "] appendint $targetX] append " targetY: "] appendint $targetY]] [self] $METHOD_NAME
         set targetX2 [expr {-$targetX}]
         set targetY2 [expr {-$targetY}]
         set screenX2 [expr {-$screenX}]
         set screenY2 [expr {-$screenY}]
-        set dx [jarray 4 0]
-        $dx set 0 ([jint [expr {$screenX - $targetX}]])
-        $dx set 1 ([jint [expr {$screenX - $targetX2}]])
-        $dx set 2 ([jint [expr {$screenX2 - $targetX}]])
-        $dx set 3 ([jint [expr {$screenX2 - $targetX2}]])
-        set dy [jarray 4 0]
-        $dy set 0 ([jint [expr {$screenY - $targetY}]])
-        $dy set 1 ([jint [expr {$screenY - $targetY2}]])
-        $dy set 2 ([jint [expr {$screenY2 - $targetY}]])
-        $dy set 3 ([jint [expr {$screenY2 - $targetY2}]])
+        set dx [jarray 4 0 {INT}]
+        $dx set 0 [jint [expr {$screenX - $targetX}]]
+        $dx set 1 [jint [expr {$screenX - $targetX2}]]
+        $dx set 2 [jint [expr {$screenX2 - $targetX}]]
+        $dx set 3 [jint [expr {$screenX2 - $targetX2}]]
+        set dy [jarray 4 0 {INT}]
+        $dy set 0 [jint [expr {$screenY - $targetY}]]
+        $dy set 1 [jint [expr {$screenY - $targetY2}]]
+        $dy set 2 [jint [expr {$screenY2 - $targetY}]]
+        $dy set 3 [jint [expr {$screenY2 - $targetY2}]]
         set angleOfTarget 0
         set angleFactory [::AngleFactory::getInstance]
         set angle {}
@@ -1229,13 +1231,14 @@ oo::define ::NoDecimalTrigTable {
                 set angleOfTarget [my antiTan [$dx get $index] [$dy get $index2]]
                 set angle [$angleFactory getAt [jint $angleOfTarget]]
                 $stringMaker delete 0 [$stringMaker length]
-                ::PreLogUtil::put [[[[[[[[[[[[[$stringMaker append [[::CommonLabels::getInstance] jget INDEX_LABEL]] appendint $index] append " index2: "] appendint $index2] append [[::PositionStrings::getInstance] jget DX_LABEL]] appendint [$dx get $index]] append [[::PositionStrings::getInstance] jget DY_LABEL]] appendint [$dy get $index2]] append $TARGET_ANGLE] appendshort $angleOfTarget] append [[::CommonSeps::getInstance] jget EQUALS]] appendshort [jshort [$angle getValue]]] toString] [self] $METHOD_NAME
+                ::PreLogUtil::put [jstr [[[[[[[[[[[[$stringMaker append [[::CommonLabels::getInstance] jget INDEX_LABEL]] appendint $index] append " index2: "] appendint $index2] append [[::PositionStrings::getInstance] jget DX_LABEL]] appendint [$dx get $index]] append [[::PositionStrings::getInstance] jget DY_LABEL]] appendint [$dy get $index2]] append $TARGET_ANGLE] appendshort $angleOfTarget] append [[::CommonSeps::getInstance] jget EQUALS]] appendshort [$angle getValue]]] [self] $METHOD_NAME
             }
         }
         set angleOfTarget [my antiTan [$dx get 0] [$dy get 0]]
         return $angleOfTarget
     }
 }
+jregisterclass {org.allbinary.math.NoDecimalTrigTable} ::NoDecimalTrigTable
 
 namespace eval ::NoDecimalTrigTable {
     variable instanceValue {}

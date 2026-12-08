@@ -22,10 +22,12 @@ oo::class create ::Orientation {
 }
 
 oo::define ::Orientation {
-    method initFields_Orientation {} {
+    method initDefaults_Orientation {} {
         my jset yaw {}
         my jset pitch {}
         my jset roll {}
+    }
+    method initFields_Orientation {} {
         my jset yaw [::BasicDecimal new 0]
         my jset pitch [::BasicDecimal new 0]
         my jset roll [::BasicDecimal new 0]
@@ -33,8 +35,8 @@ oo::define ::Orientation {
     }
     
     
-
     constructor {yaw pitch roll} {
+        my initDefaults_Orientation
         next
         my initFields_Orientation
         [my jget yaw] setint $yaw
@@ -46,14 +48,15 @@ oo::define ::Orientation {
     method toString {} {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "Y: "
-        $stringBuffer append [[my jget yaw] toString]
+        $stringBuffer append [jstr [my jget yaw]]
         $stringBuffer append " P: "
-        $stringBuffer append [[my jget pitch] toString]
+        $stringBuffer append [jstr [my jget pitch]]
         $stringBuffer append " R: "
-        $stringBuffer append [[my jget roll] toString]
-        return [$stringBuffer toString]
+        $stringBuffer append [jstr [my jget roll]]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.logic.math.Orientation} ::Orientation
 
 namespace eval ::Orientation {
     variable NONEValue {}

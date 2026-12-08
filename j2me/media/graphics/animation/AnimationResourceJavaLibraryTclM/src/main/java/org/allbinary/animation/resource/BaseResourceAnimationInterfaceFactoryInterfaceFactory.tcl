@@ -22,7 +22,7 @@ oo::class create ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {
 }
 
 oo::define ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {
-    method initFields_BaseResourceAnimationInterfaceFactoryInterfaceFactory {} {
+    method initDefaults_BaseResourceAnimationInterfaceFactoryInterfaceFactory {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset hashtable {}
@@ -30,18 +30,20 @@ oo::define ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {
         my jset rectangleArrayOfArraysHashtable {}
         my jset name {}
         my jset initialized false
+    }
+    method initFields_BaseResourceAnimationInterfaceFactoryInterfaceFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
         
         
         
-        my jset initialized false
+        
         return
     }
     
-
     constructor {name hashtable rectangleHashtable rectangleArrayHashtable} {
+        my initDefaults_BaseResourceAnimationInterfaceFactoryInterfaceFactory
         next
         my initFields_BaseResourceAnimationInterfaceFactoryInterfaceFactory
         my jset hashtable $hashtable
@@ -58,7 +60,7 @@ oo::define ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {
 
     method init {level} {
         set commonStrings [::CommonStrings::getInstance]
-        [my jget logUtil] putF [[[[::StringMaker new] append "Available List of Animations: "] append [[my jget hashtable] toString]] toString] [self] [$commonStrings jget INIT]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Available List of Animations: "] append [jstr [my jget hashtable]]]] [self] [$commonStrings jget INIT]
         my setInitialized true
     }
     
@@ -69,7 +71,7 @@ oo::define ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {
 
     method add {resource animationInterfaceFactoryInterface} {
         if {[[my jget hashtable] containsKey $resource]} {
-            error [jexception Exception [[[[::StringMaker new] append "Resource Already Created: "] append $resource] toString]]
+            ::error [jexception Exception [jstr [[[::StringMaker new] append "Resource Already Created: "] append $resource]]]
         }
         [my jget hashtable] put $resource $animationInterfaceFactoryInterface
     }
@@ -130,7 +132,7 @@ oo::define ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {
     
 
     method toString {} {
-        return [[[[[[::StringMaker new] append [jclassname [self]]] append [[::CommonSeps::getInstance] jget SEMICOLON]] append [[::CommonSeps::getInstance] jget SPACE]] append [my jget name]] toString]
+        return [jstr [[[[[::StringMaker new] append [jclassname [self]]] append [[::CommonSeps::getInstance] jget SEMICOLON]] append [[::CommonSeps::getInstance] jget SPACE]] append [my jget name]]]
     }
     
 
@@ -158,6 +160,7 @@ oo::define ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {
         return [my jget initialized]
     }
 }
+jregisterclass {org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory} ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {::FeatureResourceAnimationInterfaceFactoryInterface}
 
 namespace eval ::BaseResourceAnimationInterfaceFactoryInterfaceFactory {
 }

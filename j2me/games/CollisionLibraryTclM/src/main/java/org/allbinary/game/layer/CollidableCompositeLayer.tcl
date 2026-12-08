@@ -23,15 +23,17 @@ oo::class create ::CollidableCompositeLayer {
 }
 
 oo::define ::CollidableCompositeLayer {
-    method initFields_CollidableCompositeLayer {} {
+    method initDefaults_CollidableCompositeLayer {} {
         my jset collidableInferface {}
+    }
+    method initFields_CollidableCompositeLayer {} {
         my jset collidableInferface [[::CollidableNeverCollideBehaviorFactory::getInstance] createBehavior]
         return
     }
     
     
-
     constructor {name layerInfo viewPosition collidableBaseBehaviorFactory} {
+        my initDefaults_CollidableCompositeLayer
         next $name $layerInfo $viewPosition
         my initFields_CollidableCompositeLayer
         if {[expr {$collidableBaseBehaviorFactory ne [::CollidableNeverCollideBehaviorFactory::getInstance]}]} {
@@ -63,18 +65,19 @@ oo::define ::CollidableCompositeLayer {
 
     method toStringAppend {stringBuffer} {
         set commonSeps [::CommonSeps::getInstance]
-        next $stringBuffer
+        my [jsupermethod [self class] toStringAppend] $stringBuffer
         $stringBuffer append [$commonSeps jget NEW_LINE]
-        $stringBuffer append [[my getCollidableInferface] toString]
+        $stringBuffer append [jstr [my getCollidableInferface]]
     }
     
 
     method toString {} {
         set stringBuffer [::StringMaker new]
         my toStringAppend $stringBuffer
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.layer.CollidableCompositeLayer} ::CollidableCompositeLayer {::CollidableInterfaceCompositeInterface}
 
 namespace eval ::CollidableCompositeLayer {
     variable NULL_COLLIDABLE_COMPOSITE_LAYERValue {}

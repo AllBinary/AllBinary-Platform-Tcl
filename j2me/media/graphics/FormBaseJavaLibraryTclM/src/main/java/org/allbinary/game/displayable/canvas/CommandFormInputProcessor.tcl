@@ -74,7 +74,7 @@ oo::define ::CommandFormInputProcessor {
     method processCommand {} {
         set commandCurrentSelectionForm [my jget form]
         set command [$commandCurrentSelectionForm getSelectedCommand]
-        [my jget logUtil] putF [$command toString] [self] [my jget PROCESS_COMMAND]
+        [my jget logUtil] putF [jstr $command] [self] [my jget PROCESS_COMMAND]
         set features [::Features::getInstance]
         set openGLFeatureFactory [::OpenGLFeatureFactory::getInstance]
         if {[expr {[expr {[::SWTUtil::staticGet_isSWT] && [$features isFeature [$openGLFeatureFactory jget OPENGL]]}] && [expr {$command ne [[::GameCommandsFactory::getInstance] jget EXIT_COMMAND]}]}]} {
@@ -167,7 +167,7 @@ oo::define ::CommandFormInputProcessor {
     
 
     method toString {} {
-        return [[[[[::StringMaker new] append [next]] append [my jget NAME_LABEL]] append [[my jget form] toString]] toString]
+        return [jstr [[[[::StringMaker new] append [my [jsupermethod [self class] toString]]] append [my jget NAME_LABEL]] append [jstr [my jget form]]]]
     }
 }
 jregisterclass {org.allbinary.game.displayable.canvas.CommandFormInputProcessor} ::CommandFormInputProcessor

@@ -59,7 +59,7 @@ oo::define ::HighScoreNamePersistanceSingleton {
         set size [[my jget nameBasicArrayList] size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set integer [[[my jget nameBasicArrayList] jget objectArray] get $index]
-            my delete $abeClientInformation $gameInfo [$integer intValue]
+            my delete $abeClientInformation $gameInfo [junbox $integer intValue]
         }
         my clear
     }
@@ -73,7 +73,7 @@ oo::define ::HighScoreNamePersistanceSingleton {
     method delete {abeClientInformation gameInfo deleteId} {
         set recordStore [::NullRecordStore::staticGet_NULL_RECORD_STORE]
         try {
-            [my jget logUtil] putF [[[[::StringMaker new] append "Deleting: "] appendint $deleteId] toString] [self] [[my jget commonStrings] jget delete]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Deleting: "] appendint $deleteId]] [self] [[my jget commonStrings] jget delete]
             set recordStore [::RecordStore::openRecordStore [my getRecordId $abeClientInformation] true]
             $recordStore deleteRecord $deleteId
         } on error {e jcatchOptions} {
@@ -106,7 +106,7 @@ oo::define ::HighScoreNamePersistanceSingleton {
                 set inputStream {}
                 while {[$recordEnum hasNextElement]} {
                     set id [$recordEnum nextRecordId]
-                    [my jget logUtil] putF [[[[::StringMaker new] append $LOADING_ID] appendint $id] toString] [self] [[my jget commonStrings] jget LOAD]
+                    [my jget logUtil] putF [jstr [[[::StringMaker new] append $LOADING_ID] appendint $id]] [self] [[my jget commonStrings] jget LOAD]
                     set recordAsBytes [[my jget tsUtil] getRecord $recordStore $id]
                     set byteArrayInputStream [::ByteArrayInputStream new $recordAsBytes]
                     set inputStream [::DataInputStream new $byteArrayInputStream]
@@ -119,7 +119,7 @@ oo::define ::HighScoreNamePersistanceSingleton {
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             my save $abeClientInformation $gameInfo [my jget name]
-            [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [[::ExceptionUtil::getInstance] getStackTrace $e]] toString] [self] [[my jget commonStrings] jget LOAD]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonStrings] jget EXCEPTION_LABEL]] append [[::ExceptionUtil::getInstance] getStackTrace $e]]] [self] [[my jget commonStrings] jget LOAD]
         } finally {
             try {
                 if {[expr {$recordStore ne {}}]} {
@@ -138,7 +138,7 @@ oo::define ::HighScoreNamePersistanceSingleton {
     method save {abeClientInformation gameInfo name} {
         set recordStore [::NullRecordStore::staticGet_NULL_RECORD_STORE]
         try {
-            [my jget logUtil] putF [[[[::StringMaker new] append "Saving: "] append $name] toString] [self] [[my jget commonStrings] jget SAVE]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Saving: "] append $name]] [self] [[my jget commonStrings] jget SAVE]
             set recordStore [::RecordStore::openRecordStore [my getRecordId $abeClientInformation] true]
             set byteArrayOutputStream [::ByteArrayOutputStream new]
             set outputStream [::DataOutputStream new $byteArrayOutputStream]

@@ -22,20 +22,22 @@ oo::class create ::BasicColorSetUtil {
 }
 
 oo::define ::BasicColorSetUtil {
+    method initDefaults_BasicColorSetUtil {} {
+    }
     method initFields_BasicColorSetUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_BasicColorSetUtil
         next
         my initFields_BasicColorSetUtil
     }
     
 
     method setBasicColorP {graphics basicColor} {
-        $graphics setColor [$basicColor intValue]
+        $graphics setColor [junbox $basicColor intValue]
     }
     
 
@@ -43,6 +45,7 @@ oo::define ::BasicColorSetUtil {
         $graphics setColor $value
     }
 }
+jregisterclass {org.allbinary.graphics.color.BasicColorSetUtil} ::BasicColorSetUtil
 
 namespace eval ::BasicColorSetUtil {
     variable instanceValue {}

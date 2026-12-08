@@ -22,10 +22,12 @@ oo::class create ::GPoint {
 }
 
 oo::define ::GPoint {
-    method initFields_GPoint {} {
+    method initDefaults_GPoint {} {
         my jset x 0
         my jset y 0
         my jset z 0
+    }
+    method initFields_GPoint {} {
         
         
         
@@ -33,8 +35,8 @@ oo::define ::GPoint {
     }
     
     
-
     constructor {x y z} {
+        my initDefaults_GPoint
         next
         my initFields_GPoint
         my jset x $x
@@ -78,6 +80,7 @@ oo::define ::GPoint {
     }
     
 }
+jregisterclass {org.allbinary.graphics.GPoint} ::GPoint
 
 namespace eval ::GPoint {
     variable POINT_LABELValue {}
@@ -112,7 +115,7 @@ namespace eval ::GPoint {
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         $stringBuffer append [$positionStrings jget Z_LABEL]
         $stringBuffer appendint $z
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 

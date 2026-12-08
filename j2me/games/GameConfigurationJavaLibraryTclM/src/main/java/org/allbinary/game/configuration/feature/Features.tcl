@@ -57,15 +57,15 @@ oo::define ::Features {
 
     method add {gameFeature} {
         if {[expr {![[my jget list] contains $gameFeature]}]} {
-            [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [$gameFeature toString]] toString] [self] [[my jget commonStrings] jget ADD]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [jstr $gameFeature]]] [self] [[my jget commonStrings] jget ADD]
             [my jget list] add $gameFeature
-            [::GameFeatureEventHandler::getInstance] fireEvent [::GameFeatureEvent new $gameFeature [$gameFeature toString]]
+            [::GameFeatureEventHandler::getInstance] fireEvent [::GameFeatureEvent new $gameFeature [jstr $gameFeature]]
         }
     }
     
 
     method removeDefault {gameFeature} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [$gameFeature toString]] toString] [self] "removeDefault"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [jstr $gameFeature]]] [self] "removeDefault"
         my remove $gameFeature
         [my jget defaultList] remove $gameFeature
     }
@@ -75,7 +75,7 @@ oo::define ::Features {
         if {[[my jget list] contains $gameFeature]} {
             [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget REMOVE]
             [my jget list] remove $gameFeature
-            [::GameFeatureEventHandler::getInstance] fireEvent [::GameFeatureEvent new $gameFeature [$gameFeature toString]]
+            [::GameFeatureEventHandler::getInstance] fireEvent [::GameFeatureEvent new $gameFeature [jstr $gameFeature]]
         }
     }
     

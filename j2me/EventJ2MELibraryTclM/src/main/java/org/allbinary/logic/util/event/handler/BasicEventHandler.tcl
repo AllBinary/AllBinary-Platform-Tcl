@@ -129,17 +129,17 @@ oo::define ::BasicEventHandler {
             try {
                 set eventListenerInterface [[my jget eventListenerInterfaceList] get $index]
                 $stringBuffer append [[my jget eventStrings] jget LISTENER_LABEL]
-                $stringBuffer append [$eventListenerInterface toString]
+                $stringBuffer append [jstr $eventListenerInterface]
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget TOSTRING] $e
             }
             jpostincr index 1
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
-jregisterclass {org.allbinary.logic.util.event.handler.BasicEventHandler} ::BasicEventHandler
+jregisterclass {org.allbinary.logic.util.event.handler.BasicEventHandler} ::BasicEventHandler {::BasicEventHandlerInterface}
 
 namespace eval ::BasicEventHandler {
 }

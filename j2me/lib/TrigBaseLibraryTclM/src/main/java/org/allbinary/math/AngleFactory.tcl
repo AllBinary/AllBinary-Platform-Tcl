@@ -22,7 +22,7 @@ oo::class create ::AngleFactory {
 }
 
 oo::define ::AngleFactory {
-    method initFields_AngleFactory {} {
+    method initDefaults_AngleFactory {} {
         my jset logUtil {}
         my jset TOTAL_ANGLE 0
         my jset QUARTER_TOTAL_ANGLE 0
@@ -34,10 +34,12 @@ oo::define ::AngleFactory {
         my jset LEFT {}
         my jset RIGHT {}
         my jset frameUtil {}
+    }
+    method initFields_AngleFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset TOTAL_ANGLE 360
         my jset QUARTER_TOTAL_ANGLE 90
-        my jset angleArray [jarray [jint [my jget TOTAL_ANGLE]] {}]
+        my jset angleArray [jarray [jint [my jget TOTAL_ANGLE]] {} {ClassOrInterfaceType}]
         my jset NEGATIVE_ONE [jshort [expr {-1}]]
         my jset NOT_ANGLE [::NamedAngle new [my jget NEGATIVE_ONE] [[::CommonStrings::getInstance] jget EMPTY]]
         
@@ -49,8 +51,8 @@ oo::define ::AngleFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_AngleFactory
         next
         my initFields_AngleFactory
         set commonPhoneStrings [::CommonPhoneStrings::getInstance]
@@ -79,13 +81,13 @@ oo::define ::AngleFactory {
     
 
     method getAt {index} {
-        set adjustedIndex [jint [[my jget frameUtil] adjustAngleToFrameAngle $index]]
+        set adjustedIndex [[my jget frameUtil] adjustAngleToFrameAngle $index]
         return [[my jget angleArray] get $adjustedIndex]
     }
     
 
     method getClosestDirection {angle} {
-        if {[expr {([expr {[expr {$angle >= 315}] && [expr {$angle < 360}]}]) || ([expr {[expr {$angle >= 0}] && [expr {$angle < 45}]}])}]} {
+        if {[expr {[expr {[expr {$angle >= 315}] && [expr {$angle < 360}]}] || [expr {[expr {$angle >= 0}] && [expr {$angle < 45}]}]}]} {
             return [my jget UP]
         } elseif {[expr {[expr {$angle >= 45}] && [expr {$angle < 135}]}]} {
             return [my jget RIGHT]
@@ -94,7 +96,7 @@ oo::define ::AngleFactory {
         } elseif {[expr {[expr {$angle >= 225}] && [expr {$angle < 315}]}]} {
             return [my jget LEFT]
         }
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -103,6 +105,7 @@ oo::define ::AngleFactory {
     }
     
 }
+jregisterclass {org.allbinary.math.AngleFactory} ::AngleFactory
 
 namespace eval ::AngleFactory {
     variable instanceValue {}
@@ -129,9 +132,9 @@ namespace eval ::AngleFactory {
         set stringMaker [::StringMaker new]
         set angleFactory [::AngleFactory::getInstance]
         for {set index 0} {[expr {$index < 360}]} {jpostincr index 1} {
-            [[[$stringMaker appendint $index] append [[::CommonSeps::getInstance] jget FORWARD_SLASH]] appendshort [jshort [[$angleFactory getClosestDirection $index] getValue]]] append [[::CommonSeps::getInstance] jget NEW_LINE]
+            [[[$stringMaker appendint $index] append [[::CommonSeps::getInstance] jget FORWARD_SLASH]] appendshort [[$angleFactory getClosestDirection $index] getValue]] append [[::CommonSeps::getInstance] jget NEW_LINE]
         }
-        [::LogUtil::getInstance] putF [$stringMaker toString] "main" "main"
+        [::LogUtil::getInstance] putF [jstr $stringMaker] "main" "main"
     }
 }
 

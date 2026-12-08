@@ -23,23 +23,26 @@ oo::class create ::GamePerformanceInitUpdatePaintable {
 }
 
 oo::define ::GamePerformanceInitUpdatePaintable {
-    method initFields_GamePerformanceInitUpdatePaintable {} {
+    method initDefaults_GamePerformanceInitUpdatePaintable {} {
         my jset halfHeight 0
         my jset yArray {}
         my jset myFontProcessor {}
         my jset baseRefreshHelperCharArray {}
         my jset defaultStringWidth 0
         my jset RED 0
+    }
+    method initFields_GamePerformanceInitUpdatePaintable {} {
         my jset halfHeight [[::DisplayInfoSingleton::getInstance] getLastHalfHeight]
-        my jset yArray [jarrayfrom [list [jint [expr {[my jget halfHeight] + 30}]] [jint [expr {[my jget halfHeight] + 30}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 15}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 15}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 30}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 30}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 45}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 45}]]]]
+        my jset yArray [jarrayfrom [list [jint [expr {[my jget halfHeight] + 30}]] [jint [expr {[my jget halfHeight] + 30}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 15}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 15}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 30}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 30}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 45}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 45}]]] {INT}]
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset baseRefreshHelperCharArray [jarrayof 0 {jarray 0 0}]
-        my jset defaultStringWidth 0
-        my jset RED [[[::BasicColorFactory::getInstance] jget RED] intValue]
+        
+        my jset RED [junbox [[::BasicColorFactory::getInstance] jget RED] intValue]
         return
     }
 
     constructor {} {
+        my initDefaults_GamePerformanceInitUpdatePaintable
         next
         my initFields_GamePerformanceInitUpdatePaintable
     }
@@ -55,9 +58,12 @@ oo::define ::GamePerformanceInitUpdatePaintable {
     method init {} {
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         my jset baseRefreshHelperCharArray [[::GameStatisticsFactory::getInstance] to2DCharArray]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -79,6 +85,7 @@ oo::define ::GamePerformanceInitUpdatePaintable {
         }
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GamePerformanceInitUpdatePaintable} ::GamePerformanceInitUpdatePaintable {::UpdateMyFontInterface}
 
 namespace eval ::GamePerformanceInitUpdatePaintable {
 }

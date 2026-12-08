@@ -22,18 +22,20 @@ oo::class create ::Health {
 }
 
 oo::define ::Health {
-    method initFields_Health {} {
+    method initDefaults_Health {} {
         my jset health 0
         my jset maxHealth 0
         my jset healthListenerInterface {}
-        my jset health 0
-        my jset maxHealth 0
+    }
+    method initFields_Health {} {
+        
+        
         my jset healthListenerInterface [::NullHealthListener::staticGet_NULL_HEALTH_LISTENER]
         return
     }
     
-
     constructor {maxHealth} {
+        my initDefaults_Health
         next
         my initFields_Health
         my setMaxHealth $maxHealth
@@ -71,8 +73,8 @@ oo::define ::Health {
             $stringBuffer append "******* Trying to heal when damaging. Damage: "
             $stringBuffer appendint $ahealth
             $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
-            $stringBuffer append [my toString]
-            ::ForcedLogUtil::log [$stringBuffer toString] [self]
+            $stringBuffer append [jstr [self]]
+            ::ForcedLogUtil::log [jstr $stringBuffer] [self]
             return
         }
         set health [jint [expr {[my getHealth] - $ahealth}]]
@@ -129,9 +131,10 @@ oo::define ::Health {
         $stringBuffer appendint [my jget health]
         $stringBuffer append [::Health::staticGet_MAX_HEALTH_LABEL]
         $stringBuffer appendint [my jget maxHealth]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.health.Health} ::Health {::HealthInterface}
 
 namespace eval ::Health {
     variable NULL_HEALTHValue {}

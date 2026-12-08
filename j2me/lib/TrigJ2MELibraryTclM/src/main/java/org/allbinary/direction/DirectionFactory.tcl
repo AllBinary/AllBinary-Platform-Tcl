@@ -22,7 +22,7 @@ oo::class create ::DirectionFactory {
 }
 
 oo::define ::DirectionFactory {
-    method initFields_DirectionFactory {} {
+    method initDefaults_DirectionFactory {} {
         my jset NAME {}
         my jset LEFT {}
         my jset RIGHT {}
@@ -37,6 +37,8 @@ oo::define ::DirectionFactory {
         my jset TOP {}
         my jset BOTTOM {}
         my jset ALL_DIRECTION {}
+    }
+    method initFields_DirectionFactory {} {
         my jset NAME "DIRECTION"
         my jset LEFT [::Direction new [[::CommonPhoneStrings::getInstance] jget LEFT] "WEST" 0 1]
         my jset RIGHT [::Direction new [[::CommonPhoneStrings::getInstance] jget RIGHT] "EAST" 1 0]
@@ -55,21 +57,22 @@ oo::define ::DirectionFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_DirectionFactory
         next
         my initFields_DirectionFactory
         set stringBuffer [::StringMaker new]
         set commonSeps [::CommonSeps::getInstance]
-        my jset UP_LEFT [::Direction new "UP LEFT" [[[[$stringBuffer append [[my jget UP] getOtherName]] append [$commonSeps jget SPACE]] append [[my jget LEFT] getOtherName]] toString] 4 0]
+        my jset UP_LEFT [::Direction new "UP LEFT" [jstr [[[$stringBuffer append [[my jget UP] getOtherName]] append [$commonSeps jget SPACE]] append [[my jget LEFT] getOtherName]]] 4 0]
         $stringBuffer delete 0 [$stringBuffer length]
-        my jset UP_RIGHT [::Direction new "UP RIGHT" [[[[$stringBuffer append [[my jget UP] getOtherName]] append [$commonSeps jget SPACE]] append [[my jget RIGHT] getOtherName]] toString] 5 0]
+        my jset UP_RIGHT [::Direction new "UP RIGHT" [jstr [[[$stringBuffer append [[my jget UP] getOtherName]] append [$commonSeps jget SPACE]] append [[my jget RIGHT] getOtherName]]] 5 0]
         $stringBuffer delete 0 [$stringBuffer length]
-        my jset DOWN_LEFT [::Direction new "DOWN LEFT" [[[[$stringBuffer append [[my jget DOWN] getOtherName]] append [$commonSeps jget SPACE]] append [[my jget LEFT] getOtherName]] toString] 6 0]
+        my jset DOWN_LEFT [::Direction new "DOWN LEFT" [jstr [[[$stringBuffer append [[my jget DOWN] getOtherName]] append [$commonSeps jget SPACE]] append [[my jget LEFT] getOtherName]]] 6 0]
         $stringBuffer delete 0 [$stringBuffer length]
-        my jset DOWN_RIGHT [::Direction new "DOWN RIGHT" [[[[$stringBuffer append [[my jget DOWN] getOtherName]] append [$commonSeps jget SPACE]] append [[my jget RIGHT] getOtherName]] toString] 7 0]
+        my jset DOWN_RIGHT [::Direction new "DOWN RIGHT" [jstr [[[$stringBuffer append [[my jget DOWN] getOtherName]] append [$commonSeps jget SPACE]] append [[my jget RIGHT] getOtherName]]] 7 0]
     }
 }
+jregisterclass {org.allbinary.direction.DirectionFactory} ::DirectionFactory
 
 namespace eval ::DirectionFactory {
     variable instanceValue {}

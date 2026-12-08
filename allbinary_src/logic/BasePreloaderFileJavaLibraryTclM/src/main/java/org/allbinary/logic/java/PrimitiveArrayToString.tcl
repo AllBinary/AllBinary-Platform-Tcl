@@ -22,24 +22,28 @@ oo::class create ::PrimitiveArrayToString {
 }
 
 oo::define ::PrimitiveArrayToString {
+    method initDefaults_PrimitiveArrayToString {} {
+    }
     method initFields_PrimitiveArrayToString {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PrimitiveArrayToString
         next
         my initFields_PrimitiveArrayToString
     }
     
 }
+jregisterclass {org.allbinary.logic.java.PrimitiveArrayToString} ::PrimitiveArrayToString
 
 namespace eval ::PrimitiveArrayToString {
-    proc toString {floats} {
+    proc toString1 {floats} {
         set stringBuffer [::StringMaker new]
         for {set index 0} {[expr {$index < [$floats length]}]} {jpostincr index 1} {
             $stringBuffer appendfloat [$floats get $index]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 

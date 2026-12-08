@@ -23,14 +23,16 @@ oo::class create ::SequenceAI {
 }
 
 oo::define ::SequenceAI {
+    method initDefaults_SequenceAI {} {
+        my jset index 0
+    }
     method initFields_SequenceAI {} {
-        my jset index 0
-        my jset index 0
+        
         return
     }
     
-
     constructor {artificialIntelligenceInterfaceArray ownerLayerInterface gameInput} {
+        my initDefaults_SequenceAI
         next $artificialIntelligenceInterfaceArray $ownerLayerInterface $gameInput
         my initFields_SequenceAI
     }
@@ -73,12 +75,13 @@ oo::define ::SequenceAI {
 
     method toString {} {
         set stringBuffer [::StringMaker new]
-        $stringBuffer append [next]
+        $stringBuffer append [my [jsupermethod [self class] toString]]
         $stringBuffer append " Selected AI: "
         $stringBuffer append [[::StringUtil::getInstance] toString1 [my getSelectedArtificialIntelligenceInterface]]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.sequence.SequenceAI} ::SequenceAI
 
 namespace eval ::SequenceAI {
     variable SEQUENCE_AIValue {}

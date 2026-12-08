@@ -22,19 +22,22 @@ oo::class create ::GroupFactory {
 }
 
 oo::define ::GroupFactory {
-    method initFields_GroupFactory {} {
+    method initDefaults_GroupFactory {} {
         my jset logUtil {}
         my jset NULL_GROUP_ARRAY {}
         my jset list {}
         my jset index 0
+    }
+    method initFields_GroupFactory {} {
         my jset logUtil [::LogUtil::getInstance]
-        my jset NULL_GROUP_ARRAY [jarray 0 {}]
+        my jset NULL_GROUP_ARRAY [jarray 0 {} {ClassOrInterfaceType}]
         my jset list [::BasicArrayListD new]
         my jset index 0
         return
     }
 
     constructor {} {
+        my initDefaults_GroupFactory
         next
         my initFields_GroupFactory
     }
@@ -69,13 +72,14 @@ oo::define ::GroupFactory {
                 set name [$nameArray get $size]
             } else {
                 $stringMaker delete 0 [$stringMaker length]
-                set name [[[$stringMaker append $TEAM] appendint $size] toString]
+                set name [jstr [[$stringMaker append $TEAM] appendint $size]]
             }
-            [my jget list] add [::Group new $name [jshort ([jint [expr {$size + 3}]])]]
+            [my jget list] add [::Group new $name [jshort [jint [expr {$size + 3}]]]]
             jpostincr size 1
         }
     }
 }
+jregisterclass {org.allbinary.game.identification.GroupFactory} ::GroupFactory
 
 namespace eval ::GroupFactory {
     variable instanceValue {}

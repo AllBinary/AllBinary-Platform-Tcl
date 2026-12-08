@@ -70,10 +70,10 @@ oo::define ::OperatingSystemFactory {
                     }
                     my jset genericOperatingSystem [[::SolarisOperatingSystemFactory::getInstance] getOperatingSystemInstance]
                 } else {
-                    ::error [jexception Exception [[[[::StringMaker new] append "OS Not Supported: "] append $osName] toString]]
+                    ::error [jexception Exception [jstr [[[::StringMaker new] append "OS Not Supported: "] append $osName]]]
                 }
-                set log [::LogFactory::getInstanceF [[[[::StringMaker new] append "OperatingSystem Info: "] append [[::StringUtil::getInstance] toString1 [my jget genericOperatingSystem]]] toString] [self] [[my jget commonStrings] jget GET_INSTANCE]]
-                puts [jstr [$log toString]]
+                set log [::LogFactory::getInstanceF [jstr [[[::StringMaker new] append "OperatingSystem Info: "] append [[::StringUtil::getInstance] toString1 [my jget genericOperatingSystem]]]] [self] [[my jget commonStrings] jget GET_INSTANCE]]
+                puts [jstr [jstr $log]]
                 [my jget logUtil] putL $log
             }
             return [my jget genericOperatingSystem]

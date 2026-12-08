@@ -53,7 +53,7 @@ oo::define ::ImageCache {
                 return $index
             }
         }
-        [my jget logUtil] putF [[[[::StringMaker new] append "unable to find key: "] append [[::StringUtil::getInstance] toString1 $key]] toString] [self] [[my jget commonStrings] jget RUN]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "unable to find key: "] append [[::StringUtil::getInstance] toString1 $key]]] [self] [[my jget commonStrings] jget RUN]
         ::error [jexception RuntimeException {}]
     }
     
@@ -93,14 +93,14 @@ oo::define ::ImageCache {
             set resourceUtil [::ResourceUtil::getInstance]
             set resourceInputStream [$resourceUtil getResourceAsStream $key]
             if {[expr {$resourceInputStream eq {}}]} {
-                ::error [jexception RuntimeException [[[[::StringMaker new] append "Image resource is not available for key: "] append [[::StringUtil::getInstance] toString1 $key]] toString]]
+                ::error [jexception RuntimeException [jstr [[[::StringMaker new] append "Image resource is not available for key: "] append [[::StringUtil::getInstance] toString1 $key]]]]
             }
             try {
                 set image [my createImageFromInputStream $key $resourceInputStream]
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put "Exception: Trying Again After GC" [self] [[my jget commonStrings] jget GET] $e
-                [my jget logUtil] putF [[[[::StringMaker new] append "InputStream: "] append [[::StringUtil::getInstance] toString1 $resourceInputStream]] toString] [self] [[my jget commonStrings] jget GET]
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append "InputStream: "] append [[::StringUtil::getInstance] toString1 $resourceInputStream]]] [self] [[my jget commonStrings] jget GET]
                 [my jget tsUtil] gc
                 [my jget tsUtil] gc
                 [my jget logUtil] putF [::Memory::getInfo] [self] [[my jget commonStrings] jget GET]

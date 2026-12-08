@@ -64,7 +64,7 @@ oo::define ::GameCanvasInputProcessor {
                 [my jget downGameKeyEventHandler] fireEvent $gameKeyEvent
                 [[my jget downGameKeyEventHandler] getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
             } else {
-                [my jget logUtil] putF [[[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode] toString] [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT]
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode]] [self] [[my jget gameInputStrings] jget ADD_KEY_EVENT]
             }
             set keyCodeAsInteger [[my jget smallIntegerSingletonFactory] getAtNoThrow $keyCode]
             [my jget downKeyEventHandler] fireEventI $keyCodeAsInteger
@@ -94,7 +94,7 @@ oo::define ::GameCanvasInputProcessor {
                 [my jget upGameKeyEventHandler] fireEvent $gameKeyEvent
                 [[my jget upGameKeyEventHandler] getInstanceForDevice $deviceId] fireEvent $gameKeyEvent
             } else {
-                [my jget logUtil] putF [[[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode] toString] [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT]
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget NO_KEY]] appendint $keyCode]] [self] [[my jget gameInputStrings] jget REMOVE_KEY_EVENT]
             }
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

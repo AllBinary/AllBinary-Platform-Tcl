@@ -23,22 +23,24 @@ oo::class create ::GameInputMappingInstructionsCanvas {
 }
 
 oo::define ::GameInputMappingInstructionsCanvas {
-    method initFields_GameInputMappingInstructionsCanvas {} {
+    method initDefaults_GameInputMappingInstructionsCanvas {} {
         my jset drawStringUtil {}
         my jset TITLE {}
         my jset instructions {}
         my jset colorFillPaintable {}
         my jset anchor 0
+    }
+    method initFields_GameInputMappingInstructionsCanvas {} {
         my jset drawStringUtil [::DrawStringUtil::getInstance]
         my jset TITLE "Input Instructions"
-        my jset instructions [jarrayfrom [list "Add Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the '1' key to select the Fire action)" "2. Make the newly desired input for the selected action." "(Example: Press 'f' to add it to the selected action)" "Note: If the input is already mapped to another action then it will not be added. You" "will need to deleted from the other action before adding it to another." "Warning: Not all keys map for a given platform and show as Unknown." [[::StringUtil::getInstance] jget EMPTY_STRING] "Remove Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the key '1' to select the Fire action)" "2. Select a mapped input for the selected action." "(Example: Press the key '1' to select the '1' key input for the selected Fire action)" "3. Press the Delete Key."]]
+        my jset instructions [jarrayfrom [list "Add Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the '1' key to select the Fire action)" "2. Make the newly desired input for the selected action." "(Example: Press 'f' to add it to the selected action)" "Note: If the input is already mapped to another action then it will not be added. You" "will need to deleted from the other action before adding it to another." "Warning: Not all keys map for a given platform and show as Unknown." [[::StringUtil::getInstance] jget EMPTY_STRING] "Remove Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the key '1' to select the Fire action)" "2. Select a mapped input for the selected action." "(Example: Press the key '1' to select the '1' key input for the selected Fire action)" "3. Press the Delete Key."] {ClassOrInterfaceType}]
         
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
     
-
     constructor {commandListener allBinaryGameLayerManager} {
+        my initDefaults_GameInputMappingInstructionsCanvas
         next $commandListener [::GameInputMappingInstructionsCanvas::staticGet_NAME] [$allBinaryGameLayerManager getBackgroundBasicColor] [$allBinaryGameLayerManager getForegroundBasicColor]
         my initFields_GameInputMappingInstructionsCanvas
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -52,18 +54,23 @@ oo::define ::GameInputMappingInstructionsCanvas {
         my setCommandListener $cmdListener
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget myFontProcessor] process $graphics
         [my jget colorFillPaintable] paint $graphics
         set halfWidth [[my jget displayInfo] getLastHalfWidth]
-        set beginWidth ([expr {[[$graphics getFont] stringWidth [my jget TITLE]] >> 1}])
+        set beginWidth [expr {[[$graphics getFont] stringWidth [my jget TITLE]] >> 1}]
         $graphics setColor [my jget foregroundColor]
         $graphics drawString [my jget TITLE] [jint [expr {$halfWidth - $beginWidth}]] [my jget fontHeight] [my jget anchor]
         [my jget drawStringUtil] drawCenterStrings $graphics [my jget instructions] [[my jget displayInfo] getLastWidth] [my jget fontHeight] $halfWidth [expr {3 * [my jget fontHeight]}]
-        next $graphics
+        my [jsupermethod [self class] paint] $graphics
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameInputMappingInstructionsCanvas} ::GameInputMappingInstructionsCanvas
 
 namespace eval ::GameInputMappingInstructionsCanvas {
     variable DISPLAYValue {}

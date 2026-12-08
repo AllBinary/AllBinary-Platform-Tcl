@@ -47,19 +47,19 @@ oo::define ::UpGameKeyEventHandlerBase {
 
     method removeAllListeners {} {
         [my jget list] clear
-        next
+        my [jsupermethod [self class] removeAllListeners]
     }
     
 
     method removeListenerSingleThreaded {eventListenerInterface} {
         [my jget list] remove $eventListenerInterface
-        next $eventListenerInterface
+        my [jsupermethod [self class] removeListenerSingleThreaded] $eventListenerInterface
     }
     
 
     method removeListener {eventListenerInterface} {
         [my jget list] remove $eventListenerInterface
-        next $eventListenerInterface
+        my [jsupermethod [self class] removeListener] $eventListenerInterface
     }
     
 
@@ -73,7 +73,7 @@ oo::define ::UpGameKeyEventHandlerBase {
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
-        next $eventObject
+        my [jsupermethod [self class] fireEvent] $eventObject
     }
     
 
@@ -86,20 +86,20 @@ oo::define ::UpGameKeyEventHandlerBase {
     method toString {} {
         set stringBuffer [::StringMaker new]
         set size [[my jget list] size]
-        $stringBuffer append [next]
+        $stringBuffer append [my [jsupermethod [self class] toString]]
         $stringBuffer append [::UpGameKeyEventHandlerBase::staticGet_TOTAL_LISTENERS]
         $stringBuffer appendint $size
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             try {
                 set eventListenerInterface [[my jget list] get $index]
                 $stringBuffer append [::UpGameKeyEventHandlerBase::staticGet_LISTENER_LABEL]
-                $stringBuffer append [$eventListenerInterface toString]
+                $stringBuffer append [jstr $eventListenerInterface]
             } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget TOSTRING] $e
             }
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 jregisterclass {org.allbinary.game.input.event.UpGameKeyEventHandlerBase} ::UpGameKeyEventHandlerBase

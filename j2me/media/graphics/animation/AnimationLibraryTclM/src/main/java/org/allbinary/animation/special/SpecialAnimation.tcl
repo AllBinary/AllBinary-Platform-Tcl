@@ -23,20 +23,22 @@ oo::class create ::SpecialAnimation {
 }
 
 oo::define ::SpecialAnimation {
+    method initDefaults_SpecialAnimation {} {
+    }
     method initFields_SpecialAnimation {} {
         return
     }
     
     
-
     constructor {animationBehavior} {
+        my initDefaults_SpecialAnimation
         next $animationBehavior
         my initFields_SpecialAnimation
     }
     
 
     method nextFrame {} {
-        set indexedAnimationBehavior ([my jget animationBehaviorP])
+        set indexedAnimationBehavior [my jget animationBehaviorP]
         $indexedAnimationBehavior jpostinc loopIndex 1
     }
     
@@ -61,6 +63,7 @@ oo::define ::SpecialAnimation {
     method process {} {
     }
 }
+jregisterclass {org.allbinary.animation.special.SpecialAnimation} ::SpecialAnimation {::SpecialAnimationInterface}
 
 namespace eval ::SpecialAnimation {
     variable NULL_SPECIAL_ANIMATIONValue {}

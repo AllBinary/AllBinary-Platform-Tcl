@@ -22,11 +22,13 @@ oo::class create ::CollidableBaseBehavior {
 }
 
 oo::define ::CollidableBaseBehavior {
-    method initFields_CollidableBaseBehavior {} {
+    method initDefaults_CollidableBaseBehavior {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset layerCollisionUtil {}
         my jset collidable false
+    }
+    method initFields_CollidableBaseBehavior {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset layerCollisionUtil [::LayerCollisionUtil::getInstance]
@@ -34,8 +36,8 @@ oo::define ::CollidableBaseBehavior {
         return
     }
     
-
     constructor {collidable} {
+        my initDefaults_CollidableBaseBehavior
         next
         my initFields_CollidableBaseBehavior
         my jset collidable $collidable
@@ -62,7 +64,7 @@ oo::define ::CollidableBaseBehavior {
     
 
     method collide {ownerLayer allbinaryCollidableLayer} {
-        error [jexception Exception [[[[[::StringMaker new] append [[my jget commonStrings] jget NOT_IMPLEMENTED]] append [[::CommonLabels::getInstance] jget COLON_SEP]] append [jclassname [self]]] toString]]
+        ::error [jexception Exception [jstr [[[[::StringMaker new] append [[my jget commonStrings] jget NOT_IMPLEMENTED]] append [[::CommonLabels::getInstance] jget COLON_SEP]] append [jclassname [self]]]]]
     }
     
 
@@ -77,7 +79,7 @@ oo::define ::CollidableBaseBehavior {
     
 
     method collideInterface {ownerLayer collidableInterfaceCompositeInterface} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -89,6 +91,7 @@ oo::define ::CollidableBaseBehavior {
         return [[::CollisionTypeFactory::getInstance] jget NONE]
     }
 }
+jregisterclass {org.allbinary.game.collision.CollidableBaseBehavior} ::CollidableBaseBehavior {::CollidableInterface}
 
 namespace eval ::CollidableBaseBehavior {
 }

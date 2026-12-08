@@ -62,7 +62,7 @@ oo::define ::InputPersistance {
             while {[$recordEnum hasNextElement]} {
                 set id [$recordEnum nextRecordId]
                 $stringBuffer delete 0 [$stringBuffer length]
-                [my jget logUtil] putF [[[$stringBuffer append [[my jget persistanceStrings] jget LOADING_ID]] appendint $id] toString] [self] [[my jget persistanceStrings] jget LOAD_ALL]
+                [my jget logUtil] putF [jstr [[$stringBuffer append [[my jget persistanceStrings] jget LOADING_ID]] appendint $id]] [self] [[my jget persistanceStrings] jget LOAD_ALL]
                 set recordAsBytes [[my jget tsUtil] getRecord $recordStore $id]
                 if {[expr {$recordAsBytes ne {}}]} {
                     set byteArrayInputStream [::ByteArrayInputStream new $recordAsBytes]
@@ -85,7 +85,7 @@ oo::define ::InputPersistance {
                                 $stringBuffer appendlong $inputId
                                 $stringBuffer append [[my jget persistanceStrings] jget GAME_ACTION_INPUT]
                                 $stringBuffer appendlong $gameActionInputId
-                                ::PreLogUtil::put [$stringBuffer toString] [self] [[my jget persistanceStrings] jget LOAD_ALL]
+                                ::PreLogUtil::put [jstr $stringBuffer] [self] [[my jget persistanceStrings] jget LOAD_ALL]
                             }
                             if {[expr {$gameActionInput eq {}}]} {
                                 $stringBuffer delete 0 [$stringBuffer length]
@@ -93,7 +93,7 @@ oo::define ::InputPersistance {
                                 $stringBuffer appendlong $gameActionInputId
                                 $stringBuffer append [[my jget persistanceStrings] jget ID]
                                 $stringBuffer appendlong $inputId
-                                ::PreLogUtil::put [$stringBuffer toString] [self] [[my jget persistanceStrings] jget LOAD_ALL]
+                                ::PreLogUtil::put [jstr $stringBuffer] [self] [[my jget persistanceStrings] jget LOAD_ALL]
                             }
                         } else {
                         }
@@ -120,7 +120,7 @@ oo::define ::InputPersistance {
         set recordStore [::NullRecordStore::staticGet_NULL_RECORD_STORE]
         try {
             set stringBuffer [::StringMaker new]
-            ::PreLogUtil::put [[[$stringBuffer append [[my jget persistanceStrings] jget SAVING]] append [[::StringUtil::getInstance] toString1 $hashtable]] toString] [self] [[my jget commonStrings] jget SAVE]
+            ::PreLogUtil::put [jstr [[$stringBuffer append [[my jget persistanceStrings] jget SAVING]] append [[::StringUtil::getInstance] toString1 $hashtable]]] [self] [[my jget commonStrings] jget SAVE]
             set recordStore [::RecordStore::openRecordStore [my getRecordId $abeClientInformation] true]
             set byteArrayOutputStream [::ByteArrayOutputStream new]
             set outputStream [::DataOutputStream new $byteArrayOutputStream]
@@ -136,11 +136,11 @@ oo::define ::InputPersistance {
                 set gameActionInput [$inputObjectArray get $index]
                 set list [$hashtable get [$inputObjectArray get $index]]
                 for {set index2 0} {[expr {$index2 < [$list size]}]} {jpostincr index2 1} {
-                    set gameActionInputIdAsString [[$smallIntegerSingletonFactory getAt [$gameActionInput getId]] toString]
+                    set gameActionInputIdAsString [jstr [$smallIntegerSingletonFactory getAt [$gameActionInput getId]]]
                     $outputStream writeUTF $gameActionInputIdAsString
                     $outputStream writeUTF [$commonSeps jget EQUALS]
                     set input [[$list jget objectArray] get $index2]
-                    set inputIdAsString [[$smallIntegerSingletonFactory getAt [$input getId]] toString]
+                    set inputIdAsString [jstr [$smallIntegerSingletonFactory getAt [$input getId]]]
                     $outputStream writeUTF $inputIdAsString
                 }
             }

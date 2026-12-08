@@ -55,7 +55,7 @@ oo::define ::InputToGameKeyMapping {
     
 
     method removeAll {} {
-        next
+        my [jsupermethod [self class] removeAll]
         my clear
     }
     
@@ -84,7 +84,7 @@ oo::define ::InputToGameKeyMapping {
     method add {args} {
         if {[llength $args] == 2} {
             lassign $args input mappedToInput
-        next $input $mappedToInput
+        my [jsupermethod [self class] add] $input $mappedToInput
         my set $input $mappedToInput
             return
         }
@@ -94,8 +94,8 @@ oo::define ::InputToGameKeyMapping {
     method remove {args} {
         if {[llength $args] == 2} {
             lassign $args input mappedToInput
-        [my jget logUtil] putF [[[[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [[::StringUtil::getInstance] toString1 $input]] append " == "] append [[::StringUtil::getInstance] toString1 $mappedToInput]] toString] [self] "InputToGameKeyMapping::remove"
-        next $input $mappedToInput
+        [my jget logUtil] putF [jstr [[[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [[::StringUtil::getInstance] toString1 $input]] append " == "] append [[::StringUtil::getInstance] toString1 $mappedToInput]]] [self] "InputToGameKeyMapping::remove"
+        my [jsupermethod [self class] remove] $input $mappedToInput
         my set $input [[my jget gameKeyFactory] jget NONE]
             return
         }
@@ -140,7 +140,7 @@ oo::define ::InputToGameKeyMapping {
                 [my jget platformToGameKeyMapping] set $key $gameKey
             }
         } else {
-            ::PreLogUtil::putOE [[[[[::StringMaker new] append [$gameKey toString]] append [[::CommonSeps::getInstance] jget COLON_SEP]] appendint $key] toString] [self] [[my jget commonStrings] jget INIT] [jexception Exception {}]
+            ::PreLogUtil::putOE [jstr [[[[::StringMaker new] append [jstr $gameKey]] append [[::CommonSeps::getInstance] jget COLON_SEP]] appendint $key]] [self] [[my jget commonStrings] jget INIT] [jexception Exception {}]
         }
     }
     

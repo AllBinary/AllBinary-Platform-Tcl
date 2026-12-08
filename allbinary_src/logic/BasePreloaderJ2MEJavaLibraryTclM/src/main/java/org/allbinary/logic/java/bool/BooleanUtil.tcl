@@ -22,15 +22,17 @@ oo::class create ::BooleanUtil {
 }
 
 oo::define ::BooleanUtil {
-    method initFields_BooleanUtil {} {
+    method initDefaults_BooleanUtil {} {
         my jset tsUtil {}
+    }
+    method initFields_BooleanUtil {} {
         my jset tsUtil [::TsUtil::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_BooleanUtil
         next
         my initFields_BooleanUtil
     }
@@ -48,7 +50,7 @@ oo::define ::BooleanUtil {
         } elseif {[expr {[[my jget tsUtil] compareTo $booleanStringLowerCase [$booleanFactory jget FALSE_STRING]] == 0}]} {
             return false
         } else {
-            error [jexception Exception "Invalid booleanString - Must be true or false"]
+            ::error [jexception Exception "Invalid booleanString - Must be true or false"]
         }
     }
     
@@ -69,9 +71,10 @@ oo::define ::BooleanUtil {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             $stringMaker appendboolean [$booleanArray get $index]
         }
-        return [$stringMaker toString]
+        return [jstr $stringMaker]
     }
 }
+jregisterclass {org.allbinary.logic.java.bool.BooleanUtil} ::BooleanUtil
 
 namespace eval ::BooleanUtil {
     variable instanceValue {}

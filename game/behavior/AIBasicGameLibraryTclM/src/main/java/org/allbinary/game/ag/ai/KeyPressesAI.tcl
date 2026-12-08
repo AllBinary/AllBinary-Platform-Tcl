@@ -23,19 +23,21 @@ oo::class create ::KeyPressesAI {
 }
 
 oo::define ::KeyPressesAI {
-    method initFields_KeyPressesAI {} {
+    method initDefaults_KeyPressesAI {} {
         my jset on false
         my jset keys {}
+    }
+    method initFields_KeyPressesAI {} {
         my jset on true
         
         return
     }
     
-
     constructor {hashtable ownerLayerInterface gameInput} {
+        my initDefaults_KeyPressesAI
         next $ownerLayerInterface $gameInput
         my initFields_KeyPressesAI
-        my jset keys [jarray [$hashtable size] {}]
+        my jset keys [jarray [$hashtable size] {} {ClassOrInterfaceType}]
         set objectArray [[::HashtableUtil::getInstance] getKeysAsArray $hashtable]
         set size [$objectArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
@@ -47,7 +49,7 @@ oo::define ::KeyPressesAI {
     method processAI {allBinaryLayerManager} {
         if {[my jget on]} {
             for {set index 0} {[expr {$index < [[my jget keys] length]}]} {jpostincr index 1} {
-                next [[[my jget keys] get $index] intValue]
+                my [jsupermethod [self class] processKeyAI] [junbox [[my jget keys] get $index] intValue]
             }
         }
     }
@@ -81,6 +83,7 @@ oo::define ::KeyPressesAI {
         return [my jget on]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.KeyPressesAI} ::KeyPressesAI
 
 namespace eval ::KeyPressesAI {
 }

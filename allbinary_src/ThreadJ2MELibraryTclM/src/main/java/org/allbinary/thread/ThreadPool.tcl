@@ -22,7 +22,7 @@ oo::class create ::ThreadPool {
 }
 
 oo::define ::ThreadPool {
-    method initFields_ThreadPool {} {
+    method initDefaults_ThreadPool {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset NULL_RUNNABLE {}
@@ -35,6 +35,8 @@ oo::define ::ThreadPool {
         my jset threadID 0
         my jset numThreads 0
         my jset runningTask false
+    }
+    method initFields_ThreadPool {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset NULL_RUNNABLE [::NullRunnable::getInstance]
@@ -44,14 +46,14 @@ oo::define ::ThreadPool {
         
         my jset isAlive false
         my jset taskQueue [[::BasicArrayListUtil::getInstance] getImmutableInstance]
-        my jset threadID 0
         
-        my jset runningTask false
+        
+        
         return
     }
     
-
     constructor {poolName numThreads priority} {
+        my initDefaults_ThreadPool
         next
         my initFields_ThreadPool
         my jset poolName $poolName
@@ -75,12 +77,14 @@ oo::define ::ThreadPool {
     
 
     method runAPriorityTask {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method runTaskWithPriority {task} {
-        if {1} {
+        set jmonitorN68249 [self]
+        ::JThreads::enter $jmonitorN68249
+        try {
             if {[expr {![my jget isAlive]}]} {
                 my init
             }
@@ -103,12 +107,14 @@ oo::define ::ThreadPool {
                 }
                 my notify
             }
-        }
+        } finally {::JThreads::leave $jmonitorN68249}
     }
     
 
     method runTask {task} {
-        if {1} {
+        set jmonitorN68936 [self]
+        ::JThreads::enter $jmonitorN68936
+        try {
             if {[expr {![my jget isAlive]}]} {
                 my init
             }
@@ -116,12 +122,14 @@ oo::define ::ThreadPool {
                 [my jget taskQueue] add $task
                 my notify
             }
-        }
+        } finally {::JThreads::leave $jmonitorN68936}
     }
     
 
     method getTask {} {
-        if {1} {
+        set jmonitorN69124 [self]
+        ::JThreads::enter $jmonitorN69124
+        try {
             while {[expr {[[my jget taskQueue] size] == 0}]} {
                 if {[expr {![my jget isAlive]}]} {
                     return [my jget NULL_RUNNABLE]
@@ -130,35 +138,41 @@ oo::define ::ThreadPool {
             }
             set runnable [[my jget taskQueue] removeAt 0]
             return $runnable
-        }
+        } finally {::JThreads::leave $jmonitorN69124}
     }
     
 
     method clear {} {
-        if {1} {
+        set jmonitorN69359 [self]
+        ::JThreads::enter $jmonitorN69359
+        try {
             if {[my jget isAlive]} {
                 [my jget taskQueue] clear
             }
-        }
+        } finally {::JThreads::leave $jmonitorN69359}
     }
     
 
     method close {} {
-        if {1} {
+        set jmonitorN69447 [self]
+        ::JThreads::enter $jmonitorN69447
+        try {
             if {[my jget isAlive]} {
                 my jset isAlive false
                 [my jget taskQueue] clear
             }
-        }
+        } finally {::JThreads::leave $jmonitorN69447}
     }
     
 
     method join {} {
-        if {1} {
+        set jmonitorN69559 [self]
+        ::JThreads::enter $jmonitorN69559
+        try {
             my jset isAlive false
             [my jget taskQueue] clear
             my notifyAll
-        }
+        } finally {::JThreads::leave $jmonitorN69559}
     }
     
 
@@ -197,9 +211,10 @@ oo::define ::ThreadPool {
     
 
     method createName {} {
-        return [[[[[::StringMaker new] append [my jget poolName]] append [::ThreadPool::staticGet_ROOT_NAME]] appendint [my jpostinc threadID 1]] toString]
+        return [jstr [[[[::StringMaker new] append [my jget poolName]] append [::ThreadPool::staticGet_ROOT_NAME]] appendint [my jpostinc threadID 1]]]
     }
 }
+jregisterclass {org.allbinary.thread.ThreadPool} ::ThreadPool
 
 namespace eval ::ThreadPool {
     variable ROOT_NAMEValue {}

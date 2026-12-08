@@ -23,7 +23,7 @@ oo::class create ::ClientInformation {
 }
 
 oo::define ::ClientInformation {
-    method initFields_ClientInformation {} {
+    method initDefaults_ClientInformation {} {
         my jset operatingSystemInterface {}
         my jset tsUtil {}
         my jset name {}
@@ -33,6 +33,8 @@ oo::define ::ClientInformation {
         my jset hardSale false
         my jset licenseId {}
         my jset licenseServers {}
+    }
+    method initFields_ClientInformation {} {
         my jset operatingSystemInterface [::NoOperatingSystem::staticGet_NO_OPERATING_SYSTEM]
         my jset tsUtil [::TsUtil::getInstance]
         
@@ -45,14 +47,14 @@ oo::define ::ClientInformation {
         return
     }
     
-
     constructor {name version specialName shortName} {
+        my initDefaults_ClientInformation
         next
         my initFields_ClientInformation
         my jset name $name
         my jset version $version
         my jset specialName $specialName
-        my jset shortName [[[[[::StringMaker new] append $shortName] append [[::CommonSeps::getInstance] jget UNDERSCORE]] append $version] toString]
+        my jset shortName [jstr [[[[::StringMaker new] append $shortName] append [[::CommonSeps::getInstance] jget UNDERSCORE]] append $version]]
         my init
     }
     
@@ -112,9 +114,9 @@ oo::define ::ClientInformation {
         $clientInfoHashtable put [$abeClientInformationData jget OSNAME] [$genericOperatingSystem getName]
         $clientInfoHashtable put [$abeClientInformationData jget OSARCH] [$genericOperatingSystem getArch]
         $clientInfoHashtable put [$abeClientInformationData jget OSVERSION] [$genericOperatingSystem getVersion]
-        $clientInfoHashtable put [$abeClientInformationData jget OS] [$genericOperatingSystem toString]
+        $clientInfoHashtable put [$abeClientInformationData jget OS] [jstr $genericOperatingSystem]
         set hardwareInterface [[::SystemHardwareFactory::getInstance] getInstance $genericOperatingSystem]
-        set hardwareString [$hardwareInterface toString]
+        set hardwareString [jstr $hardwareInterface]
         $clientInfoHashtable put [$abeClientInformationData jget HARDWARE] $hardwareString
         return $clientInfoHashtable
     }
@@ -177,6 +179,7 @@ oo::define ::ClientInformation {
         return [my jget shortName]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.ClientInformation} ::ClientInformation {::AbeClientInformationInterface}
 
 namespace eval ::ClientInformation {
 }

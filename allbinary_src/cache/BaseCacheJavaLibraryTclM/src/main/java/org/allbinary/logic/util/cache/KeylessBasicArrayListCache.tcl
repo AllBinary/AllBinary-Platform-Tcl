@@ -59,7 +59,7 @@ oo::define ::KeylessBasicArrayListCache {
     
 
     method clear {} {
-        next
+        my [jsupermethod [self class] clear]
         set basicArrayList {}
         for {set index [jint [expr {[[my jget list] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set basicArrayList [[[my jget list] jget objectArray] get $index]
@@ -79,7 +79,7 @@ oo::define ::KeylessBasicArrayListCache {
             set basicArrayList [[[my jget list] jget objectArray] get $index]
             $stringBuffer appendint [$basicArrayList size]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
             return
         }
         return [next {*}$args]

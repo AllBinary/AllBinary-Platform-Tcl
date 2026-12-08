@@ -23,21 +23,24 @@ oo::class create ::GameKey {
 }
 
 oo::define ::GameKey {
+    method initDefaults_GameKey {} {
+    }
     method initFields_GameKey {} {
         return
     }
     
-
     constructor {key name} {
+        my initDefaults_GameKey
         next $key $name
         my initFields_GameKey
     }
     
 
     method toString {} {
-        return [[[[::StringMaker new] append "GameKey "] append [next]] toString]
+        return [jstr [[[::StringMaker new] append "GameKey "] append [my [jsupermethod [self class] toString]]]]
     }
 }
+jregisterclass {org.allbinary.game.input.GameKey} ::GameKey
 
 namespace eval ::GameKey {
     variable NULL_GAME_KEYValue {}

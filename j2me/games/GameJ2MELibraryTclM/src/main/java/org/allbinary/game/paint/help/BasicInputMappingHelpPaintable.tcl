@@ -23,29 +23,32 @@ oo::class create ::BasicInputMappingHelpPaintable {
 }
 
 oo::define ::BasicInputMappingHelpPaintable {
-    method initFields_BasicInputMappingHelpPaintable {} {
+    method initDefaults_BasicInputMappingHelpPaintable {} {
         my jset gameInputMappingArray {}
         my jset NONE {}
+    }
+    method initFields_BasicInputMappingHelpPaintable {} {
         
         my jset NONE [[::GameKeyFactory::getInstance] jget NONE]
         return
     }
     
-
     constructor {gameInputMappingArray basicColor} {
+        my initDefaults_BasicInputMappingHelpPaintable
         next "Help Screen" [[::BasicColorFactory::getInstance] jget BLACK] $basicColor
         my initFields_BasicInputMappingHelpPaintable
         my jset gameInputMappingArray $gameInputMappingArray
         my update [my jget NONE] [my jget NONE]
     }
     
-
-    method update {selectedGameKey selectedInput} {
+    method update {args} {
+        if {[llength $args] == 2} {
+            lassign $args selectedGameKey selectedInput
         set gameKeyMapping [[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance]
         set EQUAL " = "
         set stringMaker [::StringMaker new]
         set size [[my jget gameInputMappingArray] length]
-        set keyInfo [jarray $size {}]
+        set keyInfo [jarray $size {} {ClassOrInterfaceType}]
         set gameInputMapping {}
         set gameKey {}
         set list {}
@@ -54,9 +57,12 @@ oo::define ::BasicInputMappingHelpPaintable {
             set gameKey [$gameInputMapping getGameKey]
             set list [[$gameKeyMapping getInputMapping] getMappedInput $gameKey]
             $stringMaker delete 0 [$stringMaker length]
-            $keyInfo set $index [[[[$stringMaker append [$gameInputMapping getName]] append $EQUAL] append [my get $list]] toString]
+            $keyInfo set $index [jstr [[[$stringMaker append [$gameInputMapping getName]] append $EQUAL] append [my get $list]]]
         }
-        next $keyInfo
+        my [jsupermethod [self class] setInputInfoP] $keyInfo
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -82,9 +88,10 @@ oo::define ::BasicInputMappingHelpPaintable {
                 }
             }
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.paint.help.BasicInputMappingHelpPaintable} ::BasicInputMappingHelpPaintable
 
 namespace eval ::BasicInputMappingHelpPaintable {
 }

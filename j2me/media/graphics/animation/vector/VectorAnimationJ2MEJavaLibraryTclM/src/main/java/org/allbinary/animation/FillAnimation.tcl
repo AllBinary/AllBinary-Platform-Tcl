@@ -11,18 +11,20 @@ oo::class create ::FillAnimation {
 }
 
 oo::define ::FillAnimation {
-    method initFields_FillAnimation {} {
+    method initDefaults_FillAnimation {} {
         my jset pixelBuffer {}
         my jset width 0
         my jset height 0
+    }
+    method initFields_FillAnimation {} {
         
         
         
         return
     }
     
-
     constructor {pixelBuffer width height animationBehavior} {
+        my initDefaults_FillAnimation
         next $animationBehavior
         my initFields_FillAnimation
         my jset width 100
@@ -30,25 +32,29 @@ oo::define ::FillAnimation {
         my jset pixelBuffer $pixelBuffer
     }
     
-
-    method setBasicColorP {basicColor} {
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
         set changed false
-        if {[expr {[expr {[my getBasicColorP] eq {}}] || [expr {[[my getBasicColorP] intValue] != [$basicColor intValue]}]}]} {
+        if {[expr {[expr {[my getBasicColorP] eq {}}] || [expr {[junbox [my getBasicColorP] intValue] != [junbox $basicColor intValue]}]}]} {
             set changed true
         }
-        next $basicColor
+        my [jsupermethod [self class] setBasicColorP] $basicColor
         if {$changed} {
             my updateModifiers
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method changeBasicColor {basicColor} {
         set changed false
-        if {[expr {[expr {[my getChangeBasicColor] eq {}}] || [expr {[[my getChangeBasicColor] intValue] != [$basicColor intValue]}]}]} {
+        if {[expr {[expr {[my getChangeBasicColor] eq {}}] || [expr {[junbox [my getChangeBasicColor] intValue] != [junbox $basicColor intValue]}]}]} {
             set changed true
         }
-        next $basicColor
+        my [jsupermethod [self class] changeBasicColor] $basicColor
         if {$changed} {
             my updateModifiers
         }
@@ -60,7 +66,7 @@ oo::define ::FillAnimation {
         if {[expr {[my jget alphaP] != $alpha}]} {
             set changed true
         }
-        next $alpha
+        my [jsupermethod [self class] setAlpha] $alpha
         if {$changed} {
             my updateModifiers
         }
@@ -83,6 +89,7 @@ oo::define ::FillAnimation {
         $g drawRGB [my jget pixelBuffer] 0 [my jget width] 0 0 [my jget width] [my jget height] true
     }
 }
+jregisterclass {org.allbinary.animation.FillAnimation} ::FillAnimation
 
 namespace eval ::FillAnimation {
 }

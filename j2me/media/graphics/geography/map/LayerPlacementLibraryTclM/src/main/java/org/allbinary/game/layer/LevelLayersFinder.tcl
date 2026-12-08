@@ -22,13 +22,16 @@ oo::class create ::LevelLayersFinder {
 }
 
 oo::define ::LevelLayersFinder {
-    method initFields_LevelLayersFinder {} {
+    method initDefaults_LevelLayersFinder {} {
         my jset enumerationUtil {}
+    }
+    method initFields_LevelLayersFinder {} {
         my jset enumerationUtil [::EnumerationUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_LevelLayersFinder
         next
         my initFields_LevelLayersFinder
     }
@@ -45,7 +48,7 @@ oo::define ::LevelLayersFinder {
         while {[[my jget enumerationUtil] hasMoreElements $enumeration]} {
             set layerHashtableCanBeNull [$hashtable get [[my jget enumerationUtil] nextElement $enumeration]]
             set integerCanBeNull [$layerHashtableCanBeNull get [::Layer::staticGet_ID]]
-            set cachedIntegerCanBeNull [$smallIntegerSingletonFactory getAt [$integerCanBeNull intValue]]
+            set cachedIntegerCanBeNull [$smallIntegerSingletonFactory getAt [junbox $integerCanBeNull intValue]]
             if {[expr {![$list contains $cachedIntegerCanBeNull]}]} {
                 $list add $cachedIntegerCanBeNull
             }
@@ -53,6 +56,7 @@ oo::define ::LevelLayersFinder {
         return $list
     }
 }
+jregisterclass {org.allbinary.game.layer.LevelLayersFinder} ::LevelLayersFinder
 
 namespace eval ::LevelLayersFinder {
     variable instanceValue {}

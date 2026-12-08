@@ -23,16 +23,18 @@ oo::class create ::MultiKeyPressesAI {
 }
 
 oo::define ::MultiKeyPressesAI {
-    method initFields_MultiKeyPressesAI {} {
+    method initDefaults_MultiKeyPressesAI {} {
         my jset toggleTimeHelper {}
         my jset gameTickTimeDelayHelper {}
+    }
+    method initFields_MultiKeyPressesAI {} {
         my jset toggleTimeHelper [::TimeDelayHelper new 600]
         my jset gameTickTimeDelayHelper [::GameTickTimeDelayHelperFactory::getInstance]
         return
     }
     
-
     constructor {hashtable ownerLayerInterface gameInput} {
+        my initDefaults_MultiKeyPressesAI
         next $hashtable $ownerLayerInterface $gameInput
         my initFields_MultiKeyPressesAI
         my update
@@ -42,32 +44,35 @@ oo::define ::MultiKeyPressesAI {
     method processAI {allBinaryLayerManager} {
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         set gameInput [my getGameInput]
         set keys [my jget keys]
         set size [$keys length]
         if {[my isOn]} {
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-                set key [[$keys get $index] intValue]
+                set key [junbox [$keys get $index] intValue]
                 if {[expr {$key != [expr {-1}]}]} {
                     $gameInput add [[my jget gameKeyEventFactory] getInstanceForKey [self] $key]
                 }
             }
         } else {
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-                set key [[$keys get $index] intValue]
+                set key [junbox [$keys get $index] intValue]
                 if {[expr {$key != [expr {-1}]}]} {
                     $gameInput addForRemoval [[my jget gameKeyEventFactory] getInstanceForKey [self] $key]
                 }
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method toggle {} {
         if {[[my jget toggleTimeHelper] isTime [[my jget gameTickTimeDelayHelper] jget startTime]]} {
-            next
+            my [jsupermethod [self class] toggle]
             my update
         }
     }
@@ -75,7 +80,7 @@ oo::define ::MultiKeyPressesAI {
 
     method disable {} {
         if {[[my jget toggleTimeHelper] isTime [[my jget gameTickTimeDelayHelper] jget startTime]]} {
-            next
+            my [jsupermethod [self class] disable]
             my update
         }
     }
@@ -83,11 +88,12 @@ oo::define ::MultiKeyPressesAI {
 
     method enable {} {
         if {[[my jget toggleTimeHelper] isTime [[my jget gameTickTimeDelayHelper] jget startTime]]} {
-            next
+            my [jsupermethod [self class] enable]
             my update
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.MultiKeyPressesAI} ::MultiKeyPressesAI
 
 namespace eval ::MultiKeyPressesAI {
 }

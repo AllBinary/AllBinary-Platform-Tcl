@@ -22,11 +22,14 @@ oo::class create ::TimeUtil {
 }
 
 oo::define ::TimeUtil {
+    method initDefaults_TimeUtil {} {
+    }
     method initFields_TimeUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TimeUtil
         next
         my initFields_TimeUtil
     }
@@ -34,32 +37,32 @@ oo::define ::TimeUtil {
     
 
     method setCalendar {calendar yearString monthString dayString hourString} {
-        set year [$yearString intValue]
-        set month [$monthString intValue]
-        set day [$dayString intValue]
-        set hour [$hourString intValue]
+        set year [junbox $yearString intValue]
+        set month [junbox $monthString intValue]
+        set day [junbox $dayString intValue]
+        set hour [junbox $hourString intValue]
         $calendar set $year $month $day $hour 0
     }
     
 
     method setCalendarWithTime {calendar yearString monthString dayString hourString minuteString secondString} {
-        set year [$yearString intValue]
-        set month [$monthString intValue]
-        set day [$dayString intValue]
-        set hour [$hourString intValue]
-        set minute [$minuteString intValue]
-        set second [$secondString intValue]
+        set year [junbox $yearString intValue]
+        set month [junbox $monthString intValue]
+        set day [junbox $dayString intValue]
+        set hour [junbox $hourString intValue]
+        set minute [junbox $minuteString intValue]
+        set second [junbox $secondString intValue]
         $calendar set $year $month $day $hour $minute $second
     }
     
 
     method setExpirationCalendar {calendar yearsString monthsString daysString hoursString minutesString secondsString} {
-        set year [expr {[$calendar get [::Calendar::staticGet_YEAR]] + [$yearsString intValue]}]
-        set month [expr {[$calendar get [::Calendar::staticGet_MONTH]] + [$monthsString intValue]}]
-        set day [expr {[$calendar get [::Calendar::staticGet_DAY_OF_MONTH]] + [$daysString intValue]}]
-        set hour [expr {[$calendar get [::Calendar::staticGet_HOUR]] + [$hoursString intValue]}]
-        set minute [expr {[$calendar get [::Calendar::staticGet_MINUTE]] + [$minutesString intValue]}]
-        set second [expr {[$calendar get [::Calendar::staticGet_SECOND]] + [$secondsString intValue]}]
+        set year [expr {[$calendar get [::Calendar::staticGet_YEAR]] + [junbox $yearsString intValue]}]
+        set month [expr {[$calendar get [::Calendar::staticGet_MONTH]] + [junbox $monthsString intValue]}]
+        set day [expr {[$calendar get [::Calendar::staticGet_DAY_OF_MONTH]] + [junbox $daysString intValue]}]
+        set hour [expr {[$calendar get [::Calendar::staticGet_HOUR]] + [junbox $hoursString intValue]}]
+        set minute [expr {[$calendar get [::Calendar::staticGet_MINUTE]] + [junbox $minutesString intValue]}]
+        set second [expr {[$calendar get [::Calendar::staticGet_SECOND]] + [junbox $secondsString intValue]}]
         $calendar set $year $month $day $hour $minute $second
     }
     
@@ -71,6 +74,7 @@ oo::define ::TimeUtil {
         return [jlong [expr {$timeDelta - $time}]]
     }
 }
+jregisterclass {org.allbinary.time.TimeUtil} ::TimeUtil
 
 namespace eval ::TimeUtil {
     variable instanceValue {}

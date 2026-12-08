@@ -53,7 +53,7 @@ oo::define ::GameFeatureItemStateListener {
     method itemStateChanged {item} {
         try {
             set itemLabel [$item getLabel]
-            [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget ITEM_LABEL]] append $itemLabel] toString] [self] "itemStateChanged"
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget ITEM_LABEL]] append $itemLabel]] [self] "itemStateChanged"
             if {[jinstanceof $item ::GameConfigurationGauge]} {
                 [::GameConfigurationUtil::getInstance] change [my jget gameOptionsForm] $item
             } elseif {[jinstanceof $item ::ChoiceGroup]} {
@@ -71,7 +71,7 @@ oo::define ::GameFeatureItemStateListener {
         }
     }
 }
-jregisterclass {org.allbinary.game.configuration.feature.GameFeatureItemStateListener} ::GameFeatureItemStateListener
+jregisterclass {org.allbinary.game.configuration.feature.GameFeatureItemStateListener} ::GameFeatureItemStateListener {::ItemStateListener}
 
 namespace eval ::GameFeatureItemStateListener {
     variable toggleListValue {}

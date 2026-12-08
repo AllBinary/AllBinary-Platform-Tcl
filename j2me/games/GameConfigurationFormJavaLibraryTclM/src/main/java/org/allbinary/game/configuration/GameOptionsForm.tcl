@@ -23,14 +23,16 @@ oo::class create ::GameOptionsForm {
 }
 
 oo::define ::GameOptionsForm {
-    method initFields_GameOptionsForm {} {
+    method initDefaults_GameOptionsForm {} {
         my jset meUtil {}
+    }
+    method initFields_GameOptionsForm {} {
         my jset meUtil [::MIDPUtil::getInstance]
         return
     }
     
-
     constructor {commandListener title backgrounBasicColor foregroundBasicColor} {
+        my initDefaults_GameOptionsForm
         next $commandListener $title $backgrounBasicColor $foregroundBasicColor
         my initFields_GameOptionsForm
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -45,7 +47,7 @@ oo::define ::GameOptionsForm {
     
 
     method closeClientInformation {abeClientInformation} {
-        next
+        my [jsupermethod [self class] close]
         my save $abeClientInformation
     }
     
@@ -91,7 +93,7 @@ oo::define ::GameOptionsForm {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set gameConfiguration [[$list jget objectArray] get $index]
             $stringMaker delete 0 [$stringMaker length]
-            [my jget logUtil] putF [[[$stringMaker append $NAME] append [$gameConfiguration toString]] toString] [self] $METHOD_NAME
+            [my jget logUtil] putF [jstr [[$stringMaker append $NAME] append [jstr $gameConfiguration]]] [self] $METHOD_NAME
             set gauge [::GameConfigurationGauge new $gameConfiguration]
             $gauge setDefaultCommand $GAUGE_CHANGE
             $gauge setItemCommandListener [::GameFeatureItemCommandListener new [self]]
@@ -108,8 +110,9 @@ oo::define ::GameOptionsForm {
         my setCommandListener $cmdListener
     }
     
-
-    method save {abeClientInformation} {
+    method save {args} {
+        if {[llength $args] == 1} {
+            lassign $args abeClientInformation
         set size [my size]
         set item {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
@@ -123,7 +126,7 @@ oo::define ::GameOptionsForm {
         [::GameConfigurationUtil::getInstance] updateCompetitionValue
         set hashtable [[::StdUtil::getInstance] createHashtable]
         set SCALE [[::GameConfigurationCentral::getInstance] jget SCALE]
-        $hashtable put [$SCALE getName] [jstr [[$SCALE getValue] intValue]]
+        $hashtable put [$SCALE getName] [jstr [junbox [$SCALE getValue] intValue]]
         set keyValuePersistance [::GameConfigurationPersistanceSingleton::getInstance]
         $keyValuePersistance clear
         $keyValuePersistance loadAll $abeClientInformation
@@ -133,10 +136,14 @@ oo::define ::GameOptionsForm {
         set integer {}
         for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
             set integer [[$list jget objectArray] get $index]
-            $keyValuePersistance delete $abeClientInformation [$integer intValue]
+            $keyValuePersistance delete $abeClientInformation [junbox $integer intValue]
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.configuration.GameOptionsForm} ::GameOptionsForm
 
 namespace eval ::GameOptionsForm {
 }

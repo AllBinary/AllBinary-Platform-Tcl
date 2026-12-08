@@ -23,7 +23,7 @@ oo::class create ::HelpPaintable {
 }
 
 oo::define ::HelpPaintable {
-    method initFields_HelpPaintable {} {
+    method initDefaults_HelpPaintable {} {
         my jset displayInfo {}
         my jset updateMyFontProcessor {}
         my jset myFontProcessor {}
@@ -34,6 +34,8 @@ oo::define ::HelpPaintable {
         my jset titleBeginWidth 0
         my jset beginWidthArray {}
         my jset charHeight 0
+    }
+    method initFields_HelpPaintable {} {
         my jset displayInfo [::DisplayInfoSingleton::getInstance]
         my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset myFontProcessor [my jget updateMyFontProcessor]
@@ -41,14 +43,14 @@ oo::define ::HelpPaintable {
         
         my jset inputInfo [[::StringUtil::getInstance] getArrayInstance]
         
-        my jset titleBeginWidth 0
+        
         my jset beginWidthArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY]
-        my jset charHeight 0
+        
         return
     }
     
-
     constructor {title backgroundBasicColor basicColor} {
+        my initDefaults_HelpPaintable
         next
         my initFields_HelpPaintable
         my jset title $title
@@ -58,11 +60,11 @@ oo::define ::HelpPaintable {
 
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
-        my jset titleBeginWidth ([expr {[$font stringWidth [my jget title]] >> 1}])
+        my jset titleBeginWidth [expr {[$font stringWidth [my jget title]] >> 1}]
         my jset charHeight [$font getHeight]
         set size [[my jget inputInfo] length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            [my jget beginWidthArray] set $index ([expr {[$font stringWidth [[my jget inputInfo] get $index]] >> 1}])
+            [my jget beginWidthArray] set $index [expr {[$font stringWidth [[my jget inputInfo] get $index]] >> 1}]
         }
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
@@ -70,7 +72,7 @@ oo::define ::HelpPaintable {
 
     method setInputInfoP {inputInfo} {
         my jset inputInfo $inputInfo
-        my jset beginWidthArray [jarray [[my jget inputInfo] length] 0]
+        my jset beginWidthArray [jarray [[my jget inputInfo] length] 0 {INT}]
         my jset myFontProcessor [my jget updateMyFontProcessor]
     }
     
@@ -78,14 +80,15 @@ oo::define ::HelpPaintable {
     method paint {graphics} {
         [my jget myFontProcessor] process $graphics
         set halfWidth [[my jget displayInfo] getLastHalfWidth]
-        $graphics setColor [[my jget basicColor] intValue]
+        $graphics setColor [junbox [my jget basicColor] intValue]
         $graphics drawString [my jget title] [jint [expr {$halfWidth - [my jget titleBeginWidth]}]] [my jget charHeight] [my jget anchor]
         set size [[my jget inputInfo] length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            $graphics drawString [[my jget inputInfo] get $index] [jint [expr {$halfWidth - [[my jget beginWidthArray] get $index]}]] [jint [expr {([jint [expr {$index + 3}]]) * [my jget charHeight]}]] [my jget anchor]
+            $graphics drawString [[my jget inputInfo] get $index] [jint [expr {$halfWidth - [[my jget beginWidthArray] get $index]}]] [jint [expr {[jint [expr {$index + 3}]] * [my jget charHeight]}]] [my jget anchor]
         }
     }
 }
+jregisterclass {org.allbinary.game.paint.help.HelpPaintable} ::HelpPaintable {::UpdateMyFontInterface}
 
 namespace eval ::HelpPaintable {
 }

@@ -107,7 +107,7 @@ oo::define ::GameMotionGestureListener {
             set stringBuffer [::StringMaker new]
             $stringBuffer append [[my jget commonStrings] jget EXCEPTION_LABEL]
             $stringBuffer append [[::StringUtil::getInstance] toString1 [$ev getMotionGesture]]
-            [my jget logUtil] put [$stringBuffer toString] [self] "release" $e
+            [my jget logUtil] put [jstr $stringBuffer] [self] "release" $e
         }
     }
     
@@ -134,11 +134,11 @@ oo::define ::GameMotionGestureListener {
             set stringBuffer [::StringMaker new]
             $stringBuffer append [[my jget commonStrings] jget EXCEPTION_LABEL]
             $stringBuffer append [[::StringUtil::getInstance] toString1 [$ev getMotionGesture]]
-            [my jget logUtil] put [$stringBuffer toString] [self] "onMotionGestureEvent" $e
+            [my jget logUtil] put [jstr $stringBuffer] [self] "onMotionGestureEvent" $e
         }
     }
 }
-jregisterclass {org.allbinary.input.motion.gesture.observer.GameMotionGestureListener} ::GameMotionGestureListener
+jregisterclass {org.allbinary.input.motion.gesture.observer.GameMotionGestureListener} ::GameMotionGestureListener {::MotionGestureEventListener}
 
 namespace eval ::GameMotionGestureListener {
 }

@@ -23,16 +23,18 @@ oo::class create ::PlayerGameInput {
 }
 
 oo::define ::PlayerGameInput {
-    method initFields_PlayerGameInput {} {
+    method initDefaults_PlayerGameInput {} {
         my jset gameInputStrings {}
         my jset playerInputId 0
+    }
+    method initFields_PlayerGameInput {} {
         my jset gameInputStrings [::GameInputStrings::getInstance]
         
         return
     }
     
-
     constructor {gameKeyEventList removalGameKeyEventList playerInputId} {
+        my initDefaults_PlayerGameInput
         next $gameKeyEventList $removalGameKeyEventList
         my initFields_PlayerGameInput
         my jset playerInputId $playerInputId
@@ -57,7 +59,7 @@ oo::define ::PlayerGameInput {
     
 
     method onDownKey {gameKeyEvent} {
-        ::PreLogUtil::put [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [$gameKeyEvent toString]] toString] [self] [[my jget gameInputStrings] jget ON_DOWN_GAME_KEY]
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [jstr $gameKeyEvent]]] [self] [[my jget gameInputStrings] jget ON_DOWN_GAME_KEY]
     }
     
 
@@ -79,6 +81,7 @@ oo::define ::PlayerGameInput {
         return [my jget playerInputId]
     }
 }
+jregisterclass {org.allbinary.game.input.PlayerGameInput} ::PlayerGameInput {::GameKeyEventListenerInterface}
 
 namespace eval ::PlayerGameInput {
 }

@@ -23,12 +23,14 @@ oo::class create ::J2MEGameKey {
 }
 
 oo::define ::J2MEGameKey {
+    method initDefaults_J2MEGameKey {} {
+    }
     method initFields_J2MEGameKey {} {
         return
     }
     
-
     constructor {key keyName} {
+        my initDefaults_J2MEGameKey
         next $key $keyName
         my initFields_J2MEGameKey
         set id [my getId]
@@ -40,10 +42,11 @@ oo::define ::J2MEGameKey {
     
 
     method toString {} {
-        return [[[[::StringMaker new] append "J2MEGameKey: "] append [next]] toString]
+        return [jstr [[[::StringMaker new] append "J2MEGameKey: "] append [my [jsupermethod [self class] toString]]]]
     }
     
 }
+jregisterclass {org.allbinary.game.input.J2MEGameKey} ::J2MEGameKey
 
 namespace eval ::J2MEGameKey {
     proc getString {keyCode} {

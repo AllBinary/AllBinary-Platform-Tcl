@@ -23,17 +23,19 @@ oo::class create ::LogUtil {
 }
 
 oo::define ::LogUtil {
-    method initFields_LogUtil {} {
+    method initDefaults_LogUtil {} {
         my jset logFormatUtil {}
         my jset LOG_SUCCESS {}
+    }
+    method initFields_LogUtil {} {
         my jset logFormatUtil [::LogFormatUtil::getInstance]
         my jset LOG_SUCCESS "org.allbinary: "
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_LogUtil
         next
         my initFields_LogUtil
     }
@@ -51,7 +53,7 @@ oo::define ::LogUtil {
     method putF {specialMessage anyType functionName} {
         set className [[::CommonStrings::getInstance] jget EMPTY]
         if {[expr {[jclassname $anyType] ne {}}]} {
-            set className [[[[[::StringMaker new] append [jclassname $anyType]] append [[::CommonSeps::getInstance] jget COLON]] append [::Integer::toHexString [[::TsUtil::getInstance] hashCode1 $anyType]]] toString]
+            set className [jstr [[[[::StringMaker new] append [jclassname $anyType]] append [[::CommonSeps::getInstance] jget COLON]] append [::Integer::toHexString [[::TsUtil::getInstance] hashCode1 $anyType]]]]
         }
         set message [[my jget logFormatUtil] getS $className $functionName $specialMessage]
         puts [jstr [my jget LOG_SUCCESS]]
@@ -71,13 +73,14 @@ oo::define ::LogUtil {
         if {[expr {[jclassname $anyType] ne {}}]} {
             set hashCodeValue [[::TsUtil::getInstance] hashCode1 $anyType]
             set hexString [::Integer::toHexString $hashCodeValue]
-            set className [[[[[::StringMaker new] append [jclassname $anyType]] append [[::CommonSeps::getInstance] jget COLON]] append $hexString] toString]
+            set className [jstr [[[[::StringMaker new] append [jclassname $anyType]] append [[::CommonSeps::getInstance] jget COLON]] append $hexString]]
         }
         set message [[my jget logFormatUtil] get $className $functionName $specialMessage $exception]
         puts [jstr [my jget LOG_SUCCESS]]
         puts [jstr $message]
     }
 }
+jregisterclass {org.allbinary.logic.communication.log.LogUtil} ::LogUtil
 
 namespace eval ::LogUtil {
     variable instanceValue {}

@@ -213,7 +213,7 @@ oo::define ::AllBinaryGameCanvas {
             lassign $args graphics
         try {
             set font [$graphics getFont]
-            [my jget logUtil] putF [[[[[[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[my jget canvasStrings] jget FD_WIDTH]] appendint [::MyFontProcessor::defaultCharWidth $font]] append [[my jget canvasStrings] jget FD_HEIGHT]] appendint [$font getHeight]] toString] [self] [[my jget canvasStrings] jget UPDATE_MEASUREMENT]
+            [my jget logUtil] putF [jstr [[[[[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[my jget canvasStrings] jget FD_WIDTH]] appendint [::MyFontProcessor::defaultCharWidth $font]] append [[my jget canvasStrings] jget FD_HEIGHT]] appendint [$font getHeight]]] [self] [[my jget canvasStrings] jget UPDATE_MEASUREMENT]
             my jset fontHeightP [$font getHeight]
             [my jget myFormUtil] updateMeasurement $graphics
             set popupMenuRectangle [[my jget myFormUtil] getPopupMenuRectangle]
@@ -241,9 +241,9 @@ oo::define ::AllBinaryGameCanvas {
 
     method setCurrentThread {} {
         if {[::J2MEUtil::isHTML]} {
-            next
+            my [jsupermethod [self class] setCurrentThreadFake]
         } else {
-            next
+            my [jsupermethod [self class] setCurrentThread]
         }
     }
     
@@ -256,7 +256,7 @@ oo::define ::AllBinaryGameCanvas {
         if {[llength $args] == 1} {
             lassign $args displayChangeEvent
         try {
-            [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[::DisplayInfoSingleton::getInstance] toString]] toString] [self] [[my jget canvasStrings] jget UPDATE_MEASUREMENT]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonStrings] jget START]] append [jstr [::DisplayInfoSingleton::getInstance]]]] [self] [[my jget canvasStrings] jget UPDATE_MEASUREMENT]
             my jset myFontProcessor [my jget updateMyFontProcessor]
             [my jget menuBehavior] onDisplayChangeEvent [self] $displayChangeEvent
         } on error {e jcatchOptions} {
@@ -281,7 +281,7 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method processSleep {} {
-        next
+        my [jsupermethod [self class] processSleep]
         if {[::AllBinaryMediaManager::update]} {
             if {[expr {![[my jget primaryPlayerQueue] process]}]} {
                 [my jget secondaryPlayerQueue] process
@@ -374,7 +374,7 @@ oo::define ::AllBinaryGameCanvas {
         if {[llength $args] == 0} {
         [my jget gameBehavior] pause [self]
         my closeMenu
-        next
+        my [jsupermethod [self class] pause]
         [my jget touchButtonFactory] toggle [my isPaused] [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         [my jget tsUtil] gc
             return
@@ -387,7 +387,7 @@ oo::define ::AllBinaryGameCanvas {
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget gameStrings] jget UNPAUSE]
         my closeMenu
         [my jget tsUtil] gc
-        next
+        my [jsupermethod [self class] unPause]
         [my jget touchButtonFactory] toggle [my isPaused] [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         [my jget gameBehavior] unPause [self]
             return
@@ -546,7 +546,7 @@ oo::define ::AllBinaryGameCanvas {
         set changedGameFeatureListener [::ChangedGameFeatureListener::getInstance]
         if {[$changedGameFeatureListener isChangedFeature [$gameFeatureFactory jget SOUND]]} {
             set features [::Features::getInstance]
-            [my jget logUtil] putF [[[[::StringMaker new] append "Sound Changing To: "] appendboolean [$features isFeature [$gameFeatureFactory jget SOUND]]] toString] [self] "initConfigurable"
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Sound Changing To: "] appendboolean [$features isFeature [$gameFeatureFactory jget SOUND]]]] [self] "initConfigurable"
             my mediaInit
             $changedGameFeatureListener remove [$gameFeatureFactory jget SOUND]
         }
@@ -584,7 +584,7 @@ oo::define ::AllBinaryGameCanvas {
     method updateCurrentTouchInputFactory {nextTouchInput} {
         if {[expr {$nextTouchInput ne [my jget currentTouchInputFactory]}]} {
             my jset currentTouchInputFactory $nextTouchInput
-            ::PreLogUtil::put [[my jget currentTouchInputFactory] toString] [self] [[my jget gameInputStrings] jget UDPATE_CURRENT_TOUCH_INPUT_FACTORY]
+            ::PreLogUtil::put [jstr [my jget currentTouchInputFactory]] [self] [[my jget gameInputStrings] jget UDPATE_CURRENT_TOUCH_INPUT_FACTORY]
             [my jget touchButtonFactory] toggle [my isPaused] [[my jget currentTouchInputFactory] getList]
         }
     }
@@ -646,7 +646,7 @@ oo::define ::AllBinaryGameCanvas {
     method itemStateChanged {item} {
         try {
             set itemLabel [$item getLabel]
-            [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonLabels] jget ITEM_LABEL]] append $itemLabel] toString] [self] "itemStateChanged"
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonLabels] jget ITEM_LABEL]] append $itemLabel]] [self] "itemStateChanged"
             if {[jinstanceof $item ::ChoiceGroup]} {
                 set gameFeatureUtil [::GameFeatureUtil::getInstance]
                 if {[$gameFeatureUtil isExclusive $itemLabel]} {
@@ -728,7 +728,7 @@ oo::define ::AllBinaryGameCanvas {
         if {$highScoreSubmitted} {
             [my jget highScoresHelper] setSelectedHighScores [::NullHighScoresSingletonFactory::getInstance]
         }
-        [my jget logUtil] putF [[[[::StringMaker new] append "isHighScoreSubmitted: "] appendboolean $highScoreSubmitted] toString] [self] "setHighScoreSubmitted"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "isHighScoreSubmitted: "] appendboolean $highScoreSubmitted]] [self] "setHighScoreSubmitted"
     }
     
 
@@ -738,7 +738,7 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method setGameState {gameState} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[my jget gameStrings] jget GAME_STATE]] append [[my jget stringUtil] toString1 $gameState]] toString] [self] [[my jget gameStrings] jget SET_GAME_STATE]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget gameStrings] jget GAME_STATE]] append [[my jget stringUtil] toString1 $gameState]]] [self] [[my jget gameStrings] jget SET_GAME_STATE]
         my jset gameState $gameState
         [my jget gameStateTimeHelper] setStartTimeTNT
         my updateEndGameProcessor
@@ -884,11 +884,11 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method buildGame2 {} {
-        ::PreLogUtil::put [[[[::StringMaker new] append [[my jget gameInputStrings] jget ENABLE_PLAYER_GAME_INPUTS]] appendint [[my jget localPlayerGameInputList] size]] toString] [self] [my jget BUILD_GAME]
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget ENABLE_PLAYER_GAME_INPUTS]] appendint [[my jget localPlayerGameInputList] size]]] [self] [my jget BUILD_GAME]
         set playerGameInput {}
         for {set index [jint [expr {[[my jget localPlayerGameInputList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set playerGameInput [[my jget localPlayerGameInputList] get $index]
-            ::PreLogUtil::put [[[[::StringMaker new] append [[my jget gameInputStrings] jget ENABLE_PLAYER_GAME_INPUT]] append [$playerGameInput toString]] toString] [self] [my jget BUILD_GAME]
+            ::PreLogUtil::put [jstr [[[::StringMaker new] append [[my jget gameInputStrings] jget ENABLE_PLAYER_GAME_INPUT]] append [jstr $playerGameInput]]] [self] [my jget BUILD_GAME]
             $playerGameInput removeNonAIInputGameKeyEvents
             my addKeyInputListener $playerGameInput
         }
@@ -910,7 +910,7 @@ oo::define ::AllBinaryGameCanvas {
         set hashtable [my getLoadStateHashtable]
         if {[expr {[expr {$hashtable ne {}}] && [expr {[$hashtable size] > 0}]}]} {
             set levelAsString [$hashtable get [::GameInfo::staticGet_LEVEL_NAME]]
-            set level [[jstr $levelAsString] intValue]
+            set level [junbox [jstr $levelAsString] intValue]
             set gameInfo [[my jget gameLayerManager] getGameInfo]
             $gameInfo setCurrentLevel $level
         }
@@ -918,13 +918,13 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method getLoadStateHashtable {} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonLabels] jget START_LABEL]] append [[my jget stringUtil] toString1 [my jget hashtable]]] toString] [self] "getLoadStateHashtable"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonLabels] jget START_LABEL]] append [[my jget stringUtil] toString1 [my jget hashtable]]]] [self] "getLoadStateHashtable"
         return [my jget hashtable]
     }
     
 
     method setLoadStateHashtable {hashtable} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonLabels] jget START_LABEL]] append [[my jget stringUtil] toString1 $hashtable]] toString] [self] "setLoadStateHashtable"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonLabels] jget START_LABEL]] append [[my jget stringUtil] toString1 $hashtable]]] [self] "setLoadStateHashtable"
         my jset hashtable $hashtable
     }
     
@@ -932,8 +932,8 @@ oo::define ::AllBinaryGameCanvas {
     method getCurrentStateHashtable {} {
         set hashtable [[my jget stdUtil] createHashtable]
         set level [[[my jget gameLayerManager] getGameInfo] getCurrentLevel]
-        $hashtable put [[::GameInfo::staticGet_LEVEL_NAME] toString] [jstr $level]
-        [my jget logUtil] putF [[[[::StringMaker new] append "End: "] append [[my jget stringUtil] toString1 $hashtable]] toString] [self] "getCurrentStateHashtable"
+        $hashtable put [jstr [::GameInfo::staticGet_LEVEL_NAME]] [jstr $level]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "End: "] append [[my jget stringUtil] toString1 $hashtable]]] [self] "getCurrentStateHashtable"
         return $hashtable
     }
     
@@ -1059,7 +1059,7 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method processGame {} {
-        next
+        my [jsupermethod [self class] process]
         if {[::AllBinaryMediaManager::update]} {
             if {[expr {![[my jget primaryPlayerQueue] process]}]} {
                 [my jget secondaryPlayerQueue] process
@@ -1166,7 +1166,7 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method setRunning {running} {
-        next $running
+        my [jsupermethod [self class] setRunning] $running
         try {
             set features [::Features::getInstance]
             if {$running} {
@@ -1188,7 +1188,7 @@ oo::define ::AllBinaryGameCanvas {
 
     method end {} {
         [my jget screenCapture] endRecording
-        [my jget baseGameStatistics] add [[[[::StringMaker new] append [[my jget baseGameStatistics] toString]] append [[::CommonSeps::getInstance] jget NEW_LINE]] toString]
+        [my jget baseGameStatistics] add [jstr [[[::StringMaker new] append [jstr [my jget baseGameStatistics]]] append [[::CommonSeps::getInstance] jget NEW_LINE]]]
         [my jget baseGameStatistics] init
         [my jget gameKeyEventHandler] removeListener [my jget cheatProcessor]
         my close
@@ -1539,15 +1539,15 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method getTitle {} {
-        return [next]
+        return [my [jsupermethod [self class] getTitle]]
     }
     
 
     method isPaused {} {
-        return [next]
+        return [my [jsupermethod [self class] isPaused]]
     }
 }
-jregisterclass {org.allbinary.game.displayable.canvas.AllBinaryGameCanvas} ::AllBinaryGameCanvas
+jregisterclass {org.allbinary.game.displayable.canvas.AllBinaryGameCanvas} ::AllBinaryGameCanvas {::AllBinaryGameCanvasInterface ::GameCanvasRunnableInterface ::MenuListener ::IntermissionCompositeInterface ::IntermissionEnableListenerInterface ::PopupMenuInterface ::DisplayChangeEventListener ::UpdateMyFontInterface}
 
 namespace eval ::AllBinaryGameCanvas {
     variable idValue {}

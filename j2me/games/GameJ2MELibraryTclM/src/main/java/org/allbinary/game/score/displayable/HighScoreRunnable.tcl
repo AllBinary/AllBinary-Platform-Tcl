@@ -53,14 +53,14 @@ oo::define ::HighScoreRunnable {
             set stringMaker [::StringMaker new]
             set systemWrapper [::ABSystemWrapper::getInstance]
             set currentTimeMillis [$systemWrapper currentTimeMillis]
-            $logUtil putF [[[$stringMaker append "HighScoresCanvas - Request repaint to be sure: "] appendlong $currentTimeMillis] toString] [self] [$commonStrings jget RUN]
+            $logUtil putF [jstr [[$stringMaker append "HighScoresCanvas - Request repaint to be sure: "] appendlong $currentTimeMillis]] [self] [$commonStrings jget RUN]
             [$highScoresCanvas jget repaintBehavior] onChangeRepaint $highScoresCanvas
             if {[expr {!$isHTML}]} {
                 while {[expr {![$highScoresCanvas jget hasPainted]}]} {
                 }
             }
             $stringMaker delete 0 [$stringMaker length]
-            $logUtil putF [[[$stringMaker append "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: "] appendlong $currentTimeMillis] toString] [self] [$commonStrings jget RUN]
+            $logUtil putF [jstr [[$stringMaker append "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: "] appendlong $currentTimeMillis]] [self] [$commonStrings jget RUN]
             $highScoresCanvas executeUpdate
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

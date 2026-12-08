@@ -23,15 +23,17 @@ oo::class create ::ResourceUtil {
 }
 
 oo::define ::ResourceUtil {
-    method initFields_ResourceUtil {} {
+    method initDefaults_ResourceUtil {} {
         my jset logUtil {}
+    }
+    method initFields_ResourceUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ResourceUtil
         next
         my initFields_ResourceUtil
     }
@@ -43,7 +45,7 @@ oo::define ::ResourceUtil {
     
 
     method setClassLoader {classLoader} {
-        [my jget logUtil] putF [[[[::StringMaker new] append "Resource Loader: "] append [jclassname $classLoader]] toString] [self] "setClassLoader"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Resource Loader: "] append [jclassname $classLoader]]] [self] "setClassLoader"
         ::ResourceUtil::staticSet_classLoader $classLoader
     }
     
@@ -53,7 +55,7 @@ oo::define ::ResourceUtil {
         if {[expr {$inputStream eq {}}]} {
             set inputStream [my getResourceAsStreamAtStart $resource 1]
             if {[expr {$inputStream eq {}}]} {
-                error [jexception Exception [[[[::StringMaker new] append "Unable to obtain: "] append $resource] toString]]
+                ::error [jexception Exception [jstr [[[::StringMaker new] append "Unable to obtain: "] append $resource]]]
             }
         }
         return $inputStream
@@ -62,7 +64,7 @@ oo::define ::ResourceUtil {
 
     method getResourceAsStreamAtStart {resource startIndex} {
         set commonSeps [::CommonSeps::getInstance]
-        set index [string first [$commonSeps jget COLON] $resource]
+        set index [jstringfind $resource [$commonSeps jget COLON] first]
         set resourcePath [jsubstring $resource [jint [expr {$index + $startIndex}]]]
         set inputStream [[jclassname $resource] getResourceAsStream $resourcePath]
         if {[expr {$inputStream ne {}}]} {
@@ -84,6 +86,7 @@ oo::define ::ResourceUtil {
     method addResource {resource value} {
     }
 }
+jregisterclass {org.allbinary.data.resource.ResourceUtil} ::ResourceUtil
 
 namespace eval ::ResourceUtil {
     variable classLoaderValue {}

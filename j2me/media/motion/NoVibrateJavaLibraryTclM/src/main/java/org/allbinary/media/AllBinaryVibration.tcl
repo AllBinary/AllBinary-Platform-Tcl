@@ -23,12 +23,14 @@ oo::class create ::AllBinaryVibration {
 }
 
 oo::define ::AllBinaryVibration {
+    method initDefaults_AllBinaryVibration {} {
+    }
     method initFields_AllBinaryVibration {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_AllBinaryVibration
         next
         my initFields_AllBinaryVibration
     }
@@ -39,6 +41,7 @@ oo::define ::AllBinaryVibration {
     method vibrate {duration type volume} {
     }
 }
+jregisterclass {org.allbinary.media.AllBinaryVibration} ::AllBinaryVibration
 
 namespace eval ::AllBinaryVibration {
     variable VIBRATIONValue {}
@@ -62,7 +65,7 @@ namespace eval ::AllBinaryVibration {
         return [::AllBinaryVibration::staticGet_VIBRATION]
     }
     proc init {} {
-        if {[expr {[[[[::GameConfigurationCentral::getInstance] jget VIBRATION] getValue] intValue] == 0}]} {
+        if {[expr {[junbox [[[::GameConfigurationCentral::getInstance] jget VIBRATION] getValue] intValue] == 0}]} {
             ::AllBinaryVibration::staticSet_VIBRATION [::AllBinaryNoVibration::staticGet_NO_VIBRATION]
         } else {
             ::AllBinaryVibration::staticSet_VIBRATION [::AllBinaryVibration new]

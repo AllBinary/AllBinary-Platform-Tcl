@@ -22,15 +22,18 @@ oo::class create ::GameFeatureFormUtil {
 }
 
 oo::define ::GameFeatureFormUtil {
-    method initFields_GameFeatureFormUtil {} {
+    method initDefaults_GameFeatureFormUtil {} {
         my jset logUtil {}
         my jset meUtil {}
+    }
+    method initFields_GameFeatureFormUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset meUtil [::MIDPUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_GameFeatureFormUtil
         next
         my initFields_GameFeatureFormUtil
     }
@@ -48,8 +51,8 @@ oo::define ::GameFeatureFormUtil {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set gameFeature [[$list jget objectArray] get $index]
             $stringMaker delete 0 [$stringMaker length]
-            [my jget logUtil] putF [[[[$stringMaker append $name] append $ADD_CHOICE] append [$gameFeature toString]] toString] [self] $GET_CHOICE_GROUP
-            $choiceGroup append [$gameFeature toString] [::NullImage::staticGet_NULL_IMAGE]
+            [my jget logUtil] putF [jstr [[[$stringMaker append $name] append $ADD_CHOICE] append [jstr $gameFeature]]] [self] $GET_CHOICE_GROUP
+            $choiceGroup append [jstr $gameFeature] [::NullImage::staticGet_NULL_IMAGE]
             if {[$features isFeature $gameFeature]} {
                 $choiceGroup setSelectedIndex $index true
             }
@@ -68,7 +71,7 @@ oo::define ::GameFeatureFormUtil {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set name [$objectArray get $index]
             $stringMaker delete 0 [$stringMaker length]
-            [my jget logUtil] putF [[[$stringMaker append $ADDING_CHOICE_GROUP] append $name] toString] [self] $ADD_CHOICE_GROUP
+            [my jget logUtil] putF [jstr [[$stringMaker append $ADDING_CHOICE_GROUP] append $name]] [self] $ADD_CHOICE_GROUP
             [my jget meUtil] appendItem $form [my getChoiceGroup $hashtable $name $option]
         }
     }
@@ -86,6 +89,7 @@ oo::define ::GameFeatureFormUtil {
         }
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.GameFeatureFormUtil} ::GameFeatureFormUtil
 
 namespace eval ::GameFeatureFormUtil {
     variable instanceValue {}

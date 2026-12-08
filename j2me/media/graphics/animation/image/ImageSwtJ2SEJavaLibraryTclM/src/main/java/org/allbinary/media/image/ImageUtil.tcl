@@ -12,6 +12,7 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.media.image
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::PaintListener}
 
 if {[info object isa class ::ImageUtil]} {
     oo::define ::ImageUtil superclass ::JObject
@@ -124,13 +125,13 @@ oo::define ::ImageUtil {
             set ratioX $widthRatio
             set ratioY $heightRatio
         }
-        [my jget logUtil] putF [[[[[[[[[[[[[::StringMaker new] appendfloat $width] append [[my jget commonSeps] jget FORWARD_SLASH]] appendfloat $height] append [[my jget commonSeps] jget COLON]] appendint $newWidth] append [[my jget commonSeps] jget FORWARD_SLASH]] appendint $newHeight] append [[my jget commonSeps] jget COLON]] appendfloat $widthRatio] append [[my jget commonSeps] jget FORWARD_SLASH]] appendfloat $heightRatio] toString] [self] [my jget CREATE_BUFFERED_IMAGE]
+        [my jget logUtil] putF [jstr [[[[[[[[[[[[::StringMaker new] appendfloat $width] append [[my jget commonSeps] jget FORWARD_SLASH]] appendfloat $height] append [[my jget commonSeps] jget COLON]] appendint $newWidth] append [[my jget commonSeps] jget FORWARD_SLASH]] appendint $newHeight] append [[my jget commonSeps] jget COLON]] appendfloat $widthRatio] append [[my jget commonSeps] jget FORWARD_SLASH]] appendfloat $heightRatio]] [self] [my jget CREATE_BUFFERED_IMAGE]
         set dx 0.0
         set dy 0.0
         if {[expr {[expr {!$scale}] && $allowTranslate}]} {
             set dx [expr {[expr {[expr {double($newWidth)}] - $width}] / 2.0}]
             set dy [expr {[expr {[expr {double($newHeight)}] - $height}] / 2.0}]
-            [my jget logUtil] putF [[[[[[::StringMaker new] append "Translate dx: "] appendfloat $dx] append " dy: "] appendfloat $dy] toString] [self] [my jget CREATE_BUFFERED_IMAGE]
+            [my jget logUtil] putF [jstr [[[[[::StringMaker new] append "Translate dx: "] appendfloat $dx] append " dy: "] appendfloat $dy]] [self] [my jget CREATE_BUFFERED_IMAGE]
         }
         set newBufferedImage [::EclipseImage new [[::BareMain::staticGet_shell] getDisplay] $newWidth $newHeight]
         set gc [::GC new $newBufferedImage]
@@ -148,18 +149,7 @@ oo::define ::ImageUtil {
 
     method drawTransformedImage {image parent dx dy width height} {
         set imageCanvas [::EclipseCanvas new $parent [::SWT::staticGet_NONE]]
-        $imageCanvas addPaintListener [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
-            
-
-            method paintControl {event} {
-                set gc [$event jget gc]
-                set affineTransform [::Transform new [$gc getDevice]]
-                $affineTransform translate $dx $dy
-                $gc setAntialias [::SWT::staticGet_ON]
-                $gc setInterpolation [::SWT::staticGet_HIGH]
-                $gc drawImage $image 0 0 [[$image getBounds] jget width] [[$image getBounds] jget height] 0 0 $width $height
-            }
-        }; return $jo}} ::PaintListener]
+        $imageCanvas addPaintListener [::ImageUtil_ImageUtil_Anon_drawTransformedImage_1 new $dx $dy $image $width $height]
         return $imageCanvas
     }
     
@@ -175,7 +165,7 @@ oo::define ::ImageUtil {
         $stringBuffer appendint [$imageData jget height]
         $stringBuffer append " Type: "
         $stringBuffer appendint [$imageData jget type]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 jregisterclass {org.allbinary.media.image.ImageUtil} ::ImageUtil
@@ -201,6 +191,61 @@ namespace eval ::ImageUtil {
     proc getInstance {} {
         return [::ImageUtil::staticGet_instance]
     }
+}
+
+if {[info object isa class ::ImageUtil_ImageUtil_Anon_drawTransformedImage_1]} {
+    oo::define ::ImageUtil_ImageUtil_Anon_drawTransformedImage_1 superclass ::PaintListener
+} else {
+oo::class create ::ImageUtil_ImageUtil_Anon_drawTransformedImage_1 {
+    superclass ::PaintListener
+}
+}
+
+oo::define ::ImageUtil_ImageUtil_Anon_drawTransformedImage_1 {
+    method initDefaults_ImageUtil_ImageUtil_Anon_drawTransformedImage_1 {} {
+        my jset dx 0
+        my jset dy 0
+        my jset image {}
+        my jset width 0
+        my jset height 0
+    }
+    method initFields_ImageUtil_ImageUtil_Anon_drawTransformedImage_1 {} {
+            
+            
+            
+            
+            
+        return
+    }
+        
+    constructor {dx dy image width height} {
+        my initDefaults_ImageUtil_ImageUtil_Anon_drawTransformedImage_1
+            next
+            my initFields_ImageUtil_ImageUtil_Anon_drawTransformedImage_1
+            my jset dx $dx
+            my jset dy $dy
+            my jset image $image
+            my jset width $width
+            my jset height $height
+        }
+        
+        method paintControl {args} {
+        if {[llength $args] == 1 && [joverload $args {EclipsePaintEvent}]} {
+            lassign $args event
+            set gc [$event jget gc]
+            set affineTransform [::Transform new [$gc getDevice]]
+            $affineTransform translate [my jget dx] [my jget dy]
+            $gc setAntialias [::SWT::staticGet_ON]
+            $gc setInterpolation [::SWT::staticGet_HIGH]
+            $gc drawImage [my jget image] 0 0 [[[my jget image] getBounds] jget width] [[[my jget image] getBounds] jget height] 0 0 [my jget width] [my jget height]
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.media.image.ImageUtil_ImageUtil_Anon_drawTransformedImage_1} ::ImageUtil_ImageUtil_Anon_drawTransformedImage_1
+
+namespace eval ::ImageUtil_ImageUtil_Anon_drawTransformedImage_1 {
 }
 
 

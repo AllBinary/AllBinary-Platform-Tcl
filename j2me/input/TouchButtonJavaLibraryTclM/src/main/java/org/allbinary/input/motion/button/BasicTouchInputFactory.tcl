@@ -22,7 +22,7 @@ oo::class create ::BasicTouchInputFactory {
 }
 
 oo::define ::BasicTouchInputFactory {
-    method initFields_BasicTouchInputFactory {} {
+    method initDefaults_BasicTouchInputFactory {} {
         my jset logUtil {}
         my jset SPECIAL_BUTTON_SEVEN_TESTING_ONLY {}
         my jset SPECIAL_BUTTON_EIGHT_TESTING_ONLY {}
@@ -39,6 +39,8 @@ oo::define ::BasicTouchInputFactory {
         my jset NONE {}
         my jset initialized false
         my jset list {}
+    }
+    method initFields_BasicTouchInputFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -59,8 +61,8 @@ oo::define ::BasicTouchInputFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_BasicTouchInputFactory
         next
         my initFields_BasicTouchInputFactory
         set MAX [[::InputFactory::getInstance] jget MAX]
@@ -107,7 +109,7 @@ oo::define ::BasicTouchInputFactory {
     
 
     method updateAllFromList {list inputToGameKeyMapping} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] appendint [$list size]] toString] [self] "updateAll"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] appendint [$list size]]] [self] "updateAll"
         set touchButtonInput {}
         for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set touchButtonInput [[$list jget objectArray] get $index]
@@ -120,6 +122,7 @@ oo::define ::BasicTouchInputFactory {
         return [my jget list]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.BasicTouchInputFactory} ::BasicTouchInputFactory
 
 namespace eval ::BasicTouchInputFactory {
     variable instanceValue {}

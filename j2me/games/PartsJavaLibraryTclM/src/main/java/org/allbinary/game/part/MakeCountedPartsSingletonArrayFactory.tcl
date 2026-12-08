@@ -22,15 +22,18 @@ oo::class create ::MakeCountedPartsSingletonArrayFactory {
 }
 
 oo::define ::MakeCountedPartsSingletonArrayFactory {
-    method initFields_MakeCountedPartsSingletonArrayFactory {} {
+    method initDefaults_MakeCountedPartsSingletonArrayFactory {} {
         my jset logUtil {}
         my jset list {}
+    }
+    method initFields_MakeCountedPartsSingletonArrayFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset list [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_MakeCountedPartsSingletonArrayFactory
         next
         my initFields_MakeCountedPartsSingletonArrayFactory
     }
@@ -55,8 +58,8 @@ oo::define ::MakeCountedPartsSingletonArrayFactory {
         $stringBuffer append " Counted: "
         $stringBuffer appendint [$countedBasicArrayList size]
         set commonStrings [::CommonStrings::getInstance]
-        [my jget logUtil] putF [$stringBuffer toString] [self] [$commonStrings jget GET_INSTANCE]
-        set newPartInterfaceArray [jarray [[my jget list] size] {}]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] [$commonStrings jget GET_INSTANCE]
+        set newPartInterfaceArray [jarray [[my jget list] size] {} {ClassOrInterfaceType}]
         set newSize [$newPartInterfaceArray length]
         for {set index 0} {[expr {$index < $newSize}]} {jpostincr index 1} {
             $newPartInterfaceArray set $index [[my jget list] get $index]
@@ -64,6 +67,7 @@ oo::define ::MakeCountedPartsSingletonArrayFactory {
         return $newPartInterfaceArray
     }
 }
+jregisterclass {org.allbinary.game.part.MakeCountedPartsSingletonArrayFactory} ::MakeCountedPartsSingletonArrayFactory
 
 namespace eval ::MakeCountedPartsSingletonArrayFactory {
     variable instanceValue {}

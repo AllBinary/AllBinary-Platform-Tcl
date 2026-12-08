@@ -22,7 +22,7 @@ oo::class create ::HighScoreUtil {
 }
 
 oo::define ::HighScoreUtil {
-    method initFields_HighScoreUtil {} {
+    method initDefaults_HighScoreUtil {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset highScoresFactoryInterface {}
@@ -32,6 +32,8 @@ oo::define ::HighScoreUtil {
         my jset gameInfo {}
         my jset highScoresHelper {}
         my jset firstTime false
+    }
+    method initFields_HighScoreUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
@@ -44,8 +46,8 @@ oo::define ::HighScoreUtil {
         return
     }
     
-
     constructor {highScoresFactoryInterface highScoresHelper abeClientInformation gameInfo cmdListener name highScore} {
+        my initDefaults_HighScoreUtil
         next
         my initFields_HighScoreUtil
         my jset highScoresFactoryInterface $highScoresFactoryInterface
@@ -71,7 +73,7 @@ oo::define ::HighScoreUtil {
     
 
     method saveHighScore {} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[::StringUtil::getInstance] toString1 [my jget highScore]]] toString] [self] "saveHighScore"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget commonStrings] jget START]] append [[::StringUtil::getInstance] toString1 [my jget highScore]]]] [self] "saveHighScore"
         set size [[my jget highScoresArray] length]
         if {[expr {[my jget firstTime] && [expr {$size == 0}]}]} {
             [my jget logUtil] putF "Games canvas did not give us any HighScores" [self] "saveHighScore"
@@ -83,8 +85,8 @@ oo::define ::HighScoreUtil {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set highScores [[my jget highScoresArray] get $index]
             $highScores addHighScore [my jget highScore]
-            set highScoresAsString [$highScores toString]
-            [my jget logUtil] putF [[[[::StringMaker new] append "Added/Adding Score: "] append $highScoresAsString] toString] [self] "saveHighScore"
+            set highScoresAsString [jstr $highScores]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Added/Adding Score: "] append $highScoresAsString]] [self] "saveHighScore"
         }
         [my jget highScoresHelper] setHighScoresArray [my jget highScoresArray]
     }
@@ -95,6 +97,7 @@ oo::define ::HighScoreUtil {
         $commandListener commandAction [::HighScoreUtil::staticGet_SUBMIT_TEXTBOX_COMMAND] $myCanvas
     }
 }
+jregisterclass {org.allbinary.game.score.displayable.HighScoreUtil} ::HighScoreUtil {::HighScoresResultsListener}
 
 namespace eval ::HighScoreUtil {
     variable SUBMIT_TEXTBOX_COMMANDValue {}

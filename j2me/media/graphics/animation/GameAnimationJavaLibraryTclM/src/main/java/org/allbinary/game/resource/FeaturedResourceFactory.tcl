@@ -22,7 +22,7 @@ oo::class create ::FeaturedResourceFactory {
 }
 
 oo::define ::FeaturedResourceFactory {
-    method initFields_FeaturedResourceFactory {} {
+    method initDefaults_FeaturedResourceFactory {} {
         my jset logUtil {}
         my jset list {}
         my jset commonStrings {}
@@ -35,6 +35,8 @@ oo::define ::FeaturedResourceFactory {
         my jset IS_LOADING_LEVEL_LABEL {}
         my jset IS_FEATURE {}
         my jset GAME_FEATURE_CONTROLLED {}
+    }
+    method initFields_FeaturedResourceFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset list [::BasicArrayListD new]
         my jset commonStrings [::CommonStrings::getInstance]
@@ -50,8 +52,8 @@ oo::define ::FeaturedResourceFactory {
         return
     }
     
-
     constructor {} {
+        my initDefaults_FeaturedResourceFactory
         next
         my initFields_FeaturedResourceFactory
     }
@@ -63,7 +65,7 @@ oo::define ::FeaturedResourceFactory {
             set featureInterface [[[my jget list] jget objectArray] get $index]
             set isLoadingLevel [$featureInterface isLoadingLevel $level]
             set isFeature [$featureInterface isFeature]
-            [my jget logUtil] putF [[[[[[[[[[::StringMaker new] append [my jget GAME_FEATURE_CONTROLLED]] append [$featureInterface toString]] append [my jget IS_LOADING_LEVEL_LABEL]] append [[::ResourceLoadingLevelFactory::getInstance] getLevelString $level]] append [[::CommonSeps::getInstance] jget COLON_SEP]] appendboolean $isLoadingLevel] append [my jget IS_FEATURE]] appendboolean $isFeature] toString] [self] [[my jget commonStrings] jget INIT]
+            [my jget logUtil] putF [jstr [[[[[[[[[::StringMaker new] append [my jget GAME_FEATURE_CONTROLLED]] append [jstr $featureInterface]] append [my jget IS_LOADING_LEVEL_LABEL]] append [[::ResourceLoadingLevelFactory::getInstance] getLevelString $level]] append [[::CommonSeps::getInstance] jget COLON_SEP]] appendboolean $isLoadingLevel] append [my jget IS_FEATURE]] appendboolean $isFeature]] [self] [[my jget commonStrings] jget INIT]
             if {[expr {$isLoadingLevel && $isFeature}]} {
                 $featureInterface init $level
             }
@@ -75,7 +77,7 @@ oo::define ::FeaturedResourceFactory {
         $stringBuffer appendboolean [$features isFeature [$graphicsFeatureFactory jget VECTOR_GRAPHICS]]
         $stringBuffer append [my jget IMAGE_LABEL]
         $stringBuffer appendboolean [$features isFeature [$graphicsFeatureFactory jget IMAGE_GRAPHICS]]
-        [my jget logUtil] putF [$stringBuffer toString] [self] [[my jget commonStrings] jget INIT]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget INIT]
         if {[$features isFeature [$graphicsFeatureFactory jget IMAGE_GRAPHICS]]} {
             $stringBuffer delete 0 [$stringBuffer length]
             $stringBuffer append [my jget IMAGE_GRAPHICS_ARRAY]
@@ -86,7 +88,7 @@ oo::define ::FeaturedResourceFactory {
             $stringBuffer appendboolean [$features isFeature [$graphicsFeatureFactory jget SPRITE_QUARTER_ROTATION_GRAPHICS]]
             $stringBuffer append [my jget SPRITE_FULL]
             $stringBuffer appendboolean [$features isFeature [$graphicsFeatureFactory jget SPRITE_FULL_GRAPHICS]]
-            [my jget logUtil] putF [$stringBuffer toString] [self] [[my jget commonStrings] jget INIT]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget INIT]
         }
     }
     
@@ -97,7 +99,7 @@ oo::define ::FeaturedResourceFactory {
     
 
     method add {featureInterface} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [[::StringUtil::getInstance] toString1 $featureInterface]] toString] [self] [[my jget commonStrings] jget ADD]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [[::StringUtil::getInstance] toString1 $featureInterface]]] [self] [[my jget commonStrings] jget ADD]
         [my jget list] add $featureInterface
     }
     
@@ -106,6 +108,7 @@ oo::define ::FeaturedResourceFactory {
         return [my jget list]
     }
 }
+jregisterclass {org.allbinary.game.resource.FeaturedResourceFactory} ::FeaturedResourceFactory
 
 namespace eval ::FeaturedResourceFactory {
 }

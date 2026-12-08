@@ -23,12 +23,14 @@ oo::class create ::ScrollMapEventHandler {
 }
 
 oo::define ::ScrollMapEventHandler {
+    method initDefaults_ScrollMapEventHandler {} {
+    }
     method initFields_ScrollMapEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_ScrollMapEventHandler
         next
         my initFields_ScrollMapEventHandler
     }
@@ -36,10 +38,11 @@ oo::define ::ScrollMapEventHandler {
     
 
     method process {eventObject eventListenerInterface} {
-        set scrollMapEventListenerInterface ($eventListenerInterface)
+        set scrollMapEventListenerInterface $eventListenerInterface
         $scrollMapEventListenerInterface onMoveEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.layer.event.ScrollMapEventHandler} ::ScrollMapEventHandler
 
 namespace eval ::ScrollMapEventHandler {
     variable SINGLETONValue {}

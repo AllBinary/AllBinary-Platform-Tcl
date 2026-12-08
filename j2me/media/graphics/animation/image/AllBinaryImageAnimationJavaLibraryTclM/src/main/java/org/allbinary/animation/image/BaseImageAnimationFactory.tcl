@@ -22,13 +22,15 @@ oo::class create ::BaseImageAnimationFactory {
 }
 
 oo::define ::BaseImageAnimationFactory {
-    method initFields_BaseImageAnimationFactory {} {
+    method initDefaults_BaseImageAnimationFactory {} {
         my jset animationFactoryImageScaleUtil {}
         my jset image {}
         my jset animationBehaviorFactory {}
         my jset sequenceArray {}
         my jset animationFactoryInitializationVisitor {}
         my jset scaleProperties {}
+    }
+    method initFields_BaseImageAnimationFactory {} {
         my jset animationFactoryImageScaleUtil [::AnimationFactoryImageScaleUtil::getInstance]
         
         
@@ -39,8 +41,8 @@ oo::define ::BaseImageAnimationFactory {
     }
     
     
-
     constructor {image sequenceArray width height dx dy animationBehaviorFactory} {
+        my initDefaults_BaseImageAnimationFactory
         next
         my initFields_BaseImageAnimationFactory
         my jset animationFactoryInitializationVisitor [::AnimationFactoryInitializationVisitor new]
@@ -72,8 +74,8 @@ oo::define ::BaseImageAnimationFactory {
     method setInitialScale {scaleProperties} {
         my jset scaleProperties $scaleProperties
         if {[[my jget scaleProperties] jget shouldScale]} {
-            [my jget scaleProperties] jset scaleWidth [jint ([expr {[[my jget animationFactoryInitializationVisitor] jget width] * [[my jget scaleProperties] jget scaleX]}])]
-            [my jget scaleProperties] jset scaleHeight [jint ([expr {[[my jget animationFactoryInitializationVisitor] jget height] * [[my jget scaleProperties] jget scaleY]}])]
+            [my jget scaleProperties] jset scaleWidth [jint [jd2i [expr {[expr {double([[my jget animationFactoryInitializationVisitor] jget width])}] * [[my jget scaleProperties] jget scaleX]}]]]
+            [my jget scaleProperties] jset scaleHeight [jint [jd2i [expr {[expr {double([[my jget animationFactoryInitializationVisitor] jget height])}] * [[my jget scaleProperties] jget scaleY]}]]]
         } else {
         }
     }
@@ -93,14 +95,15 @@ oo::define ::BaseImageAnimationFactory {
         set commonSeps [::CommonSeps::getInstance]
         set commonLabels [::CommonLabels::getInstance]
         set stringBuffer [::StringMaker new]
-        $stringBuffer append [next]
+        $stringBuffer append [my [jsupermethod [self class] toString]]
         $stringBuffer append [$commonLabels jget HEIGHT_LABEL]
-        $stringBuffer appendint [jint [[my jget image] getHeight]]
+        $stringBuffer appendint [[my jget image] getHeight]
         $stringBuffer append [$commonSeps jget SPACE]
-        $stringBuffer append [[my jget animationFactoryInitializationVisitor] toString]
-        return [$stringBuffer toString]
+        $stringBuffer append [jstr [my jget animationFactoryInitializationVisitor]]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.animation.image.BaseImageAnimationFactory} ::BaseImageAnimationFactory {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::BaseImageAnimationFactory {
     proc createFactoryBase {image sequenceArray width height animationBehaviorFactory} {

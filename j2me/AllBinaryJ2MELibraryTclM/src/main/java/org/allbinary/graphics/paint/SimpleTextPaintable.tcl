@@ -23,7 +23,7 @@ oo::class create ::SimpleTextPaintable {
 }
 
 oo::define ::SimpleTextPaintable {
-    method initFields_SimpleTextPaintable {} {
+    method initDefaults_SimpleTextPaintable {} {
         my jset displayInfoSingleton {}
         my jset updateMyFontProcessor {}
         my jset myFontProcessor {}
@@ -32,6 +32,8 @@ oo::define ::SimpleTextPaintable {
         my jset topScoresWidth 0
         my jset fontHeight 0
         my jset anchor 0
+    }
+    method initFields_SimpleTextPaintable {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
         my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset myFontProcessor [my jget updateMyFontProcessor]
@@ -43,8 +45,8 @@ oo::define ::SimpleTextPaintable {
         return
     }
     
-
     constructor {text basicColor} {
+        my initDefaults_SimpleTextPaintable
         next
         my initFields_SimpleTextPaintable
         my jset text $text
@@ -54,7 +56,7 @@ oo::define ::SimpleTextPaintable {
 
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
-        my jset topScoresWidth ([expr {[$font stringWidth [my jget text]] >> 1}])
+        my jset topScoresWidth [expr {[$font stringWidth [my jget text]] >> 1}]
         my jset fontHeight [$font getHeight]
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
@@ -63,8 +65,8 @@ oo::define ::SimpleTextPaintable {
     method paint {graphics} {
         [my jget myFontProcessor] process $graphics
         set width [[[my jget displayInfoSingleton] getLast] get [[my jget displayInfoSingleton] jget WIDTH]]
-        $graphics setColor [[my getBasicColorP] intValue]
-        $graphics drawString [my jget text] [jint [expr {([expr {$width >> 1}]) - [my jget topScoresWidth]}]] [my jget fontHeight] [my jget anchor]
+        $graphics setColor [junbox [my getBasicColorP] intValue]
+        $graphics drawString [my jget text] [jint [expr {[expr {$width >> 1}] - [my jget topScoresWidth]}]] [my jget fontHeight] [my jget anchor]
     }
     
 
@@ -88,6 +90,7 @@ oo::define ::SimpleTextPaintable {
         return [my jget text]
     }
 }
+jregisterclass {org.allbinary.graphics.paint.SimpleTextPaintable} ::SimpleTextPaintable {::UpdateMyFontInterface}
 
 namespace eval ::SimpleTextPaintable {
 }

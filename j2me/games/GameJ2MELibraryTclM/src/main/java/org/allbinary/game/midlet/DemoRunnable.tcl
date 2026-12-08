@@ -47,7 +47,7 @@ oo::define ::DemoRunnable {
 
     method run {} {
         try {
-            [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append "GameCanvasRunnableInterface"] toString] [self] [[my jget commonStrings] jget RUN]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append "GameCanvasRunnableInterface"]] [self] [[my jget commonStrings] jget RUN]
             [my jget demoGameMidlet] commandAction [[::MyCommandsFactory::getInstance] jget SET_DISPLAYABLE] [::ProgressCanvasFactory::getInstance]
             [my jget demoGameMidlet] setGameCanvasRunnableInterface [[my jget demoGameMidlet] createDemoGameCanvasRunnableInterface]
             [my jget demoGameMidlet] demoSetup
@@ -61,7 +61,7 @@ oo::define ::DemoRunnable {
         }
     }
 }
-jregisterclass {org.allbinary.game.midlet.DemoRunnable} ::DemoRunnable
+jregisterclass {org.allbinary.game.midlet.DemoRunnable} ::DemoRunnable {::Runnable}
 
 namespace eval ::DemoRunnable {
 }

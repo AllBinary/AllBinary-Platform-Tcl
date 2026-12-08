@@ -22,21 +22,23 @@ oo::class create ::SmallBasicColorCacheFactory {
 }
 
 oo::define ::SmallBasicColorCacheFactory {
-    method initFields_SmallBasicColorCacheFactory {} {
+    method initDefaults_SmallBasicColorCacheFactory {} {
         my jset SIZE 0
         my jset INDEX_TO_COLOR {}
         my jset BASIC_COLOR_ARRAY {}
         my jset colorIndex 0
+    }
+    method initFields_SmallBasicColorCacheFactory {} {
         my jset SIZE 255
-        my jset INDEX_TO_COLOR [jarray [my jget SIZE] 0]
-        my jset BASIC_COLOR_ARRAY [jarray [my jget SIZE] {}]
+        my jset INDEX_TO_COLOR [jarray [my jget SIZE] 0 {INT}]
+        my jset BASIC_COLOR_ARRAY [jarray [my jget SIZE] {} {ClassOrInterfaceType}]
         my jset colorIndex 0
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_SmallBasicColorCacheFactory
         next
         my initFields_SmallBasicColorCacheFactory
     }
@@ -44,7 +46,7 @@ oo::define ::SmallBasicColorCacheFactory {
 
     method add {basicDefaultColor} {
         [my jget BASIC_COLOR_ARRAY] set [my jget colorIndex] $basicDefaultColor
-        [my jget INDEX_TO_COLOR] set [my jget colorIndex] [$basicDefaultColor intValue]
+        [my jget INDEX_TO_COLOR] set [my jget colorIndex] [junbox $basicDefaultColor intValue]
         my jpostinc colorIndex 1
     }
     
@@ -62,6 +64,7 @@ oo::define ::SmallBasicColorCacheFactory {
         return $basicColor
     }
 }
+jregisterclass {org.allbinary.graphics.color.SmallBasicColorCacheFactory} ::SmallBasicColorCacheFactory
 
 namespace eval ::SmallBasicColorCacheFactory {
     variable instanceValue {}

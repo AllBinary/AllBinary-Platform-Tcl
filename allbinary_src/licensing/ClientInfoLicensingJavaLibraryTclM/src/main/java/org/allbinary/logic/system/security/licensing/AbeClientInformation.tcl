@@ -51,7 +51,7 @@ oo::define ::AbeClientInformation {
                 my setLicenseId $NONE
             }
             set commonStrings [::CommonStrings::getInstance]
-            ::PreLogUtil::put [[[[::StringMaker new] append "Special Name: "] append [my getSpecialName]] toString] [self] [$commonStrings jget CONSTRUCTOR]
+            ::PreLogUtil::put [jstr [[[::StringMaker new] append "Special Name: "] append [my getSpecialName]]] [self] [$commonStrings jget CONSTRUCTOR]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             set logUtil [::LogUtil::getInstance]

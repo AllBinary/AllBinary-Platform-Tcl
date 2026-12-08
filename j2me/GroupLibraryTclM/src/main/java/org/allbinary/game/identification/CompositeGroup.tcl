@@ -22,18 +22,20 @@ oo::class create ::CompositeGroup {
 }
 
 oo::define ::CompositeGroup {
-    method initFields_CompositeGroup {} {
+    method initDefaults_CompositeGroup {} {
         my jset logUtil {}
         my jset groupInterface {}
         my jset list {}
+    }
+    method initFields_CompositeGroup {} {
         my jset logUtil [::LogUtil::getInstance]
         
         my jset list [::BasicArrayListD new]
         return
     }
     
-
     constructor {groupInterface} {
+        my initDefaults_CompositeGroup
         next
         my initFields_CompositeGroup
         my jset groupInterface $groupInterface
@@ -50,10 +52,10 @@ oo::define ::CompositeGroup {
         set groupCommonFactory [::GroupCommonFactory::getInstance]
         set stringBuffer [::StringMaker new]
         $stringBuffer append [$groupCommonFactory jget ADDING_LABEL]
-        $stringBuffer append [$groupInterface toString]
+        $stringBuffer append [jstr $groupInterface]
         $stringBuffer append [$groupCommonFactory jget TO_LABEL]
         $stringBuffer append [[::StringUtil::getInstance] toString1 [my jget groupInterface]]
-        [my jget logUtil] putF [$stringBuffer toString] [self] [$commonStrings jget ADD]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] [$commonStrings jget ADD]
         [my jget list] add $groupInterface
     }
     
@@ -71,6 +73,7 @@ oo::define ::CompositeGroup {
         return [my jget groupInterface]
     }
 }
+jregisterclass {org.allbinary.game.identification.CompositeGroup} ::CompositeGroup
 
 namespace eval ::CompositeGroup {
 }

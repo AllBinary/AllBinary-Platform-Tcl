@@ -23,20 +23,23 @@ oo::class create ::BasicArrayListS {
 }
 
 oo::define ::BasicArrayListS {
+    method initDefaults_BasicArrayListS {} {
+    }
     method initFields_BasicArrayListS {} {
         return
     }
     
-
     constructor {size} {
+        my initDefaults_BasicArrayListS
         next [[::NullUtil::getInstance] jget NULL_OBJECT_ARRAY]
         my initFields_BasicArrayListS
         if {[expr {$size < 0}]} {
-            error [jexception IllegalArgumentException [[[[::StringMaker new] append "Init Size Exception: "] appendint $size] toString]]
+            ::error [jexception IllegalArgumentException [jstr [[[::StringMaker new] append "Init Size Exception: "] appendint $size]]]
         }
-        my jset objectArray [jarray $size {}]
+        my jset objectArray [jarray $size {} {ClassOrInterfaceType}]
     }
 }
+jregisterclass {org.allbinary.util.BasicArrayListS} ::BasicArrayListS
 
 namespace eval ::BasicArrayListS {
 }

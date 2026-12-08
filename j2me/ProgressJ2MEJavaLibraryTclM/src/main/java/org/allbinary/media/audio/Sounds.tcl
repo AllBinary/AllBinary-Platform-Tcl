@@ -22,11 +22,13 @@ oo::class create ::Sounds {
 }
 
 oo::define ::Sounds {
-    method initFields_Sounds {} {
+    method initDefaults_Sounds {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset soundStrings {}
         my jset soundsFactoryInterface {}
+    }
+    method initFields_Sounds {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset soundStrings [::SoundStrings::getInstance]
@@ -34,8 +36,8 @@ oo::define ::Sounds {
         return
     }
     
-
     constructor {soundsFactoryInterface} {
+        my initDefaults_Sounds
         next
         my initFields_Sounds
         my jset soundsFactoryInterface $soundsFactoryInterface
@@ -56,15 +58,15 @@ oo::define ::Sounds {
             set soundInterface [$soundInterfaceArray get $i]
             if {[expr {$soundInterface ne {}}]} {
                 set indexInteger [$smallIntegerSingletonFactory getAt $i]
-                set indexString [$indexInteger toString]
+                set indexString [jstr $indexInteger]
                 $stringBuffer delete 0 [$stringBuffer length]
                 $stringBuffer append [$commonLabels jget INDEX_LABEL]
                 $stringBuffer append $indexString
                 $stringBuffer append [[my jget soundStrings] jget SOUND]
                 $stringBuffer append [jclassname $soundInterface]
-                [my jget logUtil] putF [$stringBuffer toString] [self] [[my jget commonStrings] jget INIT]
+                [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget INIT]
                 $soundInterface init
-                $progressCanvas addNormalPortion 100 [[[[::StringMaker new] append [[my jget soundStrings] jget INIT_SOUND]] append $indexString] toString]
+                $progressCanvas addNormalPortion 100 [jstr [[[::StringMaker new] append [[my jget soundStrings] jget INIT_SOUND]] append $indexString]]
             }
         }
         [my jget soundsFactoryInterface] setInitialized true
@@ -105,6 +107,7 @@ oo::define ::Sounds {
         }
     }
 }
+jregisterclass {org.allbinary.media.audio.Sounds} ::Sounds
 
 namespace eval ::Sounds {
 }

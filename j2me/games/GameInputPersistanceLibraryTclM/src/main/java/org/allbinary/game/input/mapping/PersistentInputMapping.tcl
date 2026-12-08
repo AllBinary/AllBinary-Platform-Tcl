@@ -122,7 +122,7 @@ oo::define ::PersistentInputMapping {
         $stringBuffer appendint [my getTotalMapped]
         $stringBuffer append " to: "
         $stringBuffer appendint $totalMappedTo
-        [my jget logUtil] putF [$stringBuffer toString] [self] [[my jget commonStrings] jget INIT]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget INIT]
     }
     
 

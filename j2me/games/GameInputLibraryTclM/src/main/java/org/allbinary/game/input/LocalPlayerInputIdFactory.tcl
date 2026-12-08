@@ -22,7 +22,7 @@ oo::class create ::LocalPlayerInputIdFactory {
 }
 
 oo::define ::LocalPlayerInputIdFactory {
-    method initFields_LocalPlayerInputIdFactory {} {
+    method initDefaults_LocalPlayerInputIdFactory {} {
         my jset logUtil {}
         my jset MAX_NUMBER_OF_PLAYERS 0
         my jset MAX_FAST_DEVICEID 0
@@ -30,18 +30,20 @@ oo::define ::LocalPlayerInputIdFactory {
         my jset playerIdToDeviceId {}
         my jset playersInPlay {}
         my jset totalDevicesMapped 0
+    }
+    method initFields_LocalPlayerInputIdFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset MAX_NUMBER_OF_PLAYERS 6
         my jset MAX_FAST_DEVICEID 65
-        my jset deviceIdToplayerId [jarray [my jget MAX_FAST_DEVICEID] 0]
-        my jset playerIdToDeviceId [jarray [my jget MAX_NUMBER_OF_PLAYERS] 0]
-        my jset playersInPlay [jarray [my jget MAX_NUMBER_OF_PLAYERS] false]
+        my jset deviceIdToplayerId [jarray [my jget MAX_FAST_DEVICEID] 0 {INT}]
+        my jset playerIdToDeviceId [jarray [my jget MAX_NUMBER_OF_PLAYERS] 0 {INT}]
+        my jset playersInPlay [jarray [my jget MAX_NUMBER_OF_PLAYERS] false {BOOLEAN}]
         my jset totalDevicesMapped 0
         return
     }
     
-
     constructor {} {
+        my initDefaults_LocalPlayerInputIdFactory
         next
         my initFields_LocalPlayerInputIdFactory
         for {set index [jint [expr {[[my jget deviceIdToplayerId] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
@@ -74,12 +76,12 @@ oo::define ::LocalPlayerInputIdFactory {
         if {[expr {$deviceId < [my jget MAX_FAST_DEVICEID]}]} {
             [my jget deviceIdToplayerId] set $deviceId $index
         } else {
-            [my jget logUtil] putF [[[[[::StringMaker new] append "Added DeviceId: "] appendint $deviceId] append " beyond fast Id list"] toString] [self] "getPlayerForDevice"
+            [my jget logUtil] putF [jstr [[[[::StringMaker new] append "Added DeviceId: "] appendint $deviceId] append " beyond fast Id list"]] [self] "getPlayerForDevice"
         }
         [my jget playerIdToDeviceId] set $index $deviceId
         [::AnalogLocationInputFactory::getInstance] addPlayer [my jget totalDevicesMapped]
         my jpostinc totalDevicesMapped 1
-        [my jget logUtil] putF [[[[[[[[::StringMaker new] append "Added DeviceId: "] appendint $deviceId] append " at: "] appendint $index] append " Total: "] appendint [my jget totalDevicesMapped]] toString] [self] "getPlayerForDevice"
+        [my jget logUtil] putF [jstr [[[[[[[::StringMaker new] append "Added DeviceId: "] appendint $deviceId] append " at: "] appendint $index] append " Total: "] appendint [my jget totalDevicesMapped]]] [self] "getPlayerForDevice"
         return $index
     }
     
@@ -101,13 +103,13 @@ oo::define ::LocalPlayerInputIdFactory {
     
 
     method setPlayerInPlay {playerInputId} {
-        [my jget logUtil] putF [[[[::StringMaker new] append "Setting PlayerInPlay with playerInputId: "] appendint $playerInputId] toString] [self] "setPlayerInPlay"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Setting PlayerInPlay with playerInputId: "] appendint $playerInputId]] [self] "setPlayerInPlay"
         [my jget playersInPlay] set $playerInputId true
     }
     
 
     method setPlayerOutOfPlay {playerInputId} {
-        [my jget logUtil] putF [[[[::StringMaker new] append "Setting PlayerOutOfPlay with playerInputId: "] appendint $playerInputId] toString] [self] "setPlayerOutOfPlay"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Setting PlayerOutOfPlay with playerInputId: "] appendint $playerInputId]] [self] "setPlayerOutOfPlay"
         [my jget playersInPlay] set $playerInputId false
     }
     
@@ -116,6 +118,7 @@ oo::define ::LocalPlayerInputIdFactory {
         return [my jget playersInPlay]
     }
 }
+jregisterclass {org.allbinary.game.input.LocalPlayerInputIdFactory} ::LocalPlayerInputIdFactory
 
 namespace eval ::LocalPlayerInputIdFactory {
     variable instanceValue {}

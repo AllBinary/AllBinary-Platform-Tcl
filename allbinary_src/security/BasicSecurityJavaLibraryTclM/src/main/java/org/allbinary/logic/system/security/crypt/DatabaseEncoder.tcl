@@ -44,12 +44,12 @@ namespace eval ::DatabaseEncoder {
             set array $value
             set stringBuffer [::StringMaker new]
             for {set index 0} {[expr {$index < [$array length]}]} {jpostincr index 1} {
-                $stringBuffer append [[$array get $index] toString]
+                $stringBuffer append [jstr [$array get $index]]
                 if {[expr {$index < [jint [expr {[$array length] - 1}]]}]} {
                     $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
                 }
             }
-            return [$stringBuffer toString]
+            return [jstr $stringBuffer]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]

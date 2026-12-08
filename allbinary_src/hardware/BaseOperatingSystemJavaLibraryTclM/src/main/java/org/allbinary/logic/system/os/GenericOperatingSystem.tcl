@@ -22,22 +22,24 @@ oo::class create ::GenericOperatingSystem {
 }
 
 oo::define ::GenericOperatingSystem {
-    method initFields_GenericOperatingSystem {} {
+    method initDefaults_GenericOperatingSystem {} {
         my jset osName {}
         my jset osArch {}
         my jset osVersion {}
         my jset characterSet {}
         my jset scalable false
-        my jset osName {}
-        my jset osArch {}
-        my jset osVersion {}
+    }
+    method initFields_GenericOperatingSystem {} {
+        
+        
+        
         my jset characterSet [::CharacterSet new]
         my jset scalable false
         return
     }
     
-
     constructor {} {
+        my initDefaults_GenericOperatingSystem
         next
         my initFields_GenericOperatingSystem
         set systemProperties [::SystemProperties::getInstance]
@@ -118,9 +120,10 @@ oo::define ::GenericOperatingSystem {
         $osBuffer append $NEW_LINE
         $osBuffer append [[::StringUtil::getInstance] toString1 [my getCharacterSet]]
         $osBuffer append $NEW_LINE
-        return [$osBuffer toString]
+        return [jstr $osBuffer]
     }
 }
+jregisterclass {org.allbinary.logic.system.os.GenericOperatingSystem} ::GenericOperatingSystem {::OperatingSystemInterface}
 
 namespace eval ::GenericOperatingSystem {
 }

@@ -23,12 +23,14 @@ oo::class create ::GameInitializedEventHandler {
 }
 
 oo::define ::GameInitializedEventHandler {
+    method initDefaults_GameInitializedEventHandler {} {
+    }
     method initFields_GameInitializedEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameInitializedEventHandler
         next
         my initFields_GameInitializedEventHandler
     }
@@ -36,10 +38,11 @@ oo::define ::GameInitializedEventHandler {
     
 
     method process {eventObject eventListenerInterface} {
-        set gameInitializedListenerInterface ($eventListenerInterface)
+        set gameInitializedListenerInterface $eventListenerInterface
         $gameInitializedListenerInterface onGameInitialized $eventObject
     }
 }
+jregisterclass {org.allbinary.game.configuration.event.GameInitializedEventHandler} ::GameInitializedEventHandler
 
 namespace eval ::GameInitializedEventHandler {
     variable gameKeyEventHandlerValue {}

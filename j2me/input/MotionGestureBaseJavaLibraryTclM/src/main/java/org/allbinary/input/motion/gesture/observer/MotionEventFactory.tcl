@@ -22,16 +22,18 @@ oo::class create ::MotionEventFactory {
 }
 
 oo::define ::MotionEventFactory {
-    method initFields_MotionEventFactory {} {
+    method initDefaults_MotionEventFactory {} {
         my jset source {}
         my jset id 0
+    }
+    method initFields_MotionEventFactory {} {
         
         
         return
     }
     
-
     constructor {source id} {
+        my initDefaults_MotionEventFactory
         next
         my initFields_MotionEventFactory
         my jset source $source
@@ -42,7 +44,7 @@ oo::define ::MotionEventFactory {
 
     method getInstance {} {
         set inputFactory [::InputFactory::getInstance]
-        set input [$inputFactory getInstanceById [MotionEventFactory jpostinc index 1]]
+        set input [$inputFactory getInstanceById [jstaticinc ::MotionEventFactory index 1 true]]
         if {[expr {$input eq [$inputFactory jget NO_INPUT]}]} {
             return [::MotionGestureEvent new [my jget source] [my jget id] [[::TouchMotionGestureFactory::getInstance] jget NO_MOTION]]
         } else {
@@ -50,6 +52,7 @@ oo::define ::MotionEventFactory {
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.observer.MotionEventFactory} ::MotionEventFactory {::AllBinaryEventObjectFactoryInterface}
 
 namespace eval ::MotionEventFactory {
     variable indexValue {}

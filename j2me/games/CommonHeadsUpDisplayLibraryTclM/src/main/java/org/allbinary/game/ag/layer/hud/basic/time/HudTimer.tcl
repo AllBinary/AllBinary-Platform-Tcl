@@ -22,7 +22,7 @@ oo::class create ::HudTimer {
 }
 
 oo::define ::HudTimer {
-    method initFields_HudTimer {} {
+    method initDefaults_HudTimer {} {
         my jset startTime 0
         my jset hundredthTime 0
         my jset maxTime 0
@@ -32,20 +32,22 @@ oo::define ::HudTimer {
         my jset primitiveLongUtil {}
         my jset MAX {}
         my jset gameTickTimeDelayHelper {}
+    }
+    method initFields_HudTimer {} {
         my jset startTime [expr {-1}]
-        my jset hundredthTime 0
         
-        my jset modifier 0
+        
+        
         my jset hundrethsString [[::PrimitiveLongSingleton::getInstance] jget ZERO]
         my jset totalDigits 1
         
-        my jset MAX [jarrayfrom [list [scan "L" %c] [scan "O" %c] [scan "L" %c]]]
+        my jset MAX [jarrayfrom [list [scan "L" %c] [scan "O" %c] [scan "L" %c]] {CHAR}]
         my jset gameTickTimeDelayHelper [::GameTickTimeDelayHelperFactory::getInstance]
         return
     }
     
-
     constructor {maxTime} {
+        my initDefaults_HudTimer
         next
         my initFields_HudTimer
         my jset primitiveLongUtil [::PrimitiveLongUtil::createPowerOfTen $maxTime]
@@ -66,7 +68,7 @@ oo::define ::HudTimer {
 
     method update {} {
         set lastLowerTime [my jget hundredthTime]
-        set currentTime ([expr {([expr {[my jget modifier] + [[my jget gameTickTimeDelayHelper] jget startTime]}]) - [my jget startTime]}])
+        set currentTime [expr {[expr {[my jget modifier] + [[my jget gameTickTimeDelayHelper] jget startTime]}] - [my jget startTime]}]
         if {[expr {$currentTime < 0}]} {
             set currentTime 0
         }
@@ -101,6 +103,7 @@ oo::define ::HudTimer {
         return [my jget totalDigits]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.time.HudTimer} ::HudTimer
 
 namespace eval ::HudTimer {
 }

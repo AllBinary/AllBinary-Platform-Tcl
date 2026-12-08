@@ -22,13 +22,15 @@ oo::class create ::FrameUtil {
 }
 
 oo::define ::FrameUtil {
+    method initDefaults_FrameUtil {} {
+    }
     method initFields_FrameUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_FrameUtil
         next
         my initFields_FrameUtil
     }
@@ -48,20 +50,21 @@ oo::define ::FrameUtil {
     method adjustAngleToFrameAngle {currentAngle} {
         set angleFactory [::AngleFactory::getInstance]
         if {[expr {$currentAngle > 359}]} {
-            set currentAngle ([expr {$currentAngle - [$angleFactory jget TOTAL_ANGLE]}])
+            set currentAngle [jint [expr {$currentAngle - [jint [$angleFactory jget TOTAL_ANGLE]]}]]
             while {[expr {$currentAngle > 359}]} {
-                set currentAngle ([expr {$currentAngle - [$angleFactory jget TOTAL_ANGLE]}])
+                set currentAngle [jint [expr {$currentAngle - [jint [$angleFactory jget TOTAL_ANGLE]]}]]
             }
         }
         if {[expr {$currentAngle < 0}]} {
-            set currentAngle ([expr {$currentAngle + [$angleFactory jget TOTAL_ANGLE]}])
+            set currentAngle [jint [expr {$currentAngle + [jint [$angleFactory jget TOTAL_ANGLE]]}]]
             while {[expr {$currentAngle < 0}]} {
-                set currentAngle ([expr {$currentAngle + [$angleFactory jget TOTAL_ANGLE]}])
+                set currentAngle [jint [expr {$currentAngle + [jint [$angleFactory jget TOTAL_ANGLE]]}]]
             }
         }
         return $currentAngle
     }
 }
+jregisterclass {org.allbinary.math.FrameUtil} ::FrameUtil
 
 namespace eval ::FrameUtil {
     variable instanceValue {}

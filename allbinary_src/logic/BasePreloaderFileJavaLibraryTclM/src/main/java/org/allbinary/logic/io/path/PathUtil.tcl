@@ -23,39 +23,41 @@ oo::class create ::PathUtil {
 }
 
 oo::define ::PathUtil {
-    method initFields_PathUtil {} {
+    method initDefaults_PathUtil {} {
         my jset abPathData {}
         my jset filePathData {}
+    }
+    method initFields_PathUtil {} {
         my jset abPathData [::AbPathData::getInstance]
         my jset filePathData [::FilePathData::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_PathUtil
         next
         my initFields_PathUtil
     }
     
 
     method getExtensionWithAbFilePath {abFilePath} {
-        return [[my jget abPathData] getExtension [$abFilePath toString]]
+        return [[my jget abPathData] getExtension [jstr $abFilePath]]
     }
     
 
     method getExtensionWithAbPath {abPath} {
-        return [[my jget abPathData] getExtension [$abPath toString]]
+        return [[my jget abPathData] getExtension [jstr $abPath]]
     }
     
 
     method getWithoutExtensionWithAbFilePath {abFilePath} {
-        return [my getWithoutExtension [$abFilePath toString]]
+        return [my getWithoutExtension [jstr $abFilePath]]
     }
     
 
     method getWithoutExtensionWithAbPath {abPath} {
-        return [my getWithoutExtension [$abPath toString]]
+        return [my getWithoutExtension [jstr $abPath]]
     }
     
 
@@ -103,7 +105,7 @@ oo::define ::PathUtil {
 
     method adjustStart {path} {
         if {[expr {![my isValidStart $path]}]} {
-            set path [string cat [jstr [[my jget abPathData] jget SEPARATOR]] $path]
+            set path [string cat [[my jget abPathData] jget SEPARATOR] $path]
         }
         return $path
     }
@@ -111,7 +113,7 @@ oo::define ::PathUtil {
 
     method adjustEnd {path} {
         if {[expr {![my isValidEnd $path]}]} {
-            set path [string cat $path [jstr [[my jget abPathData] jget SEPARATOR]]]
+            set path [string cat $path [[my jget abPathData] jget SEPARATOR]]
         }
         return $path
     }
@@ -122,7 +124,7 @@ oo::define ::PathUtil {
         if {[$stringValidationUtil isEmpty $path]} {
             return [[my jget abPathData] jget SEPARATOR]
         }
-        if {[expr {[string first "\\" $path] >= 0}]} {
+        if {[expr {[jstringfind $path "\\" first] >= 0}]} {
             set path [jreplace $path [scan "\\" %c] [[my jget abPathData] jget SEPARATORCHAR]]
         }
         return $path
@@ -130,9 +132,9 @@ oo::define ::PathUtil {
     
 
     method removeNameFromPath {path} {
-        set endIndex [jlastindexof $path [[my jget abPathData] jget SEPARATOR]]
+        set endIndex [jstringfind $path [[my jget abPathData] jget SEPARATOR] last]
         if {[expr {$endIndex < 0}]} {
-            set endIndex [jlastindexof $path [[my jget filePathData] jget SEPARATORCHAR]]
+            set endIndex [jstringfind $path [jchar [[my jget filePathData] jget SEPARATORCHAR]] last]
         }
         if {[expr {$endIndex < 0}]} {
             return [::AbPath::createAbPath]
@@ -145,6 +147,7 @@ oo::define ::PathUtil {
         }
     }
 }
+jregisterclass {org.allbinary.logic.io.path.PathUtil} ::PathUtil
 
 namespace eval ::PathUtil {
     variable instanceValue {}

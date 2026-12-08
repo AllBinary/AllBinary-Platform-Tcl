@@ -22,11 +22,14 @@ oo::class create ::SpecialMessageUtil {
 }
 
 oo::define ::SpecialMessageUtil {
+    method initDefaults_SpecialMessageUtil {} {
+    }
     method initFields_SpecialMessageUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SpecialMessageUtil
         next
         my initFields_SpecialMessageUtil
     }
@@ -37,7 +40,7 @@ oo::define ::SpecialMessageUtil {
         set stringBuffer [::StringMaker new]
         $stringBuffer append [::Memory::getInfo]
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
-        $stringBuffer append [[::GameStatisticsFactory::getInstance] toString]
+        $stringBuffer append [jstr [::GameStatisticsFactory::getInstance]]
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         $stringBuffer append " Option: "
         if {[[::Features::getInstance] isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL_AUTO_SELECT]]} {
@@ -45,9 +48,10 @@ oo::define ::SpecialMessageUtil {
         } else {
             $stringBuffer append [[[::OpenGLFeatureFactory::getInstance] jget OPENGL_MINIMUM] getName]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.canvas.SpecialMessageUtil} ::SpecialMessageUtil
 
 namespace eval ::SpecialMessageUtil {
     variable SINGLETONValue {}

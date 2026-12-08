@@ -23,16 +23,19 @@ oo::class create ::GameConfigurationGauge {
 }
 
 oo::define ::GameConfigurationGauge {
+    method initDefaults_GameConfigurationGauge {} {
+    }
     method initFields_GameConfigurationGauge {} {
         return
     }
     
-
     constructor {gameConfiguration} {
-        next [$gameConfiguration getName] [[$gameConfiguration isModifiable] booleanValue] [expr {[[$gameConfiguration getMaxValue] intValue] - [[$gameConfiguration getMinValue] intValue]}] [expr {[[$gameConfiguration getValue] intValue] - [[$gameConfiguration getMinValue] intValue]}]
+        my initDefaults_GameConfigurationGauge
+        next [$gameConfiguration getName] [junbox [$gameConfiguration isModifiable] booleanValue] [expr {[junbox [$gameConfiguration getMaxValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}] [expr {[junbox [$gameConfiguration getValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]
         my initFields_GameConfigurationGauge
     }
 }
+jregisterclass {org.allbinary.game.configuration.GameConfigurationGauge} ::GameConfigurationGauge
 
 namespace eval ::GameConfigurationGauge {
 }

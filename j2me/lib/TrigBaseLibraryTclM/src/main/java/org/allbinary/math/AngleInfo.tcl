@@ -22,10 +22,12 @@ oo::class create ::AngleInfo {
 }
 
 oo::define ::AngleInfo {
-    method initFields_AngleInfo {} {
+    method initDefaults_AngleInfo {} {
         my jset angleIncrementInfo {}
         my jset angle 0
         my jset frameUtil {}
+    }
+    method initFields_AngleInfo {} {
         
         my jset angle 0
         my jset frameUtil [::FrameUtil::getInstance]
@@ -33,8 +35,8 @@ oo::define ::AngleInfo {
     }
     
     
-
     constructor {angleIncrementInfo} {
+        my initDefaults_AngleInfo
         next
         my initFields_AngleInfo
         my jset angleIncrementInfo $angleIncrementInfo
@@ -42,7 +44,7 @@ oo::define ::AngleInfo {
     
 
     method adjustAngle {frame} {
-        set newAngle [expr {[expr {[[my jget angleIncrementInfo] getAngleIncrement] * $frame}] - 90}]
+        set newAngle [jint [expr {[jint [expr {[jint [[my jget angleIncrementInfo] getAngleIncrement]] * $frame}]] - 90}]]
         my setAngle [jshort [[my jget frameUtil] adjustAngleToFrameAngle $newAngle]]
     }
     
@@ -68,9 +70,10 @@ oo::define ::AngleInfo {
         $stringBuffer appendshort [my jget angle]
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         $stringBuffer append [[::StringUtil::getInstance] toString1 [my getAngleIncrementInfo]]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.math.AngleInfo} ::AngleInfo
 
 namespace eval ::AngleInfo {
     variable ANGLEValue {}

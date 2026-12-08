@@ -23,28 +23,30 @@ oo::class create ::WeaponProperties {
 }
 
 oo::define ::WeaponProperties {
-    method initFields_WeaponProperties {} {
+    method initDefaults_WeaponProperties {} {
         my jset reloadTime 0
         my jset targetingTime 0
         my jset speed {}
         my jset MAX 0
         my jset ZERO 0
-        my jset reloadTime 0
-        my jset targetingTime 0
+    }
+    method initFields_WeaponProperties {} {
+        
+        
         my jset speed [::BasicDecimal::staticGet_ZERO_BIGDECIMAL]
         my jset MAX 10240
         my jset ZERO 0
         return
     }
     
-
     constructor {reloadTime targetingTime speed damage dissipation} {
+        my initDefaults_WeaponProperties
         next
         my initFields_WeaponProperties
         if {[expr {[expr {[expr {$speed < [my jget MAX]}] && [expr {$speed != 0}]}] && [expr {![::WeaponProperties::staticGet_messageSent]}]}]} {
             set MESSAGE "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: "
             set commonStrings [::CommonStrings::getInstance]
-            ::PreLogUtil::put [[[[::StringMaker new] append $MESSAGE] appendlong $speed] toString] [self] [$commonStrings jget CONSTRUCTOR]
+            ::PreLogUtil::put [jstr [[[::StringMaker new] append $MESSAGE] appendlong $speed]] [self] [$commonStrings jget CONSTRUCTOR]
             ::WeaponProperties::staticSet_messageSent true
         }
         my setReloadTime $reloadTime
@@ -53,10 +55,10 @@ oo::define ::WeaponProperties {
         my setDissipation $dissipation
         my setSpeed [::BasicDecimal new $speed]
         if {[expr {$dissipation != [my jget ZERO]}]} {
-            set unscaledDamage [expr {[[my jget speed] getUnscaled] * $damage}]
-            set scaledDissipation [expr {$dissipation * [[my jget speed] getScaledFactorValue]}]
-            set value ([jdiv $unscaledDamage $scaledDissipation])
-            my setRange [jdiv [jint ([jlong [expr {$value * 9}]])] 10]
+            set unscaledDamage [jlong [expr {[[my jget speed] getUnscaled] * $damage}]]
+            set scaledDissipation [jint [expr {[jint $dissipation] * [[my jget speed] getScaledFactorValue]}]]
+            set value [jdiv $unscaledDamage $scaledDissipation]
+            my setRange [jdiv [jint [jlong [expr {$value * 9}]]] 10]
         }
     }
     
@@ -92,33 +94,34 @@ oo::define ::WeaponProperties {
     
 
     method getDamageI {range} {
-        return [expr {[my getDamage] - ([expr {([expr {[my getDissipation] * $range}]) / [[my jget speed] getScaled]}])}]
+        return [jint [expr {[my getDamage] - [jdiv [jint [expr {[jint [my getDissipation]] * $range}]] [[my jget speed] getScaled]]}]]
     }
     
 
     method toStringArray {} {
         set index 0
-        set stringArray [jarray 3 {}]
+        set stringArray [jarray 3 {} {ClassOrInterfaceType}]
         set stringBuffer [::StringMaker new]
-        $stringArray set [jpostincr index 1] [[[$stringBuffer append [::WeaponProperties::staticGet_DAMAGE]] appendint [jint [my getDamage]]] toString]
+        $stringArray set [jpostincr index 1] [jstr [[$stringBuffer append [::WeaponProperties::staticGet_DAMAGE]] appendint [my getDamage]]]
         $stringBuffer delete 0 [$stringBuffer length]
-        $stringArray set [jpostincr index 1] [[[$stringBuffer append [::WeaponProperties::staticGet_RANGE]] appendint [jint [my getRange]]] toString]
+        $stringArray set [jpostincr index 1] [jstr [[$stringBuffer append [::WeaponProperties::staticGet_RANGE]] appendint [my getRange]]]
         $stringBuffer delete 0 [$stringBuffer length]
-        $stringArray set [jpostincr index 1] [[[$stringBuffer append [::WeaponProperties::staticGet_RELOAD]] appendlong [my getReloadTime]] toString]
+        $stringArray set [jpostincr index 1] [jstr [[$stringBuffer append [::WeaponProperties::staticGet_RELOAD]] appendlong [my getReloadTime]]]
         return $stringArray
     }
     
 
     method toString {} {
         set stringBuffer [::StringMaker new]
-        [$stringBuffer append [::WeaponProperties::staticGet_DAMAGE]] appendint [jint [my getDamage]]
+        [$stringBuffer append [::WeaponProperties::staticGet_DAMAGE]] appendint [my getDamage]
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
-        [$stringBuffer append [::WeaponProperties::staticGet_RANGE]] appendint [jint [my getRange]]
+        [$stringBuffer append [::WeaponProperties::staticGet_RANGE]] appendint [my getRange]
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         [$stringBuffer append [::WeaponProperties::staticGet_RELOAD]] appendlong [my getReloadTime]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.combat.weapon.WeaponProperties} ::WeaponProperties
 
 namespace eval ::WeaponProperties {
     variable NULL_WEAPON_PROPERTIESValue {}

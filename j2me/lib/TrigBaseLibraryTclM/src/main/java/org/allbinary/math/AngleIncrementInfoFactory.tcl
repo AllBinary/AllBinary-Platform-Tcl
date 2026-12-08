@@ -22,13 +22,16 @@ oo::class create ::AngleIncrementInfoFactory {
 }
 
 oo::define ::AngleIncrementInfoFactory {
-    method initFields_AngleIncrementInfoFactory {} {
+    method initDefaults_AngleIncrementInfoFactory {} {
         my jset angleIncrementInfo {}
-        my jset angleIncrementInfo [jarray [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] {}]
+    }
+    method initFields_AngleIncrementInfoFactory {} {
+        my jset angleIncrementInfo [jarray [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] {} {ClassOrInterfaceType}]
         return
     }
 
     constructor {} {
+        my initDefaults_AngleIncrementInfoFactory
         next
         my initFields_AngleIncrementInfoFactory
     }
@@ -36,7 +39,7 @@ oo::define ::AngleIncrementInfoFactory {
     
 
     method getAt {angleIncrement} {
-        set halfAngleIncrement ([expr {[jint $angleIncrement] >> 1}])
+        set halfAngleIncrement [expr {[jint $angleIncrement] >> 1}]
         set angleIncrementInfo {}
         set angleIncrementInfoCanBeNull [[my jget angleIncrementInfo] get $halfAngleIncrement]
         if {[expr {$angleIncrementInfoCanBeNull eq {}}]} {
@@ -49,6 +52,7 @@ oo::define ::AngleIncrementInfoFactory {
         return $angleIncrementInfo
     }
 }
+jregisterclass {org.allbinary.math.AngleIncrementInfoFactory} ::AngleIncrementInfoFactory
 
 namespace eval ::AngleIncrementInfoFactory {
     variable instanceValue {}

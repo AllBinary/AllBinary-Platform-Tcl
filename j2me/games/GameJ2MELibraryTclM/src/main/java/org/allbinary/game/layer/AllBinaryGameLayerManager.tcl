@@ -23,11 +23,13 @@ oo::class create ::AllBinaryGameLayerManager {
 }
 
 oo::define ::AllBinaryGameLayerManager {
-    method initFields_AllBinaryGameLayerManager {} {
+    method initDefaults_AllBinaryGameLayerManager {} {
         my jset backgroundBasicColor {}
         my jset foregroundBasicColor {}
         my jset gameInfo {}
         my jset playerGameInputCompositeInterface {}
+    }
+    method initFields_AllBinaryGameLayerManager {} {
         
         
         
@@ -36,15 +38,15 @@ oo::define ::AllBinaryGameLayerManager {
     }
     
     
-
     constructor {backgroundBasicColor foregroundBasicColor gameInfo} {
+        my initDefaults_AllBinaryGameLayerManager
         next
         my initFields_AllBinaryGameLayerManager
         my jset backgroundBasicColor $backgroundBasicColor
         my jset foregroundBasicColor $foregroundBasicColor
         set itemColorFactory [::ItemColorFactory::getInstance]
-        $itemColorFactory jset INVERT_PAINT [[my jget backgroundBasicColor] intValue]
-        $itemColorFactory jset PAINT [[my jget foregroundBasicColor] intValue]
+        $itemColorFactory jset INVERT_PAINT [junbox [my jget backgroundBasicColor] intValue]
+        $itemColorFactory jset PAINT [junbox [my jget foregroundBasicColor] intValue]
         my jset gameInfo $gameInfo
     }
     
@@ -65,7 +67,7 @@ oo::define ::AllBinaryGameLayerManager {
 
     method setBackgroundBasicColor {backgroundBasicColor} {
         my jset backgroundBasicColor $backgroundBasicColor
-        [::ItemColorFactory::getInstance] jset INVERT_PAINT [[my jget backgroundBasicColor] intValue]
+        [::ItemColorFactory::getInstance] jset INVERT_PAINT [junbox [my jget backgroundBasicColor] intValue]
     }
     
 
@@ -76,7 +78,7 @@ oo::define ::AllBinaryGameLayerManager {
 
     method setForegroundBasicColor {foregroundBasicColor} {
         my jset foregroundBasicColor $foregroundBasicColor
-        [::ItemColorFactory::getInstance] jset PAINT [[my jget foregroundBasicColor] intValue]
+        [::ItemColorFactory::getInstance] jset PAINT [junbox [my jget foregroundBasicColor] intValue]
     }
     
 
@@ -91,7 +93,7 @@ oo::define ::AllBinaryGameLayerManager {
     
 
     method setLayerProcessorList {list} {
-        set layerProcessorInterfaceArray [jarray [$list size] {}]
+        set layerProcessorInterfaceArray [jarray [$list size] {} {ClassOrInterfaceType}]
         set size [$layerProcessorInterfaceArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             $layerProcessorInterfaceArray set $index [[$list jget objectArray] get $index]
@@ -109,6 +111,7 @@ oo::define ::AllBinaryGameLayerManager {
         return [my jget playerGameInputCompositeInterface]
     }
 }
+jregisterclass {org.allbinary.game.layer.AllBinaryGameLayerManager} ::AllBinaryGameLayerManager
 
 namespace eval ::AllBinaryGameLayerManager {
     variable NULL_ALLBINARY_LAYER_MANAGERValue {}

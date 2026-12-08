@@ -62,7 +62,7 @@ oo::define ::ScrollSelectionForm {
     method init {args} {
         if {[llength $args] == 2} {
             lassign $args rectangle formType
-        next $rectangle $formType
+        my [jsupermethod [self class] init] $rectangle $formType
         set formTypeFactory [::FormTypeFactory::getInstance]
         if {[expr {$formType eq [$formTypeFactory jget HORIZONTAL_FORM]}]} {
             my jset scrollSelectionFormFormTypeItemIndexPaintable [::ScrollSelectionFormHorizontalPaintable new [self]]
@@ -116,7 +116,7 @@ oo::define ::ScrollSelectionForm {
     
 
     method append {item} {
-        return [next $item]
+        return [my [jsupermethod [self class] append] $item]
     }
     
 
@@ -161,7 +161,7 @@ oo::define ::ScrollSelectionForm {
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         $stringBuffer append [$commonLabels jget TOTAL_LABEL]
         $stringBuffer appendint $size
-        [my jget logUtil] putF [$stringBuffer toString] [self] [::ScrollSelectionForm::staticGet_GET_SELECTED_INDEX]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] [::ScrollSelectionForm::staticGet_GET_SELECTED_INDEX]
         set item {}
         set width 0
         set height 0
@@ -178,7 +178,7 @@ oo::define ::ScrollSelectionForm {
                 $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
                 $stringBuffer append [$commonLabels jget INDEX_LABEL]
                 $stringBuffer appendint $index
-                [my jget logUtil] putF [$stringBuffer toString] [self] [::ScrollSelectionForm::staticGet_GET_SELECTED_INDEX]
+                [my jget logUtil] putF [jstr $stringBuffer] [self] [::ScrollSelectionForm::staticGet_GET_SELECTED_INDEX]
                 return $index
             }
             if {[expr {[my jget formType] == [$formTypeFactory jget HORIZONTAL_FORM]}]} {
@@ -236,7 +236,7 @@ oo::define ::ScrollSelectionForm {
 
     method isInForm {point} {
         if {[[my jget rectangleCollisionUtil] isInside [my jget x] [expr {[my jget y] - [my jget halfBorder]}] [jint [expr {[[my jget rectangle] getMaxX] + [my jget border]}]] [jint [expr {[[my jget rectangle] getMaxY] + [my jget border]}]] [$point getX] [$point getY]]} {
-            [my jget logUtil] putF [[[[::StringMaker new] append [[::StringUtil::getInstance] toString1 $point]] append [::ScrollSelectionForm::staticGet_INSIDE_FORM]] toString] [self] [::ScrollSelectionForm::staticGet_IS_IN_FORM]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::StringUtil::getInstance] toString1 $point]] append [::ScrollSelectionForm::staticGet_INSIDE_FORM]]] [self] [::ScrollSelectionForm::staticGet_IS_IN_FORM]
             return true
         }
         return false
@@ -248,7 +248,7 @@ oo::define ::ScrollSelectionForm {
         $item paintXY $graphics $x $y
         set width [$item getMinimumWidth]
         set height [$item getMinimumHeight]
-        $graphics setColor [[my getButtonBasicColor] intValue]
+        $graphics setColor [junbox [my getButtonBasicColor] intValue]
         set adjustedBorder 3
         $graphics drawRect [jint [expr {[jint [expr {$x - [my jget halfBorder]}]] - $adjustedBorder}]] [jint [expr {[jint [expr {$y - [my jget halfBorder]}]] - $adjustedBorder}]] [jint [expr {[jint [expr {$width + [my jget border]}]] + [my jget adjustedExtraBorder]}]] [jint [expr {[jint [expr {$height + [my jget border]}]] + [my jget adjustedExtraBorder]}]]
         return [[my jget scrollSelectionFormFormTypeItemIndexPaintable] paint $graphics $index $item $x $y]
@@ -259,7 +259,7 @@ oo::define ::ScrollSelectionForm {
     
 
     method paintUnselectedItem {graphics index item x y} {
-        $graphics setColor [[my getButtonBasicColor] intValue]
+        $graphics setColor [junbox [my getButtonBasicColor] intValue]
         $item paintUnselected $graphics $x $y
         return [[my jget scrollSelectionFormFormTypeItemIndexPaintable] paint $graphics $index $item $x $y]
     }

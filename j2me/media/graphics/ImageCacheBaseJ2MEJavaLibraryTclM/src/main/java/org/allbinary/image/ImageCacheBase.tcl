@@ -22,7 +22,7 @@ oo::class create ::ImageCacheBase {
 }
 
 oo::define ::ImageCacheBase {
-    method initFields_ImageCacheBase {} {
+    method initDefaults_ImageCacheBase {} {
         my jset logUtil {}
         my jset imageFactory {}
         my jset hashtable {}
@@ -33,21 +33,23 @@ oo::define ::ImageCacheBase {
         my jset availableListOfList {}
         my jset volume 0
         my jset nextIndex 0
+    }
+    method initFields_ImageCacheBase {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset imageFactory [::ImageFactory::getInstance]
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
         my jset SIZE 128
-        my jset widths [jarray [my jget SIZE] 0]
-        my jset heights [jarray [my jget SIZE] 0]
-        my jset listOfList [jarray [my jget SIZE] {}]
-        my jset availableListOfList [jarray [my jget SIZE] {}]
+        my jset widths [jarray [my jget SIZE] 0 {INT}]
+        my jset heights [jarray [my jget SIZE] 0 {INT}]
+        my jset listOfList [jarray [my jget SIZE] {} {ClassOrInterfaceType}]
+        my jset availableListOfList [jarray [my jget SIZE] {} {ClassOrInterfaceType}]
         my jset volume 0
         my jset nextIndex 0
         return
     }
     
-
     constructor {} {
+        my initDefaults_ImageCacheBase
         next
         my initFields_ImageCacheBase
         for {set index [jint [expr {[[my jget listOfList] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
@@ -73,7 +75,7 @@ oo::define ::ImageCacheBase {
             [[my jget availableListOfList] get $index] clear
             [[my jget availableListOfList] get $index] addAllList [[my jget listOfList] get $index]
         }
-        [my jget logUtil] putF [[[[::StringMaker new] append "ImageCache: "] append [my toString]] toString] [self] "releaseAll"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "ImageCache: "] append [jstr [self]]]] [self] "releaseAll"
     }
     
 
@@ -102,12 +104,12 @@ oo::define ::ImageCacheBase {
     
 
     method get {caller width height} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getWithKey {key} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -138,7 +140,7 @@ oo::define ::ImageCacheBase {
             $stringBuffer append " available: "
             $stringBuffer appendint $totalAvailable
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -154,6 +156,7 @@ oo::define ::ImageCacheBase {
     method initProgress {} {
     }
 }
+jregisterclass {org.allbinary.image.ImageCacheBase} ::ImageCacheBase
 
 namespace eval ::ImageCacheBase {
 }

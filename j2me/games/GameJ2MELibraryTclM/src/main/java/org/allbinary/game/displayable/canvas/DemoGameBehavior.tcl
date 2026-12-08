@@ -22,13 +22,16 @@ oo::class create ::DemoGameBehavior {
 }
 
 oo::define ::DemoGameBehavior {
-    method initFields_DemoGameBehavior {} {
+    method initDefaults_DemoGameBehavior {} {
         my jset logUtil {}
+    }
+    method initFields_DemoGameBehavior {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_DemoGameBehavior
         next
         my initFields_DemoGameBehavior
     }
@@ -74,13 +77,14 @@ oo::define ::DemoGameBehavior {
 
     method run {allBinaryGameCanvas} {
         set commonStrings [::CommonStrings::getInstance]
-        [my jget logUtil] putF [[[::GameTypeFactory::getInstance] jget BOT] toString] [self] [$commonStrings jget RUN]
+        [my jget logUtil] putF [jstr [[::GameTypeFactory::getInstance] jget BOT]] [self] [$commonStrings jget RUN]
     }
     
 
     method setHighScore {abeClientInformation allBinaryGameCanvas name score autoSubmit isLast} {
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.DemoGameBehavior} ::DemoGameBehavior
 
 namespace eval ::DemoGameBehavior {
     variable instanceValue {}

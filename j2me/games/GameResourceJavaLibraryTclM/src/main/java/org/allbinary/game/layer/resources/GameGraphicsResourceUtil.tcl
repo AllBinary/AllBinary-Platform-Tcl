@@ -89,7 +89,7 @@ oo::define ::GameGraphicsResourceUtil {
         } else {
             ::error [jexception Exception "None/Unknown Main Image Resource Type Specified"]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 

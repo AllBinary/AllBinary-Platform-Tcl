@@ -22,18 +22,20 @@ oo::class create ::Rectangle {
 }
 
 oo::define ::Rectangle {
-    method initFields_Rectangle {} {
+    method initDefaults_Rectangle {} {
         my jset point {}
         my jset width 0
         my jset height 0
+    }
+    method initFields_Rectangle {} {
         
         
         
         return
     }
     
-
     constructor {point width height} {
+        my initDefaults_Rectangle
         next
         my initFields_Rectangle
         my jset point $point
@@ -53,12 +55,12 @@ oo::define ::Rectangle {
     
 
     method getMaxX {} {
-        return [expr {[[my jget point] getX] + [my jget width]}]
+        return [jint [expr {[[my jget point] getX] + [my jget width]}]]
     }
     
 
     method getMaxY {} {
-        return [expr {[[my jget point] getY] + [my jget height]}]
+        return [jint [expr {[[my jget point] getY] + [my jget height]}]]
     }
     
 
@@ -84,7 +86,7 @@ oo::define ::Rectangle {
 
     method toString {} {
         set stringBuffer [::StringMaker new]
-        $stringBuffer append [[my getPoint] toString]
+        $stringBuffer append [jstr [my getPoint]]
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         $stringBuffer append [[::CommonLabels::getInstance] jget WIDTH_LABEL]
         $stringBuffer appendint [my getWidth]
@@ -95,9 +97,10 @@ oo::define ::Rectangle {
         $stringBuffer appendint [my getMaxX]
         $stringBuffer append " MaxY: "
         $stringBuffer appendint [my getMaxY]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.graphics.Rectangle} ::Rectangle
 
 namespace eval ::Rectangle {
 }

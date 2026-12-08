@@ -23,18 +23,20 @@ oo::class create ::NoZBasicConstantVelocityMovement {
 }
 
 oo::define ::NoZBasicConstantVelocityMovement {
-    method initFields_NoZBasicConstantVelocityMovement {} {
+    method initDefaults_NoZBasicConstantVelocityMovement {} {
         my jset velocityProperties {}
         my jset speedBasicDecimal {}
         my jset axisMathVectorUtil {}
+    }
+    method initFields_NoZBasicConstantVelocityMovement {} {
         
         my jset speedBasicDecimal [::BasicDecimal::staticGet_ZERO_BIGDECIMAL]
         my jset axisMathVectorUtil [::AxisMathVectorUtil::getInstance]
         return
     }
     
-
     constructor {basicDecimal velocityProperties} {
+        my initDefaults_NoZBasicConstantVelocityMovement
         next
         my initFields_NoZBasicConstantVelocityMovement
         my setSpeedBasicDecimal $basicDecimal
@@ -51,8 +53,8 @@ oo::define ::NoZBasicConstantVelocityMovement {
 
     method moveOutsideRadius {layer radius angle otherAngle} {
         set scaleFactorValue [[my jget speedBasicDecimal] getScaledFactorValue]
-        set xVector [jint ([expr {[[my jget axisMathVectorUtil] calculateX $radius $angle] / $scaleFactorValue}])]
-        set yVector [jint ([expr {[[my jget axisMathVectorUtil] calculateY $radius $angle] / $scaleFactorValue}])]
+        set xVector [jint [jdiv [[my jget axisMathVectorUtil] calculateX $radius $angle] $scaleFactorValue]]
+        set yVector [jint [jdiv [[my jget axisMathVectorUtil] calculateY $radius $angle] $scaleFactorValue]]
         $layer moveDXYZ $xVector $yVector 0
     }
     
@@ -63,7 +65,7 @@ oo::define ::NoZBasicConstantVelocityMovement {
     
 
     method toString {} {
-        return [[my jget velocityProperties] toString]
+        return [jstr [my jget velocityProperties]]
     }
     
 
@@ -91,6 +93,7 @@ oo::define ::NoZBasicConstantVelocityMovement {
         return [my jget speedBasicDecimal]
     }
 }
+jregisterclass {org.allbinary.physics.movement.NoZBasicConstantVelocityMovement} ::NoZBasicConstantVelocityMovement {::VelocityInterfaceCompositeInterface}
 
 namespace eval ::NoZBasicConstantVelocityMovement {
 }

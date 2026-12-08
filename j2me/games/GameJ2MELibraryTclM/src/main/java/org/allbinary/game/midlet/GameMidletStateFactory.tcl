@@ -10,16 +10,18 @@ oo::class create ::GameMidletStateFactory {
 }
 
 oo::define ::GameMidletStateFactory {
-    method initFields_GameMidletStateFactory {} {
+    method initDefaults_GameMidletStateFactory {} {
         my jset logUtil {}
         my jset currentGameState {}
+    }
+    method initFields_GameMidletStateFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset currentGameState [[::GameStateFactory::getInstance] jget NO_GAME_STATE]
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameMidletStateFactory
         next
         my initFields_GameMidletStateFactory
     }
@@ -32,10 +34,11 @@ oo::define ::GameMidletStateFactory {
     
 
     method setCurrentGameState {currentGameState} {
-        [my jget logUtil] putF [[[[[::StringMaker new] append [[::CommonLabels::getInstance] jget CURRENT]] append " GameState: "] append [[::StringUtil::getInstance] toString1 $currentGameState]] toString] [self] "setCurrentGameState"
+        [my jget logUtil] putF [jstr [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget CURRENT]] append " GameState: "] append [[::StringUtil::getInstance] toString1 $currentGameState]]] [self] "setCurrentGameState"
         my jset currentGameState $currentGameState
     }
 }
+jregisterclass {org.allbinary.game.midlet.GameMidletStateFactory} ::GameMidletStateFactory
 
 namespace eval ::GameMidletStateFactory {
     variable INSTANCEValue {}

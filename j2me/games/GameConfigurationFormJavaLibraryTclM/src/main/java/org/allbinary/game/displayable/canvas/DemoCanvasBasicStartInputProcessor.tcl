@@ -23,12 +23,14 @@ oo::class create ::DemoCanvasBasicStartInputProcessor {
 }
 
 oo::define ::DemoCanvasBasicStartInputProcessor {
+    method initDefaults_DemoCanvasBasicStartInputProcessor {} {
+    }
     method initFields_DemoCanvasBasicStartInputProcessor {} {
         return
     }
     
-
     constructor {gameKeyEventList gameCanvas} {
+        my initDefaults_DemoCanvasBasicStartInputProcessor
         next $gameKeyEventList [expr {-1}] $gameCanvas
         my initFields_DemoCanvasBasicStartInputProcessor
     }
@@ -40,12 +42,13 @@ oo::define ::DemoCanvasBasicStartInputProcessor {
         set gameKeyEvent {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set gameKeyEvent [[$list jget objectArray] get $index]
-            [my jget logUtil] putF [[[[::StringMaker new] append "Start GameKey: "] append [[::StringUtil::getInstance] toString1 $gameKeyEvent]] toString] [self] [[::GameInputStrings::getInstance] jget PROCESS_INPUT]
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Start GameKey: "] append [[::StringUtil::getInstance] toString1 $gameKeyEvent]]] [self] [[::GameInputStrings::getInstance] jget PROCESS_INPUT]
         }
         [[my getCanvas] getCustomCommandListener] commandAction [[::GameCommandsFactory::getInstance] jget START_COMMAND] [::NullCanvas::staticGet_NULL_CANVAS]
         return $size
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.DemoCanvasBasicStartInputProcessor} ::DemoCanvasBasicStartInputProcessor
 
 namespace eval ::DemoCanvasBasicStartInputProcessor {
 }

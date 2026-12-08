@@ -22,7 +22,7 @@ oo::class create ::GameInfo {
 }
 
 oo::define ::GameInfo {
-    method initFields_GameInfo {} {
+    method initDefaults_GameInfo {} {
         my jset logUtil {}
         my jset gameInfoData {}
         my jset gameType {}
@@ -33,12 +33,14 @@ oo::define ::GameInfo {
         my jset NEW_LEVEL {}
         my jset SET_CURRENT_LEVEL {}
         my jset NEXT_GAME_LEVEL {}
+    }
+    method initFields_GameInfo {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset gameInfoData [::GameInfoData::getInstance]
         
         
         
-        my jset highestLevel 0
+        
         
         my jset NEW_LEVEL "New Level: "
         my jset SET_CURRENT_LEVEL "setCurrentLevel"
@@ -46,8 +48,8 @@ oo::define ::GameInfo {
         return
     }
     
-
     constructor {gameType gameMode playerType highestLevel currentLevel} {
+        my initDefaults_GameInfo
         next
         my initFields_GameInfo
         my jset gameType $gameType
@@ -90,7 +92,7 @@ oo::define ::GameInfo {
 
     method setCurrentLevel {currentLevel} {
         my jset currentLevel $currentLevel
-        [my jget logUtil] putF [[[[::StringMaker new] append [my jget NEW_LEVEL]] appendint [my getCurrentLevel]] toString] [self] [my jget SET_CURRENT_LEVEL]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [my jget NEW_LEVEL]] appendint [my getCurrentLevel]]] [self] [my jget SET_CURRENT_LEVEL]
     }
     
 
@@ -98,7 +100,7 @@ oo::define ::GameInfo {
         if {[expr {[my getCurrentLevel] < [my getHighestLevel]}]} {
             my jpostinc currentLevel 1
         }
-        [my jget logUtil] putF [[[[[[::StringMaker new] append [[::CommonLabels::getInstance] jget NEXT]] append [[::CommonSeps::getInstance] jget SPACE]] append [my jget NEW_LEVEL]] appendint [my getCurrentLevel]] toString] [self] [my jget NEXT_GAME_LEVEL]
+        [my jget logUtil] putF [jstr [[[[[::StringMaker new] append [[::CommonLabels::getInstance] jget NEXT]] append [[::CommonSeps::getInstance] jget SPACE]] append [my jget NEW_LEVEL]] appendint [my getCurrentLevel]]] [self] [my jget NEXT_GAME_LEVEL]
     }
     
 
@@ -120,9 +122,9 @@ oo::define ::GameInfo {
 
     method toHashtable {} {
         set hashtable [[::StdUtil::getInstance] createHashtable]
-        $hashtable put [[my jget gameInfoData] jget GAME_TYPE] [[my getGameType] toString]
-        $hashtable put [[my jget gameInfoData] jget GAME_MODE] [[my jget gameMode] toString]
-        $hashtable put [[my jget gameInfoData] jget PLAYER_TYPE] [[my jget playerType] toString]
+        $hashtable put [[my jget gameInfoData] jget GAME_TYPE] [jstr [my getGameType]]
+        $hashtable put [[my jget gameInfoData] jget GAME_MODE] [jstr [my jget gameMode]]
+        $hashtable put [[my jget gameInfoData] jget PLAYER_TYPE] [jstr [my jget playerType]]
         $hashtable put [[my jget gameInfoData] jget HIGHEST_LEVEL] [jstr [my getHighestLevel]]
         $hashtable put [[my jget gameInfoData] jget CURRENT_LEVEL] [jstr [my jget currentLevel]]
         return $hashtable
@@ -134,11 +136,11 @@ oo::define ::GameInfo {
         set commonSeps [::CommonSeps::getInstance]
         $stringBuffer append [[my jget gameInfoData] jget GAME_TYPE]
         $stringBuffer append [$commonSeps jget EQUALS]
-        $stringBuffer append [[my getGameType] toString]
+        $stringBuffer append [jstr [my getGameType]]
         $stringBuffer append [$commonSeps jget COMMA_SEP]
         $stringBuffer append [[my jget gameInfoData] jget GAME_MODE]
         $stringBuffer append [$commonSeps jget EQUALS]
-        $stringBuffer append [[my jget gameMode] toString]
+        $stringBuffer append [jstr [my jget gameMode]]
         $stringBuffer append [$commonSeps jget COMMA_SEP]
         $stringBuffer append [[my jget gameInfoData] jget PLAYER_TYPE]
         $stringBuffer append [$commonSeps jget EQUALS]
@@ -151,9 +153,10 @@ oo::define ::GameInfo {
         $stringBuffer append [[my jget gameInfoData] jget CURRENT_LEVEL]
         $stringBuffer append [$commonSeps jget EQUALS]
         $stringBuffer appendint [my jget currentLevel]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.GameInfo} ::GameInfo
 
 namespace eval ::GameInfo {
     variable NONEValue {}

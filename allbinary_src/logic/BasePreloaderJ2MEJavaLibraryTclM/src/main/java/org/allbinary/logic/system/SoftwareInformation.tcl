@@ -22,23 +22,25 @@ oo::class create ::SoftwareInformation {
 }
 
 oo::define ::SoftwareInformation {
-    method initFields_SoftwareInformation {} {
+    method initDefaults_SoftwareInformation {} {
         my jset name {}
         my jset shortName {}
         my jset version {}
+    }
+    method initFields_SoftwareInformation {} {
         
         
         
         return
     }
     
-
     constructor {name version shortName} {
+        my initDefaults_SoftwareInformation
         next
         my initFields_SoftwareInformation
         my jset name $name
         my jset version $version
-        my jset shortName [[[[::StringMaker new] append $shortName] append [::KotlinUtil::getShortName]] toString]
+        my jset shortName [jstr [[[::StringMaker new] append $shortName] append [::KotlinUtil::getShortName]]]
     }
     
 
@@ -66,9 +68,10 @@ oo::define ::SoftwareInformation {
         $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
         $stringBuffer append $VERSION
         $stringBuffer append [my getVersion]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.logic.system.SoftwareInformation} ::SoftwareInformation
 
 namespace eval ::SoftwareInformation {
 }

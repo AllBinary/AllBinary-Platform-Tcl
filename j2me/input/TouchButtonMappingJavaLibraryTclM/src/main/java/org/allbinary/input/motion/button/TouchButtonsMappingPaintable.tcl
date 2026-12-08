@@ -41,7 +41,7 @@ oo::define ::TouchButtonsMappingPaintable {
         my initDefaults_TouchButtonsMappingPaintable
         next
         my initFields_TouchButtonsMappingPaintable
-        my jset foregroundColor [$basicColor intValue]
+        my jset foregroundColor [junbox $basicColor intValue]
         my init
     }
     

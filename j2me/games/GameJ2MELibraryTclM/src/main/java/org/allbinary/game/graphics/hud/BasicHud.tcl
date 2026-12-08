@@ -75,7 +75,7 @@ oo::define ::BasicHud {
         my setBufferZone $bufferZone
         my onDisplayChangeEvent [[::DisplayInfoSingleton::getInstance] jget displayChangeEvent]
         my setBasicColorP $basicColor
-        my jset color [$basicColor intValue]
+        my jset color [junbox $basicColor intValue]
     }
     
 
@@ -270,7 +270,7 @@ oo::define ::BasicHud {
         $graphics drawString $string [my jget x] $y [[my jget hudGraphicsPosition] getAnchor]
     }
 }
-jregisterclass {org.allbinary.game.graphics.hud.BasicHud} ::BasicHud
+jregisterclass {org.allbinary.game.graphics.hud.BasicHud} ::BasicHud {::UpdateMyFontInterface}
 
 namespace eval ::BasicHud {
 }

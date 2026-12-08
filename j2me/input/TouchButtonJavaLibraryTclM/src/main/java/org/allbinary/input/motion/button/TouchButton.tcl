@@ -68,7 +68,7 @@ oo::define ::TouchButton {
         my jset xBorder $xBorder
         my jset yBorder $yBorder
         my updateRectangle
-        [my jget logUtil] putF [[[[::StringMaker new] append "Created: "] append [my toString]] toString] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Created: "] append [jstr [self]]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
     }
     
 
@@ -128,7 +128,7 @@ oo::define ::TouchButton {
         $stringBuffer appendint [my jget xBorder]
         $stringBuffer append " yBorder: "
         $stringBuffer appendint [my jget yBorder]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 jregisterclass {org.allbinary.input.motion.button.TouchButton} ::TouchButton

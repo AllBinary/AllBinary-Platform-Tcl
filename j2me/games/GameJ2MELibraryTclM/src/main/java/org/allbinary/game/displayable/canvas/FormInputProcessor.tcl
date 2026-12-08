@@ -55,7 +55,7 @@ oo::define ::FormInputProcessor {
 
     method keyPressedByDevice {keyCode deviceId} {
         try {
-            ::PreLogUtil::put [[[[[[[::StringMaker new] append [[my jget inputFactory] jget KEY_CODE_LABEL]] appendint $keyCode] append [[::CommonSeps::getInstance] jget SPACE]] append [[my jget inputFactory] jget DEVICE_ID_LABEL]] appendint $deviceId] toString] [self] [[my jget gameInputStrings] jget KEY_PRESSED]
+            ::PreLogUtil::put [jstr [[[[[[::StringMaker new] append [[my jget inputFactory] jget KEY_CODE_LABEL]] appendint $keyCode] append [[::CommonSeps::getInstance] jget SPACE]] append [[my jget inputFactory] jget DEVICE_ID_LABEL]] appendint $deviceId]] [self] [[my jget gameInputStrings] jget KEY_PRESSED]
             set input [[my jget inputFactory] getInstanceById $keyCode]
             set gameKeyEvent [[my jget gameKeyEventFactory] getInstanceForInput [my jget allBinaryGameCanvas] $input]
             [my jget downKeyEventHandler] fireEventForGameKeyEvent $gameKeyEvent
@@ -71,7 +71,7 @@ oo::define ::FormInputProcessor {
         try {
             set input [[my jget inputFactory] getInstanceById $keyCode]
             if {[[my jget platformKeyFactory] isEnter $input]} {
-                ::PreLogUtil::put [[[[[[[::StringMaker new] append [[my jget inputFactory] jget KEY_CODE_LABEL]] appendint $keyCode] append [[::CommonSeps::getInstance] jget SPACE]] append [[my jget inputFactory] jget DEVICE_ID_LABEL]] appendint $deviceId] toString] [self] [[my jget gameInputStrings] jget KEY_RELEASED]
+                ::PreLogUtil::put [jstr [[[[[[::StringMaker new] append [[my jget inputFactory] jget KEY_CODE_LABEL]] appendint $keyCode] append [[::CommonSeps::getInstance] jget SPACE]] append [[my jget inputFactory] jget DEVICE_ID_LABEL]] appendint $deviceId]] [self] [[my jget gameInputStrings] jget KEY_RELEASED]
                 set gameKey [[::GameKeyFactory::getInstance] jget KEY_NUM0]
                 set gameKeyEventSourceInterface $canvas
                 set gameKeyEvent [[my jget gameKeyEventFactory] getInstanceForInput $gameKeyEventSourceInterface $gameKey]

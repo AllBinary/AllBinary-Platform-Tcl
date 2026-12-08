@@ -11,18 +11,20 @@ oo::class create ::BasicArrayList {
 }
 
 oo::define ::BasicArrayList {
-    method initFields_BasicArrayList {} {
+    method initDefaults_BasicArrayList {} {
         my jset arrayUtil {}
         my jset objectArray {}
         my jset currentIndex 0
+    }
+    method initFields_BasicArrayList {} {
         my jset arrayUtil [::ArrayUtil::getInstance]
         
         my jset currentIndex 0
         return
     }
     
-
     constructor {objectArray} {
+        my initDefaults_BasicArrayList
         next
         my initFields_BasicArrayList
         my jset objectArray $objectArray
@@ -36,7 +38,7 @@ oo::define ::BasicArrayList {
             $stringBuffer appendint $index
             $stringBuffer append [::BasicArrayList::staticGet_SIZE]
             $stringBuffer appendint [my jget currentIndex]
-            error [jexception IndexOutOfBoundsException [$stringBuffer toString]]
+            ::error [jexception IndexOutOfBoundsException [jstr $stringBuffer]]
         }
         my ensureCapacity [jint [expr {[my jget currentIndex] + 1}]]
         jarraycopy [my jget objectArray] $index [my jget objectArray] [jint [expr {$index + 1}]] [jint [expr {[my jget currentIndex] - $index}]]
@@ -59,7 +61,7 @@ oo::define ::BasicArrayList {
             $stringBuffer appendint $index
             $stringBuffer append [::BasicArrayList::staticGet_SIZE]
             $stringBuffer appendint [my jget currentIndex]
-            error [jexception IndexOutOfBoundsException [$stringBuffer toString]]
+            ::error [jexception IndexOutOfBoundsException [jstr $stringBuffer]]
         }
         set oldValue [[my jget objectArray] get $index]
         set numMoved [jint [expr {[jint [expr {[my jget currentIndex] - $index}]] - 1}]]
@@ -85,7 +87,7 @@ oo::define ::BasicArrayList {
             }
         } else {
             for {set index 0} {[expr {$index < [my jget currentIndex]}]} {jpostincr index 1} {
-                if {[expr {[expr {$anyType eq [[my jget objectArray] get $index]}] || [$anyType equals [[my jget objectArray] get $index]]}]} {
+                if {[expr {[expr {$anyType eq [[my jget objectArray] get $index]}] || [jequals $anyType [[my jget objectArray] get $index]]}]} {
                     set numMoved [jint [expr {[jint [expr {[my jget currentIndex] - $index}]] - 1}]]
                     if {[expr {$numMoved > 0}]} {
                         jarraycopy [my jget objectArray] [jint [expr {$index + 1}]] [my jget objectArray] $index $numMoved
@@ -140,7 +142,7 @@ oo::define ::BasicArrayList {
     method ensureCapacity {minSize} {
         set oldCapacity [[my jget objectArray] length]
         if {[expr {$minSize > $oldCapacity}]} {
-            set newCapacity [jint [expr {([expr {([jint [expr {$oldCapacity * 3}]]) >> 1}]) + 1}]]
+            set newCapacity [jint [expr {[expr {[jint [expr {$oldCapacity * 3}]] >> 1}] + 1}]]
             if {[expr {$newCapacity < $minSize}]} {
                 set newCapacity $minSize
             }
@@ -166,7 +168,7 @@ oo::define ::BasicArrayList {
             }
         } else {
             for {set i 0} {[expr {$i < [my jget currentIndex]}]} {jpostincr i 1} {
-                if {[$anyType equals [[my jget objectArray] get $i]]} {
+                if {[jequals $anyType [[my jget objectArray] get $i]]} {
                     return $i
                 }
             }
@@ -184,7 +186,7 @@ oo::define ::BasicArrayList {
             }
         } else {
             for {set i [jint [expr {[my jget currentIndex] - 1}]]} {[expr {$i >= 0}]} {jpostincr i -1} {
-                if {[$anyType equals [[my jget objectArray] get $i]]} {
+                if {[jequals $anyType [[my jget objectArray] get $i]]} {
                     return $i
                 }
             }
@@ -200,7 +202,7 @@ oo::define ::BasicArrayList {
             $stringBuffer appendint $index
             $stringBuffer append [::BasicArrayList::staticGet_SIZE]
             $stringBuffer appendint [my jget currentIndex]
-            error [jexception IndexOutOfBoundsException [$stringBuffer toString]]
+            ::error [jexception IndexOutOfBoundsException [jstr $stringBuffer]]
         }
         return [[my jget objectArray] get $index]
     }
@@ -213,7 +215,7 @@ oo::define ::BasicArrayList {
             $stringBuffer appendint $index
             $stringBuffer append [::BasicArrayList::staticGet_SIZE]
             $stringBuffer appendint [my jget currentIndex]
-            error [jexception IndexOutOfBoundsException [$stringBuffer toString]]
+            ::error [jexception IndexOutOfBoundsException [jstr $stringBuffer]]
         }
         set oldValue [[my jget objectArray] get $index]
         [my jget objectArray] set $index $element
@@ -277,12 +279,13 @@ oo::define ::BasicArrayList {
         set COMMA_SEP [[::CommonSeps::getInstance] jget COMMA_SEP]
         set stringBuffer [::StringMaker new]
         for {set index 0} {[expr {$index < [my jget currentIndex]}]} {jpostincr index 1} {
-            $stringBuffer append [[[my jget objectArray] get $index] toString]
+            $stringBuffer append [jstr [[my jget objectArray] get $index]]
             $stringBuffer append $COMMA_SEP
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.util.BasicArrayList} ::BasicArrayList
 
 namespace eval ::BasicArrayList {
     variable SIZEValue {}
