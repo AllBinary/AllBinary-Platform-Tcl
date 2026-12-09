@@ -22,10 +22,12 @@ oo::class create ::ThreadPoolStrings {
 }
 
 oo::define ::ThreadPoolStrings {
-    method initFields_ThreadPoolStrings {} {
+    method initDefaults_ThreadPoolStrings {} {
         my jset ADD_TASK {}
         my jset START_TASK {}
         my jset COMPLETE_TASK {}
+    }
+    method initFields_ThreadPoolStrings {} {
         my jset ADD_TASK "addTask"
         my jset START_TASK "Started Task: "
         my jset COMPLETE_TASK "Completed Task: "
@@ -33,11 +35,13 @@ oo::define ::ThreadPoolStrings {
     }
 
     constructor {} {
+        my initDefaults_ThreadPoolStrings
         next
         my initFields_ThreadPoolStrings
     }
     
 }
+jregisterclass {org.allbinary.thread.ThreadPoolStrings} ::ThreadPoolStrings
 
 namespace eval ::ThreadPoolStrings {
     variable instanceValue {}

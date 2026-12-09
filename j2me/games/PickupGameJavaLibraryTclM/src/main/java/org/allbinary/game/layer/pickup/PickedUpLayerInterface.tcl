@@ -22,20 +22,23 @@ oo::class create ::PickedUpLayerInterface {
 }
 
 oo::define ::PickedUpLayerInterface {
+    method initDefaults_PickedUpLayerInterface {} {
+    }
     method initFields_PickedUpLayerInterface {} {
         return
     }
     
 
     method getPickedUpLayerInterfaceFactoryInterface {} {
-        error [jexception AbstractMethodError getPickedUpLayerInterfaceFactoryInterface]
+        ::error [jexception AbstractMethodError getPickedUpLayerInterfaceFactoryInterface]
     }
     
 
     method setPickedUp {} {
-        error [jexception AbstractMethodError setPickedUp]
+        ::error [jexception AbstractMethodError setPickedUp]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.PickedUpLayerInterface} ::PickedUpLayerInterface {::LayerInterface}
 
 namespace eval ::PickedUpLayerInterface {
 }

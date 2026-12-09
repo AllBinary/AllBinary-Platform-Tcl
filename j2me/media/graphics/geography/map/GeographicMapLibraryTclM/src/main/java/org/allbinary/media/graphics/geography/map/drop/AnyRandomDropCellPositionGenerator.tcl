@@ -23,26 +23,30 @@ oo::class create ::AnyRandomDropCellPositionGenerator {
 }
 
 oo::define ::AnyRandomDropCellPositionGenerator {
-    method initFields_AnyRandomDropCellPositionGenerator {} {
+    method initDefaults_AnyRandomDropCellPositionGenerator {} {
         my jset list {}
         my jset geographicMapInterface {}
+    }
+    method initFields_AnyRandomDropCellPositionGenerator {} {
         my jset list [::BasicArrayListD new]
         my jset geographicMapInterface [[::NullUtil::getInstance] jget NULL_OBJECT]
         return
     }
 
     constructor {} {
+        my initDefaults_AnyRandomDropCellPositionGenerator
         next
         my initFields_AnyRandomDropCellPositionGenerator
     }
     
-
-    method update {allBinaryGameLayerManager geographicMapInterface} {
+    method update {args} {
+        if {[llength $args] == 2} {
+            lassign $args allBinaryGameLayerManager geographicMapInterface
         my jset geographicMapInterface $geographicMapInterface
         set basicGeographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
         set randomFactory [::MyRandomFactory::getInstance]
         set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
-        set total [expr {[$tiledLayer getColumns] * [$tiledLayer getRows]}]
+        set total [jint [expr {[$tiledLayer getColumns] * [$tiledLayer getRows]}]]
         set randomColumn 0
         set randomRow 0
         set geographicMapCellPosition {}
@@ -54,12 +58,16 @@ oo::define ::AnyRandomDropCellPositionGenerator {
                 [my jget list] add $geographicMapCellPosition
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method processTick {allBinaryLayerManager} {
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.drop.AnyRandomDropCellPositionGenerator} ::AnyRandomDropCellPositionGenerator
 
 namespace eval ::AnyRandomDropCellPositionGenerator {
 }

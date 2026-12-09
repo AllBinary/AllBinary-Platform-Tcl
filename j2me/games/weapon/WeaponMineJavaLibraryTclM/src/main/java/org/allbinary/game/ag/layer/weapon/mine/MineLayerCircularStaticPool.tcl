@@ -22,17 +22,21 @@ oo::class create ::MineLayerCircularStaticPool {
 }
 
 oo::define ::MineLayerCircularStaticPool {
+    method initDefaults_MineLayerCircularStaticPool {} {
+    }
     method initFields_MineLayerCircularStaticPool {} {
         return
     }
 
     constructor {} {
+        my initDefaults_MineLayerCircularStaticPool
         next
         my initFields_MineLayerCircularStaticPool
     }
     
     
 }
+jregisterclass {org.allbinary.game.ag.layer.weapon.mine.MineLayerCircularStaticPool} ::MineLayerCircularStaticPool
 
 namespace eval ::MineLayerCircularStaticPool {
     variable WEAPON_LAYER_CIRCULAR_STATIC_POOLValue {}

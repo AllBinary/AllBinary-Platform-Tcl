@@ -23,12 +23,14 @@ oo::class create ::AllBinaryMediaManager {
 }
 
 oo::define ::AllBinaryMediaManager {
+    method initDefaults_AllBinaryMediaManager {} {
+    }
     method initFields_AllBinaryMediaManager {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_AllBinaryMediaManager
         next
         my initFields_AllBinaryMediaManager
     }
@@ -43,6 +45,7 @@ oo::define ::AllBinaryMediaManager {
     
     
 }
+jregisterclass {org.allbinary.media.audio.AllBinaryMediaManager} ::AllBinaryMediaManager
 
 namespace eval ::AllBinaryMediaManager {
     variable THISValue {}

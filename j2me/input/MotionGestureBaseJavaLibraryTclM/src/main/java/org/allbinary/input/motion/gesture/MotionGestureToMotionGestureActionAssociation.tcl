@@ -22,16 +22,18 @@ oo::class create ::MotionGestureToMotionGestureActionAssociation {
 }
 
 oo::define ::MotionGestureToMotionGestureActionAssociation {
-    method initFields_MotionGestureToMotionGestureActionAssociation {} {
+    method initDefaults_MotionGestureToMotionGestureActionAssociation {} {
         my jset list {}
         my jset motionGestureAction {}
+    }
+    method initFields_MotionGestureToMotionGestureActionAssociation {} {
         
         
         return
     }
     
-
     constructor {list commandAction} {
+        my initDefaults_MotionGestureToMotionGestureActionAssociation
         next
         my initFields_MotionGestureToMotionGestureActionAssociation
         my jset list $list
@@ -72,6 +74,7 @@ oo::define ::MotionGestureToMotionGestureActionAssociation {
         return true
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.MotionGestureToMotionGestureActionAssociation} ::MotionGestureToMotionGestureActionAssociation
 
 namespace eval ::MotionGestureToMotionGestureActionAssociation {
 }

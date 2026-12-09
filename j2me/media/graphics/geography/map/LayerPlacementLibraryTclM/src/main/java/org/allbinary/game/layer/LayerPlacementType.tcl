@@ -22,14 +22,16 @@ oo::class create ::LayerPlacementType {
 }
 
 oo::define ::LayerPlacementType {
-    method initFields_LayerPlacementType {} {
+    method initDefaults_LayerPlacementType {} {
         my jset type 0
+    }
+    method initFields_LayerPlacementType {} {
         
         return
     }
     
-
     constructor {type} {
+        my initDefaults_LayerPlacementType
         next
         my initFields_LayerPlacementType
         my jset type $type
@@ -45,6 +47,7 @@ oo::define ::LayerPlacementType {
         my jset type $type
     }
 }
+jregisterclass {org.allbinary.game.layer.LayerPlacementType} ::LayerPlacementType
 
 namespace eval ::LayerPlacementType {
 }

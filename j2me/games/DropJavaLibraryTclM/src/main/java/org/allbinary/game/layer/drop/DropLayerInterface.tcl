@@ -22,15 +22,18 @@ oo::class create ::DropLayerInterface {
 }
 
 oo::define ::DropLayerInterface {
+    method initDefaults_DropLayerInterface {} {
+    }
     method initFields_DropLayerInterface {} {
         return
     }
     
 
     method getDroppedLayer {} {
-        error [jexception AbstractMethodError getDroppedLayer]
+        ::error [jexception AbstractMethodError getDroppedLayer]
     }
 }
+jregisterclass {org.allbinary.game.layer.drop.DropLayerInterface} ::DropLayerInterface {::LayerInterface}
 
 namespace eval ::DropLayerInterface {
 }

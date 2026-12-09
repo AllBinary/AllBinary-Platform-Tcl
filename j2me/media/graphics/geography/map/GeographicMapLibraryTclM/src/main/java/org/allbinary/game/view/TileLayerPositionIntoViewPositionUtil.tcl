@@ -22,16 +22,20 @@ oo::class create ::TileLayerPositionIntoViewPositionUtil {
 }
 
 oo::define ::TileLayerPositionIntoViewPositionUtil {
+    method initDefaults_TileLayerPositionIntoViewPositionUtil {} {
+    }
     method initFields_TileLayerPositionIntoViewPositionUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TileLayerPositionIntoViewPositionUtil
         next
         my initFields_TileLayerPositionIntoViewPositionUtil
     }
     
 }
+jregisterclass {org.allbinary.game.view.TileLayerPositionIntoViewPositionUtil} ::TileLayerPositionIntoViewPositionUtil
 
 namespace eval ::TileLayerPositionIntoViewPositionUtil {
     proc init {gameCanvasInterface viewPosition} {

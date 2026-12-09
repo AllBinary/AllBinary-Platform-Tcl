@@ -23,20 +23,24 @@ oo::class create ::AlwaysRepaintBehavior {
 }
 
 oo::define ::AlwaysRepaintBehavior {
-    method initFields_AlwaysRepaintBehavior {} {
+    method initDefaults_AlwaysRepaintBehavior {} {
         my jset NAME {}
+    }
+    method initFields_AlwaysRepaintBehavior {} {
         my jset NAME "AlwaysRepaintBehavior"
         return
     }
 
     constructor {} {
+        my initDefaults_AlwaysRepaintBehavior
         next
         my initFields_AlwaysRepaintBehavior
     }
     
     
-
-    method repaint {canvas} {
+    method repaint {args} {
+        if {[llength $args] == 1} {
+            lassign $args canvas
         set features [::Features::getInstance]
         set openGLFeatureFactory [::OpenGLFeatureFactory::getInstance]
         if {[$features isFeature [$openGLFeatureFactory jget OPENGL]]} {
@@ -45,12 +49,16 @@ oo::define ::AlwaysRepaintBehavior {
             set thread [::Thread new [::RepaintRunnable new $canvas] [my jget NAME]]
             $thread start
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method onChangeRepaint {canvas} {
     }
 }
+jregisterclass {org.allbinary.game.displayable.AlwaysRepaintBehavior} ::AlwaysRepaintBehavior
 
 namespace eval ::AlwaysRepaintBehavior {
     variable instanceCValue {}

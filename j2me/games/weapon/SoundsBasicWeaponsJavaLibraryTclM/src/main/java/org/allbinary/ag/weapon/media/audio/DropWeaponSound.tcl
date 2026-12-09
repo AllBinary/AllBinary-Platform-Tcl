@@ -23,17 +23,20 @@ oo::class create ::DropWeaponSound {
 }
 
 oo::define ::DropWeaponSound {
+    method initDefaults_DropWeaponSound {} {
+    }
     method initFields_DropWeaponSound {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_DropWeaponSound
         next "resource:/wav/mine.wav"
         my initFields_DropWeaponSound
     }
     
 }
+jregisterclass {org.allbinary.ag.weapon.media.audio.DropWeaponSound} ::DropWeaponSound
 
 namespace eval ::DropWeaponSound {
     variable soundInterfaceValue {}

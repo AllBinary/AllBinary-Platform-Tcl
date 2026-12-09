@@ -22,15 +22,18 @@ oo::class create ::InitInterface {
 }
 
 oo::define ::InitInterface {
+    method initDefaults_InitInterface {} {
+    }
     method initFields_InitInterface {} {
         return
     }
     
 
     method init {} {
-        error [jexception AbstractMethodError init]
+        ::error [jexception AbstractMethodError init]
     }
 }
+jregisterclass {org.allbinary.init.InitInterface} ::InitInterface
 
 namespace eval ::InitInterface {
 }

@@ -22,11 +22,14 @@ oo::class create ::TerrainPatrolAIFactory {
 }
 
 oo::define ::TerrainPatrolAIFactory {
+    method initDefaults_TerrainPatrolAIFactory {} {
+    }
     method initFields_TerrainPatrolAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TerrainPatrolAIFactory
         next
         my initFields_TerrainPatrolAIFactory
     }
@@ -37,6 +40,7 @@ oo::define ::TerrainPatrolAIFactory {
         return [::TerrainPatrolAI new $hashtable $ownerLayerInterface $gameInput]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.TerrainPatrolAIFactory} ::TerrainPatrolAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::TerrainPatrolAIFactory {
 }

@@ -23,13 +23,15 @@ oo::class create ::NoPlayerGameInput {
 }
 
 oo::define ::NoPlayerGameInput {
+    method initDefaults_NoPlayerGameInput {} {
+    }
     method initFields_NoPlayerGameInput {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NoPlayerGameInput
         next [::BasicArrayListD new] [::BasicArrayListD new] [expr {-1}]
         my initFields_NoPlayerGameInput
     }
@@ -42,6 +44,7 @@ oo::define ::NoPlayerGameInput {
     method onUpGameKeyEvent {gameKeyEvent} {
     }
 }
+jregisterclass {org.allbinary.game.input.NoPlayerGameInput} ::NoPlayerGameInput
 
 namespace eval ::NoPlayerGameInput {
     variable SINGLETONValue {}

@@ -22,13 +22,16 @@ oo::class create ::HashtableUtil {
 }
 
 oo::define ::HashtableUtil {
-    method initFields_HashtableUtil {} {
+    method initDefaults_HashtableUtil {} {
         my jset enumerationUtil {}
+    }
+    method initFields_HashtableUtil {} {
         my jset enumerationUtil [::EnumerationUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_HashtableUtil
         next
         my initFields_HashtableUtil
     }
@@ -51,7 +54,7 @@ oo::define ::HashtableUtil {
     
 
     method getKeysAsArray {hashtable} {
-        set objectArray [jarray [$hashtable size] {}]
+        set objectArray [jarray [$hashtable size] {} {ClassOrInterfaceType}]
         set index 0
         set enumeration [$hashtable keys]
         while {[[my jget enumerationUtil] hasMoreElements $enumeration]} {
@@ -70,6 +73,7 @@ oo::define ::HashtableUtil {
         return $list
     }
 }
+jregisterclass {org.allbinary.util.HashtableUtil} ::HashtableUtil
 
 namespace eval ::HashtableUtil {
     variable instanceValue {}

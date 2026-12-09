@@ -22,11 +22,14 @@ oo::class create ::TouchButtonVisitor {
 }
 
 oo::define ::TouchButtonVisitor {
+    method initDefaults_TouchButtonVisitor {} {
+    }
     method initFields_TouchButtonVisitor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TouchButtonVisitor
         next
         my initFields_TouchButtonVisitor
     }
@@ -35,6 +38,7 @@ oo::define ::TouchButtonVisitor {
     method process {touchButtonInput string} {
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonVisitor} ::TouchButtonVisitor
 
 namespace eval ::TouchButtonVisitor {
 }

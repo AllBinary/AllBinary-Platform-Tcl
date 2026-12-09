@@ -22,13 +22,16 @@ oo::class create ::DistanceUtil {
 }
 
 oo::define ::DistanceUtil {
-    method initFields_DistanceUtil {} {
+    method initDefaults_DistanceUtil {} {
         my jset mathUtil {}
+    }
+    method initFields_DistanceUtil {} {
         my jset mathUtil [::MathUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_DistanceUtil
         next
         my initFields_DistanceUtil
     }
@@ -38,9 +41,10 @@ oo::define ::DistanceUtil {
     method getDistance {x1 y1 x2 y2} {
         set dx [jint [expr {$x1 - $x2}]]
         set dy [jint [expr {$y1 - $y2}]]
-        return [jint [[my jget mathUtil] sqrt [jint [expr {([jint [expr {$dx * $dx}]]) + ([jint [expr {$dy * $dy}]])}]]]]
+        return [[my jget mathUtil] sqrt [jint [expr {[jint [expr {$dx * $dx}]] + [jint [expr {$dy * $dy}]]}]]]
     }
 }
+jregisterclass {org.allbinary.math.DistanceUtil} ::DistanceUtil
 
 namespace eval ::DistanceUtil {
     variable instanceValue {}

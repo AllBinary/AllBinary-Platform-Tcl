@@ -22,13 +22,16 @@ oo::class create ::BasePathFindingInfoFactory {
 }
 
 oo::define ::BasePathFindingInfoFactory {
-    method initFields_BasePathFindingInfoFactory {} {
+    method initDefaults_BasePathFindingInfoFactory {} {
         my jset logUtil {}
+    }
+    method initFields_BasePathFindingInfoFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_BasePathFindingInfoFactory
         next
         my initFields_BasePathFindingInfoFactory
     }
@@ -51,9 +54,10 @@ oo::define ::BasePathFindingInfoFactory {
     
 
     method getInstancePathFindingInfo {geographicMapInterface graphArray} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory} ::BasePathFindingInfoFactory
 
 namespace eval ::BasePathFindingInfoFactory {
 }
@@ -67,13 +71,15 @@ oo::class create ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPosition
 }
 
 oo::define ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {
-    method initFields_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {} {
+    method initDefaults_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {} {
         my jset startLineId 0
         my jset finishLineId 0
         my jset pathFindingInfoFactory {}
         my jset geographicMapInterface {}
         my jset pathFindingInfo {}
         my jset mapArray {}
+    }
+    method initFields_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {} {
                 
                 
                 
@@ -83,8 +89,8 @@ oo::define ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactor
         return
     }
             
-
-            constructor {pathFindingInfoFactory geographicMapInterface pathFindingInfo mapArray} {
+    constructor {pathFindingInfoFactory geographicMapInterface pathFindingInfo mapArray} {
+        my initDefaults_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor
         next
         my initFields_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor
                 my jset pathFindingInfoFactory $pathFindingInfoFactory
@@ -119,13 +125,15 @@ oo::define ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactor
                         [::RaceTrackRoadsGeographicMapCellHistoryFactory::getInstance] track $cellPosition
                     } else {
                     }
-                } on error {e} {
+                } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                     set commonSeps [::CommonSeps::getInstance]
-                    [[my jget pathFindingInfoFactory] jget logUtil] put [[[[[[[[[[[[[::StringMaker new] append [$commonSeps jget BRACKET_OPEN]] appendint $row] append [$commonSeps jget BRACKET_CLOSE]] append [$commonSeps jget BRACKET_OPEN]] appendint $column] append "\] in \["] appendint [[my jget mapArray] length]] append [$commonSeps jget BRACKET_CLOSE]] append [$commonSeps jget BRACKET_OPEN]] appendint [[[my jget mapArray] get 0] length]] append [$commonSeps jget BRACKET_CLOSE]] toString] [self] "visit" $e
-                    error $e
+                    [[my jget pathFindingInfoFactory] jget logUtil] put [jstr [[[[[[[[[[[[::StringMaker new] append [$commonSeps jget BRACKET_OPEN]] appendint $row] append [$commonSeps jget BRACKET_CLOSE]] append [$commonSeps jget BRACKET_OPEN]] appendint $column] append "\] in \["] appendint [[my jget mapArray] length]] append [$commonSeps jget BRACKET_CLOSE]] append [$commonSeps jget BRACKET_OPEN]] appendint [[[my jget mapArray] get 0] length]] append [$commonSeps jget BRACKET_CLOSE]]] [self] "visit" $e
+                    ::error $e
                 }
             }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor} ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {::GeographicMapCellPositionFactoryInitVisitorInterface}
 
 namespace eval ::BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor {
 }

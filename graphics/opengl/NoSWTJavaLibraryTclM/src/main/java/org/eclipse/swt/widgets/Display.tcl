@@ -13,30 +13,34 @@
 # Generated Code Do Not Modify
 # package org.eclipse.swt.widgets
 
-if {[info object isa class ::Display]} {
-    oo::define ::Display superclass ::JObject
+if {[info object isa class ::EclipseDisplay]} {
+    oo::define ::EclipseDisplay superclass ::JObject
 } else {
-oo::class create ::Display {
+oo::class create ::EclipseDisplay {
     superclass ::JObject
 }
 }
 
-oo::define ::Display {
-    method initFields_Display {} {
+oo::define ::EclipseDisplay {
+    method initDefaults_EclipseDisplay {} {
+    }
+    method initFields_EclipseDisplay {} {
         return
     }
 
     constructor {} {
+        my initDefaults_EclipseDisplay
         next
-        my initFields_Display
+        my initFields_EclipseDisplay
     }
     
 
     method sleep {} {
     }
 }
+jregisterclass {org.eclipse.swt.widgets.Display} ::EclipseDisplay
 
-namespace eval ::Display {
+namespace eval ::EclipseDisplay {
 }
 
 

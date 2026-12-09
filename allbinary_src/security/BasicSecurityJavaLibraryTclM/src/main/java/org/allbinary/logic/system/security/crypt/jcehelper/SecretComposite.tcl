@@ -23,11 +23,13 @@ oo::class create ::SecretComposite {
 }
 
 oo::define ::SecretComposite {
-    method initFields_SecretComposite {} {
+    method initDefaults_SecretComposite {} {
         my jset byteUtil {}
         my jset cipher {}
         my jset secretKey {}
         my jset key {}
+    }
+    method initFields_SecretComposite {} {
         my jset byteUtil [::ByteUtil::getInstance]
         
         
@@ -35,8 +37,8 @@ oo::define ::SecretComposite {
         return
     }
     
-
     constructor {secretKey cipher key} {
+        my initDefaults_SecretComposite
         next
         my initFields_SecretComposite
         my jset secretKey $secretKey
@@ -68,6 +70,7 @@ oo::define ::SecretComposite {
         return $array
     }
 }
+jregisterclass {org.allbinary.logic.system.security.crypt.jcehelper.SecretComposite} ::SecretComposite
 
 namespace eval ::SecretComposite {
 }

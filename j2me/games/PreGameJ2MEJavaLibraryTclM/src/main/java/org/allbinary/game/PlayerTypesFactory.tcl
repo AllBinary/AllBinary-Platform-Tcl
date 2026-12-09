@@ -22,10 +22,12 @@ oo::class create ::PlayerTypesFactory {
 }
 
 oo::define ::PlayerTypesFactory {
-    method initFields_PlayerTypesFactory {} {
+    method initDefaults_PlayerTypesFactory {} {
         my jset PLAYER_TYPE_ONE {}
         my jset PLAYER_TYPE_TWO {}
         my jset PLAYER_TYPE_THREE {}
+    }
+    method initFields_PlayerTypesFactory {} {
         my jset PLAYER_TYPE_ONE [::PlayerType new "Player Type One" 0]
         my jset PLAYER_TYPE_TWO [::PlayerType new "Player Type Two" 1]
         my jset PLAYER_TYPE_THREE [::PlayerType new "Player Type Three" 2]
@@ -33,11 +35,13 @@ oo::define ::PlayerTypesFactory {
     }
 
     constructor {} {
+        my initDefaults_PlayerTypesFactory
         next
         my initFields_PlayerTypesFactory
     }
     
 }
+jregisterclass {org.allbinary.game.PlayerTypesFactory} ::PlayerTypesFactory
 
 namespace eval ::PlayerTypesFactory {
     variable SINGLETONValue {}

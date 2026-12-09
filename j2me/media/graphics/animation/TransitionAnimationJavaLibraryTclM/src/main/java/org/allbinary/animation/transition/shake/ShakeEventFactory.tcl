@@ -22,11 +22,13 @@ oo::class create ::ShakeEventFactory {
 }
 
 oo::define ::ShakeEventFactory {
-    method initFields_ShakeEventFactory {} {
+    method initDefaults_ShakeEventFactory {} {
         my jset MICRO {}
         my jset SMALL {}
         my jset MEDIUM {}
         my jset LARGE {}
+    }
+    method initFields_ShakeEventFactory {} {
         my jset MICRO [::ShakeEvent new]
         my jset SMALL [::ShakeEvent new]
         my jset MEDIUM [::ShakeEvent new]
@@ -35,6 +37,7 @@ oo::define ::ShakeEventFactory {
     }
 
     constructor {} {
+        my initDefaults_ShakeEventFactory
         next
         my initFields_ShakeEventFactory
     }
@@ -44,6 +47,7 @@ oo::define ::ShakeEventFactory {
     method init {} {
     }
 }
+jregisterclass {org.allbinary.animation.transition.shake.ShakeEventFactory} ::ShakeEventFactory
 
 namespace eval ::ShakeEventFactory {
     variable instanceValue {}

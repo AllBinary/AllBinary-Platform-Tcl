@@ -23,7 +23,7 @@ oo::class create ::AdvancedPlayerOwnedRTSLayers {
 }
 
 oo::define ::AdvancedPlayerOwnedRTSLayers {
-    method initFields_AdvancedPlayerOwnedRTSLayers {} {
+    method initDefaults_AdvancedPlayerOwnedRTSLayers {} {
         my jset unitsList {}
         my jset waypointsList {}
         my jset buildingList {}
@@ -32,6 +32,8 @@ oo::define ::AdvancedPlayerOwnedRTSLayers {
         my jset houseList {}
         my jset labList {}
         my jset factoryList {}
+    }
+    method initFields_AdvancedPlayerOwnedRTSLayers {} {
         my jset unitsList [::BasicArrayListD new]
         my jset waypointsList [::BasicArrayListD new]
         my jset buildingList [::BasicArrayListD new]
@@ -44,6 +46,7 @@ oo::define ::AdvancedPlayerOwnedRTSLayers {
     }
 
     constructor {} {
+        my initDefaults_AdvancedPlayerOwnedRTSLayers
         next
         my initFields_AdvancedPlayerOwnedRTSLayers
     }
@@ -101,10 +104,14 @@ oo::define ::AdvancedPlayerOwnedRTSLayers {
         [my jget rtsLayerList] remove $gameLayer
     }
     
-
-    method removeWaypoint {gameLayer} {
+    method removeWaypoint {args} {
+        if {[llength $args] == 1} {
+            lassign $args gameLayer
         [my jget waypointsList] remove $gameLayer
         [my jget rtsLayerList] remove $gameLayer
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -166,7 +173,7 @@ oo::define ::AdvancedPlayerOwnedRTSLayers {
 
     method toString {} {
         set stringBuffer [::StringMaker new]
-        $stringBuffer append [next]
+        $stringBuffer append [my [jsupermethod [self class] toString]]
         $stringBuffer append " Bases: "
         $stringBuffer appendint [[my getBaseList] size]
         $stringBuffer append " Factory: "
@@ -181,7 +188,7 @@ oo::define ::AdvancedPlayerOwnedRTSLayers {
         $stringBuffer appendint [[my getWaypointsList] size]
         $stringBuffer append " Units: "
         $stringBuffer appendint [[my getUnitsList] size]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -189,6 +196,7 @@ oo::define ::AdvancedPlayerOwnedRTSLayers {
         return [my jget buildingList]
     }
 }
+jregisterclass {org.allbinary.game.layer.AdvancedPlayerOwnedRTSLayers} ::AdvancedPlayerOwnedRTSLayers
 
 namespace eval ::AdvancedPlayerOwnedRTSLayers {
 }

@@ -22,11 +22,14 @@ oo::class create ::ColorFillPaintableFactory {
 }
 
 oo::define ::ColorFillPaintableFactory {
+    method initDefaults_ColorFillPaintableFactory {} {
+    }
     method initFields_ColorFillPaintableFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ColorFillPaintableFactory
         next
         my initFields_ColorFillPaintableFactory
     }
@@ -42,6 +45,7 @@ oo::define ::ColorFillPaintableFactory {
         }
     }
 }
+jregisterclass {org.allbinary.game.paint.ColorFillPaintableFactory} ::ColorFillPaintableFactory
 
 namespace eval ::ColorFillPaintableFactory {
     variable instanceValue {}

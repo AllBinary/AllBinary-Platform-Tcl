@@ -22,11 +22,14 @@ oo::class create ::LicenseServerInitFileUtil {
 }
 
 oo::define ::LicenseServerInitFileUtil {
+    method initDefaults_LicenseServerInitFileUtil {} {
+    }
     method initFields_LicenseServerInitFileUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LicenseServerInitFileUtil
         next
         my initFields_LicenseServerInitFileUtil
     }
@@ -39,6 +42,7 @@ oo::define ::LicenseServerInitFileUtil {
     method write {} {
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LicenseServerInitFileUtil} ::LicenseServerInitFileUtil
 
 namespace eval ::LicenseServerInitFileUtil {
 }

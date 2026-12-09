@@ -22,16 +22,18 @@ oo::class create ::BaseTouchInput {
 }
 
 oo::define ::BaseTouchInput {
-    method initFields_BaseTouchInput {} {
+    method initDefaults_BaseTouchInput {} {
         my jset commonStrings {}
         my jset basicArrayListUtil {}
+    }
+    method initFields_BaseTouchInput {} {
         my jset commonStrings [::CommonStrings::getInstance]
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_BaseTouchInput
         next
         my initFields_BaseTouchInput
     }
@@ -46,6 +48,7 @@ oo::define ::BaseTouchInput {
         return [jclassname [self]]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.BaseTouchInput} ::BaseTouchInput
 
 namespace eval ::BaseTouchInput {
 }

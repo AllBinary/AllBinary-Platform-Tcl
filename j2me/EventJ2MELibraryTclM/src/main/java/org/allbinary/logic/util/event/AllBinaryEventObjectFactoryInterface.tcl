@@ -22,15 +22,18 @@ oo::class create ::AllBinaryEventObjectFactoryInterface {
 }
 
 oo::define ::AllBinaryEventObjectFactoryInterface {
+    method initDefaults_AllBinaryEventObjectFactoryInterface {} {
+    }
     method initFields_AllBinaryEventObjectFactoryInterface {} {
         return
     }
     
 
     method getInstance {} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterface} ::AllBinaryEventObjectFactoryInterface
 
 namespace eval ::AllBinaryEventObjectFactoryInterface {
 }

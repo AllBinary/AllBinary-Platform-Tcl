@@ -23,16 +23,20 @@ oo::class create ::NullWaitGameRunnable {
 }
 
 oo::define ::NullWaitGameRunnable {
+    method initDefaults_NullWaitGameRunnable {} {
+    }
     method initFields_NullWaitGameRunnable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullWaitGameRunnable
         next
         my initFields_NullWaitGameRunnable
     }
     
 }
+jregisterclass {org.allbinary.game.displayable.canvas.NullWaitGameRunnable} ::NullWaitGameRunnable
 
 namespace eval ::NullWaitGameRunnable {
     variable instanceValue {}

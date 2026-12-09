@@ -22,13 +22,16 @@ oo::class create ::AllBinaryRendererBase3 {
 }
 
 oo::define ::AllBinaryRendererBase3 {
-    method initFields_AllBinaryRendererBase3 {} {
+    method initDefaults_AllBinaryRendererBase3 {} {
         my jset list {}
+    }
+    method initFields_AllBinaryRendererBase3 {} {
         my jset list [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_AllBinaryRendererBase3
         next
         my initFields_AllBinaryRendererBase3
     }
@@ -48,6 +51,7 @@ oo::define ::AllBinaryRendererBase3 {
         [my jget list] add $image
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3} ::AllBinaryRendererBase3
 
 namespace eval ::AllBinaryRendererBase3 {
 }

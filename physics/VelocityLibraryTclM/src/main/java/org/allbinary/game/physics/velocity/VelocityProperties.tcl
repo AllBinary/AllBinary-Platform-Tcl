@@ -23,16 +23,18 @@ oo::class create ::VelocityProperties {
 }
 
 oo::define ::VelocityProperties {
+    method initDefaults_VelocityProperties {} {
+        my jset maxForwardVelocity 0
+        my jset maxReverseVelocity 0
+    }
     method initFields_VelocityProperties {} {
-        my jset maxForwardVelocity 0
-        my jset maxReverseVelocity 0
-        my jset maxForwardVelocity 0
-        my jset maxReverseVelocity 0
+        
+        
         return
     }
     
-
     constructor {maxForwardVelocity maxReverseVelocity} {
+        my initDefaults_VelocityProperties
         next
         my initFields_VelocityProperties
         my setMaxForwardVelocity $maxForwardVelocity
@@ -160,16 +162,17 @@ oo::define ::VelocityProperties {
     
 
     method setVelocityi {magnitude angle otherAngle} {
-        next $magnitude $angle $otherAngle
+        my [jsupermethod [self class] setVelocityi] $magnitude $angle $otherAngle
         my limitXYToForwardAndReverseMaxVelocity
     }
     
 
     method addVelocityi {magnitude angle otherAngle} {
-        next $magnitude $angle $otherAngle
+        my [jsupermethod [self class] addVelocityi] $magnitude $angle $otherAngle
         my limitXYToForwardAndReverseMaxVelocity
     }
 }
+jregisterclass {org.allbinary.game.physics.velocity.VelocityProperties} ::VelocityProperties {::VelocityInterface}
 
 namespace eval ::VelocityProperties {
     variable NULL_VELOCITY_PROPERTIESValue {}

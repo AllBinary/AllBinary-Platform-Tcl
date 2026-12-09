@@ -22,16 +22,18 @@ oo::class create ::RaceTrackAdjacentDropLayerFactory {
 }
 
 oo::define ::RaceTrackAdjacentDropLayerFactory {
-    method initFields_RaceTrackAdjacentDropLayerFactory {} {
+    method initDefaults_RaceTrackAdjacentDropLayerFactory {} {
         my jset list {}
         my jset basicArrayListUtil {}
+    }
+    method initFields_RaceTrackAdjacentDropLayerFactory {} {
         my jset list [::BasicArrayListD new]
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_RaceTrackAdjacentDropLayerFactory
         next
         my initFields_RaceTrackAdjacentDropLayerFactory
     }
@@ -57,6 +59,7 @@ oo::define ::RaceTrackAdjacentDropLayerFactory {
         [my jget list] add $layerInterfaceFactoryInterface
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackAdjacentDropLayerFactory} ::RaceTrackAdjacentDropLayerFactory
 
 namespace eval ::RaceTrackAdjacentDropLayerFactory {
     variable DROP_LAYER_FACTORYValue {}

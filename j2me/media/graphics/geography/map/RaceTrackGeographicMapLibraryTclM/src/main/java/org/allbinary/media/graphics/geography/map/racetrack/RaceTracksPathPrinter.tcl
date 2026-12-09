@@ -22,11 +22,14 @@ oo::class create ::RaceTracksPathPrinter {
 }
 
 oo::define ::RaceTracksPathPrinter {
+    method initDefaults_RaceTracksPathPrinter {} {
+    }
     method initFields_RaceTracksPathPrinter {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RaceTracksPathPrinter
         next
         my initFields_RaceTracksPathPrinter
     }
@@ -36,7 +39,7 @@ oo::define ::RaceTracksPathPrinter {
         set size [$list size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set anyType [$list get $index]
-            ::PreLogUtil::put [[[[[::StringMaker new] append "pathList.add(cellPositionFactory.getInstance"] append [$anyType toString]] append ");"] toString] [self] "printPath"
+            ::PreLogUtil::put [jstr [[[[::StringMaker new] append "pathList.add(cellPositionFactory.getInstance"] append [jstr $anyType]] append ");"]] [self] "printPath"
         }
     }
     
@@ -44,11 +47,12 @@ oo::define ::RaceTracksPathPrinter {
     method printPaths {list} {
         set size [$list size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            puts [jstr [[[[[::StringMaker new] append " Path "] appendint $index] append [[::CommonLabels::getInstance] jget COLON_SEP]] toString]]
+            puts [jstr [jstr [[[[::StringMaker new] append " Path "] appendint $index] append [[::CommonLabels::getInstance] jget COLON_SEP]]]]
             my printPath [$list get $index]
         }
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTracksPathPrinter} ::RaceTracksPathPrinter
 
 namespace eval ::RaceTracksPathPrinter {
 }

@@ -22,15 +22,18 @@ oo::class create ::AnimationInterfaceCompositeInterface {
 }
 
 oo::define ::AnimationInterfaceCompositeInterface {
+    method initDefaults_AnimationInterfaceCompositeInterface {} {
+    }
     method initFields_AnimationInterfaceCompositeInterface {} {
         return
     }
     
 
     method getAnimationInterface {} {
-        error [jexception AbstractMethodError getAnimationInterface]
+        ::error [jexception AbstractMethodError getAnimationInterface]
     }
 }
+jregisterclass {org.allbinary.animation.AnimationInterfaceCompositeInterface} ::AnimationInterfaceCompositeInterface
 
 namespace eval ::AnimationInterfaceCompositeInterface {
 }

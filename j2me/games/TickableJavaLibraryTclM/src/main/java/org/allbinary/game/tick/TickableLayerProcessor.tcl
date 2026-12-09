@@ -23,12 +23,14 @@ oo::class create ::TickableLayerProcessor {
 }
 
 oo::define ::TickableLayerProcessor {
+    method initDefaults_TickableLayerProcessor {} {
+    }
     method initFields_TickableLayerProcessor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_TickableLayerProcessor
         next [::TickableLayerManager new]
         my initFields_TickableLayerProcessor
     }
@@ -48,6 +50,7 @@ oo::define ::TickableLayerProcessor {
         }
     }
 }
+jregisterclass {org.allbinary.game.tick.TickableLayerProcessor} ::TickableLayerProcessor
 
 namespace eval ::TickableLayerProcessor {
 }

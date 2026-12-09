@@ -22,15 +22,19 @@ oo::class create ::HealthVectorData {
 }
 
 oo::define ::HealthVectorData {
+    method initDefaults_HealthVectorData {} {
+    }
     method initFields_HealthVectorData {} {
         return
     }
 
     constructor {} {
+        my initDefaults_HealthVectorData
         next
         my initFields_HealthVectorData
     }
 }
+jregisterclass {org.allbinary.ag.game.vector.HealthVectorData} ::HealthVectorData
 
 namespace eval ::HealthVectorData {
     variable pointsValue {}
@@ -40,7 +44,7 @@ namespace eval ::HealthVectorData {
         variable pointsSet
         if {!$pointsSet} {
             set pointsSet 1
-            set pointsValue [jarrayfrom [list [jarrayfrom [list [jarrayfrom [list 2 1]] [jarrayfrom [list 3 2]] [jarrayfrom [list 3 2]] [jarrayfrom [list 4 1]] [jarrayfrom [list 4 1]] [jarrayfrom [list 5 1]] [jarrayfrom [list 5 1]] [jarrayfrom [list 6 2]] [jarrayfrom [list 6 2]] [jarrayfrom [list 6 3]] [jarrayfrom [list 6 3]] [jarrayfrom [list 3 6]] [jarrayfrom [list 3 6]] [jarrayfrom [list 0 3]] [jarrayfrom [list 0 3]] [jarrayfrom [list 0 2]] [jarrayfrom [list 0 2]] [jarrayfrom [list 1 1]] [jarrayfrom [list 1 1]] [jarrayfrom [list 2 1]] [jarrayfrom [list 1000 1000]]]]]]
+            set pointsValue [jarrayfrom [list [jarrayfrom [list [jarrayfrom [list 2 1] {INT}] [jarrayfrom [list 3 2] {INT}] [jarrayfrom [list 3 2] {INT}] [jarrayfrom [list 4 1] {INT}] [jarrayfrom [list 4 1] {INT}] [jarrayfrom [list 5 1] {INT}] [jarrayfrom [list 5 1] {INT}] [jarrayfrom [list 6 2] {INT}] [jarrayfrom [list 6 2] {INT}] [jarrayfrom [list 6 3] {INT}] [jarrayfrom [list 6 3] {INT}] [jarrayfrom [list 3 6] {INT}] [jarrayfrom [list 3 6] {INT}] [jarrayfrom [list 0 3] {INT}] [jarrayfrom [list 0 3] {INT}] [jarrayfrom [list 0 2] {INT}] [jarrayfrom [list 0 2] {INT}] [jarrayfrom [list 1 1] {INT}] [jarrayfrom [list 1 1] {INT}] [jarrayfrom [list 2 1] {INT}] [jarrayfrom [list 1000 1000] {INT}]] {INT}]] {INT}]
         }
         return $pointsValue
     }

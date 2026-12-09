@@ -22,18 +22,21 @@ oo::class create ::BasicProbabilityAIDataFactory {
 }
 
 oo::define ::BasicProbabilityAIDataFactory {
+    method initDefaults_BasicProbabilityAIDataFactory {} {
+    }
     method initFields_BasicProbabilityAIDataFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BasicProbabilityAIDataFactory
         next
         my initFields_BasicProbabilityAIDataFactory
     }
     
 
     method getInstance {} {
-        set likelyhoodIntegerArray [jarrayof [expr {[::Canvas::staticGet_KEY_NUM9] + 1}] {jarray 2 {}}]
+        set likelyhoodIntegerArray [jarrayof [jint [expr {[::Canvas::staticGet_KEY_NUM9] + 1}]] {jarray 2 {}}]
         set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
         [$likelyhoodIntegerArray get [::Canvas::staticGet_UP]] set 0 [$smallIntegerSingletonFactory getAt 0]
         [$likelyhoodIntegerArray get [::Canvas::staticGet_UP]] set 1 [$smallIntegerSingletonFactory getAt 10]
@@ -49,7 +52,7 @@ oo::define ::BasicProbabilityAIDataFactory {
         [$likelyhoodIntegerArray get [::Canvas::staticGet_KEY_NUM9]] set 1 [$smallIntegerSingletonFactory getAt 30]
         [$likelyhoodIntegerArray get [::Canvas::staticGet_KEY_NUM1]] set 0 [$smallIntegerSingletonFactory getAt 30]
         [$likelyhoodIntegerArray get [::Canvas::staticGet_KEY_NUM1]] set 1 [$smallIntegerSingletonFactory getAt 40]
-        set repeatLikelyhoodIntegerArray [jarray [expr {[::Canvas::staticGet_KEY_NUM9] + 1}] {}]
+        set repeatLikelyhoodIntegerArray [jarray [jint [expr {[::Canvas::staticGet_KEY_NUM9] + 1}]] {} {ClassOrInterfaceType}]
         $repeatLikelyhoodIntegerArray set [::Canvas::staticGet_UP] [$smallIntegerSingletonFactory getAt 0]
         $repeatLikelyhoodIntegerArray set [::Canvas::staticGet_DOWN] [$smallIntegerSingletonFactory getAt 0]
         $repeatLikelyhoodIntegerArray set [::Canvas::staticGet_LEFT] [$smallIntegerSingletonFactory getAt 0]
@@ -61,6 +64,7 @@ oo::define ::BasicProbabilityAIDataFactory {
         return [$inputProbability toHashtable]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.BasicProbabilityAIDataFactory} ::BasicProbabilityAIDataFactory
 
 namespace eval ::BasicProbabilityAIDataFactory {
 }

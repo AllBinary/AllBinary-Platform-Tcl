@@ -10,13 +10,15 @@ oo::class create ::MultiPlayerGameFeatureFactory {
 }
 
 oo::define ::MultiPlayerGameFeatureFactory {
+    method initDefaults_MultiPlayerGameFeatureFactory {} {
+    }
     method initFields_MultiPlayerGameFeatureFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_MultiPlayerGameFeatureFactory
         next
         my initFields_MultiPlayerGameFeatureFactory
     }
@@ -28,6 +30,7 @@ oo::define ::MultiPlayerGameFeatureFactory {
         $canvas addCommand [$gameCommandsFactory jget QUIT_COMMAND]
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory} ::MultiPlayerGameFeatureFactory
 
 namespace eval ::MultiPlayerGameFeatureFactory {
     variable instanceValue {}

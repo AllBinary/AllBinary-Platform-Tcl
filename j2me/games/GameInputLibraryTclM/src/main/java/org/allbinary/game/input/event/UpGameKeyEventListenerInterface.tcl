@@ -22,15 +22,18 @@ oo::class create ::UpGameKeyEventListenerInterface {
 }
 
 oo::define ::UpGameKeyEventListenerInterface {
+    method initDefaults_UpGameKeyEventListenerInterface {} {
+    }
     method initFields_UpGameKeyEventListenerInterface {} {
         return
     }
     
 
     method onUpGameKeyEvent {gameKeyEvent} {
-        error [jexception AbstractMethodError onUpGameKeyEvent]
+        ::error [jexception AbstractMethodError onUpGameKeyEvent]
     }
 }
+jregisterclass {org.allbinary.game.input.event.UpGameKeyEventListenerInterface} ::UpGameKeyEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::UpGameKeyEventListenerInterface {
 }

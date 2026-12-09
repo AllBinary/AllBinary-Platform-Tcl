@@ -23,12 +23,14 @@ oo::class create ::FlagGameResources {
 }
 
 oo::define ::FlagGameResources {
-    method initFields_FlagGameResources {} {
+    method initDefaults_FlagGameResources {} {
         my jset NAME {}
         my jset RESOURCE_ICON_ANIMATION {}
         my jset RESOURCE_ICON_BUILD {}
         my jset RESOURCE_ICON {}
         my jset ICON_SIZE {}
+    }
+    method initFields_FlagGameResources {} {
         my jset NAME [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset RESOURCE_ICON_ANIMATION [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset RESOURCE_ICON_BUILD [[::StringUtil::getInstance] jget EMPTY_STRING]
@@ -37,40 +39,45 @@ oo::define ::FlagGameResources {
         return
     }
     
-
     constructor {} {
+        my initDefaults_FlagGameResources
         next
         my initFields_FlagGameResources
     }
     
-
-    method append {ROOT sizeString} {
-        next $ROOT $sizeString
+    method append {args} {
+        if {[llength $args] == 2} {
+            lassign $args ROOT sizeString
+        my [jsupermethod [self class] append] $ROOT $sizeString
         set string [[::GameGraphicsResourceUtil::getInstance] getName]
         [::BasicGameResources::staticGet_stringBuffer] delete 0 [[::BasicGameResources::staticGet_stringBuffer] length]
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
         [::BasicGameResources::staticGet_stringBuffer] append [::FlagGameResources::staticGet_DESTROY]
         [::BasicGameResources::staticGet_stringBuffer] append $string
         [::BasicGameResources::staticGet_stringBuffer] append $sizeString
-        my jset RESOURCE_DESTROY [[::BasicGameResources::staticGet_stringBuffer] toString]
+        my jset RESOURCE_DESTROY [jstr [::BasicGameResources::staticGet_stringBuffer]]
         [::BasicGameResources::staticGet_stringBuffer] delete 0 [[::BasicGameResources::staticGet_stringBuffer] length]
         [::BasicGameResources::staticGet_stringBuffer] append [::FlagGameResources::staticGet_ICON]
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
-        my jset RESOURCE_ICON_ANIMATION [[::BasicGameResources::staticGet_stringBuffer] toString]
+        my jset RESOURCE_ICON_ANIMATION [jstr [::BasicGameResources::staticGet_stringBuffer]]
         [::BasicGameResources::staticGet_stringBuffer] delete 0 [[::BasicGameResources::staticGet_stringBuffer] length]
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
         [::BasicGameResources::staticGet_stringBuffer] append [::FlagGameResources::staticGet_ICON]
         [::BasicGameResources::staticGet_stringBuffer] append $string
         [::BasicGameResources::staticGet_stringBuffer] append [my jget ICON_SIZE]
-        my jset RESOURCE_ICON [[::BasicGameResources::staticGet_stringBuffer] toString]
+        my jset RESOURCE_ICON [jstr [::BasicGameResources::staticGet_stringBuffer]]
         [::BasicGameResources::staticGet_stringBuffer] delete 0 [[::BasicGameResources::staticGet_stringBuffer] length]
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
         [::BasicGameResources::staticGet_stringBuffer] append [::FlagGameResources::staticGet_ICON_BUILD]
         [::BasicGameResources::staticGet_stringBuffer] append $string
         [::BasicGameResources::staticGet_stringBuffer] append [my jget ICON_SIZE]
-        my jset RESOURCE_ICON_BUILD [[::BasicGameResources::staticGet_stringBuffer] toString]
+        my jset RESOURCE_ICON_BUILD [jstr [::BasicGameResources::staticGet_stringBuffer]]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.FlagGameResources} ::FlagGameResources
 
 namespace eval ::FlagGameResources {
     variable ICONValue {}
@@ -131,7 +138,7 @@ namespace eval ::FlagGameResources {
         variable ICON_BUILDSet
         if {!$ICON_BUILDSet} {
             set ICON_BUILDSet 1
-            set ICON_BUILDValue [string cat "_icon" [jstr [::FlagGameResources::staticGet_BUILD]]]
+            set ICON_BUILDValue [string cat "_icon" [::FlagGameResources::staticGet_BUILD]]
         }
         return $ICON_BUILDValue
     }

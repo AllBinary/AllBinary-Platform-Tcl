@@ -23,12 +23,14 @@ oo::class create ::PCGameKey {
 }
 
 oo::define ::PCGameKey {
+    method initDefaults_PCGameKey {} {
+    }
     method initFields_PCGameKey {} {
         return
     }
     
-
     constructor {keyCode name} {
+        my initDefaults_PCGameKey
         next $keyCode $name
         my initFields_PCGameKey
         set id [my getId]
@@ -39,10 +41,11 @@ oo::define ::PCGameKey {
     
 
     method toString {} {
-        return [string cat "PCGameKey: " [next]]
+        return [string cat "PCGameKey: " [my [jsupermethod [self class] toString]]]
     }
     
 }
+jregisterclass {org.allbinary.game.input.PCGameKey} ::PCGameKey
 
 namespace eval ::PCGameKey {
     proc getString {keyCode} {

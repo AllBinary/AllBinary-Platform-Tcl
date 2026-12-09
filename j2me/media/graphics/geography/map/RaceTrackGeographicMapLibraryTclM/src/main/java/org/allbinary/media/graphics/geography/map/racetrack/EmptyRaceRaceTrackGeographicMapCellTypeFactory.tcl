@@ -23,13 +23,15 @@ oo::class create ::EmptyRaceRaceTrackGeographicMapCellTypeFactory {
 }
 
 oo::define ::EmptyRaceRaceTrackGeographicMapCellTypeFactory {
+    method initDefaults_EmptyRaceRaceTrackGeographicMapCellTypeFactory {} {
+    }
     method initFields_EmptyRaceRaceTrackGeographicMapCellTypeFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_EmptyRaceRaceTrackGeographicMapCellTypeFactory
         next
         my initFields_EmptyRaceRaceTrackGeographicMapCellTypeFactory
         set commonStrings [::CommonStrings::getInstance]
@@ -38,6 +40,7 @@ oo::define ::EmptyRaceRaceTrackGeographicMapCellTypeFactory {
         my jset FINISH_LINE_ROAD_CELL_TYPE [my jget DEFAULT_FINISH_LINE_ROAD_CELL_TYPE]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.EmptyRaceRaceTrackGeographicMapCellTypeFactory} ::EmptyRaceRaceTrackGeographicMapCellTypeFactory
 
 namespace eval ::EmptyRaceRaceTrackGeographicMapCellTypeFactory {
     variable instanceCValue {}

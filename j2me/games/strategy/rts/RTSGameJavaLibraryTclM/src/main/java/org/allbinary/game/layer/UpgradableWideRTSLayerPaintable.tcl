@@ -23,27 +23,37 @@ oo::class create ::UpgradableWideRTSLayerPaintable {
 }
 
 oo::define ::UpgradableWideRTSLayerPaintable {
-    method initFields_UpgradableWideRTSLayerPaintable {} {
+    method initDefaults_UpgradableWideRTSLayerPaintable {} {
         my jset cost {}
+    }
+    method initFields_UpgradableWideRTSLayerPaintable {} {
         my jset cost [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
     
-
     constructor {upgradableRTSLayerHudPaintable} {
+        my initDefaults_UpgradableWideRTSLayerPaintable
         next $upgradableRTSLayerHudPaintable
         my initFields_UpgradableWideRTSLayerPaintable
     }
     
-
-    method update {rtsLayer} {
-        next $rtsLayer
-        my setCost [[[[[::StringMaker new] append [my getUpgradeCost]] append [[::CommonSeps::getInstance] jget SPACE]] append [my getDownGradeCost]] toString]
+    method update {args} {
+        if {[llength $args] == 1} {
+            lassign $args rtsLayer
+        my [jsupermethod [self class] update] $rtsLayer
+        my setCost [jstr [[[[::StringMaker new] append [my getUpgradeCost]] append [[::CommonSeps::getInstance] jget SPACE]] append [my getDownGradeCost]]]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         $graphics drawString [my getCost] [[my jget upgradableRTSLayerHudPaintable] jget textX] [[my jget upgradableRTSLayerHudPaintable] jget costY] 0
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -51,11 +61,15 @@ oo::define ::UpgradableWideRTSLayerPaintable {
         my jset cost $cost
     }
     
-
-    method getCost {} {
+    method getCost {args} {
+        if {[llength $args] == 0} {
         return [my jget cost]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.UpgradableWideRTSLayerPaintable} ::UpgradableWideRTSLayerPaintable
 
 namespace eval ::UpgradableWideRTSLayerPaintable {
 }

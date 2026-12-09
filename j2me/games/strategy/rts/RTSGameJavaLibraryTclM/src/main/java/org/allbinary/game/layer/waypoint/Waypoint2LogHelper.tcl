@@ -22,11 +22,14 @@ oo::class create ::Waypoint2LogHelper {
 }
 
 oo::define ::Waypoint2LogHelper {
+    method initDefaults_Waypoint2LogHelper {} {
+    }
     method initFields_Waypoint2LogHelper {} {
         return
     }
 
     constructor {} {
+        my initDefaults_Waypoint2LogHelper
         next
         my initFields_Waypoint2LogHelper
     }
@@ -116,6 +119,7 @@ oo::define ::Waypoint2LogHelper {
     method targetMovedSoRetarget {associatedAdvancedRTSGameLayer} {
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.Waypoint2LogHelper} ::Waypoint2LogHelper
 
 namespace eval ::Waypoint2LogHelper {
     variable instanceValue {}

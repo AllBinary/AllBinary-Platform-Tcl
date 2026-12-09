@@ -22,13 +22,15 @@ oo::class create ::ArtificialIntelligence {
 }
 
 oo::define ::ArtificialIntelligence {
+    method initDefaults_ArtificialIntelligence {} {
+    }
     method initFields_ArtificialIntelligence {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ArtificialIntelligence
         next
         my initFields_ArtificialIntelligence
     }
@@ -42,6 +44,7 @@ oo::define ::ArtificialIntelligence {
         return 1
     }
 }
+jregisterclass {org.allbinary.ai.ArtificialIntelligence} ::ArtificialIntelligence {::ArtificialIntelligenceInterface}
 
 namespace eval ::ArtificialIntelligence {
     variable AI_IDValue {}

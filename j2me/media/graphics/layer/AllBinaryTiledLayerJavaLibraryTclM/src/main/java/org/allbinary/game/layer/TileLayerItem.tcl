@@ -23,14 +23,16 @@ oo::class create ::TileLayerItem {
 }
 
 oo::define ::TileLayerItem {
-    method initFields_TileLayerItem {} {
+    method initDefaults_TileLayerItem {} {
         my jset tiledLayer {}
+    }
+    method initFields_TileLayerItem {} {
         
         return
     }
     
-
     constructor {label tiledLayer layout altText backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_TileLayerItem
         next $label $backgroundBasicColor $foregroundBasicColor
         my initFields_TileLayerItem
         my jset tiledLayer $tiledLayer
@@ -82,9 +84,10 @@ oo::define ::TileLayerItem {
     
 
     method getLabel {} {
-        return [next]
+        return [my [jsupermethod [self class] getLabel]]
     }
 }
+jregisterclass {org.allbinary.game.layer.TileLayerItem} ::TileLayerItem {::ABCustomItemInterface}
 
 namespace eval ::TileLayerItem {
 }

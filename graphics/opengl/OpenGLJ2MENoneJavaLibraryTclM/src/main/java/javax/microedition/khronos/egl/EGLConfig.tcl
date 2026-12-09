@@ -10,17 +10,20 @@ oo::class create ::EGLConfig {
 }
 
 oo::define ::EGLConfig {
+    method initDefaults_EGLConfig {} {
+    }
     method initFields_EGLConfig {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_EGLConfig
         next
         my initFields_EGLConfig
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {javax.microedition.khronos.egl.EGLConfig} ::EGLConfig
 
 namespace eval ::EGLConfig {
 }

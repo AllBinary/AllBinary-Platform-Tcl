@@ -11,16 +11,18 @@ oo::class create ::TempExplosionWeaponLayer {
 }
 
 oo::define ::TempExplosionWeaponLayer {
-    method initFields_TempExplosionWeaponLayer {} {
+    method initDefaults_TempExplosionWeaponLayer {} {
         my jset weaponProperties {}
         my jset timeDelayHelper {}
+    }
+    method initFields_TempExplosionWeaponLayer {} {
         my jset weaponProperties [::WeaponProperties new [expr {-1}] [expr {-1}] 0 1000 [jshort 0]]
         my jset timeDelayHelper [::TimeDelayHelper new 0]
         return
     }
     
-
     constructor {name movement animationInterface rectangle viewPosition timeDelay} {
+        my initDefaults_TempExplosionWeaponLayer
         next $name [::RemoteInfo::staticGet_REMOTE_INFO] [expr {-1}] $movement $animationInterface [::SimpleWeaponLayer::createDestroyed] $rectangle $viewPosition
         my initFields_TempExplosionWeaponLayer
         [my jget timeDelayHelper] jset delay $timeDelay
@@ -30,11 +32,12 @@ oo::define ::TempExplosionWeaponLayer {
     method processTick {allBinaryLayerManager} {
         if {[[my jget timeDelayHelper] isTime [[::GameTickTimeDelayHelperFactory::getInstance] jget startTime]]} {
             [my getCollidableInferface] collide [self] [self]
-            my jset totalDamage [expr {[my getInitDamage] + 1}]
+            my jset totalDamage [jint [expr {[my getInitDamage] + 1}]]
         }
-        next $allBinaryLayerManager
+        my [jsupermethod [self class] processTick] $allBinaryLayerManager
     }
 }
+jregisterclass {org.allbinary.game.layer.weapon.TempExplosionWeaponLayer} ::TempExplosionWeaponLayer
 
 namespace eval ::TempExplosionWeaponLayer {
 }

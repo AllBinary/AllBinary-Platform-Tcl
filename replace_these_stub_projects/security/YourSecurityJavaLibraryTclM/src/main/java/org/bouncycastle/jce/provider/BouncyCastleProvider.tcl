@@ -11,12 +11,14 @@ oo::class create ::BouncyCastleProvider {
 }
 
 oo::define ::BouncyCastleProvider {
+    method initDefaults_BouncyCastleProvider {} {
+    }
     method initFields_BouncyCastleProvider {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_BouncyCastleProvider
         next [::BouncyCastleProvider::staticGet_PROVIDER_NAME] 1.41 [::BouncyCastleProvider::staticGet_info]
         my initFields_BouncyCastleProvider
     }
@@ -25,6 +27,7 @@ oo::define ::BouncyCastleProvider {
     method setParameter {parameterName parameter} {
     }
 }
+jregisterclass {org.bouncycastle.jce.provider.BouncyCastleProvider} ::BouncyCastleProvider
 
 namespace eval ::BouncyCastleProvider {
     variable infoValue {}

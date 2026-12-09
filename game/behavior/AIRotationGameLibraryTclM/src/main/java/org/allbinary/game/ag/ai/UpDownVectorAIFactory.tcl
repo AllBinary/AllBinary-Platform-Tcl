@@ -22,11 +22,14 @@ oo::class create ::UpDownVectorAIFactory {
 }
 
 oo::define ::UpDownVectorAIFactory {
+    method initDefaults_UpDownVectorAIFactory {} {
+    }
     method initFields_UpDownVectorAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_UpDownVectorAIFactory
         next
         my initFields_UpDownVectorAIFactory
     }
@@ -36,6 +39,7 @@ oo::define ::UpDownVectorAIFactory {
         return [::UpDownVectorAI new $ownerLayerInterface $gameInput]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.UpDownVectorAIFactory} ::UpDownVectorAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::UpDownVectorAIFactory {
 }

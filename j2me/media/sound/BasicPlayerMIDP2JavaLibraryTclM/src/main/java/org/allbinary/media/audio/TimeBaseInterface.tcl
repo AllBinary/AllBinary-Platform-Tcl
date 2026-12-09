@@ -22,20 +22,23 @@ oo::class create ::TimeBaseInterface {
 }
 
 oo::define ::TimeBaseInterface {
+    method initDefaults_TimeBaseInterface {} {
+    }
     method initFields_TimeBaseInterface {} {
         return
     }
     
 
     method getTimeBase {} {
-        error [jexception AbstractMethodError getTimeBase]
+        ::error [jexception AbstractMethodError getTimeBase]
     }
     
 
     method setTimeBase {timeBase} {
-        error [jexception AbstractMethodError setTimeBase]
+        ::error [jexception AbstractMethodError setTimeBase]
     }
 }
+jregisterclass {org.allbinary.media.audio.TimeBaseInterface} ::TimeBaseInterface
 
 namespace eval ::TimeBaseInterface {
 }

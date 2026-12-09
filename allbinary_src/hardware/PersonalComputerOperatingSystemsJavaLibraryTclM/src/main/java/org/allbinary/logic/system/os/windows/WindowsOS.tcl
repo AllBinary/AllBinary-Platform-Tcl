@@ -23,12 +23,14 @@ oo::class create ::WindowsOS {
 }
 
 oo::define ::WindowsOS {
+    method initDefaults_WindowsOS {} {
+    }
     method initFields_WindowsOS {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_WindowsOS
         next
         my initFields_WindowsOS
         my jset scalable true
@@ -39,6 +41,7 @@ oo::define ::WindowsOS {
         return true
     }
 }
+jregisterclass {org.allbinary.logic.system.os.windows.WindowsOS} ::WindowsOS
 
 namespace eval ::WindowsOS {
 }

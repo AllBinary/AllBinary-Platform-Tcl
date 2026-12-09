@@ -22,15 +22,18 @@ oo::class create ::WaypointCellPositionHistory {
 }
 
 oo::define ::WaypointCellPositionHistory {
-    method initFields_WaypointCellPositionHistory {} {
+    method initDefaults_WaypointCellPositionHistory {} {
         my jset positionList {}
         my jset layerList {}
+    }
+    method initFields_WaypointCellPositionHistory {} {
         my jset positionList [::BasicArrayListD new]
         my jset layerList [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_WaypointCellPositionHistory
         next
         my initFields_WaypointCellPositionHistory
     }
@@ -101,6 +104,7 @@ oo::define ::WaypointCellPositionHistory {
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.WaypointCellPositionHistory} ::WaypointCellPositionHistory
 
 namespace eval ::WaypointCellPositionHistory {
     variable SINGLETONValue {}

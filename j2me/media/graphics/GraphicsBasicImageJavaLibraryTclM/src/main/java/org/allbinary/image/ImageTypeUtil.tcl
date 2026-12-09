@@ -22,11 +22,13 @@ oo::class create ::ImageTypeUtil {
 }
 
 oo::define ::ImageTypeUtil {
-    method initFields_ImageTypeUtil {} {
+    method initDefaults_ImageTypeUtil {} {
         my jset PNG {}
         my jset JPG {}
         my jset GIF {}
         my jset list {}
+    }
+    method initFields_ImageTypeUtil {} {
         my jset PNG "png"
         my jset JPG "jpg"
         my jset GIF "gif"
@@ -34,8 +36,8 @@ oo::define ::ImageTypeUtil {
         return
     }
     
-
     constructor {} {
+        my initDefaults_ImageTypeUtil
         next
         my initFields_ImageTypeUtil
         [my jget list] add [my jget JPG]
@@ -56,6 +58,7 @@ oo::define ::ImageTypeUtil {
     }
     
 }
+jregisterclass {org.allbinary.image.ImageTypeUtil} ::ImageTypeUtil
 
 namespace eval ::ImageTypeUtil {
     variable SINGLETONValue {}

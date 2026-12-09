@@ -22,12 +22,14 @@ oo::class create ::LayerPlacementTypeFactory {
 }
 
 oo::define ::LayerPlacementTypeFactory {
-    method initFields_LayerPlacementTypeFactory {} {
+    method initDefaults_LayerPlacementTypeFactory {} {
         my jset MAP {}
         my jset LEFT {}
         my jset DOWN {}
         my jset UP {}
         my jset RIGHT {}
+    }
+    method initFields_LayerPlacementTypeFactory {} {
         my jset MAP [::LayerPlacementType new [::Integer::staticGet_MAX_VALUE]]
         my jset LEFT [::LayerPlacementType new [[[::DirectionFactory::getInstance] jget LEFT] getValue]]
         my jset DOWN [::LayerPlacementType new [[[::DirectionFactory::getInstance] jget DOWN] getValue]]
@@ -37,11 +39,13 @@ oo::define ::LayerPlacementTypeFactory {
     }
 
     constructor {} {
+        my initDefaults_LayerPlacementTypeFactory
         next
         my initFields_LayerPlacementTypeFactory
     }
     
 }
+jregisterclass {org.allbinary.game.layer.LayerPlacementTypeFactory} ::LayerPlacementTypeFactory
 
 namespace eval ::LayerPlacementTypeFactory {
     variable instanceValue {}

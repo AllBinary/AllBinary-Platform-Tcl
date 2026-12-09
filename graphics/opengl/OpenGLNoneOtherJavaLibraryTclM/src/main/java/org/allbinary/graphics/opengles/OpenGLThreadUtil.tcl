@@ -10,11 +10,14 @@ oo::class create ::OpenGLThreadUtil {
 }
 
 oo::define ::OpenGLThreadUtil {
+    method initDefaults_OpenGLThreadUtil {} {
+    }
     method initFields_OpenGLThreadUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLThreadUtil
         next
         my initFields_OpenGLThreadUtil
     }
@@ -32,6 +35,7 @@ oo::define ::OpenGLThreadUtil {
     method onResume {} {
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLThreadUtil} ::OpenGLThreadUtil
 
 namespace eval ::OpenGLThreadUtil {
     variable instanceValue {}

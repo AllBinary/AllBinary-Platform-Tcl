@@ -22,18 +22,22 @@ oo::class create ::FullScreenPaintableFactory {
 }
 
 oo::define ::FullScreenPaintableFactory {
-    method initFields_FullScreenPaintableFactory {} {
+    method initDefaults_FullScreenPaintableFactory {} {
         my jset paintable {}
+    }
+    method initFields_FullScreenPaintableFactory {} {
         my jset paintable [::NullPaintable::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_FullScreenPaintableFactory
         next
         my initFields_FullScreenPaintableFactory
     }
     
 }
+jregisterclass {org.allbinary.graphics.displayable.screen.FullScreenPaintableFactory} ::FullScreenPaintableFactory
 
 namespace eval ::FullScreenPaintableFactory {
     variable instanceValue {}

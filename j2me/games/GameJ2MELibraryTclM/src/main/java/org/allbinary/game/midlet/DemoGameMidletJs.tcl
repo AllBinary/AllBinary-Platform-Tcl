@@ -22,15 +22,18 @@ oo::class create ::DemoGameMidletJs {
 }
 
 oo::define ::DemoGameMidletJs {
+    method initDefaults_DemoGameMidletJs {} {
+    }
     method initFields_DemoGameMidletJs {} {
         return
     }
     
 
     method createDemoGameCanvasRunnableInterface {} {
-        error [jexception AbstractMethodError createDemoGameCanvasRunnableInterface]
+        ::error [jexception AbstractMethodError createDemoGameCanvasRunnableInterface]
     }
 }
+jregisterclass {org.allbinary.game.midlet.DemoGameMidletJs} ::DemoGameMidletJs
 
 namespace eval ::DemoGameMidletJs {
 }

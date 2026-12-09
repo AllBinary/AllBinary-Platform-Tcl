@@ -22,11 +22,14 @@ oo::class create ::OpenGLVUtilBase {
 }
 
 oo::define ::OpenGLVUtilBase {
+    method initDefaults_OpenGLVUtilBase {} {
+    }
     method initFields_OpenGLVUtilBase {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLVUtilBase
         next
         my initFields_OpenGLVUtilBase
     }
@@ -43,6 +46,7 @@ oo::define ::OpenGLVUtilBase {
     method glGenerateMipmap {gl textureId target generateMipMap} {
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLVUtilBase} ::OpenGLVUtilBase
 
 namespace eval ::OpenGLVUtilBase {
 }

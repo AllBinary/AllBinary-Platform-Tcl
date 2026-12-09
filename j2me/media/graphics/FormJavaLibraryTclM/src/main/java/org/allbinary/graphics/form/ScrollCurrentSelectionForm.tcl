@@ -55,7 +55,7 @@ oo::define ::ScrollCurrentSelectionForm {
     method init {args} {
         if {[llength $args] == 2} {
             lassign $args rectangle formType
-        next $rectangle $formType
+        my [jsupermethod [self class] init] $rectangle $formType
         set formTypeFactory [::FormTypeFactory::getInstance]
         if {[expr {$formType eq [$formTypeFactory jget TEMP_HORIZONTAL_FORM]}]} {
             my jset processor [::TempHorizontalFormProcessor new [self]]
@@ -204,7 +204,7 @@ oo::define ::ScrollCurrentSelectionForm {
         return [next {*}$args]
     }
 }
-jregisterclass {org.allbinary.graphics.form.ScrollCurrentSelectionForm} ::ScrollCurrentSelectionForm
+jregisterclass {org.allbinary.graphics.form.ScrollCurrentSelectionForm} ::ScrollCurrentSelectionForm {::UpdateMyFontInterface}
 
 namespace eval ::ScrollCurrentSelectionForm {
 }

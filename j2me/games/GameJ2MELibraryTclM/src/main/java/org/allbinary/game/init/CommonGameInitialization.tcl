@@ -23,21 +23,24 @@ oo::class create ::CommonGameInitialization {
 }
 
 oo::define ::CommonGameInitialization {
-    method initFields_CommonGameInitialization {} {
+    method initDefaults_CommonGameInitialization {} {
         my jset commonStrings {}
+    }
+    method initFields_CommonGameInitialization {} {
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
     
-
     constructor {resourceInitializationArray portion} {
+        my initDefaults_CommonGameInitialization
         next $resourceInitializationArray $portion
         my initFields_CommonGameInitialization
     }
     
-
-    method init {abeClientInformation commandListener level} {
-        next $abeClientInformation $commandListener $level
+    method init {args} {
+        if {[llength $args] == 3} {
+            lassign $args abeClientInformation commandListener level
+        my [jsupermethod [self class] init] $abeClientInformation $commandListener $level
         set resourceLoadingLevelFactory [::ResourceLoadingLevelFactory::getInstance]
         if {[expr {[expr {![my isGameInitialized]}] && [expr {$level == [[$resourceLoadingLevelFactory jget LOAD_ALL] getLevel]}]}]} {
             my setGameInitialized true
@@ -51,14 +54,18 @@ oo::define ::CommonGameInitialization {
             my initGame
             [[my jget resourceInitializationArray] get [my jget GAME_RESOURCES]] init
         }
-        next $level
+        my [jsupermethod [self class] resourceInitialization] $level
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method initGame {} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
 }
+jregisterclass {org.allbinary.game.init.CommonGameInitialization} ::CommonGameInitialization
 
 namespace eval ::CommonGameInitialization {
 }

@@ -23,45 +23,47 @@ oo::class create ::BottomToTopImageAnimation {
 }
 
 oo::define ::BottomToTopImageAnimation {
-    method initFields_BottomToTopImageAnimation {} {
+    method initDefaults_BottomToTopImageAnimation {} {
         my jset startHeight 0
         my jset currentHeight 0
         my jset anchor 0
-        my jset startHeight 0
-        my jset currentHeight 0
+    }
+    method initFields_BottomToTopImageAnimation {} {
+        
+        
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
     
-
     constructor {image animationBehavior} {
+        my initDefaults_BottomToTopImageAnimation
         next $image [::PrimitiveIntUtil::getArrayInstance] $animationBehavior
         my initFields_BottomToTopImageAnimation
-        my setFrame [expr {[my getSize] - 1}]
+        my setFrame [jint [expr {[my getSize] - 1}]]
     }
     
 
     method nextFrame {} {
-        next
+        my [jsupermethod [self class] previousFrame]
         my update
     }
     
 
     method previousFrame {} {
-        next
+        my [jsupermethod [self class] nextFrame]
         my update
     }
     
 
     method setFrame {index} {
-        next $index
+        my [jsupermethod [self class] setFrame] $index
         my update
     }
     
 
     method update {} {
-        my jset startHeight [expr {[expr {[my getDrawHeight] * [my getFrame]}] / [my getSize]}]
-        my jset currentHeight [expr {[my getDrawHeight] - [my jget startHeight]}]
+        my jset startHeight [jdiv [jint [expr {[my getDrawHeight] * [my getFrame]}]] [my getSize]]
+        my jset currentHeight [jint [expr {[my getDrawHeight] - [my jget startHeight]}]]
     }
     
 
@@ -69,6 +71,7 @@ oo::define ::BottomToTopImageAnimation {
         $graphics drawRegion [my getImage] [my getStartX] [my jget startHeight] [my getDrawWidth] [my jget currentHeight] [::Sprite::staticGet_TRANS_NONE] $x [jint [expr {$y + [my jget startHeight]}]] [my jget anchor]
     }
 }
+jregisterclass {org.allbinary.animation.image.BottomToTopImageAnimation} ::BottomToTopImageAnimation
 
 namespace eval ::BottomToTopImageAnimation {
 }

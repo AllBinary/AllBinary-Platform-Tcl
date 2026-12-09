@@ -23,12 +23,14 @@ oo::class create ::CharacterSet {
 }
 
 oo::define ::CharacterSet {
+    method initDefaults_CharacterSet {} {
+    }
     method initFields_CharacterSet {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_CharacterSet
         next
         my initFields_CharacterSet
     }
@@ -38,6 +40,7 @@ oo::define ::CharacterSet {
         return "Default Character Set: Empty Implementation"
     }
 }
+jregisterclass {org.allbinary.logic.java.character.CharacterSet} ::CharacterSet
 
 namespace eval ::CharacterSet {
 }

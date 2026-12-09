@@ -23,7 +23,7 @@ oo::class create ::BasicTopViewGeographicMapCellTypeFactory {
 }
 
 oo::define ::BasicTopViewGeographicMapCellTypeFactory {
-    method initFields_BasicTopViewGeographicMapCellTypeFactory {} {
+    method initDefaults_BasicTopViewGeographicMapCellTypeFactory {} {
         my jset BLOCK_CELL_TYPE {}
         my jset OFF_MAP_CELL_TYPE {}
         my jset FLOOR_CELL_TYPE {}
@@ -32,6 +32,8 @@ oo::define ::BasicTopViewGeographicMapCellTypeFactory {
         my jset STAIRS_DOWN_CELL_TYPE {}
         my jset OTHER_CELL_TYPE {}
         my jset maxTileId 0
+    }
+    method initFields_BasicTopViewGeographicMapCellTypeFactory {} {
         
         
         
@@ -43,8 +45,8 @@ oo::define ::BasicTopViewGeographicMapCellTypeFactory {
         return
     }
     
-
     constructor {tileTypeToTileIdsMap maxTileId} {
+        my initDefaults_BasicTopViewGeographicMapCellTypeFactory
         next
         my initFields_BasicTopViewGeographicMapCellTypeFactory
         set commonStrings [::CommonStrings::getInstance]
@@ -73,25 +75,25 @@ oo::define ::BasicTopViewGeographicMapCellTypeFactory {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set key [$keyArray get $index]
             set idsWithTypeList [$tileTypeToTileIdsMap get $key]
-            if {[expr {$key eq [$basicTopViewGeographicMapStrings jget WALL]}]} {
+            if {[jequals $key [$basicTopViewGeographicMapStrings jget WALL]]} {
                 set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget WALL] $idsWithTypeList 1000]
                 set BLOCK_CELL_TYPE $basicPlatormGeographicMapCellType
-            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget OFF_MAP]}]} {
+            } elseif {[jequals $key [$basicTopViewGeographicMapStrings jget OFF_MAP]]} {
                 set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget OFF_MAP] $idsWithTypeList 1001]
                 set OFF_MAP_CELL_TYPE $basicPlatormGeographicMapCellType
-            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget FLOOR]}]} {
+            } elseif {[jequals $key [$basicTopViewGeographicMapStrings jget FLOOR]]} {
                 set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget FLOOR] $idsWithTypeList 1]
                 set FLOOR_CELL_TYPE $basicPlatormGeographicMapCellType
-            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget DOOR]}]} {
+            } elseif {[jequals $key [$basicTopViewGeographicMapStrings jget DOOR]]} {
                 set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget DOOR] $idsWithTypeList 1]
                 set DOOR_CELL_TYPE $basicPlatormGeographicMapCellType
-            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget STAIRS_UP]}]} {
+            } elseif {[jequals $key [$basicTopViewGeographicMapStrings jget STAIRS_UP]]} {
                 set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget STAIRS_UP] $idsWithTypeList 1]
                 set STAIRS_UP_CELL_TYPE $basicPlatormGeographicMapCellType
-            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget STAIRS_DOWN]}]} {
+            } elseif {[jequals $key [$basicTopViewGeographicMapStrings jget STAIRS_DOWN]]} {
                 set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget STAIRS_DOWN] $idsWithTypeList 1]
                 set STAIRS_DOWN_CELL_TYPE $basicPlatormGeographicMapCellType
-            } elseif {[expr {$key eq [$basicTopViewGeographicMapStrings jget OTHER]}]} {
+            } elseif {[jequals $key [$basicTopViewGeographicMapStrings jget OTHER]]} {
                 set basicPlatormGeographicMapCellType [::BasicTopViewGeographicMapCellType new [$basicTopViewGeographicMapStrings jget OTHER] $idsWithTypeList 1]
                 set OTHER_CELL_TYPE $basicPlatormGeographicMapCellType
             }
@@ -140,9 +142,10 @@ oo::define ::BasicTopViewGeographicMapCellTypeFactory {
     
 
     method toString {} {
-        return [[[[[[[[[[[[[[[[::StringMaker new] append "key: WALL/BLOCK_CELL_TYPE: "] append [[my jget BLOCK_CELL_TYPE] toString]] append "key: FLOOR_CELL_TYPE: "] append [[my jget FLOOR_CELL_TYPE] toString]] append "key: OTHER_CELL_TYPE: "] append [[my jget OTHER_CELL_TYPE] toString]] append "key: OFF_MAP_CELL_TYPE: "] append [[my jget OFF_MAP_CELL_TYPE] toString]] append "key: DOOR_CELL_TYPE: "] append [[my jget DOOR_CELL_TYPE] toString]] append "key: STAIRS_DOWN_CELL_TYPE: "] append [[my jget STAIRS_DOWN_CELL_TYPE] toString]] append "key: STAIRS_UP_CELL_TYPE: "] append [[my jget STAIRS_UP_CELL_TYPE] toString]] toString]
+        return [jstr [[[[[[[[[[[[[[[::StringMaker new] append "key: WALL/BLOCK_CELL_TYPE: "] append [jstr [my jget BLOCK_CELL_TYPE]]] append "key: FLOOR_CELL_TYPE: "] append [jstr [my jget FLOOR_CELL_TYPE]]] append "key: OTHER_CELL_TYPE: "] append [jstr [my jget OTHER_CELL_TYPE]]] append "key: OFF_MAP_CELL_TYPE: "] append [jstr [my jget OFF_MAP_CELL_TYPE]]] append "key: DOOR_CELL_TYPE: "] append [jstr [my jget DOOR_CELL_TYPE]]] append "key: STAIRS_DOWN_CELL_TYPE: "] append [jstr [my jget STAIRS_DOWN_CELL_TYPE]]] append "key: STAIRS_UP_CELL_TYPE: "] append [jstr [my jget STAIRS_UP_CELL_TYPE]]]]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory} ::BasicTopViewGeographicMapCellTypeFactory
 
 namespace eval ::BasicTopViewGeographicMapCellTypeFactory {
 }

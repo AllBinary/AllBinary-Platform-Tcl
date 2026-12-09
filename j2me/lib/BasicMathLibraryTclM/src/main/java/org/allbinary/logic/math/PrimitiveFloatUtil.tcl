@@ -22,21 +22,24 @@ oo::class create ::PrimitiveFloatUtil {
 }
 
 oo::define ::PrimitiveFloatUtil {
+    method initDefaults_PrimitiveFloatUtil {} {
+    }
     method initFields_PrimitiveFloatUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_PrimitiveFloatUtil
         next
         my initFields_PrimitiveFloatUtil
     }
     
 }
+jregisterclass {org.allbinary.logic.math.PrimitiveFloatUtil} ::PrimitiveFloatUtil
 
 namespace eval ::PrimitiveFloatUtil {
     proc getArrayInstance {} {
-        return [jarray 0 0.0]
+        return [jarray 0 0.0 {FLOAT}]
     }
 }
 

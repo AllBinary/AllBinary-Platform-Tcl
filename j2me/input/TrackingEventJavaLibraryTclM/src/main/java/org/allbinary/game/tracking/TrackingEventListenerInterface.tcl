@@ -22,15 +22,18 @@ oo::class create ::TrackingEventListenerInterface {
 }
 
 oo::define ::TrackingEventListenerInterface {
+    method initDefaults_TrackingEventListenerInterface {} {
+    }
     method initFields_TrackingEventListenerInterface {} {
         return
     }
     
 
     method onMovement {trackingEvent} {
-        error [jexception AbstractMethodError onMovement]
+        ::error [jexception AbstractMethodError onMovement]
     }
 }
+jregisterclass {org.allbinary.game.tracking.TrackingEventListenerInterface} ::TrackingEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::TrackingEventListenerInterface {
 }

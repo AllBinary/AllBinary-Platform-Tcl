@@ -23,14 +23,16 @@ oo::class create ::InputMappingEvent {
 }
 
 oo::define ::InputMappingEvent {
-    method initFields_InputMappingEvent {} {
+    method initDefaults_InputMappingEvent {} {
         my jset inputToGameKeyMapping {}
+    }
+    method initFields_InputMappingEvent {} {
         my jset inputToGameKeyMapping [::InputToGameKeyMapping::getNullInstance]
         return
     }
     
-
     constructor {anyType} {
+        my initDefaults_InputMappingEvent
         next $anyType
         my initFields_InputMappingEvent
     }
@@ -45,6 +47,7 @@ oo::define ::InputMappingEvent {
         return [my jget inputToGameKeyMapping]
     }
 }
+jregisterclass {org.allbinary.game.input.mapping.event.InputMappingEvent} ::InputMappingEvent
 
 namespace eval ::InputMappingEvent {
 }

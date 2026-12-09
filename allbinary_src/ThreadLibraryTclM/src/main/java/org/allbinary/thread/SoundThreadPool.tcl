@@ -22,16 +22,20 @@ oo::class create ::SoundThreadPool {
 }
 
 oo::define ::SoundThreadPool {
+    method initDefaults_SoundThreadPool {} {
+    }
     method initFields_SoundThreadPool {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SoundThreadPool
         next
         my initFields_SoundThreadPool
     }
     
 }
+jregisterclass {org.allbinary.thread.SoundThreadPool} ::SoundThreadPool
 
 namespace eval ::SoundThreadPool {
     variable instanceValue {}

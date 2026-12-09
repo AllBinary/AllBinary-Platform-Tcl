@@ -23,11 +23,13 @@ oo::class create ::OpenGLESDeviceImageTranslate {
 }
 
 oo::define ::OpenGLESDeviceImageTranslate {
-    method initFields_OpenGLESDeviceImageTranslate {} {
+    method initDefaults_OpenGLESDeviceImageTranslate {} {
         my jset translateX 0.0
         my jset translateY 0.0
         my jset translateX2 0.0
         my jset translateY2 0.0
+    }
+    method initFields_OpenGLESDeviceImageTranslate {} {
         my jset translateX 0.0
         my jset translateY 0.0
         my jset translateX2 0.0
@@ -36,13 +38,18 @@ oo::define ::OpenGLESDeviceImageTranslate {
     }
 
     constructor {} {
+        my initDefaults_OpenGLESDeviceImageTranslate
         next
         my initFields_OpenGLESDeviceImageTranslate
     }
     
-
-    method translate {gl openGLESImage x y} {
-        [$openGLESImage jget imageProcessor] translate $gl [expr {[my jget translateX] + ([expr {[[$openGLESImage jget openGLESImageProperties] jget scaleX] * $x}])}] [expr {[my jget translateY] + ([expr {[[$openGLESImage jget openGLESImageProperties] jget scaleY] * $y}])}]
+    method translate {args} {
+        if {[llength $args] == 4} {
+            lassign $args gl openGLESImage x y
+        [$openGLESImage jget imageProcessor] translate $gl [expr {[my jget translateX] + [expr {[[$openGLESImage jget openGLESImageProperties] jget scaleX] * $x}]}] [expr {[my jget translateY] + [expr {[[$openGLESImage jget openGLESImageProperties] jget scaleY] * $y}]}]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -50,6 +57,7 @@ oo::define ::OpenGLESDeviceImageTranslate {
         [$openGLESImage jget imageProcessor] translate $gl [my jget translateX2] [my jget translateY2]
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLESDeviceImageTranslate} ::OpenGLESDeviceImageTranslate
 
 namespace eval ::OpenGLESDeviceImageTranslate {
 }

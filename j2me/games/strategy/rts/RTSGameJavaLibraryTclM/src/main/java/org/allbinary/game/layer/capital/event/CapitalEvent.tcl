@@ -22,14 +22,16 @@ oo::class create ::CapitalEvent {
 }
 
 oo::define ::CapitalEvent {
+    method initDefaults_CapitalEvent {} {
+        my jset value 0
+    }
     method initFields_CapitalEvent {} {
-        my jset value 0
-        my jset value 0
+        
         return
     }
     
-
     constructor {anyType} {
+        my initDefaults_CapitalEvent
         next $anyType
         my initFields_CapitalEvent
     }
@@ -39,7 +41,7 @@ oo::define ::CapitalEvent {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "CapitalEvent: Value: \n"
         $stringBuffer appendint [my getValue]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -52,6 +54,7 @@ oo::define ::CapitalEvent {
         my jset value $value
     }
 }
+jregisterclass {org.allbinary.game.layer.capital.event.CapitalEvent} ::CapitalEvent
 
 namespace eval ::CapitalEvent {
 }

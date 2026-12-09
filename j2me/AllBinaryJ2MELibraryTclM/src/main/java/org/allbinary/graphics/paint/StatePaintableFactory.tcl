@@ -22,16 +22,20 @@ oo::class create ::StatePaintableFactory {
 }
 
 oo::define ::StatePaintableFactory {
+    method initDefaults_StatePaintableFactory {} {
+    }
     method initFields_StatePaintableFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_StatePaintableFactory
         next
         my initFields_StatePaintableFactory
     }
     
 }
+jregisterclass {org.allbinary.graphics.paint.StatePaintableFactory} ::StatePaintableFactory
 
 namespace eval ::StatePaintableFactory {
     variable instanceValue {}

@@ -22,15 +22,17 @@ oo::class create ::LayerCollisionUtil {
 }
 
 oo::define ::LayerCollisionUtil {
+    method initDefaults_LayerCollisionUtil {} {
+        my jset collisionProcessor {}
+    }
     method initFields_LayerCollisionUtil {} {
-        my jset collisionProcessor {}
-        my jset collisionProcessor {}
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_LayerCollisionUtil
         next
         my initFields_LayerCollisionUtil
         set features [::Features::getInstance]
@@ -47,6 +49,7 @@ oo::define ::LayerCollisionUtil {
         return [[my jget collisionProcessor] isCollision $myLayer $myLayer2]
     }
 }
+jregisterclass {org.allbinary.game.collision.LayerCollisionUtil} ::LayerCollisionUtil
 
 namespace eval ::LayerCollisionUtil {
     variable instanceValue {}

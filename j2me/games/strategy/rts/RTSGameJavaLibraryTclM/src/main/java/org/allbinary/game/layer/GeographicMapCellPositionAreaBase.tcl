@@ -22,35 +22,39 @@ oo::class create ::GeographicMapCellPositionAreaBase {
 }
 
 oo::define ::GeographicMapCellPositionAreaBase {
+    method initDefaults_GeographicMapCellPositionAreaBase {} {
+    }
     method initFields_GeographicMapCellPositionAreaBase {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GeographicMapCellPositionAreaBase
         next
         my initFields_GeographicMapCellPositionAreaBase
     }
     
 
     method getNextSurroundingGeographicMapCellPosition {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getOccupyingGeographicMapCellPositionList {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getSurroundingGeographicMapCellPositionList {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method update {geographicMapInterface} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.game.layer.GeographicMapCellPositionAreaBase} ::GeographicMapCellPositionAreaBase {::GeographicMapCellPositionAreaInterface}
 
 namespace eval ::GeographicMapCellPositionAreaBase {
     variable NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASEValue {}

@@ -22,15 +22,18 @@ oo::class create ::BasicWeaponPartFactoryInterface {
 }
 
 oo::define ::BasicWeaponPartFactoryInterface {
+    method initDefaults_BasicWeaponPartFactoryInterface {} {
+    }
     method initFields_BasicWeaponPartFactoryInterface {} {
         return
     }
     
 
     method getInstance {} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.game.part.weapon.BasicWeaponPartFactoryInterface} ::BasicWeaponPartFactoryInterface
 
 namespace eval ::BasicWeaponPartFactoryInterface {
 }

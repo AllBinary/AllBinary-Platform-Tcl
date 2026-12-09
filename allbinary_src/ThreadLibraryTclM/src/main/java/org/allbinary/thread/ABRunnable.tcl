@@ -22,13 +22,16 @@ oo::class create ::ABRunnable {
 }
 
 oo::define ::ABRunnable {
-    method initFields_ABRunnable {} {
+    method initDefaults_ABRunnable {} {
         my jset running false
+    }
+    method initFields_ABRunnable {} {
         my jset running false
         return
     }
 
     constructor {} {
+        my initDefaults_ABRunnable
         next
         my initFields_ABRunnable
     }
@@ -56,6 +59,7 @@ oo::define ::ABRunnable {
         return [expr {-1}]
     }
 }
+jregisterclass {org.allbinary.thread.ABRunnable} ::ABRunnable {::RunnableInterface}
 
 namespace eval ::ABRunnable {
 }

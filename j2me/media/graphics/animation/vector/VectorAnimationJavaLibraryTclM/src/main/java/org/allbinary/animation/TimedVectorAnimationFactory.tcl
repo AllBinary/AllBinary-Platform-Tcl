@@ -22,11 +22,14 @@ oo::class create ::TimedVectorAnimationFactory {
 }
 
 oo::define ::TimedVectorAnimationFactory {
+    method initDefaults_TimedVectorAnimationFactory {} {
+    }
     method initFields_TimedVectorAnimationFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TimedVectorAnimationFactory
         next
         my initFields_TimedVectorAnimationFactory
     }
@@ -36,6 +39,7 @@ oo::define ::TimedVectorAnimationFactory {
         return [::TimedVectorAnimation new $points $basicColor [::AnimationBehavior::getInstance]]
     }
 }
+jregisterclass {org.allbinary.animation.TimedVectorAnimationFactory} ::TimedVectorAnimationFactory {::VectorAnimationFactoryInterface}
 
 namespace eval ::TimedVectorAnimationFactory {
 }

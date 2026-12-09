@@ -22,15 +22,18 @@ oo::class create ::RandomRotationFactory {
 }
 
 oo::define ::RandomRotationFactory {
-    method initFields_RandomRotationFactory {} {
+    method initDefaults_RandomRotationFactory {} {
         my jset myRandomFactory {}
         my jset angleFactory {}
+    }
+    method initFields_RandomRotationFactory {} {
         my jset myRandomFactory [::MyRandomFactory::getInstance]
         my jset angleFactory [::AngleFactory::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_RandomRotationFactory
         next
         my initFields_RandomRotationFactory
     }
@@ -49,6 +52,7 @@ oo::define ::RandomRotationFactory {
         return [[my jget myRandomFactory] getNextInt [jint [expr {$howMuch * 10}]]]
     }
 }
+jregisterclass {org.allbinary.graphics.pipeline.RandomRotationFactory} ::RandomRotationFactory
 
 namespace eval ::RandomRotationFactory {
     variable instanceValue {}

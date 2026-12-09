@@ -22,15 +22,18 @@ oo::class create ::GeographicMapCellPositionFactoryInterface {
 }
 
 oo::define ::GeographicMapCellPositionFactoryInterface {
+    method initDefaults_GeographicMapCellPositionFactoryInterface {} {
+    }
     method initFields_GeographicMapCellPositionFactoryInterface {} {
         return
     }
     
 
     method getInstance {geographicMapInterface i_column i_row columns rows width height} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface} ::GeographicMapCellPositionFactoryInterface
 
 namespace eval ::GeographicMapCellPositionFactoryInterface {
 }

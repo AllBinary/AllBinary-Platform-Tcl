@@ -22,12 +22,14 @@ oo::class create ::EndGameInfo {
 }
 
 oo::define ::EndGameInfo {
-    method initFields_EndGameInfo {} {
+    method initDefaults_EndGameInfo {} {
         my jset NORMAL_GAME_OVER_WIN {}
         my jset TEASER_DEMO_GAME_END_LAST_LEVEL {}
         my jset TEASER_DEMO_GAME_END {}
         my jset gameOverStr {}
         my jset winStr {}
+    }
+    method initFields_EndGameInfo {} {
         my jset NORMAL_GAME_OVER_WIN "You Won"
         my jset TEASER_DEMO_GAME_END_LAST_LEVEL "End of Demo."
         my jset TEASER_DEMO_GAME_END "Demo Game Over."
@@ -37,6 +39,7 @@ oo::define ::EndGameInfo {
     }
 
     constructor {} {
+        my initDefaults_EndGameInfo
         next
         my initFields_EndGameInfo
     }
@@ -72,6 +75,7 @@ oo::define ::EndGameInfo {
         my jset winStr $winStr
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.EndGameInfo} ::EndGameInfo
 
 namespace eval ::EndGameInfo {
 }

@@ -23,45 +23,47 @@ oo::class create ::RightToLeftImageAnimation {
 }
 
 oo::define ::RightToLeftImageAnimation {
-    method initFields_RightToLeftImageAnimation {} {
+    method initDefaults_RightToLeftImageAnimation {} {
         my jset startWidth 0
         my jset currentWidth 0
         my jset anchor 0
-        my jset startWidth 0
-        my jset currentWidth 0
+    }
+    method initFields_RightToLeftImageAnimation {} {
+        
+        
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
     
-
     constructor {image animationBehavior} {
+        my initDefaults_RightToLeftImageAnimation
         next $image [::PrimitiveIntUtil::getArrayInstance] $animationBehavior
         my initFields_RightToLeftImageAnimation
-        my setFrame [expr {[my getSize] - 1}]
+        my setFrame [jint [expr {[my getSize] - 1}]]
     }
     
 
     method nextFrame {} {
-        next
+        my [jsupermethod [self class] previousFrame]
         my update
     }
     
 
     method previousFrame {} {
-        next
+        my [jsupermethod [self class] nextFrame]
         my update
     }
     
 
     method setFrame {index} {
-        next $index
+        my [jsupermethod [self class] setFrame] $index
         my update
     }
     
 
     method update {} {
-        my jset startWidth [expr {[expr {[my getDrawWidth] * [my getFrame]}] / [my getSize]}]
-        my jset currentWidth [expr {[my getDrawWidth] - [my jget startWidth]}]
+        my jset startWidth [jdiv [jint [expr {[my getDrawWidth] * [my getFrame]}]] [my getSize]]
+        my jset currentWidth [jint [expr {[my getDrawWidth] - [my jget startWidth]}]]
     }
     
 
@@ -69,6 +71,7 @@ oo::define ::RightToLeftImageAnimation {
         $graphics drawRegion [my getImage] [my jget startWidth] [my getStartY] [my jget currentWidth] [my getDrawHeight] [::Sprite::staticGet_TRANS_NONE] [jint [expr {$x + [my jget startWidth]}]] $y [my jget anchor]
     }
 }
+jregisterclass {org.allbinary.animation.image.RightToLeftImageAnimation} ::RightToLeftImageAnimation
 
 namespace eval ::RightToLeftImageAnimation {
 }

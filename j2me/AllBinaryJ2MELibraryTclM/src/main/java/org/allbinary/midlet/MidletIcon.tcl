@@ -22,15 +22,19 @@ oo::class create ::MidletIcon {
 }
 
 oo::define ::MidletIcon {
+    method initDefaults_MidletIcon {} {
+    }
     method initFields_MidletIcon {} {
         return
     }
 
     constructor {} {
+        my initDefaults_MidletIcon
         next
         my initFields_MidletIcon
     }
 }
+jregisterclass {org.allbinary.midlet.MidletIcon} ::MidletIcon
 
 namespace eval ::MidletIcon {
     variable RESOURCEValue {}

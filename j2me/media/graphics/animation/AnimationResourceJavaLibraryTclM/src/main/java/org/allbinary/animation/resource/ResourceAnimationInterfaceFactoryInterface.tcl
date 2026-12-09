@@ -22,15 +22,18 @@ oo::class create ::ResourceAnimationInterfaceFactoryInterface {
 }
 
 oo::define ::ResourceAnimationInterfaceFactoryInterface {
+    method initDefaults_ResourceAnimationInterfaceFactoryInterface {} {
+    }
     method initFields_ResourceAnimationInterfaceFactoryInterface {} {
         return
     }
     
 
     method getBasicAnimationInterfaceFactoryInstance {resource} {
-        error [jexception AbstractMethodError getBasicAnimationInterfaceFactoryInstance]
+        ::error [jexception AbstractMethodError getBasicAnimationInterfaceFactoryInstance]
     }
 }
+jregisterclass {org.allbinary.animation.resource.ResourceAnimationInterfaceFactoryInterface} ::ResourceAnimationInterfaceFactoryInterface
 
 namespace eval ::ResourceAnimationInterfaceFactoryInterface {
 }

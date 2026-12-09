@@ -22,25 +22,28 @@ oo::class create ::BuildMenuCompositeInterface {
 }
 
 oo::define ::BuildMenuCompositeInterface {
+    method initDefaults_BuildMenuCompositeInterface {} {
+    }
     method initFields_BuildMenuCompositeInterface {} {
         return
     }
     
 
     method getCurrentScrollSelectionForm {} {
-        error [jexception AbstractMethodError getCurrentScrollSelectionForm]
+        ::error [jexception AbstractMethodError getCurrentScrollSelectionForm]
     }
     
 
     method setCurrentScrollSelectionForm {currentScrollSelectionForm} {
-        error [jexception AbstractMethodError setCurrentScrollSelectionForm]
+        ::error [jexception AbstractMethodError setCurrentScrollSelectionForm]
     }
     
 
     method getBuildingScrollSelectionForm {} {
-        error [jexception AbstractMethodError getBuildingScrollSelectionForm]
+        ::error [jexception AbstractMethodError getBuildingScrollSelectionForm]
     }
 }
+jregisterclass {org.allbinary.game.input.BuildMenuCompositeInterface} ::BuildMenuCompositeInterface
 
 namespace eval ::BuildMenuCompositeInterface {
 }

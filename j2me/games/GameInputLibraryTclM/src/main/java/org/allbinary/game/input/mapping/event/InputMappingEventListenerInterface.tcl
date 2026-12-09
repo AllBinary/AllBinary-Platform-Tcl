@@ -22,15 +22,18 @@ oo::class create ::InputMappingEventListenerInterface {
 }
 
 oo::define ::InputMappingEventListenerInterface {
+    method initDefaults_InputMappingEventListenerInterface {} {
+    }
     method initFields_InputMappingEventListenerInterface {} {
         return
     }
     
 
     method onInputMappingEvent {inputMappingEvent} {
-        error [jexception AbstractMethodError onInputMappingEvent]
+        ::error [jexception AbstractMethodError onInputMappingEvent]
     }
 }
+jregisterclass {org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface} ::InputMappingEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::InputMappingEventListenerInterface {
 }

@@ -22,19 +22,22 @@ oo::class create ::SensorAction {
 }
 
 oo::define ::SensorAction {
-    method initFields_SensorAction {} {
+    method initDefaults_SensorAction {} {
         my jset name {}
+    }
+    method initFields_SensorAction {} {
         
         return
     }
     
-
     constructor {name} {
+        my initDefaults_SensorAction
         next
         my initFields_SensorAction
         my jset name $name
     }
 }
+jregisterclass {org.allbinary.game.layer.SensorAction} ::SensorAction
 
 namespace eval ::SensorAction {
 }

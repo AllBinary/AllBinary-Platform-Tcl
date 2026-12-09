@@ -11,16 +11,19 @@ oo::class create ::XmlRpcException {
 }
 
 oo::define ::XmlRpcException {
+    method initDefaults_XmlRpcException {} {
+    }
     method initFields_XmlRpcException {} {
         return
     }
     
-
     constructor {code message} {
+        my initDefaults_XmlRpcException
         next $message
         my initFields_XmlRpcException
     }
 }
+jregisterclass {org.apache.xmlrpc.XmlRpcException} ::XmlRpcException
 
 namespace eval ::XmlRpcException {
 }

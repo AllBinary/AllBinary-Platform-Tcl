@@ -22,23 +22,27 @@ oo::class create ::RandomPatrolFlockingFiringAIFactory {
 }
 
 oo::define ::RandomPatrolFlockingFiringAIFactory {
+    method initDefaults_RandomPatrolFlockingFiringAIFactory {} {
+    }
     method initFields_RandomPatrolFlockingFiringAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RandomPatrolFlockingFiringAIFactory
         next
         my initFields_RandomPatrolFlockingFiringAIFactory
     }
     
 
     method getInstance {hashtable ownerLayerInterface gameInput} {
-        set artificialIntelligenceInterface [jarray 2 {}]
+        set artificialIntelligenceInterface [jarray 2 {} {ClassOrInterfaceType}]
         $artificialIntelligenceInterface set 0 [::RandomPatrolAI new $hashtable $ownerLayerInterface $gameInput]
         $artificialIntelligenceInterface set 1 [::TimedFireAI new 1800 $ownerLayerInterface $gameInput]
         return [::ArrayAI new $artificialIntelligenceInterface $ownerLayerInterface $gameInput]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.RandomPatrolFlockingFiringAIFactory} ::RandomPatrolFlockingFiringAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::RandomPatrolFlockingFiringAIFactory {
 }

@@ -23,16 +23,19 @@ oo::class create ::AbDataInputStream {
 }
 
 oo::define ::AbDataInputStream {
+    method initDefaults_AbDataInputStream {} {
+    }
     method initFields_AbDataInputStream {} {
         return
     }
     
-
     constructor {out} {
+        my initDefaults_AbDataInputStream
         next $out
         my initFields_AbDataInputStream
     }
 }
+jregisterclass {org.allbinary.logic.io.AbDataInputStream} ::AbDataInputStream
 
 namespace eval ::AbDataInputStream {
 }

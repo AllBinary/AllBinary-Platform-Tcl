@@ -22,7 +22,7 @@ oo::class create ::BasicColorFactory {
 }
 
 oo::define ::BasicColorFactory {
-    method initFields_BasicColorFactory {} {
+    method initDefaults_BasicColorFactory {} {
         my jset NULL_COLOR {}
         my jset TAN {}
         my jset SKIN_PINK {}
@@ -52,6 +52,8 @@ oo::define ::BasicColorFactory {
         my jset TRANSPARENT_RED {}
         my jset CLEAR_COLOR {}
         my jset BORDER_COLOR {}
+    }
+    method initFields_BasicColorFactory {} {
         my jset NULL_COLOR [my createInstanceARGB 255 255 255 255 "null color"]
         my jset TAN [my createInstance 0xE9D8B5]
         my jset SKIN_PINK [my createInstance 0xFDCECE]
@@ -85,6 +87,7 @@ oo::define ::BasicColorFactory {
     }
 
     constructor {} {
+        my initDefaults_BasicColorFactory
         next
         my initFields_BasicColorFactory
     }
@@ -108,9 +111,10 @@ oo::define ::BasicColorFactory {
 
     method createInstanceARGB {alphaValue r g b name} {
         set ALPHA_MASK 0xFF000000
-        return [::BasicColor new $alphaValue [jint [expr {[jint [expr {[jint [expr {([expr {([jint [expr {$alphaValue << 24}]]) & $ALPHA_MASK}]) + ([expr {([jint [expr {$r << 16}]]) & 0x00FF0000}])}]] + ([expr {([jint [expr {$g << 8}]]) & 0x0000FF00}])}]] + ([expr {$b & 0x000000FF}])}]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
+        return [::BasicColor new $alphaValue [jint [expr {[jint [expr {[jint [expr {[expr {[jint [expr {$alphaValue << 24}]] & $ALPHA_MASK}] + [expr {[jint [expr {$r << 16}]] & 0x00FF0000}]}]] + [expr {[jint [expr {$g << 8}]] & 0x0000FF00}]}]] + [expr {$b & 0x000000FF}]}]] [[::StringUtil::getInstance] jget EMPTY_STRING]]
     }
 }
+jregisterclass {org.allbinary.graphics.color.BasicColorFactory} ::BasicColorFactory
 
 namespace eval ::BasicColorFactory {
     variable instanceValue {}

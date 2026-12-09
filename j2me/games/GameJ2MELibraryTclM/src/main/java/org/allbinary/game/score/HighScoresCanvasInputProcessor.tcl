@@ -23,14 +23,16 @@ oo::class create ::HighScoresCanvasInputProcessor {
 }
 
 oo::define ::HighScoresCanvasInputProcessor {
-    method initFields_HighScoresCanvasInputProcessor {} {
+    method initDefaults_HighScoresCanvasInputProcessor {} {
         my jset highScoresCanvas {}
+    }
+    method initFields_HighScoresCanvasInputProcessor {} {
         
         return
     }
     
-
     constructor {highScoresCanvas} {
+        my initDefaults_HighScoresCanvasInputProcessor
         next [::BasicArrayListD new] [::BasicArrayListD new] [expr {-1}]
         my initFields_HighScoresCanvasInputProcessor
         my jset highScoresCanvas $highScoresCanvas
@@ -46,19 +48,19 @@ oo::define ::HighScoresCanvasInputProcessor {
     
 
     method onPressGameKeyEvent {gameKeyEvent} {
-        next $gameKeyEvent
+        my [jsupermethod [self class] onPressGameKeyEvent] $gameKeyEvent
         my update
     }
     
 
     method onDownGameKeyEvent {gameKeyEvent} {
-        next $gameKeyEvent
+        my [jsupermethod [self class] onDownGameKeyEvent] $gameKeyEvent
         my update
     }
     
 
     method onUpGameKeyEvent {gameKeyEvent} {
-        next $gameKeyEvent
+        my [jsupermethod [self class] onUpGameKeyEvent] $gameKeyEvent
         my update
     }
     
@@ -71,6 +73,7 @@ oo::define ::HighScoresCanvasInputProcessor {
         return [my jget highScoresCanvas]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresCanvasInputProcessor} ::HighScoresCanvasInputProcessor
 
 namespace eval ::HighScoresCanvasInputProcessor {
 }

@@ -22,7 +22,7 @@ oo::class create ::CountedLayerInterfaceFactoryPart {
 }
 
 oo::define ::CountedLayerInterfaceFactoryPart {
-    method initFields_CountedLayerInterfaceFactoryPart {} {
+    method initDefaults_CountedLayerInterfaceFactoryPart {} {
         my jset updateMyFontProcessor {}
         my jset myFontProcessor {}
         my jset animationInterface {}
@@ -31,19 +31,21 @@ oo::define ::CountedLayerInterfaceFactoryPart {
         my jset xOffset 0
         my jset countedPickedUpLayerInterfaceFactory {}
         my jset primitiveLongUtil {}
+    }
+    method initFields_CountedLayerInterfaceFactoryPart {} {
         my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset myFontProcessor [my jget updateMyFontProcessor]
         my jset animationInterface [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
-        my jset total 0
+        
         my jset totalString [[::NullUtil::getInstance] jget NULL_CHAR_ARRAY]
-        my jset xOffset 0
+        
         my jset countedPickedUpLayerInterfaceFactory [::CountedPickedUpLayerInterfaceFactory::staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY]
         
         return
     }
     
-
     constructor {total countedPickedUpLayerInterfaceFactory} {
+        my initDefaults_CountedLayerInterfaceFactoryPart
         next
         my initFields_CountedLayerInterfaceFactoryPart
         my jset primitiveLongUtil [::PrimitiveLongUtil::createPowerOfTen 1000]
@@ -53,7 +55,7 @@ oo::define ::CountedLayerInterfaceFactoryPart {
 
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
-        my setXOffset [expr {[$font charsWidth [my jget totalString] 0 [[my jget primitiveLongUtil] getCurrentTotalDigits]] + ([expr {[$font getSize] >> 1}])}]
+        my setXOffset [jint [expr {[$font charsWidth [my jget totalString] 0 [[my jget primitiveLongUtil] getCurrentTotalDigits]] + [expr {[$font getSize] >> 1}]}]]
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
     
@@ -69,7 +71,7 @@ oo::define ::CountedLayerInterfaceFactoryPart {
             my setTotal [jint [expr {[my jget total] - 1}]]
             return [[my getCountedPickedUpLayerInterfaceFactory] getNextInstance $hashtable $x $y $z]
         } else {
-            error [jexception Exception "No more left. Could use a listener to automatically remove"]
+            ::error [jexception Exception "No more left. Could use a listener to automatically remove"]
         }
     }
     
@@ -129,6 +131,7 @@ oo::define ::CountedLayerInterfaceFactoryPart {
         my jset countedPickedUpLayerInterfaceFactory $countedPickedUpLayerInterfaceFactory
     }
 }
+jregisterclass {org.allbinary.game.part.CountedLayerInterfaceFactoryPart} ::CountedLayerInterfaceFactoryPart {::PartInterface ::UpdateMyFontInterface}
 
 namespace eval ::CountedLayerInterfaceFactoryPart {
     variable NULL_COUNTED_LAYER_INTERFACE_FACTORYValue {}

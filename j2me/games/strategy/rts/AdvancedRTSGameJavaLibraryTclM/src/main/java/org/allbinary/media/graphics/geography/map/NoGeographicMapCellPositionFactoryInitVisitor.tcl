@@ -22,11 +22,14 @@ oo::class create ::NoGeographicMapCellPositionFactoryInitVisitor {
 }
 
 oo::define ::NoGeographicMapCellPositionFactoryInitVisitor {
+    method initDefaults_NoGeographicMapCellPositionFactoryInitVisitor {} {
+    }
     method initFields_NoGeographicMapCellPositionFactoryInitVisitor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NoGeographicMapCellPositionFactoryInitVisitor
         next
         my initFields_NoGeographicMapCellPositionFactoryInitVisitor
     }
@@ -35,6 +38,7 @@ oo::define ::NoGeographicMapCellPositionFactoryInitVisitor {
     method visit {tiledLayer cellPosition} {
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.NoGeographicMapCellPositionFactoryInitVisitor} ::NoGeographicMapCellPositionFactoryInitVisitor {::GeographicMapCellPositionFactoryInitVisitorInterface}
 
 namespace eval ::NoGeographicMapCellPositionFactoryInitVisitor {
 }

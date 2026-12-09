@@ -23,13 +23,15 @@ oo::class create ::TweenedImageAnimation {
 }
 
 oo::define ::TweenedImageAnimation {
-    method initFields_TweenedImageAnimation {} {
+    method initDefaults_TweenedImageAnimation {} {
         my jset image {}
         my jset dx 0
         my jset dy 0
         my jset totalFrames 0
         my jset circularIndexUtil {}
         my jset anchor 0
+    }
+    method initFields_TweenedImageAnimation {} {
         
         
         
@@ -39,8 +41,8 @@ oo::define ::TweenedImageAnimation {
         return
     }
     
-
     constructor {image dx dy totalFrames animationBehavior} {
+        my initDefaults_TweenedImageAnimation
         next $animationBehavior
         my initFields_TweenedImageAnimation
         my jset image $image
@@ -107,6 +109,7 @@ oo::define ::TweenedImageAnimation {
         [::DisposalUtil::getInstance] disposeImage [my jget image]
     }
 }
+jregisterclass {org.allbinary.animation.image.TweenedImageAnimation} ::TweenedImageAnimation
 
 namespace eval ::TweenedImageAnimation {
 }

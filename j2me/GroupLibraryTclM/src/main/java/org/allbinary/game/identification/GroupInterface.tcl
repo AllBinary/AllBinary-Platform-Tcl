@@ -22,20 +22,23 @@ oo::class create ::GroupInterface {
 }
 
 oo::define ::GroupInterface {
+    method initDefaults_GroupInterface {} {
+    }
     method initFields_GroupInterface {} {
         return
     }
     
 
     method getGroupName {} {
-        error [jexception AbstractMethodError getGroupName]
+        ::error [jexception AbstractMethodError getGroupName]
     }
     
 
     method getGroupId {} {
-        error [jexception AbstractMethodError getGroupId]
+        ::error [jexception AbstractMethodError getGroupId]
     }
 }
+jregisterclass {org.allbinary.game.identification.GroupInterface} ::GroupInterface
 
 namespace eval ::GroupInterface {
 }

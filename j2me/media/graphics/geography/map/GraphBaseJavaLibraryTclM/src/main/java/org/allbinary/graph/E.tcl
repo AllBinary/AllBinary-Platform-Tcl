@@ -10,11 +10,14 @@ oo::class create ::E {
 }
 
 oo::define ::E {
+    method initDefaults_E {} {
+    }
     method initFields_E {} {
         return
     }
 
     constructor {} {
+        my initDefaults_E
         next
         my initFields_E
     }
@@ -24,6 +27,7 @@ oo::define ::E {
         return [::E::staticGet_e]
     }
 }
+jregisterclass {org.allbinary.graph.E} ::E
 
 namespace eval ::E {
     variable eValue {}

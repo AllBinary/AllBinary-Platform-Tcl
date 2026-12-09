@@ -23,12 +23,14 @@ oo::class create ::InputMappingEventHandler {
 }
 
 oo::define ::InputMappingEventHandler {
+    method initDefaults_InputMappingEventHandler {} {
+    }
     method initFields_InputMappingEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_InputMappingEventHandler
         next
         my initFields_InputMappingEventHandler
     }
@@ -40,6 +42,7 @@ oo::define ::InputMappingEventHandler {
         $inputMappingEventListenerInterface onInputMappingEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.game.input.mapping.event.InputMappingEventHandler} ::InputMappingEventHandler
 
 namespace eval ::InputMappingEventHandler {
     variable gameKeyEventHandlerValue {}

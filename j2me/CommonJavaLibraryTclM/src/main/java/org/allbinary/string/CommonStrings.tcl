@@ -22,7 +22,7 @@ oo::class create ::CommonStrings {
 }
 
 oo::define ::CommonStrings {
-    method initFields_CommonStrings {} {
+    method initDefaults_CommonStrings {} {
         my jset EMPTY {}
         my jset CREATE_IMAGE {}
         my jset PLEASE_WAIT {}
@@ -75,6 +75,8 @@ oo::define ::CommonStrings {
         my jset ADD_LISTENER {}
         my jset REMOVE_LISTENER {}
         my jset SIZE {}
+    }
+    method initFields_CommonStrings {} {
         my jset EMPTY "Empty"
         my jset CREATE_IMAGE "createImage"
         my jset PLEASE_WAIT "Please Wait"
@@ -93,7 +95,7 @@ oo::define ::CommonStrings {
         my jset DOWN "down"
         my jset LEFT "left"
         my jset RIGHT "right"
-        my jset DIRECTION_NAME [jarrayfrom [list [my jget DOWN] [my jget LEFT] [my jget RIGHT] [my jget UP]]]
+        my jset DIRECTION_NAME [jarrayfrom [list [my jget DOWN] [my jget LEFT] [my jget RIGHT] [my jget UP]] {ClassOrInterfaceType}]
         my jset CREATE "Create"
         my jset REMOVE "Remove"
         my jset UPDATE "Update"
@@ -131,11 +133,13 @@ oo::define ::CommonStrings {
     }
 
     constructor {} {
+        my initDefaults_CommonStrings
         next
         my initFields_CommonStrings
     }
     
 }
+jregisterclass {org.allbinary.string.CommonStrings} ::CommonStrings
 
 namespace eval ::CommonStrings {
     variable instanceValue {}

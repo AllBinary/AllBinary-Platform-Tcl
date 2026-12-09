@@ -23,31 +23,33 @@ oo::class create ::TileLayerPositionIntoViewPosition {
 }
 
 oo::define ::TileLayerPositionIntoViewPosition {
-    method initFields_TileLayerPositionIntoViewPosition {} {
+    method initDefaults_TileLayerPositionIntoViewPosition {} {
         my jset tiledLayer {}
+    }
+    method initFields_TileLayerPositionIntoViewPosition {} {
         my jset tiledLayer [::NullLayer::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_TileLayerPositionIntoViewPosition
         next 0 0 0
         my initFields_TileLayerPositionIntoViewPosition
     }
     
 
     method getX {} {
-        return [expr {[next] - [[my jget tiledLayer] getXP]}]
+        return [expr {[my [jsupermethod [self class] getX]] - [[my jget tiledLayer] getXP]}]
     }
     
 
     method getY {} {
-        return [expr {[next] - [[my jget tiledLayer] getYP]}]
+        return [expr {[my [jsupermethod [self class] getY]] - [[my jget tiledLayer] getYP]}]
     }
     
 
     method getZ {} {
-        return [expr {[next] - [[my jget tiledLayer] getZP]}]
+        return [expr {[my [jsupermethod [self class] getZ]] - [[my jget tiledLayer] getZP]}]
     }
     
 
@@ -55,6 +57,7 @@ oo::define ::TileLayerPositionIntoViewPosition {
         my jset tiledLayer $tiledLayer
     }
 }
+jregisterclass {org.allbinary.game.view.TileLayerPositionIntoViewPosition} ::TileLayerPositionIntoViewPosition
 
 namespace eval ::TileLayerPositionIntoViewPosition {
 }

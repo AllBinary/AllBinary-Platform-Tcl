@@ -10,11 +10,14 @@ oo::class create ::OpenGLResources {
 }
 
 oo::define ::OpenGLResources {
+    method initDefaults_OpenGLResources {} {
+    }
     method initFields_OpenGLResources {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLResources
         next
         my initFields_OpenGLResources
     }
@@ -26,34 +29,35 @@ oo::define ::OpenGLResources {
     
 
     method isExcluded {name} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getIdentifier {name defType defPackage} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method openRawResource {id} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method openRawResourceFromName {resourceName} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getResourceAsStream {resourceName} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getPackageName {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.platform.OpenGLResources} ::OpenGLResources
 
 namespace eval ::OpenGLResources {
     variable instanceValue {}

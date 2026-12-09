@@ -22,16 +22,20 @@ oo::class create ::CommandCurrentSelectionFormFactory {
 }
 
 oo::define ::CommandCurrentSelectionFormFactory {
+    method initDefaults_CommandCurrentSelectionFormFactory {} {
+    }
     method initFields_CommandCurrentSelectionFormFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_CommandCurrentSelectionFormFactory
         next
         my initFields_CommandCurrentSelectionFormFactory
     }
     
 }
+jregisterclass {org.allbinary.graphics.form.CommandCurrentSelectionFormFactory} ::CommandCurrentSelectionFormFactory
 
 namespace eval ::CommandCurrentSelectionFormFactory {
     proc getInstance {title items rectangle formType border moveForSmallScreen backgroundBasicColor foregroundBasicColor} {

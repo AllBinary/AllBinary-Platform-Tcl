@@ -22,11 +22,14 @@ oo::class create ::RandomPatrolAIFactory {
 }
 
 oo::define ::RandomPatrolAIFactory {
+    method initDefaults_RandomPatrolAIFactory {} {
+    }
     method initFields_RandomPatrolAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RandomPatrolAIFactory
         next
         my initFields_RandomPatrolAIFactory
     }
@@ -36,6 +39,7 @@ oo::define ::RandomPatrolAIFactory {
         return [::RandomPatrolAI new $hashtable $ownerLayerInterface $gameInput]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.RandomPatrolAIFactory} ::RandomPatrolAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::RandomPatrolAIFactory {
 }

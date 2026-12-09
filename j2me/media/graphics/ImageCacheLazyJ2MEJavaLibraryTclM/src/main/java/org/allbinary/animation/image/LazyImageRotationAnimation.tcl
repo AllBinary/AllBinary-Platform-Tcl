@@ -23,7 +23,7 @@ oo::class create ::LazyImageRotationAnimation {
 }
 
 oo::define ::LazyImageRotationAnimation {
-    method initFields_LazyImageRotationAnimation {} {
+    method initDefaults_LazyImageRotationAnimation {} {
         my jset logUtil {}
         my jset layoutIndex 0
         my jset instanceId 0
@@ -31,6 +31,8 @@ oo::define ::LazyImageRotationAnimation {
         my jset NULL_INDEX_ANIMATION {}
         my jset animation {}
         my jset scaleProperties {}
+    }
+    method initFields_LazyImageRotationAnimation {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -41,8 +43,8 @@ oo::define ::LazyImageRotationAnimation {
         return
     }
     
-
     constructor {layoutIndex instanceId scaleProperties animationInterfaceFactoryInterface animationBehavior} {
+        my initDefaults_LazyImageRotationAnimation
         next [::AngleInfo::getInstance [[::AngleFactory::getInstance] jget QUARTER_TOTAL_ANGLE]] [::CircularIndexUtil::createInstance 4] $animationBehavior
         my initFields_LazyImageRotationAnimation
         my jset layoutIndex $layoutIndex
@@ -63,7 +65,8 @@ oo::define ::LazyImageRotationAnimation {
             [my jget animationInterfaceFactoryInterface] setInitialScale [my jget scaleProperties]
             my jset animation [[my jget animationInterfaceFactoryInterface] getInstance [my jget instanceId]]
             [my jget animation] setState $animation
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [::LazyImageRotationAnimation::staticGet_SET_REAL_ANIMATION] $e
         }
     }
@@ -78,14 +81,22 @@ oo::define ::LazyImageRotationAnimation {
         return [[my jget animation] getAnimationBehavior]
     }
     
-
-    method set {gl} {
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
         [my jget animation] set $gl
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method setAlpha {alpha} {
+    method setAlpha {args} {
+        if {[llength $args] == 1} {
+            lassign $args alpha
         [my jget animation] setAlpha $alpha
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -105,37 +116,37 @@ oo::define ::LazyImageRotationAnimation {
     
 
     method nextRotation {} {
-        set rotationAnimation ([my jget animation])
+        set rotationAnimation [my jget animation]
         $rotationAnimation nextRotation
     }
     
 
     method previousRotation {} {
-        set rotationAnimation ([my jget animation])
+        set rotationAnimation [my jget animation]
         $rotationAnimation previousRotation
     }
     
 
     method nextRotationX {} {
-        set rotationAnimation ([my jget animation])
+        set rotationAnimation [my jget animation]
         $rotationAnimation nextRotationX
     }
     
 
     method previousRotationX {} {
-        set rotationAnimation ([my jget animation])
+        set rotationAnimation [my jget animation]
         $rotationAnimation previousRotationX
     }
     
 
     method nextRotationZ {} {
-        set rotationAnimation ([my jget animation])
+        set rotationAnimation [my jget animation]
         $rotationAnimation nextRotationZ
     }
     
 
     method previousRotationZ {} {
-        set rotationAnimation ([my jget animation])
+        set rotationAnimation [my jget animation]
         $rotationAnimation previousRotationZ
     }
     
@@ -229,16 +240,20 @@ oo::define ::LazyImageRotationAnimation {
         return [[my jget animation] getSequence]
     }
     
-
-    method getWidth {} {
+    method getWidth {args} {
+        if {[llength $args] == 0} {
         return [[my jget animation] getWidth]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method paintXY {graphics x y} {
         try {
             [my jget animation] paintXY $graphics $x $y
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
         }
     }
@@ -247,7 +262,8 @@ oo::define ::LazyImageRotationAnimation {
     method paintThreedXYZ {graphics x y z} {
         try {
             [my jget animation] paintThreedXYZ $graphics $x $y $z
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
         }
     }
@@ -256,9 +272,10 @@ oo::define ::LazyImageRotationAnimation {
     method toString {} {
         set commonSeps [::CommonSeps::getInstance]
         set image [[my jget animationInterfaceFactoryInterface] getImage]
-        return [[[[[[[[[::StringMaker new] append [next]] append [$commonSeps jget SPACE]] append [$image getName]] append [$commonSeps jget SPACE]] appendint [jint [$image getWidth]]] append [$commonSeps jget SPACE]] appendint [jint [$image getHeight]]] toString]
+        return [jstr [[[[[[[[::StringMaker new] append [my [jsupermethod [self class] toString]]] append [$commonSeps jget SPACE]] append [$image getName]] append [$commonSeps jget SPACE]] appendint [jint [$image getWidth]]] append [$commonSeps jget SPACE]] appendint [$image getHeight]]]
     }
 }
+jregisterclass {org.allbinary.animation.image.LazyImageRotationAnimation} ::LazyImageRotationAnimation
 
 namespace eval ::LazyImageRotationAnimation {
     variable SET_REAL_ANIMATIONValue {}
@@ -289,16 +306,18 @@ oo::class create ::LazyImageRotationAnimation_ActualRotationAnimation {
 }
 
 oo::define ::LazyImageRotationAnimation_ActualRotationAnimation {
-    method initFields_LazyImageRotationAnimation_ActualRotationAnimation {} {
+    method initDefaults_LazyImageRotationAnimation_ActualRotationAnimation {} {
         my jset lazyImageRotationAnimation {}
         my jset index 0
+    }
+    method initFields_LazyImageRotationAnimation_ActualRotationAnimation {} {
                 
-                my jset index 0
+                
         return
     }
             
-
-            constructor {lazyImageRotationAnimation} {
+    constructor {lazyImageRotationAnimation} {
+        my initDefaults_LazyImageRotationAnimation_ActualRotationAnimation
                 next [::AngleInfo::getInstance [[::AngleFactory::getInstance] jget QUARTER_TOTAL_ANGLE]] [::CircularIndexUtil::createInstance 4] [my jget animationBehavior]
                 my initFields_LazyImageRotationAnimation_ActualRotationAnimation
                 my jset lazyImageRotationAnimation $lazyImageRotationAnimation
@@ -319,7 +338,8 @@ oo::define ::LazyImageRotationAnimation_ActualRotationAnimation {
                 try {
                     [::ImageCacheFactory::getInstance] insertFirst [self]
                     [my jget lazyImageRotationAnimation] jset animation [[my jget lazyImageRotationAnimation] jget NULL_INDEX_ANIMATION]
-                } on error {e} {
+                } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                     set logUtil [::LogUtil::getInstance]
                     $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
                 }
@@ -330,12 +350,14 @@ oo::define ::LazyImageRotationAnimation_ActualRotationAnimation {
                 try {
                     [::ImageCacheFactory::getInstance] insertFirst [self]
                     [my jget lazyImageRotationAnimation] jset animation [[my jget lazyImageRotationAnimation] jget NULL_INDEX_ANIMATION]
-                } on error {e} {
+                } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                     set logUtil [::LogUtil::getInstance]
                     $logUtil put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
                 }
             }
 }
+jregisterclass {org.allbinary.animation.image.LazyImageRotationAnimation_ActualRotationAnimation} ::LazyImageRotationAnimation_ActualRotationAnimation
 
 namespace eval ::LazyImageRotationAnimation_ActualRotationAnimation {
 }

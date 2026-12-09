@@ -22,11 +22,13 @@ oo::class create ::ImageArrayAnimationFactory {
 }
 
 oo::define ::ImageArrayAnimationFactory {
-    method initFields_ImageArrayAnimationFactory {} {
+    method initDefaults_ImageArrayAnimationFactory {} {
         my jset dx 0
         my jset dy 0
         my jset imageArray {}
         my jset animationBehaviorFactory {}
+    }
+    method initFields_ImageArrayAnimationFactory {} {
         my jset dx 0
         my jset dy 0
         
@@ -34,8 +36,8 @@ oo::define ::ImageArrayAnimationFactory {
         return
     }
     
-
     constructor {imageArray dx dy animationBehaviorFactory} {
+        my initDefaults_ImageArrayAnimationFactory
         next
         my initFields_ImageArrayAnimationFactory
         my jset imageArray $imageArray
@@ -57,6 +59,7 @@ oo::define ::ImageArrayAnimationFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageArrayAnimationFactory} ::ImageArrayAnimationFactory {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::ImageArrayAnimationFactory {
 }

@@ -22,17 +22,20 @@ oo::class create ::BasicTouchButtonCellPositionFactory {
 }
 
 oo::define ::BasicTouchButtonCellPositionFactory {
+    method initDefaults_BasicTouchButtonCellPositionFactory {} {
+    }
     method initFields_BasicTouchButtonCellPositionFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_BasicTouchButtonCellPositionFactory
         next
         my initFields_BasicTouchButtonCellPositionFactory
     }
     
 }
+jregisterclass {org.allbinary.input.motion.button.BasicTouchButtonCellPositionFactory} ::BasicTouchButtonCellPositionFactory
 
 namespace eval ::BasicTouchButtonCellPositionFactory {
     proc init {} {

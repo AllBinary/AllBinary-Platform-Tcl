@@ -23,11 +23,13 @@ oo::class create ::BasicGameDemoPaintable {
 }
 
 oo::define ::BasicGameDemoPaintable {
-    method initFields_BasicGameDemoPaintable {} {
+    method initDefaults_BasicGameDemoPaintable {} {
         my jset mainDemoStatePaintable {}
         my jset ownershipPaintable {}
         my jset helpPaintableInterface {}
         my jset currentStatePaintable {}
+    }
+    method initFields_BasicGameDemoPaintable {} {
         
         
         
@@ -35,8 +37,8 @@ oo::define ::BasicGameDemoPaintable {
         return
     }
     
-
     constructor {mainDemoStatePaintable ownershipPaintable helpPaintableInterface} {
+        my initDefaults_BasicGameDemoPaintable
         next
         my initFields_BasicGameDemoPaintable
         my jset mainDemoStatePaintable $mainDemoStatePaintable
@@ -81,6 +83,7 @@ oo::define ::BasicGameDemoPaintable {
         return [my jget mainDemoStatePaintable]
     }
 }
+jregisterclass {org.allbinary.game.paint.BasicGameDemoPaintable} ::BasicGameDemoPaintable
 
 namespace eval ::BasicGameDemoPaintable {
 }

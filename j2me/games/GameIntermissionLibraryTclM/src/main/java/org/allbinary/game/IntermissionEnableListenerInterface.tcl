@@ -22,15 +22,18 @@ oo::class create ::IntermissionEnableListenerInterface {
 }
 
 oo::define ::IntermissionEnableListenerInterface {
+    method initDefaults_IntermissionEnableListenerInterface {} {
+    }
     method initFields_IntermissionEnableListenerInterface {} {
         return
     }
     
 
     method notifyIntermission {enable} {
-        error [jexception AbstractMethodError notifyIntermission]
+        ::error [jexception AbstractMethodError notifyIntermission]
     }
 }
+jregisterclass {org.allbinary.game.IntermissionEnableListenerInterface} ::IntermissionEnableListenerInterface
 
 namespace eval ::IntermissionEnableListenerInterface {
 }

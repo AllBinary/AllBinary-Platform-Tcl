@@ -23,16 +23,18 @@ oo::class create ::ImageAnimation {
 }
 
 oo::define ::ImageAnimation {
-    method initFields_ImageAnimation {} {
+    method initDefaults_ImageAnimation {} {
         my jset image {}
         my jset anchor 0
+    }
+    method initFields_ImageAnimation {} {
         
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
     
-
     constructor {image animationBehavior} {
+        my initDefaults_ImageAnimation
         next $animationBehavior
         my initFields_ImageAnimation
         my jset image $image
@@ -79,9 +81,12 @@ oo::define ::ImageAnimation {
         $graphics drawImage [my jget image] $x $y [my jget anchor]
     }
     
-
-    method getImage {} {
+    method getImage {args} {
+        if {[llength $args] == 0} {
         return [my jget image]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -94,6 +99,7 @@ oo::define ::ImageAnimation {
         [::DisposalUtil::getInstance] disposeImage [my jget image]
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageAnimation} ::ImageAnimation
 
 namespace eval ::ImageAnimation {
 }

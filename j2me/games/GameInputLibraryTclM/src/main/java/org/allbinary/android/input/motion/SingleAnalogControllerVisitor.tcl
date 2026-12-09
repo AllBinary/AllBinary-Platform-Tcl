@@ -23,25 +23,32 @@ oo::class create ::SingleAnalogControllerVisitor {
 }
 
 oo::define ::SingleAnalogControllerVisitor {
-    method initFields_SingleAnalogControllerVisitor {} {
+    method initDefaults_SingleAnalogControllerVisitor {} {
         my jset playerInputId 0
+    }
+    method initFields_SingleAnalogControllerVisitor {} {
         
         return
     }
     
-
     constructor {playerInputId} {
+        my initDefaults_SingleAnalogControllerVisitor
         next
         my initFields_SingleAnalogControllerVisitor
         my jset playerInputId $playerInputId
     }
     
-
-    method process {allbinaryLayerManager analogLocationInputProcessor} {
+    method process {args} {
+        if {[llength $args] == 2} {
+            lassign $args allbinaryLayerManager analogLocationInputProcessor
         set analogLocationInput [[::AnalogLocationInputFactory::getInstance] getInstanceForPlayer [my jget playerInputId]]
         $analogLocationInputProcessor process $allbinaryLayerManager $analogLocationInput
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.android.input.motion.SingleAnalogControllerVisitor} ::SingleAnalogControllerVisitor
 
 namespace eval ::SingleAnalogControllerVisitor {
 }

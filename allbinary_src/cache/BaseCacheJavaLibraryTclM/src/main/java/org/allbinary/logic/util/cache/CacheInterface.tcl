@@ -22,25 +22,28 @@ oo::class create ::CacheInterface {
 }
 
 oo::define ::CacheInterface {
+    method initDefaults_CacheInterface {} {
+    }
     method initFields_CacheInterface {} {
         return
     }
     
 
     method add {cacheableInterface} {
-        error [jexception AbstractMethodError add]
+        ::error [jexception AbstractMethodError add]
     }
     
 
     method addArray {cacheableInterfaces} {
-        error [jexception AbstractMethodError addArray]
+        ::error [jexception AbstractMethodError addArray]
     }
     
 
     method clear {} {
-        error [jexception AbstractMethodError clear]
+        ::error [jexception AbstractMethodError clear]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.CacheInterface} ::CacheInterface
 
 namespace eval ::CacheInterface {
 }

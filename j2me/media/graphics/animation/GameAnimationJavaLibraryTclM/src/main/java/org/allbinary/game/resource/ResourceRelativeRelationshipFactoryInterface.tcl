@@ -22,20 +22,23 @@ oo::class create ::ResourceRelativeRelationshipFactoryInterface {
 }
 
 oo::define ::ResourceRelativeRelationshipFactoryInterface {
+    method initDefaults_ResourceRelativeRelationshipFactoryInterface {} {
+    }
     method initFields_ResourceRelativeRelationshipFactoryInterface {} {
         return
     }
     
 
     method getResourceRelativeRelationshipList {resource} {
-        error [jexception AbstractMethodError getResourceRelativeRelationshipList]
+        ::error [jexception AbstractMethodError getResourceRelativeRelationshipList]
     }
     
 
     method addResourceRelativeRelationship {resource relativeRelationship} {
-        error [jexception AbstractMethodError addResourceRelativeRelationship]
+        ::error [jexception AbstractMethodError addResourceRelativeRelationship]
     }
 }
+jregisterclass {org.allbinary.game.resource.ResourceRelativeRelationshipFactoryInterface} ::ResourceRelativeRelationshipFactoryInterface {::GameFeatureControlledInterface}
 
 namespace eval ::ResourceRelativeRelationshipFactoryInterface {
 }

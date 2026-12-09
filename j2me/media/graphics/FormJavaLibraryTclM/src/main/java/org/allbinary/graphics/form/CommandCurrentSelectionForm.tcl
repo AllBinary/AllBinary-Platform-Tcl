@@ -23,16 +23,18 @@ oo::class create ::CommandCurrentSelectionForm {
 }
 
 oo::define ::CommandCurrentSelectionForm {
-    method initFields_CommandCurrentSelectionForm {} {
+    method initDefaults_CommandCurrentSelectionForm {} {
         my jset selectedAnimationArray {}
         my jset unSelectedAnimationArray {}
-        my jset selectedAnimationArray [jarray 16 {}]
-        my jset unSelectedAnimationArray [jarray 16 {}]
+    }
+    method initFields_CommandCurrentSelectionForm {} {
+        my jset selectedAnimationArray [jarray 16 {} {ClassOrInterfaceType}]
+        my jset unSelectedAnimationArray [jarray 16 {} {ClassOrInterfaceType}]
         return
     }
     
-
     constructor {title items border moveForSmallScreen backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_CommandCurrentSelectionForm
         next $title $items [::ItemPaintableFactory::getInstance] $border [expr {-3}] $moveForSmallScreen $backgroundBasicColor $foregroundBasicColor
         my initFields_CommandCurrentSelectionForm
         my initAnimations
@@ -42,7 +44,7 @@ oo::define ::CommandCurrentSelectionForm {
 
     method updateMeasurement {graphics} {
         my updateAll $graphics [my getAllitems]
-        next $graphics
+        my [jsupermethod [self class] updateMeasurement] $graphics
     }
     
 
@@ -71,7 +73,7 @@ oo::define ::CommandCurrentSelectionForm {
         set width [$item getMinimumWidth]
         set height [$item getMinimumHeight]
         set adjustedBorder 3
-        set offset [expr {-([expr {[my jget halfBorder] + $adjustedBorder}])}]
+        set offset [expr {-[expr {[my jget halfBorder] + $adjustedBorder}]}]
         set rectWidth [expr {[expr {$width + [my jget border]}] - $adjustedBorder}]
         set rectHeight [expr {[expr {$height + [my jget border]}] - $adjustedBorder}]
         if {[expr {[::J2MEUtil::isJ2ME] || [::J2MEUtil::isHTML]}]} {
@@ -103,7 +105,7 @@ oo::define ::CommandCurrentSelectionForm {
         set width [$item getMinimumWidth]
         set height [$item getMinimumHeight]
         set adjustedBorder 3
-        set offset [expr {-([expr {[my jget halfBorder] + $adjustedBorder}])}]
+        set offset [expr {-[expr {[my jget halfBorder] + $adjustedBorder}]}]
         set rectWidth [expr {[expr {$width + [my jget border]}] - $adjustedBorder}]
         set rectHeight [expr {[expr {$height + [my jget border]}] - $adjustedBorder}]
         if {[expr {[::J2MEUtil::isJ2ME] || [::J2MEUtil::isHTML]}]} {
@@ -141,57 +143,70 @@ oo::define ::CommandCurrentSelectionForm {
     
 
     method getSelectedCommand {} {
-        set index [next]
+        set index [my [jsupermethod [self class] getSelectedIndex]]
         set commandTextItem [my get $index]
         return [$commandTextItem getCommand]
     }
     
 
     method append {item} {
-        set result [next $item]
+        set result [my [jsupermethod [self class] append] $item]
         my addAt $result $item
         return $result
     }
     
 
     method delete {itemNum} {
-        next $itemNum
+        my [jsupermethod [self class] delete] $itemNum
     }
     
 
     method deleteAll {} {
         my initAnimations
-        next
+        my [jsupermethod [self class] deleteAll]
     }
     
 
     method insert {itemNum item} {
-        next $itemNum $item
+        my [jsupermethod [self class] insert] $itemNum $item
     }
     
-
-    method set {itemNum item} {
-        next $itemNum $item
+    method set {args} {
+        if {[llength $args] == 2} {
+            lassign $args itemNum item
+        my [jsupermethod [self class] set] $itemNum $item
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget myFontProcessor] process $graphics
-        next $graphics
+        my [jsupermethod [self class] paint] $graphics
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method paintItem {graphics index item x y} {
+    method paintItem {args} {
+        if {[llength $args] == 5} {
+            lassign $args graphics index item x y
         [[my jget selectedAnimationArray] get $index] paintXY $graphics $x $y
-        return [next $graphics $index $item $x $y]
+        return [my [jsupermethod [self class] paintItem] $graphics $index $item $x $y]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method paintUnselectedItem {graphics index item x y} {
         [[my jget unSelectedAnimationArray] get $index] paintXY $graphics $x $y
-        return [next $graphics $index $item $x $y]
+        return [my [jsupermethod [self class] paintUnselectedItem] $graphics $index $item $x $y]
     }
 }
+jregisterclass {org.allbinary.graphics.form.CommandCurrentSelectionForm} ::CommandCurrentSelectionForm {::UpdateMyFontInterface}
 
 namespace eval ::CommandCurrentSelectionForm {
 }

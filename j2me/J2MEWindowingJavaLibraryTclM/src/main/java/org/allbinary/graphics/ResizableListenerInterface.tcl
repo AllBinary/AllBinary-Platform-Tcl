@@ -22,15 +22,18 @@ oo::class create ::ResizableListenerInterface {
 }
 
 oo::define ::ResizableListenerInterface {
+    method initDefaults_ResizableListenerInterface {} {
+    }
     method initFields_ResizableListenerInterface {} {
         return
     }
     
 
     method onResizable {isResizable} {
-        error [jexception AbstractMethodError onResizable]
+        ::error [jexception AbstractMethodError onResizable]
     }
 }
+jregisterclass {org.allbinary.graphics.ResizableListenerInterface} ::ResizableListenerInterface
 
 namespace eval ::ResizableListenerInterface {
 }

@@ -22,14 +22,16 @@ oo::class create ::ReleaseHelper {
 }
 
 oo::define ::ReleaseHelper {
-    method initFields_ReleaseHelper {} {
+    method initDefaults_ReleaseHelper {} {
         my jset touchButtonRecognizer {}
+    }
+    method initFields_ReleaseHelper {} {
         
         return
     }
     
-
     constructor {touchButtonRecognizer} {
+        my initDefaults_ReleaseHelper
         next
         my initFields_ReleaseHelper
         my jset touchButtonRecognizer $touchButtonRecognizer
@@ -48,6 +50,7 @@ oo::define ::ReleaseHelper {
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.ReleaseHelper} ::ReleaseHelper
 
 namespace eval ::ReleaseHelper {
 }

@@ -22,30 +22,33 @@ oo::class create ::FullScreenInterface {
 }
 
 oo::define ::FullScreenInterface {
+    method initDefaults_FullScreenInterface {} {
+    }
     method initFields_FullScreenInterface {} {
         return
     }
     
 
     method isFullScreenMode {} {
-        error [jexception AbstractMethodError isFullScreenMode]
+        ::error [jexception AbstractMethodError isFullScreenMode]
     }
     
 
     method setFullScreenMode {mode} {
-        error [jexception AbstractMethodError setFullScreenMode]
+        ::error [jexception AbstractMethodError setFullScreenMode]
     }
     
 
     method stopWaiting {} {
-        error [jexception AbstractMethodError stopWaiting]
+        ::error [jexception AbstractMethodError stopWaiting]
     }
     
 
     method waitOnNotify {wait} {
-        error [jexception AbstractMethodError waitOnNotify]
+        ::error [jexception AbstractMethodError waitOnNotify]
     }
 }
+jregisterclass {org.allbinary.canvas.FullScreenInterface} ::FullScreenInterface
 
 namespace eval ::FullScreenInterface {
 }

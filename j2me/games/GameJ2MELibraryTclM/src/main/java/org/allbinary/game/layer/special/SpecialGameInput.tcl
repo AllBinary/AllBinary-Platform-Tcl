@@ -22,11 +22,14 @@ oo::class create ::SpecialGameInput {
 }
 
 oo::define ::SpecialGameInput {
+    method initDefaults_SpecialGameInput {} {
+    }
     method initFields_SpecialGameInput {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SpecialGameInput
         next
         my initFields_SpecialGameInput
     }
@@ -87,6 +90,7 @@ oo::define ::SpecialGameInput {
     method paintThreed {graphics} {
     }
 }
+jregisterclass {org.allbinary.game.layer.special.SpecialGameInput} ::SpecialGameInput {::SpecialGameInputInterface}
 
 namespace eval ::SpecialGameInput {
 }

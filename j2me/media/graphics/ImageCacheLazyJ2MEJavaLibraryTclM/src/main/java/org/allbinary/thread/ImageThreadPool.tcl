@@ -24,22 +24,24 @@ oo::class create ::ImageThreadPool {
 }
 
 oo::define ::ImageThreadPool {
-    method initFields_ImageThreadPool {} {
+    method initDefaults_ImageThreadPool {} {
         my jset logUtil {}
+    }
+    method initFields_ImageThreadPool {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
     
-
     constructor {poolName numThreads priority} {
+        my initDefaults_ImageThreadPool
         next $poolName $numThreads $priority
         my initFields_ImageThreadPool
     }
     
 
     method runTask {task} {
-        next $task
+        my [jsupermethod [self class] runTask] $task
     }
     
 
@@ -50,6 +52,7 @@ oo::define ::ImageThreadPool {
     method completedTask {task} {
     }
 }
+jregisterclass {org.allbinary.thread.ImageThreadPool} ::ImageThreadPool
 
 namespace eval ::ImageThreadPool {
     variable instanceValue {}

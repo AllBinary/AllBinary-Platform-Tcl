@@ -22,11 +22,14 @@ oo::class create ::LifeLayerFactory {
 }
 
 oo::define ::LifeLayerFactory {
+    method initDefaults_LifeLayerFactory {} {
+    }
     method initFields_LifeLayerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LifeLayerFactory
         next
         my initFields_LifeLayerFactory
     }
@@ -36,6 +39,7 @@ oo::define ::LifeLayerFactory {
         return [::LifeLayer new]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.life.LifeLayerFactory} ::LifeLayerFactory {::AllBinaryLayerFactoryInterface}
 
 namespace eval ::LifeLayerFactory {
 }

@@ -23,17 +23,20 @@ oo::class create ::NullRunnable {
 }
 
 oo::define ::NullRunnable {
+    method initDefaults_NullRunnable {} {
+    }
     method initFields_NullRunnable {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NullRunnable
         next
         my initFields_NullRunnable
     }
 }
+jregisterclass {org.allbinary.thread.NullRunnable} ::NullRunnable
 
 namespace eval ::NullRunnable {
     variable instanceValue {}

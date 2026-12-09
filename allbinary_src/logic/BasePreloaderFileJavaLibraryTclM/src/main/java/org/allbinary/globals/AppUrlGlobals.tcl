@@ -24,13 +24,16 @@ oo::class create ::AppUrlGlobals {
 }
 
 oo::define ::AppUrlGlobals {
-    method initFields_AppUrlGlobals {} {
+    method initDefaults_AppUrlGlobals {} {
         my jset path {}
+    }
+    method initFields_AppUrlGlobals {} {
         my jset path [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
 
     constructor {} {
+        my initDefaults_AppUrlGlobals
         next
         my initFields_AppUrlGlobals
     }
@@ -48,7 +51,7 @@ oo::define ::AppUrlGlobals {
 
     method setWebappPath {path} {
         my jset path $path
-        if {[expr {!([expr {[jendswith [my jget path] "\\"] || [jendswith [my jget path] "/"]}])}]} {
+        if {[expr {![expr {[jendswith [my jget path] "\\"] || [jendswith [my jget path] "/"]}]}]} {
             my jset path [string cat [my jget path] "\\"]
         }
     }
@@ -63,6 +66,7 @@ oo::define ::AppUrlGlobals {
         return [my jget path]
     }
 }
+jregisterclass {org.allbinary.globals.AppUrlGlobals} ::AppUrlGlobals
 
 namespace eval ::AppUrlGlobals {
     variable NULL_APP_URL_GLOBALSValue {}

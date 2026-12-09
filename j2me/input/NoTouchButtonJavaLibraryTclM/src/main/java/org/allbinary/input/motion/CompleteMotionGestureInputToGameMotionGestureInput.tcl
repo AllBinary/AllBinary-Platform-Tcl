@@ -22,13 +22,16 @@ oo::class create ::CompleteMotionGestureInputToGameMotionGestureInput {
 }
 
 oo::define ::CompleteMotionGestureInputToGameMotionGestureInput {
-    method initFields_CompleteMotionGestureInputToGameMotionGestureInput {} {
+    method initDefaults_CompleteMotionGestureInputToGameMotionGestureInput {} {
         my jset commonStrings {}
+    }
+    method initFields_CompleteMotionGestureInputToGameMotionGestureInput {} {
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_CompleteMotionGestureInputToGameMotionGestureInput
         next
         my initFields_CompleteMotionGestureInputToGameMotionGestureInput
     }
@@ -39,6 +42,7 @@ oo::define ::CompleteMotionGestureInputToGameMotionGestureInput {
         ::PreLogUtil::put "No Touch Button = No Compound Motion Gestures" [self] [[my jget commonStrings] jget INIT]
     }
 }
+jregisterclass {org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput} ::CompleteMotionGestureInputToGameMotionGestureInput
 
 namespace eval ::CompleteMotionGestureInputToGameMotionGestureInput {
     variable instanceValue {}

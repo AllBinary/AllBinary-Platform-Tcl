@@ -23,18 +23,20 @@ oo::class create ::PreGameSelectorPaintable {
 }
 
 oo::define ::PreGameSelectorPaintable {
-    method initFields_PreGameSelectorPaintable {} {
+    method initDefaults_PreGameSelectorPaintable {} {
         my jset title {}
         my jset canvasDrawLineString {}
         my jset preGameScrollSelectionForm {}
+    }
+    method initFields_PreGameSelectorPaintable {} {
         
         
         
         return
     }
     
-
     constructor {title preGameScrollSelectionForm} {
+        my initDefaults_PreGameSelectorPaintable
         next
         my initFields_PreGameSelectorPaintable
         my jset title $title
@@ -43,17 +45,24 @@ oo::define ::PreGameSelectorPaintable {
         my jset preGameScrollSelectionForm $preGameScrollSelectionForm
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         set displayInfo [::DisplayInfoSingleton::getInstance]
         my jset canvasDrawLineString [::CanvasDrawLineString new [$displayInfo getLastHalfWidth] 0]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method paint {graphics} {
-        $graphics setColor [[[::BasicColorFactory::getInstance] jget WHITE] intValue]
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
+        $graphics setColor [junbox [[::BasicColorFactory::getInstance] jget WHITE] intValue]
         [my jget canvasDrawLineString] paint $graphics [my jget title] 0
         [my getPreGameSelectionForm] paint $graphics
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -61,6 +70,7 @@ oo::define ::PreGameSelectorPaintable {
         return [my jget preGameScrollSelectionForm]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.PreGameSelectorPaintable} ::PreGameSelectorPaintable
 
 namespace eval ::PreGameSelectorPaintable {
 }

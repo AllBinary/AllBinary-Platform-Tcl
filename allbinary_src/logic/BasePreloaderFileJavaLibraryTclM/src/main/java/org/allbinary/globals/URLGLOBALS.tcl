@@ -22,11 +22,14 @@ oo::class create ::URLGLOBALS {
 }
 
 oo::define ::URLGLOBALS {
+    method initDefaults_URLGLOBALS {} {
+    }
     method initFields_URLGLOBALS {} {
         return
     }
 
     constructor {} {
+        my initDefaults_URLGLOBALS
         next
         my initFields_URLGLOBALS
     }
@@ -36,6 +39,7 @@ oo::define ::URLGLOBALS {
     
     
 }
+jregisterclass {org.allbinary.globals.URLGLOBALS} ::URLGLOBALS
 
 namespace eval ::URLGLOBALS {
     variable urlGlobalsInterfaceValue {}

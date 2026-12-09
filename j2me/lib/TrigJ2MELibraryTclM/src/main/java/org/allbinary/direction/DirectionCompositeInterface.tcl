@@ -22,15 +22,18 @@ oo::class create ::DirectionCompositeInterface {
 }
 
 oo::define ::DirectionCompositeInterface {
+    method initDefaults_DirectionCompositeInterface {} {
+    }
     method initFields_DirectionCompositeInterface {} {
         return
     }
     
 
     method getDirection {} {
-        error [jexception AbstractMethodError getDirection]
+        ::error [jexception AbstractMethodError getDirection]
     }
 }
+jregisterclass {org.allbinary.direction.DirectionCompositeInterface} ::DirectionCompositeInterface
 
 namespace eval ::DirectionCompositeInterface {
 }

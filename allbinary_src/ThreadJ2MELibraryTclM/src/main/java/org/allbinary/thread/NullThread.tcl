@@ -22,15 +22,19 @@ oo::class create ::NullThread {
 }
 
 oo::define ::NullThread {
+    method initDefaults_NullThread {} {
+    }
     method initFields_NullThread {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullThread
         next
         my initFields_NullThread
     }
 }
+jregisterclass {org.allbinary.thread.NullThread} ::NullThread
 
 namespace eval ::NullThread {
     variable NULL_THREADValue {}

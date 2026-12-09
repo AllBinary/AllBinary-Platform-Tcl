@@ -23,13 +23,15 @@ oo::class create ::MovedMotionGesturesHandler {
 }
 
 oo::define ::MovedMotionGesturesHandler {
+    method initDefaults_MovedMotionGesturesHandler {} {
+    }
     method initFields_MovedMotionGesturesHandler {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_MovedMotionGesturesHandler
         next
         my initFields_MovedMotionGesturesHandler
     }
@@ -40,6 +42,7 @@ oo::define ::MovedMotionGesturesHandler {
         $baseMotionGestureEventListener onMotionGestureEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.observer.MovedMotionGesturesHandler} ::MovedMotionGesturesHandler
 
 namespace eval ::MovedMotionGesturesHandler {
     variable SINGLETONValue {}

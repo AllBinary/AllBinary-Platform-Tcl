@@ -22,15 +22,18 @@ oo::class create ::GameInitializedListenerInterface {
 }
 
 oo::define ::GameInitializedListenerInterface {
+    method initDefaults_GameInitializedListenerInterface {} {
+    }
     method initFields_GameInitializedListenerInterface {} {
         return
     }
     
 
     method onGameInitialized {gameInitializedEvent} {
-        error [jexception AbstractMethodError onGameInitialized]
+        ::error [jexception AbstractMethodError onGameInitialized]
     }
 }
+jregisterclass {org.allbinary.game.configuration.event.GameInitializedListenerInterface} ::GameInitializedListenerInterface {::EventListenerInterface}
 
 namespace eval ::GameInitializedListenerInterface {
 }

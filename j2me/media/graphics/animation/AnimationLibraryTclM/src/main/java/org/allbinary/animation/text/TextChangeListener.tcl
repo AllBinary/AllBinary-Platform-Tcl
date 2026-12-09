@@ -22,11 +22,14 @@ oo::class create ::TextChangeListener {
 }
 
 oo::define ::TextChangeListener {
+    method initDefaults_TextChangeListener {} {
+    }
     method initFields_TextChangeListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TextChangeListener
         next
         my initFields_TextChangeListener
     }
@@ -36,6 +39,7 @@ oo::define ::TextChangeListener {
     method onMeasure {} {
     }
 }
+jregisterclass {org.allbinary.animation.text.TextChangeListener} ::TextChangeListener
 
 namespace eval ::TextChangeListener {
     variable instanceValue {}

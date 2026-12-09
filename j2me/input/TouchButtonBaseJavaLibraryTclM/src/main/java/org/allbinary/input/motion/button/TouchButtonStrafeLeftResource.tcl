@@ -23,17 +23,20 @@ oo::class create ::TouchButtonStrafeLeftResource {
 }
 
 oo::define ::TouchButtonStrafeLeftResource {
+    method initDefaults_TouchButtonStrafeLeftResource {} {
+    }
     method initFields_TouchButtonStrafeLeftResource {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchButtonStrafeLeftResource
         next "/touch_button_strafe_left_arrow_64_by_64.png" "/touch_button_strafe_left_arrow_hint_64_by_64.png"
         my initFields_TouchButtonStrafeLeftResource
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonStrafeLeftResource} ::TouchButtonStrafeLeftResource
 
 namespace eval ::TouchButtonStrafeLeftResource {
     variable instanceValue {}

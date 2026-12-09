@@ -22,19 +22,22 @@ oo::class create ::TouchScreenTypeFactory {
 }
 
 oo::define ::TouchScreenTypeFactory {
+    method initDefaults_TouchScreenTypeFactory {} {
+    }
     method initFields_TouchScreenTypeFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchScreenTypeFactory
         next
         my initFields_TouchScreenTypeFactory
         set touchScreenFactory [::TouchScreenFactory::getInstance]
         $touchScreenFactory setTouch false
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchScreenTypeFactory} ::TouchScreenTypeFactory
 
 namespace eval ::TouchScreenTypeFactory {
     variable instanceValue {}

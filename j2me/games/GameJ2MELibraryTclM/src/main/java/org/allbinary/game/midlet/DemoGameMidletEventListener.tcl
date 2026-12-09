@@ -22,25 +22,28 @@ oo::class create ::DemoGameMidletEventListener {
 }
 
 oo::define ::DemoGameMidletEventListener {
+    method initDefaults_DemoGameMidletEventListener {} {
+    }
     method initFields_DemoGameMidletEventListener {} {
         return
     }
     
 
     method onDemoStart {} {
-        error [jexception AbstractMethodError onDemoStart]
+        ::error [jexception AbstractMethodError onDemoStart]
     }
     
 
     method onGameStart {} {
-        error [jexception AbstractMethodError onGameStart]
+        ::error [jexception AbstractMethodError onGameStart]
     }
     
 
     method onDemoGameMidletEvent {demoGameMidletEvent} {
-        error [jexception AbstractMethodError onDemoGameMidletEvent]
+        ::error [jexception AbstractMethodError onDemoGameMidletEvent]
     }
 }
+jregisterclass {org.allbinary.game.midlet.DemoGameMidletEventListener} ::DemoGameMidletEventListener {::EventListenerInterface}
 
 namespace eval ::DemoGameMidletEventListener {
 }

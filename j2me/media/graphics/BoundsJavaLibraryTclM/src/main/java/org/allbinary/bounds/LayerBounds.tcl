@@ -22,16 +22,18 @@ oo::class create ::LayerBounds {
 }
 
 oo::define ::LayerBounds {
-    method initFields_LayerBounds {} {
+    method initDefaults_LayerBounds {} {
         my jset logUtil {}
         my jset rectangle {}
+    }
+    method initFields_LayerBounds {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {rectangle} {
+        my initDefaults_LayerBounds
         next
         my initFields_LayerBounds
         my jset rectangle $rectangle
@@ -56,6 +58,7 @@ oo::define ::LayerBounds {
         my jset rectangle [$boundsChangeEvent getRectangle]
     }
 }
+jregisterclass {org.allbinary.bounds.LayerBounds} ::LayerBounds {::BoundsChangeEventListener}
 
 namespace eval ::LayerBounds {
 }

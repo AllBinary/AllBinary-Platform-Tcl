@@ -21,15 +21,18 @@ oo::class create ::TechEventListenerInterface {
 }
 
 oo::define ::TechEventListenerInterface {
+    method initDefaults_TechEventListenerInterface {} {
+    }
     method initFields_TechEventListenerInterface {} {
         return
     }
     
 
     method onTechEvent {event} {
-        error [jexception AbstractMethodError onTechEvent]
+        ::error [jexception AbstractMethodError onTechEvent]
     }
 }
+jregisterclass {org.allbinary.game.rts.technology.event.TechEventListenerInterface} ::TechEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::TechEventListenerInterface {
 }

@@ -23,13 +23,15 @@ oo::class create ::ImageSegmentAnimation {
 }
 
 oo::define ::ImageSegmentAnimation {
-    method initFields_ImageSegmentAnimation {} {
+    method initDefaults_ImageSegmentAnimation {} {
         my jset startX 0
         my jset startY 0
         my jset drawWidth 0
         my jset drawHeight 0
         my jset circularIndexUtil {}
         my jset sequenceArray {}
+    }
+    method initFields_ImageSegmentAnimation {} {
         
         
         
@@ -39,8 +41,8 @@ oo::define ::ImageSegmentAnimation {
         return
     }
     
-
     constructor {image sequenceArray animationBehavior} {
+        my initDefaults_ImageSegmentAnimation
         next $image $animationBehavior
         my initFields_ImageSegmentAnimation
         my jset startX 0
@@ -130,6 +132,7 @@ oo::define ::ImageSegmentAnimation {
         my jset drawHeight $drawHeight
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageSegmentAnimation} ::ImageSegmentAnimation
 
 namespace eval ::ImageSegmentAnimation {
 }

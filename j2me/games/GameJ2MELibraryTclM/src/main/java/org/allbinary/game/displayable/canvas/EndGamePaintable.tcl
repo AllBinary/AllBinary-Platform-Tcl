@@ -23,24 +23,31 @@ oo::class create ::EndGamePaintable {
 }
 
 oo::define ::EndGamePaintable {
-    method initFields_EndGamePaintable {} {
+    method initDefaults_EndGamePaintable {} {
         my jset gameCanvas {}
+    }
+    method initFields_EndGamePaintable {} {
         
         return
     }
     
-
     constructor {gameCanvas} {
+        my initDefaults_EndGamePaintable
         next
         my initFields_EndGamePaintable
         my jset gameCanvas $gameCanvas
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget gameCanvas] paintGameOver $graphics
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.EndGamePaintable} ::EndGamePaintable
 
 namespace eval ::EndGamePaintable {
 }

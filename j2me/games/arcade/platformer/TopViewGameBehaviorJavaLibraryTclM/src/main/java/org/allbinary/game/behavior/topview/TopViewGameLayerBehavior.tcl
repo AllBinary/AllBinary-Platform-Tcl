@@ -23,12 +23,14 @@ oo::class create ::TopViewGameLayerBehavior {
 }
 
 oo::define ::TopViewGameLayerBehavior {
-    method initFields_TopViewGameLayerBehavior {} {
+    method initDefaults_TopViewGameLayerBehavior {} {
         my jset maxGravityActionIndex 0
         my jset isJumpAction false
         my jset isJumpOver false
         my jset isFallingWithoutJumpAttempt false
         my jset gravityActionIndex 0
+    }
+    method initFields_TopViewGameLayerBehavior {} {
         
         my jset isJumpAction true
         my jset isJumpOver false
@@ -37,8 +39,8 @@ oo::define ::TopViewGameLayerBehavior {
         return
     }
     
-
     constructor {maxGravityActionIndex} {
+        my initDefaults_TopViewGameLayerBehavior
         next
         my initFields_TopViewGameLayerBehavior
         my jset maxGravityActionIndex $maxGravityActionIndex
@@ -70,7 +72,7 @@ oo::define ::TopViewGameLayerBehavior {
     method up {velocityProperties acceleration jumpBehavior accelerationMultiplier} {
         if {[expr {![my jget isJumpOver]}]} {
             if {[expr {[my jget gravityActionIndex] < [my jget maxGravityActionIndex]}]} {
-                set acceleration2 [expr {[expr {-[$acceleration getForward]}] * $accelerationMultiplier}]
+                set acceleration2 [jint [expr {[expr {-[$acceleration getForward]}] * $accelerationMultiplier}]]
                 [$velocityProperties getVelocityYBasicDecimalP] addint $acceleration2
                 $velocityProperties limitXYToForwardAndReverseMaxVelocity
                 my jpostinc gravityActionIndex 1
@@ -91,6 +93,7 @@ oo::define ::TopViewGameLayerBehavior {
         }
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.TopViewGameLayerBehavior} ::TopViewGameLayerBehavior
 
 namespace eval ::TopViewGameLayerBehavior {
 }

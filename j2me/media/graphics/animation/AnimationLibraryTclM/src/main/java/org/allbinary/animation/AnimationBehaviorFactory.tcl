@@ -22,11 +22,14 @@ oo::class create ::AnimationBehaviorFactory {
 }
 
 oo::define ::AnimationBehaviorFactory {
+    method initDefaults_AnimationBehaviorFactory {} {
+    }
     method initFields_AnimationBehaviorFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AnimationBehaviorFactory
         next
         my initFields_AnimationBehaviorFactory
     }
@@ -37,6 +40,7 @@ oo::define ::AnimationBehaviorFactory {
         return [::AnimationBehavior::getInstance]
     }
 }
+jregisterclass {org.allbinary.animation.AnimationBehaviorFactory} ::AnimationBehaviorFactory
 
 namespace eval ::AnimationBehaviorFactory {
     variable instanceValue {}

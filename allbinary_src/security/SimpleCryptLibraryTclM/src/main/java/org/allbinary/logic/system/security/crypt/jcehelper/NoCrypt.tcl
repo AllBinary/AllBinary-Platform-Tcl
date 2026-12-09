@@ -22,11 +22,14 @@ oo::class create ::NoCrypt {
 }
 
 oo::define ::NoCrypt {
+    method initDefaults_NoCrypt {} {
+    }
     method initFields_NoCrypt {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NoCrypt
         next
         my initFields_NoCrypt
     }
@@ -41,6 +44,7 @@ oo::define ::NoCrypt {
         return $array
     }
 }
+jregisterclass {org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt} ::NoCrypt {::CryptInterface}
 
 namespace eval ::NoCrypt {
 }

@@ -23,28 +23,34 @@ oo::class create ::PCGameInputMapping {
 }
 
 oo::define ::PCGameInputMapping {
+    method initDefaults_PCGameInputMapping {} {
+    }
     method initFields_PCGameInputMapping {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_PCGameInputMapping
         next [[::GamePersistanceStrings::getInstance] jget SAVED_INPUT_CONFIGURATION_RECORD_ID]
         my initFields_PCGameInputMapping
     }
     
-
-    method init {abeClientInformation} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args abeClientInformation
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget INIT]
         ::PCKeyFactory::getInstance
         ::TouchMotionGestureFactory::getInstance
         ::TrackballMotionGestureFactory::getInstance
         ::BasicTouchInputFactory::getInstance
-        next $abeClientInformation
+        my [jsupermethod [self class] init] $abeClientInformation
         if {[expr {[expr {[my getTotalMapped] == 0}] || [my isDefaultNew]}]} {
             [my getInputMapping] addMapping [my getDefault]
             my save $abeClientInformation
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -61,6 +67,7 @@ oo::define ::PCGameInputMapping {
         return false
     }
 }
+jregisterclass {org.allbinary.game.input.PCGameInputMapping} ::PCGameInputMapping
 
 namespace eval ::PCGameInputMapping {
 }

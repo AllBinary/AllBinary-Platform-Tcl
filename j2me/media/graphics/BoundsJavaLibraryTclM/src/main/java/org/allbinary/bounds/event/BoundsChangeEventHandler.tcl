@@ -23,12 +23,14 @@ oo::class create ::BoundsChangeEventHandler {
 }
 
 oo::define ::BoundsChangeEventHandler {
+    method initDefaults_BoundsChangeEventHandler {} {
+    }
     method initFields_BoundsChangeEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_BoundsChangeEventHandler
         next
         my initFields_BoundsChangeEventHandler
     }
@@ -40,6 +42,7 @@ oo::define ::BoundsChangeEventHandler {
         $boundsChangeEventListener onBoundsChangeEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.bounds.event.BoundsChangeEventHandler} ::BoundsChangeEventHandler
 
 namespace eval ::BoundsChangeEventHandler {
     variable SINGLETONValue {}

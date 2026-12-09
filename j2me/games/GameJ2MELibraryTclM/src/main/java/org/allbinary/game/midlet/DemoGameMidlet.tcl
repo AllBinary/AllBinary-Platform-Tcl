@@ -23,12 +23,14 @@ oo::class create ::DemoGameMidlet {
 }
 
 oo::define ::DemoGameMidlet {
+    method initDefaults_DemoGameMidlet {} {
+    }
     method initFields_DemoGameMidlet {} {
         return
     }
     
-
     constructor {clientInformationFactory} {
+        my initDefaults_DemoGameMidlet
         next $clientInformationFactory
         my initFields_DemoGameMidlet
     }
@@ -56,7 +58,7 @@ oo::define ::DemoGameMidlet {
     
 
     method createGameCanvasRunnable {allBinaryGameLayerManager} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -97,6 +99,7 @@ oo::define ::DemoGameMidlet {
         return true
     }
 }
+jregisterclass {org.allbinary.game.midlet.DemoGameMidlet} ::DemoGameMidlet
 
 namespace eval ::DemoGameMidlet {
 }

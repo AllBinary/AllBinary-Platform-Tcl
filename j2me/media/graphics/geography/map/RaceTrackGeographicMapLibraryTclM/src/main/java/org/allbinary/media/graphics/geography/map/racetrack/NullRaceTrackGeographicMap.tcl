@@ -22,105 +22,109 @@ oo::class create ::NullRaceTrackGeographicMap {
 }
 
 oo::define ::NullRaceTrackGeographicMap {
+    method initDefaults_NullRaceTrackGeographicMap {} {
+    }
     method initFields_NullRaceTrackGeographicMap {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullRaceTrackGeographicMap
         next
         my initFields_NullRaceTrackGeographicMap
     }
     
 
     method getId {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getName {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method reset {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getAllBinaryTiledLayer {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCellPositionsAt {layer currentCellPositionArray cellPositionArray} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCellPositionAtXY {x y} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCellPositionAtXYNoThrow {x y} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCellTypeFromMapCellTypeInt {cellTypeId} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCellTypeAtXY {x y} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCellTypeAt {geographicMapCellPosition} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getGeographicMapCellPositionFactory {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getGeographicMapCellPositionFactoryInterface {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getForegroundBasicColor {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getBackgroundBasicColor {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getRaceTrackInfo {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method setRaceTrackInfo {aRaceTrackInfo} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getRaceTrackData {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method setRaceTrackData {raceTrackData} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.NullRaceTrackGeographicMap} ::NullRaceTrackGeographicMap {::RaceTrackGeographicMapInterface}
 
 namespace eval ::NullRaceTrackGeographicMap {
     variable NULL_RACE_TRACK_GEOGRAPHIC_MAPValue {}

@@ -22,16 +22,20 @@ oo::class create ::NoButtonsTouchInputFactory {
 }
 
 oo::define ::NoButtonsTouchInputFactory {
+    method initDefaults_NoButtonsTouchInputFactory {} {
+    }
     method initFields_NoButtonsTouchInputFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NoButtonsTouchInputFactory
         next
         my initFields_NoButtonsTouchInputFactory
     }
     
 }
+jregisterclass {org.allbinary.input.motion.button.NoButtonsTouchInputFactory} ::NoButtonsTouchInputFactory
 
 namespace eval ::NoButtonsTouchInputFactory {
     variable instanceValue {}

@@ -22,11 +22,14 @@ oo::class create ::FullScreenUtil {
 }
 
 oo::define ::FullScreenUtil {
+    method initDefaults_FullScreenUtil {} {
+    }
     method initFields_FullScreenUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_FullScreenUtil
         next
         my initFields_FullScreenUtil
     }
@@ -58,6 +61,7 @@ oo::define ::FullScreenUtil {
         return [my isScreenChange false]
     }
 }
+jregisterclass {org.allbinary.canvas.FullScreenUtil} ::FullScreenUtil
 
 namespace eval ::FullScreenUtil {
     variable instanceValue {}

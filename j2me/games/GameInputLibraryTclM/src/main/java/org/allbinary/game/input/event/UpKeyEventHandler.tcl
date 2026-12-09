@@ -23,8 +23,10 @@ oo::class create ::UpKeyEventHandler {
 }
 
 oo::define ::UpKeyEventHandler {
-    method initFields_UpKeyEventHandler {} {
+    method initDefaults_UpKeyEventHandler {} {
         my jset playerInputIdFactory {}
+    }
+    method initFields_UpKeyEventHandler {} {
         my jset playerInputIdFactory [::LocalPlayerInputIdFactory::getInstance]
         return
     }
@@ -41,15 +43,15 @@ oo::define ::UpKeyEventHandler {
         return [[::UpKeyEventHandler::staticGet_instanceArray] get $playerInputId]
     }
     
-
     constructor {} {
+        my initDefaults_UpKeyEventHandler
         next
         my initFields_UpKeyEventHandler
     }
     
 
     method removeAllListeners {} {
-        next
+        my [jsupermethod [self class] removeAllListeners]
         for {set index [jint [expr {[[::UpKeyEventHandler::staticGet_instanceArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             [[::UpKeyEventHandler::staticGet_instanceArray] get $index] removeAllListeners
         }
@@ -57,7 +59,7 @@ oo::define ::UpKeyEventHandler {
     
 
     method removeListenerSingleThreaded {eventListenerInterface} {
-        next $eventListenerInterface
+        my [jsupermethod [self class] removeListenerSingleThreaded] $eventListenerInterface
         for {set index [jint [expr {[[::UpKeyEventHandler::staticGet_instanceArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             [[::UpKeyEventHandler::staticGet_instanceArray] get $index] removeListenerSingleThreaded $eventListenerInterface
         }
@@ -65,12 +67,13 @@ oo::define ::UpKeyEventHandler {
     
 
     method removeListener {eventListenerInterface} {
-        next $eventListenerInterface
+        my [jsupermethod [self class] removeListener] $eventListenerInterface
         for {set index [jint [expr {[[::UpKeyEventHandler::staticGet_instanceArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             [[::UpKeyEventHandler::staticGet_instanceArray] get $index] removeListener $eventListenerInterface
         }
     }
 }
+jregisterclass {org.allbinary.game.input.event.UpKeyEventHandler} ::UpKeyEventHandler
 
 namespace eval ::UpKeyEventHandler {
     variable instanceValue {}
@@ -97,7 +100,7 @@ namespace eval ::UpKeyEventHandler {
         variable instanceArraySet
         if {!$instanceArraySet} {
             set instanceArraySet 1
-            set instanceArrayValue [jarrayfrom [list [::UpKeyEventHandlerBase new] [::UpKeyEventHandlerBase new] [::UpKeyEventHandlerBase new] [::UpKeyEventHandlerBase new] [::UpKeyEventHandlerBase new] [::UpKeyEventHandlerBase new]]]
+            set instanceArrayValue [jarrayfrom [list [::UpKeyEventHandlerBase new] [::UpKeyEventHandlerBase new] [::UpKeyEventHandlerBase new] [::UpKeyEventHandlerBase new] [::UpKeyEventHandlerBase new] [::UpKeyEventHandlerBase new]] {ClassOrInterfaceType}]
         }
         return $instanceArrayValue
     }

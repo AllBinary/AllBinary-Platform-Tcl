@@ -23,12 +23,14 @@ oo::class create ::OptimizedArtificialIntelligenceLayerProcessorForCollidableLay
 }
 
 oo::define ::OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {
+    method initDefaults_OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {} {
+    }
     method initFields_OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer
         next [::OptimizedArtificialIntelligenceLayerManager new]
         my initFields_OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer
     }
@@ -48,6 +50,7 @@ oo::define ::OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {
         }
     }
 }
+jregisterclass {org.allbinary.ai.OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer} ::OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer
 
 namespace eval ::OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {
 }

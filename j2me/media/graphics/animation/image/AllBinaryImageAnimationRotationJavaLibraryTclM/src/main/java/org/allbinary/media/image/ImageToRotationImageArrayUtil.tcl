@@ -22,13 +22,15 @@ oo::class create ::ImageToRotationImageArrayUtil {
 }
 
 oo::define ::ImageToRotationImageArrayUtil {
+    method initDefaults_ImageToRotationImageArrayUtil {} {
+    }
     method initFields_ImageToRotationImageArrayUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ImageToRotationImageArrayUtil
         next
         my initFields_ImageToRotationImageArrayUtil
     }
@@ -37,7 +39,7 @@ oo::define ::ImageToRotationImageArrayUtil {
     method generate {image angleIncrement totalAngle} {
         set imageRotationUtil [::ImageRotationUtil::getInstance]
         set totalFrames [jdiv $totalAngle $angleIncrement]
-        set imageArray [jarray $totalFrames {}]
+        set imageArray [jarray $totalFrames {} {ClassOrInterfaceType}]
         $imageArray set 0 $image
         for {set index 1} {[expr {$index < $totalFrames}]} {jpostincr index 1} {
             $imageArray set $index [$imageRotationUtil createRotatedImage $image [jint [expr {$index * $angleIncrement}]]]
@@ -45,6 +47,7 @@ oo::define ::ImageToRotationImageArrayUtil {
         return $imageArray
     }
 }
+jregisterclass {org.allbinary.media.image.ImageToRotationImageArrayUtil} ::ImageToRotationImageArrayUtil
 
 namespace eval ::ImageToRotationImageArrayUtil {
     variable instanceValue {}

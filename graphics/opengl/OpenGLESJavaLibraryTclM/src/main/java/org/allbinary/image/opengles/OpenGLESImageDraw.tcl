@@ -22,11 +22,14 @@ oo::class create ::OpenGLESImageDraw {
 }
 
 oo::define ::OpenGLESImageDraw {
+    method initDefaults_OpenGLESImageDraw {} {
+    }
     method initFields_OpenGLESImageDraw {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESImageDraw
         next
         my initFields_OpenGLESImageDraw
     }
@@ -40,6 +43,7 @@ oo::define ::OpenGLESImageDraw {
     method draw {gl x y z} {
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLESImageDraw} ::OpenGLESImageDraw
 
 namespace eval ::OpenGLESImageDraw {
     variable instanceValue {}

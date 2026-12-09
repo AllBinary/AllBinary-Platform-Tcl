@@ -22,16 +22,18 @@ oo::class create ::ReloadTechnology {
 }
 
 oo::define ::ReloadTechnology {
-    method initFields_ReloadTechnology {} {
+    method initDefaults_ReloadTechnology {} {
         my jset level 0
         my jset maxLevel 0
-        my jset level 0
+    }
+    method initFields_ReloadTechnology {} {
+        
         
         return
     }
     
-
     constructor {maxLevel} {
+        my initDefaults_ReloadTechnology
         next
         my initFields_ReloadTechnology
         my jset maxLevel $maxLevel
@@ -78,7 +80,7 @@ oo::define ::ReloadTechnology {
     
 
     method getUpgradeCost {} {
-        return [jint [expr {([jint [expr {[my getLevel] * [my getLevel]}]]) * 1000}]]
+        return [jint [expr {[jint [expr {[my getLevel] * [my getLevel]}]] * 1000}]]
     }
     
 
@@ -94,7 +96,7 @@ oo::define ::ReloadTechnology {
     method upgrade {} {
         my jpostinc level 1
         set unitTechnologySingletonFactory [::UnitTechnologySingletonFactory::getInstance]
-        $unitTechnologySingletonFactory setReload [expr {[$unitTechnologySingletonFactory getReload] + ([jint [expr {[my getLevel] * 10}]])}]
+        $unitTechnologySingletonFactory setReload [jint [expr {[$unitTechnologySingletonFactory getReload] + [jint [expr {[my getLevel] * 10}]]}]]
     }
     
 
@@ -102,6 +104,7 @@ oo::define ::ReloadTechnology {
         return false
     }
 }
+jregisterclass {org.allbinary.game.rts.technology.ReloadTechnology} ::ReloadTechnology {::RTSInterface}
 
 namespace eval ::ReloadTechnology {
 }

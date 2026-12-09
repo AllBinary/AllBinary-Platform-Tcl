@@ -23,20 +23,22 @@ oo::class create ::ImageArrayAnimation {
 }
 
 oo::define ::ImageArrayAnimation {
-    method initFields_ImageArrayAnimation {} {
+    method initDefaults_ImageArrayAnimation {} {
         my jset imageArray {}
         my jset totalFrames 0
         my jset circularIndexUtil {}
         my jset anchor 0
+    }
+    method initFields_ImageArrayAnimation {} {
         my jset imageArray [::NullImage::staticGet_NULL_IMAGE_ARRAY]
-        my jset totalFrames 0
+        
         my jset circularIndexUtil [::CircularIndexUtil::staticGet_NULL_CIRCULAR_INDEX_UTIL]
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
     
-
     constructor {imageArray animationBehavior} {
+        my initDefaults_ImageArrayAnimation
         next $animationBehavior
         my initFields_ImageArrayAnimation
         my setImageArray $imageArray
@@ -81,9 +83,13 @@ oo::define ::ImageArrayAnimation {
         return [::PrimitiveIntUtil::getArrayInstance]
     }
     
-
-    method getImage {index} {
+    method getImage {args} {
+        if {[llength $args] == 1} {
+            lassign $args index
         return [[my jget imageArray] get $index]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -103,6 +109,7 @@ oo::define ::ImageArrayAnimation {
         $graphics drawImage [[my jget imageArray] get [[my jget circularIndexUtil] getIndex]] $x $y [my jget anchor]
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageArrayAnimation} ::ImageArrayAnimation
 
 namespace eval ::ImageArrayAnimation {
 }

@@ -23,20 +23,27 @@ oo::class create ::UniformLightPositionOpenGLProcessor {
 }
 
 oo::define ::UniformLightPositionOpenGLProcessor {
+    method initDefaults_UniformLightPositionOpenGLProcessor {} {
+    }
     method initFields_UniformLightPositionOpenGLProcessor {} {
         return
     }
     
-
     constructor {shaderComposite handleIndex} {
+        my initDefaults_UniformLightPositionOpenGLProcessor
         next
         my initFields_UniformLightPositionOpenGLProcessor
     }
     
-
-    method process {gl unused} {
+    method process {args} {
+        if {[llength $args] == 2} {
+            lassign $args gl unused
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.UniformLightPositionOpenGLProcessor} ::UniformLightPositionOpenGLProcessor
 
 namespace eval ::UniformLightPositionOpenGLProcessor {
 }

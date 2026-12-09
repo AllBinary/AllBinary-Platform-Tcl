@@ -22,11 +22,14 @@ oo::class create ::TopViewCharacterBehavior {
 }
 
 oo::define ::TopViewCharacterBehavior {
+    method initDefaults_TopViewCharacterBehavior {} {
+    }
     method initFields_TopViewCharacterBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TopViewCharacterBehavior
         next
         my initFields_TopViewCharacterBehavior
     }
@@ -52,6 +55,7 @@ oo::define ::TopViewCharacterBehavior {
         return false
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.TopViewCharacterBehavior} ::TopViewCharacterBehavior
 
 namespace eval ::TopViewCharacterBehavior {
 }

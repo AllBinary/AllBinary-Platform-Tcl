@@ -22,10 +22,12 @@ oo::class create ::ThirdPartyMessageFactory {
 }
 
 oo::define ::ThirdPartyMessageFactory {
-    method initFields_ThirdPartyMessageFactory {} {
+    method initDefaults_ThirdPartyMessageFactory {} {
         my jset AUTHORIZED {}
         my jset NOT_AUTHORIZED {}
         my jset LINKAGE_ERROR {}
+    }
+    method initFields_ThirdPartyMessageFactory {} {
         my jset AUTHORIZED "Authorized"
         my jset NOT_AUTHORIZED "Not Authorized"
         my jset LINKAGE_ERROR "Linkage Error"
@@ -33,11 +35,13 @@ oo::define ::ThirdPartyMessageFactory {
     }
 
     constructor {} {
+        my initDefaults_ThirdPartyMessageFactory
         next
         my initFields_ThirdPartyMessageFactory
     }
     
 }
+jregisterclass {org.allbinary.thirdparty.store.ThirdPartyMessageFactory} ::ThirdPartyMessageFactory
 
 namespace eval ::ThirdPartyMessageFactory {
     variable instanceValue {}

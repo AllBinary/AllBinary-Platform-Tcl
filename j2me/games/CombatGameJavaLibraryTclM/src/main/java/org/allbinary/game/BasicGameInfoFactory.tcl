@@ -10,19 +10,21 @@ oo::class create ::BasicGameInfoFactory {
 }
 
 oo::define ::BasicGameInfoFactory {
+    method initDefaults_BasicGameInfoFactory {} {
+        my jset currentReleaseIndex 0
+        my jset currentDestroyIndex 0
+        my jset total 0
+    }
     method initFields_BasicGameInfoFactory {} {
-        my jset currentReleaseIndex 0
-        my jset currentDestroyIndex 0
-        my jset total 0
-        my jset currentReleaseIndex 0
-        my jset currentDestroyIndex 0
-        my jset total 0
+        
+        
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_BasicGameInfoFactory
         next
         my initFields_BasicGameInfoFactory
     }
@@ -48,6 +50,7 @@ oo::define ::BasicGameInfoFactory {
         return [jint [expr {[my jget total] - [my jget currentDestroyIndex]}]]
     }
 }
+jregisterclass {org.allbinary.game.BasicGameInfoFactory} ::BasicGameInfoFactory
 
 namespace eval ::BasicGameInfoFactory {
     variable SINGLETONValue {}

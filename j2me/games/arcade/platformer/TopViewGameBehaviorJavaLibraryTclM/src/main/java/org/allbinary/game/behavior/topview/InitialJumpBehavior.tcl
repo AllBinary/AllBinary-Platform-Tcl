@@ -22,11 +22,14 @@ oo::class create ::InitialJumpBehavior {
 }
 
 oo::define ::InitialJumpBehavior {
+    method initDefaults_InitialJumpBehavior {} {
+    }
     method initFields_InitialJumpBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_InitialJumpBehavior
         next
         my initFields_InitialJumpBehavior
     }
@@ -35,6 +38,7 @@ oo::define ::InitialJumpBehavior {
     method process {} {
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.InitialJumpBehavior} ::InitialJumpBehavior
 
 namespace eval ::InitialJumpBehavior {
 }

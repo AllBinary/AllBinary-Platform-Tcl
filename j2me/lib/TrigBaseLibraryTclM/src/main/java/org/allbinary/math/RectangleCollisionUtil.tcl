@@ -22,13 +22,15 @@ oo::class create ::RectangleCollisionUtil {
 }
 
 oo::define ::RectangleCollisionUtil {
+    method initDefaults_RectangleCollisionUtil {} {
+    }
     method initFields_RectangleCollisionUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_RectangleCollisionUtil
         next
         my initFields_RectangleCollisionUtil
     }
@@ -51,6 +53,7 @@ oo::define ::RectangleCollisionUtil {
         }
     }
 }
+jregisterclass {org.allbinary.math.RectangleCollisionUtil} ::RectangleCollisionUtil
 
 namespace eval ::RectangleCollisionUtil {
     variable instanceValue {}

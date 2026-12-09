@@ -23,12 +23,14 @@ oo::class create ::ViewPositionBase {
 }
 
 oo::define ::ViewPositionBase {
+    method initDefaults_ViewPositionBase {} {
+    }
     method initFields_ViewPositionBase {} {
         return
     }
     
-
     constructor {x y z} {
+        my initDefaults_ViewPositionBase
         next $x $y $z
         my initFields_ViewPositionBase
     }
@@ -52,6 +54,7 @@ oo::define ::ViewPositionBase {
     method setAllbinaryLayer {allbinaryLayer} {
     }
 }
+jregisterclass {org.allbinary.view.ViewPositionBase} ::ViewPositionBase
 
 namespace eval ::ViewPositionBase {
     variable NULL_VIEW_POSITIONValue {}

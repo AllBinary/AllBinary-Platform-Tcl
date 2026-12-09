@@ -119,19 +119,19 @@ oo::define ::VectorBaseRotationAnimation {
     
 
     method getBasicColorP {} {
-        return [next]
+        return [my [jsupermethod [self class] getBasicColorP]]
     }
     
     method setBasicColorP {args} {
         if {[llength $args] == 1} {
             lassign $args basicColor
-        next $basicColor
+        my [jsupermethod [self class] setBasicColorP] $basicColor
             return
         }
         return [next {*}$args]
     }
 }
-jregisterclass {org.allbinary.animation.VectorBaseRotationAnimation} ::VectorBaseRotationAnimation
+jregisterclass {org.allbinary.animation.VectorBaseRotationAnimation} ::VectorBaseRotationAnimation {::VectorAnimationInterface}
 
 namespace eval ::VectorBaseRotationAnimation {
 }

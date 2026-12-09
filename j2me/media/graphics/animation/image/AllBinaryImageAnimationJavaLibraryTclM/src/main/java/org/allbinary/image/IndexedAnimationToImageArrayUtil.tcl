@@ -22,21 +22,25 @@ oo::class create ::IndexedAnimationToImageArrayUtil {
 }
 
 oo::define ::IndexedAnimationToImageArrayUtil {
+    method initDefaults_IndexedAnimationToImageArrayUtil {} {
+    }
     method initFields_IndexedAnimationToImageArrayUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_IndexedAnimationToImageArrayUtil
         next
         my initFields_IndexedAnimationToImageArrayUtil
     }
     
 }
+jregisterclass {org.allbinary.image.IndexedAnimationToImageArrayUtil} ::IndexedAnimationToImageArrayUtil
 
 namespace eval ::IndexedAnimationToImageArrayUtil {
     proc getInstance {width height sequentialAnimationInterface} {
         set size [$sequentialAnimationInterface getAnimationSize]
-        set imageArray [jarray $size {}]
+        set imageArray [jarray $size {} {ClassOrInterfaceType}]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             $sequentialAnimationInterface setFrame $index
             $imageArray set $index [[::AnimationFrameToImageUtil::getInstance] getInstanceWH $width $height $sequentialAnimationInterface]

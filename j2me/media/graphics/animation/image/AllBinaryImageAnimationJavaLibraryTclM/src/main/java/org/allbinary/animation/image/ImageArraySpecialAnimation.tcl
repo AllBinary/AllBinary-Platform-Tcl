@@ -23,18 +23,20 @@ oo::class create ::ImageArraySpecialAnimation {
 }
 
 oo::define ::ImageArraySpecialAnimation {
-    method initFields_ImageArraySpecialAnimation {} {
+    method initDefaults_ImageArraySpecialAnimation {} {
         my jset timeDelayHelper {}
         my jset loopCount 0
         my jset loopCountTotal 0
+    }
+    method initFields_ImageArraySpecialAnimation {} {
         my jset timeDelayHelper [::TimeDelayHelper new 270]
         my jset loopCount 0
         my jset loopCountTotal 1
         return
     }
     
-
     constructor {imageArray animationBehavior} {
+        my initDefaults_ImageArraySpecialAnimation
         next $imageArray $animationBehavior
         my initFields_ImageArraySpecialAnimation
         my reset
@@ -47,12 +49,12 @@ oo::define ::ImageArraySpecialAnimation {
     
 
     method setLastFrame {} {
-        [my jget circularIndexUtil] setIndex [expr {[[my jget circularIndexUtil] getSize] - 1}]
+        [my jget circularIndexUtil] setIndex [jint [expr {[[my jget circularIndexUtil] getSize] - 1}]]
     }
     
 
     method reset {} {
-        my setFrame [expr {[my getSize] - 1}]
+        my setFrame [jint [expr {[my getSize] - 1}]]
         my jset loopCount 0
     }
     
@@ -79,11 +81,12 @@ oo::define ::ImageArraySpecialAnimation {
     
 
     method paintXY {graphics x y} {
-        set x [expr {[[::DisplayInfoSingleton::getInstance] getLastHalfWidth] - ([expr {[[my getImage [[my jget circularIndexUtil] getIndex]] getWidth] >> 1}])}]
+        set x [jint [expr {[[::DisplayInfoSingleton::getInstance] getLastHalfWidth] - [expr {[[my getImage [[my jget circularIndexUtil] getIndex]] getWidth] >> 1}]}]]
         set y 5
-        next $graphics $x $y
+        my [jsupermethod [self class] paintXY] $graphics $x $y
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageArraySpecialAnimation} ::ImageArraySpecialAnimation {::SpecialAnimationInterface}
 
 namespace eval ::ImageArraySpecialAnimation {
 }

@@ -23,12 +23,14 @@ oo::class create ::TouchJ2ME {
 }
 
 oo::define ::TouchJ2ME {
+    method initDefaults_TouchJ2ME {} {
+    }
     method initFields_TouchJ2ME {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_TouchJ2ME
         next
         my initFields_TouchJ2ME
     }
@@ -45,6 +47,7 @@ oo::define ::TouchJ2ME {
     method pointerReleased {x y} {
     }
 }
+jregisterclass {org.allbinary.input.TouchJ2ME} ::TouchJ2ME
 
 namespace eval ::TouchJ2ME {
 }

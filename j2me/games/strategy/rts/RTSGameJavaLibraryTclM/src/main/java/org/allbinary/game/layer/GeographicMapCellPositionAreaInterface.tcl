@@ -22,30 +22,33 @@ oo::class create ::GeographicMapCellPositionAreaInterface {
 }
 
 oo::define ::GeographicMapCellPositionAreaInterface {
+    method initDefaults_GeographicMapCellPositionAreaInterface {} {
+    }
     method initFields_GeographicMapCellPositionAreaInterface {} {
         return
     }
     
 
     method getNextSurroundingGeographicMapCellPosition {} {
-        error [jexception AbstractMethodError getNextSurroundingGeographicMapCellPosition]
+        ::error [jexception AbstractMethodError getNextSurroundingGeographicMapCellPosition]
     }
     
 
     method getOccupyingGeographicMapCellPositionList {} {
-        error [jexception AbstractMethodError getOccupyingGeographicMapCellPositionList]
+        ::error [jexception AbstractMethodError getOccupyingGeographicMapCellPositionList]
     }
     
 
     method getSurroundingGeographicMapCellPositionList {} {
-        error [jexception AbstractMethodError getSurroundingGeographicMapCellPositionList]
+        ::error [jexception AbstractMethodError getSurroundingGeographicMapCellPositionList]
     }
     
 
     method update {geographicMapInterface} {
-        error [jexception AbstractMethodError update]
+        ::error [jexception AbstractMethodError update]
     }
 }
+jregisterclass {org.allbinary.game.layer.GeographicMapCellPositionAreaInterface} ::GeographicMapCellPositionAreaInterface
 
 namespace eval ::GeographicMapCellPositionAreaInterface {
 }

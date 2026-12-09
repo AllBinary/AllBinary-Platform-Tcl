@@ -22,25 +22,28 @@ oo::class create ::GameFeatureControlledInterface {
 }
 
 oo::define ::GameFeatureControlledInterface {
+    method initDefaults_GameFeatureControlledInterface {} {
+    }
     method initFields_GameFeatureControlledInterface {} {
         return
     }
     
 
     method init {level} {
-        error [jexception AbstractMethodError init]
+        ::error [jexception AbstractMethodError init]
     }
     
 
     method isFeature {} {
-        error [jexception AbstractMethodError isFeature]
+        ::error [jexception AbstractMethodError isFeature]
     }
     
 
     method isLoadingLevel {level} {
-        error [jexception AbstractMethodError isLoadingLevel]
+        ::error [jexception AbstractMethodError isLoadingLevel]
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.GameFeatureControlledInterface} ::GameFeatureControlledInterface
 
 namespace eval ::GameFeatureControlledInterface {
 }

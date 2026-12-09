@@ -22,15 +22,19 @@ oo::class create ::SynchObject {
 }
 
 oo::define ::SynchObject {
+    method initDefaults_SynchObject {} {
+    }
     method initFields_SynchObject {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SynchObject
         next
         my initFields_SynchObject
     }
 }
+jregisterclass {org.allbinary.thread.SynchObject} ::SynchObject
 
 namespace eval ::SynchObject {
 }

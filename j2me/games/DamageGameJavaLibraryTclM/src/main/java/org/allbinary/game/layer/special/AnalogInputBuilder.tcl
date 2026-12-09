@@ -22,11 +22,14 @@ oo::class create ::AnalogInputBuilder {
 }
 
 oo::define ::AnalogInputBuilder {
+    method initDefaults_AnalogInputBuilder {} {
+    }
     method initFields_AnalogInputBuilder {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AnalogInputBuilder
         next
         my initFields_AnalogInputBuilder
     }
@@ -52,6 +55,7 @@ oo::define ::AnalogInputBuilder {
         $inputProcessorArray set [::Canvas::staticGet_KEY_NUM5] [::SpecialAnalogRightTriggerGameInputProcessor new $collidableDestroyableDamageableLayer]
     }
 }
+jregisterclass {org.allbinary.game.layer.special.AnalogInputBuilder} ::AnalogInputBuilder
 
 namespace eval ::AnalogInputBuilder {
     variable instanceValue {}

@@ -23,15 +23,17 @@ oo::class create ::LifePickedUpLayerInterfaceFactory {
 }
 
 oo::define ::LifePickedUpLayerInterfaceFactory {
-    method initFields_LifePickedUpLayerInterfaceFactory {} {
+    method initDefaults_LifePickedUpLayerInterfaceFactory {} {
         my jset pool {}
+    }
+    method initFields_LifePickedUpLayerInterfaceFactory {} {
         my jset pool [::LifeLayerCircularStaticPool new [::LifeLayerFactory new] 1]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_LifePickedUpLayerInterfaceFactory
         next [[::PickedUpLayerTypeFactory::getInstance] jget LIFE] [::IconLayerFactory::getInstance [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::LifeResources::getInstance] jget RESOURCE]] getInstance 0] 10 10] [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::LifeResources::getInstance] jget RESOURCE]] getInstance 0]
         my initFields_LifePickedUpLayerInterfaceFactory
     }
@@ -47,6 +49,7 @@ oo::define ::LifePickedUpLayerInterfaceFactory {
         [my jget pool] visit $sourceLayerInterface
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.life.LifePickedUpLayerInterfaceFactory} ::LifePickedUpLayerInterfaceFactory {::PickupProcessorInterface}
 
 namespace eval ::LifePickedUpLayerInterfaceFactory {
     variable pickedUpLayerInterfaceFactoryInterfaceValue {}

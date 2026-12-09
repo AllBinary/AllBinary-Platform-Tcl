@@ -23,9 +23,11 @@ oo::class create ::AllBinaryOrientationSensor {
 }
 
 oo::define ::AllBinaryOrientationSensor {
-    method initFields_AllBinaryOrientationSensor {} {
+    method initDefaults_AllBinaryOrientationSensor {} {
         my jset sensorDataFloatArray {}
         my jset listener {}
+    }
+    method initFields_AllBinaryOrientationSensor {} {
         my jset sensorDataFloatArray [::PrimitiveFloatUtil::getArrayInstance]
         my jset listener [::NoCompleteMotionGestureInputEventListener::getInstance]
         return
@@ -36,17 +38,18 @@ oo::define ::AllBinaryOrientationSensor {
         my jset listener $completeMotionGestureInputEventListenerInterface
     }
     
-
     constructor {} {
+        my initDefaults_AllBinaryOrientationSensor
         next
         my initFields_AllBinaryOrientationSensor
     }
     
 
     method getOrientation {} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
 }
+jregisterclass {org.allbinary.input.gyro.AllBinaryOrientationSensor} ::AllBinaryOrientationSensor
 
 namespace eval ::AllBinaryOrientationSensor {
     variable NULL_ALLBINARY_ORIENTATION_SENSORValue {}

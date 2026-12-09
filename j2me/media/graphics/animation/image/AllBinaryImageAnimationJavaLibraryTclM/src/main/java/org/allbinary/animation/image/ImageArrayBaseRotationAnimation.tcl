@@ -23,25 +23,27 @@ oo::class create ::ImageArrayBaseRotationAnimation {
 }
 
 oo::define ::ImageArrayBaseRotationAnimation {
-    method initFields_ImageArrayBaseRotationAnimation {} {
+    method initDefaults_ImageArrayBaseRotationAnimation {} {
         my jset imageModifierUtil {}
         my jset originalImageArray {}
         my jset imageArray {}
         my jset currentImage {}
         my jset totalFrames 0
         my jset anchor 0
+    }
+    method initFields_ImageArrayBaseRotationAnimation {} {
         my jset imageModifierUtil [::ImageModifierUtil::getInstanceOrCreate]
         
         my jset imageArray [::NullImage::staticGet_NULL_IMAGE_ARRAY]
         
-        my jset totalFrames 0
+        
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
     
-
     constructor {originalImageArray angleInfo animationBehavior} {
-        next $angleInfo [::CircularIndexUtil::createInstance [expr {360 / [[$angleInfo getAngleIncrementInfo] getAngleIncrement]}]] $animationBehavior
+        my initDefaults_ImageArrayBaseRotationAnimation
+        next $angleInfo [::CircularIndexUtil::createInstance [jdiv 360 [jint [[$angleInfo getAngleIncrementInfo] getAngleIncrement]]]] $animationBehavior
         my initFields_ImageArrayBaseRotationAnimation
         my jset originalImageArray $originalImageArray
         my setImageArray [[my jget imageModifierUtil] getImageArray $originalImageArray]
@@ -53,19 +55,23 @@ oo::define ::ImageArrayBaseRotationAnimation {
         return [my getSize]
     }
     
-
-    method setAlpha {alpha} {
+    method setAlpha {args} {
+        if {[llength $args] == 1} {
+            lassign $args alpha
         if {[expr {[my jget alphaP] != $alpha}]} {
-            next $alpha
+            my [jsupermethod [self class] setAlpha] $alpha
             [my jget imageModifierUtil] reset
             set index [[my jget circularIndexUtil] getIndex]
             [my jget imageModifierUtil] setAlpha [[my jget originalImageArray] get $index] [[my jget imageArray] get $index] $index [my jget alphaP]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method nextRotation {} {
-        next
+        my [jsupermethod [self class] nextRotation]
         set index [[my jget circularIndexUtil] getIndex]
         [my jget imageModifierUtil] setAlpha [[my jget originalImageArray] get $index] [[my jget imageArray] get $index] $index [my jget alphaP]
         my jset currentImage [[my jget imageArray] get $index]
@@ -73,7 +79,7 @@ oo::define ::ImageArrayBaseRotationAnimation {
     
 
     method previousRotation {} {
-        next
+        my [jsupermethod [self class] previousRotation]
         set index [[my jget circularIndexUtil] getIndex]
         [my jget imageModifierUtil] setAlpha [[my jget originalImageArray] get $index] [[my jget imageArray] get $index] $index [my jget alphaP]
         my jset currentImage [[my jget imageArray] get $index]
@@ -81,7 +87,7 @@ oo::define ::ImageArrayBaseRotationAnimation {
     
 
     method setFrame {index2} {
-        next $index2
+        my [jsupermethod [self class] setFrame] $index2
         set index [[my jget circularIndexUtil] getIndex]
         [my jget imageModifierUtil] setAlpha [[my jget originalImageArray] get $index] [[my jget imageArray] get $index] $index [my jget alphaP]
         my jset currentImage [[my jget imageArray] get $index]
@@ -136,6 +142,7 @@ oo::define ::ImageArrayBaseRotationAnimation {
         $disposalUtil disposeImage [my jget currentImage]
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageArrayBaseRotationAnimation} ::ImageArrayBaseRotationAnimation
 
 namespace eval ::ImageArrayBaseRotationAnimation {
 }

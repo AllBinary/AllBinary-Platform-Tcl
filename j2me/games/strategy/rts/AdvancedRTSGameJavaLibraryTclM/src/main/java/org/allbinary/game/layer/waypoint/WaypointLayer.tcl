@@ -23,12 +23,14 @@ oo::class create ::WaypointLayer {
 }
 
 oo::define ::WaypointLayer {
+    method initDefaults_WaypointLayer {} {
+    }
     method initFields_WaypointLayer {} {
         return
     }
     
-
     constructor {remoteInfo parentLayer groupInterface rootName name animationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y} {
+        my initDefaults_WaypointLayer
         next $remoteInfo $parentLayer [::AdvancedRTSProperties::createProperties] $groupInterface $rootName $name [::Health new 1000] [::NullRTSFormInputFactory::getInstance] $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $animationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y [::TileLayerPositionIntoViewPosition new]
         my initFields_WaypointLayer
         my setCollidableInferface [::CollidableWaypointBehavior new true]
@@ -42,24 +44,37 @@ oo::define ::WaypointLayer {
         my initVisibility $rtsPlayerLayerInterface
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         if {[my isVisible]} {
-            next $graphics
+            my [jsupermethod [self class] paint] $graphics
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method processTick {allBinaryLayerManager} {
+    method processTick {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryLayerManager
         try {
             [my jget indexedButShouldBeRotationAnimationInterface] nextFrame
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "processTick" $e
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method damage {damage damageType} {
+    method damage {args} {
+        if {[llength $args] == 2} {
+            lassign $args damage damageType
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -69,7 +84,7 @@ oo::define ::WaypointLayer {
     
 
     method setDestroyed {destroyed} {
-        next $destroyed
+        my [jsupermethod [self class] setDestroyed] $destroyed
         if {[my isDestroyed]} {
             [::WaypointCellPositionHistory::getInstance] removeLayer [self]
         }
@@ -86,6 +101,7 @@ oo::define ::WaypointLayer {
         return false
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.WaypointLayer} ::WaypointLayer
 
 namespace eval ::WaypointLayer {
     proc getStaticType {} {

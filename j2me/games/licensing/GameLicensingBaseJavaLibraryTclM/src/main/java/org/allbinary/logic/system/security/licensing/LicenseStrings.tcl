@@ -22,18 +22,22 @@ oo::class create ::LicenseStrings {
 }
 
 oo::define ::LicenseStrings {
-    method initFields_LicenseStrings {} {
+    method initDefaults_LicenseStrings {} {
         my jset LOCKED {}
+    }
+    method initFields_LicenseStrings {} {
         my jset LOCKED "Demo Locked Feature"
         return
     }
 
     constructor {} {
+        my initDefaults_LicenseStrings
         next
         my initFields_LicenseStrings
     }
     
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LicenseStrings} ::LicenseStrings
 
 namespace eval ::LicenseStrings {
     variable instanceValue {}

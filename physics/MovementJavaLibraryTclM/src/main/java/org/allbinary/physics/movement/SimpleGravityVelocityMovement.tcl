@@ -23,24 +23,31 @@ oo::class create ::SimpleGravityVelocityMovement {
 }
 
 oo::define ::SimpleGravityVelocityMovement {
-    method initFields_SimpleGravityVelocityMovement {} {
+    method initDefaults_SimpleGravityVelocityMovement {} {
         my jset gravityUtil {}
+    }
+    method initFields_SimpleGravityVelocityMovement {} {
         my jset gravityUtil [::GravityUtil::getInstance]
         return
     }
     
-
     constructor {speedBasicDecimal} {
+        my initDefaults_SimpleGravityVelocityMovement
         next $speedBasicDecimal [::VelocityProperties new [jint [$speedBasicDecimal getUnscaled]] [jint [$speedBasicDecimal getUnscaled]]]
         my initFields_SimpleGravityVelocityMovement
     }
     
-
-    method process {layer} {
+    method process {args} {
+        if {[llength $args] == 1} {
+            lassign $args layer
         [my jget gravityUtil] process [my getVelocityProperties] [[my jget gravityUtil] jget GAME_GRAVITY_VELOCITY]
-        next $layer
+        my [jsupermethod [self class] process] $layer
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.physics.movement.SimpleGravityVelocityMovement} ::SimpleGravityVelocityMovement
 
 namespace eval ::SimpleGravityVelocityMovement {
 }

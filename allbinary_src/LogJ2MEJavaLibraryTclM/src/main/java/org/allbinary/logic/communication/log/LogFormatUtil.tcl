@@ -23,7 +23,7 @@ oo::class create ::LogFormatUtil {
 }
 
 oo::define ::LogFormatUtil {
-    method initFields_LogFormatUtil {} {
+    method initDefaults_LogFormatUtil {} {
         my jset timeStampUtil {}
         my jset commonSeps {}
         my jset NONE {}
@@ -37,6 +37,8 @@ oo::define ::LogFormatUtil {
         my jset stringUtil {}
         my jset exceptionUtil {}
         my jset nullUtil {}
+    }
+    method initFields_LogFormatUtil {} {
         my jset timeStampUtil [::TimeStampUtil::getInstance]
         my jset commonSeps [::CommonSeps::getInstance]
         my jset NONE "None"
@@ -54,8 +56,8 @@ oo::define ::LogFormatUtil {
     }
     
     
-
     constructor {} {
+        my initDefaults_LogFormatUtil
         next
         my initFields_LogFormatUtil
     }
@@ -67,7 +69,7 @@ oo::define ::LogFormatUtil {
         $stringBuffer append [my jget SPECIAL_MESSAGE]
         $stringBuffer append $specialMessage
         $stringBuffer append [[my jget commonSeps] jget NEW_LINE]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -76,7 +78,7 @@ oo::define ::LogFormatUtil {
         $stringBuffer append [my jget SPECIAL_MESSAGE]
         $stringBuffer append $specialMessage
         $stringBuffer append [[my jget commonSeps] jget NEW_LINE]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -96,7 +98,7 @@ oo::define ::LogFormatUtil {
         if {[expr {$exception ne [[my jget nullUtil] jget NULL_OBJECT]}]} {
             set stringBuffer [::StringMaker new]
             $stringBuffer append [my jget LOG_ERROR]
-            set exceptionAsString [$exception toString]
+            set exceptionAsString [jstr $exception]
             $stringBuffer append $exceptionAsString
             $stringBuffer append [my jget STACK_TRACE]
             if {[expr {$exception ne [[my jget nullUtil] jget NULL_OBJECT]}]} {
@@ -104,12 +106,13 @@ oo::define ::LogFormatUtil {
             } else {
                 $stringBuffer append [[my jget stringUtil] jget NULL_STRING]
             }
-            return [$stringBuffer toString]
+            return [jstr $stringBuffer]
         } else {
             return [[::StringUtil::getInstance] jget EMPTY_STRING]
         }
     }
 }
+jregisterclass {org.allbinary.logic.communication.log.LogFormatUtil} ::LogFormatUtil
 
 namespace eval ::LogFormatUtil {
     variable instanceValue {}

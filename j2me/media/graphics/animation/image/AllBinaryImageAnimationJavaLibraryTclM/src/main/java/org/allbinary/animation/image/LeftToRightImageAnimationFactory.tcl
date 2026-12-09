@@ -23,12 +23,14 @@ oo::class create ::LeftToRightImageAnimationFactory {
 }
 
 oo::define ::LeftToRightImageAnimationFactory {
+    method initDefaults_LeftToRightImageAnimationFactory {} {
+    }
     method initFields_LeftToRightImageAnimationFactory {} {
         return
     }
     
-
     constructor {image sequenceArray dx dy animationBehaviorFactory} {
+        my initDefaults_LeftToRightImageAnimationFactory
         next $image $sequenceArray [$image getWidth] [$image getHeight] $dx $dy $animationBehaviorFactory
         my initFields_LeftToRightImageAnimationFactory
     }
@@ -44,6 +46,7 @@ oo::define ::LeftToRightImageAnimationFactory {
         }
     }
 }
+jregisterclass {org.allbinary.animation.image.LeftToRightImageAnimationFactory} ::LeftToRightImageAnimationFactory
 
 namespace eval ::LeftToRightImageAnimationFactory {
 }

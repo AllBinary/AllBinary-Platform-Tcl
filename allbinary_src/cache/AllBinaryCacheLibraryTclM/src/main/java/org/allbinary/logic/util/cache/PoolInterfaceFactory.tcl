@@ -22,21 +22,24 @@ oo::class create ::PoolInterfaceFactory {
 }
 
 oo::define ::PoolInterfaceFactory {
+    method initDefaults_PoolInterfaceFactory {} {
+    }
     method initFields_PoolInterfaceFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_PoolInterfaceFactory
         next
         my initFields_PoolInterfaceFactory
     }
     
 }
+jregisterclass {org.allbinary.logic.util.cache.PoolInterfaceFactory} ::PoolInterfaceFactory
 
 namespace eval ::PoolInterfaceFactory {
     proc getInstance {cacheableInterfaceFactoryInterface poolType cachePolicy} {
-        error [jexception Exception [string cat "No Such PoolType: " [$poolType toString]]]
+        ::error [jexception Exception [string cat "No Such PoolType: " [jstr $poolType]]]
     }
 }
 

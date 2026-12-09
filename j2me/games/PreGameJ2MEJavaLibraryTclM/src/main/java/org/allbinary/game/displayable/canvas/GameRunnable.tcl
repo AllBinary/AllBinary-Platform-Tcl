@@ -22,18 +22,20 @@ oo::class create ::GameRunnable {
 }
 
 oo::define ::GameRunnable {
-    method initFields_GameRunnable {} {
+    method initDefaults_GameRunnable {} {
         my jset WAIT 0
         my jset FAST 0
         my jset waitInMillis 0
+    }
+    method initFields_GameRunnable {} {
         my jset WAIT 240
         my jset FAST 60
         my jset waitInMillis [my jget WAIT]
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameRunnable
         next
         my initFields_GameRunnable
     }
@@ -48,6 +50,7 @@ oo::define ::GameRunnable {
         ::Thread::sleep [my jget waitInMillis]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameRunnable} ::GameRunnable {::Runnable}
 
 namespace eval ::GameRunnable {
 }

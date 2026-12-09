@@ -22,11 +22,13 @@ oo::class create ::IntermissionFactory {
 }
 
 oo::define ::IntermissionFactory {
-    method initFields_IntermissionFactory {} {
+    method initDefaults_IntermissionFactory {} {
         my jset START_LEVEL_INTERMISSION_GAME_STATE {}
         my jset WAIT_LEVEL_INTERMISSION_GAME_STATE {}
         my jset SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE {}
         my jset SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE {}
+    }
+    method initFields_IntermissionFactory {} {
         my jset START_LEVEL_INTERMISSION_GAME_STATE [[::GameStateFactory::getInstance] createGameState "START_LEVEL_INTERMISSION_GAME_STATE"]
         my jset WAIT_LEVEL_INTERMISSION_GAME_STATE [[::GameStateFactory::getInstance] createGameState "WAIT_LEVEL_INTERMISSION_GAME_STATE"]
         my jset SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE [[::GameStateFactory::getInstance] createGameState "SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE"]
@@ -35,11 +37,13 @@ oo::define ::IntermissionFactory {
     }
 
     constructor {} {
+        my initDefaults_IntermissionFactory
         next
         my initFields_IntermissionFactory
     }
     
 }
+jregisterclass {org.allbinary.game.IntermissionFactory} ::IntermissionFactory
 
 namespace eval ::IntermissionFactory {
     variable instanceValue {}

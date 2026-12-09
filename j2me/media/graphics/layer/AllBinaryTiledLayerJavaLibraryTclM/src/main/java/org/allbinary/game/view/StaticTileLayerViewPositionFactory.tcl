@@ -22,11 +22,14 @@ oo::class create ::StaticTileLayerViewPositionFactory {
 }
 
 oo::define ::StaticTileLayerViewPositionFactory {
+    method initDefaults_StaticTileLayerViewPositionFactory {} {
+    }
     method initFields_StaticTileLayerViewPositionFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_StaticTileLayerViewPositionFactory
         next
         my initFields_StaticTileLayerViewPositionFactory
     }
@@ -36,6 +39,7 @@ oo::define ::StaticTileLayerViewPositionFactory {
         return [::StaticTileLayerIntoPositionViewPosition new]
     }
 }
+jregisterclass {org.allbinary.game.view.StaticTileLayerViewPositionFactory} ::StaticTileLayerViewPositionFactory {::ViewPositionFactoryInterface}
 
 namespace eval ::StaticTileLayerViewPositionFactory {
 }

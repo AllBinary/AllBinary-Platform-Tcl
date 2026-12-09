@@ -22,7 +22,7 @@ oo::class create ::PrimitiveLongUtil {
 }
 
 oo::define ::PrimitiveLongUtil {
-    method initFields_PrimitiveLongUtil {} {
+    method initDefaults_PrimitiveLongUtil {} {
         my jset logUtil {}
         my jset powerOfTen 0
         my jset maxValue 0
@@ -30,25 +30,27 @@ oo::define ::PrimitiveLongUtil {
         my jset charArray {}
         my jset currentTotalDigits 0
         my jset primitiveLongSingleton {}
+    }
+    method initFields_PrimitiveLongUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
         
         
-        my jset currentTotalDigits 0
+        
         my jset primitiveLongSingleton [::PrimitiveLongSingleton::getInstance]
         return
     }
     
     
-
     constructor {powerOfTen unused} {
+        my initDefaults_PrimitiveLongUtil
         next
         my initFields_PrimitiveLongUtil
         my jset maxDigits [[::MathUtil::getInstance] getTotalDigits $powerOfTen]
         my jset powerOfTen $powerOfTen
-        my jset maxValue [jint [expr {([jint [expr {$powerOfTen * 10}]]) - 1}]]
-        my jset charArray [jarray [my jget maxDigits] 0]
+        my jset maxValue [jint [expr {[jint [expr {$powerOfTen * 10}]] - 1}]]
+        my jset charArray [jarray [my jget maxDigits] 0 {CHAR}]
     }
     
 
@@ -65,7 +67,7 @@ oo::define ::PrimitiveLongUtil {
         set div [my jget powerOfTen]
         set lastValue 0
         while {[expr {$div >= 1}]} {
-            set digit [jdiv ([jint [expr {$value - $lastValue}]]) $div]
+            set digit [jdiv [jint [expr {$value - $lastValue}]] $div]
             if {[expr {[expr {$digit >= 0}] && [expr {$digit < 10}]}]} {
                 if {[expr {[expr {$digit == 0}] && [expr {$index == 0}]}]} {
                 } else {
@@ -94,6 +96,7 @@ oo::define ::PrimitiveLongUtil {
         return [my jget maxDigits]
     }
 }
+jregisterclass {org.allbinary.logic.math.PrimitiveLongUtil} ::PrimitiveLongUtil
 
 namespace eval ::PrimitiveLongUtil {
     proc createPowerOfTen {powerOfTen} {

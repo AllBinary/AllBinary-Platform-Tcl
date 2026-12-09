@@ -10,11 +10,14 @@ oo::class create ::PathParser {
 }
 
 oo::define ::PathParser {
+    method initDefaults_PathParser {} {
+    }
     method initFields_PathParser {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PathParser
         next
         my initFields_PathParser
     }
@@ -22,6 +25,7 @@ oo::define ::PathParser {
     
     
 }
+jregisterclass {org.allbinary.animation.PathParser} ::PathParser
 
 namespace eval ::PathParser {
     proc tokenize {d} {
@@ -31,29 +35,29 @@ namespace eval ::PathParser {
             set c [scan [string index $d $i] %c]
             if {[expr {[expr {[expr {[expr {[expr {$c == [scan " " %c]}] || [expr {$c == [scan "," %c]}]}] || [expr {$c == [scan "\t" %c]}]}] || [expr {$c == [scan "\n" %c]}]}] || [expr {$c == [scan "\r" %c]}]}]} {
                 if {[expr {[$sb length] > 0}]} {
-                    $tokens add [$sb toString]
+                    $tokens add [jstr $sb]
                     $sb setLength 0
                 }
             } elseif {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {[expr {$c == [scan "M" %c]}] || [expr {$c == [scan "m" %c]}]}] || [expr {$c == [scan "L" %c]}]}] || [expr {$c == [scan "l" %c]}]}] || [expr {$c == [scan "V" %c]}]}] || [expr {$c == [scan "v" %c]}]}] || [expr {$c == [scan "C" %c]}]}] || [expr {$c == [scan "c" %c]}]}] || [expr {$c == [scan "Z" %c]}]}] || [expr {$c == [scan "z" %c]}]}]} {
                 if {[expr {[$sb length] > 0}]} {
-                    $tokens add [$sb toString]
+                    $tokens add [jstr $sb]
                     $sb setLength 0
                 }
                 $tokens add [jchar $c]
             } else {
-                $sb append $c
+                $sb append [jchar $c]
             }
         }
         if {[expr {[$sb length] > 0}]} {
-            $tokens add [$sb toString]
+            $tokens add [jstr $sb]
         }
-        set res [jarray [$tokens size] {}]
+        set res [jarray [$tokens size] {} {ClassOrInterfaceType}]
         $tokens toArrayType $res
         return $res
     }
     proc parsePath {d outX outY maxPoints} {
         set tokens [::PathParser::tokenize $d]
-        set count [jarrayfrom [list 0]]
+        set count [jarrayfrom [list 0] {INT}]
         set fixedPoint [::FixedPoint::getInstance]
         set curX 0
         set curY 0
@@ -152,7 +156,7 @@ namespace eval ::PathParser {
     }
     proc isCommand {tok} {
         set c [scan [string index $tok 0] %c]
-        return [expr {[string first $c "MmLlVvCcZz"] >= 0}]
+        return [expr {[jstringfind "MmLlVvCcZz" [jchar $c] first] >= 0}]
     }
 }
 

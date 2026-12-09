@@ -22,20 +22,23 @@ oo::class create ::SequentialAnimationInterface {
 }
 
 oo::define ::SequentialAnimationInterface {
+    method initDefaults_SequentialAnimationInterface {} {
+    }
     method initFields_SequentialAnimationInterface {} {
         return
     }
     
 
     method getSize {} {
-        error [jexception AbstractMethodError getSize]
+        ::error [jexception AbstractMethodError getSize]
     }
     
 
     method previousFrame {} {
-        error [jexception AbstractMethodError previousFrame]
+        ::error [jexception AbstractMethodError previousFrame]
     }
 }
+jregisterclass {org.allbinary.animation.SequentialAnimationInterface} ::SequentialAnimationInterface {::AnimationInterface ::SequenceInterface}
 
 namespace eval ::SequentialAnimationInterface {
 }

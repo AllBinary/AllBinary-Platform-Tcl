@@ -23,18 +23,21 @@ oo::class create ::NoSound {
 }
 
 oo::define ::NoSound {
+    method initDefaults_NoSound {} {
+    }
     method initFields_NoSound {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NoSound
         next [[::StringUtil::getInstance] jget EMPTY_STRING]
         my initFields_NoSound
         my setPlayerP [::NoPlayer::staticGet_NO_PLAYER]
     }
 }
+jregisterclass {org.allbinary.media.audio.NoSound} ::NoSound
 
 namespace eval ::NoSound {
     variable instanceValue {}

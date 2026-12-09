@@ -22,35 +22,38 @@ oo::class create ::DebugInterface {
 }
 
 oo::define ::DebugInterface {
+    method initDefaults_DebugInterface {} {
+    }
     method initFields_DebugInterface {} {
         return
     }
     
 
     method start {} {
-        error [jexception AbstractMethodError start]
+        ::error [jexception AbstractMethodError start]
     }
     
 
     method stop {} {
-        error [jexception AbstractMethodError stop]
+        ::error [jexception AbstractMethodError stop]
     }
     
 
     method getStartTime {} {
-        error [jexception AbstractMethodError getStartTime]
+        ::error [jexception AbstractMethodError getStartTime]
     }
     
 
     method getMaxTime {} {
-        error [jexception AbstractMethodError getMaxTime]
+        ::error [jexception AbstractMethodError getMaxTime]
     }
     
 
     method isRunning {} {
-        error [jexception AbstractMethodError isRunning]
+        ::error [jexception AbstractMethodError isRunning]
     }
 }
+jregisterclass {org.allbinary.debug.DebugInterface} ::DebugInterface
 
 namespace eval ::DebugInterface {
 }

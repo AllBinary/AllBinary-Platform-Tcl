@@ -23,18 +23,20 @@ oo::class create ::AllBinaryJ2METiledLayer {
 }
 
 oo::define ::AllBinaryJ2METiledLayer {
-    method initFields_AllBinaryJ2METiledLayer {} {
+    method initDefaults_AllBinaryJ2METiledLayer {} {
         my jset tiledLayerP {}
         my jset debugColor 0
         my jset font2 {}
+    }
+    method initFields_AllBinaryJ2METiledLayer {} {
         
         
         my jset font2 [::Font::getFont [::Font::staticGet_FACE_SYSTEM] [::Font::staticGet_STYLE_PLAIN] 4]
         return
     }
     
-
     constructor {dataId tiledLayer mapTwoDArray debugColor} {
+        my initDefaults_AllBinaryJ2METiledLayer
         next $dataId [$tiledLayer getWidth] [$tiledLayer getHeight] [$tiledLayer getCellWidth] [$tiledLayer getCellHeight]
         my initFields_AllBinaryJ2METiledLayer
         my jset tiledLayerP $tiledLayer
@@ -76,7 +78,7 @@ oo::define ::AllBinaryJ2METiledLayer {
                 }
                 jpostincr tile -1
                 $stringMaker delete 0 [$stringMaker length]
-                $graphics drawString [[[[[[$stringMaker appendint $columnIndex] append [$commonSeps jget COMMA]] appendint $rowIndex] append [$commonSeps jget COLON]] appendint $tile] toString] [jint [expr {$x + 5}]] [jint [expr {$y + 10}]] 0
+                $graphics drawString [jstr [[[[[$stringMaker appendint $columnIndex] append [$commonSeps jget COMMA]] appendint $rowIndex] append [$commonSeps jget COLON]] appendint $tile]] [jint [expr {$x + 5}]] [jint [expr {$y + 10}]] 0
             }
         }
         $graphics setFont $font
@@ -85,13 +87,17 @@ oo::define ::AllBinaryJ2METiledLayer {
 
     method moveDXY {dx dy} {
         [my jget tiledLayerP] move $dx $dy
-        next [expr {-$dx}] [expr {-$dy}]
+        my [jsupermethod [self class] moveDXY] [expr {-$dx}] [expr {-$dy}]
     }
     
-
-    method setPosition {x y z} {
+    method setPosition {args} {
+        if {[llength $args] == 3} {
+            lassign $args x y z
         [my jget tiledLayerP] setPosition $x $y
-        next [expr {-$x}] [expr {-$y}] $z
+        my [jsupermethod [self class] setPosition] [expr {-$x}] [expr {-$y}] $z
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -134,6 +140,7 @@ oo::define ::AllBinaryJ2METiledLayer {
         return [[my jget tiledLayerP] getAnimatedTile $animationTileIndex]
     }
 }
+jregisterclass {org.allbinary.game.layer.AllBinaryJ2METiledLayer} ::AllBinaryJ2METiledLayer
 
 namespace eval ::AllBinaryJ2METiledLayer {
 }

@@ -22,13 +22,15 @@ oo::class create ::GameInfoData {
 }
 
 oo::define ::GameInfoData {
-    method initFields_GameInfoData {} {
+    method initDefaults_GameInfoData {} {
         my jset GAME_TYPE {}
         my jset GAME_MODE {}
         my jset PLAYER_TYPE {}
         my jset HIGHEST_LEVEL {}
         my jset CURRENT_LEVEL {}
         my jset SOFTWARE_INFORMATION {}
+    }
+    method initFields_GameInfoData {} {
         my jset GAME_TYPE "GAME_TYPE"
         my jset GAME_MODE "GAME_MODE"
         my jset PLAYER_TYPE "PLAYER_TYPE"
@@ -39,12 +41,13 @@ oo::define ::GameInfoData {
     }
     
     
-
     constructor {} {
+        my initDefaults_GameInfoData
         next
         my initFields_GameInfoData
     }
 }
+jregisterclass {org.allbinary.game.GameInfoData} ::GameInfoData
 
 namespace eval ::GameInfoData {
     variable instanceValue {}

@@ -23,25 +23,33 @@ oo::class create ::AllAnalogControllerVisitor {
 }
 
 oo::define ::AllAnalogControllerVisitor {
+    method initDefaults_AllAnalogControllerVisitor {} {
+    }
     method initFields_AllAnalogControllerVisitor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AllAnalogControllerVisitor
         next
         my initFields_AllAnalogControllerVisitor
     }
     
-
-    method process {allbinaryLayerManager analogLocationInputProcessor} {
+    method process {args} {
+        if {[llength $args] == 2} {
+            lassign $args allbinaryLayerManager analogLocationInputProcessor
         set analogLocationInputList [[::AnalogLocationInputFactory::getInstance] getList]
         set analogLocationInput {}
         for {set index [jint [expr {[$analogLocationInputList size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set analogLocationInput [$analogLocationInputList get $index]
             $analogLocationInputProcessor process $allbinaryLayerManager $analogLocationInput
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.android.input.motion.AllAnalogControllerVisitor} ::AllAnalogControllerVisitor
 
 namespace eval ::AllAnalogControllerVisitor {
 }

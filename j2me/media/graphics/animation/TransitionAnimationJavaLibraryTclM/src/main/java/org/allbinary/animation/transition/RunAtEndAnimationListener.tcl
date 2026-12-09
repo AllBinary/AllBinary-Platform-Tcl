@@ -22,14 +22,16 @@ oo::class create ::RunAtEndAnimationListener {
 }
 
 oo::define ::RunAtEndAnimationListener {
-    method initFields_RunAtEndAnimationListener {} {
+    method initDefaults_RunAtEndAnimationListener {} {
         my jset runnable {}
+    }
+    method initFields_RunAtEndAnimationListener {} {
         
         return
     }
     
-
     constructor {runnable} {
+        my initDefaults_RunAtEndAnimationListener
         next
         my initFields_RunAtEndAnimationListener
         my jset runnable $runnable
@@ -47,6 +49,7 @@ oo::define ::RunAtEndAnimationListener {
     method onPlatformAnimationRepeat {} {
     }
 }
+jregisterclass {org.allbinary.animation.transition.RunAtEndAnimationListener} ::RunAtEndAnimationListener {::AnimationListenerInterface}
 
 namespace eval ::RunAtEndAnimationListener {
 }

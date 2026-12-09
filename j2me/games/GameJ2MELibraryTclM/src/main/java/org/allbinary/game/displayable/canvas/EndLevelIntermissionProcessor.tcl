@@ -23,24 +23,30 @@ oo::class create ::EndLevelIntermissionProcessor {
 }
 
 oo::define ::EndLevelIntermissionProcessor {
-    method initFields_EndLevelIntermissionProcessor {} {
+    method initDefaults_EndLevelIntermissionProcessor {} {
         my jset gameCanvas {}
+    }
+    method initFields_EndLevelIntermissionProcessor {} {
         
         return
     }
     
-
     constructor {gameCanvas} {
+        my initDefaults_EndLevelIntermissionProcessor
         next
         my initFields_EndLevelIntermissionProcessor
         my jset gameCanvas $gameCanvas
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         [my jget gameCanvas] processEndLevelIntermissionGameState
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.EndLevelIntermissionProcessor} ::EndLevelIntermissionProcessor
 
 namespace eval ::EndLevelIntermissionProcessor {
 }

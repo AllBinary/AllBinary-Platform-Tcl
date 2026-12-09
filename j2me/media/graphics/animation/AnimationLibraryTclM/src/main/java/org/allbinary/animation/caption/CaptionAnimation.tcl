@@ -23,13 +23,15 @@ oo::class create ::CaptionAnimation {
 }
 
 oo::define ::CaptionAnimation {
-    method initFields_CaptionAnimation {} {
+    method initDefaults_CaptionAnimation {} {
         my jset animationInterface {}
         my jset overlayAnimationInterface {}
         my jset captionDx 0
         my jset captionDy 0
         my jset dx 0
         my jset dy 0
+    }
+    method initFields_CaptionAnimation {} {
         
         
         
@@ -39,8 +41,8 @@ oo::define ::CaptionAnimation {
         return
     }
     
-
     constructor {animationInterface overlayAnimationInterface captionDx captionDy dx dy} {
+        my initDefaults_CaptionAnimation
         next
         my initFields_CaptionAnimation
         my jset animationInterface $animationInterface
@@ -67,6 +69,7 @@ oo::define ::CaptionAnimation {
         [my jget overlayAnimationInterface] paintThreedXYZ $graphics [jint [expr {[jint [expr {$x + [my jget captionDx]}]] + [my jget dx]}]] [jint [expr {[jint [expr {$y + [my jget captionDy]}]] + [my jget dy]}]] $z
     }
 }
+jregisterclass {org.allbinary.animation.caption.CaptionAnimation} ::CaptionAnimation
 
 namespace eval ::CaptionAnimation {
 }

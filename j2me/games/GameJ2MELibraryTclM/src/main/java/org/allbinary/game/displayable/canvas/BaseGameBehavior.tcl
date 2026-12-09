@@ -23,48 +23,70 @@ oo::class create ::BaseGameBehavior {
 }
 
 oo::define ::BaseGameBehavior {
+    method initDefaults_BaseGameBehavior {} {
+    }
     method initFields_BaseGameBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BaseGameBehavior
         next
         my initFields_BaseGameBehavior
     }
     
     
-
-    method init {} {
+    method init {args} {
+        if {[llength $args] == 0} {
         set gameAdState [[::GameAdStateFactory::getInstance] getCurrentInstance]
         $gameAdState playingAdState
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method pause {allBinaryGameCanvas} {
+    method pause {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         set features [::Features::getInstance]
         if {[$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL_AS_GAME_THREAD]]} {
             set currentDisplayableFactory [::CurrentDisplayableFactory::getInstance]
             $currentDisplayableFactory setRunnable [$allBinaryGameCanvas jget gamePauseRunnable]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method unPause {allBinaryGameCanvas} {
+    method unPause {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         if {[[::Features::getInstance] isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL_AS_GAME_THREAD]]} {
             set currentDisplayableFactory [::CurrentDisplayableFactory::getInstance]
             $currentDisplayableFactory setRunnable [$allBinaryGameCanvas jget gameRunnable]
             $currentDisplayableFactory setDisplayable $allBinaryGameCanvas
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method updateTouch {allBinaryGameCanvas} {
+    method updateTouch {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         $allBinaryGameCanvas updateTouch2
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method updateScreenButtonPaintable {allBinaryGameCanvas} {
+    method updateScreenButtonPaintable {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         $allBinaryGameCanvas updateScreenButtonPaintable2
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -72,14 +94,22 @@ oo::define ::BaseGameBehavior {
         $allBinaryGameCanvas updateGameState
     }
     
-
-    method removeAllGameKeyInputListeners {allBinaryGameCanvas} {
+    method removeAllGameKeyInputListeners {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         $allBinaryGameCanvas removeAllGameKeyInputListeners2
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method updateEndGameProcessor {allBinaryGameCanvas} {
+    method updateEndGameProcessor {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         $allBinaryGameCanvas updateEndGameProcessor2
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -87,16 +117,25 @@ oo::define ::BaseGameBehavior {
         $allBinaryGameCanvas buildGame2
     }
     
-
-    method run {allBinaryGameCanvas} {
+    method run {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         $allBinaryGameCanvas run2
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method setHighScore {abeClientInformation allBinaryGameCanvas name score autoSubmit isLast} {
+    method setHighScore {args} {
+        if {[llength $args] == 6} {
+            lassign $args abeClientInformation allBinaryGameCanvas name score autoSubmit isLast
         $allBinaryGameCanvas setHighScore2 $abeClientInformation $name $score $autoSubmit $isLast
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.BaseGameBehavior} ::BaseGameBehavior
 
 namespace eval ::BaseGameBehavior {
     variable instanceCValue {}

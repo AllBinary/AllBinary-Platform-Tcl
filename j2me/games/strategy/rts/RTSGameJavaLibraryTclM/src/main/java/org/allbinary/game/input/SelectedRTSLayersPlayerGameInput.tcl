@@ -23,7 +23,7 @@ oo::class create ::SelectedRTSLayersPlayerGameInput {
 }
 
 oo::define ::SelectedRTSLayersPlayerGameInput {
-    method initFields_SelectedRTSLayersPlayerGameInput {} {
+    method initDefaults_SelectedRTSLayersPlayerGameInput {} {
         my jset inputProcessorArray {}
         my jset list {}
         my jset isSingleKeyProcessing false
@@ -35,7 +35,9 @@ oo::define ::SelectedRTSLayersPlayerGameInput {
         my jset upgradeGameNotificationEvent {}
         my jset noMoneyGameNotificationEvent {}
         my jset downgradeGameNotificationEvent {}
-        my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {}]
+    }
+    method initFields_SelectedRTSLayersPlayerGameInput {} {
+        my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]
         
         my jset isSingleKeyProcessing [expr {[[::Features::getInstance] isFeature [[::InputFeatureFactory::getInstance] jget SINGLE_KEY_REPEAT_PRESS]] || [[::Features::getInstance] isFeature [[::InputFeatureFactory::getInstance] jget SINGLE_KEY_PRESS]]}]
         my jset selectedRTSLayersList [::BasicArrayListD new]
@@ -49,8 +51,8 @@ oo::define ::SelectedRTSLayersPlayerGameInput {
         return
     }
     
-
     constructor {towerInfoPaintable rtsPlayerLayerInterface list playerInputId selectRTSLayerVisitorFactoryInterface} {
+        my initDefaults_SelectedRTSLayersPlayerGameInput
         next $list [::BasicArrayListD new] $playerInputId
         my initFields_SelectedRTSLayersPlayerGameInput
         my initInputProcessors
@@ -73,17 +75,21 @@ oo::define ::SelectedRTSLayersPlayerGameInput {
         [my jget downgradeGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
     }
     
-
-    method isSelected {rtsLayer} {
+    method isSelected {args} {
+        if {[llength $args] == 1} {
+            lassign $args rtsLayer
         if {[[my jget selectedRTSLayersList] contains $rtsLayer]} {
             return true
         } else {
             return false
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method upgrade {} {
+    method upgrade {args} {
+        if {[llength $args] == 0} {
         set anyChanged false
         for {set index [jint [expr {[[my jget selectedRTSLayersList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set rtsLayer [[my jget selectedRTSLayersList] get $index]
@@ -107,13 +113,16 @@ oo::define ::SelectedRTSLayersPlayerGameInput {
             }
         }
         if {$anyChanged} {
-            set rtsPlayerGameInput ([[my jget rtsPlayerLayerInterface] getPlayerGameInput])
+            set rtsPlayerGameInput [[my jget rtsPlayerLayerInterface] getPlayerGameInput]
             $rtsPlayerGameInput updatePaintable
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method downgrade {} {
+    method downgrade {args} {
+        if {[llength $args] == 0} {
         set anyChanged false
         for {set index [[my jget selectedRTSLayersList] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             set rtsLayer [[my jget selectedRTSLayersList] get $index]
@@ -130,9 +139,12 @@ oo::define ::SelectedRTSLayersPlayerGameInput {
             }
         }
         if {$anyChanged} {
-            set rtsPlayerGameInput ([[my jget rtsPlayerLayerInterface] getPlayerGameInput])
+            set rtsPlayerGameInput [[my jget rtsPlayerLayerInterface] getPlayerGameInput]
             $rtsPlayerGameInput updatePaintable
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -164,7 +176,8 @@ oo::define ::SelectedRTSLayersPlayerGameInput {
             } else {
                 my update
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget PROCESS_INPUT] $e
         }
     }
@@ -188,14 +201,15 @@ oo::define ::SelectedRTSLayersPlayerGameInput {
         my jset paintSelectedRTSLayersList [my jget selectedRTSLayersList]
     }
     
-
-    method setSelectedRTSLayer {selectedLayer} {
+    method setSelectedRTSLayer {args} {
+        if {[llength $args] == 1} {
+            lassign $args selectedLayer
         set stringBuffer [::StringMaker new]
         $stringBuffer append "Selected Layer: "
         if {[expr {$selectedLayer ne {}}]} {
             $stringBuffer append [$selectedLayer getName]
         }
-        [my jget logUtil] putF [$stringBuffer toString] [self] "setSelectedRTSLayer"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "setSelectedRTSLayer"
         my jset paintSelectedRTSLayersList [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         [my jget selectRTSLayerVisitorInterface] visit $selectedLayer
         my deselectAll
@@ -204,12 +218,15 @@ oo::define ::SelectedRTSLayersPlayerGameInput {
             set tempList [my getPreSelectedRTSLayersList]
             my jset preSelectedRTSLayersList [my jget selectedRTSLayersList]
             my jset selectedRTSLayersList $tempList
-            [my jget logUtil] putF [[[[::StringMaker new] append "Preselected: "] append [[my jget preSelectedRTSLayersList] toString]] toString] [self] "setSelectedRTSLayer"
+            [my jget logUtil] putF [jstr [[[::StringMaker new] append "Preselected: "] append [jstr [my jget preSelectedRTSLayersList]]]] [self] "setSelectedRTSLayer"
         }
         if {[expr {$selectedLayer ne [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
             [my jget selectedRTSLayersList] add $selectedLayer
         }
         my jset paintSelectedRTSLayersList [my jget selectedRTSLayersList]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -225,8 +242,8 @@ oo::define ::SelectedRTSLayersPlayerGameInput {
     method selectAllPreselected {} {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "Select all Preselected: "
-        $stringBuffer append [[my jget preSelectedRTSLayersList] toString]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selectAllPreselected"
+        $stringBuffer append [jstr [my jget preSelectedRTSLayersList]]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selectAllPreselected"
         for {set index [jint [expr {[[my jget preSelectedRTSLayersList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set rtsLayer [[my jget preSelectedRTSLayersList] get $index]
             $rtsLayer select
@@ -237,8 +254,8 @@ oo::define ::SelectedRTSLayersPlayerGameInput {
     method deselectAllPreselected {} {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "Deselect all Preselected: "
-        $stringBuffer append [[my jget preSelectedRTSLayersList] toString]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "deselectAllPreselected"
+        $stringBuffer append [jstr [my jget preSelectedRTSLayersList]]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "deselectAllPreselected"
         for {set index [jint [expr {[[my jget preSelectedRTSLayersList] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set rtsLayer [[my jget preSelectedRTSLayersList] get $index]
             $rtsLayer deselect
@@ -272,6 +289,7 @@ oo::define ::SelectedRTSLayersPlayerGameInput {
         return [my jget preSelectedRTSLayersList]
     }
 }
+jregisterclass {org.allbinary.game.input.SelectedRTSLayersPlayerGameInput} ::SelectedRTSLayersPlayerGameInput
 
 namespace eval ::SelectedRTSLayersPlayerGameInput {
 }

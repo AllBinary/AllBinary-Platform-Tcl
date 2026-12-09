@@ -23,12 +23,14 @@ oo::class create ::OptimizedTickableLayerProcessor {
 }
 
 oo::define ::OptimizedTickableLayerProcessor {
+    method initDefaults_OptimizedTickableLayerProcessor {} {
+    }
     method initFields_OptimizedTickableLayerProcessor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_OptimizedTickableLayerProcessor
         next [::OptimizedTickableLayerManager new]
         my initFields_OptimizedTickableLayerProcessor
     }
@@ -48,6 +50,7 @@ oo::define ::OptimizedTickableLayerProcessor {
         }
     }
 }
+jregisterclass {org.allbinary.game.tick.OptimizedTickableLayerProcessor} ::OptimizedTickableLayerProcessor
 
 namespace eval ::OptimizedTickableLayerProcessor {
 }

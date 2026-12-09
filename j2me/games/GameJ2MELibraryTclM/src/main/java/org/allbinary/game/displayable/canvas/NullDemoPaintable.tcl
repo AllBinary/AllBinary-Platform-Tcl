@@ -22,11 +22,14 @@ oo::class create ::NullDemoPaintable {
 }
 
 oo::define ::NullDemoPaintable {
+    method initDefaults_NullDemoPaintable {} {
+    }
     method initFields_NullDemoPaintable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullDemoPaintable
         next
         my initFields_NullDemoPaintable
     }
@@ -35,6 +38,7 @@ oo::define ::NullDemoPaintable {
     method showGamePaintable {} {
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.NullDemoPaintable} ::NullDemoPaintable {::DemoPaintableInterface}
 
 namespace eval ::NullDemoPaintable {
     variable NULL_DEMO_PAINTABLEValue {}

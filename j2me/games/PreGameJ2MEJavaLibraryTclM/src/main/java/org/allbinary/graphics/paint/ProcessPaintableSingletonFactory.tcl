@@ -22,17 +22,20 @@ oo::class create ::ProcessPaintableSingletonFactory {
 }
 
 oo::define ::ProcessPaintableSingletonFactory {
+    method initDefaults_ProcessPaintableSingletonFactory {} {
+    }
     method initFields_ProcessPaintableSingletonFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_ProcessPaintableSingletonFactory
         next
         my initFields_ProcessPaintableSingletonFactory
     }
     
 }
+jregisterclass {org.allbinary.graphics.paint.ProcessPaintableSingletonFactory} ::ProcessPaintableSingletonFactory
 
 namespace eval ::ProcessPaintableSingletonFactory {
     variable SINGLETONValue {}

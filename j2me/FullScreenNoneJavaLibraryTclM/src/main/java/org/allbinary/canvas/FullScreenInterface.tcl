@@ -22,10 +22,13 @@ oo::class create ::FullScreenInterface {
 }
 
 oo::define ::FullScreenInterface {
+    method initDefaults_FullScreenInterface {} {
+    }
     method initFields_FullScreenInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.canvas.FullScreenInterface} ::FullScreenInterface
 
 namespace eval ::FullScreenInterface {
 }

@@ -22,18 +22,20 @@ oo::class create ::DefaultGameInitializationListener {
 }
 
 oo::define ::DefaultGameInitializationListener {
-    method initFields_DefaultGameInitializationListener {} {
+    method initDefaults_DefaultGameInitializationListener {} {
         my jset logUtil {}
         my jset swtJOGLProcessor {}
         my jset firstTime false
+    }
+    method initFields_DefaultGameInitializationListener {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset swtJOGLProcessor [::SWTJOGLProcessor::getInstance]
         my jset firstTime true
         return
     }
     
-
     constructor {} {
+        my initDefaults_DefaultGameInitializationListener
         next
         my initFields_DefaultGameInitializationListener
         set gameInitializedEventHandler [::GameInitializedEventHandler::getInstance]
@@ -62,11 +64,13 @@ oo::define ::DefaultGameInitializationListener {
             } else {
                 [my jget swtJOGLProcessor] onSurfaceChanged
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] $ON_GAME_INITIALIZED $e
         }
     }
 }
+jregisterclass {org.allbinary.game.init.DefaultGameInitializationListener} ::DefaultGameInitializationListener {::GameInitializedListenerInterface}
 
 namespace eval ::DefaultGameInitializationListener {
 }

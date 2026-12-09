@@ -22,11 +22,14 @@ oo::class create ::MidletExitProcessorFactory {
 }
 
 oo::define ::MidletExitProcessorFactory {
+    method initDefaults_MidletExitProcessorFactory {} {
+    }
     method initFields_MidletExitProcessorFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_MidletExitProcessorFactory
         next
         my initFields_MidletExitProcessorFactory
     }
@@ -41,6 +44,7 @@ oo::define ::MidletExitProcessorFactory {
         }
     }
 }
+jregisterclass {org.allbinary.midlet.MidletExitProcessorFactory} ::MidletExitProcessorFactory
 
 namespace eval ::MidletExitProcessorFactory {
     variable instanceValue {}

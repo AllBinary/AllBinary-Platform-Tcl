@@ -22,16 +22,18 @@ oo::class create ::RepairTechnology {
 }
 
 oo::define ::RepairTechnology {
-    method initFields_RepairTechnology {} {
+    method initDefaults_RepairTechnology {} {
         my jset level 0
         my jset maxLevel 0
-        my jset level 0
+    }
+    method initFields_RepairTechnology {} {
+        
         
         return
     }
     
-
     constructor {maxLevel} {
+        my initDefaults_RepairTechnology
         next
         my initFields_RepairTechnology
         my jset maxLevel $maxLevel
@@ -78,7 +80,7 @@ oo::define ::RepairTechnology {
     
 
     method getUpgradeCost {} {
-        return [jint [expr {([jint [expr {[my getLevel] * [my getLevel]}]]) * 1000}]]
+        return [jint [expr {[jint [expr {[my getLevel] * [my getLevel]}]] * 1000}]]
     }
     
 
@@ -94,7 +96,7 @@ oo::define ::RepairTechnology {
     method upgrade {} {
         my jpostinc level 1
         set unitTechnologySingletonFactory [::UnitTechnologySingletonFactory::getInstance]
-        $unitTechnologySingletonFactory setRepair [expr {[$unitTechnologySingletonFactory getRepair] + ([jint [expr {[my getLevel] * 10}]])}]
+        $unitTechnologySingletonFactory setRepair [jint [expr {[$unitTechnologySingletonFactory getRepair] + [jint [expr {[my getLevel] * 10}]]}]]
     }
     
 
@@ -102,6 +104,7 @@ oo::define ::RepairTechnology {
         return false
     }
 }
+jregisterclass {org.allbinary.game.rts.technology.RepairTechnology} ::RepairTechnology {::RTSInterface}
 
 namespace eval ::RepairTechnology {
 }

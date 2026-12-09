@@ -65,9 +65,9 @@ oo::define ::GameConfigurationUtil {
         $stringBuffer append [my jget GAUGE_UPDATE]
         $stringBuffer append [$gameConfiguration getName]
         $stringBuffer append [my jget FROM]
-        $stringBuffer appendint [jint [junbox [$gameConfiguration getValue] intValue]]
+        $stringBuffer appendint [junbox [$gameConfiguration getValue] intValue]
         $stringBuffer append [my jget TO]
-        $stringBuffer appendint [jint [junbox $value intValue]]
+        $stringBuffer appendint [junbox $value intValue]
         [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget UPDATE]
         $gameConfiguration setValue $value
     }
@@ -80,9 +80,9 @@ oo::define ::GameConfigurationUtil {
         $stringBuffer append "Gauge Default: "
         $stringBuffer append [$gameConfiguration getName]
         $stringBuffer append [my jget TO]
-        $stringBuffer appendint [jint [junbox [$gameConfiguration getDefaultValue] intValue]]
+        $stringBuffer appendint [junbox [$gameConfiguration getDefaultValue] intValue]
         [my jget logUtil] putF [jstr $stringBuffer] [self] "setDefault"
-        $gauge setValue [expr {[junbox [$gameConfiguration getDefaultValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]
+        $gauge setValue [jint [expr {[junbox [$gameConfiguration getDefaultValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]]
         $gameConfiguration setValue [$gameConfiguration getDefaultValue]
     }
     
@@ -104,13 +104,13 @@ oo::define ::GameConfigurationUtil {
                     set name [$item getLabel]
                     set nextGameConfiguration [$gameConfigurationSingleton getInstanceByName $name]
                     if {[expr {$nextGameConfiguration eq [$gameConfigurationCentral jget COLLIDE_DAMAGE]}]} {
-                        $gauge setValue [expr {[junbox [[$gameConfigurationCentral jget COLLIDE_DAMAGE] getValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]
+                        $gauge setValue [jint [expr {[junbox [[$gameConfigurationCentral jget COLLIDE_DAMAGE] getValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]]
                     } elseif {[expr {$nextGameConfiguration eq [$gameConfigurationCentral jget DURABILITY_CHALLENGE_LEVEL]}]} {
-                        $gauge setValue [expr {[junbox [[$gameConfigurationCentral jget DURABILITY_CHALLENGE_LEVEL] getValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]
+                        $gauge setValue [jint [expr {[junbox [[$gameConfigurationCentral jget DURABILITY_CHALLENGE_LEVEL] getValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]]
                     } elseif {[expr {$nextGameConfiguration eq [$gameConfigurationCentral jget ATTACK_CHALLENGE_LEVEL]}]} {
-                        $gauge setValue [expr {[junbox [[$gameConfigurationCentral jget ATTACK_CHALLENGE_LEVEL] getValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]
+                        $gauge setValue [jint [expr {[junbox [[$gameConfigurationCentral jget ATTACK_CHALLENGE_LEVEL] getValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]]
                     } elseif {[expr {$nextGameConfiguration eq [$gameConfigurationCentral jget SPEED_CHALLENGE_LEVEL]}]} {
-                        $gauge setValue [expr {[junbox [[$gameConfigurationCentral jget SPEED_CHALLENGE_LEVEL] getValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]
+                        $gauge setValue [jint [expr {[junbox [[$gameConfigurationCentral jget SPEED_CHALLENGE_LEVEL] getValue] intValue] - [junbox [$gameConfiguration getMinValue] intValue]}]]
                     }
                 }
             }
@@ -121,7 +121,7 @@ oo::define ::GameConfigurationUtil {
     method updateCompetitionValue {} {
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "updateCompetitionValue"
         set gameConfigurationCentral [::GameConfigurationCentral::getInstance]
-        my jset COMPETITION_VALUE [expr {[expr {[expr {[junbox [[$gameConfigurationCentral jget COLLIDE_DAMAGE] getValue] intValue] + [junbox [[$gameConfigurationCentral jget ATTACK_CHALLENGE_LEVEL] getValue] intValue]}] + [junbox [[$gameConfigurationCentral jget DURABILITY_CHALLENGE_LEVEL] getValue] intValue]}] + [junbox [[$gameConfigurationCentral jget SPEED_CHALLENGE_LEVEL] getValue] intValue]}]
+        my jset COMPETITION_VALUE [jint [expr {[jint [expr {[jint [expr {[junbox [[$gameConfigurationCentral jget COLLIDE_DAMAGE] getValue] intValue] + [junbox [[$gameConfigurationCentral jget ATTACK_CHALLENGE_LEVEL] getValue] intValue]}]] + [junbox [[$gameConfigurationCentral jget DURABILITY_CHALLENGE_LEVEL] getValue] intValue]}]] + [junbox [[$gameConfigurationCentral jget SPEED_CHALLENGE_LEVEL] getValue] intValue]}]]
         my jset COMPETITION_VALUE [expr {[my jget COMPETITION_VALUE] >> 2}]
     }
     

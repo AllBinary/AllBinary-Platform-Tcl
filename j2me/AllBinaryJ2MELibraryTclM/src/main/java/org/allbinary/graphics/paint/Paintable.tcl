@@ -22,11 +22,14 @@ oo::class create ::Paintable {
 }
 
 oo::define ::Paintable {
+    method initDefaults_Paintable {} {
+    }
     method initFields_Paintable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_Paintable
         next
         my initFields_Paintable
     }
@@ -43,6 +46,7 @@ oo::define ::Paintable {
     method paintThreed {graphics} {
     }
 }
+jregisterclass {org.allbinary.graphics.paint.Paintable} ::Paintable {::PaintableInterface}
 
 namespace eval ::Paintable {
 }

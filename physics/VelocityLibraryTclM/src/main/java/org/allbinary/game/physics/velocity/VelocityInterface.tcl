@@ -22,50 +22,53 @@ oo::class create ::VelocityInterface {
 }
 
 oo::define ::VelocityInterface {
+    method initDefaults_VelocityInterface {} {
+    }
     method initFields_VelocityInterface {} {
         return
     }
     
 
     method getMaxForwardVelocity {} {
-        error [jexception AbstractMethodError getMaxForwardVelocity]
+        ::error [jexception AbstractMethodError getMaxForwardVelocity]
     }
     
 
     method getMaxReverseVelocity {} {
-        error [jexception AbstractMethodError getMaxReverseVelocity]
+        ::error [jexception AbstractMethodError getMaxReverseVelocity]
     }
     
 
     method limitMaxXYForwardVelocity {} {
-        error [jexception AbstractMethodError limitMaxXYForwardVelocity]
+        ::error [jexception AbstractMethodError limitMaxXYForwardVelocity]
     }
     
 
     method limitMaxXYReverseVelocity {} {
-        error [jexception AbstractMethodError limitMaxXYReverseVelocity]
+        ::error [jexception AbstractMethodError limitMaxXYReverseVelocity]
     }
     
 
     method limitXYToForwardAndReverseMaxVelocity {} {
-        error [jexception AbstractMethodError limitXYToForwardAndReverseMaxVelocity]
+        ::error [jexception AbstractMethodError limitXYToForwardAndReverseMaxVelocity]
     }
     
 
     method limitMaxXYVelocity {maxVelocity} {
-        error [jexception AbstractMethodError limitMaxXYVelocity]
+        ::error [jexception AbstractMethodError limitMaxXYVelocity]
     }
     
 
     method setMaxForwardVelocity {maxForwardVelocity} {
-        error [jexception AbstractMethodError setMaxForwardVelocity]
+        ::error [jexception AbstractMethodError setMaxForwardVelocity]
     }
     
 
     method setMaxReverseVelocity {maxReverseVelocity} {
-        error [jexception AbstractMethodError setMaxReverseVelocity]
+        ::error [jexception AbstractMethodError setMaxReverseVelocity]
     }
 }
+jregisterclass {org.allbinary.game.physics.velocity.VelocityInterface} ::VelocityInterface {::BasicVelocityInterface}
 
 namespace eval ::VelocityInterface {
 }

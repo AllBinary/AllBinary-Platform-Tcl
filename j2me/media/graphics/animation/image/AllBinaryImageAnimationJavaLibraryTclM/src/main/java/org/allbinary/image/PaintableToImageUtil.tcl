@@ -22,16 +22,20 @@ oo::class create ::PaintableToImageUtil {
 }
 
 oo::define ::PaintableToImageUtil {
+    method initDefaults_PaintableToImageUtil {} {
+    }
     method initFields_PaintableToImageUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PaintableToImageUtil
         next
         my initFields_PaintableToImageUtil
     }
     
 }
+jregisterclass {org.allbinary.image.PaintableToImageUtil} ::PaintableToImageUtil
 
 namespace eval ::PaintableToImageUtil {
     variable instanceValue {}

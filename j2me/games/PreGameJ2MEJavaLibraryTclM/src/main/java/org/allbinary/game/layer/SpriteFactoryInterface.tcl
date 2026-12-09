@@ -22,15 +22,18 @@ oo::class create ::SpriteFactoryInterface {
 }
 
 oo::define ::SpriteFactoryInterface {
+    method initDefaults_SpriteFactoryInterface {} {
+    }
     method initFields_SpriteFactoryInterface {} {
         return
     }
     
 
     method createSprite {image frameWidth frameHeight} {
-        error [jexception AbstractMethodError createSprite]
+        ::error [jexception AbstractMethodError createSprite]
     }
 }
+jregisterclass {org.allbinary.game.layer.SpriteFactoryInterface} ::SpriteFactoryInterface
 
 namespace eval ::SpriteFactoryInterface {
 }

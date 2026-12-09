@@ -57,8 +57,8 @@ oo::define ::OpenGLImageCache {
         if {[llength $args] == 1} {
             lassign $args gl
         my jset gl $gl
-        set jmonitorN74089 [my jget lock]
-        ::JThreads::enter $jmonitorN74089
+        set jmonitorN77463 [my jget lock]
+        ::JThreads::enter $jmonitorN77463
         try {
             for {set index [jint [expr {[[my jget list] size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
                 set openGLESImage [[[my jget list] jget objectArray] get $index]
@@ -66,14 +66,15 @@ oo::define ::OpenGLImageCache {
                     $openGLESImage set $gl
                 }
             }
-        } finally {::JThreads::leave $jmonitorN74089}
+        } finally {::JThreads::leave $jmonitorN77463}
             return
         }
         return [next {*}$args]
     }
     
-
-    method createImage {caller width height} {
+    method createImage {args} {
+        if {[llength $args] == 3} {
+            lassign $args caller width height
         set textureSize $width
         if {[expr {$height > $width}]} {
             set textureSize $height
@@ -85,14 +86,17 @@ oo::define ::OpenGLImageCache {
         set height $textureSize
         set image2 [[my jget imageCache] get $caller $width $height]
         set image [[my jget preResourceImageUtil] encapsulate $image2]
-        set jmonitorN74753 [my jget lock]
-        ::JThreads::enter $jmonitorN74753
+        set jmonitorN78127 [my jget lock]
+        ::JThreads::enter $jmonitorN78127
         try {
             if {[expr {$image ne [::NullImage::staticGet_NULL_IMAGE]}]} {
                 [my jget list] add $image
             }
-        } finally {::JThreads::leave $jmonitorN74753}
+        } finally {::JThreads::leave $jmonitorN78127}
         return $image
+            return
+        }
+        return [next {*}$args]
     }
     
     method createImageFromInputStream {args} {
@@ -100,13 +104,13 @@ oo::define ::OpenGLImageCache {
             lassign $args key inputStream
         set cachedImage [[my jget imageCache] getWithKey $key]
         set image [[my jget preResourceImageUtil] encapsulate $cachedImage]
-        set jmonitorN75102 [my jget lock]
-        ::JThreads::enter $jmonitorN75102
+        set jmonitorN78476 [my jget lock]
+        ::JThreads::enter $jmonitorN78476
         try {
             if {[expr {$image ne [::NullImage::staticGet_NULL_IMAGE]}]} {
                 [my jget list] add $image
             }
-        } finally {::JThreads::leave $jmonitorN75102}
+        } finally {::JThreads::leave $jmonitorN78476}
         return $image
             return
         }
@@ -122,14 +126,14 @@ oo::define ::OpenGLImageCache {
         if {[llength $args] == 1} {
             lassign $args image
         try {
-            set jmonitorN75374 [my jget lock]
-            ::JThreads::enter $jmonitorN75374
+            set jmonitorN78748 [my jget lock]
+            ::JThreads::enter $jmonitorN78748
             try {
                 if {[[my jget list] contains $image]} {
                     ::error [jexception RuntimeException {}]
                 }
                 [my jget list] add $image
-            } finally {::JThreads::leave $jmonitorN75374}
+            } finally {::JThreads::leave $jmonitorN78748}
             [my jget renderer] add $image
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]

@@ -22,11 +22,14 @@ oo::class create ::ThreedResources {
 }
 
 oo::define ::ThreedResources {
+    method initDefaults_ThreedResources {} {
+    }
     method initFields_ThreedResources {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ThreedResources
         next
         my initFields_ThreedResources
     }
@@ -36,6 +39,7 @@ oo::define ::ThreedResources {
     method add {} {
     }
 }
+jregisterclass {org.allbinary.ThreedResources} ::ThreedResources
 
 namespace eval ::ThreedResources {
     variable threedResourcesValue {}

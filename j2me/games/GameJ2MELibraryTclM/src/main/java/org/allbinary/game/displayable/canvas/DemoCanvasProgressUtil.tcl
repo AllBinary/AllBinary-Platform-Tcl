@@ -22,17 +22,21 @@ oo::class create ::DemoCanvasProgressUtil {
 }
 
 oo::define ::DemoCanvasProgressUtil {
+    method initDefaults_DemoCanvasProgressUtil {} {
+    }
     method initFields_DemoCanvasProgressUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DemoCanvasProgressUtil
         next
         my initFields_DemoCanvasProgressUtil
     }
     
     
 }
+jregisterclass {org.allbinary.game.displayable.canvas.DemoCanvasProgressUtil} ::DemoCanvasProgressUtil
 
 namespace eval ::DemoCanvasProgressUtil {
     proc showProgress {demoCanvas} {
@@ -41,7 +45,7 @@ namespace eval ::DemoCanvasProgressUtil {
     proc showProgressOptionallyInTheBackground {demoCanvas background} {
         set progressCanvas [::ProgressCanvasFactory::getInstance]
         $progressCanvas startBackground $background
-        set paintableArray [jarray 2 {}]
+        set paintableArray [jarray 2 {} {ClassOrInterfaceType}]
         $paintableArray set 0 $progressCanvas
         $paintableArray set 1 [$demoCanvas getDefaultPaintableInterface]
         $demoCanvas setDefaultPaintableInterface [::PaintableComposite new $paintableArray]

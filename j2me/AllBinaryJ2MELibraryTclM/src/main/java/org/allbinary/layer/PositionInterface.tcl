@@ -22,15 +22,18 @@ oo::class create ::PositionInterface {
 }
 
 oo::define ::PositionInterface {
+    method initDefaults_PositionInterface {} {
+    }
     method initFields_PositionInterface {} {
         return
     }
     
 
     method setPosition {x y z} {
-        error [jexception AbstractMethodError setPosition]
+        ::error [jexception AbstractMethodError setPosition]
     }
 }
+jregisterclass {org.allbinary.layer.PositionInterface} ::PositionInterface
 
 namespace eval ::PositionInterface {
 }

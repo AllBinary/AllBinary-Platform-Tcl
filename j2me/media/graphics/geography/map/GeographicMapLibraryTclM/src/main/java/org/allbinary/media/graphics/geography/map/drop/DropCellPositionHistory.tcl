@@ -22,10 +22,12 @@ oo::class create ::DropCellPositionHistory {
 }
 
 oo::define ::DropCellPositionHistory {
-    method initFields_DropCellPositionHistory {} {
+    method initDefaults_DropCellPositionHistory {} {
         my jset cellPositionFactory {}
         my jset positionList {}
         my jset layerList {}
+    }
+    method initFields_DropCellPositionHistory {} {
         my jset cellPositionFactory [::CellPositionFactory::getInstance]
         my jset positionList [::BasicArrayListD new]
         my jset layerList [::BasicArrayListD new]
@@ -33,6 +35,7 @@ oo::define ::DropCellPositionHistory {
     }
 
     constructor {} {
+        my initDefaults_DropCellPositionHistory
         next
         my initFields_DropCellPositionHistory
     }
@@ -115,6 +118,7 @@ oo::define ::DropCellPositionHistory {
         }
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory} ::DropCellPositionHistory
 
 namespace eval ::DropCellPositionHistory {
     variable SINGLETONValue {}

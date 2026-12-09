@@ -22,13 +22,16 @@ oo::class create ::FeatureResourceInitializationUtil {
 }
 
 oo::define ::FeatureResourceInitializationUtil {
-    method initFields_FeatureResourceInitializationUtil {} {
+    method initDefaults_FeatureResourceInitializationUtil {} {
         my jset logUtil {}
+    }
+    method initFields_FeatureResourceInitializationUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_FeatureResourceInitializationUtil
         next
         my initFields_FeatureResourceInitializationUtil
     }
@@ -43,6 +46,7 @@ oo::define ::FeatureResourceInitializationUtil {
         [::FeaturedResourceRelativeRelationshipFactory::getInstance] init $level
     }
 }
+jregisterclass {org.allbinary.game.resource.FeatureResourceInitializationUtil} ::FeatureResourceInitializationUtil
 
 namespace eval ::FeatureResourceInitializationUtil {
     variable instanceValue {}

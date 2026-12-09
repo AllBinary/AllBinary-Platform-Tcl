@@ -22,15 +22,18 @@ oo::class create ::ColorFromEventUtil {
 }
 
 oo::define ::ColorFromEventUtil {
-    method initFields_ColorFromEventUtil {} {
+    method initDefaults_ColorFromEventUtil {} {
         my jset YELLOW {}
         my jset COLOR_INT 0
+    }
+    method initFields_ColorFromEventUtil {} {
         my jset YELLOW [[::BasicColorFactory::getInstance] jget YELLOW]
-        my jset COLOR_INT [[my jget YELLOW] intValue]
+        my jset COLOR_INT [junbox [my jget YELLOW] intValue]
         return
     }
 
     constructor {} {
+        my initDefaults_ColorFromEventUtil
         next
         my initFields_ColorFromEventUtil
     }
@@ -48,6 +51,7 @@ oo::define ::ColorFromEventUtil {
         return $color
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.ColorFromEventUtil} ::ColorFromEventUtil
 
 namespace eval ::ColorFromEventUtil {
     variable instanceValue {}

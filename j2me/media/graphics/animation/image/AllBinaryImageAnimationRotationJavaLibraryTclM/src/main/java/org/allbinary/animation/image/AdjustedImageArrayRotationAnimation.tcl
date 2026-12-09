@@ -24,32 +24,38 @@ oo::class create ::AdjustedImageArrayRotationAnimation {
 }
 
 oo::define ::AdjustedImageArrayRotationAnimation {
+    method initDefaults_AdjustedImageArrayRotationAnimation {} {
+        my jset dx 0
+        my jset dy 0
+    }
     method initFields_AdjustedImageArrayRotationAnimation {} {
-        my jset dx 0
-        my jset dy 0
-        my jset dx 0
-        my jset dy 0
+        
+        
         return
     }
     
     
     
-
     constructor {imageArray angleInfo totalAngle dx dy animationBehavior} {
+        my initDefaults_AdjustedImageArrayRotationAnimation
         next $imageArray $angleInfo $totalAngle $animationBehavior
         my initFields_AdjustedImageArrayRotationAnimation
         my init $dx $dy
     }
     
-
-    method init {dx dy} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args dx dy
         my setDx $dx
         my setDy $dy
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method paintXY {graphics x y} {
-        next $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
+        my [jsupermethod [self class] paintXY] $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
     }
     
 
@@ -72,6 +78,7 @@ oo::define ::AdjustedImageArrayRotationAnimation {
         return [my jget dy]
     }
 }
+jregisterclass {org.allbinary.animation.image.AdjustedImageArrayRotationAnimation} ::AdjustedImageArrayRotationAnimation
 
 namespace eval ::AdjustedImageArrayRotationAnimation {
     proc createAdjustedImageArrayRotationAnimationInfo {anyType animationBehavior} {
@@ -79,7 +86,7 @@ namespace eval ::AdjustedImageArrayRotationAnimation {
         return [::AdjustedImageArrayRotationAnimation new [$imageRotationAnimationInfo getImageArray] [$imageRotationAnimationInfo getAngleInfoP] [$imageRotationAnimationInfo getTotalAngle] [$imageRotationAnimationInfo getDx] [$imageRotationAnimationInfo getDy] $animationBehavior]
     }
     proc createAnimation {imageArray angleInfo totalAngle animationBehavior} {
-        return [::AdjustedImageArrayRotationAnimation new $imageArray $angleInfo $totalAngle [expr {-([expr {[[$imageArray get 0] getWidth] >> 2}])}] [expr {-([expr {[[$imageArray get 0] getHeight] >> 2}])}] $animationBehavior]
+        return [::AdjustedImageArrayRotationAnimation new $imageArray $angleInfo $totalAngle [expr {-[expr {[[$imageArray get 0] getWidth] >> 2}]}] [expr {-[expr {[[$imageArray get 0] getHeight] >> 2}]}] $animationBehavior]
     }
 }
 

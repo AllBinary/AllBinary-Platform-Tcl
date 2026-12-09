@@ -22,12 +22,14 @@ oo::class create ::VisualWaypointLayer {
 }
 
 oo::define ::VisualWaypointLayer {
+    method initDefaults_VisualWaypointLayer {} {
+    }
     method initFields_VisualWaypointLayer {} {
         return
     }
     
-
     constructor {remoteInfo parentLayer groupInterface rootName name animationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y} {
+        my initDefaults_VisualWaypointLayer
         next $remoteInfo $parentLayer $groupInterface $rootName $name $animationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y
         my initFields_VisualWaypointLayer
     }
@@ -46,6 +48,7 @@ oo::define ::VisualWaypointLayer {
         return $rtsLayerHudPaintable
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.VisualWaypointLayer} ::VisualWaypointLayer
 
 namespace eval ::VisualWaypointLayer {
 }

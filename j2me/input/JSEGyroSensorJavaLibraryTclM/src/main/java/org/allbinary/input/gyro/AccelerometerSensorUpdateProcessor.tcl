@@ -23,11 +23,14 @@ oo::class create ::AccelerometerSensorUpdateProcessor {
 }
 
 oo::define ::AccelerometerSensorUpdateProcessor {
+    method initDefaults_AccelerometerSensorUpdateProcessor {} {
+    }
     method initFields_AccelerometerSensorUpdateProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AccelerometerSensorUpdateProcessor
         next
         my initFields_AccelerometerSensorUpdateProcessor
     }
@@ -42,10 +45,11 @@ oo::define ::AccelerometerSensorUpdateProcessor {
         } elseif {[[::Features::getInstance] isFeature [$sensorFeatureFactory jget NO_ORIENTATION]]} {
             [::AccelerometerSensorFactory::getInstance] setCompleteMotionGestureInputEventListener [::NoCompleteMotionGestureInputEventListener::getInstance]
         } else {
-            error [jexception Exception "Sensor Feature Not Set"]
+            ::error [jexception Exception "Sensor Feature Not Set"]
         }
     }
 }
+jregisterclass {org.allbinary.input.gyro.AccelerometerSensorUpdateProcessor} ::AccelerometerSensorUpdateProcessor
 
 namespace eval ::AccelerometerSensorUpdateProcessor {
 }

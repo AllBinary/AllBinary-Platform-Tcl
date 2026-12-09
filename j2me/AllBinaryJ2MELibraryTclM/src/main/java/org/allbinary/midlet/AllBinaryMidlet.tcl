@@ -58,7 +58,7 @@ oo::define ::AllBinaryMidlet {
         set title [[::StringUtil::getInstance] jget EMPTY_STRING]
         if {[expr {$newDisplay ne [::NullCanvas::staticGet_NULL_CANVAS]}]} {
             set title [$newDisplay getTitle]
-            [my jget logUtil] putF [[[[[[::StringMaker new] append [my jget SETTING_]] append $title] append [my jget _DISPLAY_]] append [[::StringUtil::getInstance] toString1 $newDisplay]] toString] [self] [my jget SET_DISPLAY]
+            [my jget logUtil] putF [jstr [[[[[::StringMaker new] append [my jget SETTING_]] append $title] append [my jget _DISPLAY_]] append [[::StringUtil::getInstance] toString1 $newDisplay]]] [self] [my jget SET_DISPLAY]
         }
         set display [my getDisplay]
         $display setCurrent $newDisplay
@@ -113,13 +113,13 @@ oo::define ::AllBinaryMidlet {
     
 
     method setStartStateHashtable {hashtable} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [[::StringUtil::getInstance] toString1 $hashtable]] toString] [self] "setStartStateHashtable"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [[::StringUtil::getInstance] toString1 $hashtable]]] [self] "setStartStateHashtable"
         my jset hashtable $hashtable
     }
     
 
     method getStartStateHashtable {} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [[::StringUtil::getInstance] toString1 [my jget hashtable]]] toString] [self] "getStartStateHashtable"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START_LABEL]] append [[::StringUtil::getInstance] toString1 [my jget hashtable]]]] [self] "getStartStateHashtable"
         return [my jget hashtable]
     }
     
@@ -129,11 +129,15 @@ oo::define ::AllBinaryMidlet {
         return [[::StdUtil::getInstance] jget NULL_TABLE]
     }
     
-
-    method commandAction {command displayable} {
+    method commandAction {args} {
+        if {[llength $args] == 2} {
+            lassign $args command displayable
+            return
+        }
+        return [next {*}$args]
     }
 }
-jregisterclass {org.allbinary.midlet.AllBinaryMidlet} ::AllBinaryMidlet
+jregisterclass {org.allbinary.midlet.AllBinaryMidlet} ::AllBinaryMidlet {::CommandListener}
 
 namespace eval ::AllBinaryMidlet {
     variable NULL_ALLBINARY_MIDLETValue {}

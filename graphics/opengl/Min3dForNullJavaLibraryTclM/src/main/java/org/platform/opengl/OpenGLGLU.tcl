@@ -10,11 +10,14 @@ oo::class create ::OpenGLGLU {
 }
 
 oo::define ::OpenGLGLU {
+    method initDefaults_OpenGLGLU {} {
+    }
     method initFields_OpenGLGLU {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLGLU
         next
         my initFields_OpenGLGLU
     }
@@ -22,24 +25,25 @@ oo::define ::OpenGLGLU {
     
 
     method gluLookAt {gl eyeX eyeY eyeZ centerX centerY centerZ upX upY upZ} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method gluProject {gl objX objY objZ model modelOffset project projectOffset view viewOffset win winOffset} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method gluUnProject {gl winX winY winZ model modelOffset project projectOffset view viewOffset obj objOffset} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method glFrustumf {gl lt rt btm top zNear zFar} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.platform.opengl.OpenGLGLU} ::OpenGLGLU
 
 namespace eval ::OpenGLGLU {
     variable instanceValue {}

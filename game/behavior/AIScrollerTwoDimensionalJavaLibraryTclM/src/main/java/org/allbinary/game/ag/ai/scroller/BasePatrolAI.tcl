@@ -23,26 +23,28 @@ oo::class create ::BasePatrolAI {
 }
 
 oo::define ::BasePatrolAI {
-    method initFields_BasePatrolAI {} {
+    method initDefaults_BasePatrolAI {} {
         my jset maxDistance {}
         my jset currentDistance 0
         my jset xTotalDistance 0
         my jset lastKeyDirection 0
         my jset keyDirection 0
+    }
+    method initFields_BasePatrolAI {} {
         
         
-        my jset xTotalDistance 0
+        
         my jset lastKeyDirection [::Canvas::staticGet_RIGHT]
         my jset keyDirection [::Canvas::staticGet_RIGHT]
         return
     }
     
-
     constructor {hashtable ownerLayerInterface gameInput} {
+        my initDefaults_BasePatrolAI
         next $ownerLayerInterface $gameInput
         my initFields_BasePatrolAI
         my jset maxDistance [$hashtable get [::BasePatrolAI::staticGet_MAX_DISTANCE]]
-        my jset currentDistance [[my jget maxDistance] intValue]
+        my jset currentDistance [junbox [my jget maxDistance] intValue]
     }
     
 
@@ -84,6 +86,7 @@ oo::define ::BasePatrolAI {
     method disable {} {
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.BasePatrolAI} ::BasePatrolAI
 
 namespace eval ::BasePatrolAI {
     variable MAX_DISTANCEValue {}

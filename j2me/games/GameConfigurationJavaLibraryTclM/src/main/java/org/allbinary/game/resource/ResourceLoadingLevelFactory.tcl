@@ -22,7 +22,7 @@ oo::class create ::ResourceLoadingLevelFactory {
 }
 
 oo::define ::ResourceLoadingLevelFactory {
-    method initFields_ResourceLoadingLevelFactory {} {
+    method initDefaults_ResourceLoadingLevelFactory {} {
         my jset LOAD_EARLY {}
         my jset LOAD_TOUCH {}
         my jset LOAD_GAME {}
@@ -30,17 +30,20 @@ oo::define ::ResourceLoadingLevelFactory {
         my jset MAX_LEVEL {}
         my jset LOAD_ALL {}
         my jset RESOURCE_LOADING_LEVEL_ARRAY {}
+    }
+    method initFields_ResourceLoadingLevelFactory {} {
         my jset LOAD_EARLY [::ResourceLoadingLevel new "Load Early" [::Integer::staticGet_MAX_VALUE]]
         my jset LOAD_TOUCH [::ResourceLoadingLevel new "Load Touch" [jint [expr {[::Integer::staticGet_MAX_VALUE] - 1}]]]
         my jset LOAD_GAME [::ResourceLoadingLevel new "Load Game" [jint [expr {[::Integer::staticGet_MAX_VALUE] - 2}]]]
         my jset LEVEL [::ResourceLoadingLevel new "Level" [jint [expr {[::Integer::staticGet_MAX_VALUE] - 99}]]]
         my jset MAX_LEVEL [::ResourceLoadingLevel new "Max Level" [jint [expr {[::Integer::staticGet_MAX_VALUE] - 100}]]]
         my jset LOAD_ALL [::ResourceLoadingLevel new "Load All" [expr {-1}]]
-        my jset RESOURCE_LOADING_LEVEL_ARRAY [jarrayfrom [list [my jget LOAD_ALL] [my jget MAX_LEVEL] [my jget LEVEL] [my jget LOAD_GAME] [my jget LOAD_TOUCH] [my jget LOAD_EARLY]]]
+        my jset RESOURCE_LOADING_LEVEL_ARRAY [jarrayfrom [list [my jget LOAD_ALL] [my jget MAX_LEVEL] [my jget LEVEL] [my jget LOAD_GAME] [my jget LOAD_TOUCH] [my jget LOAD_EARLY]] {ClassOrInterfaceType}]
         return
     }
 
     constructor {} {
+        my initDefaults_ResourceLoadingLevelFactory
         next
         my initFields_ResourceLoadingLevelFactory
     }
@@ -56,6 +59,7 @@ oo::define ::ResourceLoadingLevelFactory {
         return [jstr $level]
     }
 }
+jregisterclass {org.allbinary.game.resource.ResourceLoadingLevelFactory} ::ResourceLoadingLevelFactory
 
 namespace eval ::ResourceLoadingLevelFactory {
     variable instanceValue {}

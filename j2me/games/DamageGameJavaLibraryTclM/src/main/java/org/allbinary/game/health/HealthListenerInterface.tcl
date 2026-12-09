@@ -22,15 +22,18 @@ oo::class create ::HealthListenerInterface {
 }
 
 oo::define ::HealthListenerInterface {
+    method initDefaults_HealthListenerInterface {} {
+    }
     method initFields_HealthListenerInterface {} {
         return
     }
     
 
     method onHealthChange {} {
-        error [jexception AbstractMethodError onHealthChange]
+        ::error [jexception AbstractMethodError onHealthChange]
     }
 }
+jregisterclass {org.allbinary.game.health.HealthListenerInterface} ::HealthListenerInterface
 
 namespace eval ::HealthListenerInterface {
 }

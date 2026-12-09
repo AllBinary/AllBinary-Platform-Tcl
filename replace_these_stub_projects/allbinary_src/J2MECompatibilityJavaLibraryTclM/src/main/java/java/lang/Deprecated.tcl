@@ -11,15 +11,19 @@ oo::class create ::Deprecated {
 }
 
 oo::define ::Deprecated {
+    method initDefaults_Deprecated {} {
+    }
     method initFields_Deprecated {} {
         return
     }
 
     constructor {} {
+        my initDefaults_Deprecated
         next
         my initFields_Deprecated
     }
 }
+jregisterclass {java.lang.Deprecated} ::Deprecated
 
 namespace eval ::Deprecated {
 }

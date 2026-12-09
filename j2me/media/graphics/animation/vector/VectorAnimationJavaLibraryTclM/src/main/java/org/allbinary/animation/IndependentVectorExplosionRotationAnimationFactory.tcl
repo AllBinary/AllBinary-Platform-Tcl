@@ -22,12 +22,14 @@ oo::class create ::IndependentVectorExplosionRotationAnimationFactory {
 }
 
 oo::define ::IndependentVectorExplosionRotationAnimationFactory {
-    method initFields_IndependentVectorExplosionRotationAnimationFactory {} {
+    method initDefaults_IndependentVectorExplosionRotationAnimationFactory {} {
         my jset framePoints {}
         my jset vectorInfo {}
         my jset basicColor {}
         my jset vectorAnimationFactoryInterface {}
         my jset vectorExplosionGenerator {}
+    }
+    method initFields_IndependentVectorExplosionRotationAnimationFactory {} {
         my jset framePoints [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY_ARRAY]
         
         
@@ -36,8 +38,8 @@ oo::define ::IndependentVectorExplosionRotationAnimationFactory {
         return
     }
     
-
     constructor {vectorInfo basicColor vectorAnimationFactoryInterface} {
+        my initDefaults_IndependentVectorExplosionRotationAnimationFactory
         next
         my initFields_IndependentVectorExplosionRotationAnimationFactory
         my jset vectorInfo $vectorInfo
@@ -62,6 +64,7 @@ oo::define ::IndependentVectorExplosionRotationAnimationFactory {
         return [[my jget vectorAnimationFactoryInterface] getInstance $points [my jget basicColor]]
     }
 }
+jregisterclass {org.allbinary.animation.IndependentVectorExplosionRotationAnimationFactory} ::IndependentVectorExplosionRotationAnimationFactory {::ProceduralAnimationInterfaceFactoryInterface}
 
 namespace eval ::IndependentVectorExplosionRotationAnimationFactory {
 }

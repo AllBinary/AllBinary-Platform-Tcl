@@ -22,15 +22,18 @@ oo::class create ::GroupItemArrayFactoryInterface {
 }
 
 oo::define ::GroupItemArrayFactoryInterface {
+    method initDefaults_GroupItemArrayFactoryInterface {} {
+    }
     method initFields_GroupItemArrayFactoryInterface {} {
         return
     }
     
 
     method getInstance {groupInterface} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.game.layer.identification.GroupItemArrayFactoryInterface} ::GroupItemArrayFactoryInterface
 
 namespace eval ::GroupItemArrayFactoryInterface {
 }

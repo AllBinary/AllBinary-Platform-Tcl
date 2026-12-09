@@ -11,16 +11,20 @@ oo::class create ::OpenGLImageUtil {
 }
 
 oo::define ::OpenGLImageUtil {
+    method initDefaults_OpenGLImageUtil {} {
+    }
     method initFields_OpenGLImageUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLImageUtil
         next
         my initFields_OpenGLImageUtil
     }
     
 }
+jregisterclass {org.platform.graphics.OpenGLImageUtil} ::OpenGLImageUtil
 
 namespace eval ::OpenGLImageUtil {
     variable instanceValue {}

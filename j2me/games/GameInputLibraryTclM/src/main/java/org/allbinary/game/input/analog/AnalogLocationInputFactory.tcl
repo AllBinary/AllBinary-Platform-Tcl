@@ -10,15 +10,17 @@ oo::class create ::AnalogLocationInputFactory {
 }
 
 oo::define ::AnalogLocationInputFactory {
-    method initFields_AnalogLocationInputFactory {} {
+    method initDefaults_AnalogLocationInputFactory {} {
         my jset list {}
+    }
+    method initFields_AnalogLocationInputFactory {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_AnalogLocationInputFactory
         next
         my initFields_AnalogLocationInputFactory
     }
@@ -45,6 +47,7 @@ oo::define ::AnalogLocationInputFactory {
         return [my jget list]
     }
 }
+jregisterclass {org.allbinary.game.input.analog.AnalogLocationInputFactory} ::AnalogLocationInputFactory
 
 namespace eval ::AnalogLocationInputFactory {
     variable instanceValue {}

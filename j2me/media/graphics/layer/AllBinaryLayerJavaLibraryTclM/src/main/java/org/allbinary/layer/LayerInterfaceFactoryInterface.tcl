@@ -22,15 +22,18 @@ oo::class create ::LayerInterfaceFactoryInterface {
 }
 
 oo::define ::LayerInterfaceFactoryInterface {
+    method initDefaults_LayerInterfaceFactoryInterface {} {
+    }
     method initFields_LayerInterfaceFactoryInterface {} {
         return
     }
     
 
     method getNextInstance {hashtable x y z} {
-        error [jexception AbstractMethodError getNextInstance]
+        ::error [jexception AbstractMethodError getNextInstance]
     }
 }
+jregisterclass {org.allbinary.layer.LayerInterfaceFactoryInterface} ::LayerInterfaceFactoryInterface
 
 namespace eval ::LayerInterfaceFactoryInterface {
 }

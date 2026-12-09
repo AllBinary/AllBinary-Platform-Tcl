@@ -22,20 +22,23 @@ oo::class create ::GeographicMapCellPositionEventListenerInterface {
 }
 
 oo::define ::GeographicMapCellPositionEventListenerInterface {
+    method initDefaults_GeographicMapCellPositionEventListenerInterface {} {
+    }
     method initFields_GeographicMapCellPositionEventListenerInterface {} {
         return
     }
     
 
     method onGeographicMapCellPositionEvent {geographicMapCellPositionEvent} {
-        error [jexception AbstractMethodError onGeographicMapCellPositionEvent]
+        ::error [jexception AbstractMethodError onGeographicMapCellPositionEvent]
     }
     
 
     method onRemoveGeographicMapCellPositionEvent {geographicMapCellPositionEvent} {
-        error [jexception AbstractMethodError onRemoveGeographicMapCellPositionEvent]
+        ::error [jexception AbstractMethodError onRemoveGeographicMapCellPositionEvent]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventListenerInterface} ::GeographicMapCellPositionEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::GeographicMapCellPositionEventListenerInterface {
 }

@@ -22,14 +22,16 @@ oo::class create ::CollisionType {
 }
 
 oo::define ::CollisionType {
-    method initFields_CollisionType {} {
+    method initDefaults_CollisionType {} {
         my jset name {}
+    }
+    method initFields_CollisionType {} {
         
         return
     }
     
-
     constructor {name} {
+        my initDefaults_CollisionType
         next
         my initFields_CollisionType
         my jset name $name
@@ -40,6 +42,7 @@ oo::define ::CollisionType {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.game.collision.CollisionType} ::CollisionType
 
 namespace eval ::CollisionType {
 }

@@ -22,11 +22,14 @@ oo::class create ::LurchRotationAIFactory {
 }
 
 oo::define ::LurchRotationAIFactory {
+    method initDefaults_LurchRotationAIFactory {} {
+    }
     method initFields_LurchRotationAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LurchRotationAIFactory
         next
         my initFields_LurchRotationAIFactory
     }
@@ -36,6 +39,7 @@ oo::define ::LurchRotationAIFactory {
         return [::LurchRotationAI new $ownerLayerInterface $gameInput]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.LurchRotationAIFactory} ::LurchRotationAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::LurchRotationAIFactory {
 }

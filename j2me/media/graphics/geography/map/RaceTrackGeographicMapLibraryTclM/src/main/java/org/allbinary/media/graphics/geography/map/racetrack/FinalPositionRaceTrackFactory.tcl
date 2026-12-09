@@ -22,18 +22,21 @@ oo::class create ::FinalPositionRaceTrackFactory {
 }
 
 oo::define ::FinalPositionRaceTrackFactory {
+    method initDefaults_FinalPositionRaceTrackFactory {} {
+    }
     method initFields_FinalPositionRaceTrackFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_FinalPositionRaceTrackFactory
         next
         my initFields_FinalPositionRaceTrackFactory
     }
     
     
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.FinalPositionRaceTrackFactory} ::FinalPositionRaceTrackFactory
 
 namespace eval ::FinalPositionRaceTrackFactory {
     variable FIRST_POSITIONValue {}
@@ -71,7 +74,7 @@ namespace eval ::FinalPositionRaceTrackFactory {
         set indexValue $value
     }
     proc getInstance {} {
-        return [FinalPositionRaceTrackFactory jpostinc index 1]
+        return [jstaticinc ::FinalPositionRaceTrackFactory index 1 true]
     }
     proc reset {} {
         ::FinalPositionRaceTrackFactory::staticSet_index [::FinalPositionRaceTrackFactory::staticGet_FIRST_POSITION]

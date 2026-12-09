@@ -10,20 +10,24 @@ oo::class create ::OpenGLStrings {
 }
 
 oo::define ::OpenGLStrings {
-    method initFields_OpenGLStrings {} {
+    method initDefaults_OpenGLStrings {} {
         my jset GL_ERROR_LABEL {}
         my jset SET {}
+    }
+    method initFields_OpenGLStrings {} {
         my jset GL_ERROR_LABEL "GLError: "
         my jset SET "set(GL10)"
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLStrings
         next
         my initFields_OpenGLStrings
     }
     
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLStrings} ::OpenGLStrings
 
 namespace eval ::OpenGLStrings {
     variable instanceValue {}

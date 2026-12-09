@@ -23,18 +23,20 @@ oo::class create ::ArcedMultiBeamWeaponPart {
 }
 
 oo::define ::ArcedMultiBeamWeaponPart {
-    method initFields_ArcedMultiBeamWeaponPart {} {
+    method initDefaults_ArcedMultiBeamWeaponPart {} {
         my jset weaponLayerCircularStaticPool {}
         my jset total 0
         my jset TOTAL_ANGLE 0
+    }
+    method initFields_ArcedMultiBeamWeaponPart {} {
         
         
         my jset TOTAL_ANGLE [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]]
         return
     }
     
-
     constructor {animationInterface sourceLayerInterface weaponLayerCircularStaticPool total weaponProperties scoreableInterface relativeRelationship} {
+        my initDefaults_ArcedMultiBeamWeaponPart
         next $animationInterface $sourceLayerInterface $weaponProperties $scoreableInterface $relativeRelationship
         my initFields_ArcedMultiBeamWeaponPart
         my jset total $total
@@ -43,17 +45,18 @@ oo::define ::ArcedMultiBeamWeaponPart {
     
 
     method processScore {allbinaryLayerManager angle otherAngle weaponProperties scoreableInterface} {
-        set increment [jshort ([jdiv ([jint [expr {[my jget total] - 1}]]) [my jget TOTAL_ANGLE]])]
-        set minAngle [jshort ([jint [expr {[jint $angle] - ([expr {([jint [expr {[jint $increment] * [my jget total]}]]) >> 1}])}]])]
+        set increment [jshort [jdiv [jint [expr {[my jget total] - 1}]] [my jget TOTAL_ANGLE]]]
+        set minAngle [jshort [jint [expr {[jint $angle] - [expr {[jint [expr {[jint $increment] * [my jget total]}]] >> 1}]}]]]
         set next 0
         set weaponLayer {}
         for {set index 0} {[expr {$index < [my jget total]}]} {jpostincr index 1} {
-            set weaponLayer [[my jget weaponLayerCircularStaticPool] getInstanceWeaponLayer [my getOwnerLayerInterface] [[my jget relativeRelationship] getX] [[my jget relativeRelationship] getY] 0 ([jint [expr {$minAngle + $increment}]]) [jint $otherAngle] $weaponProperties $scoreableInterface]
+            set weaponLayer [[my jget weaponLayerCircularStaticPool] getInstanceWeaponLayer [my getOwnerLayerInterface] [[my jget relativeRelationship] getX] [[my jget relativeRelationship] getY] 0 [jint [expr {$minAngle + $increment}]] [jint $otherAngle] $weaponProperties $scoreableInterface]
             $allbinaryLayerManager append $weaponLayer
             set next [jint [expr {$next + [jint $increment]}]]
         }
     }
 }
+jregisterclass {org.allbinary.game.part.weapon.ArcedMultiBeamWeaponPart} ::ArcedMultiBeamWeaponPart
 
 namespace eval ::ArcedMultiBeamWeaponPart {
 }

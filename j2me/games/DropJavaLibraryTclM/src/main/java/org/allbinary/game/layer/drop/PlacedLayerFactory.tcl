@@ -10,16 +10,18 @@ oo::class create ::PlacedLayerFactory {
 }
 
 oo::define ::PlacedLayerFactory {
-    method initFields_PlacedLayerFactory {} {
+    method initDefaults_PlacedLayerFactory {} {
         my jset list {}
         my jset basicArrayListUtil {}
+    }
+    method initFields_PlacedLayerFactory {} {
         my jset list [::BasicArrayListD new]
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_PlacedLayerFactory
         next
         my initFields_PlacedLayerFactory
     }
@@ -45,6 +47,7 @@ oo::define ::PlacedLayerFactory {
         [my jget list] add $layerInterfaceFactoryInterface
     }
 }
+jregisterclass {org.allbinary.game.layer.drop.PlacedLayerFactory} ::PlacedLayerFactory
 
 namespace eval ::PlacedLayerFactory {
     variable instanceValue {}

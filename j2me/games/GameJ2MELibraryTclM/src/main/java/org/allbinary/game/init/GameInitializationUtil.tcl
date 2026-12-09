@@ -22,13 +22,16 @@ oo::class create ::GameInitializationUtil {
 }
 
 oo::define ::GameInitializationUtil {
-    method initFields_GameInitializationUtil {} {
+    method initDefaults_GameInitializationUtil {} {
         my jset EVENT {}
+    }
+    method initFields_GameInitializationUtil {} {
         my jset EVENT [::GameInitializedEvent new [self]]
         return
     }
 
     constructor {} {
+        my initDefaults_GameInitializationUtil
         next
         my initFields_GameInitializationUtil
     }
@@ -46,7 +49,7 @@ oo::define ::GameInitializationUtil {
                 $gameInitializationInterface init $abeClientInformation [$canvas getCustomCommandListener] [[$resourceLoadingLevelFactory jget LOAD_EARLY] getLevel]
                 [my jget EVENT] setResourceLoadingLevel [$resourceLoadingLevelFactory jget LOAD_EARLY]
             } else {
-                error [jexception Exception "No Loading Feature Available"]
+                ::error [jexception Exception "No Loading Feature Available"]
             }
             [::GameInitializedEventHandler::getInstance] fireEvent [my jget EVENT]
         }
@@ -65,6 +68,7 @@ oo::define ::GameInitializationUtil {
     }
     
 }
+jregisterclass {org.allbinary.game.init.GameInitializationUtil} ::GameInitializationUtil
 
 namespace eval ::GameInitializationUtil {
     variable instanceValue {}

@@ -23,24 +23,26 @@ oo::class create ::CustomTextAnimation {
 }
 
 oo::define ::CustomTextAnimation {
-    method initFields_CustomTextAnimation {} {
+    method initDefaults_CustomTextAnimation {} {
         my jset fontDebugFactory {}
         my jset fontSize 0
         my jset font {}
         my jset lastText {}
         my jset hasChanged false
         my jset textWidth 0
+    }
+    method initFields_CustomTextAnimation {} {
         my jset fontDebugFactory [::FontDebugFactory::getInstance]
         
         
         my jset lastText [[::StringUtil::getInstance] jget INIT_STRING]
         my jset hasChanged true
-        my jset textWidth 0
+        
         return
     }
     
-
     constructor {text fontSize animationBehavior} {
+        my initDefaults_CustomTextAnimation
         next $text $animationBehavior
         my initFields_CustomTextAnimation
         my jset fontSize $fontSize
@@ -52,22 +54,22 @@ oo::define ::CustomTextAnimation {
         [my jget myFontProcessor] process $graphics
         set existingFont [$graphics getFont]
         [my jget fontDebugFactory] setFont [my jget font] $graphics
-        next $graphics $x $y
+        my [jsupermethod [self class] paintXYNoUpdate] $graphics $x $y
         [my jget fontDebugFactory] setFont $existingFont $graphics
     }
     
 
     method setScale {scaleX scaleY} {
         if {[expr {$scaleX != $scaleY}]} {
-            error [jexception RuntimeException {}]
+            ::error [jexception RuntimeException {}]
         }
         my jset hasChanged true
-        my jset font [::Font::getFont [::Font::staticGet_FACE_SYSTEM] [::Font::staticGet_STYLE_PLAIN] [jint [jd2i ([expr {[expr {double([my jget fontSize])}] * $scaleX}])]]]
+        my jset font [::Font::getFont [::Font::staticGet_FACE_SYSTEM] [::Font::staticGet_STYLE_PLAIN] [jint [jd2i [expr {[expr {double([my jget fontSize])}] * $scaleX}]]]]
     }
     
 
     method setTextWithOnMeasure {text textChangeListener} {
-        next $text $textChangeListener
+        my [jsupermethod [self class] setTextWithOnMeasure] $text $textChangeListener
     }
     
 
@@ -75,7 +77,7 @@ oo::define ::CustomTextAnimation {
         if {[expr {[my jget lastText] ne $text}]} {
             my jset hasChanged true
             my jset lastText $text
-            next $text
+            my [jsupermethod [self class] setText] $text
         }
     }
     
@@ -98,6 +100,7 @@ oo::define ::CustomTextAnimation {
         return [[my jget font] getHeight]
     }
 }
+jregisterclass {org.allbinary.animation.text.CustomTextAnimation} ::CustomTextAnimation {::TextInterface}
 
 namespace eval ::CustomTextAnimation {
 }

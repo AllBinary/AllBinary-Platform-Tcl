@@ -22,16 +22,20 @@ oo::class create ::ScreenCaptureFactory {
 }
 
 oo::define ::ScreenCaptureFactory {
+    method initDefaults_ScreenCaptureFactory {} {
+    }
     method initFields_ScreenCaptureFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ScreenCaptureFactory
         next
         my initFields_ScreenCaptureFactory
     }
     
 }
+jregisterclass {org.allbinary.graphics.ScreenCaptureFactory} ::ScreenCaptureFactory
 
 namespace eval ::ScreenCaptureFactory {
     variable instanceValue {}

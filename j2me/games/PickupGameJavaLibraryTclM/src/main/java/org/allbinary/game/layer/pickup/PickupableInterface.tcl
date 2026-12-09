@@ -22,10 +22,13 @@ oo::class create ::PickupableInterface {
 }
 
 oo::define ::PickupableInterface {
+    method initDefaults_PickupableInterface {} {
+    }
     method initFields_PickupableInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.PickupableInterface} ::PickupableInterface
 
 namespace eval ::PickupableInterface {
 }

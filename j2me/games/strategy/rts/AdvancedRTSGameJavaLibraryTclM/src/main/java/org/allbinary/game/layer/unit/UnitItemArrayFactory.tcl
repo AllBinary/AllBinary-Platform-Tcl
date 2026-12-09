@@ -22,18 +22,20 @@ oo::class create ::UnitItemArrayFactory {
 }
 
 oo::define ::UnitItemArrayFactory {
-    method initFields_UnitItemArrayFactory {} {
+    method initDefaults_UnitItemArrayFactory {} {
         my jset commonSeps {}
         my jset basicColor {}
         my jset resources {}
+    }
+    method initFields_UnitItemArrayFactory {} {
         my jset commonSeps [::CommonSeps::getInstance]
         my jset basicColor [[::BasicColorFactory::getInstance] jget WHITE]
         
         return
     }
     
-
     constructor {resources} {
+        my initDefaults_UnitItemArrayFactory
         next
         my initFields_UnitItemArrayFactory
         my jset resources $resources
@@ -42,7 +44,7 @@ oo::define ::UnitItemArrayFactory {
 
     method createFlagItem {flagResources layerInterfaceFactoryInterface} {
         set name [$flagResources jget NAME]
-        set index [string first [[my jget commonSeps] jget SPACE] $name]
+        set index [jstringfind $name [[my jget commonSeps] jget SPACE] first]
         if {[expr {$index >= 0}]} {
             set name [jsubstring $name $index]
         }
@@ -53,7 +55,7 @@ oo::define ::UnitItemArrayFactory {
     method createNamedFlagItem {flagResources name layerInterfaceFactoryInterface} {
         set IMAGE_CACHE [::GameFeatureImageCacheFactory::getInstance]
         set image [$IMAGE_CACHE getWithKey [$flagResources jget RESOURCE_ICON]]
-        set item [::LayerInterfaceFactoryImageItem new $name $image [::ImageItem::staticGet_LAYOUT_DEFAULT] [$flagResources jget NAME] [my jget basicColor] [jarrayfrom [list [::RTSLayerTextAnimation new [[::RTSGameStrings::getInstance] jget DRAGGABLE] $image]]] $layerInterfaceFactoryInterface]
+        set item [::LayerInterfaceFactoryImageItem new $name $image [::ImageItem::staticGet_LAYOUT_DEFAULT] [$flagResources jget NAME] [my jget basicColor] [jarrayfrom [list [::RTSLayerTextAnimation new [[::RTSGameStrings::getInstance] jget DRAGGABLE] $image]] {ClassOrInterfaceType}] $layerInterfaceFactoryInterface]
         return $item
     }
     
@@ -77,6 +79,7 @@ oo::define ::UnitItemArrayFactory {
         return [expr {-1}]
     }
 }
+jregisterclass {org.allbinary.game.layer.unit.UnitItemArrayFactory} ::UnitItemArrayFactory {::ItemArraySingletonFactoryInterface}
 
 namespace eval ::UnitItemArrayFactory {
     variable ITEMSValue {}

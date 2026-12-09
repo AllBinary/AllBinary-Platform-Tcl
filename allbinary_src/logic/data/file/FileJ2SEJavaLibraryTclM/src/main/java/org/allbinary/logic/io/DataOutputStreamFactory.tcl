@@ -22,11 +22,14 @@ oo::class create ::DataOutputStreamFactory {
 }
 
 oo::define ::DataOutputStreamFactory {
+    method initDefaults_DataOutputStreamFactory {} {
+    }
     method initFields_DataOutputStreamFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DataOutputStreamFactory
         next
         my initFields_DataOutputStreamFactory
     }
@@ -47,6 +50,7 @@ oo::define ::DataOutputStreamFactory {
         return $idOutData
     }
 }
+jregisterclass {org.allbinary.logic.io.DataOutputStreamFactory} ::DataOutputStreamFactory
 
 namespace eval ::DataOutputStreamFactory {
     variable instanceValue {}

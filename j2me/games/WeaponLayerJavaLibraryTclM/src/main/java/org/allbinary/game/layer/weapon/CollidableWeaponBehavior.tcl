@@ -23,17 +23,19 @@ oo::class create ::CollidableWeaponBehavior {
 }
 
 oo::define ::CollidableWeaponBehavior {
-    method initFields_CollidableWeaponBehavior {} {
+    method initDefaults_CollidableWeaponBehavior {} {
         my jset collided false
         my jset collisionHelper {}
-        my jset collided false
+    }
+    method initFields_CollidableWeaponBehavior {} {
+        
         
         return
     }
     
     
-
     constructor {collidable} {
+        my initDefaults_CollidableWeaponBehavior
         next $collidable
         my initFields_CollidableWeaponBehavior
         my setCollided false
@@ -41,17 +43,21 @@ oo::define ::CollidableWeaponBehavior {
         my jset collisionHelper [::CollidableHelperFactory::getInstance]
     }
     
-
-    method init {sourceLayerInterface} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args sourceLayerInterface
         my setCollided false
         [my jget collisionHelper] setOwnerLayerInterface $sourceLayerInterface
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method isCollision {ownerLayer collisionLayer} {
         if {[[my jget collisionHelper] isCollidable $collisionLayer]} {
             if {[expr {[[$ownerLayer getGroupInterface] get 0] != [[$collisionLayer getGroupInterface] get 0]}]} {
-                return [next $ownerLayer $collisionLayer]
+                return [my [jsupermethod [self class] isCollision] $ownerLayer $collisionLayer]
             }
         }
         return false
@@ -59,7 +65,7 @@ oo::define ::CollidableWeaponBehavior {
     
 
     method collide {ownerLayer collisionLayer} {
-        next $ownerLayer $collisionLayer
+        my [jsupermethod [self class] collide] $ownerLayer $collisionLayer
         my jset collided true
     }
     
@@ -99,6 +105,7 @@ oo::define ::CollidableWeaponBehavior {
         my jset collided $collided
     }
 }
+jregisterclass {org.allbinary.game.layer.weapon.CollidableWeaponBehavior} ::CollidableWeaponBehavior
 
 namespace eval ::CollidableWeaponBehavior {
     variable NULL_COLLIDABLE_WEAPON_BEHAVIORValue {}

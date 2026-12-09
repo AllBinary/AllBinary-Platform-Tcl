@@ -22,18 +22,20 @@ oo::class create ::CombatBaseBehavior {
 }
 
 oo::define ::CombatBaseBehavior {
-    method initFields_CombatBaseBehavior {} {
+    method initDefaults_CombatBaseBehavior {} {
         my jset damageableBaseBehavior {}
         my jset destroyableBaseBehavior {}
         my jset readyForExplosion false
+    }
+    method initFields_CombatBaseBehavior {} {
         
         
-        my jset readyForExplosion false
+        
         return
     }
     
-
     constructor {damageableBaseBehavior destroyableBaseBehavior} {
+        my initDefaults_CombatBaseBehavior
         next
         my initFields_CombatBaseBehavior
         my jset damageableBaseBehavior $damageableBaseBehavior
@@ -60,6 +62,7 @@ oo::define ::CombatBaseBehavior {
         my jset readyForExplosion $readyForExplosion
     }
 }
+jregisterclass {org.allbinary.game.combat.CombatBaseBehavior} ::CombatBaseBehavior
 
 namespace eval ::CombatBaseBehavior {
     variable NULL_COMBAT_BEHAVIORValue {}

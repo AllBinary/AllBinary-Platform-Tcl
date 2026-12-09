@@ -22,21 +22,23 @@ oo::class create ::BottomLimiter {
 }
 
 oo::define ::BottomLimiter {
+    method initDefaults_BottomLimiter {} {
+        my jset bottom 0
+        my jset deltaY 0
+        my jset lower 0
+        my jset higher 0
+    }
     method initFields_BottomLimiter {} {
-        my jset bottom 0
-        my jset deltaY 0
-        my jset lower 0
-        my jset higher 0
-        my jset bottom 0
-        my jset deltaY 0
-        my jset lower 0
-        my jset higher 0
+        
+        
+        
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_BottomLimiter
         next
         my initFields_BottomLimiter
     }
@@ -56,7 +58,7 @@ oo::define ::BottomLimiter {
         } else {
             my jset deltaY [my jget lower]
         }
-        my jset bottom [expr {[$displayInfo getLastHeight] - [my jget deltaY]}]
+        my jset bottom [jint [expr {[$displayInfo getLastHeight] - [my jget deltaY]}]]
     }
     
 
@@ -69,6 +71,7 @@ oo::define ::BottomLimiter {
         return [my jget bottom]
     }
 }
+jregisterclass {org.allbinary.business.advertisement.BottomLimiter} ::BottomLimiter
 
 namespace eval ::BottomLimiter {
     variable instanceValue {}

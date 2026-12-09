@@ -22,11 +22,14 @@ oo::class create ::ImageCompleteUtil {
 }
 
 oo::define ::ImageCompleteUtil {
+    method initDefaults_ImageCompleteUtil {} {
+    }
     method initFields_ImageCompleteUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ImageCompleteUtil
         next
         my initFields_ImageCompleteUtil
     }
@@ -36,6 +39,7 @@ oo::define ::ImageCompleteUtil {
     method waitForImage {image name} {
     }
 }
+jregisterclass {org.allbinary.media.image.ImageCompleteUtil} ::ImageCompleteUtil
 
 namespace eval ::ImageCompleteUtil {
     variable instanceValue {}

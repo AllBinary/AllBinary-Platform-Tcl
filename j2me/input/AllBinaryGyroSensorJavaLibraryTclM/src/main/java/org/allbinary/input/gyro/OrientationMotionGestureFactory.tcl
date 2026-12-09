@@ -22,13 +22,15 @@ oo::class create ::OrientationMotionGestureFactory {
 }
 
 oo::define ::OrientationMotionGestureFactory {
-    method initFields_OrientationMotionGestureFactory {} {
+    method initDefaults_OrientationMotionGestureFactory {} {
         my jset LEFT {}
         my jset RIGHT {}
         my jset UP {}
         my jset DOWN {}
         my jset ROLL_LEFT {}
         my jset ROLL_RIGHT {}
+    }
+    method initFields_OrientationMotionGestureFactory {} {
         
         
         
@@ -39,8 +41,8 @@ oo::define ::OrientationMotionGestureFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_OrientationMotionGestureFactory
         next
         my initFields_OrientationMotionGestureFactory
         set MAX [[::InputFactory::getInstance] jget MAX]
@@ -52,6 +54,7 @@ oo::define ::OrientationMotionGestureFactory {
         my jset ROLL_RIGHT [::MotionGestureInput new [jint [expr {$MAX - 25}]] "Roll Right"]
     }
 }
+jregisterclass {org.allbinary.input.gyro.OrientationMotionGestureFactory} ::OrientationMotionGestureFactory
 
 namespace eval ::OrientationMotionGestureFactory {
     variable instanceValue {}

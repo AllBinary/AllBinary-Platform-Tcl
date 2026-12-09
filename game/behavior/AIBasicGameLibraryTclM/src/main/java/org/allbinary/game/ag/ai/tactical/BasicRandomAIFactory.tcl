@@ -22,11 +22,14 @@ oo::class create ::BasicRandomAIFactory {
 }
 
 oo::define ::BasicRandomAIFactory {
+    method initDefaults_BasicRandomAIFactory {} {
+    }
     method initFields_BasicRandomAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BasicRandomAIFactory
         next
         my initFields_BasicRandomAIFactory
     }
@@ -35,12 +38,13 @@ oo::define ::BasicRandomAIFactory {
     method getInstance {hashtable ownerLayerInterface gameInput} {
         set visitor [$hashtable get [::BasicAI::staticGet_AI_VISITOR]]
         if {[expr {$visitor eq {}}]} {
-            error [jexception Exception "No Visitor Provided"]
+            ::error [jexception Exception "No Visitor Provided"]
         }
         set inputProbability [$hashtable get [::InputProbability::staticGet_INPUT_PROBABILITY]]
         return [::BasicRandomAI new $ownerLayerInterface $gameInput $inputProbability $visitor]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.tactical.BasicRandomAIFactory} ::BasicRandomAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::BasicRandomAIFactory {
 }

@@ -22,11 +22,14 @@ oo::class create ::Processor {
 }
 
 oo::define ::Processor {
+    method initDefaults_Processor {} {
+    }
     method initFields_Processor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_Processor
         next
         my initFields_Processor
     }
@@ -40,6 +43,7 @@ oo::define ::Processor {
     method processt {timeDelta} {
     }
 }
+jregisterclass {org.allbinary.canvas.Processor} ::Processor
 
 namespace eval ::Processor {
     variable SINGLETONValue {}

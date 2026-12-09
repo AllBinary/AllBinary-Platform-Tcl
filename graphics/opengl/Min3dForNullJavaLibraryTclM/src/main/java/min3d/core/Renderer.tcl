@@ -22,25 +22,28 @@ oo::class create ::Renderer {
 }
 
 oo::define ::Renderer {
+    method initDefaults_Renderer {} {
+    }
     method initFields_Renderer {} {
         return
     }
     
 
     method onSurfaceCreated {gl config} {
-        error [jexception AbstractMethodError onSurfaceCreated]
+        ::error [jexception AbstractMethodError onSurfaceCreated]
     }
     
 
     method onSurfaceChanged {gl width height} {
-        error [jexception AbstractMethodError onSurfaceChanged]
+        ::error [jexception AbstractMethodError onSurfaceChanged]
     }
     
 
     method onDrawFrame {gl} {
-        error [jexception AbstractMethodError onDrawFrame]
+        ::error [jexception AbstractMethodError onDrawFrame]
     }
 }
+jregisterclass {min3d.core.Renderer} ::Renderer
 
 namespace eval ::Renderer {
 }

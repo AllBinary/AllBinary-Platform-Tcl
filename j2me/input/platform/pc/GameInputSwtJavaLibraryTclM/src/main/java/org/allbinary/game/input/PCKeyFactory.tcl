@@ -22,7 +22,7 @@ oo::class create ::PCKeyFactory {
 }
 
 oo::define ::PCKeyFactory {
-    method initFields_PCKeyFactory {} {
+    method initDefaults_PCKeyFactory {} {
         my jset UNKNOWN {}
         my jset ENTER {}
         my jset _A {}
@@ -103,6 +103,8 @@ oo::define ::PCKeyFactory {
         my jset PERIOD {}
         my jset ESCAPE {}
         my jset BACK_SPACE {}
+    }
+    method initFields_PCKeyFactory {} {
         my jset UNKNOWN [::PCGameKey new 254 "UNKNOWN"]
         my jset ENTER [::PCGameKey new 13 "Enter"]
         my jset _A [::PCGameKey new 65 "A"]
@@ -187,6 +189,7 @@ oo::define ::PCKeyFactory {
     }
 
     constructor {} {
+        my initDefaults_PCKeyFactory
         next
         my initFields_PCKeyFactory
     }
@@ -256,6 +259,7 @@ oo::define ::PCKeyFactory {
         return false
     }
 }
+jregisterclass {org.allbinary.game.input.PCKeyFactory} ::PCKeyFactory
 
 namespace eval ::PCKeyFactory {
     variable SINGLETONValue {}

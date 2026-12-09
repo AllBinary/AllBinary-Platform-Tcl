@@ -22,15 +22,18 @@ oo::class create ::CostLayerInterfaceFactoryInterface {
 }
 
 oo::define ::CostLayerInterfaceFactoryInterface {
+    method initDefaults_CostLayerInterfaceFactoryInterface {} {
+    }
     method initFields_CostLayerInterfaceFactoryInterface {} {
         return
     }
     
 
     method getCost {} {
-        error [jexception AbstractMethodError getCost]
+        ::error [jexception AbstractMethodError getCost]
     }
 }
+jregisterclass {org.allbinary.game.layer.CostLayerInterfaceFactoryInterface} ::CostLayerInterfaceFactoryInterface {::LayerInterfaceFactoryInterface}
 
 namespace eval ::CostLayerInterfaceFactoryInterface {
 }

@@ -11,16 +11,18 @@ oo::class create ::IntPermutationVisitor {
 }
 
 oo::define ::IntPermutationVisitor {
-    method initFields_IntPermutationVisitor {} {
+    method initDefaults_IntPermutationVisitor {} {
         my jset data {}
         my jset stringBuilder {}
+    }
+    method initFields_IntPermutationVisitor {} {
         
         my jset stringBuilder [::StringMaker new]
         return
     }
     
-
     constructor {data} {
+        my initDefaults_IntPermutationVisitor
         next
         my initFields_IntPermutationVisitor
         my jset data $data
@@ -33,23 +35,29 @@ oo::define ::IntPermutationVisitor {
         return [[::NullUtil::getInstance] jget NULL_OBJECT]
     }
     
-
-    method print {data} {
+    method print {args} {
+        if {[llength $args] == 1} {
+            lassign $args data
         set stringBuilder [::StringMaker new]
         my print $data $stringBuilder
-    }
-    
-
-    method print {data stringBuilder} {
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args data stringBuilder
         set commonSeps [::CommonSeps::getInstance]
         set size [$data length]
         for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
             $stringBuilder appendint [$data get $i]
             $stringBuilder append [$commonSeps jget SPACE]
         }
-        puts [jstr [$stringBuilder toString]]
+        puts [jstr [jstr $stringBuilder]]
+            return
+        }
+        return [next {*}$args]
     }
+    
 }
+jregisterclass {org.allbinary.logic.math.permutations.IntPermutationVisitor} ::IntPermutationVisitor
 
 namespace eval ::IntPermutationVisitor {
 }

@@ -22,70 +22,73 @@ oo::class create ::VehicleLayerInterface {
 }
 
 oo::define ::VehicleLayerInterface {
+    method initDefaults_VehicleLayerInterface {} {
+    }
     method initFields_VehicleLayerInterface {} {
         return
     }
     
 
     method getGameKeyEventList {} {
-        error [jexception AbstractMethodError getGameKeyEventList]
+        ::error [jexception AbstractMethodError getGameKeyEventList]
     }
     
 
     method getSpeedBasicDecimal {} {
-        error [jexception AbstractMethodError getSpeedBasicDecimal]
+        ::error [jexception AbstractMethodError getSpeedBasicDecimal]
     }
     
 
     method isReadyForExplosion {} {
-        error [jexception AbstractMethodError isReadyForExplosion]
+        ::error [jexception AbstractMethodError isReadyForExplosion]
     }
     
 
     method getRotationAnimationInterface {} {
-        error [jexception AbstractMethodError getRotationAnimationInterface]
+        ::error [jexception AbstractMethodError getRotationAnimationInterface]
     }
     
 
     method setRotationAnimationInterface {animationInterface} {
-        error [jexception AbstractMethodError setRotationAnimationInterface]
+        ::error [jexception AbstractMethodError setRotationAnimationInterface]
     }
     
 
     method isDestroyed {} {
-        error [jexception AbstractMethodError isDestroyed]
+        ::error [jexception AbstractMethodError isDestroyed]
     }
     
 
     method isFinish {} {
-        error [jexception AbstractMethodError isFinish]
+        ::error [jexception AbstractMethodError isFinish]
     }
     
 
     method getFinalPosition {} {
-        error [jexception AbstractMethodError getFinalPosition]
+        ::error [jexception AbstractMethodError getFinalPosition]
     }
     
 
     method handleFinish {} {
-        error [jexception AbstractMethodError handleFinish]
+        ::error [jexception AbstractMethodError handleFinish]
     }
     
 
     method getGeographicMapCellPositionTracking {} {
-        error [jexception AbstractMethodError getGeographicMapCellPositionTracking]
+        ::error [jexception AbstractMethodError getGeographicMapCellPositionTracking]
     }
     
 
     method getGeographicMapCellHistoryArray {} {
-        error [jexception AbstractMethodError getGeographicMapCellHistoryArray]
+        ::error [jexception AbstractMethodError getGeographicMapCellHistoryArray]
     }
     
 
     method setGeographicMapCellHistoryArray {geographicMapCellHistory} {
-        error [jexception AbstractMethodError setGeographicMapCellHistoryArray]
+        ::error [jexception AbstractMethodError setGeographicMapCellHistoryArray]
     }
 }
+jregisterclass {org.allbinary.game.layer.VehicleLayerInterface} ::VehicleLayerInterface {::LayerInterface ::VehiclePropertiesCompositeInterface}
 
 namespace eval ::VehicleLayerInterface {
 }

@@ -22,15 +22,17 @@ oo::class create ::PrimaryWaypointHelper {
 }
 
 oo::define ::PrimaryWaypointHelper {
-    method initFields_PrimaryWaypointHelper {} {
+    method initDefaults_PrimaryWaypointHelper {} {
         my jset waypointLayer {}
+    }
+    method initFields_PrimaryWaypointHelper {} {
         my jset waypointLayer [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_PrimaryWaypointHelper
         next
         my initFields_PrimaryWaypointHelper
     }
@@ -45,6 +47,7 @@ oo::define ::PrimaryWaypointHelper {
         my jset waypointLayer $waypointLayer
     }
 }
+jregisterclass {org.allbinary.game.input.form.PrimaryWaypointHelper} ::PrimaryWaypointHelper
 
 namespace eval ::PrimaryWaypointHelper {
     variable instanceValue {}

@@ -23,11 +23,14 @@ oo::class create ::OpenGLESGL10ImageFactory {
 }
 
 oo::define ::OpenGLESGL10ImageFactory {
+    method initDefaults_OpenGLESGL10ImageFactory {} {
+    }
     method initFields_OpenGLESGL10ImageFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESGL10ImageFactory
         next
         my initFields_OpenGLESGL10ImageFactory
     }
@@ -37,6 +40,7 @@ oo::define ::OpenGLESGL10ImageFactory {
         return [::OpenGLESGL10Image new $image $bitmapFactory $textureFactory]
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLESGL10ImageFactory} ::OpenGLESGL10ImageFactory
 
 namespace eval ::OpenGLESGL10ImageFactory {
 }

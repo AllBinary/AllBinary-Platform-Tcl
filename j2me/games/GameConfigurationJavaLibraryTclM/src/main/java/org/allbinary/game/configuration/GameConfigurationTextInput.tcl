@@ -22,16 +22,18 @@ oo::class create ::GameConfigurationTextInput {
 }
 
 oo::define ::GameConfigurationTextInput {
-    method initFields_GameConfigurationTextInput {} {
+    method initDefaults_GameConfigurationTextInput {} {
         my jset label {}
         my jset text {}
+    }
+    method initFields_GameConfigurationTextInput {} {
         my jset label [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset text [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
     
-
     constructor {label text} {
+        my initDefaults_GameConfigurationTextInput
         next
         my initFields_GameConfigurationTextInput
         my setText $text
@@ -61,6 +63,7 @@ oo::define ::GameConfigurationTextInput {
     }
     
 }
+jregisterclass {org.allbinary.game.configuration.GameConfigurationTextInput} ::GameConfigurationTextInput
 
 namespace eval ::GameConfigurationTextInput {
     variable hashtableValue {}

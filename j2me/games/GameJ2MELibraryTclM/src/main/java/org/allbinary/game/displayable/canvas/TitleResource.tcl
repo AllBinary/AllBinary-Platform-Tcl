@@ -22,15 +22,19 @@ oo::class create ::TitleResource {
 }
 
 oo::define ::TitleResource {
+    method initDefaults_TitleResource {} {
+    }
     method initFields_TitleResource {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TitleResource
         next
         my initFields_TitleResource
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.TitleResource} ::TitleResource
 
 namespace eval ::TitleResource {
     variable RESOURCE_TITLEValue {}

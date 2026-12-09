@@ -22,16 +22,20 @@ oo::class create ::RendererInitializedStupidTimerFactory {
 }
 
 oo::define ::RendererInitializedStupidTimerFactory {
+    method initDefaults_RendererInitializedStupidTimerFactory {} {
+    }
     method initFields_RendererInitializedStupidTimerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RendererInitializedStupidTimerFactory
         next
         my initFields_RendererInitializedStupidTimerFactory
     }
     
 }
+jregisterclass {org.allbinary.time.RendererInitializedStupidTimerFactory} ::RendererInitializedStupidTimerFactory
 
 namespace eval ::RendererInitializedStupidTimerFactory {
     variable instanceValue {}

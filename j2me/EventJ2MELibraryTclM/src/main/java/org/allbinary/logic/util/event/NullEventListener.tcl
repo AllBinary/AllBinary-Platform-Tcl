@@ -22,11 +22,14 @@ oo::class create ::NullEventListener {
 }
 
 oo::define ::NullEventListener {
+    method initDefaults_NullEventListener {} {
+    }
     method initFields_NullEventListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullEventListener
         next
         my initFields_NullEventListener
     }
@@ -35,6 +38,7 @@ oo::define ::NullEventListener {
     method onEvent {eventObject} {
     }
 }
+jregisterclass {org.allbinary.logic.util.event.NullEventListener} ::NullEventListener {::EventListenerInterface}
 
 namespace eval ::NullEventListener {
     variable NULL_EVENT_LISTENERValue {}

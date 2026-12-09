@@ -23,12 +23,14 @@ oo::class create ::MultiPlayerGameLayer {
 }
 
 oo::define ::MultiPlayerGameLayer {
+    method initDefaults_MultiPlayerGameLayer {} {
+    }
     method initFields_MultiPlayerGameLayer {} {
         return
     }
     
-
     constructor {remoteInfo groupInterface name layerInfo viewPosition} {
+        my initDefaults_MultiPlayerGameLayer
         next $groupInterface $name $layerInfo $viewPosition
         my initFields_MultiPlayerGameLayer
     }
@@ -51,6 +53,7 @@ oo::define ::MultiPlayerGameLayer {
         return 0
     }
 }
+jregisterclass {org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer} ::MultiPlayerGameLayer {::MultiPlayerGameLayerInterface}
 
 namespace eval ::MultiPlayerGameLayer {
 }

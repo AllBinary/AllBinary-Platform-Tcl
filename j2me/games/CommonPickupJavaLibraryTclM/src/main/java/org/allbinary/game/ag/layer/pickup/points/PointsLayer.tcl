@@ -23,14 +23,16 @@ oo::class create ::PointsLayer {
 }
 
 oo::define ::PointsLayer {
-    method initFields_PointsLayer {} {
+    method initDefaults_PointsLayer {} {
         my jset points 0
+    }
+    method initFields_PointsLayer {} {
         
         return
     }
     
-
     constructor {points} {
+        my initDefaults_PointsLayer
         next [[::StringUtil::getInstance] jget EMPTY_STRING] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] 0 0] [::ViewPosition::getInstanceD]
         my initFields_PointsLayer
         my jset points $points
@@ -45,6 +47,7 @@ oo::define ::PointsLayer {
         $scoreableInterface addPoints [my jget points]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.points.PointsLayer} ::PointsLayer
 
 namespace eval ::PointsLayer {
 }

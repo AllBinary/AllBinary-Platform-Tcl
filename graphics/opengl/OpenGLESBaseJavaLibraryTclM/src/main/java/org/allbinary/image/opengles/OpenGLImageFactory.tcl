@@ -22,20 +22,24 @@ oo::class create ::OpenGLImageFactory {
 }
 
 oo::define ::OpenGLImageFactory {
+    method initDefaults_OpenGLImageFactory {} {
+    }
     method initFields_OpenGLImageFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLImageFactory
         next
         my initFields_OpenGLImageFactory
     }
     
 
     method getInstance {image bitmapFactory textureFactory} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLImageFactory} ::OpenGLImageFactory
 
 namespace eval ::OpenGLImageFactory {
     variable NULL_OPENGL_IMAGE_FACTORYValue {}

@@ -22,11 +22,14 @@ oo::class create ::NullRecordFilter {
 }
 
 oo::define ::NullRecordFilter {
+    method initDefaults_NullRecordFilter {} {
+    }
     method initFields_NullRecordFilter {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullRecordFilter
         next
         my initFields_NullRecordFilter
     }
@@ -36,6 +39,7 @@ oo::define ::NullRecordFilter {
         return true
     }
 }
+jregisterclass {org.allbinary.game.configuration.persistance.NullRecordFilter} ::NullRecordFilter {::RecordFilter}
 
 namespace eval ::NullRecordFilter {
     variable NULL_RECORD_FILTERValue {}

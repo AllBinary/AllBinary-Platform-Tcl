@@ -113,9 +113,12 @@ oo::define ::SpriteIndexedAnimation {
         [my jget sprite] setFrame $frame
     }
     
-
-    method getFrame {} {
+    method getFrame {args} {
+        if {[llength $args] == 0} {
         return [[my jget sprite] getFrame]
+            return
+        }
+        return [next {*}$args]
     }
     
 

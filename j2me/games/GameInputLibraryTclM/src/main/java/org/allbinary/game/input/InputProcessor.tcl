@@ -22,13 +22,16 @@ oo::class create ::InputProcessor {
 }
 
 oo::define ::InputProcessor {
-    method initFields_InputProcessor {} {
+    method initDefaults_InputProcessor {} {
         my jset gameInputStrings {}
+    }
+    method initFields_InputProcessor {} {
         my jset gameInputStrings [::GameInputStrings::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_InputProcessor
         next
         my initFields_InputProcessor
     }
@@ -41,6 +44,7 @@ oo::define ::InputProcessor {
     method keyReleasedByDevice {canvas keyCode deviceId} {
     }
 }
+jregisterclass {org.allbinary.game.input.InputProcessor} ::InputProcessor
 
 namespace eval ::InputProcessor {
 }

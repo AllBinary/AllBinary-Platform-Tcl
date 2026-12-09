@@ -22,15 +22,18 @@ oo::class create ::VelocityInterfaceCompositeInterface {
 }
 
 oo::define ::VelocityInterfaceCompositeInterface {
+    method initDefaults_VelocityInterfaceCompositeInterface {} {
+    }
     method initFields_VelocityInterfaceCompositeInterface {} {
         return
     }
     
 
     method getVelocityProperties {} {
-        error [jexception AbstractMethodError getVelocityProperties]
+        ::error [jexception AbstractMethodError getVelocityProperties]
     }
 }
+jregisterclass {org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface} ::VelocityInterfaceCompositeInterface
 
 namespace eval ::VelocityInterfaceCompositeInterface {
 }

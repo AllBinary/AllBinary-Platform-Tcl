@@ -22,20 +22,23 @@ oo::class create ::BasicCompositeEventHandlerInterface {
 }
 
 oo::define ::BasicCompositeEventHandlerInterface {
+    method initDefaults_BasicCompositeEventHandlerInterface {} {
+    }
     method initFields_BasicCompositeEventHandlerInterface {} {
         return
     }
     
 
     method getEventHandler {} {
-        error [jexception AbstractMethodError getEventHandler]
+        ::error [jexception AbstractMethodError getEventHandler]
     }
     
 
     method setEventHandler {basicEventHandlerInterface} {
-        error [jexception AbstractMethodError setEventHandler]
+        ::error [jexception AbstractMethodError setEventHandler]
     }
 }
+jregisterclass {org.allbinary.logic.util.event.handler.BasicCompositeEventHandlerInterface} ::BasicCompositeEventHandlerInterface
 
 namespace eval ::BasicCompositeEventHandlerInterface {
 }

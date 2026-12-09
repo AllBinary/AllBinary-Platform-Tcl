@@ -22,17 +22,20 @@ oo::class create ::CanvasUtil {
 }
 
 oo::define ::CanvasUtil {
+    method initDefaults_CanvasUtil {} {
+    }
     method initFields_CanvasUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_CanvasUtil
         next
         my initFields_CanvasUtil
     }
     
 }
+jregisterclass {org.allbinary.game.displayable.canvas.CanvasUtil} ::CanvasUtil
 
 namespace eval ::CanvasUtil {
     proc getKeyName {key} {

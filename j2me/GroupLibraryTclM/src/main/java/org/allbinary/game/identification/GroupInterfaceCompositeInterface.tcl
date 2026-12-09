@@ -22,15 +22,18 @@ oo::class create ::GroupInterfaceCompositeInterface {
 }
 
 oo::define ::GroupInterfaceCompositeInterface {
+    method initDefaults_GroupInterfaceCompositeInterface {} {
+    }
     method initFields_GroupInterfaceCompositeInterface {} {
         return
     }
     
 
     method getGroupInterface {} {
-        error [jexception AbstractMethodError getGroupInterface]
+        ::error [jexception AbstractMethodError getGroupInterface]
     }
 }
+jregisterclass {org.allbinary.game.identification.GroupInterfaceCompositeInterface} ::GroupInterfaceCompositeInterface
 
 namespace eval ::GroupInterfaceCompositeInterface {
 }

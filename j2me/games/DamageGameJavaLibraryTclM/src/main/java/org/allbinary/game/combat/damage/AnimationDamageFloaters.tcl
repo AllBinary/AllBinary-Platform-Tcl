@@ -47,7 +47,7 @@ oo::define ::AnimationDamageFloaters {
         my initFields_AnimationDamageFloaters
         my jset animationInterfaceArray $animationInterfaceArray
         for {set index [jint [expr {[[my jget animationInterfaceArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
-            [[my jget animationInterfaceArray] get $index] setFrame [expr {[[[my jget animationInterfaceArray] get $index] getSize] - 1}]
+            [[my jget animationInterfaceArray] get $index] setFrame [jint [expr {[[[my jget animationInterfaceArray] get $index] getSize] - 1}]]
         }
         my jset layerInterface $layerInterface
         my jset circularIndexUtil [::CircularIndexUtil::createInstance [[my jget animationInterfaceArray] length]]

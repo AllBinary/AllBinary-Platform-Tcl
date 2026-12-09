@@ -23,13 +23,15 @@ oo::class create ::GeographicMapTopViewGameLayerBehavior1 {
 }
 
 oo::define ::GeographicMapTopViewGameLayerBehavior1 {
-    method initFields_GeographicMapTopViewGameLayerBehavior1 {} {
+    method initDefaults_GeographicMapTopViewGameLayerBehavior1 {} {
         my jset logUtil {}
         my jset gravityUtil {}
         my jset geographicMapBehavior {}
         my jset autoStepBlocks false
         my jset offsetY 0
         my jset previousGeographicMapCellPosition {}
+    }
+    method initFields_GeographicMapTopViewGameLayerBehavior1 {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset gravityUtil [::GravityUtil::getInstance]
         my jset geographicMapBehavior [::MultiGeographicMapBehavior new]
@@ -39,16 +41,17 @@ oo::define ::GeographicMapTopViewGameLayerBehavior1 {
         return
     }
     
-
     constructor {maxGravityActionIndex autoStepBlocks offsetY} {
+        my initDefaults_GeographicMapTopViewGameLayerBehavior1
         next $maxGravityActionIndex
         my initFields_GeographicMapTopViewGameLayerBehavior1
         my jset autoStepBlocks $autoStepBlocks
         my jset offsetY $offsetY
     }
     
-
-    method gravity {velocityProperties geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition} {
+    method gravity {args} {
+        if {[llength $args] == 4} {
+            lassign $args velocityProperties geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition
         if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
             [my jget geographicMapBehavior] getCellTypeAt $geographicMapInterfaceArray $geographicMapCellTypeArray $geographicMapCellPosition
             set hasSolidBlock [my hasSolidBlock $geographicMapInterfaceArray $geographicMapCellTypeArray]
@@ -59,26 +62,29 @@ oo::define ::GeographicMapTopViewGameLayerBehavior1 {
             } else {
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method getPosition {geographicMapInterfaceArray layer x y} {
-        set xCellPosition [expr {[expr {[$layer getXP] + [expr {-$x}]}] + [$layer getWidth]}]
-        set yCellPosition [expr {[expr {[$layer getYP] + [expr {-$y}]}] + [$layer getHeight]}]
+        set xCellPosition [jint [expr {[jint [expr {[$layer getXP] + [expr {-$x}]}]] + [$layer getWidth]}]]
+        set yCellPosition [jint [expr {[jint [expr {[$layer getYP] + [expr {-$y}]}]] + [$layer getHeight]}]]
         return [[$geographicMapInterfaceArray get 0] getCellPositionAtXYNoThrow $xCellPosition $yCellPosition]
     }
     
 
     method getLeftPosition {geographicMapInterfaceArray layer} {
         set xCellPosition [$layer getXP]
-        set yCellPosition [expr {[$layer getYP] + [$layer getHeight]}]
+        set yCellPosition [jint [expr {[$layer getYP] + [$layer getHeight]}]]
         return [[$geographicMapInterfaceArray get 0] getCellPositionAtXYNoThrow $xCellPosition $yCellPosition]
     }
     
 
     method getRightPosition {geographicMapInterfaceArray layer} {
-        set xCellPosition [expr {[$layer getXP] + [$layer getWidth]}]
-        set yCellPosition [expr {[$layer getYP] + [$layer getHeight]}]
+        set xCellPosition [jint [expr {[$layer getXP] + [$layer getWidth]}]]
+        set yCellPosition [jint [expr {[$layer getYP] + [$layer getHeight]}]]
         return [[$geographicMapInterfaceArray get 0] getCellPositionAtXYNoThrow $xCellPosition $yCellPosition]
     }
     
@@ -108,14 +114,15 @@ oo::define ::GeographicMapTopViewGameLayerBehavior1 {
 
     method moveAndLand {geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition velocityProperties layer x y} {
         if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
-            set topViewCharacterInterface ($layer)
+            set topViewCharacterInterface $layer
             $topViewCharacterInterface terrainMove $geographicMapInterfaceArray $geographicMapCellTypeArray $x $y
         } else {
         }
     }
     
-
-    method move {geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer x y} {
+    method move {args} {
+        if {[llength $args] == 6} {
+            lassign $args geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer x y
         set geographicMapCellPosition [my getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation $geographicMapInterfaceArray $geographicMapCellTypeArray $velocityProperties $layer $x $y]
         my moveAndLand $geographicMapInterfaceArray $geographicMapCellTypeArray $geographicMapCellPosition $velocityProperties $layer $x $y
         if {[expr {$geographicMapCellPosition eq [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
@@ -123,24 +130,27 @@ oo::define ::GeographicMapTopViewGameLayerBehavior1 {
         } else {
             return true
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method left {geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer} {
         set geographicMapCellPosition [my getLeftPosition $geographicMapInterfaceArray $layer]
         if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
-            set possibleStepGeographicMapCellPosition [[[$geographicMapInterfaceArray get 0] getGeographicMapCellPositionFactory] getAt [$geographicMapCellPosition getColumn] [expr {[$geographicMapCellPosition getRow] - 1}]]
+            set possibleStepGeographicMapCellPosition [[[$geographicMapInterfaceArray get 0] getGeographicMapCellPositionFactory] getAt [$geographicMapCellPosition getColumn] [jint [expr {[$geographicMapCellPosition getRow] - 1}]]]
             [my jget geographicMapBehavior] getCellTypeAt $geographicMapInterfaceArray $geographicMapCellTypeArray $possibleStepGeographicMapCellPosition
             set hasSolidBlock [my hasSolidBlock $geographicMapInterfaceArray $geographicMapCellTypeArray]
             if {$hasSolidBlock} {
                 if {[my jget autoStepBlocks]} {
-                    set topViewCharacterInterface ($layer)
+                    set topViewCharacterInterface $layer
                     $topViewCharacterInterface leftp
                 } else {
                     [$velocityProperties getVelocityXBasicDecimalP] setint 0
                 }
             } else {
-                set topViewCharacterInterface ($layer)
+                set topViewCharacterInterface $layer
                 $topViewCharacterInterface leftp
             }
         }
@@ -150,23 +160,24 @@ oo::define ::GeographicMapTopViewGameLayerBehavior1 {
     method right {geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer} {
         set geographicMapCellPosition [my getRightPosition $geographicMapInterfaceArray $layer]
         if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
-            set possibleStepGeographicMapCellPosition [[[$geographicMapInterfaceArray get 0] getGeographicMapCellPositionFactory] getAt [$geographicMapCellPosition getColumn] [expr {[$geographicMapCellPosition getRow] - 1}]]
+            set possibleStepGeographicMapCellPosition [[[$geographicMapInterfaceArray get 0] getGeographicMapCellPositionFactory] getAt [$geographicMapCellPosition getColumn] [jint [expr {[$geographicMapCellPosition getRow] - 1}]]]
             [my jget geographicMapBehavior] getCellTypeAt $geographicMapInterfaceArray $geographicMapCellTypeArray $possibleStepGeographicMapCellPosition
             set hasSolidBlock [my hasSolidBlock $geographicMapInterfaceArray $geographicMapCellTypeArray]
             if {$hasSolidBlock} {
                 if {[my jget autoStepBlocks]} {
-                    set topViewCharacterInterface ($layer)
+                    set topViewCharacterInterface $layer
                     $topViewCharacterInterface rightp
                 } else {
                     [$velocityProperties getVelocityXBasicDecimalP] setint 0
                 }
             } else {
-                set topViewCharacterInterface ($layer)
+                set topViewCharacterInterface $layer
                 $topViewCharacterInterface rightp
             }
         }
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.GeographicMapTopViewGameLayerBehavior1} ::GeographicMapTopViewGameLayerBehavior1
 
 namespace eval ::GeographicMapTopViewGameLayerBehavior1 {
 }

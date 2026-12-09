@@ -22,12 +22,14 @@ oo::class create ::CanvasDrawLineString {
 }
 
 oo::define ::CanvasDrawLineString {
-    method initFields_CanvasDrawLineString {} {
+    method initDefaults_CanvasDrawLineString {} {
         my jset drawStringUtil {}
         my jset myFontProcessor {}
         my jset x 0
         my jset y 0
         my jset fontHeight 0
+    }
+    method initFields_CanvasDrawLineString {} {
         my jset drawStringUtil [::DrawStringUtil::getInstance]
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
         
@@ -36,8 +38,8 @@ oo::define ::CanvasDrawLineString {
         return
     }
     
-
     constructor {x y} {
+        my initDefaults_CanvasDrawLineString
         next
         my initFields_CanvasDrawLineString
         my jset x $x
@@ -54,9 +56,10 @@ oo::define ::CanvasDrawLineString {
 
     method paint {graphics string line} {
         [my jget myFontProcessor] process $graphics
-        [my jget drawStringUtil] drawCenterString $graphics $string 0 [string length $string] [my jget x] [jint [expr {[my jget y] + ([jint [expr {$line * [my jget fontHeight]}]])}]]
+        [my jget drawStringUtil] drawCenterString $graphics $string 0 [string length $string] [my jget x] [jint [expr {[my jget y] + [jint [expr {$line * [my jget fontHeight]}]]}]]
     }
 }
+jregisterclass {org.allbinary.graphics.draw.CanvasDrawLineString} ::CanvasDrawLineString {::UpdateMyFontInterface}
 
 namespace eval ::CanvasDrawLineString {
     variable NULL_CANVAS_DRAW_LINE_STRINGValue {}

@@ -22,11 +22,14 @@ oo::class create ::RTSLayer2LogHelper {
 }
 
 oo::define ::RTSLayer2LogHelper {
+    method initDefaults_RTSLayer2LogHelper {} {
+    }
     method initFields_RTSLayer2LogHelper {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RTSLayer2LogHelper
         next
         my initFields_RTSLayer2LogHelper
     }
@@ -72,6 +75,7 @@ oo::define ::RTSLayer2LogHelper {
     method buildingRight {} {
     }
 }
+jregisterclass {org.allbinary.game.layer.RTSLayer2LogHelper} ::RTSLayer2LogHelper
 
 namespace eval ::RTSLayer2LogHelper {
     variable instanceValue {}

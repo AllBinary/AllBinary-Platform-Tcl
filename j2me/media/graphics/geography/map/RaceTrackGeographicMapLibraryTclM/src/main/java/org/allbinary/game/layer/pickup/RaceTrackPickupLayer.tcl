@@ -23,14 +23,16 @@ oo::class create ::RaceTrackPickupLayer {
 }
 
 oo::define ::RaceTrackPickupLayer {
-    method initFields_RaceTrackPickupLayer {} {
+    method initDefaults_RaceTrackPickupLayer {} {
         my jset viewPositionEventHandler {}
+    }
+    method initFields_RaceTrackPickupLayer {} {
         my jset viewPositionEventHandler [::ViewPositionEventHandler::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_RaceTrackPickupLayer
         next [::RaceTrackPickupLayer::staticGet_NAME] [::RemoteInfo::staticGet_REMOTE_INFO] 0 [::CountedPickedUpLayerInterfaceFactory::staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY] [[::NullAnimationFactory::getFactoryInstance] getInstance 0] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] 0 0] [::TileLayerPositionIntoViewPosition new]
         my initFields_RaceTrackPickupLayer
     }
@@ -44,12 +46,13 @@ oo::define ::RaceTrackPickupLayer {
     
 
     method setDestroyed {destroyed} {
-        next $destroyed
+        my [jsupermethod [self class] setDestroyed] $destroyed
         if {[my isDestroyed]} {
             [my jget viewPositionEventHandler] removeListener [self]
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.RaceTrackPickupLayer} ::RaceTrackPickupLayer
 
 namespace eval ::RaceTrackPickupLayer {
     variable NAMEValue {}

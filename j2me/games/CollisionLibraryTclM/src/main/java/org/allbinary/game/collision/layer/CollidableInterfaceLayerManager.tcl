@@ -23,16 +23,19 @@ oo::class create ::CollidableInterfaceLayerManager {
 }
 
 oo::define ::CollidableInterfaceLayerManager {
+    method initDefaults_CollidableInterfaceLayerManager {} {
+    }
     method initFields_CollidableInterfaceLayerManager {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_CollidableInterfaceLayerManager
         next [::LayerManagerNoDebug::getInstance]
         my initFields_CollidableInterfaceLayerManager
     }
 }
+jregisterclass {org.allbinary.game.collision.layer.CollidableInterfaceLayerManager} ::CollidableInterfaceLayerManager
 
 namespace eval ::CollidableInterfaceLayerManager {
 }

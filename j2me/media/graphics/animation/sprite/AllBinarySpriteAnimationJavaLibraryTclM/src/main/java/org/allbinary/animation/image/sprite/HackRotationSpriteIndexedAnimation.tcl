@@ -23,17 +23,19 @@ oo::class create ::HackRotationSpriteIndexedAnimation {
 }
 
 oo::define ::HackRotationSpriteIndexedAnimation {
-    method initFields_HackRotationSpriteIndexedAnimation {} {
+    method initDefaults_HackRotationSpriteIndexedAnimation {} {
         my jset sprite {}
         my jset image {}
+    }
+    method initFields_HackRotationSpriteIndexedAnimation {} {
         
         
         return
     }
     
-
     constructor {sprite image angleInfo animationBehavior} {
-        next $angleInfo [::CircularIndexUtil::createInstance [expr {360 / [[$angleInfo getAngleIncrementInfo] getAngleIncrement]}]] $animationBehavior
+        my initDefaults_HackRotationSpriteIndexedAnimation
+        next $angleInfo [::CircularIndexUtil::createInstance [jdiv 360 [jint [[$angleInfo getAngleIncrementInfo] getAngleIncrement]]]] $animationBehavior
         my initFields_HackRotationSpriteIndexedAnimation
         my jset sprite $sprite
         my jset image $image
@@ -81,9 +83,12 @@ oo::define ::HackRotationSpriteIndexedAnimation {
         [my jget sprite] setFrame $frame
     }
     
-
-    method getFrame {} {
+    method getFrame {args} {
+        if {[llength $args] == 0} {
         return [[my jget sprite] getFrame]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -95,6 +100,7 @@ oo::define ::HackRotationSpriteIndexedAnimation {
         return [::PrimitiveIntUtil::getArrayInstance]
     }
 }
+jregisterclass {org.allbinary.animation.image.sprite.HackRotationSpriteIndexedAnimation} ::HackRotationSpriteIndexedAnimation
 
 namespace eval ::HackRotationSpriteIndexedAnimation {
 }

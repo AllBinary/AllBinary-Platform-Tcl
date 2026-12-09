@@ -22,12 +22,14 @@ oo::class create ::NullSpecialAnimationFactory {
 }
 
 oo::define ::NullSpecialAnimationFactory {
+    method initDefaults_NullSpecialAnimationFactory {} {
+    }
     method initFields_NullSpecialAnimationFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NullSpecialAnimationFactory
         next
         my initFields_NullSpecialAnimationFactory
     }
@@ -47,6 +49,7 @@ oo::define ::NullSpecialAnimationFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.NullSpecialAnimationFactory} ::NullSpecialAnimationFactory {::AnimationInterfaceFactoryInterface ::ProceduralAnimationInterfaceFactoryInterface}
 
 namespace eval ::NullSpecialAnimationFactory {
     variable NULL_SPECIAL_ANIMATION_FACTORYValue {}

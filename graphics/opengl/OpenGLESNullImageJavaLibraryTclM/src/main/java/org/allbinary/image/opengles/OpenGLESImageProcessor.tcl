@@ -22,11 +22,14 @@ oo::class create ::OpenGLESImageProcessor {
 }
 
 oo::define ::OpenGLESImageProcessor {
+    method initDefaults_OpenGLESImageProcessor {} {
+    }
     method initFields_OpenGLESImageProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESImageProcessor
         next
         my initFields_OpenGLESImageProcessor
     }
@@ -48,6 +51,7 @@ oo::define ::OpenGLESImageProcessor {
     method colorMask {gl red green blue alpha} {
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLESImageProcessor} ::OpenGLESImageProcessor
 
 namespace eval ::OpenGLESImageProcessor {
     variable instanceValue {}

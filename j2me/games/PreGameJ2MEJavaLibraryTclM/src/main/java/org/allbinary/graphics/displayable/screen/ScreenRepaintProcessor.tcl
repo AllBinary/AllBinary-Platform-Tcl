@@ -23,14 +23,16 @@ oo::class create ::ScreenRepaintProcessor {
 }
 
 oo::define ::ScreenRepaintProcessor {
-    method initFields_ScreenRepaintProcessor {} {
+    method initDefaults_ScreenRepaintProcessor {} {
         my jset displayable {}
+    }
+    method initFields_ScreenRepaintProcessor {} {
         
         return
     }
     
-
     constructor {displayable} {
+        my initDefaults_ScreenRepaintProcessor
         next
         my initFields_ScreenRepaintProcessor
         my jset displayable $displayable
@@ -41,6 +43,7 @@ oo::define ::ScreenRepaintProcessor {
         ::ScreenRepaintUtil::repaint [my jget displayable]
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.screen.ScreenRepaintProcessor} ::ScreenRepaintProcessor
 
 namespace eval ::ScreenRepaintProcessor {
 }

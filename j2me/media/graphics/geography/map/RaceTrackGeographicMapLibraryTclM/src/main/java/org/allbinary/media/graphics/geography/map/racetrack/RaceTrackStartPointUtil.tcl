@@ -22,16 +22,20 @@ oo::class create ::RaceTrackStartPointUtil {
 }
 
 oo::define ::RaceTrackStartPointUtil {
+    method initDefaults_RaceTrackStartPointUtil {} {
+    }
     method initFields_RaceTrackStartPointUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RaceTrackStartPointUtil
         next
         my initFields_RaceTrackStartPointUtil
     }
     
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackStartPointUtil} ::RaceTrackStartPointUtil
 
 namespace eval ::RaceTrackStartPointUtil {
     proc get {geographicMapInterface pathFindingInfo index} {
@@ -39,7 +43,7 @@ namespace eval ::RaceTrackStartPointUtil {
         set startPathFindingNode [$list get $index]
         set geographicMapCellPosition [$startPathFindingNode jget geographicMapCellPosition]
         set point [$geographicMapCellPosition getPoint]
-        return [[::PointFactory::getInstance] createXY [$point getX] [expr {[$point getY] + [[$geographicMapInterface getAllBinaryTiledLayer] getHalfCellHeight]}]]
+        return [[::PointFactory::getInstance] createXY [$point getX] [jint [expr {[$point getY] + [[$geographicMapInterface getAllBinaryTiledLayer] getHalfCellHeight]}]]]
     }
 }
 

@@ -23,15 +23,19 @@ oo::class create ::ABHashSet {
 }
 
 oo::define ::ABHashSet {
+    method initDefaults_ABHashSet {} {
+    }
     method initFields_ABHashSet {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ABHashSet
         next
         my initFields_ABHashSet
     }
 }
+jregisterclass {org.allbinary.util.ABHashSet} ::ABHashSet
 
 namespace eval ::ABHashSet {
 }

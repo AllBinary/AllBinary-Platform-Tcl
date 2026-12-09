@@ -23,24 +23,31 @@ oo::class create ::ScrollSelectionFormTempHorizontalDx {
 }
 
 oo::define ::ScrollSelectionFormTempHorizontalDx {
-    method initFields_ScrollSelectionFormTempHorizontalDx {} {
+    method initDefaults_ScrollSelectionFormTempHorizontalDx {} {
         my jset scrollSelectionForm {}
+    }
+    method initFields_ScrollSelectionFormTempHorizontalDx {} {
         
         return
     }
     
-
     constructor {scrollSelectionForm} {
+        my initDefaults_ScrollSelectionFormTempHorizontalDx
         next
         my initFields_ScrollSelectionFormTempHorizontalDx
         my jset scrollSelectionForm $scrollSelectionForm
     }
     
-
-    method getDx {index item dx dy} {
+    method getDx {args} {
+        if {[llength $args] == 4} {
+            lassign $args index item dx dy
         return [[my jget scrollSelectionForm] getSelectedIndexForPointTempHorizontalDx $index $item $dx $dy]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.form.ScrollSelectionFormTempHorizontalDx} ::ScrollSelectionFormTempHorizontalDx
 
 namespace eval ::ScrollSelectionFormTempHorizontalDx {
 }

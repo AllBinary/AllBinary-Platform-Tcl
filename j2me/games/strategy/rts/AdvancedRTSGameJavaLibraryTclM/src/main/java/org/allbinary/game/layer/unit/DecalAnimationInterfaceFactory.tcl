@@ -22,11 +22,14 @@ oo::class create ::DecalAnimationInterfaceFactory {
 }
 
 oo::define ::DecalAnimationInterfaceFactory {
+    method initDefaults_DecalAnimationInterfaceFactory {} {
+    }
     method initFields_DecalAnimationInterfaceFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DecalAnimationInterfaceFactory
         next
         my initFields_DecalAnimationInterfaceFactory
     }
@@ -43,6 +46,7 @@ oo::define ::DecalAnimationInterfaceFactory {
         return $animationInterfaceFactoryInterface
     }
 }
+jregisterclass {org.allbinary.game.layer.unit.DecalAnimationInterfaceFactory} ::DecalAnimationInterfaceFactory
 
 namespace eval ::DecalAnimationInterfaceFactory {
     variable instanceValue {}

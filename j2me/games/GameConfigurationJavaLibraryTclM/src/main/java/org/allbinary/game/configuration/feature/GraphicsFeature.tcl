@@ -23,16 +23,19 @@ oo::class create ::GraphicsFeature {
 }
 
 oo::define ::GraphicsFeature {
+    method initDefaults_GraphicsFeature {} {
+    }
     method initFields_GraphicsFeature {} {
         return
     }
     
-
     constructor {name} {
+        my initDefaults_GraphicsFeature
         next $name
         my initFields_GraphicsFeature
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.GraphicsFeature} ::GraphicsFeature
 
 namespace eval ::GraphicsFeature {
 }

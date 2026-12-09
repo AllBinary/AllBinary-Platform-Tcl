@@ -23,12 +23,14 @@ oo::class create ::CombatGameCanvas {
 }
 
 oo::define ::CombatGameCanvas {
+    method initDefaults_CombatGameCanvas {} {
+    }
     method initFields_CombatGameCanvas {} {
         return
     }
     
-
     constructor {cmdListener gameLayerManager highScoresFactoryInterface gameInitializationInterfaceFactoryInterface buffered} {
+        my initDefaults_CombatGameCanvas
         next $cmdListener $gameLayerManager $highScoresFactoryInterface $gameInitializationInterfaceFactoryInterface $buffered
         my initFields_CombatGameCanvas
     }
@@ -42,7 +44,7 @@ oo::define ::CombatGameCanvas {
 
     method initApp {abeClientInformation} {
         my CombatGameCanvas_init
-        next $abeClientInformation
+        my [jsupermethod [self class] initApp] $abeClientInformation
     }
     
 
@@ -52,18 +54,18 @@ oo::define ::CombatGameCanvas {
         set features [::Features::getInstance]
         set gameFeatureFactory [::GameFeatureFactory::getInstance]
         if {[expr {[$features isFeature [$gameFeatureFactory jget DROPPED_ITEMS]] && [$features isFeature [$gameFeatureFactory jget DROPPED_ITEMS_FROM_DEATH]]}]} {
-            ::CombatGameCanvas::staticSet_basicLayerProcessor [jarray 2 {}]
+            ::CombatGameCanvas::staticSet_basicLayerProcessor [jarray 2 {} {ClassOrInterfaceType}]
             [::CombatGameCanvas::staticGet_basicLayerProcessor] set 0 [::DestroyedLayerProcessor::getInstance]
             [::CombatGameCanvas::staticGet_basicLayerProcessor] set 1 [::DropLayerProcessor::getInstance]
         } else {
-            ::CombatGameCanvas::staticSet_basicLayerProcessor [jarray 1 {}]
+            ::CombatGameCanvas::staticSet_basicLayerProcessor [jarray 1 {} {ClassOrInterfaceType}]
             [::CombatGameCanvas::staticGet_basicLayerProcessor] set 0 [::DestroyedLayerProcessor::getInstance]
         }
     }
     
 
     method processPlayingGame {} {
-        next
+        my [jsupermethod [self class] processPlayingGame]
         for {set index [[::CombatGameCanvas::staticGet_basicLayerProcessor] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
             [[::CombatGameCanvas::staticGet_basicLayerProcessor] get $index] process [my jget gameLayerManager]
         }
@@ -71,7 +73,7 @@ oo::define ::CombatGameCanvas {
     
 
     method cleanupGame {} {
-        next
+        my [jsupermethod [self class] cleanupGame]
         for {set index [[::CombatGameCanvas::staticGet_basicLayerProcessor] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
             [[[::CombatGameCanvas::staticGet_basicLayerProcessor] get $index] getList] clear
         }
@@ -86,6 +88,7 @@ oo::define ::CombatGameCanvas {
         [my jget gameLayerManager] cleanup
     }
 }
+jregisterclass {org.allbinary.game.combat.canvas.CombatGameCanvas} ::CombatGameCanvas
 
 namespace eval ::CombatGameCanvas {
     variable basicLayerProcessorValue {}
@@ -95,7 +98,7 @@ namespace eval ::CombatGameCanvas {
         variable basicLayerProcessorSet
         if {!$basicLayerProcessorSet} {
             set basicLayerProcessorSet 1
-            set basicLayerProcessorValue [jarray 0 {}]
+            set basicLayerProcessorValue [jarray 0 {} {ClassOrInterfaceType}]
         }
         return $basicLayerProcessorValue
     }

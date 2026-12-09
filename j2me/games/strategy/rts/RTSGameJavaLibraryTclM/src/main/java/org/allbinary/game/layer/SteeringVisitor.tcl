@@ -23,13 +23,16 @@ oo::class create ::SteeringVisitor {
 }
 
 oo::define ::SteeringVisitor {
-    method initFields_SteeringVisitor {} {
+    method initDefaults_SteeringVisitor {} {
         my jset list {}
+    }
+    method initFields_SteeringVisitor {} {
         my jset list [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_SteeringVisitor
         next
         my initFields_SteeringVisitor
     }
@@ -39,6 +42,7 @@ oo::define ::SteeringVisitor {
         return [my jget list]
     }
 }
+jregisterclass {org.allbinary.game.layer.SteeringVisitor} ::SteeringVisitor
 
 namespace eval ::SteeringVisitor {
 }

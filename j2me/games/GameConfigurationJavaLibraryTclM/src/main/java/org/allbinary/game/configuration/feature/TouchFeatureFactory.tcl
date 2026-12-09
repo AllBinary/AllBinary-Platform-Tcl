@@ -22,11 +22,13 @@ oo::class create ::TouchFeatureFactory {
 }
 
 oo::define ::TouchFeatureFactory {
-    method initFields_TouchFeatureFactory {} {
+    method initDefaults_TouchFeatureFactory {} {
         my jset TOUCH_ENABLED {}
         my jset SHOW_SCREEN_BUTTONS {}
         my jset AUTO_HIDE_SHOW_SCREEN_BUTTONS {}
         my jset HIDE_SCREEN_BUTTONS {}
+    }
+    method initFields_TouchFeatureFactory {} {
         my jset TOUCH_ENABLED [::TouchFeature new "Touch Enabled"]
         my jset SHOW_SCREEN_BUTTONS [::TouchFeature new "Show"]
         my jset AUTO_HIDE_SHOW_SCREEN_BUTTONS [::TouchFeature new "Auto Hide (One Level)"]
@@ -35,12 +37,13 @@ oo::define ::TouchFeatureFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchFeatureFactory
         next
         my initFields_TouchFeatureFactory
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.TouchFeatureFactory} ::TouchFeatureFactory
 
 namespace eval ::TouchFeatureFactory {
     variable instanceValue {}

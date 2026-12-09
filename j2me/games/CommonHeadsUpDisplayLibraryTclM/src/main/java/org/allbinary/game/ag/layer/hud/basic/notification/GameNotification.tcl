@@ -22,10 +22,12 @@ oo::class create ::GameNotification {
 }
 
 oo::define ::GameNotification {
-    method initFields_GameNotification {} {
+    method initDefaults_GameNotification {} {
         my jset stringList {}
         my jset timeList {}
         my jset colorList {}
+    }
+    method initFields_GameNotification {} {
         my jset stringList [::BasicArrayListD new]
         my jset timeList [::BasicArrayListD new]
         my jset colorList [::BasicArrayListD new]
@@ -33,6 +35,7 @@ oo::define ::GameNotification {
     }
 
     constructor {} {
+        my initDefaults_GameNotification
         next
         my initFields_GameNotification
     }
@@ -58,6 +61,7 @@ oo::define ::GameNotification {
         return [[my jget stringList] size]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.notification.GameNotification} ::GameNotification
 
 namespace eval ::GameNotification {
     variable NULL_GAME_NOTIFICATION_EVENTValue {}

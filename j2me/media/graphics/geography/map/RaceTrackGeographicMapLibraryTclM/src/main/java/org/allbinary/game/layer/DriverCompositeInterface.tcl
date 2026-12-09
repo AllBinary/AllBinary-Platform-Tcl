@@ -22,15 +22,18 @@ oo::class create ::DriverCompositeInterface {
 }
 
 oo::define ::DriverCompositeInterface {
+    method initDefaults_DriverCompositeInterface {} {
+    }
     method initFields_DriverCompositeInterface {} {
         return
     }
     
 
     method getDriver {} {
-        error [jexception AbstractMethodError getDriver]
+        ::error [jexception AbstractMethodError getDriver]
     }
 }
+jregisterclass {org.allbinary.game.layer.DriverCompositeInterface} ::DriverCompositeInterface
 
 namespace eval ::DriverCompositeInterface {
 }

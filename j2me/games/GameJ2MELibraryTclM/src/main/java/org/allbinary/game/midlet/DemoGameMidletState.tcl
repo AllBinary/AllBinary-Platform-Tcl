@@ -22,16 +22,19 @@ oo::class create ::DemoGameMidletState {
 }
 
 oo::define ::DemoGameMidletState {
+    method initDefaults_DemoGameMidletState {} {
+    }
     method initFields_DemoGameMidletState {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_DemoGameMidletState
         next
         my initFields_DemoGameMidletState
     }
 }
+jregisterclass {org.allbinary.game.midlet.DemoGameMidletState} ::DemoGameMidletState
 
 namespace eval ::DemoGameMidletState {
 }

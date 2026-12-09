@@ -10,16 +10,18 @@ oo::class create ::OpenGLESGraphics {
 }
 
 oo::define ::OpenGLESGraphics {
-    method initFields_OpenGLESGraphics {} {
+    method initDefaults_OpenGLESGraphics {} {
         my jset commonStrings {}
         my jset gl {}
+    }
+    method initFields_OpenGLESGraphics {} {
         my jset commonStrings [::CommonStrings::getInstance]
         my jset gl [::NullGL10::staticGet_NULL_GL10]
         return
     }
     
-
     constructor {} {
+        my initDefaults_OpenGLESGraphics
         next
         my initFields_OpenGLESGraphics
     }
@@ -55,9 +57,10 @@ oo::define ::OpenGLESGraphics {
     
 
     method setFontDebug {font fontDebug} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.device.OpenGLESGraphics} ::OpenGLESGraphics {::OpenGLSurfaceChangedInterface ::GraphicsInterface}
 
 namespace eval ::OpenGLESGraphics {
 }

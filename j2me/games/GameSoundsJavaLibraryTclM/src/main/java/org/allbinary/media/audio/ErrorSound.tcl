@@ -23,17 +23,20 @@ oo::class create ::ErrorSound {
 }
 
 oo::define ::ErrorSound {
+    method initDefaults_ErrorSound {} {
+    }
     method initFields_ErrorSound {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_ErrorSound
         next "resource:/wav/error.wav"
         my initFields_ErrorSound
     }
     
 }
+jregisterclass {org.allbinary.media.audio.ErrorSound} ::ErrorSound
 
 namespace eval ::ErrorSound {
     variable soundInterfaceValue {}

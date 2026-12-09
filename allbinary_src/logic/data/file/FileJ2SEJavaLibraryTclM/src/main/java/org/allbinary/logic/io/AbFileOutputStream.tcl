@@ -23,6 +23,8 @@ oo::class create ::AbFileOutputStream {
 }
 
 oo::define ::AbFileOutputStream {
+    method initDefaults_AbFileOutputStream {} {
+    }
     method initFields_AbFileOutputStream {} {
         return
     }
@@ -31,12 +33,13 @@ oo::define ::AbFileOutputStream {
     
     
     
-
     constructor {name append} {
+        my initDefaults_AbFileOutputStream
         next $name $append
         my initFields_AbFileOutputStream
     }
 }
+jregisterclass {org.allbinary.logic.io.AbFileOutputStream} ::AbFileOutputStream
 
 namespace eval ::AbFileOutputStream {
     proc createFromAbFile {file} {

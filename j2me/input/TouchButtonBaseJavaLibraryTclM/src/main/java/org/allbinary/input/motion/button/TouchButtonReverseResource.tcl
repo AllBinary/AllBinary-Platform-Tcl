@@ -23,17 +23,20 @@ oo::class create ::TouchButtonReverseResource {
 }
 
 oo::define ::TouchButtonReverseResource {
+    method initDefaults_TouchButtonReverseResource {} {
+    }
     method initFields_TouchButtonReverseResource {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchButtonReverseResource
         next "/touch_button_reverse_64_by_64.png" "/touch_button_reverse_hint_64_by_64.png"
         my initFields_TouchButtonReverseResource
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonReverseResource} ::TouchButtonReverseResource
 
 namespace eval ::TouchButtonReverseResource {
     variable instanceValue {}

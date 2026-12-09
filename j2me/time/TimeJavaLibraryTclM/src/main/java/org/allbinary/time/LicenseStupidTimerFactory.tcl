@@ -22,16 +22,20 @@ oo::class create ::LicenseStupidTimerFactory {
 }
 
 oo::define ::LicenseStupidTimerFactory {
+    method initDefaults_LicenseStupidTimerFactory {} {
+    }
     method initFields_LicenseStupidTimerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LicenseStupidTimerFactory
         next
         my initFields_LicenseStupidTimerFactory
     }
     
 }
+jregisterclass {org.allbinary.time.LicenseStupidTimerFactory} ::LicenseStupidTimerFactory
 
 namespace eval ::LicenseStupidTimerFactory {
     variable instanceValue {}

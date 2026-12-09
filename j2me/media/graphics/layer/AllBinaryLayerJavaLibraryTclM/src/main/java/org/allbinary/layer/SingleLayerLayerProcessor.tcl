@@ -23,22 +23,29 @@ oo::class create ::SingleLayerLayerProcessor {
 }
 
 oo::define ::SingleLayerLayerProcessor {
+    method initDefaults_SingleLayerLayerProcessor {} {
+    }
     method initFields_SingleLayerLayerProcessor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_SingleLayerLayerProcessor
         next [::SingleLayerLayerManager new]
         my initFields_SingleLayerLayerProcessor
     }
     
-
-    method process {allBinaryLayerManager} {
+    method process {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryLayerManager
         set layerManager [my getLayerManager]
         my processAt $allBinaryLayerManager [$layerManager getLayerAt 0] 0
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.layer.SingleLayerLayerProcessor} ::SingleLayerLayerProcessor
 
 namespace eval ::SingleLayerLayerProcessor {
 }

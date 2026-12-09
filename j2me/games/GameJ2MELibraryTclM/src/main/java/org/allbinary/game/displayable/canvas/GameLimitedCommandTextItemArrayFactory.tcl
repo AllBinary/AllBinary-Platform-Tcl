@@ -22,13 +22,16 @@ oo::class create ::GameLimitedCommandTextItemArrayFactory {
 }
 
 oo::define ::GameLimitedCommandTextItemArrayFactory {
-    method initFields_GameLimitedCommandTextItemArrayFactory {} {
+    method initDefaults_GameLimitedCommandTextItemArrayFactory {} {
         my jset commandTextItemArrayFactory {}
+    }
+    method initFields_GameLimitedCommandTextItemArrayFactory {} {
         my jset commandTextItemArrayFactory [::CommandTextItemArrayFactory new [::LimitCommandsVisitor new]]
         return
     }
 
     constructor {} {
+        my initDefaults_GameLimitedCommandTextItemArrayFactory
         next
         my initFields_GameLimitedCommandTextItemArrayFactory
     }
@@ -39,6 +42,7 @@ oo::define ::GameLimitedCommandTextItemArrayFactory {
         return [my jget commandTextItemArrayFactory]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameLimitedCommandTextItemArrayFactory} ::GameLimitedCommandTextItemArrayFactory
 
 namespace eval ::GameLimitedCommandTextItemArrayFactory {
     variable instanceValue {}

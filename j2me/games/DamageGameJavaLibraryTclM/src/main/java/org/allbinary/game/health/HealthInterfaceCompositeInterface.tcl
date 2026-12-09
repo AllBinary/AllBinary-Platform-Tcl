@@ -22,15 +22,18 @@ oo::class create ::HealthInterfaceCompositeInterface {
 }
 
 oo::define ::HealthInterfaceCompositeInterface {
+    method initDefaults_HealthInterfaceCompositeInterface {} {
+    }
     method initFields_HealthInterfaceCompositeInterface {} {
         return
     }
     
 
     method getHealthInterface {} {
-        error [jexception AbstractMethodError getHealthInterface]
+        ::error [jexception AbstractMethodError getHealthInterface]
     }
 }
+jregisterclass {org.allbinary.game.health.HealthInterfaceCompositeInterface} ::HealthInterfaceCompositeInterface
 
 namespace eval ::HealthInterfaceCompositeInterface {
 }

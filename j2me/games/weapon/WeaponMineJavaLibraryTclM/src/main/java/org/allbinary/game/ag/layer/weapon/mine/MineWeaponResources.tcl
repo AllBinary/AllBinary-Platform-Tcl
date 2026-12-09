@@ -23,10 +23,12 @@ oo::class create ::MineWeaponResources {
 }
 
 oo::define ::MineWeaponResources {
-    method initFields_MineWeaponResources {} {
+    method initDefaults_MineWeaponResources {} {
         my jset DROP_TEXT_RESOURCE {}
         my jset DROP_RESOURCE {}
         my jset DROP_ICON_RESOURCE {}
+    }
+    method initFields_MineWeaponResources {} {
         my jset DROP_TEXT_RESOURCE "/mine_drop_text_20_by_20.png"
         my jset DROP_RESOURCE "/mine_drop_20_by_20.png"
         my jset DROP_ICON_RESOURCE "/mine_drop_icon_20_by_20.png"
@@ -34,8 +36,8 @@ oo::define ::MineWeaponResources {
     }
     
     
-
     constructor {} {
+        my initDefaults_MineWeaponResources
         next
         my initFields_MineWeaponResources
         set ROOT "/mine"
@@ -44,10 +46,11 @@ oo::define ::MineWeaponResources {
         set SIZE_FOUR $SMALL
         set SIZE_FIVE $SMALL
         set SIZE_SIX $SMALL
-        set SIZE [jarrayfrom [list $SMALL $MEDIUM $SIZE_FOUR $SIZE_FIVE $SIZE_SIX]]
-        next $ROOT $SIZE
+        set SIZE [jarrayfrom [list $SMALL $MEDIUM $SIZE_FOUR $SIZE_FIVE $SIZE_SIX] {ClassOrInterfaceType}]
+        my [jsupermethod [self class] init] $ROOT $SIZE
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.weapon.mine.MineWeaponResources} ::MineWeaponResources
 
 namespace eval ::MineWeaponResources {
     variable instanceValue {}

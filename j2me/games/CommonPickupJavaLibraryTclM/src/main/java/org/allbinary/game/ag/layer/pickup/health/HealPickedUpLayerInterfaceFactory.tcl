@@ -23,15 +23,17 @@ oo::class create ::HealPickedUpLayerInterfaceFactory {
 }
 
 oo::define ::HealPickedUpLayerInterfaceFactory {
-    method initFields_HealPickedUpLayerInterfaceFactory {} {
+    method initDefaults_HealPickedUpLayerInterfaceFactory {} {
         my jset pool {}
+    }
+    method initFields_HealPickedUpLayerInterfaceFactory {} {
         my jset pool [::HealLayerCircularStaticPool new [::HealLayerFactory new] 1]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_HealPickedUpLayerInterfaceFactory
         next [[::PickedUpLayerTypeFactory::getInstance] jget HEAL] [::IconLayerFactory::getInstance [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::HealthResources::getInstance] jget RESOURCE]] getInstance 0] 10 10] [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::HealthResources::getInstance] jget RESOURCE]] getInstance 0]
         my initFields_HealPickedUpLayerInterfaceFactory
     }
@@ -47,6 +49,7 @@ oo::define ::HealPickedUpLayerInterfaceFactory {
         [my jget pool] visit $sourceLayerInterface
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.health.HealPickedUpLayerInterfaceFactory} ::HealPickedUpLayerInterfaceFactory {::PickupProcessorInterface}
 
 namespace eval ::HealPickedUpLayerInterfaceFactory {
     variable pickedUpLayerInterfaceFactoryInterfaceValue {}

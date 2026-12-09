@@ -22,13 +22,15 @@ oo::class create ::CharacterSetData {
 }
 
 oo::define ::CharacterSetData {
-    method initFields_CharacterSetData {} {
+    method initDefaults_CharacterSetData {} {
         my jset US_ASCII {}
         my jset ISO_8859_1 {}
         my jset UTF_8 {}
         my jset UTF_16 {}
         my jset UTF_16BE {}
         my jset UTF_16LE {}
+    }
+    method initFields_CharacterSetData {} {
         my jset US_ASCII "US-ASCII"
         my jset ISO_8859_1 "ISO-8859-1"
         my jset UTF_8 "UTF-8"
@@ -39,12 +41,13 @@ oo::define ::CharacterSetData {
     }
     
     
-
     constructor {} {
+        my initDefaults_CharacterSetData
         next
         my initFields_CharacterSetData
     }
 }
+jregisterclass {org.allbinary.logic.java.characters.CharacterSetData} ::CharacterSetData
 
 namespace eval ::CharacterSetData {
     variable instanceValue {}

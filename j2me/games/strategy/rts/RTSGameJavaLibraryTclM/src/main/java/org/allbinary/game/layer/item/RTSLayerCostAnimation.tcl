@@ -23,7 +23,7 @@ oo::class create ::RTSLayerCostAnimation {
 }
 
 oo::define ::RTSLayerCostAnimation {
-    method initFields_RTSLayerCostAnimation {} {
+    method initDefaults_RTSLayerCostAnimation {} {
         my jset logUtil {}
         my jset primitiveLongUtil {}
         my jset DOLLAR {}
@@ -34,6 +34,8 @@ oo::define ::RTSLayerCostAnimation {
         my jset len 0
         my jset adjustedCostX 0
         my jset fontHeight 0
+    }
+    method initFields_RTSLayerCostAnimation {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset primitiveLongUtil [::PrimitiveLongUtil::createPowerOfTen 10000]
         my jset DOLLAR "\$"
@@ -41,14 +43,14 @@ oo::define ::RTSLayerCostAnimation {
         
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset costString [[::NullUtil::getInstance] jget NULL_CHAR_ARRAY]
-        my jset len 0
-        my jset adjustedCostX 0
+        
+        
         my jset fontHeight 0
         return
     }
     
-
     constructor {image layerInterfaceFactoryInterface} {
+        my initDefaults_RTSLayerCostAnimation
         next
         my initFields_RTSLayerCostAnimation
         my jset image $image
@@ -73,7 +75,8 @@ oo::define ::RTSLayerCostAnimation {
     method onTechEvent {event} {
         try {
             my update
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "onTechEvent" $e
         }
@@ -89,13 +92,14 @@ oo::define ::RTSLayerCostAnimation {
 
     method paintXY {graphics x y} {
         [my jget myFontProcessor] process $graphics
-        next $graphics $x $y
-        set adjustedCostY [expr {[[my jget image] getHeight] - [my jget fontHeight]}]
+        my [jsupermethod [self class] paintXY] $graphics $x $y
+        set adjustedCostY [jint [expr {[[my jget image] getHeight] - [my jget fontHeight]}]]
         set xa [jint [expr {$x + 2}]]
         $graphics drawString [my jget DOLLAR] $xa [jint [expr {$y + $adjustedCostY}]] 0
         $graphics drawChars [my jget costString] 0 [my jget len] [jint [expr {$x + [my jget adjustedCostX]}]] [jint [expr {$y + $adjustedCostY}]] 0
     }
 }
+jregisterclass {org.allbinary.game.layer.item.RTSLayerCostAnimation} ::RTSLayerCostAnimation {::TechEventListenerInterface ::UpdateMyFontInterface}
 
 namespace eval ::RTSLayerCostAnimation {
 }

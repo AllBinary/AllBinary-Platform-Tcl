@@ -23,15 +23,17 @@ oo::class create ::ExceptionUtil {
 }
 
 oo::define ::ExceptionUtil {
-    method initFields_ExceptionUtil {} {
+    method initDefaults_ExceptionUtil {} {
         my jset NONE {}
+    }
+    method initFields_ExceptionUtil {} {
         my jset NONE "No Stack Trace"
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ExceptionUtil
         next
         my initFields_ExceptionUtil
     }
@@ -42,6 +44,7 @@ oo::define ::ExceptionUtil {
         return [my jget NONE]
     }
 }
+jregisterclass {org.allbinary.logic.java.exception.ExceptionUtil} ::ExceptionUtil
 
 namespace eval ::ExceptionUtil {
     variable instanceValue {}

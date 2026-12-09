@@ -11,16 +11,18 @@ oo::class create ::ObjectPermutationVisitor {
 }
 
 oo::define ::ObjectPermutationVisitor {
-    method initFields_ObjectPermutationVisitor {} {
+    method initDefaults_ObjectPermutationVisitor {} {
         my jset data {}
         my jset stringBuilder {}
+    }
+    method initFields_ObjectPermutationVisitor {} {
         
         my jset stringBuilder [::StringMaker new]
         return
     }
     
-
     constructor {data} {
+        my initDefaults_ObjectPermutationVisitor
         next
         my initFields_ObjectPermutationVisitor
         my jset data $data
@@ -33,23 +35,29 @@ oo::define ::ObjectPermutationVisitor {
         return [[::NullUtil::getInstance] jget NULL_OBJECT]
     }
     
-
-    method print {data} {
+    method print {args} {
+        if {[llength $args] == 1} {
+            lassign $args data
         set stringBuilder [::StringMaker new]
         my print $data $stringBuilder
-    }
-    
-
-    method print {data stringBuilder} {
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args data stringBuilder
         set tsUtil [::TsUtil::getInstance]
         set size [$data length]
         for {set i 0} {[expr {$i < $size}]} {jpostincr i 1} {
-            $stringBuilder appendint [jint [$tsUtil hashCode1 [$data get $i]]]
+            $stringBuilder appendint [$tsUtil hashCode1 [$data get $i]]
             $stringBuilder append [[::CommonSeps::getInstance] jget SPACE]
         }
-        puts [jstr [$stringBuilder toString]]
+        puts [jstr [jstr $stringBuilder]]
+            return
+        }
+        return [next {*}$args]
     }
+    
 }
+jregisterclass {org.allbinary.logic.math.permutations.ObjectPermutationVisitor} ::ObjectPermutationVisitor
 
 namespace eval ::ObjectPermutationVisitor {
 }

@@ -22,10 +22,13 @@ oo::class create ::BasicAnimationInterfaceFactoryInterface {
 }
 
 oo::define ::BasicAnimationInterfaceFactoryInterface {
+    method initDefaults_BasicAnimationInterfaceFactoryInterface {} {
+    }
     method initFields_BasicAnimationInterfaceFactoryInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.animation.BasicAnimationInterfaceFactoryInterface} ::BasicAnimationInterfaceFactoryInterface
 
 namespace eval ::BasicAnimationInterfaceFactoryInterface {
 }

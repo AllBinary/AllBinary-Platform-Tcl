@@ -23,22 +23,29 @@ oo::class create ::SWTRunnableProcessor {
 }
 
 oo::define ::SWTRunnableProcessor {
+    method initDefaults_SWTRunnableProcessor {} {
+    }
     method initFields_SWTRunnableProcessor {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_SWTRunnableProcessor
         next
         my initFields_SWTRunnableProcessor
     }
     
-
-    method process {display} {
+    method process {args} {
+        if {[llength $args] == 1 && [joverload $args {EclipseDisplay}]} {
+            lassign $args display
         [my jget runnable] run
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.emulator.swt.SWTRunnableProcessor} ::SWTRunnableProcessor
 
 namespace eval ::SWTRunnableProcessor {
     variable instanceRValue {}

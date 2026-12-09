@@ -21,15 +21,18 @@ oo::class create ::BuildingEventListenerInterface {
 }
 
 oo::define ::BuildingEventListenerInterface {
+    method initDefaults_BuildingEventListenerInterface {} {
+    }
     method initFields_BuildingEventListenerInterface {} {
         return
     }
     
 
     method onBuildingEvent {event} {
-        error [jexception AbstractMethodError onBuildingEvent]
+        ::error [jexception AbstractMethodError onBuildingEvent]
     }
 }
+jregisterclass {org.allbinary.game.layer.building.event.BuildingEventListenerInterface} ::BuildingEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::BuildingEventListenerInterface {
 }

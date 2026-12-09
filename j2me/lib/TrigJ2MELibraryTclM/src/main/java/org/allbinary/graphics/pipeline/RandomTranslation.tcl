@@ -22,16 +22,20 @@ oo::class create ::RandomTranslation {
 }
 
 oo::define ::RandomTranslation {
+    method initDefaults_RandomTranslation {} {
+    }
     method initFields_RandomTranslation {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RandomTranslation
         next
         my initFields_RandomTranslation
     }
     
 }
+jregisterclass {org.allbinary.graphics.pipeline.RandomTranslation} ::RandomTranslation
 
 namespace eval ::RandomTranslation {
     proc getInstance {vector howMuch} {

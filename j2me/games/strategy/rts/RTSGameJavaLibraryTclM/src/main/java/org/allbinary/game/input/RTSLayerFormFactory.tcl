@@ -22,20 +22,24 @@ oo::class create ::RTSLayerFormFactory {
 }
 
 oo::define ::RTSLayerFormFactory {
+    method initDefaults_RTSLayerFormFactory {} {
+    }
     method initFields_RTSLayerFormFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RTSLayerFormFactory
         next
         my initFields_RTSLayerFormFactory
     }
     
 
     method getInstance {rtsLayer} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.game.input.RTSLayerFormFactory} ::RTSLayerFormFactory {::RTSLayerFormFactoryInterface}
 
 namespace eval ::RTSLayerFormFactory {
 }

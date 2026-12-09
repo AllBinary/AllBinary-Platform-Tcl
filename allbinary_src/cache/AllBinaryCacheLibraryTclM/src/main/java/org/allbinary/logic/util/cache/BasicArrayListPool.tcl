@@ -23,12 +23,14 @@ oo::class create ::BasicArrayListPool {
 }
 
 oo::define ::BasicArrayListPool {
+    method initDefaults_BasicArrayListPool {} {
+    }
     method initFields_BasicArrayListPool {} {
         return
     }
     
-
     constructor {cacheableInterfaceFactoryInterface} {
+        my initDefaults_BasicArrayListPool
         next $cacheableInterfaceFactoryInterface
         my initFields_BasicArrayListPool
     }
@@ -68,6 +70,7 @@ oo::define ::BasicArrayListPool {
         }
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.BasicArrayListPool} ::BasicArrayListPool
 
 namespace eval ::BasicArrayListPool {
 }

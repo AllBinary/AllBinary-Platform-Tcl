@@ -22,30 +22,33 @@ oo::class create ::DropCellPositionGeneratorInterface {
 }
 
 oo::define ::DropCellPositionGeneratorInterface {
+    method initDefaults_DropCellPositionGeneratorInterface {} {
+    }
     method initFields_DropCellPositionGeneratorInterface {} {
         return
     }
     
 
     method getName {} {
-        error [jexception AbstractMethodError getName]
+        ::error [jexception AbstractMethodError getName]
     }
     
 
     method update {allBinaryGameLayerManager geographicMapInterface} {
-        error [jexception AbstractMethodError update]
+        ::error [jexception AbstractMethodError update]
     }
     
 
     method processTick {allBinaryLayerManager} {
-        error [jexception AbstractMethodError processTick]
+        ::error [jexception AbstractMethodError processTick]
     }
     
 
     method isDropAllowedAt {geographicMapCellPosition} {
-        error [jexception AbstractMethodError isDropAllowedAt]
+        ::error [jexception AbstractMethodError isDropAllowedAt]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.drop.DropCellPositionGeneratorInterface} ::DropCellPositionGeneratorInterface
 
 namespace eval ::DropCellPositionGeneratorInterface {
 }

@@ -22,8 +22,10 @@ oo::class create ::PointFactory {
 }
 
 oo::define ::PointFactory {
-    method initFields_PointFactory {} {
+    method initDefaults_PointFactory {} {
         my jset ZERO_ZERO {}
+    }
+    method initFields_PointFactory {} {
         my jset ZERO_ZERO [my createXYZ 0 0 0]
         return
     }
@@ -33,8 +35,8 @@ oo::define ::PointFactory {
     method init {} {
     }
     
-
     constructor {} {
+        my initDefaults_PointFactory
         next
         my initFields_PointFactory
     }
@@ -49,6 +51,7 @@ oo::define ::PointFactory {
         return [::GPoint new $x $y $z]
     }
 }
+jregisterclass {org.allbinary.graphics.PointFactory} ::PointFactory
 
 namespace eval ::PointFactory {
     variable instanceValue {}

@@ -22,15 +22,18 @@ oo::class create ::GraphicsInterface {
 }
 
 oo::define ::GraphicsInterface {
+    method initDefaults_GraphicsInterface {} {
+    }
     method initFields_GraphicsInterface {} {
         return
     }
     
 
     method setFontDebug {font fontDebug} {
-        error [jexception AbstractMethodError setFontDebug]
+        ::error [jexception AbstractMethodError setFontDebug]
     }
 }
+jregisterclass {org.allbinary.device.GraphicsInterface} ::GraphicsInterface
 
 namespace eval ::GraphicsInterface {
 }

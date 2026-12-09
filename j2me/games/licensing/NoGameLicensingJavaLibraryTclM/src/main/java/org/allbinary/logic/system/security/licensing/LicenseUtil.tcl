@@ -22,11 +22,14 @@ oo::class create ::LicenseUtil {
 }
 
 oo::define ::LicenseUtil {
+    method initDefaults_LicenseUtil {} {
+    }
     method initFields_LicenseUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LicenseUtil
         next
         my initFields_LicenseUtil
     }
@@ -50,6 +53,7 @@ oo::define ::LicenseUtil {
         return [my isRunning]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LicenseUtil} ::LicenseUtil
 
 namespace eval ::LicenseUtil {
     variable instanceValue {}

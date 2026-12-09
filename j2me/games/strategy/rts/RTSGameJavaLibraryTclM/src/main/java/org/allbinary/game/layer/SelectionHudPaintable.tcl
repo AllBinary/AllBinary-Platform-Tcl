@@ -23,7 +23,7 @@ oo::class create ::SelectionHudPaintable {
 }
 
 oo::define ::SelectionHudPaintable {
-    method initFields_SelectionHudPaintable {} {
+    method initDefaults_SelectionHudPaintable {} {
         my jset y 0
         my jset primitiveLongUtil {}
         my jset updateMyFontProcessor {}
@@ -38,25 +38,27 @@ oo::define ::SelectionHudPaintable {
         my jset name {}
         my jset animationInterface {}
         my jset backgroundColor 0
-        my jset y [expr {[[::CommonButtons::getInstance] jget STANDARD_BUTTON_SIZE] + 17}]
+    }
+    method initFields_SelectionHudPaintable {} {
+        my jset y [jint [expr {[[::CommonButtons::getInstance] jget STANDARD_BUTTON_SIZE] + 17}]]
         
         my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset myFontProcessor [my jget updateMyFontProcessor]
-        my jset x 0
-        my jset textX 0
-        my jset imageX 0
+        
+        
+        
         my jset basicColor [[::BasicColorFactory::getInstance] jget BLACK]
-        my jset color 0
-        my jset width 0
-        my jset height 0
+        
+        
+        
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset animationInterface [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
-        my jset backgroundColor [[[::BasicColorFactory::getInstance] jget GREY] intValue]
+        my jset backgroundColor [junbox [[::BasicColorFactory::getInstance] jget GREY] intValue]
         return
     }
     
-
     constructor {} {
+        my initDefaults_SelectionHudPaintable
         next
         my initFields_SelectionHudPaintable
         my update
@@ -71,16 +73,19 @@ oo::define ::SelectionHudPaintable {
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         set commonButtons [::CommonButtons::getInstance]
         set touchButtonLocationHelper [::TouchButtonLocationHelper new]
         set displayInfoSingleton [::DisplayInfoSingleton::getInstance]
-        my jset x [expr {[$commonButtons jget STANDARD_BUTTON_SIZE] + [$touchButtonLocationHelper getColumnsRemainderHalf]}]
+        my jset x [jint [expr {[$commonButtons jget STANDARD_BUTTON_SIZE] + [$touchButtonLocationHelper getColumnsRemainderHalf]}]]
         my jset textX [jint [expr {[my getX] + 4}]]
-        my jset width [expr {[$displayInfoSingleton getLastWidth] - [jint [expr {[my getX] * 2}]]}]
-        my jset imageX [expr {[expr {[my getWidth] + [$touchButtonLocationHelper getColumnsRemainderHalf]}] - 10}]
+        my jset width [jint [expr {[$displayInfoSingleton getLastWidth] - [jint [expr {[my getX] * 2}]]}]]
+        my jset imageX [jint [expr {[jint [expr {[my getWidth] + [$touchButtonLocationHelper getColumnsRemainderHalf]}]] - 10}]]
         my jset myFontProcessor [my jget updateMyFontProcessor]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -116,10 +121,14 @@ oo::define ::SelectionHudPaintable {
         return [my jget name]
     }
     
-
-    method setBasicColorP {basicColor} {
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
         my jset basicColor $basicColor
-        my setColor [$basicColor intValue]
+        my setColor [junbox $basicColor intValue]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -127,9 +136,13 @@ oo::define ::SelectionHudPaintable {
         return [my jget basicColor]
     }
     
-
-    method setColor {color} {
+    method setColor {args} {
+        if {[llength $args] == 1} {
+            lassign $args color
         my jset color $color
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -166,6 +179,7 @@ oo::define ::SelectionHudPaintable {
         $graphics drawString [my getName] [my jget textX] [my jget y] 0
     }
 }
+jregisterclass {org.allbinary.game.layer.SelectionHudPaintable} ::SelectionHudPaintable {::UpdateMyFontInterface}
 
 namespace eval ::SelectionHudPaintable {
 }

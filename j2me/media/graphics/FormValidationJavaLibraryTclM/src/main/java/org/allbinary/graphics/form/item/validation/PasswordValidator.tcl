@@ -23,16 +23,19 @@ oo::class create ::PasswordValidator {
 }
 
 oo::define ::PasswordValidator {
+    method initDefaults_PasswordValidator {} {
+    }
     method initFields_PasswordValidator {} {
         return
     }
     
-
     constructor {textFieldItem min max allowOnEmpty} {
+        my initDefaults_PasswordValidator
         next $textFieldItem $min $max $allowOnEmpty
         my initFields_PasswordValidator
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.validation.PasswordValidator} ::PasswordValidator
 
 namespace eval ::PasswordValidator {
 }

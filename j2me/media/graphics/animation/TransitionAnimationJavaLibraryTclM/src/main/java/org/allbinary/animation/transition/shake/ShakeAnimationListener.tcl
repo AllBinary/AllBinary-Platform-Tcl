@@ -22,11 +22,14 @@ oo::class create ::ShakeAnimationListener {
 }
 
 oo::define ::ShakeAnimationListener {
+    method initDefaults_ShakeAnimationListener {} {
+    }
     method initFields_ShakeAnimationListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ShakeAnimationListener
         next
         my initFields_ShakeAnimationListener
     }
@@ -52,6 +55,7 @@ oo::define ::ShakeAnimationListener {
         return 0
     }
 }
+jregisterclass {org.allbinary.animation.transition.shake.ShakeAnimationListener} ::ShakeAnimationListener
 
 namespace eval ::ShakeAnimationListener {
 }

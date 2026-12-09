@@ -23,20 +23,27 @@ oo::class create ::UniformLightColorOpenGLProcessor {
 }
 
 oo::define ::UniformLightColorOpenGLProcessor {
+    method initDefaults_UniformLightColorOpenGLProcessor {} {
+    }
     method initFields_UniformLightColorOpenGLProcessor {} {
         return
     }
     
-
     constructor {shaderComposite handleIndex} {
+        my initDefaults_UniformLightColorOpenGLProcessor
         next
         my initFields_UniformLightColorOpenGLProcessor
     }
     
-
-    method process {gl unused} {
+    method process {args} {
+        if {[llength $args] == 2} {
+            lassign $args gl unused
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.UniformLightColorOpenGLProcessor} ::UniformLightColorOpenGLProcessor
 
 namespace eval ::UniformLightColorOpenGLProcessor {
 }

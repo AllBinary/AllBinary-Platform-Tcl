@@ -22,13 +22,15 @@ oo::class create ::ImageScaleUtil {
 }
 
 oo::define ::ImageScaleUtil {
-    method initFields_ImageScaleUtil {} {
+    method initDefaults_ImageScaleUtil {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset imageCopyUtil {}
         my jset gameFeatureFactory {}
         my jset features {}
         my jset NO_COPY {}
+    }
+    method initFields_ImageScaleUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset imageCopyUtil [::ImageCopyUtil::getInstance]
@@ -40,6 +42,7 @@ oo::define ::ImageScaleUtil {
     
     
     constructor {} {
+        my initDefaults_ImageScaleUtil
         next
         my initFields_ImageScaleUtil
     }
@@ -59,7 +62,7 @@ oo::define ::ImageScaleUtil {
         set height [$originalImage getHeight]
         set scaleX [expr {$scaleNominatorX / $scaleDenominatorX}]
         set scaleY [expr {$scaleNominatorY / $scaleDenominatorY}]
-        set scaledImage [[my jget imageCopyUtil] createImageWH $originalImage [jint [jd2i ([expr {$scaleX * [expr {double($width)}]}])]] [jint [jd2i ([expr {$scaleY * [expr {double($height)}]}])]] $mutable]
+        set scaledImage [[my jget imageCopyUtil] createImageWH $originalImage [jint [jd2i [expr {$scaleX * [expr {double($width)}]}]]] [jint [jd2i [expr {$scaleY * [expr {double($height)}]}]]] $mutable]
         return $scaledImage
     }
     
@@ -72,10 +75,11 @@ oo::define ::ImageScaleUtil {
     method scale {originalImage originalImageArray ximageToShowArray unused scaleX scaleY maxScaleX maxScaleY mutable} {
         set width [$originalImage getWidth]
         set height [$originalImage getHeight]
-        set scaledImage [[my jget imageCopyUtil] createImageWH $originalImage [jint [jd2i ([expr {$scaleX * [expr {double($width)}]}])]] [jint [jd2i ([expr {$scaleY * [expr {double($height)}]}])]] $mutable]
+        set scaledImage [[my jget imageCopyUtil] createImageWH $originalImage [jint [jd2i [expr {$scaleX * [expr {double($width)}]}]]] [jint [jd2i [expr {$scaleY * [expr {double($height)}]}]]] $mutable]
         $originalImageArray set 0 $scaledImage
     }
 }
+jregisterclass {org.allbinary.media.image.ImageScaleUtil} ::ImageScaleUtil
 
 namespace eval ::ImageScaleUtil {
     variable instanceValue {}

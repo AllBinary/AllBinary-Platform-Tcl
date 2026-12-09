@@ -23,16 +23,19 @@ oo::class create ::OptimizedTickableLayerManager {
 }
 
 oo::define ::OptimizedTickableLayerManager {
+    method initDefaults_OptimizedTickableLayerManager {} {
+    }
     method initFields_OptimizedTickableLayerManager {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_OptimizedTickableLayerManager
         next [::LayerManagerNoDebug::getInstance]
         my initFields_OptimizedTickableLayerManager
     }
 }
+jregisterclass {org.allbinary.game.tick.OptimizedTickableLayerManager} ::OptimizedTickableLayerManager
 
 namespace eval ::OptimizedTickableLayerManager {
 }

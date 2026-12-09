@@ -22,15 +22,19 @@ oo::class create ::NullImage {
 }
 
 oo::define ::NullImage {
+    method initDefaults_NullImage {} {
+    }
     method initFields_NullImage {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullImage
         next
         my initFields_NullImage
     }
 }
+jregisterclass {javax.microedition.lcdui.NullImage} ::NullImage
 
 namespace eval ::NullImage {
     variable NULL_IMAGE_ARRAYValue {}
@@ -40,7 +44,7 @@ namespace eval ::NullImage {
         variable NULL_IMAGE_ARRAYSet
         if {!$NULL_IMAGE_ARRAYSet} {
             set NULL_IMAGE_ARRAYSet 1
-            set NULL_IMAGE_ARRAYValue [jarray 0 {}]
+            set NULL_IMAGE_ARRAYValue [jarray 0 {} {ClassOrInterfaceType}]
         }
         return $NULL_IMAGE_ARRAYValue
     }

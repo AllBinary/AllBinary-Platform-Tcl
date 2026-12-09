@@ -23,9 +23,11 @@ oo::class create ::SpriteIndexedAnimationFactory {
 }
 
 oo::define ::SpriteIndexedAnimationFactory {
-    method initFields_SpriteIndexedAnimationFactory {} {
+    method initDefaults_SpriteIndexedAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil {}
         my jset basicColorArray {}
+    }
+    method initFields_SpriteIndexedAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil [::AnimationFactorySpriteScaleUtil::getInstance]
         my jset basicColorArray [[::BasicColorUtil::getInstance] jget ZERO_ARRAY]
         return
@@ -34,8 +36,8 @@ oo::define ::SpriteIndexedAnimationFactory {
     
     
     
-
     constructor {image basicColorArray sequenceArray width height dx dy animationBehaviorFactory} {
+        my initDefaults_SpriteIndexedAnimationFactory
         next $image $sequenceArray $width $height $dx $dy $animationBehaviorFactory
         my initFields_SpriteIndexedAnimationFactory
         my jset basicColorArray $basicColorArray
@@ -43,10 +45,10 @@ oo::define ::SpriteIndexedAnimationFactory {
     
 
     method initHWH {} {
-        [my jget animationFactoryInitializationVisitor] jset dx [expr {-([expr {[[my jget animationFactoryInitializationVisitor] jget width] >> 2}])}]
-        [my jget animationFactoryInitializationVisitor] jset dy [expr {-([expr {[[my jget animationFactoryInitializationVisitor] jget height] >> 2}])}]
+        [my jget animationFactoryInitializationVisitor] jset dx [expr {-[expr {[[my jget animationFactoryInitializationVisitor] jget width] >> 2}]}]
+        [my jget animationFactoryInitializationVisitor] jset dy [expr {-[expr {[[my jget animationFactoryInitializationVisitor] jget height] >> 2}]}]
         if {[::AndroidUtil::isAndroid]} {
-            [my jget animationFactoryInitializationVisitor] jset dx [expr {[[my jget animationFactoryInitializationVisitor] jget dx] + 3}]
+            [my jget animationFactoryInitializationVisitor] jset dx [jint [expr {[[my jget animationFactoryInitializationVisitor] jget dx] + 3}]]
         }
     }
     
@@ -65,6 +67,7 @@ oo::define ::SpriteIndexedAnimationFactory {
         return [my getInstance 0]
     }
 }
+jregisterclass {org.allbinary.animation.image.sprite.SpriteIndexedAnimationFactory} ::SpriteIndexedAnimationFactory {::ProceduralAnimationInterfaceFactoryInterface}
 
 namespace eval ::SpriteIndexedAnimationFactory {
     proc createCWHDXY {image basicColorArray width height dx dy animationBehaviorFactory} {

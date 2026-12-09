@@ -23,30 +23,40 @@ oo::class create ::TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterface
 }
 
 oo::define ::TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory {
+    method initDefaults_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory {} {
+    }
     method initFields_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory
         next "OpenGL TouchButton Animations"
         my initFields_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory
     }
     
-
-    method init {level} {
-        next [::OpenGLImageCacheFactory::getInstance] $level
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args level
+        my [jsupermethod [self class] initImageCache] [::OpenGLImageCacheFactory::getInstance] $level
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method isFeature {} {
+    method isFeature {args} {
+        if {[llength $args] == 0} {
         if {[[::Features::getInstance] isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]} {
             return true
         } else {
             return false
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory} ::TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory
 
 namespace eval ::TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory {
 }

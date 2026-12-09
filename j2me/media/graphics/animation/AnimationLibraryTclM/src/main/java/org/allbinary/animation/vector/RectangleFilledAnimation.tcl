@@ -23,16 +23,18 @@ oo::class create ::RectangleFilledAnimation {
 }
 
 oo::define ::RectangleFilledAnimation {
-    method initFields_RectangleFilledAnimation {} {
+    method initDefaults_RectangleFilledAnimation {} {
         my jset widthP 0
         my jset heightP 0
+    }
+    method initFields_RectangleFilledAnimation {} {
         
         
         return
     }
     
-
     constructor {width height basicColor} {
+        my initDefaults_RectangleFilledAnimation
         next
         my initFields_RectangleFilledAnimation
         my jset widthP $width
@@ -62,14 +64,19 @@ oo::define ::RectangleFilledAnimation {
     
 
     method getBasicColorP {} {
-        return [next]
+        return [my [jsupermethod [self class] getBasicColorP]]
     }
     
-
-    method setBasicColorP {basicColor} {
-        next $basicColor
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
+        my [jsupermethod [self class] setBasicColorP] $basicColor
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.animation.vector.RectangleFilledAnimation} ::RectangleFilledAnimation {::ColorCompositeInterface}
 
 namespace eval ::RectangleFilledAnimation {
 }

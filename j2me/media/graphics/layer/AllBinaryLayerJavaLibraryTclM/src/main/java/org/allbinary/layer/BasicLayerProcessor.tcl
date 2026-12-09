@@ -22,16 +22,18 @@ oo::class create ::BasicLayerProcessor {
 }
 
 oo::define ::BasicLayerProcessor {
-    method initFields_BasicLayerProcessor {} {
+    method initDefaults_BasicLayerProcessor {} {
         my jset logUtil {}
         my jset list {}
+    }
+    method initFields_BasicLayerProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset list [::BasicArrayListD new]
         return
     }
     
-
     constructor {} {
+        my initDefaults_BasicLayerProcessor
         next
         my initFields_BasicLayerProcessor
     }
@@ -45,7 +47,7 @@ oo::define ::BasicLayerProcessor {
     
 
     method process {allBinaryLayerManager} {
-        error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -53,6 +55,7 @@ oo::define ::BasicLayerProcessor {
         return [my jget list]
     }
 }
+jregisterclass {org.allbinary.layer.BasicLayerProcessor} ::BasicLayerProcessor
 
 namespace eval ::BasicLayerProcessor {
     variable NULL_LAYER_PROCESSORValue {}

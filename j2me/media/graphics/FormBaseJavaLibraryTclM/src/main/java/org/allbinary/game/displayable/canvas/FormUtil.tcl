@@ -22,11 +22,14 @@ oo::class create ::FormUtil {
 }
 
 oo::define ::FormUtil {
+    method initDefaults_FormUtil {} {
+    }
     method initFields_FormUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_FormUtil
         next
         my initFields_FormUtil
     }
@@ -36,10 +39,11 @@ oo::define ::FormUtil {
     method createFormRectangle {} {
         set displayInfo [::DisplayInfoSingleton::getInstance]
         set pointFactory [::PointFactory::getInstance]
-        set rectangle [::Rectangle new [$pointFactory createXY 30 10] [expr {[$displayInfo getLastWidth] - 30}] [expr {[$displayInfo getLastHeight] - 35}]]
+        set rectangle [::Rectangle new [$pointFactory createXY 30 10] [jint [expr {[$displayInfo getLastWidth] - 30}]] [jint [expr {[$displayInfo getLastHeight] - 35}]]]
         return $rectangle
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.FormUtil} ::FormUtil
 
 namespace eval ::FormUtil {
     variable instanceValue {}

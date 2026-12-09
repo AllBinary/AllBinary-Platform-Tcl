@@ -22,11 +22,14 @@ oo::class create ::ItemIndexPaintable {
 }
 
 oo::define ::ItemIndexPaintable {
+    method initDefaults_ItemIndexPaintable {} {
+    }
     method initFields_ItemIndexPaintable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ItemIndexPaintable
         next
         my initFields_ItemIndexPaintable
     }
@@ -37,6 +40,7 @@ oo::define ::ItemIndexPaintable {
         return 0
     }
 }
+jregisterclass {org.allbinary.graphics.form.ItemIndexPaintable} ::ItemIndexPaintable
 
 namespace eval ::ItemIndexPaintable {
     variable instanceValue {}

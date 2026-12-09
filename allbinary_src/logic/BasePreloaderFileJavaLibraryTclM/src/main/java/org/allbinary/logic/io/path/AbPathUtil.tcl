@@ -22,18 +22,22 @@ oo::class create ::AbPathUtil {
 }
 
 oo::define ::AbPathUtil {
-    method initFields_AbPathUtil {} {
+    method initDefaults_AbPathUtil {} {
         my jset NO_ABPATH {}
+    }
+    method initFields_AbPathUtil {} {
         my jset NO_ABPATH [::AbPath::createAbPath]
         return
     }
 
     constructor {} {
+        my initDefaults_AbPathUtil
         next
         my initFields_AbPathUtil
     }
     
 }
+jregisterclass {org.allbinary.logic.io.path.AbPathUtil} ::AbPathUtil
 
 namespace eval ::AbPathUtil {
     variable instanceValue {}

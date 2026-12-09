@@ -22,20 +22,22 @@ oo::class create ::RaceTrackFrictionProperties {
 }
 
 oo::define ::RaceTrackFrictionProperties {
-    method initFields_RaceTrackFrictionProperties {} {
+    method initDefaults_RaceTrackFrictionProperties {} {
         my jset ROAD_FRICTION_NOMINATOR 0
         my jset GROUND_FRICTION_NOMINATOR 0
+    }
+    method initFields_RaceTrackFrictionProperties {} {
         
         
         return
     }
     
-
     constructor {roadFriction groundFriction} {
+        my initDefaults_RaceTrackFrictionProperties
         next
         my initFields_RaceTrackFrictionProperties
-        my jset ROAD_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $roadFriction}]
-        my jset GROUND_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $groundFriction}]
+        my jset ROAD_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $roadFriction}]]
+        my jset GROUND_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $groundFriction}]]
     }
     
 
@@ -48,6 +50,7 @@ oo::define ::RaceTrackFrictionProperties {
         return [my jget GROUND_FRICTION_NOMINATOR]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackFrictionProperties} ::RaceTrackFrictionProperties
 
 namespace eval ::RaceTrackFrictionProperties {
 }

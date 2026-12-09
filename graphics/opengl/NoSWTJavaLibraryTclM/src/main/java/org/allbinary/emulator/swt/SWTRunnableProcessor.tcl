@@ -23,11 +23,14 @@ oo::class create ::SWTRunnableProcessor {
 }
 
 oo::define ::SWTRunnableProcessor {
+    method initDefaults_SWTRunnableProcessor {} {
+    }
     method initFields_SWTRunnableProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SWTRunnableProcessor
         next
         my initFields_SWTRunnableProcessor
     }
@@ -37,6 +40,7 @@ oo::define ::SWTRunnableProcessor {
     method process {display} {
     }
 }
+jregisterclass {org.allbinary.emulator.swt.SWTRunnableProcessor} ::SWTRunnableProcessor
 
 namespace eval ::SWTRunnableProcessor {
     variable instanceRValue {}

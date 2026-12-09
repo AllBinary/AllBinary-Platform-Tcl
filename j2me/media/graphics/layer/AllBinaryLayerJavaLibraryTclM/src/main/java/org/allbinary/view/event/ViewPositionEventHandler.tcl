@@ -38,31 +38,23 @@ oo::define ::ViewPositionEventHandler {
         my initFields_ViewPositionEventHandler
     }
     
-    method addListener {args} {
-        if {[llength $args] == 1} {
-            lassign $args layerInterface
+
+    method addListener {layerInterface} {
         if {[expr {![[my jget list] contains $layerInterface]}]} {
             [my jget list] add $layerInterface
         }
-            return
-        }
-        return [next {*}$args]
     }
     
 
     method removeAllListeners {} {
         [my jget list] clear
-        next
+        my [jsupermethod [self class] removeAllListeners]
     }
     
-    method removeListener {args} {
-        if {[llength $args] == 1} {
-            lassign $args eventListenerInterface
+
+    method removeListener {eventListenerInterface} {
         [my jget list] remove $eventListenerInterface
-        next $eventListenerInterface
-            return
-        }
-        return [next {*}$args]
+        my [jsupermethod [self class] removeListener] $eventListenerInterface
     }
     
 
@@ -76,7 +68,7 @@ oo::define ::ViewPositionEventHandler {
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
-        next $eventObject
+        my [jsupermethod [self class] fireEvent] $eventObject
     }
     
 

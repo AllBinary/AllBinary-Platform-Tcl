@@ -22,14 +22,16 @@ oo::class create ::LockableFeature {
 }
 
 oo::define ::LockableFeature {
-    method initFields_LockableFeature {} {
+    method initDefaults_LockableFeature {} {
         my jset name {}
+    }
+    method initFields_LockableFeature {} {
         
         return
     }
     
-
     constructor {name} {
+        my initDefaults_LockableFeature
         next
         my initFields_LockableFeature
         my jset name $name
@@ -40,6 +42,7 @@ oo::define ::LockableFeature {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LockableFeature} ::LockableFeature
 
 namespace eval ::LockableFeature {
 }

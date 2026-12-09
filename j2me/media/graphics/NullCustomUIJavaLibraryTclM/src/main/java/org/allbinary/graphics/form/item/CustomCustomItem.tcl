@@ -11,16 +11,18 @@ oo::class create ::CustomCustomItem {
 }
 
 oo::define ::CustomCustomItem {
-    method initFields_CustomCustomItem {} {
+    method initDefaults_CustomCustomItem {} {
         my jset updateMyFontProcessor {}
         my jset myFontProcessor {}
+    }
+    method initFields_CustomCustomItem {} {
         my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset myFontProcessor [my jget updateMyFontProcessor]
         return
     }
     
-
     constructor {label backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_CustomCustomItem
         next $label $backgroundBasicColor $foregroundBasicColor
         my initFields_CustomCustomItem
     }
@@ -29,6 +31,7 @@ oo::define ::CustomCustomItem {
     method updateMeasurement {graphics} {
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.CustomCustomItem} ::CustomCustomItem {::UpdateMyFontInterface}
 
 namespace eval ::CustomCustomItem {
 }

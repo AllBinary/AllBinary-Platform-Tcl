@@ -23,15 +23,19 @@ oo::class create ::ResourceInitialization {
 }
 
 oo::define ::ResourceInitialization {
+    method initDefaults_ResourceInitialization {} {
+    }
     method initFields_ResourceInitialization {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ResourceInitialization
         next
         my initFields_ResourceInitialization
     }
 }
+jregisterclass {org.allbinary.game.resource.ResourceInitialization} ::ResourceInitialization
 
 namespace eval ::ResourceInitialization {
 }

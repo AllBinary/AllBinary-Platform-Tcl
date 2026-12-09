@@ -12,6 +12,7 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.graphics.threed
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::GLHolder}
 
 #SWTWithoutJOGL
 if {[info object isa class ::SWTJOGLProcessor]} {
@@ -23,18 +24,16 @@ oo::class create ::SWTJOGLProcessor {
 }
 
 oo::define ::SWTJOGLProcessor {
-    method initFields_SWTJOGLProcessor {} {
+    method initDefaults_SWTJOGLProcessor {} {
         my jset glHolder {}
-        my jset glHolder [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
-        
-
-        method run {renderer} {
-        }
-    }; return $jo}} ::GLHolder]
+    }
+    method initFields_SWTJOGLProcessor {} {
+        my jset glHolder [::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 new]
         return
     }
 
     constructor {} {
+        my initDefaults_SWTJOGLProcessor
         next
         my initFields_SWTJOGLProcessor
     }
@@ -104,24 +103,25 @@ oo::define ::SWTJOGLProcessor {
     
 
     method charWidth {font ch} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method charsWidth {font ch offset length} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method stringWidth {font str} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method substringWidth {font str offset len} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.graphics.threed.SWTJOGLProcessor} ::SWTJOGLProcessor {::Runnable}
 
 namespace eval ::SWTJOGLProcessor {
     variable instanceValue {}
@@ -144,6 +144,40 @@ namespace eval ::SWTJOGLProcessor {
     proc getInstance {} {
         return [::SWTJOGLProcessor::staticGet_instance]
     }
+}
+
+if {[info object isa class ::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1]} {
+    oo::define ::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 superclass ::GLHolder
+} else {
+oo::class create ::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 {
+    superclass ::GLHolder
+}
+}
+
+oo::define ::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 {
+    method initDefaults_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 {} {
+    }
+    method initFields_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 {} {
+        return
+    }
+        
+    constructor {} {
+        my initDefaults_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1
+            next
+            my initFields_SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1
+        }
+        
+        method run {args} {
+        if {[llength $args] == 1} {
+            lassign $args renderer
+            return
+        }
+        return [next {*}$args]
+    }
+}
+jregisterclass {org.allbinary.graphics.threed.SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1} ::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1
+
+namespace eval ::SWTJOGLProcessor_SWTJOGLProcessor_Anon_glHolder_1 {
 }
 
 

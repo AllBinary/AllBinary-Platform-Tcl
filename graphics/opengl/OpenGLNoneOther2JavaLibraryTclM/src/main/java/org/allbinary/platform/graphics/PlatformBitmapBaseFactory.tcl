@@ -22,11 +22,14 @@ oo::class create ::PlatformBitmapBaseFactory {
 }
 
 oo::define ::PlatformBitmapBaseFactory {
+    method initDefaults_PlatformBitmapBaseFactory {} {
+    }
     method initFields_PlatformBitmapBaseFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PlatformBitmapBaseFactory
         next
         my initFields_PlatformBitmapBaseFactory
     }
@@ -36,6 +39,7 @@ oo::define ::PlatformBitmapBaseFactory {
         return [::PlatformBitmapBase::staticGet_NULL_PLATFORM_BITMAP_BASE]
     }
 }
+jregisterclass {org.allbinary.platform.graphics.PlatformBitmapBaseFactory} ::PlatformBitmapBaseFactory
 
 namespace eval ::PlatformBitmapBaseFactory {
     variable NULL_PLATFORM_BITMAP_BASE_FACTORYValue {}

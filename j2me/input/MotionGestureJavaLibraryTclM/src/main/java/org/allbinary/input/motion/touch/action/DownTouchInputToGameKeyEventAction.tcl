@@ -23,17 +23,20 @@ oo::class create ::DownTouchInputToGameKeyEventAction {
 }
 
 oo::define ::DownTouchInputToGameKeyEventAction {
+    method initDefaults_DownTouchInputToGameKeyEventAction {} {
+    }
     method initFields_DownTouchInputToGameKeyEventAction {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_DownTouchInputToGameKeyEventAction
         next "Down Action" [[::TouchMotionGestureFactory::getInstance] jget DOWN] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
         my initFields_DownTouchInputToGameKeyEventAction
     }
 }
+jregisterclass {org.allbinary.input.motion.touch.action.DownTouchInputToGameKeyEventAction} ::DownTouchInputToGameKeyEventAction
 
 namespace eval ::DownTouchInputToGameKeyEventAction {
     variable instanceValue {}

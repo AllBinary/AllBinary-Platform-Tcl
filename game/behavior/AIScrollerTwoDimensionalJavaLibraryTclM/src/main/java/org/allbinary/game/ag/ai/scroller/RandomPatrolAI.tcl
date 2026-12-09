@@ -23,14 +23,16 @@ oo::class create ::RandomPatrolAI {
 }
 
 oo::define ::RandomPatrolAI {
-    method initFields_RandomPatrolAI {} {
+    method initDefaults_RandomPatrolAI {} {
         my jset changedDirection false
+    }
+    method initFields_RandomPatrolAI {} {
         my jset changedDirection true
         return
     }
     
-
     constructor {hashtable ownerLayerInterface gameInput} {
+        my initDefaults_RandomPatrolAI
         next $hashtable $ownerLayerInterface $gameInput
         my initFields_RandomPatrolAI
         my updateRandomDistance
@@ -38,15 +40,15 @@ oo::define ::RandomPatrolAI {
     
 
     method updateRandomDistance {} {
-        my jset currentDistance [[::MyRandomFactory::getInstance] getAbsoluteNextInt [[my jget maxDistance] intValue]]
+        my jset currentDistance [[::MyRandomFactory::getInstance] getAbsoluteNextInt [junbox [my jget maxDistance] intValue]]
     }
     
 
     method processAI {allBinaryLayerManager} {
-        next
-        next [my jget keyDirection]
+        my [jsupermethod [self class] update]
+        my [jsupermethod [self class] processKeyAI] [my jget keyDirection]
         if {[my jget changedDirection]} {
-            next [::Canvas::staticGet_KEY_NUM1]
+            my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM1]
             my updateRandomDistance
             my jset changedDirection false
         }
@@ -54,10 +56,11 @@ oo::define ::RandomPatrolAI {
     
 
     method nextDirection {} {
-        next
+        my [jsupermethod [self class] nextDirection]
         my jset changedDirection true
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.RandomPatrolAI} ::RandomPatrolAI
 
 namespace eval ::RandomPatrolAI {
 }

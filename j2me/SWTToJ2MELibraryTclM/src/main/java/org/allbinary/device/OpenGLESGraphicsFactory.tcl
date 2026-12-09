@@ -22,11 +22,14 @@ oo::class create ::OpenGLESGraphicsFactory {
 }
 
 oo::define ::OpenGLESGraphicsFactory {
+    method initDefaults_OpenGLESGraphicsFactory {} {
+    }
     method initFields_OpenGLESGraphicsFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESGraphicsFactory
         next
         my initFields_OpenGLESGraphicsFactory
     }
@@ -36,6 +39,7 @@ oo::define ::OpenGLESGraphicsFactory {
         return {}
     }
 }
+jregisterclass {org.allbinary.device.OpenGLESGraphicsFactory} ::OpenGLESGraphicsFactory
 
 namespace eval ::OpenGLESGraphicsFactory {
 }

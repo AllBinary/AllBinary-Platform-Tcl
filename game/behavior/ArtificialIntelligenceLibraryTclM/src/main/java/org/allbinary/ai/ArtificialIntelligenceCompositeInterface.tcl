@@ -22,15 +22,18 @@ oo::class create ::ArtificialIntelligenceCompositeInterface {
 }
 
 oo::define ::ArtificialIntelligenceCompositeInterface {
+    method initDefaults_ArtificialIntelligenceCompositeInterface {} {
+    }
     method initFields_ArtificialIntelligenceCompositeInterface {} {
         return
     }
     
 
     method getArtificialIntelligenceInterface {} {
-        error [jexception AbstractMethodError getArtificialIntelligenceInterface]
+        ::error [jexception AbstractMethodError getArtificialIntelligenceInterface]
     }
 }
+jregisterclass {org.allbinary.ai.ArtificialIntelligenceCompositeInterface} ::ArtificialIntelligenceCompositeInterface
 
 namespace eval ::ArtificialIntelligenceCompositeInterface {
 }

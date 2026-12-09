@@ -108,11 +108,11 @@ oo::define ::RunnableCanvas {
         my jset running $running
         if {[expr {![my jget running]}]} {
             my jset thread [::NullThread::staticGet_NULL_THREAD]
-            set jmonitorN83738 [self]
-            ::JThreads::enter $jmonitorN83738
+            set jmonitorN79173 [self]
+            ::JThreads::enter $jmonitorN79173
             try {
                 [my jget threadObjectUtil] notifyObject [self]
-            } finally {::JThreads::leave $jmonitorN83738}
+            } finally {::JThreads::leave $jmonitorN79173}
         }
         [my jget logUtil] putF [jstr [[[::StringMaker new] append [my jget IS_RUNNING]] appendboolean [my jget running]]] [self] [my jget SET_RUNNING]
     }
@@ -163,24 +163,27 @@ oo::define ::RunnableCanvas {
         my jset currentThread [my jget thread]
     }
     
-
-    method showNotify {} {
+    method showNotify {args} {
+        if {[llength $args] == 0} {
         try {
             my stopWaiting
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "showNotify" $e
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method stopWaiting {} {
         my jset notified true
-        set jmonitorN85073 [self]
-        ::JThreads::enter $jmonitorN85073
+        set jmonitorN80508 [self]
+        ::JThreads::enter $jmonitorN80508
         try {
             [my jget threadObjectUtil] notifyObject [self]
-        } finally {::JThreads::leave $jmonitorN85073}
+        } finally {::JThreads::leave $jmonitorN80508}
         my repaint
     }
     

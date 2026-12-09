@@ -22,15 +22,19 @@ oo::class create ::PlayersSingletonFactory {
 }
 
 oo::define ::PlayersSingletonFactory {
+    method initDefaults_PlayersSingletonFactory {} {
+    }
     method initFields_PlayersSingletonFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PlayersSingletonFactory
         next
         my initFields_PlayersSingletonFactory
     }
 }
+jregisterclass {org.allbinary.game.input.form.PlayersSingletonFactory} ::PlayersSingletonFactory
 
 namespace eval ::PlayersSingletonFactory {
     variable totalValue {}

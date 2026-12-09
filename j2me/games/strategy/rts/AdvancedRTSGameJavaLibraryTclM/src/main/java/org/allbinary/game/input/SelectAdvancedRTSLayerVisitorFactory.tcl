@@ -22,13 +22,15 @@ oo::class create ::SelectAdvancedRTSLayerVisitorFactory {
 }
 
 oo::define ::SelectAdvancedRTSLayerVisitorFactory {
+    method initDefaults_SelectAdvancedRTSLayerVisitorFactory {} {
+    }
     method initFields_SelectAdvancedRTSLayerVisitorFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_SelectAdvancedRTSLayerVisitorFactory
         next
         my initFields_SelectAdvancedRTSLayerVisitorFactory
     }
@@ -38,6 +40,7 @@ oo::define ::SelectAdvancedRTSLayerVisitorFactory {
         return [::SelectAdvancedRTSLayerVisitor new $selectedRTSLayersPlayerGameInput]
     }
 }
+jregisterclass {org.allbinary.game.input.SelectAdvancedRTSLayerVisitorFactory} ::SelectAdvancedRTSLayerVisitorFactory {::SelectRTSLayerVisitorFactoryInterface}
 
 namespace eval ::SelectAdvancedRTSLayerVisitorFactory {
     variable instanceValue {}

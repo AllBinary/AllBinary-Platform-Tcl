@@ -23,24 +23,31 @@ oo::class create ::MultipleScrollSelectionFormRectPaintable {
 }
 
 oo::define ::MultipleScrollSelectionFormRectPaintable {
-    method initFields_MultipleScrollSelectionFormRectPaintable {} {
+    method initDefaults_MultipleScrollSelectionFormRectPaintable {} {
         my jset multipleScrollSelectionForm {}
+    }
+    method initFields_MultipleScrollSelectionFormRectPaintable {} {
         
         return
     }
     
-
     constructor {multipleScrollSelectionForm} {
+        my initDefaults_MultipleScrollSelectionFormRectPaintable
         next
         my initFields_MultipleScrollSelectionFormRectPaintable
         my jset multipleScrollSelectionForm $multipleScrollSelectionForm
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget multipleScrollSelectionForm] fillRect $graphics
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.form.MultipleScrollSelectionFormRectPaintable} ::MultipleScrollSelectionFormRectPaintable
 
 namespace eval ::MultipleScrollSelectionFormRectPaintable {
 }

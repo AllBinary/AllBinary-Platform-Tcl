@@ -102,12 +102,16 @@ oo::define ::InputToGameKeyMapping {
         return [next {*}$args]
     }
     
-
-    method set {input mappedToInput} {
+    method set {args} {
+        if {[llength $args] == 2} {
+            lassign $args input mappedToInput
         set id [$mappedToInput getId]
         if {[expr {[expr {$id >= 0}] && [expr {$id < [[my jget platformToGameKeyMapping] length]}]}]} {
             [my jget platformToGameKeyMapping] set $id $input
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 

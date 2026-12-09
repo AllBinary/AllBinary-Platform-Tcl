@@ -22,11 +22,14 @@ oo::class create ::ImageArrayRotationAnimationCacheableInterfaceFactory {
 }
 
 oo::define ::ImageArrayRotationAnimationCacheableInterfaceFactory {
+    method initDefaults_ImageArrayRotationAnimationCacheableInterfaceFactory {} {
+    }
     method initFields_ImageArrayRotationAnimationCacheableInterfaceFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ImageArrayRotationAnimationCacheableInterfaceFactory
         next
         my initFields_ImageArrayRotationAnimationCacheableInterfaceFactory
     }
@@ -36,6 +39,7 @@ oo::define ::ImageArrayRotationAnimationCacheableInterfaceFactory {
         return [::ImageArrayRotationAnimationCacheable new $key [::AnimationBehavior::getInstance]]
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageArrayRotationAnimationCacheableInterfaceFactory} ::ImageArrayRotationAnimationCacheableInterfaceFactory {::CacheableInterfaceFactoryInterface}
 
 namespace eval ::ImageArrayRotationAnimationCacheableInterfaceFactory {
 }

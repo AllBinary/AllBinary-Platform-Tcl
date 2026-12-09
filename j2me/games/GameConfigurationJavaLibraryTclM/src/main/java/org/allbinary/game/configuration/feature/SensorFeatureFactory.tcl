@@ -22,7 +22,7 @@ oo::class create ::SensorFeatureFactory {
 }
 
 oo::define ::SensorFeatureFactory {
-    method initFields_SensorFeatureFactory {} {
+    method initDefaults_SensorFeatureFactory {} {
         my jset NO_ORIENTATION {}
         my jset ORIENTATION_SENSORS {}
         my jset SIMULATED_ORIENTATION_SENSORS {}
@@ -31,6 +31,8 @@ oo::define ::SensorFeatureFactory {
         my jset YAW_MINUS_LEFT_PLUS_RIGHT {}
         my jset PITCH {}
         my jset ROLL {}
+    }
+    method initFields_SensorFeatureFactory {} {
         my jset NO_ORIENTATION [::SensorFeature new "No Orientation"]
         my jset ORIENTATION_SENSORS [::SensorFeature new "Orientation Sensors"]
         my jset SIMULATED_ORIENTATION_SENSORS [::SensorFeature new "Simulated Orientation Sensors"]
@@ -43,12 +45,13 @@ oo::define ::SensorFeatureFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_SensorFeatureFactory
         next
         my initFields_SensorFeatureFactory
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.SensorFeatureFactory} ::SensorFeatureFactory
 
 namespace eval ::SensorFeatureFactory {
     variable instanceValue {}

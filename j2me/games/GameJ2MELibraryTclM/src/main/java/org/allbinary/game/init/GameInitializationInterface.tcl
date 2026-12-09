@@ -22,15 +22,18 @@ oo::class create ::GameInitializationInterface {
 }
 
 oo::define ::GameInitializationInterface {
+    method initDefaults_GameInitializationInterface {} {
+    }
     method initFields_GameInitializationInterface {} {
         return
     }
     
 
     method init {abeClientInformation commandListener level} {
-        error [jexception AbstractMethodError init]
+        ::error [jexception AbstractMethodError init]
     }
 }
+jregisterclass {org.allbinary.game.init.GameInitializationInterface} ::GameInitializationInterface
 
 namespace eval ::GameInitializationInterface {
 }

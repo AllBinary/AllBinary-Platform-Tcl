@@ -22,16 +22,18 @@ oo::class create ::PlayerType {
 }
 
 oo::define ::PlayerType {
-    method initFields_PlayerType {} {
+    method initDefaults_PlayerType {} {
         my jset id 0
         my jset name {}
+    }
+    method initFields_PlayerType {} {
         
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
     
-
     constructor {name value} {
+        my initDefaults_PlayerType
         next
         my initFields_PlayerType
         my jset name $name
@@ -53,6 +55,7 @@ oo::define ::PlayerType {
         return [my getName]
     }
 }
+jregisterclass {org.allbinary.game.PlayerType} ::PlayerType
 
 namespace eval ::PlayerType {
 }

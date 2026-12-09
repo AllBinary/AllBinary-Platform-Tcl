@@ -23,12 +23,14 @@ oo::class create ::CompositeSound {
 }
 
 oo::define ::CompositeSound {
+    method initDefaults_CompositeSound {} {
+    }
     method initFields_CompositeSound {} {
         return
     }
     
-
     constructor {resource} {
+        my initDefaults_CompositeSound
         next $resource
         my initFields_CompositeSound
     }
@@ -38,6 +40,7 @@ oo::define ::CompositeSound {
         my setPlayerP [::PlayerComposite new [::AllBinaryMediaManager::createPlayer [my getResource]] 570]
     }
 }
+jregisterclass {org.allbinary.media.audio.CompositeSound} ::CompositeSound
 
 namespace eval ::CompositeSound {
 }

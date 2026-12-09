@@ -22,7 +22,7 @@ oo::class create ::OpenGLESImageProperties {
 }
 
 oo::define ::OpenGLESImageProperties {
-    method initFields_OpenGLESImageProperties {} {
+    method initDefaults_OpenGLESImageProperties {} {
         my jset textureID 0
         my jset scaleX 0.0
         my jset scaleY 0.0
@@ -33,24 +33,28 @@ oo::define ::OpenGLESImageProperties {
         my jset greenf 0.0
         my jset bluef 0.0
         my jset alphaf 0.0
+    }
+    method initFields_OpenGLESImageProperties {} {
         my jset textureID [expr {-1}]
         my jset scaleX 1.0
         my jset scaleY 1.0
         my jset scaleX2 1.0
         my jset scaleY2 1.0
-        my jset angle 0
+        
         my jset redf 1.0
         my jset greenf 1.0
         my jset bluef 1.0
-        my jset alphaf 0.0
+        
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESImageProperties
         next
         my initFields_OpenGLESImageProperties
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLESImageProperties} ::OpenGLESImageProperties
 
 namespace eval ::OpenGLESImageProperties {
 }

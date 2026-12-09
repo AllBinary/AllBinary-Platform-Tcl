@@ -22,15 +22,18 @@ oo::class create ::LocationPaintableInterface {
 }
 
 oo::define ::LocationPaintableInterface {
+    method initDefaults_LocationPaintableInterface {} {
+    }
     method initFields_LocationPaintableInterface {} {
         return
     }
     
 
     method paintXY {graphics x y} {
-        error [jexception AbstractMethodError paintXY]
+        ::error [jexception AbstractMethodError paintXY]
     }
 }
+jregisterclass {org.allbinary.graphics.paint.LocationPaintableInterface} ::LocationPaintableInterface
 
 namespace eval ::LocationPaintableInterface {
 }

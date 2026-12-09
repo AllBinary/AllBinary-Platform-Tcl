@@ -23,13 +23,15 @@ oo::class create ::AllBinarySpriteRotationAnimation {
 }
 
 oo::define ::AllBinarySpriteRotationAnimation {
+    method initDefaults_AllBinarySpriteRotationAnimation {} {
+    }
     method initFields_AllBinarySpriteRotationAnimation {} {
         return
     }
     
-
     constructor {sprite image animationBehavior} {
-        next $sprite $image [::AngleInfo::getInstance [jshort ([expr {[[::AngleFactory::getInstance] jget TOTAL_ANGLE] / [$sprite getRawFrameCount]}])]] $animationBehavior
+        my initDefaults_AllBinarySpriteRotationAnimation
+        next $sprite $image [::AngleInfo::getInstance [jshort [jdiv [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [$sprite getRawFrameCount]]]] $animationBehavior
         my initFields_AllBinarySpriteRotationAnimation
         [my jget angleInfo] adjustAngle [[my jget sprite] getFrame]
     }
@@ -73,6 +75,7 @@ oo::define ::AllBinarySpriteRotationAnimation {
         my setFrame [[my jget frameUtil] getFrameForAngle $angle [jint [[[my jget angleInfo] getAngleIncrementInfo] getAngleIncrement]]]
     }
 }
+jregisterclass {org.allbinary.animation.image.sprite.AllBinarySpriteRotationAnimation} ::AllBinarySpriteRotationAnimation
 
 namespace eval ::AllBinarySpriteRotationAnimation {
 }

@@ -23,15 +23,17 @@ oo::class create ::ResourceUtil {
 }
 
 oo::define ::ResourceUtil {
-    method initFields_ResourceUtil {} {
+    method initDefaults_ResourceUtil {} {
         my jset logUtil {}
+    }
+    method initFields_ResourceUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ResourceUtil
         next
         my initFields_ResourceUtil
     }
@@ -50,7 +52,7 @@ oo::define ::ResourceUtil {
                 set inputStream [my getResourceAsStreamAtStart $resource 1]
                 if {[expr {$inputStream eq {}}]} {
                     set stringMaker [::StringMaker new]
-                    set index [jlastindexof $resource [scan "/" %c]]
+                    set index [jstringfind $resource [jchar [scan "/" %c]] last]
                     set resourcePath [jsubstring $resource [jint [expr {$index + 1}]]]
                     set inputStream [[jclassname $resource] getResourceAsStream $resourcePath]
                     if {[expr {$inputStream eq {}}]} {
@@ -58,33 +60,33 @@ oo::define ::ResourceUtil {
                         set inputStream [[jclassname $resource] getResourceAsStream $resourcePath]
                         if {[expr {$inputStream eq {}}]} {
                             set RES "res"
-                            set resourcePath [[[$stringMaker append $RES] append [jsubstring $resource $index]] toString]
+                            set resourcePath [jstr [[$stringMaker append $RES] append [jsubstring $resource $index]]]
                             set inputStream [[jclassname $resource] getResourceAsStream $resourcePath]
                             if {[expr {$inputStream eq {}}]} {
                                 $stringMaker delete 0 [$stringMaker length]
-                                set resourcePath [[[[$stringMaker append "/"] append $RES] append [jsubstring $resource $index]] toString]
+                                set resourcePath [jstr [[[$stringMaker append "/"] append $RES] append [jsubstring $resource $index]]]
                                 set inputStream [[jclassname $resource] getResourceAsStream $resourcePath]
                                 set COLON [[::CommonSeps::getInstance] jget COLON]
                                 if {[expr {$inputStream eq {}}]} {
                                     $stringMaker delete 0 [$stringMaker length]
-                                    set resourcePath [[[[$stringMaker append $RES] append $COLON] append [jsubstring $resource $index]] toString]
+                                    set resourcePath [jstr [[[$stringMaker append $RES] append $COLON] append [jsubstring $resource $index]]]
                                     set inputStream [[jclassname $resource] getResourceAsStream $resourcePath]
                                     if {[expr {$inputStream eq {}}]} {
                                         $stringMaker delete 0 [$stringMaker length]
-                                        set resourcePath [[[[$stringMaker append $RES] append $COLON] append [jsubstring $resource [jint [expr {$index + 1}]]]] toString]
+                                        set resourcePath [jstr [[[$stringMaker append $RES] append $COLON] append [jsubstring $resource [jint [expr {$index + 1}]]]]]
                                         set inputStream [[jclassname $resource] getResourceAsStream $resourcePath]
                                         if {[expr {$inputStream eq {}}]} {
                                             set RESOURCE_STRING "resource"
                                             $stringMaker delete 0 [$stringMaker length]
-                                            set resourcePath [[[[$stringMaker append $RESOURCE_STRING] append $COLON] append [jsubstring $resource $index]] toString]
+                                            set resourcePath [jstr [[[$stringMaker append $RESOURCE_STRING] append $COLON] append [jsubstring $resource $index]]]
                                             set inputStream [[jclassname $resource] getResourceAsStream $resourcePath]
                                             if {[expr {$inputStream eq {}}]} {
                                                 $stringMaker delete 0 [$stringMaker length]
-                                                set resourcePath [[[[$stringMaker append $RESOURCE_STRING] append $COLON] append [jsubstring $resource [jint [expr {$index + 1}]]]] toString]
+                                                set resourcePath [jstr [[[$stringMaker append $RESOURCE_STRING] append $COLON] append [jsubstring $resource [jint [expr {$index + 1}]]]]]
                                                 set inputStream [[jclassname $resource] getResourceAsStream $resourcePath]
                                                 if {[expr {$inputStream eq {}}]} {
                                                     $stringMaker delete 0 [$stringMaker length]
-                                                    error [jexception Exception [[[$stringMaker append "Unable to obtain: "] append $resource] toString]]
+                                                    ::error [jexception Exception [jstr [[$stringMaker append "Unable to obtain: "] append $resource]]]
                                                 }
                                             }
                                         }
@@ -102,7 +104,7 @@ oo::define ::ResourceUtil {
 
     method getResourceAsStreamAtStart {resource startIndex} {
         set stringMaker [::StringMaker new]
-        set index [string first [[::CommonSeps::getInstance] jget COLON] $resource]
+        set index [jstringfind $resource [[::CommonSeps::getInstance] jget COLON] first]
         set resourcePath [jsubstring $resource [jint [expr {$index + $startIndex}]]]
         set inputStream [[jclassname $resource] getResourceAsStream $resourcePath]
         if {[expr {$inputStream ne {}}]} {
@@ -115,6 +117,7 @@ oo::define ::ResourceUtil {
     method addResource {resource value} {
     }
 }
+jregisterclass {org.allbinary.data.resource.ResourceUtil} ::ResourceUtil
 
 namespace eval ::ResourceUtil {
     variable instanceValue {}

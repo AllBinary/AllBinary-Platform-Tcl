@@ -22,15 +22,19 @@ oo::class create ::VectorExplosionType {
 }
 
 oo::define ::VectorExplosionType {
+    method initDefaults_VectorExplosionType {} {
+    }
     method initFields_VectorExplosionType {} {
         return
     }
 
     constructor {} {
+        my initDefaults_VectorExplosionType
         next
         my initFields_VectorExplosionType
     }
 }
+jregisterclass {org.allbinary.animation.VectorExplosionType} ::VectorExplosionType
 
 namespace eval ::VectorExplosionType {
 }

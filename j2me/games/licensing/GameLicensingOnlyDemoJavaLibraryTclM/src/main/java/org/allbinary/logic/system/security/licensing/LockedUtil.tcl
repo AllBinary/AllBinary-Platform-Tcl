@@ -22,11 +22,14 @@ oo::class create ::LockedUtil {
 }
 
 oo::define ::LockedUtil {
+    method initDefaults_LockedUtil {} {
+    }
     method initFields_LockedUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LockedUtil
         next
         my initFields_LockedUtil
     }
@@ -42,6 +45,7 @@ oo::define ::LockedUtil {
         return true
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LockedUtil} ::LockedUtil {::LockedUtilInterface}
 
 namespace eval ::LockedUtil {
     variable instanceValue {}

@@ -23,24 +23,27 @@ oo::class create ::WeaponLayerCircularPool {
 }
 
 oo::define ::WeaponLayerCircularPool {
+    method initDefaults_WeaponLayerCircularPool {} {
+    }
     method initFields_WeaponLayerCircularPool {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_WeaponLayerCircularPool
         next
         my initFields_WeaponLayerCircularPool
     }
     
 
     method getInstanceWeaponLayer {sourceLayerInterface x y z angle otherAngle weaponProperties scoreable} {
-        set weaponLayer [next]
+        set weaponLayer [my [jsupermethod [self class] getNextInstance]]
         $weaponLayer initXYZ $x $y $z
         $weaponLayer init $sourceLayerInterface $angle $otherAngle $weaponProperties $scoreable
         return $weaponLayer
     }
 }
+jregisterclass {org.allbinary.game.layer.weapon.WeaponLayerCircularPool} ::WeaponLayerCircularPool
 
 namespace eval ::WeaponLayerCircularPool {
 }

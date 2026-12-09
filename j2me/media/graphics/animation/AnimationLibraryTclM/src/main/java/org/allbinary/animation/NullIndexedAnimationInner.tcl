@@ -23,12 +23,14 @@ oo::class create ::NullIndexedAnimationInner {
 }
 
 oo::define ::NullIndexedAnimationInner {
+    method initDefaults_NullIndexedAnimationInner {} {
+    }
     method initFields_NullIndexedAnimationInner {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NullIndexedAnimationInner
         next [::IndexedAnimationBehavior new 1 250]
         my initFields_NullIndexedAnimationInner
     }
@@ -37,6 +39,7 @@ oo::define ::NullIndexedAnimationInner {
     method paintXY {graphics x y} {
     }
 }
+jregisterclass {org.allbinary.animation.NullIndexedAnimationInner} ::NullIndexedAnimationInner
 
 namespace eval ::NullIndexedAnimationInner {
 }

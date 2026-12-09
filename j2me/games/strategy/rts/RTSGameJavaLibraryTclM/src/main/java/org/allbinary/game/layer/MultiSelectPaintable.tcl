@@ -23,7 +23,7 @@ oo::class create ::MultiSelectPaintable {
 }
 
 oo::define ::MultiSelectPaintable {
-    method initFields_MultiSelectPaintable {} {
+    method initDefaults_MultiSelectPaintable {} {
         my jset rootNameList {}
         my jset totalCharArray {}
         my jset rootNamesString {}
@@ -31,32 +31,35 @@ oo::define ::MultiSelectPaintable {
         my jset backgroundColor 0
         my jset totalWidth 0
         my jset textLine2Y 0
+    }
+    method initFields_MultiSelectPaintable {} {
         my jset rootNameList [::BasicArrayListD new]
         my jset totalCharArray [[::NullUtil::getInstance] jget NULL_CHAR_ARRAY]
         my jset rootNamesString [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset TOTAL "Total Selected: "
-        my jset backgroundColor [[[::BasicColorFactory::getInstance] jget GREY] intValue]
-        my jset totalWidth 0
-        my jset textLine2Y 0
+        my jset backgroundColor [junbox [[::BasicColorFactory::getInstance] jget GREY] intValue]
+        
+        
         return
     }
     
-
     constructor {} {
+        my initDefaults_MultiSelectPaintable
         next
         my initFields_MultiSelectPaintable
     }
     
 
     method updateMeasurement {graphics} {
-        next $graphics
+        my [jsupermethod [self class] updateMeasurement] $graphics
         set font [$graphics getFont]
         my jset totalWidth [$font stringWidth [my jget TOTAL]]
-        my jset textLine2Y ([expr {[my jget y] + [$font getHeight]}])
+        my jset textLine2Y [expr {[my jget y] + [$font getHeight]}]
     }
     
-
-    method update {list} {
+    method update {args} {
+        if {[llength $args] == 1} {
+            lassign $args list
         my clear
         set size [$list size]
         my jset totalCharArray [[my getPrimitiveLongUtil] getCharArray $size]
@@ -75,7 +78,10 @@ oo::define ::MultiSelectPaintable {
                 $stringBuffer append $COMMA_SEP
             }
         }
-        my jset rootNamesString [$stringBuffer toString]
+        my jset rootNamesString [jstr $stringBuffer]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -83,16 +89,21 @@ oo::define ::MultiSelectPaintable {
         [my jget rootNameList] clear
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         $graphics setColor [my jget backgroundColor]
         $graphics drawRect [my getX] [my jget y] [my getWidth] [my getHeight]
         $graphics setColor [my getColor]
         $graphics drawString [my jget TOTAL] [my jget textX] [my jget y] 0
         $graphics drawChars [my jget totalCharArray] 0 [[my getPrimitiveLongUtil] getCurrentTotalDigits] [expr {[my jget textX] + [my jget totalWidth]}] [my jget y] 0
         $graphics drawString [my jget rootNamesString] [my jget textX] [my jget textLine2Y] 0
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.MultiSelectPaintable} ::MultiSelectPaintable
 
 namespace eval ::MultiSelectPaintable {
 }

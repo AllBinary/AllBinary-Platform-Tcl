@@ -22,13 +22,16 @@ oo::class create ::ScreenListenerHandler {
 }
 
 oo::define ::ScreenListenerHandler {
-    method initFields_ScreenListenerHandler {} {
+    method initDefaults_ScreenListenerHandler {} {
         my jset screenListenerInterface {}
+    }
+    method initFields_ScreenListenerHandler {} {
         my jset screenListenerInterface [::ScreenEmptyListener new]
         return
     }
 
     constructor {} {
+        my initDefaults_ScreenListenerHandler
         next
         my initFields_ScreenListenerHandler
     }
@@ -49,6 +52,7 @@ oo::define ::ScreenListenerHandler {
         [my jget screenListenerInterface] onFullScreenDisplay
     }
 }
+jregisterclass {org.allbinary.graphics.ScreenListenerHandler} ::ScreenListenerHandler
 
 namespace eval ::ScreenListenerHandler {
     variable instanceValue {}

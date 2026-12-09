@@ -12,15 +12,17 @@ oo::class create ::NullDisplayable {
 }
 
 oo::define ::NullDisplayable {
-    method initFields_NullDisplayable {} {
+    method initDefaults_NullDisplayable {} {
         my jset baseGameStatistics {}
+    }
+    method initFields_NullDisplayable {} {
         my jset baseGameStatistics [::GameStatisticsFactory::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NullDisplayable
         next
         my initFields_NullDisplayable
     }
@@ -30,6 +32,7 @@ oo::define ::NullDisplayable {
         [my jget baseGameStatistics] nextRefresh
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.NullDisplayable} ::NullDisplayable
 
 namespace eval ::NullDisplayable {
     variable SINGLETONValue {}

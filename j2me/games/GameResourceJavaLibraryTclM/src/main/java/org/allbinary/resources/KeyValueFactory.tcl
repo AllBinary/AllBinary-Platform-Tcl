@@ -22,13 +22,16 @@ oo::class create ::KeyValueFactory {
 }
 
 oo::define ::KeyValueFactory {
-    method initFields_KeyValueFactory {} {
+    method initDefaults_KeyValueFactory {} {
         my jset MAP {}
+    }
+    method initFields_KeyValueFactory {} {
         my jset MAP [[::StdUtil::getInstance] createHashtable]
         return
     }
 
     constructor {} {
+        my initDefaults_KeyValueFactory
         next
         my initFields_KeyValueFactory
     }
@@ -42,6 +45,7 @@ oo::define ::KeyValueFactory {
         return [[my jget MAP] get $key]
     }
 }
+jregisterclass {org.allbinary.resources.KeyValueFactory} ::KeyValueFactory
 
 namespace eval ::KeyValueFactory {
     variable instanceValue {}

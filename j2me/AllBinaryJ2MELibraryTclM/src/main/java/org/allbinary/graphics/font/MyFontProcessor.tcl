@@ -22,11 +22,14 @@ oo::class create ::MyFontProcessor {
 }
 
 oo::define ::MyFontProcessor {
+    method initDefaults_MyFontProcessor {} {
+    }
     method initFields_MyFontProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_MyFontProcessor
         next
         my initFields_MyFontProcessor
     }
@@ -38,6 +41,7 @@ oo::define ::MyFontProcessor {
     method process {graphics} {
     }
 }
+jregisterclass {org.allbinary.graphics.font.MyFontProcessor} ::MyFontProcessor
 
 namespace eval ::MyFontProcessor {
     variable instanceValue {}

@@ -23,24 +23,31 @@ oo::class create ::ScrollSelectionFormVerticalPaintable {
 }
 
 oo::define ::ScrollSelectionFormVerticalPaintable {
-    method initFields_ScrollSelectionFormVerticalPaintable {} {
+    method initDefaults_ScrollSelectionFormVerticalPaintable {} {
         my jset scrollSelectionForm {}
+    }
+    method initFields_ScrollSelectionFormVerticalPaintable {} {
         
         return
     }
     
-
     constructor {scrollSelectionForm} {
+        my initDefaults_ScrollSelectionFormVerticalPaintable
         next
         my initFields_ScrollSelectionFormVerticalPaintable
         my jset scrollSelectionForm $scrollSelectionForm
     }
     
-
-    method paint {graphics index item dx dy} {
+    method paint {args} {
+        if {[llength $args] == 5} {
+            lassign $args graphics index item dx dy
         return [[my jget scrollSelectionForm] paintItemVertical $graphics $index $item $dx $dy]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.form.ScrollSelectionFormVerticalPaintable} ::ScrollSelectionFormVerticalPaintable
 
 namespace eval ::ScrollSelectionFormVerticalPaintable {
 }

@@ -22,10 +22,12 @@ oo::class create ::RTSLayerUtil {
 }
 
 oo::define ::RTSLayerUtil {
-    method initFields_RTSLayerUtil {} {
+    method initDefaults_RTSLayerUtil {} {
         my jset logUtil {}
         my jset groupCommonFactory {}
         my jset MAX_RELOAD_TIME 0
+    }
+    method initFields_RTSLayerUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset groupCommonFactory [::GroupCommonFactory::getInstance]
         my jset MAX_RELOAD_TIME [jdiv [::Integer::staticGet_MAX_VALUE] 100000]
@@ -33,6 +35,7 @@ oo::define ::RTSLayerUtil {
     }
 
     constructor {} {
+        my initDefaults_RTSLayerUtil
         next
         my initFields_RTSLayerUtil
     }
@@ -46,44 +49,44 @@ oo::define ::RTSLayerUtil {
         } elseif {[expr {$lastLevel < $currentLevel}]} {
             set reloadTime [jlong [expr {$reloadTime - 50}]]
         }
-        set newWeaponProperties [::WeaponProperties new $reloadTime [$weaponProperties getTargetingTime] [[$weaponProperties getSpeed] getUnscaled] [expr {[expr {[$weaponProperties getDamage] / $lastLevel}] * $currentLevel}] [$weaponProperties getDissipation]]
+        set newWeaponProperties [::WeaponProperties new $reloadTime [$weaponProperties getTargetingTime] [[$weaponProperties getSpeed] getUnscaled] [jint [expr {[jdiv [$weaponProperties getDamage] $lastLevel] * $currentLevel}]] [$weaponProperties getDissipation]]
         return $newWeaponProperties
     }
     
 
     method downgrade {rtsLayer} {
-        $rtsLayer setLevel [expr {[$rtsLayer getLevel] - 1}]
+        $rtsLayer setLevel [jint [expr {[$rtsLayer getLevel] - 1}]]
         set partInterfaceArray [$rtsLayer getPartInterfaceArray]
         set size [$partInterfaceArray length]
         set partInterface {}
         for {set index $size} {[expr {[jpreincr index -1] >= 0}]} {} {
             set partInterface [$partInterfaceArray get $index]
-            $partInterface setWeaponProperties [my createWeaponProperties [$partInterface getWeaponProperties] [$rtsLayer getLevel] [expr {[$rtsLayer getLevel] + 1}]]
+            $partInterface setWeaponProperties [my createWeaponProperties [$partInterface getWeaponProperties] [$rtsLayer getLevel] [jint [expr {[$rtsLayer getLevel] + 1}]]]
         }
         $rtsLayer select
     }
     
 
     method upgrade {rtsLayer} {
-        $rtsLayer setLevel [expr {[$rtsLayer getLevel] + 1}]
+        $rtsLayer setLevel [jint [expr {[$rtsLayer getLevel] + 1}]]
         set partInterfaceArray [$rtsLayer getPartInterfaceArray]
         set size [$partInterfaceArray length]
         set partInterface {}
         for {set index $size} {[expr {[jpreincr index -1] >= 0}]} {} {
             set partInterface [$partInterfaceArray get $index]
-            $partInterface setWeaponProperties [my createWeaponProperties [$partInterface getWeaponProperties] [$rtsLayer getLevel] [expr {[$rtsLayer getLevel] - 1}]]
+            $partInterface setWeaponProperties [my createWeaponProperties [$partInterface getWeaponProperties] [$rtsLayer getLevel] [jint [expr {[$rtsLayer getLevel] - 1}]]]
         }
         $rtsLayer select
     }
     
 
     method getCostExponential {cost} {
-        return ([jdiv ([jlong [expr {[jlong [expr {$cost * $cost}]] * $cost}]]) ([jlong [expr {$cost * 1000}]])])
+        return [jdiv [jlong [expr {[jlong [expr {$cost * $cost}]] * $cost}]] [jlong [expr {$cost * 1000}]]]
     }
     
 
     method getWeaponPropertiesCost {weaponProperties} {
-        set cost ([expr {[expr {[$weaponProperties getDamage] + [$weaponProperties getRange]}] + ([expr {([expr {[my jget MAX_RELOAD_TIME] / [$weaponProperties getReloadTime]}]) >> 1}])}])
+        set cost [jlong [expr {[jint [expr {[$weaponProperties getDamage] + [$weaponProperties getRange]}]] + [expr {[jdiv [my jget MAX_RELOAD_TIME] [$weaponProperties getReloadTime]] >> 1}]}]]
         set cost [my getCostExponential $cost]
         return [jint $cost]
     }
@@ -115,12 +118,12 @@ oo::define ::RTSLayerUtil {
         for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set partInterface [$partInterfaceArray get $index]
             set weaponProperties [$partInterface getWeaponProperties]
-            set downgradeWeaponCost [my getWeaponPropertiesCost [my createWeaponProperties $weaponProperties [expr {[$rtsLayer getLevel] - 1}] [$rtsLayer getLevel]]]
+            set downgradeWeaponCost [my getWeaponPropertiesCost [my createWeaponProperties $weaponProperties [jint [expr {[$rtsLayer getLevel] - 1}]] [$rtsLayer getLevel]]]
             set currentWeaponCost [my getWeaponPropertiesCost $weaponProperties]
-            set downgradeCost [jint [expr {$downgradeCost + ([jint [expr {$currentWeaponCost - $downgradeWeaponCost}]])}]]
+            set downgradeCost [jint [expr {$downgradeCost + [jint [expr {$currentWeaponCost - $downgradeWeaponCost}]]}]]
         }
         set downgradeCost [jdiv [jint [expr {$downgradeCost * 9}]] 10]
-        [my jget logUtil] putF [[[[::StringMaker new] append "Total Cost: "] appendint $downgradeCost] toString] [self] "getDowngradeCost"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Total Cost: "] appendint $downgradeCost]] [self] "getDowngradeCost"
         return $downgradeCost
     }
     
@@ -136,11 +139,11 @@ oo::define ::RTSLayerUtil {
         for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set partInterface [$partInterfaceArray get $index]
             set weaponProperties [$partInterface getWeaponProperties]
-            set upgradedWeaponCost [my getWeaponPropertiesCost [my createWeaponProperties $weaponProperties [expr {[$rtsLayer getLevel] + 1}] [$rtsLayer getLevel]]]
+            set upgradedWeaponCost [my getWeaponPropertiesCost [my createWeaponProperties $weaponProperties [jint [expr {[$rtsLayer getLevel] + 1}]] [$rtsLayer getLevel]]]
             set currentWeaponCost [my getWeaponPropertiesCost $weaponProperties]
-            set upgradeCost [jint [expr {$upgradeCost + ([jint [expr {$upgradedWeaponCost - $currentWeaponCost}]])}]]
+            set upgradeCost [jint [expr {$upgradeCost + [jint [expr {$upgradedWeaponCost - $currentWeaponCost}]]}]]
         }
-        [my jget logUtil] putF [[[[::StringMaker new] append "Total Cost: "] appendint $upgradeCost] toString] [self] "getUpgradeCost"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Total Cost: "] appendint $upgradeCost]] [self] "getUpgradeCost"
         return $upgradeCost
     }
     
@@ -158,13 +161,14 @@ oo::define ::RTSLayerUtil {
     method createFakeRTSLayerHashtable {baseRaceTrackGeographicMap} {
         set hashtable [[::StdUtil::getInstance] createHashtable]
         set layerManager [::FakeLayerManager new [::GameInfo::staticGet_NONE]]
-        $layerManager setGeographicMapInterface [jarrayfrom [list $baseRaceTrackGeographicMap]]
+        $layerManager setGeographicMapInterface [jarrayfrom [list $baseRaceTrackGeographicMap] {ClassOrInterfaceType}]
         $hashtable put [::AllBinaryGameLayerManager::staticGet_ID] $layerManager
         $hashtable put [[::DirectionFactory::getInstance] jget NAME] [[::DirectionFactory::getInstance] jget LEFT]
         $hashtable put [[my jget groupCommonFactory] jget ID] [[::BasicGroupFactory::getInstance] jget NONE_ARRAY]
         return $hashtable
     }
 }
+jregisterclass {org.allbinary.game.layer.RTSLayerUtil} ::RTSLayerUtil
 
 namespace eval ::RTSLayerUtil {
     variable instanceValue {}

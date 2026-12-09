@@ -23,18 +23,20 @@ oo::class create ::PickedUpLayerInterfaceFactory {
 }
 
 oo::define ::PickedUpLayerInterfaceFactory {
-    method initFields_PickedUpLayerInterfaceFactory {} {
+    method initDefaults_PickedUpLayerInterfaceFactory {} {
         my jset pickedUpLayerType {}
         my jset iconLayer {}
         my jset animationInterface {}
+    }
+    method initFields_PickedUpLayerInterfaceFactory {} {
         
         
         
         return
     }
     
-
     constructor {pickeUpLayerType iconLayer animationInterface} {
+        my initDefaults_PickedUpLayerInterfaceFactory
         next
         my initFields_PickedUpLayerInterfaceFactory
         my jset pickedUpLayerType $pickeUpLayerType
@@ -57,6 +59,7 @@ oo::define ::PickedUpLayerInterfaceFactory {
         return [my jget pickedUpLayerType]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory} ::PickedUpLayerInterfaceFactory
 
 namespace eval ::PickedUpLayerInterfaceFactory {
 }

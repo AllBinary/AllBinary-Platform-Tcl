@@ -22,15 +22,19 @@ oo::class create ::SWTUtil {
 }
 
 oo::define ::SWTUtil {
+    method initDefaults_SWTUtil {} {
+    }
     method initFields_SWTUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SWTUtil
         next
         my initFields_SWTUtil
     }
 }
+jregisterclass {org.allbinary.game.layer.SWTUtil} ::SWTUtil
 
 namespace eval ::SWTUtil {
     variable isSWTValue {}

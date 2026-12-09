@@ -10,15 +10,19 @@ oo::class create ::ABImageStringItem {
 }
 
 oo::define ::ABImageStringItem {
+    method initDefaults_ABImageStringItem {} {
+    }
     method initFields_ABImageStringItem {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ABImageStringItem
         next
         my initFields_ABImageStringItem
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ABImageStringItem} ::ABImageStringItem
 
 namespace eval ::ABImageStringItem {
 }

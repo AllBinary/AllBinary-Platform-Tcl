@@ -23,14 +23,16 @@ oo::class create ::UpdateMyFontProcessor {
 }
 
 oo::define ::UpdateMyFontProcessor {
-    method initFields_UpdateMyFontProcessor {} {
+    method initDefaults_UpdateMyFontProcessor {} {
         my jset updateMeasurementProcessor {}
+    }
+    method initFields_UpdateMyFontProcessor {} {
         
         return
     }
     
-
     constructor {keyValueDrawCharArray} {
+        my initDefaults_UpdateMyFontProcessor
         next
         my initFields_UpdateMyFontProcessor
         my jset updateMeasurementProcessor $keyValueDrawCharArray
@@ -41,6 +43,7 @@ oo::define ::UpdateMyFontProcessor {
         [my jget updateMeasurementProcessor] updateMeasurement $graphics
     }
 }
+jregisterclass {org.allbinary.graphics.font.UpdateMyFontProcessor} ::UpdateMyFontProcessor
 
 namespace eval ::UpdateMyFontProcessor {
 }

@@ -22,13 +22,15 @@ oo::class create ::ValidatorBase {
 }
 
 oo::define ::ValidatorBase {
+    method initDefaults_ValidatorBase {} {
+    }
     method initFields_ValidatorBase {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ValidatorBase
         next
         my initFields_ValidatorBase
     }
@@ -53,6 +55,7 @@ oo::define ::ValidatorBase {
         return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
     }
 }
+jregisterclass {org.allbinary.logic.control.validate.ValidatorBase} ::ValidatorBase {::ValidatorBaseInterface}
 
 namespace eval ::ValidatorBase {
     variable instanceValue {}

@@ -22,15 +22,18 @@ oo::class create ::UpdateMyFontInterface {
 }
 
 oo::define ::UpdateMyFontInterface {
+    method initDefaults_UpdateMyFontInterface {} {
+    }
     method initFields_UpdateMyFontInterface {} {
         return
     }
     
 
     method updateMeasurement {graphics} {
-        error [jexception AbstractMethodError updateMeasurement]
+        ::error [jexception AbstractMethodError updateMeasurement]
     }
 }
+jregisterclass {org.allbinary.graphics.font.UpdateMyFontInterface} ::UpdateMyFontInterface
 
 namespace eval ::UpdateMyFontInterface {
 }

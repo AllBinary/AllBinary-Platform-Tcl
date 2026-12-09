@@ -23,12 +23,14 @@ oo::class create ::SpecialStrafeLeftGameInputInterfaceProcessor {
 }
 
 oo::define ::SpecialStrafeLeftGameInputInterfaceProcessor {
+    method initDefaults_SpecialStrafeLeftGameInputInterfaceProcessor {} {
+    }
     method initFields_SpecialStrafeLeftGameInputInterfaceProcessor {} {
         return
     }
     
-
     constructor {collidableDestroyableDamageableLayer} {
+        my initDefaults_SpecialStrafeLeftGameInputInterfaceProcessor
         next $collidableDestroyableDamageableLayer
         my initFields_SpecialStrafeLeftGameInputInterfaceProcessor
     }
@@ -38,6 +40,7 @@ oo::define ::SpecialStrafeLeftGameInputInterfaceProcessor {
         [my jget specialGameInputInterface] strafeLeft
     }
 }
+jregisterclass {org.allbinary.game.layer.special.SpecialStrafeLeftGameInputInterfaceProcessor} ::SpecialStrafeLeftGameInputInterfaceProcessor
 
 namespace eval ::SpecialStrafeLeftGameInputInterfaceProcessor {
 }

@@ -10,6 +10,8 @@ oo::class create ::ABStringComponent {
 }
 
 oo::define ::ABStringComponent {
+    method initDefaults_ABStringComponent {} {
+    }
     method initFields_ABStringComponent {} {
         return
     }
@@ -19,8 +21,8 @@ oo::define ::ABStringComponent {
         return [[::BasicColorFactory::getInstance] jget WHITE]
     }
     
-
     constructor {backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_ABStringComponent
         next
         my initFields_ABStringComponent
     }
@@ -34,6 +36,7 @@ oo::define ::ABStringComponent {
     method setForegroundBasicColor {foregroundBasicColor} {
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ABStringComponent} ::ABStringComponent
 
 namespace eval ::ABStringComponent {
     variable NULL_STRING_COMPONENTValue {}

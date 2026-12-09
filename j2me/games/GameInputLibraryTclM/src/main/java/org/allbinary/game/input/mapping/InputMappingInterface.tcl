@@ -22,15 +22,18 @@ oo::class create ::InputMappingInterface {
 }
 
 oo::define ::InputMappingInterface {
+    method initDefaults_InputMappingInterface {} {
+    }
     method initFields_InputMappingInterface {} {
         return
     }
     
 
     method processInputMapping {gameKey input} {
-        error [jexception AbstractMethodError processInputMapping]
+        ::error [jexception AbstractMethodError processInputMapping]
     }
 }
+jregisterclass {org.allbinary.game.input.mapping.InputMappingInterface} ::InputMappingInterface
 
 namespace eval ::InputMappingInterface {
 }

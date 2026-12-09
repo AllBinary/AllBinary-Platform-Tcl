@@ -22,15 +22,18 @@ oo::class create ::RepaintBehavior {
 }
 
 oo::define ::RepaintBehavior {
-    method initFields_RepaintBehavior {} {
+    method initDefaults_RepaintBehavior {} {
         my jset logUtil {}
         my jset NAME {}
+    }
+    method initFields_RepaintBehavior {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset NAME "RepaintBehavior"
         return
     }
 
     constructor {} {
+        my initDefaults_RepaintBehavior
         next
         my initFields_RepaintBehavior
     }
@@ -52,6 +55,7 @@ oo::define ::RepaintBehavior {
         }
     }
 }
+jregisterclass {org.allbinary.game.displayable.RepaintBehavior} ::RepaintBehavior
 
 namespace eval ::RepaintBehavior {
     variable instanceValue {}

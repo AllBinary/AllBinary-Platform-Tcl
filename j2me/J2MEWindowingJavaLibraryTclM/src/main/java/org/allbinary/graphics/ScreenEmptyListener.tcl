@@ -22,11 +22,14 @@ oo::class create ::ScreenEmptyListener {
 }
 
 oo::define ::ScreenEmptyListener {
+    method initDefaults_ScreenEmptyListener {} {
+    }
     method initFields_ScreenEmptyListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ScreenEmptyListener
         next
         my initFields_ScreenEmptyListener
     }
@@ -39,6 +42,7 @@ oo::define ::ScreenEmptyListener {
     method onFullScreenDisplay {} {
     }
 }
+jregisterclass {org.allbinary.graphics.ScreenEmptyListener} ::ScreenEmptyListener {::ScreenListenerInterface}
 
 namespace eval ::ScreenEmptyListener {
 }

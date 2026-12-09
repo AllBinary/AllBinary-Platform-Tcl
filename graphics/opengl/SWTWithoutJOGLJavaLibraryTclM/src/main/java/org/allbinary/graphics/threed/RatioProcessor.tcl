@@ -22,11 +22,14 @@ oo::class create ::RatioProcessor {
 }
 
 oo::define ::RatioProcessor {
+    method initDefaults_RatioProcessor {} {
+    }
     method initFields_RatioProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RatioProcessor
         next
         my initFields_RatioProcessor
     }
@@ -35,6 +38,7 @@ oo::define ::RatioProcessor {
     method setCustom {width height ratio} {
     }
 }
+jregisterclass {org.allbinary.graphics.threed.RatioProcessor} ::RatioProcessor
 
 namespace eval ::RatioProcessor {
 }

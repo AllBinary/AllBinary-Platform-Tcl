@@ -22,11 +22,14 @@ oo::class create ::ResizableListenerHandler {
 }
 
 oo::define ::ResizableListenerHandler {
+    method initDefaults_ResizableListenerHandler {} {
+    }
     method initFields_ResizableListenerHandler {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ResizableListenerHandler
         next
         my initFields_ResizableListenerHandler
     }
@@ -44,6 +47,7 @@ oo::define ::ResizableListenerHandler {
     method fireEvent {value} {
     }
 }
+jregisterclass {org.allbinary.graphics.ResizableListenerHandler} ::ResizableListenerHandler
 
 namespace eval ::ResizableListenerHandler {
     variable instanceValue {}

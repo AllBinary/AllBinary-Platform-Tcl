@@ -22,21 +22,24 @@ oo::class create ::NoCacheableFactory {
 }
 
 oo::define ::NoCacheableFactory {
+    method initDefaults_NoCacheableFactory {} {
+    }
     method initFields_NoCacheableFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NoCacheableFactory
         next
         my initFields_NoCacheableFactory
     }
     
 
     method getInstance {key} {
-        error [jexception Exception "This Factory Does Not"]
+        ::error [jexception Exception "This Factory Does Not"]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.NoCacheableFactory} ::NoCacheableFactory {::CacheableInterfaceFactoryInterface}
 
 namespace eval ::NoCacheableFactory {
 }

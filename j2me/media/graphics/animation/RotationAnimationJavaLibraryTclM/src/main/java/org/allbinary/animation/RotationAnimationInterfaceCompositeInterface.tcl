@@ -22,20 +22,23 @@ oo::class create ::RotationAnimationInterfaceCompositeInterface {
 }
 
 oo::define ::RotationAnimationInterfaceCompositeInterface {
+    method initDefaults_RotationAnimationInterfaceCompositeInterface {} {
+    }
     method initFields_RotationAnimationInterfaceCompositeInterface {} {
         return
     }
     
 
     method getRotationAnimationInterface {} {
-        error [jexception AbstractMethodError getRotationAnimationInterface]
+        ::error [jexception AbstractMethodError getRotationAnimationInterface]
     }
     
 
     method setFrame {index} {
-        error [jexception AbstractMethodError setFrame]
+        ::error [jexception AbstractMethodError setFrame]
     }
 }
+jregisterclass {org.allbinary.animation.RotationAnimationInterfaceCompositeInterface} ::RotationAnimationInterfaceCompositeInterface {::IndexedAnimationInterfaceCompositeInterface}
 
 namespace eval ::RotationAnimationInterfaceCompositeInterface {
 }

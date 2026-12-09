@@ -23,14 +23,16 @@ oo::class create ::IconLayer {
 }
 
 oo::define ::IconLayer {
-    method initFields_IconLayer {} {
+    method initDefaults_IconLayer {} {
         my jset animationInterface {}
+    }
+    method initFields_IconLayer {} {
         
         return
     }
     
-
     constructor {animationInterface width height} {
+        my initDefaults_IconLayer
         next [[::StringUtil::getInstance] jget EMPTY_STRING] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] $width $height] [::ViewPosition::getInstanceD]
         my initFields_IconLayer
         my jset animationInterface $animationInterface
@@ -51,6 +53,7 @@ oo::define ::IconLayer {
         return [my jget animationInterface]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.IconLayer} ::IconLayer
 
 namespace eval ::IconLayer {
     variable NULL_ICON_LAYERValue {}

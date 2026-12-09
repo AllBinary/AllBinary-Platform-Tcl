@@ -22,12 +22,14 @@ oo::class create ::MainFeatureFactory {
 }
 
 oo::define ::MainFeatureFactory {
-    method initFields_MainFeatureFactory {} {
+    method initDefaults_MainFeatureFactory {} {
         my jset FULL_SCREEN {}
         my jset TITLE_BAR {}
         my jset STATIC {}
         my jset LOAD_ONDEMAND {}
         my jset LOAD_ALL {}
+    }
+    method initFields_MainFeatureFactory {} {
         my jset FULL_SCREEN [::Feature new "Full Screen"]
         my jset TITLE_BAR [::Feature new "Title Bar"]
         my jset STATIC [::Feature new "Static Dependent Feature"]
@@ -37,11 +39,13 @@ oo::define ::MainFeatureFactory {
     }
 
     constructor {} {
+        my initDefaults_MainFeatureFactory
         next
         my initFields_MainFeatureFactory
     }
     
 }
+jregisterclass {org.allbinary.game.configuration.feature.MainFeatureFactory} ::MainFeatureFactory
 
 namespace eval ::MainFeatureFactory {
     variable instanceValue {}

@@ -23,11 +23,14 @@ oo::class create ::DamageFloaters {
 }
 
 oo::define ::DamageFloaters {
+    method initDefaults_DamageFloaters {} {
+    }
     method initFields_DamageFloaters {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DamageFloaters
         next
         my initFields_DamageFloaters
     }
@@ -37,6 +40,7 @@ oo::define ::DamageFloaters {
     method add {damage} {
     }
 }
+jregisterclass {org.allbinary.game.combat.damage.DamageFloaters} ::DamageFloaters
 
 namespace eval ::DamageFloaters {
     variable SINGLETONValue {}

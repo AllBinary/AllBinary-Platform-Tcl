@@ -23,12 +23,14 @@ oo::class create ::CollidableNeverCollideBehavior {
 }
 
 oo::define ::CollidableNeverCollideBehavior {
+    method initDefaults_CollidableNeverCollideBehavior {} {
+    }
     method initFields_CollidableNeverCollideBehavior {} {
         return
     }
     
-
     constructor {isCollidable} {
+        my initDefaults_CollidableNeverCollideBehavior
         next $isCollidable
         my initFields_CollidableNeverCollideBehavior
     }
@@ -51,6 +53,7 @@ oo::define ::CollidableNeverCollideBehavior {
         return false
     }
 }
+jregisterclass {org.allbinary.game.collision.CollidableNeverCollideBehavior} ::CollidableNeverCollideBehavior
 
 namespace eval ::CollidableNeverCollideBehavior {
 }

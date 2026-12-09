@@ -22,20 +22,22 @@ oo::class create ::ImageJ2MEScaleUtil {
 }
 
 oo::define ::ImageJ2MEScaleUtil {
+    method initDefaults_ImageJ2MEScaleUtil {} {
+    }
     method initFields_ImageJ2MEScaleUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ImageJ2MEScaleUtil
         next
         my initFields_ImageJ2MEScaleUtil
     }
     
 
     method scaleArray {images width height} {
-        set scaledImages [jarray [$images length] {}]
+        set scaledImages [jarray [$images length] {} {ClassOrInterfaceType}]
         for {set index [$images length]} {[expr {[jpreincr index -1] >= 0}]} {} {
             $scaledImages set $index [my scale [$images get $index] $width $height]
         }
@@ -48,6 +50,7 @@ oo::define ::ImageJ2MEScaleUtil {
         return $scaledImage
     }
 }
+jregisterclass {org.allbinary.media.image.ImageJ2MEScaleUtil} ::ImageJ2MEScaleUtil
 
 namespace eval ::ImageJ2MEScaleUtil {
     variable instanceValue {}

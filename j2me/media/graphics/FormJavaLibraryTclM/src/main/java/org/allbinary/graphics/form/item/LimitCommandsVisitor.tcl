@@ -23,18 +23,20 @@ oo::class create ::LimitCommandsVisitor {
 }
 
 oo::define ::LimitCommandsVisitor {
-    method initFields_LimitCommandsVisitor {} {
+    method initDefaults_LimitCommandsVisitor {} {
         my jset isNotSmallDisplay false
+    }
+    method initFields_LimitCommandsVisitor {} {
         
         return
     }
     
-
     constructor {} {
+        my initDefaults_LimitCommandsVisitor
         next
         my initFields_LimitCommandsVisitor
         set displayInfo [::DisplayInfoSingleton::getInstance]
-        my jset isNotSmallDisplay [expr {([expr {[$displayInfo isPortrait] && [expr {[$displayInfo getLastHeight] > [[::ScreenInfo::getInstance] jget SMALL_WIDTH]}]}]) || ([expr {[expr {![$displayInfo isPortrait]}] && [expr {[$displayInfo getLastHeight] > [[::ScreenInfo::getInstance] jget SMALL_HEIGHT]}]}])}]
+        my jset isNotSmallDisplay [expr {[expr {[$displayInfo isPortrait] && [expr {[$displayInfo getLastHeight] > [[::ScreenInfo::getInstance] jget SMALL_WIDTH]}]}] || [expr {[expr {![$displayInfo isPortrait]}] && [expr {[$displayInfo getLastHeight] > [[::ScreenInfo::getInstance] jget SMALL_HEIGHT]}]}]}]
     }
     
 
@@ -48,6 +50,7 @@ oo::define ::LimitCommandsVisitor {
         }
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.LimitCommandsVisitor} ::LimitCommandsVisitor
 
 namespace eval ::LimitCommandsVisitor {
 }

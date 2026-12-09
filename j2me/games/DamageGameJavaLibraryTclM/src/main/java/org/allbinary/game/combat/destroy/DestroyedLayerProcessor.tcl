@@ -23,20 +23,23 @@ oo::class create ::DestroyedLayerProcessor {
 }
 
 oo::define ::DestroyedLayerProcessor {
+    method initDefaults_DestroyedLayerProcessor {} {
+    }
     method initFields_DestroyedLayerProcessor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_DestroyedLayerProcessor
         next
         my initFields_DestroyedLayerProcessor
     }
     
     
     
-
-    method process {allBinaryLayerManager} {
+    method process {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryLayerManager
         set list [my getList]
         set size [$list size]
         set destroyedEventHandler [::DestroyedEventHandler::getInstance]
@@ -55,8 +58,12 @@ oo::define ::DestroyedLayerProcessor {
             }
         }
         $list clear
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.combat.destroy.DestroyedLayerProcessor} ::DestroyedLayerProcessor
 
 namespace eval ::DestroyedLayerProcessor {
     variable DESTROYED_LAYER_PROCESSORValue {}

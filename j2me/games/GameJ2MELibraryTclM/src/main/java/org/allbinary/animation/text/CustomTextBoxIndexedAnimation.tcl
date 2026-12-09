@@ -23,11 +23,13 @@ oo::class create ::CustomTextBoxIndexedAnimation {
 }
 
 oo::define ::CustomTextBoxIndexedAnimation {
-    method initFields_CustomTextBoxIndexedAnimation {} {
+    method initDefaults_CustomTextBoxIndexedAnimation {} {
         my jset customTextBox {}
         my jset lastText {}
         my jset hasChanged false
         my jset textChangeListener {}
+    }
+    method initFields_CustomTextBoxIndexedAnimation {} {
         
         my jset lastText [[::StringUtil::getInstance] jget INIT_STRING]
         my jset hasChanged true
@@ -35,16 +37,20 @@ oo::define ::CustomTextBoxIndexedAnimation {
         return
     }
     
-
     constructor {customTextBox} {
+        my initDefaults_CustomTextBoxIndexedAnimation
         next [::AnimationBehavior::getInstance]
         my initFields_CustomTextBoxIndexedAnimation
         my jset customTextBox $customTextBox
     }
     
-
-    method setBasicColorP {basicColor} {
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
         [[my jget customTextBox] getTextFieldItem] setForegroundBasicColorP $basicColor
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -100,9 +106,10 @@ oo::define ::CustomTextBoxIndexedAnimation {
     
 
     method getWidth {} {
-        return [next]
+        return [my [jsupermethod [self class] getWidth]]
     }
 }
+jregisterclass {org.allbinary.animation.text.CustomTextBoxIndexedAnimation} ::CustomTextBoxIndexedAnimation {::RawKeyEventListener ::UpdateMyFontInterface ::TextInterface}
 
 namespace eval ::CustomTextBoxIndexedAnimation {
 }

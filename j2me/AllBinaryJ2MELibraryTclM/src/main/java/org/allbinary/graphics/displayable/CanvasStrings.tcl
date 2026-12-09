@@ -22,7 +22,7 @@ oo::class create ::CanvasStrings {
 }
 
 oo::define ::CanvasStrings {
-    method initFields_CanvasStrings {} {
+    method initDefaults_CanvasStrings {} {
         my jset CONSTRUCTOR {}
         my jset PAUSE {}
         my jset UN_PAUSE {}
@@ -41,6 +41,8 @@ oo::define ::CanvasStrings {
         my jset OBJ_MODEL {}
         my jset MD2_MODEL {}
         my jset _PNG {}
+    }
+    method initFields_CanvasStrings {} {
         my jset CONSTRUCTOR "MyCanvas::MyCanvas"
         my jset PAUSE "MyCanvas::pause"
         my jset UN_PAUSE "MyCanvas::unPause"
@@ -63,11 +65,13 @@ oo::define ::CanvasStrings {
     }
 
     constructor {} {
+        my initDefaults_CanvasStrings
         next
         my initFields_CanvasStrings
     }
     
 }
+jregisterclass {org.allbinary.graphics.displayable.CanvasStrings} ::CanvasStrings
 
 namespace eval ::CanvasStrings {
     variable instanceValue {}

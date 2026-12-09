@@ -23,14 +23,16 @@ oo::class create ::SelectAdvancedRTSLayerVisitor {
 }
 
 oo::define ::SelectAdvancedRTSLayerVisitor {
-    method initFields_SelectAdvancedRTSLayerVisitor {} {
+    method initDefaults_SelectAdvancedRTSLayerVisitor {} {
         my jset selectedRTSLayersPlayerGameInput {}
+    }
+    method initFields_SelectAdvancedRTSLayerVisitor {} {
         
         return
     }
     
-
     constructor {selectedRTSLayersPlayerGameInput} {
+        my initDefaults_SelectAdvancedRTSLayerVisitor
         next
         my initFields_SelectAdvancedRTSLayerVisitor
         my jset selectedRTSLayersPlayerGameInput $selectedRTSLayersPlayerGameInput
@@ -57,6 +59,7 @@ oo::define ::SelectAdvancedRTSLayerVisitor {
         return [[::NullUtil::getInstance] jget NULL_OBJECT]
     }
 }
+jregisterclass {org.allbinary.game.input.SelectAdvancedRTSLayerVisitor} ::SelectAdvancedRTSLayerVisitor
 
 namespace eval ::SelectAdvancedRTSLayerVisitor {
 }

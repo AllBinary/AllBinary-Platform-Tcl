@@ -10,7 +10,7 @@ oo::class create ::LayerManager {
 }
 
 oo::define ::LayerManager {
-    method initFields_LayerManager {} {
+    method initDefaults_LayerManager {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset systemWrapper {}
@@ -18,6 +18,8 @@ oo::define ::LayerManager {
         my jset layerManagerLogging {}
         my jset list {}
         my jset anyType {}
+    }
+    method initFields_LayerManager {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset systemWrapper [::ABSystemWrapper::getInstance]
@@ -28,8 +30,8 @@ oo::define ::LayerManager {
         return
     }
     
-
     constructor {layerManagerLogging} {
+        my initDefaults_LayerManager
         next
         my initFields_LayerManager
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -86,11 +88,13 @@ oo::define ::LayerManager {
     
 
     method remove {layerInterface} {
-        if {1} {
+        set jmonitorN72520 [my jget anyType]
+        ::JThreads::enter $jmonitorN72520
+        try {
             [my jget layerManagerLogging] remove $layerInterface
             set result [[my jget list] remove $layerInterface]
             [my jget layerManagerLogging] removeResult [self] $layerInterface $result
-        }
+        } finally {::JThreads::leave $jmonitorN72520}
     }
     
 
@@ -105,17 +109,21 @@ oo::define ::LayerManager {
     
 
     method cleanup {} {
-        if {1} {
+        set jmonitorN72893 [my jget anyType]
+        ::JThreads::enter $jmonitorN72893
+        try {
             [my jget list] clear
             [my jget layerManagerLogging] clear
             [my jget tsUtil] gc
             [my jget tsUtil] gc
-        }
+        } finally {::JThreads::leave $jmonitorN72893}
     }
     
 
     method paint {g x y} {
-        if {1} {
+        set jmonitorN73047 [my jget anyType]
+        ::JThreads::enter $jmonitorN73047
+        try {
             set comp {}
             for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
                 set comp [[[my jget list] jget objectArray] get $index]
@@ -123,9 +131,10 @@ oo::define ::LayerManager {
                     $comp paint $g
                 }
             }
-        }
+        } finally {::JThreads::leave $jmonitorN73047}
     }
 }
+jregisterclass {org.allbinary.layer.LayerManager} ::LayerManager
 
 namespace eval ::LayerManager {
 }

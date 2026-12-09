@@ -22,13 +22,15 @@ oo::class create ::SoundStrings {
 }
 
 oo::define ::SoundStrings {
-    method initFields_SoundStrings {} {
+    method initDefaults_SoundStrings {} {
         my jset STOP_ALL {}
         my jset CLOSE_ALL {}
         my jset SOUND {}
         my jset INIT_SOUND {}
         my jset STOPPING_SOUND {}
         my jset CLOSING_SOUND {}
+    }
+    method initFields_SoundStrings {} {
         my jset STOP_ALL "stopAll"
         my jset CLOSE_ALL "closeAll"
         my jset SOUND " Sound: "
@@ -39,11 +41,13 @@ oo::define ::SoundStrings {
     }
 
     constructor {} {
+        my initDefaults_SoundStrings
         next
         my initFields_SoundStrings
     }
     
 }
+jregisterclass {org.allbinary.media.audio.SoundStrings} ::SoundStrings
 
 namespace eval ::SoundStrings {
     variable instanceValue {}

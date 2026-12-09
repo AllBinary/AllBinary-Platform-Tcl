@@ -22,12 +22,14 @@ oo::class create ::Movement {
 }
 
 oo::define ::Movement {
+    method initDefaults_Movement {} {
+    }
     method initFields_Movement {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_Movement
         next
         my initFields_Movement
     }
@@ -44,6 +46,7 @@ oo::define ::Movement {
     method stop {} {
     }
 }
+jregisterclass {org.allbinary.physics.movement.Movement} ::Movement {::MovementInterface}
 
 namespace eval ::Movement {
 }

@@ -22,18 +22,22 @@ oo::class create ::CustomItemUtil {
 }
 
 oo::define ::CustomItemUtil {
-    method initFields_CustomItemUtil {} {
+    method initDefaults_CustomItemUtil {} {
         my jset CUSTOM_ITEM_ARRAY {}
-        my jset CUSTOM_ITEM_ARRAY [jarray 0 {}]
+    }
+    method initFields_CustomItemUtil {} {
+        my jset CUSTOM_ITEM_ARRAY [jarray 0 {} {ClassOrInterfaceType}]
         return
     }
 
     constructor {} {
+        my initDefaults_CustomItemUtil
         next
         my initFields_CustomItemUtil
     }
     
 }
+jregisterclass {org.allbinary.graphics.form.item.CustomItemUtil} ::CustomItemUtil
 
 namespace eval ::CustomItemUtil {
     variable instanceValue {}

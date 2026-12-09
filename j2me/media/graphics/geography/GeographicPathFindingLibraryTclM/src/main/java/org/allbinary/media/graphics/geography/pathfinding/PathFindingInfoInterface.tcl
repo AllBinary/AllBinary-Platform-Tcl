@@ -22,25 +22,28 @@ oo::class create ::PathFindingInfoInterface {
 }
 
 oo::define ::PathFindingInfoInterface {
+    method initDefaults_PathFindingInfoInterface {} {
+    }
     method initFields_PathFindingInfoInterface {} {
         return
     }
     
 
     method getStartPathFindingNodeList {} {
-        error [jexception AbstractMethodError getStartPathFindingNodeList]
+        ::error [jexception AbstractMethodError getStartPathFindingNodeList]
     }
     
 
     method getEndPathFindingNodeList {} {
-        error [jexception AbstractMethodError getEndPathFindingNodeList]
+        ::error [jexception AbstractMethodError getEndPathFindingNodeList]
     }
     
 
     method getPathFinder {} {
-        error [jexception AbstractMethodError getPathFinder]
+        ::error [jexception AbstractMethodError getPathFinder]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFindingInfoInterface} ::PathFindingInfoInterface
 
 namespace eval ::PathFindingInfoInterface {
 }

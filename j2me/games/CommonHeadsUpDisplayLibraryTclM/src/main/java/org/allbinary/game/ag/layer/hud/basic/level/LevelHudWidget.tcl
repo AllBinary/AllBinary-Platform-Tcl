@@ -23,7 +23,7 @@ oo::class create ::LevelHudWidget {
 }
 
 oo::define ::LevelHudWidget {
-    method initFields_LevelHudWidget {} {
+    method initDefaults_LevelHudWidget {} {
         my jset level 0
         my jset maxlevel 0
         my jset levelString {}
@@ -31,19 +31,21 @@ oo::define ::LevelHudWidget {
         my jset levelNumberTotalDigits 0
         my jset offset 0
         my jset primitiveLongUtil {}
+    }
+    method initFields_LevelHudWidget {} {
         
         
         
         my jset levelNumberCharArray [[::NullUtil::getInstance] jget NULL_CHAR_ARRAY]
-        my jset levelNumberTotalDigits 0
-        my jset offset 0
+        
+        
         
         return
     }
     
     
-
     constructor {maxlevel location direction} {
+        my initDefaults_LevelHudWidget
         next $location $direction 2 [[::BasicColorFactory::getInstance] jget GREY]
         my initFields_LevelHudWidget
         my jset primitiveLongUtil [::PrimitiveLongUtil::createPowerOfTen 1000]
@@ -58,15 +60,18 @@ oo::define ::LevelHudWidget {
 
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
-        my jset updateMaxWidth [expr {[$font getSize] * 4}]
-        my jset offset [expr {[$font charsWidth [my jget levelString] 0 [[my jget levelString] length]] + [$font getSize]}]
-        next $graphics
+        my jset updateMaxWidth [jint [expr {[$font getSize] * 4}]]
+        my jset offset [jint [expr {[$font charsWidth [my jget levelString] 0 [[my jget levelString] length]] + [$font getSize]}]]
+        my [jsupermethod [self class] updateMeasurement] $graphics
     }
     
-
-    method update {} {
+    method update {args} {
+        if {[llength $args] == 0} {
         my jset levelNumberCharArray [[my jget primitiveLongUtil] getCharArray [my jget level]]
         my jset levelNumberTotalDigits [[my jget primitiveLongUtil] getCurrentTotalDigits]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -101,13 +106,14 @@ oo::define ::LevelHudWidget {
     
 
     method paint {graphics} {
-        next $graphics [my jget levelString] 0 [[my jget levelString] length] [my jget levelNumberCharArray] 0 [my jget levelNumberTotalDigits] [my jget offset]
+        my [jsupermethod [self class] paintDX] $graphics [my jget levelString] 0 [[my jget levelString] length] [my jget levelNumberCharArray] 0 [my jget levelNumberTotalDigits] [my jget offset]
     }
     
 
     method paintThreed {graphics} {
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.level.LevelHudWidget} ::LevelHudWidget {::PaintableInterface}
 
 namespace eval ::LevelHudWidget {
     proc createHud {maxlevel location direction} {

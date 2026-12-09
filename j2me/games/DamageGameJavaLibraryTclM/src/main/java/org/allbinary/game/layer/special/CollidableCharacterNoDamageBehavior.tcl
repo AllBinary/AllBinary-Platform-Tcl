@@ -23,12 +23,14 @@ oo::class create ::CollidableCharacterNoDamageBehavior {
 }
 
 oo::define ::CollidableCharacterNoDamageBehavior {
+    method initDefaults_CollidableCharacterNoDamageBehavior {} {
+    }
     method initFields_CollidableCharacterNoDamageBehavior {} {
         return
     }
     
-
     constructor {collidable} {
+        my initDefaults_CollidableCharacterNoDamageBehavior
         next $collidable
         my initFields_CollidableCharacterNoDamageBehavior
     }
@@ -49,6 +51,7 @@ oo::define ::CollidableCharacterNoDamageBehavior {
         ::ForcedLogUtil::log [[my jget commonStrings] jget NOT_IMPLEMENTED] [self]
     }
 }
+jregisterclass {org.allbinary.game.layer.special.CollidableCharacterNoDamageBehavior} ::CollidableCharacterNoDamageBehavior
 
 namespace eval ::CollidableCharacterNoDamageBehavior {
 }

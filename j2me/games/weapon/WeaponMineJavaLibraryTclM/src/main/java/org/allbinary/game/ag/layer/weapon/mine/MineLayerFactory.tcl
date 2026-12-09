@@ -22,14 +22,16 @@ oo::class create ::MineLayerFactory {
 }
 
 oo::define ::MineLayerFactory {
-    method initFields_MineLayerFactory {} {
+    method initDefaults_MineLayerFactory {} {
         my jset viewPositionFactoryInterface {}
+    }
+    method initFields_MineLayerFactory {} {
         
         return
     }
     
-
     constructor {viewPositionFactoryInterface} {
+        my initDefaults_MineLayerFactory
         next
         my initFields_MineLayerFactory
         my jset viewPositionFactoryInterface $viewPositionFactoryInterface
@@ -40,6 +42,7 @@ oo::define ::MineLayerFactory {
         return [::MineLayer new [[my jget viewPositionFactoryInterface] getInstance]]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.weapon.mine.MineLayerFactory} ::MineLayerFactory {::AllBinaryLayerFactoryInterface}
 
 namespace eval ::MineLayerFactory {
 }

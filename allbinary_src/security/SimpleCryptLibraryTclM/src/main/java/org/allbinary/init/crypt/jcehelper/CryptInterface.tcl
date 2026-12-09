@@ -22,20 +22,23 @@ oo::class create ::CryptInterface {
 }
 
 oo::define ::CryptInterface {
+    method initDefaults_CryptInterface {} {
+    }
     method initFields_CryptInterface {} {
         return
     }
     
 
     method encrypt {array} {
-        error [jexception AbstractMethodError encrypt]
+        ::error [jexception AbstractMethodError encrypt]
     }
     
 
     method decrypt {array} {
-        error [jexception AbstractMethodError decrypt]
+        ::error [jexception AbstractMethodError decrypt]
     }
 }
+jregisterclass {org.allbinary.init.crypt.jcehelper.CryptInterface} ::CryptInterface
 
 namespace eval ::CryptInterface {
 }

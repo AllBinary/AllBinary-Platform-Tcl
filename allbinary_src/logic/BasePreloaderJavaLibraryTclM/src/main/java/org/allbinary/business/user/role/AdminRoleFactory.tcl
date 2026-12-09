@@ -22,7 +22,7 @@ oo::class create ::AdminRoleFactory {
 }
 
 oo::define ::AdminRoleFactory {
-    method initFields_AdminRoleFactory {} {
+    method initDefaults_AdminRoleFactory {} {
         my jset adminRoles {}
         my jset storeAdminRoles {}
         my jset storeManagementRoles {}
@@ -34,6 +34,8 @@ oo::define ::AdminRoleFactory {
         my jset adjusterManagementRoles {}
         my jset shippingManagementRoles {}
         my jset webManagementRoles {}
+    }
+    method initFields_AdminRoleFactory {} {
         my jset adminRoles [::BasicArrayListD new]
         my jset storeAdminRoles [::BasicArrayListD new]
         my jset storeManagementRoles [::BasicArrayListD new]
@@ -49,8 +51,8 @@ oo::define ::AdminRoleFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_AdminRoleFactory
         next
         my initFields_AdminRoleFactory
         set basicUserRoleFactory [::BasicUserRoleFactory::getInstance]
@@ -146,6 +148,7 @@ oo::define ::AdminRoleFactory {
         return [my jget orderManagementRoles]
     }
 }
+jregisterclass {org.allbinary.business.user.role.AdminRoleFactory} ::AdminRoleFactory
 
 namespace eval ::AdminRoleFactory {
     variable instanceValue {}

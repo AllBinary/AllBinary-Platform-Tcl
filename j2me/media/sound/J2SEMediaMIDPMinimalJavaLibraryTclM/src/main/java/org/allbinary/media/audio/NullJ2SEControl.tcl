@@ -23,16 +23,19 @@ oo::class create ::NullJ2SEControl {
 }
 
 oo::define ::NullJ2SEControl {
+    method initDefaults_NullJ2SEControl {} {
+    }
     method initFields_NullJ2SEControl {} {
         return
     }
     
-
     constructor {type} {
+        my initDefaults_NullJ2SEControl
         next $type
         my initFields_NullJ2SEControl
     }
 }
+jregisterclass {org.allbinary.media.audio.NullJ2SEControl} ::NullJ2SEControl
 
 namespace eval ::NullJ2SEControl {
 }

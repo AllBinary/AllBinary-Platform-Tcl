@@ -69,7 +69,7 @@ oo::define ::CompleteMotionGestureInputEvent {
         return [my jget motionGestureInput]
     }
 }
-jregisterclass {org.allbinary.game.input.CompleteMotionGestureInputEvent} ::CompleteMotionGestureInputEvent
+jregisterclass {org.allbinary.game.input.CompleteMotionGestureInputEvent} ::CompleteMotionGestureInputEvent {::CompleteMotionGestureInputInterface}
 
 namespace eval ::CompleteMotionGestureInputEvent {
 }

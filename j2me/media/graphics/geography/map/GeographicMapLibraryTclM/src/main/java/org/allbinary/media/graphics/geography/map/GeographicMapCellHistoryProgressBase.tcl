@@ -22,27 +22,30 @@ oo::class create ::GeographicMapCellHistoryProgressBase {
 }
 
 oo::define ::GeographicMapCellHistoryProgressBase {
+    method initDefaults_GeographicMapCellHistoryProgressBase {} {
+    }
     method initFields_GeographicMapCellHistoryProgressBase {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_GeographicMapCellHistoryProgressBase
         next
         my initFields_GeographicMapCellHistoryProgressBase
     }
     
 
     method init {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method isAnyProgress {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgressBase} ::GeographicMapCellHistoryProgressBase
 
 namespace eval ::GeographicMapCellHistoryProgressBase {
     variable instanceValue {}

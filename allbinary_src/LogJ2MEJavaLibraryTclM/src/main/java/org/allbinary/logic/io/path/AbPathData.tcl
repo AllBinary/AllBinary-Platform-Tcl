@@ -22,10 +22,12 @@ oo::class create ::AbPathData {
 }
 
 oo::define ::AbPathData {
-    method initFields_AbPathData {} {
+    method initDefaults_AbPathData {} {
         my jset EXTENSION_SEP {}
         my jset SEPARATORCHAR 0
         my jset SEPARATOR {}
+    }
+    method initFields_AbPathData {} {
         my jset EXTENSION_SEP [[::CommonSeps::getInstance] jget PERIOD]
         my jset SEPARATORCHAR [scan "/" %c]
         my jset SEPARATOR [[::CommonSeps::getInstance] jget FORWARD_SLASH]
@@ -33,12 +35,13 @@ oo::define ::AbPathData {
     }
     
     
-
     constructor {} {
+        my initDefaults_AbPathData
         next
         my initFields_AbPathData
     }
 }
+jregisterclass {org.allbinary.logic.io.path.AbPathData} ::AbPathData
 
 namespace eval ::AbPathData {
     variable instanceValue {}

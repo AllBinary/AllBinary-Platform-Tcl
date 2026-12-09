@@ -11,12 +11,14 @@ oo::class create ::SwtOpenGLESImageBridge {
 }
 
 oo::define ::SwtOpenGLESImageBridge {
+    method initDefaults_SwtOpenGLESImageBridge {} {
+    }
     method initFields_SwtOpenGLESImageBridge {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_SwtOpenGLESImageBridge
         next
         my initFields_SwtOpenGLESImageBridge
     }
@@ -26,6 +28,7 @@ oo::define ::SwtOpenGLESImageBridge {
     
     
 }
+jregisterclass {org.allbinary.media.image.SwtOpenGLESImageBridge} ::SwtOpenGLESImageBridge
 
 namespace eval ::SwtOpenGLESImageBridge {
     proc addImage {util image} {

@@ -23,16 +23,19 @@ oo::class create ::ImageArraySingletonAnimationInterfaceFactory {
 }
 
 oo::define ::ImageArraySingletonAnimationInterfaceFactory {
+    method initDefaults_ImageArraySingletonAnimationInterfaceFactory {} {
+    }
     method initFields_ImageArraySingletonAnimationInterfaceFactory {} {
         return
     }
     
-
     constructor {imageArray} {
+        my initDefaults_ImageArraySingletonAnimationInterfaceFactory
         next [::ImageArrayAnimation new $imageArray [::AnimationBehavior::getInstance]]
         my initFields_ImageArraySingletonAnimationInterfaceFactory
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageArraySingletonAnimationInterfaceFactory} ::ImageArraySingletonAnimationInterfaceFactory
 
 namespace eval ::ImageArraySingletonAnimationInterfaceFactory {
 }

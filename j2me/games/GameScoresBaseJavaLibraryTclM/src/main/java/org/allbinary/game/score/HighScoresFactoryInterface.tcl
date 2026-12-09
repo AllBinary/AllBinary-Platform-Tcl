@@ -22,25 +22,28 @@ oo::class create ::HighScoresFactoryInterface {
 }
 
 oo::define ::HighScoresFactoryInterface {
+    method initDefaults_HighScoresFactoryInterface {} {
+    }
     method initFields_HighScoresFactoryInterface {} {
         return
     }
     
 
     method fetchHighScores {gameInfo highScoresResultsListener} {
-        error [jexception AbstractMethodError fetchHighScores]
+        ::error [jexception AbstractMethodError fetchHighScores]
     }
     
 
     method fetchHighScoresPreload {gameInfo highScoresResultsListener preload} {
-        error [jexception AbstractMethodError fetchHighScoresPreload]
+        ::error [jexception AbstractMethodError fetchHighScoresPreload]
     }
     
 
     method createHighScoresHelper {} {
-        error [jexception AbstractMethodError createHighScoresHelper]
+        ::error [jexception AbstractMethodError createHighScoresHelper]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresFactoryInterface} ::HighScoresFactoryInterface
 
 namespace eval ::HighScoresFactoryInterface {
 }

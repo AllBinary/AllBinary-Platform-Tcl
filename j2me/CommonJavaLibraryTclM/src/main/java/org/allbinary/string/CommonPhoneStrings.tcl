@@ -22,7 +22,7 @@ oo::class create ::CommonPhoneStrings {
 }
 
 oo::define ::CommonPhoneStrings {
-    method initFields_CommonPhoneStrings {} {
+    method initDefaults_CommonPhoneStrings {} {
         my jset UP {}
         my jset DOWN {}
         my jset LEFT {}
@@ -40,6 +40,8 @@ oo::define ::CommonPhoneStrings {
         my jset POUND {}
         my jset STAR {}
         my jset FIRE {}
+    }
+    method initFields_CommonPhoneStrings {} {
         my jset UP "UP"
         my jset DOWN "DOWN"
         my jset LEFT "LEFT"
@@ -61,11 +63,13 @@ oo::define ::CommonPhoneStrings {
     }
 
     constructor {} {
+        my initDefaults_CommonPhoneStrings
         next
         my initFields_CommonPhoneStrings
     }
     
 }
+jregisterclass {org.allbinary.string.CommonPhoneStrings} ::CommonPhoneStrings
 
 namespace eval ::CommonPhoneStrings {
     variable instanceValue {}

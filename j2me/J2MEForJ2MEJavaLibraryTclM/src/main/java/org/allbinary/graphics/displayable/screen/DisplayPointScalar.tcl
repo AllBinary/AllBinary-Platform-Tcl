@@ -22,11 +22,14 @@ oo::class create ::DisplayPointScalar {
 }
 
 oo::define ::DisplayPointScalar {
+    method initDefaults_DisplayPointScalar {} {
+    }
     method initFields_DisplayPointScalar {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DisplayPointScalar
         next
         my initFields_DisplayPointScalar
     }
@@ -47,6 +50,7 @@ oo::define ::DisplayPointScalar {
         return $point
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.screen.DisplayPointScalar} ::DisplayPointScalar
 
 namespace eval ::DisplayPointScalar {
     variable instanceValue {}

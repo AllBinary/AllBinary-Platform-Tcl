@@ -23,15 +23,19 @@ oo::class create ::ABStack {
 }
 
 oo::define ::ABStack {
+    method initDefaults_ABStack {} {
+    }
     method initFields_ABStack {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ABStack
         next
         my initFields_ABStack
     }
 }
+jregisterclass {org.allbinary.util.ABStack} ::ABStack
 
 namespace eval ::ABStack {
 }

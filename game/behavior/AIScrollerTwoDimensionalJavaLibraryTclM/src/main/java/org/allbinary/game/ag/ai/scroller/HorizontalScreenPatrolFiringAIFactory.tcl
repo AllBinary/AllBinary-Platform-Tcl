@@ -22,11 +22,14 @@ oo::class create ::HorizontalScreenPatrolFiringAIFactory {
 }
 
 oo::define ::HorizontalScreenPatrolFiringAIFactory {
+    method initDefaults_HorizontalScreenPatrolFiringAIFactory {} {
+    }
     method initFields_HorizontalScreenPatrolFiringAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_HorizontalScreenPatrolFiringAIFactory
         next
         my initFields_HorizontalScreenPatrolFiringAIFactory
     }
@@ -36,6 +39,7 @@ oo::define ::HorizontalScreenPatrolFiringAIFactory {
         return [::HorizontalScreenPatrolAI new $hashtable $ownerLayerInterface $gameInput]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.HorizontalScreenPatrolFiringAIFactory} ::HorizontalScreenPatrolFiringAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::HorizontalScreenPatrolFiringAIFactory {
 }

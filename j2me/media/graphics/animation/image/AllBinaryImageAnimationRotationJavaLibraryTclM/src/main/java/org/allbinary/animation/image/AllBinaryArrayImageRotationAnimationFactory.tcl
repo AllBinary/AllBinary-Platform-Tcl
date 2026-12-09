@@ -23,9 +23,11 @@ oo::class create ::AllBinaryArrayImageRotationAnimationFactory {
 }
 
 oo::define ::AllBinaryArrayImageRotationAnimationFactory {
-    method initFields_AllBinaryArrayImageRotationAnimationFactory {} {
+    method initDefaults_AllBinaryArrayImageRotationAnimationFactory {} {
         my jset imageArray {}
         my jset angleIncrement 0
+    }
+    method initFields_AllBinaryArrayImageRotationAnimationFactory {} {
         my jset imageArray [::NullImage::staticGet_NULL_IMAGE_ARRAY]
         
         return
@@ -33,17 +35,20 @@ oo::define ::AllBinaryArrayImageRotationAnimationFactory {
     
     
     
-
     constructor {image width height angleIncrement animationBehaviorFactory} {
+        my initDefaults_AllBinaryArrayImageRotationAnimationFactory
         next $image [::PrimitiveIntUtil::getArrayInstance] $width $height 0 0 $animationBehaviorFactory
         my initFields_AllBinaryArrayImageRotationAnimationFactory
         my jset angleIncrement $angleIncrement
         my init
     }
     
-
-    method init {} {
+    method init {args} {
+        if {[llength $args] == 0} {
         my setImageArray [[::ImageToRotationImageArrayUtil::getInstance] generate [my getImage] [my getAngleIncrement] [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]]]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -56,7 +61,7 @@ oo::define ::AllBinaryArrayImageRotationAnimationFactory {
     
 
     method getInstance {instanceId} {
-        set scaledImageArray [jarray [[my jget imageArray] length] {}]
+        set scaledImageArray [jarray [[my jget imageArray] length] {} {ClassOrInterfaceType}]
         set size [$scaledImageArray length]
         set image [my getImage]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
@@ -80,10 +85,11 @@ oo::define ::AllBinaryArrayImageRotationAnimationFactory {
         return [my jget angleIncrement]
     }
 }
+jregisterclass {org.allbinary.animation.image.AllBinaryArrayImageRotationAnimationFactory} ::AllBinaryArrayImageRotationAnimationFactory
 
 namespace eval ::AllBinaryArrayImageRotationAnimationFactory {
     proc createFactory {image dx dy} {
-        set arrayImageRotationAnimationFactory [::AllBinaryArrayImageRotationAnimationFactory new $image [$image getWidth] [$image getHeight] [expr {[[::AngleFactory::getInstance] jget TOTAL_ANGLE] / [[::GameConfigurationCentral::getInstance] getGameControlFidelity]}] [::AnimationBehaviorFactory::getInstance]]
+        set arrayImageRotationAnimationFactory [::AllBinaryArrayImageRotationAnimationFactory new $image [$image getWidth] [$image getHeight] [jdiv [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [[::GameConfigurationCentral::getInstance] getGameControlFidelity]] [::AnimationBehaviorFactory::getInstance]]
         $arrayImageRotationAnimationFactory initDXY $dx $dy
         return $arrayImageRotationAnimationFactory
     }

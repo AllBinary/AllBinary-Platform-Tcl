@@ -22,15 +22,18 @@ oo::class create ::MovementCompositeInterface {
 }
 
 oo::define ::MovementCompositeInterface {
+    method initDefaults_MovementCompositeInterface {} {
+    }
     method initFields_MovementCompositeInterface {} {
         return
     }
     
 
     method getMovement {} {
-        error [jexception AbstractMethodError getMovement]
+        ::error [jexception AbstractMethodError getMovement]
     }
 }
+jregisterclass {org.allbinary.physics.movement.MovementCompositeInterface} ::MovementCompositeInterface
 
 namespace eval ::MovementCompositeInterface {
 }

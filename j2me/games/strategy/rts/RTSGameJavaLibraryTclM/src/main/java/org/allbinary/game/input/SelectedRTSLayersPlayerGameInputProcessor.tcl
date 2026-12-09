@@ -23,19 +23,22 @@ oo::class create ::SelectedRTSLayersPlayerGameInputProcessor {
 }
 
 oo::define ::SelectedRTSLayersPlayerGameInputProcessor {
-    method initFields_SelectedRTSLayersPlayerGameInputProcessor {} {
+    method initDefaults_SelectedRTSLayersPlayerGameInputProcessor {} {
         my jset selectedRTSLayersPlayerGameInput {}
+    }
+    method initFields_SelectedRTSLayersPlayerGameInputProcessor {} {
         
         return
     }
     
-
     constructor {selectedRTSLayersPlayerGameInput} {
+        my initDefaults_SelectedRTSLayersPlayerGameInputProcessor
         next
         my initFields_SelectedRTSLayersPlayerGameInputProcessor
         my jset selectedRTSLayersPlayerGameInput $selectedRTSLayersPlayerGameInput
     }
 }
+jregisterclass {org.allbinary.game.input.SelectedRTSLayersPlayerGameInputProcessor} ::SelectedRTSLayersPlayerGameInputProcessor
 
 namespace eval ::SelectedRTSLayersPlayerGameInputProcessor {
 }

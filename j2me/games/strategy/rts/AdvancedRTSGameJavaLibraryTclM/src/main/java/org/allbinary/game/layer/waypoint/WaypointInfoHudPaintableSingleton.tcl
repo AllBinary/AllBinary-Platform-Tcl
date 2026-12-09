@@ -22,16 +22,20 @@ oo::class create ::WaypointInfoHudPaintableSingleton {
 }
 
 oo::define ::WaypointInfoHudPaintableSingleton {
+    method initDefaults_WaypointInfoHudPaintableSingleton {} {
+    }
     method initFields_WaypointInfoHudPaintableSingleton {} {
         return
     }
 
     constructor {} {
+        my initDefaults_WaypointInfoHudPaintableSingleton
         next
         my initFields_WaypointInfoHudPaintableSingleton
     }
     
 }
+jregisterclass {org.allbinary.game.layer.waypoint.WaypointInfoHudPaintableSingleton} ::WaypointInfoHudPaintableSingleton
 
 namespace eval ::WaypointInfoHudPaintableSingleton {
     variable instanceValue {}

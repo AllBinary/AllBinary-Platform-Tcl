@@ -23,15 +23,17 @@ oo::class create ::PointsLayerCircularStaticPool {
 }
 
 oo::define ::PointsLayerCircularStaticPool {
+    method initDefaults_PointsLayerCircularStaticPool {} {
+    }
     method initFields_PointsLayerCircularStaticPool {} {
         return
     }
     
-
     constructor {allbinaryLayerFactoryInterface total} {
+        my initDefaults_PointsLayerCircularStaticPool
         next
         my initFields_PointsLayerCircularStaticPool
-        next $allbinaryLayerFactoryInterface $total
+        my [jsupermethod [self class] initAllBinaryLayerCircularPool] $allbinaryLayerFactoryInterface $total
     }
     
 
@@ -41,6 +43,7 @@ oo::define ::PointsLayerCircularStaticPool {
         $pointsLayer visit $scoreableInterface
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.points.PointsLayerCircularStaticPool} ::PointsLayerCircularStaticPool
 
 namespace eval ::PointsLayerCircularStaticPool {
 }

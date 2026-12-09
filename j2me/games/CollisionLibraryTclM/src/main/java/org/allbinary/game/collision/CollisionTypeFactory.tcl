@@ -22,11 +22,13 @@ oo::class create ::CollisionTypeFactory {
 }
 
 oo::define ::CollisionTypeFactory {
-    method initFields_CollisionTypeFactory {} {
+    method initDefaults_CollisionTypeFactory {} {
         my jset NONE {}
         my jset DAMAGE {}
         my jset PICKUP {}
         my jset COLLISION {}
+    }
+    method initFields_CollisionTypeFactory {} {
         my jset NONE [::CollisionType new "None"]
         my jset DAMAGE [::CollisionType new "Damage"]
         my jset PICKUP [::CollisionType new "Pickup"]
@@ -35,11 +37,13 @@ oo::define ::CollisionTypeFactory {
     }
 
     constructor {} {
+        my initDefaults_CollisionTypeFactory
         next
         my initFields_CollisionTypeFactory
     }
     
 }
+jregisterclass {org.allbinary.game.collision.CollisionTypeFactory} ::CollisionTypeFactory
 
 namespace eval ::CollisionTypeFactory {
     variable SINGLETONValue {}

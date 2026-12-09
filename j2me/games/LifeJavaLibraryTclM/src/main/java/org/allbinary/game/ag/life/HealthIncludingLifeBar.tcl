@@ -23,11 +23,13 @@ oo::class create ::HealthIncludingLifeBar {
 }
 
 oo::define ::HealthIncludingLifeBar {
-    method initFields_HealthIncludingLifeBar {} {
+    method initDefaults_HealthIncludingLifeBar {} {
         my jset animationInterface {}
         my jset life {}
         my jset healthInterface {}
         my jset allbinaryLayer {}
+    }
+    method initFields_HealthIncludingLifeBar {} {
         
         
         
@@ -36,8 +38,8 @@ oo::define ::HealthIncludingLifeBar {
     }
     
     
-
     constructor {layerInterface life healthInterface animationInterface direction} {
+        my initDefaults_HealthIncludingLifeBar
         next
         my initFields_HealthIncludingLifeBar
         my jset allbinaryLayer $layerInterface
@@ -48,9 +50,12 @@ oo::define ::HealthIncludingLifeBar {
         my onHealthChange
     }
     
-
-    method onHealthChange {} {
-        [my jget animationInterface] onHealthChange [expr {([expr {([expr {[[my jget healthInterface] getHealth] + ([expr {[[my jget healthInterface] getMaxHealth] * [[my jget life] get]}])}]) * [[my jget allbinaryLayer] getWidth]}]) / ([expr {[[my jget healthInterface] getMaxHealth] + ([expr {[[my jget healthInterface] getMaxHealth] * [[my jget life] getStartLives]}])}])}]
+    method onHealthChange {args} {
+        if {[llength $args] == 0} {
+        [my jget animationInterface] onHealthChange [jdiv [jint [expr {[jint [expr {[[my jget healthInterface] getHealth] + [jint [expr {[[my jget healthInterface] getMaxHealth] * [jint [[my jget life] get]]}]]}]] * [[my jget allbinaryLayer] getWidth]}]] [jint [expr {[[my jget healthInterface] getMaxHealth] + [jint [expr {[[my jget healthInterface] getMaxHealth] * [jint [[my jget life] getStartLives]]}]]}]]]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -63,6 +68,7 @@ oo::define ::HealthIncludingLifeBar {
         [my jget animationInterface] paintThreedXYZ $graphics 0 0 0
     }
 }
+jregisterclass {org.allbinary.game.ag.life.HealthIncludingLifeBar} ::HealthIncludingLifeBar {::HealthListenerInterface}
 
 namespace eval ::HealthIncludingLifeBar {
     proc createHealthIncludingLifeBar {layerInterface life healthInterface location direction} {

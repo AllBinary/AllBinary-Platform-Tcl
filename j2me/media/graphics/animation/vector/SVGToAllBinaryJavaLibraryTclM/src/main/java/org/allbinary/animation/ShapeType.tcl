@@ -22,14 +22,16 @@ oo::class create ::ShapeType {
 }
 
 oo::define ::ShapeType {
-    method initFields_ShapeType {} {
+    method initDefaults_ShapeType {} {
         my jset name {}
+    }
+    method initFields_ShapeType {} {
         
         return
     }
     
-
     constructor {name} {
+        my initDefaults_ShapeType
         next
         my initFields_ShapeType
         my jset name $name
@@ -40,6 +42,7 @@ oo::define ::ShapeType {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.animation.ShapeType} ::ShapeType
 
 namespace eval ::ShapeType {
 }

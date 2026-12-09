@@ -22,12 +22,14 @@ oo::class create ::RendererStrings {
 }
 
 oo::define ::RendererStrings {
-    method initFields_RendererStrings {} {
+    method initDefaults_RendererStrings {} {
         my jset ON_SURFACE_CREATED {}
         my jset ON_SURFACE_CHANGED {}
         my jset ON_DRAW_FRAME {}
         my jset ON_DRAW_FRAME_THREED {}
         my jset ON_DRAW_FRAME_2D {}
+    }
+    method initFields_RendererStrings {} {
         my jset ON_SURFACE_CREATED "onSurfaceCreated"
         my jset ON_SURFACE_CHANGED "onSurfaceChanged"
         my jset ON_DRAW_FRAME "onDrawFrame"
@@ -37,11 +39,13 @@ oo::define ::RendererStrings {
     }
 
     constructor {} {
+        my initDefaults_RendererStrings
         next
         my initFields_RendererStrings
     }
     
 }
+jregisterclass {org.allbinary.graphics.opengles.renderer.RendererStrings} ::RendererStrings
 
 namespace eval ::RendererStrings {
     variable instanceValue {}

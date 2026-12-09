@@ -22,10 +22,12 @@ oo::class create ::GeographicMapDirectionUtil {
 }
 
 oo::define ::GeographicMapDirectionUtil {
-    method initFields_GeographicMapDirectionUtil {} {
+    method initDefaults_GeographicMapDirectionUtil {} {
         my jset MESSAGE {}
         my jset ERROR {}
         my jset EQUAL {}
+    }
+    method initFields_GeographicMapDirectionUtil {} {
         my jset MESSAGE "Cell Position should have been cached!!!"
         my jset ERROR "Error: "
         my jset EQUAL " == "
@@ -33,8 +35,8 @@ oo::define ::GeographicMapDirectionUtil {
     }
     
     
-
     constructor {} {
+        my initDefaults_GeographicMapDirectionUtil
         next
         my initFields_GeographicMapDirectionUtil
     }
@@ -57,7 +59,7 @@ oo::define ::GeographicMapDirectionUtil {
         } elseif {[expr {$fromGeographicMapCellPosition eq $toGeographicMapCellPosition}]} {
             return [$directionFactory jget NO_DIRECTION]
         } elseif {[expr {[expr {$fromRow == $goRow}] && [expr {$fromColumn == $goColumn}]}]} {
-            error [jexception Exception [my jget MESSAGE]]
+            ::error [jexception Exception [my jget MESSAGE]]
         }
         return [$directionFactory jget NOT_BORDERED_WITH]
     }
@@ -96,7 +98,7 @@ oo::define ::GeographicMapDirectionUtil {
         } elseif {[expr {$fromGeographicMapCellPosition eq $toGeographicMapCellPosition}]} {
             return [$directionFactory jget NO_DIRECTION]
         } elseif {[expr {[expr {$fromRow == $goRow}] && [expr {$fromColumn == $goColumn}]}]} {
-            error [jexception Exception [my jget MESSAGE]]
+            ::error [jexception Exception [my jget MESSAGE]]
         }
         return [$directionFactory jget NOT_BORDERED_WITH]
     }
@@ -118,9 +120,9 @@ oo::define ::GeographicMapDirectionUtil {
             return [$directionFactory jget DOWN]
         }
         set stringMaker [::StringMaker new]
-        set string [[[[$stringMaker append [::CellPosition::toStringCellPosition $fromGeographicMapCellPosition]] append " == "] append [::CellPosition::toStringCellPosition $toGeographicMapCellPosition]] toString]
+        set string [jstr [[[$stringMaker append [::CellPosition::toStringCellPosition $fromGeographicMapCellPosition]] append " == "] append [::CellPosition::toStringCellPosition $toGeographicMapCellPosition]]]
         $stringMaker delete 0 [$stringMaker length]
-        error [jexception Exception [[[$stringMaker append "Error: "] append $string] toString]]
+        ::error [jexception Exception [jstr [[$stringMaker append "Error: "] append $string]]]
     }
     
 
@@ -160,9 +162,10 @@ oo::define ::GeographicMapDirectionUtil {
         $stringBuffer append [::CellPosition::toStringCellPosition $fromGeographicMapCellPosition]
         $stringBuffer append [my jget EQUAL]
         $stringBuffer append [::CellPosition::toStringCellPosition $toGeographicMapCellPosition]
-        error [jexception Exception [$stringBuffer toString]]
+        ::error [jexception Exception [jstr $stringBuffer]]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil} ::GeographicMapDirectionUtil
 
 namespace eval ::GeographicMapDirectionUtil {
     variable instanceValue {}

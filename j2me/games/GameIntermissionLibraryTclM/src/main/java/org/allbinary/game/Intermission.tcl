@@ -22,18 +22,20 @@ oo::class create ::Intermission {
 }
 
 oo::define ::Intermission {
-    method initFields_Intermission {} {
+    method initDefaults_Intermission {} {
         my jset enabled false
         my jset timeElapsedHelper {}
         my jset intermissionEnableListener {}
-        my jset enabled false
+    }
+    method initFields_Intermission {} {
+        
         my jset timeElapsedHelper [::TimeDelayHelper new 0]
         my jset intermissionEnableListener [::NullIntermissionEnableListener::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_Intermission
         next
         my initFields_Intermission
     }
@@ -62,6 +64,7 @@ oo::define ::Intermission {
         return [my jget enabled]
     }
 }
+jregisterclass {org.allbinary.game.Intermission} ::Intermission {::IntermissionInterface}
 
 namespace eval ::Intermission {
 }

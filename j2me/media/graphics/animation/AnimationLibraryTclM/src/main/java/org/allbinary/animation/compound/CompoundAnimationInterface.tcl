@@ -22,30 +22,33 @@ oo::class create ::CompoundAnimationInterface {
 }
 
 oo::define ::CompoundAnimationInterface {
+    method initDefaults_CompoundAnimationInterface {} {
+    }
     method initFields_CompoundAnimationInterface {} {
         return
     }
     
 
     method nextAnimation {} {
-        error [jexception AbstractMethodError nextAnimation]
+        ::error [jexception AbstractMethodError nextAnimation]
     }
     
 
     method previousAnimation {} {
-        error [jexception AbstractMethodError previousAnimation]
+        ::error [jexception AbstractMethodError previousAnimation]
     }
     
 
     method setAnimation {index} {
-        error [jexception AbstractMethodError setAnimation]
+        ::error [jexception AbstractMethodError setAnimation]
     }
     
 
     method getCurrentAnimation {} {
-        error [jexception AbstractMethodError getCurrentAnimation]
+        ::error [jexception AbstractMethodError getCurrentAnimation]
     }
 }
+jregisterclass {org.allbinary.animation.compound.CompoundAnimationInterface} ::CompoundAnimationInterface {::AnimationInterface}
 
 namespace eval ::CompoundAnimationInterface {
 }

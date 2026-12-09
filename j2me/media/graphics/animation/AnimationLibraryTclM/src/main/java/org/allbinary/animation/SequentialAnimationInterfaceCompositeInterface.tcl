@@ -22,10 +22,13 @@ oo::class create ::SequentialAnimationInterfaceCompositeInterface {
 }
 
 oo::define ::SequentialAnimationInterfaceCompositeInterface {
+    method initDefaults_SequentialAnimationInterfaceCompositeInterface {} {
+    }
     method initFields_SequentialAnimationInterfaceCompositeInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.animation.SequentialAnimationInterfaceCompositeInterface} ::SequentialAnimationInterfaceCompositeInterface {::IndexedAnimationInterfaceCompositeInterface}
 
 namespace eval ::SequentialAnimationInterfaceCompositeInterface {
 }

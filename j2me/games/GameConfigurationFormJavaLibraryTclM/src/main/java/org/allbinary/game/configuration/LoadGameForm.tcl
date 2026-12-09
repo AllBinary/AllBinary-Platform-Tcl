@@ -52,8 +52,8 @@ oo::define ::LoadGameForm {
         my setCommandListener $cmdListener
     }
     
-    method update {args} {
-        if {[llength $args] == 0} {
+
+    method update {} {
         set list [[::GamePersistanceSingleton::getInstance] getIds]
         my deleteAll
         if {[expr {[$list size] > 0}]} {
@@ -64,9 +64,6 @@ oo::define ::LoadGameForm {
             my jset areChoices false
         }
         my [jsupermethod [self class] update]
-            return
-        }
-        return [next {*}$args]
     }
     
     method add {args} {

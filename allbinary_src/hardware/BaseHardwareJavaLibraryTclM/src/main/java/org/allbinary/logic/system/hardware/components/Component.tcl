@@ -22,14 +22,16 @@ oo::class create ::Component {
 }
 
 oo::define ::Component {
-    method initFields_Component {} {
+    method initDefaults_Component {} {
         my jset name {}
+    }
+    method initFields_Component {} {
         
         return
     }
     
-
     constructor {componentName} {
+        my initDefaults_Component
         next
         my initFields_Component
         my jset name $componentName
@@ -40,6 +42,7 @@ oo::define ::Component {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.Component} ::Component
 
 namespace eval ::Component {
 }

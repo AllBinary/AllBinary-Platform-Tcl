@@ -22,20 +22,23 @@ oo::class create ::SpecialAnimationInterface {
 }
 
 oo::define ::SpecialAnimationInterface {
+    method initDefaults_SpecialAnimationInterface {} {
+    }
     method initFields_SpecialAnimationInterface {} {
         return
     }
     
 
     method setLastFrame {} {
-        error [jexception AbstractMethodError setLastFrame]
+        ::error [jexception AbstractMethodError setLastFrame]
     }
     
 
     method isComplete {} {
-        error [jexception AbstractMethodError isComplete]
+        ::error [jexception AbstractMethodError isComplete]
     }
 }
+jregisterclass {org.allbinary.animation.special.SpecialAnimationInterface} ::SpecialAnimationInterface {::IndexedAnimationInterface}
 
 namespace eval ::SpecialAnimationInterface {
 }

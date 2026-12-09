@@ -23,7 +23,7 @@ oo::class create ::UnitLayer {
 }
 
 oo::define ::UnitLayer {
-    method initFields_UnitLayer {} {
+    method initDefaults_UnitLayer {} {
         my jset basicColorFactory {}
         my jset groupCommonFactory {}
         my jset layerPartialCellPositionsUtil {}
@@ -54,6 +54,8 @@ oo::define ::UnitLayer {
         my jset steeringInsideGeographicMapCellPosition {}
         my jset sensorGeographicMapCellPositionList {}
         my jset CAPITAL_EVENT {}
+    }
+    method initFields_UnitLayer {} {
         my jset basicColorFactory [::BasicColorFactory::getInstance]
         my jset groupCommonFactory [::GroupCommonFactory::getInstance]
         my jset layerPartialCellPositionsUtil [::LayerPartialCellPositionsUtil::getInstance]
@@ -65,9 +67,9 @@ oo::define ::UnitLayer {
         my jset accelerationBasicDecimal [::BasicDecimal new 1600]
         my jset decelerationBasicDecimal [::BasicDecimal new [expr {-1000}]]
         
-        my jset damageFloaters {}
-        my jset damageFloatersPaintableInterface {}
-        my jset healthBar {}
+        
+        
+        
         
         
         my jset resourceAnimation [[::NullIndexedAnimationFactory::getFactoryInstance] getInstance 0]
@@ -77,7 +79,7 @@ oo::define ::UnitLayer {
         
         
         my jset resourceLoad 0
-        my jset weaponRange 0
+        
         my jset rtsLogHelper [::RTSLayerLogHelper::getInstance]
         
         my jset movementAngle [[my jget angleFactory] jget NOT_ANGLE]
@@ -87,13 +89,13 @@ oo::define ::UnitLayer {
         return
     }
     
-
     constructor {remoteInfo parentLayer advancedRTSProperties groupInterface rootName name vehicleProperties healthInterface maxResourceLoad moveSoundInterface waypointLayerInterfaceFactoryInterface animationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface decalAnimationInterfaceFactoryInterface resourceAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle direction x y z viewPosition} {
+        my initDefaults_UnitLayer
         next $remoteInfo $parentLayer $advancedRTSProperties $groupInterface $rootName $name $healthInterface [::WaypointRTSFormInput new $groupInterface true] $animationInterfaceFactoryInterface $emptyAnimationInterfaceFactoryInterface $baseAnimationInterfaceFactoryInterface $buildAnimationInterfaceFactoryInterface $verticleBuildAnimationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y $viewPosition
         my initFields_UnitLayer
         my setCollidableInferface [::CollidableUnitBehavior new true]
         my jset waypointLayerInterfaceFactoryInterface $waypointLayerInterfaceFactoryInterface
-        my jset maxResourceLoad [$maxResourceLoad shortValue]
+        my jset maxResourceLoad [junbox $maxResourceLoad shortValue]
         my jset moveSoundInterface $moveSoundInterface
         if {[[::Features::getInstance] isFeature [[::GameFeatureFactory::getInstance] jget DAMAGE_FLOATERS]]} {
             my jset damageFloaters [::PtsDamageFloaters new [self]]
@@ -121,7 +123,7 @@ oo::define ::UnitLayer {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
-        next $allBinaryGameLayerManager
+        my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
         [my jget initPathAnimation] setAllBinaryGameLayerManager $allBinaryGameLayerManager
     }
     
@@ -135,13 +137,13 @@ oo::define ::UnitLayer {
         set features [::Features::getInstance]
         set waypoint [expr {[::J2MEUtil::isHTML] ? [::MultipassNoCacheWaypoint new [self] [::AttackSound::getInstance]] : [::NoCacheWaypoint new [self] [::AttackSound::getInstance]]}]
         [my getWaypointBehavior] setWaypoint $waypoint
-        next $geographicMapInterface
+        my [jsupermethod [self class] updateWaypointBehavior] $geographicMapInterface
         my initRangeHack
     }
     
 
     method construct {rtsPlayerLayerInterface} {
-        next $rtsPlayerLayerInterface
+        my [jsupermethod [self class] construct] $rtsPlayerLayerInterface
         [::TrackingEventHandler::getInstance] addListenerInterface [self]
         [::WaypointEventHandlerFactory::getInstance [[my getGroupInterface] get 0]] addListenerInterface [my getUnitWaypointBehavior]
         [::BuildingEventHandler::getInstance] addListenerInterface [self]
@@ -160,7 +162,7 @@ oo::define ::UnitLayer {
             set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
             set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
             set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
-            set totalCells [expr {([expr {$sensorRange / [$tiledLayer getCellHeight]}]) / 2}]
+            set totalCells [jdiv [jdiv $sensorRange [$tiledLayer getCellHeight]] 2]
             set geographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
             set column [$currentGeographicMapCellPosition getColumn]
             set row [$currentGeographicMapCellPosition getRow]
@@ -199,18 +201,18 @@ oo::define ::UnitLayer {
 
     method select {} {
         my jset pathAnimation [my jget initPathAnimation]
-        next
+        my [jsupermethod [self class] select]
     }
     
 
     method deselect {} {
         my jset pathAnimation [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
-        next
+        my [jsupermethod [self class] deselect]
     }
     
 
     method setSelected {selected} {
-        next $selected
+        my [jsupermethod [self class] setSelected] $selected
         if {$selected} {
             if {[my jget debug]} {
                 my jset rtsLogHelper [::RTSLayerSelectedLogHelper::getInstance]
@@ -224,8 +226,9 @@ oo::define ::UnitLayer {
         }
     }
     
-
-    method setClosestGeographicMapCellHistory {pathsList} {
+    method setClosestGeographicMapCellHistory {args} {
+        if {[llength $args] == 1} {
+            lassign $args pathsList
         [my jget rtsLogHelper] setClosestGeographicMapCellHistory [self] $pathsList
         set closestIndex [expr {-1}]
         set shortestDistance [::Integer::staticGet_MAX_VALUE]
@@ -244,11 +247,18 @@ oo::define ::UnitLayer {
             set geographicMapCellPosition [$geographicMapCellPositionBasicArrayList get 0]
             my teleportTo $geographicMapCellPosition
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method init {geographicMapCellHistory geographicMapCellPositionBasicArrayList} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args geographicMapCellHistory geographicMapCellPositionBasicArrayList
         $geographicMapCellHistory trackAll $geographicMapCellPositionBasicArrayList
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -259,7 +269,8 @@ oo::define ::UnitLayer {
                 [[my getUnitWaypointBehavior] getPossibleTargetList] add $layerInterface
                 $layerInterface onMovementFound [my getTrackingEvent]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "onMovement" $e
         }
     }
@@ -281,7 +292,7 @@ oo::define ::UnitLayer {
         set sensorRange [jint [expr {[my jget weaponRange] * [::UnitLayer::staticGet_SENSOR_RANGE_MULTIPLIER]}]]
         my jset initSensorRangeAnimation [::AdjustedCircleAnimation::createW $sensorRange $sensorRange [my getWidth] [[my jget basicColorFactory] jget RED]]
         [my getUnitWaypointBehavior] initRange [my jget weaponRange]
-        [my jget fireTimeHelper] jset delay ([jint [$weaponProperties getReloadTime]])
+        [my jget fireTimeHelper] jset delay [jint [$weaponProperties getReloadTime]]
     }
     
 
@@ -305,7 +316,7 @@ oo::define ::UnitLayer {
                 my setReadyForExplosion true
             }
         } else {
-            next $allBinaryLayerManager
+            my [jsupermethod [self class] processBuiltTick] $allBinaryLayerManager
         }
         [my jget captionAnimationHelper] tick
         [my getUnitWaypointBehavior] processTick $allBinaryLayerManager
@@ -314,7 +325,7 @@ oo::define ::UnitLayer {
 
     method teleportTo {geographicMapCellPosition} {
         set point [$geographicMapCellPosition getMidPoint]
-        my setPosition [expr {[$point getX] - [my getHalfWidth]}] [expr {[$point getY] - [my getHalfHeight]}] [my jget z]
+        my setPosition [jint [expr {[$point getX] - [my getHalfWidth]}]] [jint [expr {[$point getY] - [my getHalfHeight]}]] [my jget z]
     }
     
 
@@ -324,7 +335,7 @@ oo::define ::UnitLayer {
         set geographicMapCellPosition [$geographicMapInterface getCellPositionAtXY [expr {[my jget x] + [my getHalfWidth]}] [expr {[my jget y] + [my getHalfHeight]}]]
         set raceTrackGeographicMap $geographicMapInterface
         if {[expr {![$raceTrackGeographicMap isValid $geographicMapCellPosition]}]} {
-            error [jexception Exception [string cat "Position is not really on the map: " [jstr $geographicMapCellPosition]]]
+            ::error [jexception Exception [string cat "Position is not really on the map: " [jstr $geographicMapCellPosition]]]
         }
         return $geographicMapCellPosition
     }
@@ -376,7 +387,7 @@ oo::define ::UnitLayer {
         [my jget inputProcessorArray] set [::Canvas::staticGet_KEY_POUND] [[my jget inputProcessorArray] get [::Canvas::staticGet_KEY_NUM0]]
         [my jget inputProcessorArray] set [::Canvas::staticGet_DOWN] [::SpecialDownGameInputProcessor new [self]]
         [my jget inputProcessorArray] set [::Canvas::staticGet_UP] [::SpecialUpGameInputProcessor new [self]]
-        next
+        my [jsupermethod [self class] initInputProcessors]
     }
     
 
@@ -401,23 +412,29 @@ oo::define ::UnitLayer {
 
     method fireAll {layerManager} {
         set angleInfo [[my jget rotationAnimationInterfaceP] getAngleInfoP]
-        set angle [jint ([expr {[$angleInfo getAngle] + [my jget slightAngle]}])]
+        set angle [jint [expr {[$angleInfo getAngle] + [my jget slightAngle]}]]
         [my jget hashtable] put [[::SmallIntegerSingletonFactory::getInstance] getAt 1] [[::SmallIntegerSingletonFactory::getInstance] getAt [jint [[[::AngleFactory::getInstance] getAt $angle] getValue]]]
         set salvoInterface [[my getPartInterfaceArray] get 0]
         $salvoInterface process $layerManager [jshort $angle] [jshort 90]
     }
     
-
-    method downgrade {} {
+    method downgrade {args} {
+        if {[llength $args] == 0} {
         if {[expr {[my getLevel] > 1}]} {
-            next
+            my [jsupermethod [self class] downgrade]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method upgrade {} {
-        next
+    method upgrade {args} {
+        if {[llength $args] == 0} {
+        my [jsupermethod [self class] upgrade]
         my initRangeHack
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -426,15 +443,19 @@ oo::define ::UnitLayer {
         [[my getVehicleProperties] getVehicleFrictionProperties] friction [[my getVehicleProperties] getVelocityProperties] [$vehicleFrictionProperties getTireFrictionNominator]
     }
     
-
-    method trackTo {reason} {
+    method trackTo {args} {
+        if {[llength $args] == 1} {
+            lassign $args reason
         set waypointBehaviorBase [my jget waypointBehaviorBase]
         set nextUnvisitedPathGeographicMapCellPosition [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]
         set point [$nextUnvisitedPathGeographicMapCellPosition getMidPoint]
-        set dx [expr {([expr {[my getXP] + [my getHalfWidth]}]) - [$point getX]}]
-        set dy [expr {([expr {[my getYP] + [my getHalfHeight]}]) - [$point getY]}]
+        set dx [jint [expr {[jint [expr {[my getXP] + [my getHalfWidth]}]] - [$point getX]}]]
+        set dy [jint [expr {[jint [expr {[my getYP] + [my getHalfHeight]}]] - [$point getY]}]]
         [my jget rtsLogHelper] trackTo [self] $nextUnvisitedPathGeographicMapCellPosition $dx $dy $reason
         my trackToDXY $dx $dy
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -443,8 +464,9 @@ oo::define ::UnitLayer {
         my trackToDXYTargetAngle $dx $dy $angleOfTarget
     }
     
-
-    method turnTo {dx dy targetAngle} {
+    method turnTo {args} {
+        if {[llength $args] == 3} {
+            lassign $args dx dy targetAngle
         set waypointBehaviorBase [my jget waypointBehaviorBase]
         set nextUnvisitedPathGeographicMapCellPosition [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]
         set evading false
@@ -454,13 +476,13 @@ oo::define ::UnitLayer {
             set targetAngle [jint [expr {$targetAngle + 180}]]
         }
         set angleInfo [[my jget rotationAnimationInterfaceP] getAngleInfoP]
-        set angle [[::FrameUtil::getInstance] adjustAngleToFrameAngle [expr {[$angleInfo getAngle] - 270}]]
+        set angle [[::FrameUtil::getInstance] adjustAngleToFrameAngle [jint [expr {[jint [$angleInfo getAngle]] - 270}]]]
         [my jget rtsLogHelper] turnTo [self] $dx $dy $angleInfo $angle [my jget movementAngle] $evading $targetAngle
         set gameKeyEventFactory [::GameKeyEventFactory::getInstance]
         if {[expr {[expr {$dx == 0}] && [expr {$dy == 0}]}]} {
             [my jget rtsLogHelper] doneMoving [self]
             return true
-        } elseif {[expr {([jint [[my jget movementAngle] getValue]]) == $angle}]} {
+        } elseif {[expr {[jint [[my jget movementAngle] getValue]] == $angle}]} {
             if {[expr {[expr {$dx > 0}] && [expr {[my jget movementAngle] eq [[my jget angleFactory] jget LEFT]}]}]} {
                 [my jget rtsLogHelper] movingLeft [self]
                 return false
@@ -509,6 +531,9 @@ oo::define ::UnitLayer {
             }
             return false
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -574,8 +599,8 @@ oo::define ::UnitLayer {
         }
     }
     
-
-    method move {} {
+    method move {args} {
+        if {[llength $args] == 0} {
         try {
             set velocityProperties [[my getVehicleProperties] getVelocityProperties]
             set velocityXScaled [[$velocityProperties getVelocityXBasicDecimalP] getScaled]
@@ -609,9 +634,13 @@ oo::define ::UnitLayer {
             if {[expr {[[my getUnitWaypointBehavior] isMovingFromStopped] && [my isVisible]}]} {
                 [::SecondaryPlayerQueueFactory::getInstance] add [my jget moveSoundInterface]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "move" $e
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -621,10 +650,11 @@ oo::define ::UnitLayer {
         [$velocityProperties getVelocityYBasicDecimalP] setint 0
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         if {[my isVisible]} {
-            next $graphics
+            my [jsupermethod [self class] paint] $graphics
             set viewPosition [my getViewPosition]
             set viewX [$viewPosition getX]
             set viewY [$viewPosition getY]
@@ -637,6 +667,9 @@ oo::define ::UnitLayer {
             [my jget pathAnimation] paintXY $graphics $viewX $viewY
             [my jget resourceAnimation] paintXY $graphics $viewX $viewY
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -650,24 +683,32 @@ oo::define ::UnitLayer {
         return [my jget vehicleProperties]
     }
     
-
-    method damage {damage damageType} {
-        next $damage $damageType
+    method damage {args} {
+        if {[llength $args] == 2} {
+            lassign $args damage damageType
+        my [jsupermethod [self class] damage] $damage $damageType
         [my jget damageFloaters] add $damage
         if {[expr {$damage > 0}]} {
             [my getHealthInterface] damage $damage
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method getDamage {damageType} {
+    method getDamage {args} {
+        if {[llength $args] == 1} {
+            lassign $args damageType
         return 0
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method setDestroyed {destroyed} {
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "setDestroyed"
-        next $destroyed
+        my [jsupermethod [self class] setDestroyed] $destroyed
         if {[my isDestroyed]} {
             [::WaypointEventHandlerFactory::getInstance [[my getGroupInterface] get 0]] removeListener [my getUnitWaypointBehavior]
             [::TrackingEventHandler::getInstance] removeListener [self]
@@ -771,6 +812,7 @@ oo::define ::UnitLayer {
     }
     
 }
+jregisterclass {org.allbinary.game.layer.unit.UnitLayer} ::UnitLayer {::BuildingEventListenerInterface ::TrackingEventListenerInterface}
 
 namespace eval ::UnitLayer {
     variable partialPositionListValue {}

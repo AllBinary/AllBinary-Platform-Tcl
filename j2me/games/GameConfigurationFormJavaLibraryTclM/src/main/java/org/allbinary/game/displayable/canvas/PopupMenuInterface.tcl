@@ -22,25 +22,28 @@ oo::class create ::PopupMenuInterface {
 }
 
 oo::define ::PopupMenuInterface {
+    method initDefaults_PopupMenuInterface {} {
+    }
     method initFields_PopupMenuInterface {} {
         return
     }
     
 
     method popupMenu {} {
-        error [jexception AbstractMethodError popupMenu]
+        ::error [jexception AbstractMethodError popupMenu]
     }
     
 
     method closeMenu {} {
-        error [jexception AbstractMethodError closeMenu]
+        ::error [jexception AbstractMethodError closeMenu]
     }
     
 
     method toggleMenu {} {
-        error [jexception AbstractMethodError toggleMenu]
+        ::error [jexception AbstractMethodError toggleMenu]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.PopupMenuInterface} ::PopupMenuInterface
 
 namespace eval ::PopupMenuInterface {
 }

@@ -67,7 +67,7 @@ oo::define ::TouchButtonInput {
         return [my jget gameKeyEvent]
     }
 }
-jregisterclass {org.allbinary.input.motion.button.TouchButtonInput} ::TouchButtonInput
+jregisterclass {org.allbinary.input.motion.button.TouchButtonInput} ::TouchButtonInput {::GameKeyEventSourceInterface}
 
 namespace eval ::TouchButtonInput {
 }

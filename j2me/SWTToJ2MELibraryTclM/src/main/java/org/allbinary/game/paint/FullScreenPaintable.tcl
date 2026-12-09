@@ -24,25 +24,27 @@ oo::class create ::FullScreenPaintable {
 }
 
 oo::define ::FullScreenPaintable {
-    method initFields_FullScreenPaintable {} {
+    method initDefaults_FullScreenPaintable {} {
         my jset displayInfo {}
         my jset myFontProcessor {}
         my jset FULLSCREEN_TEXT {}
         my jset anchor 0
         my jset Y 0
         my jset beginWidth 0
+    }
+    method initFields_FullScreenPaintable {} {
         my jset displayInfo [::DisplayInfoSingleton::getInstance]
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset FULLSCREEN_TEXT "F11 - Toggle Fullscreen"
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
-        my jset Y 0
-        my jset beginWidth 0
+        
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_FullScreenPaintable
         next
         my initFields_FullScreenPaintable
     }
@@ -50,8 +52,8 @@ oo::define ::FullScreenPaintable {
 
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
-        my jset Y [expr {4 * [$font getHeight]}]
-        my jset beginWidth ([expr {[$font stringWidth [my jget FULLSCREEN_TEXT]] >> 1}])
+        my jset Y [jint [expr {4 * [$font getHeight]}]]
+        my jset beginWidth [expr {[$font stringWidth [my jget FULLSCREEN_TEXT]] >> 1}]
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
     
@@ -63,6 +65,7 @@ oo::define ::FullScreenPaintable {
         $graphics drawString [my jget FULLSCREEN_TEXT] [jint [expr {$halfWidth - [my jget beginWidth]}]] [jint [expr {$height - [my jget Y]}]] [my jget anchor]
     }
 }
+jregisterclass {org.allbinary.game.paint.FullScreenPaintable} ::FullScreenPaintable {::UpdateMyFontInterface}
 
 namespace eval ::FullScreenPaintable {
     proc getInstance {} {

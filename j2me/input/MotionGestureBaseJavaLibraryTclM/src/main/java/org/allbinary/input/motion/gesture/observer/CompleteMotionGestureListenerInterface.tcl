@@ -22,15 +22,18 @@ oo::class create ::CompleteMotionGestureListenerInterface {
 }
 
 oo::define ::CompleteMotionGestureListenerInterface {
+    method initDefaults_CompleteMotionGestureListenerInterface {} {
+    }
     method initFields_CompleteMotionGestureListenerInterface {} {
         return
     }
     
 
     method onMotionGestureCompleted {list} {
-        error [jexception AbstractMethodError onMotionGestureCompleted]
+        ::error [jexception AbstractMethodError onMotionGestureCompleted]
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.observer.CompleteMotionGestureListenerInterface} ::CompleteMotionGestureListenerInterface
 
 namespace eval ::CompleteMotionGestureListenerInterface {
 }

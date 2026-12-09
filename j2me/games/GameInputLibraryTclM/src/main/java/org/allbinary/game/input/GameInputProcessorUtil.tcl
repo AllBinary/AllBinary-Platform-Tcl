@@ -22,16 +22,20 @@ oo::class create ::GameInputProcessorUtil {
 }
 
 oo::define ::GameInputProcessorUtil {
+    method initDefaults_GameInputProcessorUtil {} {
+    }
     method initFields_GameInputProcessorUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GameInputProcessorUtil
         next
         my initFields_GameInputProcessorUtil
     }
     
 }
+jregisterclass {org.allbinary.game.input.GameInputProcessorUtil} ::GameInputProcessorUtil
 
 namespace eval ::GameInputProcessorUtil {
     proc init {inputProcessorArray} {

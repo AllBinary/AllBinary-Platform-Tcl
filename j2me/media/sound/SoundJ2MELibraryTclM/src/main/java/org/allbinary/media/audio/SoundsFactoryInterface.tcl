@@ -22,30 +22,33 @@ oo::class create ::SoundsFactoryInterface {
 }
 
 oo::define ::SoundsFactoryInterface {
+    method initDefaults_SoundsFactoryInterface {} {
+    }
     method initFields_SoundsFactoryInterface {} {
         return
     }
     
 
     method init {} {
-        error [jexception AbstractMethodError init]
+        ::error [jexception AbstractMethodError init]
     }
     
 
     method getSoundInterfaceArray {} {
-        error [jexception AbstractMethodError getSoundInterfaceArray]
+        ::error [jexception AbstractMethodError getSoundInterfaceArray]
     }
     
 
     method setInitialized {initialized} {
-        error [jexception AbstractMethodError setInitialized]
+        ::error [jexception AbstractMethodError setInitialized]
     }
     
 
     method isInitialized {} {
-        error [jexception AbstractMethodError isInitialized]
+        ::error [jexception AbstractMethodError isInitialized]
     }
 }
+jregisterclass {org.allbinary.media.audio.SoundsFactoryInterface} ::SoundsFactoryInterface
 
 namespace eval ::SoundsFactoryInterface {
 }

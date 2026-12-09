@@ -22,16 +22,18 @@ oo::class create ::PathCacheFactory {
 }
 
 oo::define ::PathCacheFactory {
-    method initFields_PathCacheFactory {} {
+    method initDefaults_PathCacheFactory {} {
         my jset basicArrayListUtil {}
         my jset hashtable {}
+    }
+    method initFields_PathCacheFactory {} {
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
         return
     }
     
-
     constructor {} {
+        my initDefaults_PathCacheFactory
         next
         my initFields_PathCacheFactory
     }
@@ -56,7 +58,7 @@ oo::define ::PathCacheFactory {
     method removeAll {} {
         [my jget hashtable] clear
         if {[expr {[[my jget hashtable] size] > 0}]} {
-            error [jexception Exception "Did not clear"]
+            ::error [jexception Exception "Did not clear"]
         }
     }
     
@@ -69,6 +71,7 @@ oo::define ::PathCacheFactory {
         return $listCanBeNull
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathCacheFactory} ::PathCacheFactory
 
 namespace eval ::PathCacheFactory {
     variable pathFactoryValue {}

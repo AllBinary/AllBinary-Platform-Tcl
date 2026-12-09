@@ -22,15 +22,18 @@ oo::class create ::RawKeyEventListener {
 }
 
 oo::define ::RawKeyEventListener {
+    method initDefaults_RawKeyEventListener {} {
+    }
     method initFields_RawKeyEventListener {} {
         return
     }
     
 
     method onEventRaw {keyCode deviceId repeated} {
-        error [jexception AbstractMethodError onEventRaw]
+        ::error [jexception AbstractMethodError onEventRaw]
     }
 }
+jregisterclass {org.allbinary.game.input.event.RawKeyEventListener} ::RawKeyEventListener
 
 namespace eval ::RawKeyEventListener {
 }

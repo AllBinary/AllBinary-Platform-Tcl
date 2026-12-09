@@ -21,15 +21,18 @@ oo::class create ::WaypointEventListenerInterface {
 }
 
 oo::define ::WaypointEventListenerInterface {
+    method initDefaults_WaypointEventListenerInterface {} {
+    }
     method initFields_WaypointEventListenerInterface {} {
         return
     }
     
 
     method onWaypointEvent {event} {
-        error [jexception AbstractMethodError onWaypointEvent]
+        ::error [jexception AbstractMethodError onWaypointEvent]
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.event.WaypointEventListenerInterface} ::WaypointEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::WaypointEventListenerInterface {
 }

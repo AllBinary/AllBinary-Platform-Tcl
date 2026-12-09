@@ -22,15 +22,18 @@ oo::class create ::AccelerateableInterface {
 }
 
 oo::define ::AccelerateableInterface {
+    method initDefaults_AccelerateableInterface {} {
+    }
     method initFields_AccelerateableInterface {} {
         return
     }
     
 
     method accelerate {accelerate} {
-        error [jexception AbstractMethodError accelerate]
+        ::error [jexception AbstractMethodError accelerate]
     }
 }
+jregisterclass {org.allbinary.game.physics.acceleration.AccelerateableInterface} ::AccelerateableInterface
 
 namespace eval ::AccelerateableInterface {
 }

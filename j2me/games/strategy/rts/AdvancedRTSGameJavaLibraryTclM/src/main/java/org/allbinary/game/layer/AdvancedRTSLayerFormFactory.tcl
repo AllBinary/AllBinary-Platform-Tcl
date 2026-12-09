@@ -23,34 +23,42 @@ oo::class create ::AdvancedRTSLayerFormFactory {
 }
 
 oo::define ::AdvancedRTSLayerFormFactory {
-    method initFields_AdvancedRTSLayerFormFactory {} {
+    method initDefaults_AdvancedRTSLayerFormFactory {} {
         my jset logUtil {}
         my jset scrollSelectionForm {}
+    }
+    method initFields_AdvancedRTSLayerFormFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {label itemArrayFactoryInterface} {
+        my initDefaults_AdvancedRTSLayerFormFactory
         next
         my initFields_AdvancedRTSLayerFormFactory
         set scrollSelectionForm [::ScrollSelectionForm::getNullScrollSelectionForm]
         try {
             set items [$itemArrayFactoryInterface getItems]
             set scrollSelectionForm [::RTSScrollSelectionFormFactory::getInstance $label $items]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
         my jset scrollSelectionForm $scrollSelectionForm
     }
     
-
-    method getInstance {rtsLayer} {
+    method getInstance {args} {
+        if {[llength $args] == 1} {
+            lassign $args rtsLayer
         return [my jget scrollSelectionForm]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.AdvancedRTSLayerFormFactory} ::AdvancedRTSLayerFormFactory
 
 namespace eval ::AdvancedRTSLayerFormFactory {
 }

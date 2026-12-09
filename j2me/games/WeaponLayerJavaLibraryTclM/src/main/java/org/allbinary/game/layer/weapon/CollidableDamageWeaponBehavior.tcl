@@ -23,16 +23,18 @@ oo::class create ::CollidableDamageWeaponBehavior {
 }
 
 oo::define ::CollidableDamageWeaponBehavior {
-    method initFields_CollidableDamageWeaponBehavior {} {
+    method initDefaults_CollidableDamageWeaponBehavior {} {
         my jset collided false
         my jset collisionHelper {}
-        my jset collided false
+    }
+    method initFields_CollidableDamageWeaponBehavior {} {
+        
         
         return
     }
     
-
     constructor {collidable} {
+        my initDefaults_CollidableDamageWeaponBehavior
         next $collidable
         my initFields_CollidableDamageWeaponBehavior
         my setCollided false
@@ -40,17 +42,21 @@ oo::define ::CollidableDamageWeaponBehavior {
         my jset collisionHelper [::CollidableHelperFactory::getInstance]
     }
     
-
-    method init {sourceLayerInterface} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args sourceLayerInterface
         my setCollided false
         [my jget collisionHelper] setOwnerLayerInterface $sourceLayerInterface
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method isCollision {ownerLayer collisionLayer} {
         if {[[my jget collisionHelper] isCollidable $collisionLayer]} {
             if {[expr {[[$ownerLayer getGroupInterface] get 0] != [[$collisionLayer getGroupInterface] get 0]}]} {
-                return [next $ownerLayer $collisionLayer]
+                return [my [jsupermethod [self class] isCollision] $ownerLayer $collisionLayer]
             }
         }
         return false
@@ -58,7 +64,7 @@ oo::define ::CollidableDamageWeaponBehavior {
     
 
     method collide {ownerLayer collisionLayer} {
-        next $ownerLayer $collisionLayer
+        my [jsupermethod [self class] collide] $ownerLayer $collisionLayer
         my jset collided true
     }
     
@@ -96,6 +102,7 @@ oo::define ::CollidableDamageWeaponBehavior {
         my jset collided $collided
     }
 }
+jregisterclass {org.allbinary.game.layer.weapon.CollidableDamageWeaponBehavior} ::CollidableDamageWeaponBehavior
 
 namespace eval ::CollidableDamageWeaponBehavior {
 }

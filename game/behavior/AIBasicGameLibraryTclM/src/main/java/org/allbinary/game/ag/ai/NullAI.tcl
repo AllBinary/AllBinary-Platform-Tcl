@@ -23,12 +23,14 @@ oo::class create ::NullAI {
 }
 
 oo::define ::NullAI {
+    method initDefaults_NullAI {} {
+    }
     method initFields_NullAI {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NullAI
         next
         my initFields_NullAI
     }
@@ -37,6 +39,7 @@ oo::define ::NullAI {
     method processAI {allBinaryLayerManager} {
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.NullAI} ::NullAI
 
 namespace eval ::NullAI {
 }

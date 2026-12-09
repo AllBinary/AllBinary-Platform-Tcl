@@ -23,17 +23,20 @@ oo::class create ::FilePathUtil {
 }
 
 oo::define ::FilePathUtil {
+    method initDefaults_FilePathUtil {} {
+    }
     method initFields_FilePathUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_FilePathUtil
         next
         my initFields_FilePathUtil
     }
     
 }
+jregisterclass {org.allbinary.logic.io.file.FilePathUtil} ::FilePathUtil
 
 namespace eval ::FilePathUtil {
     proc adjust {path} {

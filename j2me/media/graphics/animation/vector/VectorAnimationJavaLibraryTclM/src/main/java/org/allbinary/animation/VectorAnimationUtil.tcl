@@ -22,13 +22,15 @@ oo::class create ::VectorAnimationUtil {
 }
 
 oo::define ::VectorAnimationUtil {
+    method initDefaults_VectorAnimationUtil {} {
+    }
     method initFields_VectorAnimationUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_VectorAnimationUtil
         next
         my initFields_VectorAnimationUtil
     }
@@ -80,6 +82,7 @@ oo::define ::VectorAnimationUtil {
         return $points
     }
 }
+jregisterclass {org.allbinary.animation.VectorAnimationUtil} ::VectorAnimationUtil
 
 namespace eval ::VectorAnimationUtil {
     variable instanceValue {}

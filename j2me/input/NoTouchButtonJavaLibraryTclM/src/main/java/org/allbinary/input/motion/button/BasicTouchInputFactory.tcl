@@ -22,7 +22,7 @@ oo::class create ::BasicTouchInputFactory {
 }
 
 oo::define ::BasicTouchInputFactory {
-    method initFields_BasicTouchInputFactory {} {
+    method initDefaults_BasicTouchInputFactory {} {
         my jset logUtil {}
         my jset SPECIAL_BUTTON_SIX {}
         my jset SPECIAL_BUTTON_FIVE {}
@@ -37,24 +37,27 @@ oo::define ::BasicTouchInputFactory {
         my jset NONE {}
         my jset initialized false
         my jset list {}
+    }
+    method initFields_BasicTouchInputFactory {} {
         my jset logUtil [::LogUtil::getInstance]
-        my jset SPECIAL_BUTTON_SIX [::TouchButtonInput new [expr {[[::InputFactory::getInstance] jget MAX] - 30}] "Button 6"]
-        my jset SPECIAL_BUTTON_FIVE [::TouchButtonInput new [expr {[[::InputFactory::getInstance] jget MAX] - 31}] "Button 5"]
-        my jset SPECIAL_BUTTON_FOUR [::TouchButtonInput new [expr {[[::InputFactory::getInstance] jget MAX] - 32}] "Button 4"]
-        my jset SPECIAL_BUTTON_THREE [::TouchButtonInput new [expr {[[::InputFactory::getInstance] jget MAX] - 33}] "Button 3"]
-        my jset SPECIAL_BUTTON_TWO [::TouchButtonInput new [expr {[[::InputFactory::getInstance] jget MAX] - 34}] "Button 2"]
-        my jset SPECIAL_BUTTON_ONE [::TouchButtonInput new [expr {[[::InputFactory::getInstance] jget MAX] - 35}] "Button 1"]
-        my jset UP [::TouchButtonInput new [expr {[[::InputFactory::getInstance] jget MAX] - 36}] "Up Button"]
-        my jset LEFT [::TouchButtonInput new [expr {[[::InputFactory::getInstance] jget MAX] - 37}] "Left Button"]
-        my jset RIGHT [::TouchButtonInput new [expr {[[::InputFactory::getInstance] jget MAX] - 38}] "Right Button"]
-        my jset DOWN [::TouchButtonInput new [expr {[[::InputFactory::getInstance] jget MAX] - 39}] "Down Button"]
-        my jset NONE [::TouchButtonInput new [expr {[[::InputFactory::getInstance] jget MAX] - 40}] "No Button"]
+        my jset SPECIAL_BUTTON_SIX [::TouchButtonInput new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 30}]] "Button 6"]
+        my jset SPECIAL_BUTTON_FIVE [::TouchButtonInput new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 31}]] "Button 5"]
+        my jset SPECIAL_BUTTON_FOUR [::TouchButtonInput new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 32}]] "Button 4"]
+        my jset SPECIAL_BUTTON_THREE [::TouchButtonInput new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 33}]] "Button 3"]
+        my jset SPECIAL_BUTTON_TWO [::TouchButtonInput new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 34}]] "Button 2"]
+        my jset SPECIAL_BUTTON_ONE [::TouchButtonInput new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 35}]] "Button 1"]
+        my jset UP [::TouchButtonInput new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 36}]] "Up Button"]
+        my jset LEFT [::TouchButtonInput new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 37}]] "Left Button"]
+        my jset RIGHT [::TouchButtonInput new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 38}]] "Right Button"]
+        my jset DOWN [::TouchButtonInput new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 39}]] "Down Button"]
+        my jset NONE [::TouchButtonInput new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 40}]] "No Button"]
         my jset initialized false
         my jset list [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_BasicTouchInputFactory
         next
         my initFields_BasicTouchInputFactory
     }
@@ -85,7 +88,7 @@ oo::define ::BasicTouchInputFactory {
     
 
     method updateAllList {list inputToGameKeyMapping} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [[::CommonLabels::getInstance] jget START]] appendint [$list size]] toString] [self] "updateAll"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [[::CommonLabels::getInstance] jget START]] appendint [$list size]]] [self] "updateAll"
         for {set index [jint [expr {[$list size] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             set touchButtonInput [$list get $index]
             $touchButtonInput update $inputToGameKeyMapping
@@ -97,6 +100,7 @@ oo::define ::BasicTouchInputFactory {
         return [my jget list]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.BasicTouchInputFactory} ::BasicTouchInputFactory
 
 namespace eval ::BasicTouchInputFactory {
     variable instanceValue {}

@@ -22,12 +22,14 @@ oo::class create ::ShaderManager {
 }
 
 oo::define ::ShaderManager {
-    method initFields_ShaderManager {} {
+    method initDefaults_ShaderManager {} {
         my jset commonStrings {}
         my jset LOAD_SHADER {}
         my jset __VERSION__ {}
         my jset GL_VERTEX_SHADER 0
         my jset GL_FRAGMENT_SHADER 0
+    }
+    method initFields_ShaderManager {} {
         my jset commonStrings [::CommonStrings::getInstance]
         my jset LOAD_SHADER "loadShader"
         my jset __VERSION__ "__VERSION__"
@@ -37,8 +39,8 @@ oo::define ::ShaderManager {
     }
     
     
-
     constructor {GL_VERTEX_SHADER GL_FRAGMENT_SHADER} {
+        my initDefaults_ShaderManager
         next
         my initFields_ShaderManager
         my jset GL_VERTEX_SHADER $GL_VERTEX_SHADER
@@ -55,6 +57,7 @@ oo::define ::ShaderManager {
         return [expr {-1}]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.ShaderManager} ::ShaderManager
 
 namespace eval ::ShaderManager {
     variable instanceValue {}

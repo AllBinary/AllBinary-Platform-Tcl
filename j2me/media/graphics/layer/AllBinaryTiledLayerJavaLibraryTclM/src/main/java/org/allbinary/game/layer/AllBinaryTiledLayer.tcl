@@ -23,7 +23,7 @@ oo::class create ::AllBinaryTiledLayer {
 }
 
 oo::define ::AllBinaryTiledLayer {
-    method initFields_AllBinaryTiledLayer {} {
+    method initDefaults_AllBinaryTiledLayer {} {
         my jset cellWidth 0
         my jset cellHeight 0
         my jset halfWidth 0
@@ -31,6 +31,8 @@ oo::define ::AllBinaryTiledLayer {
         my jset halfCellWidth 0
         my jset halfCellHeight 0
         my jset dataId {}
+    }
+    method initFields_AllBinaryTiledLayer {} {
         
         
         
@@ -41,20 +43,20 @@ oo::define ::AllBinaryTiledLayer {
         return
     }
     
-
     constructor {dataId width height cellWidth cellHeight} {
+        my initDefaults_AllBinaryTiledLayer
         next 0 0
         my initFields_AllBinaryTiledLayer
         my jset dataId $dataId
         my setLayerWidth $width
         my setLayerHeight $height
-        next 0 0 0
+        my [jsupermethod [self class] setPosition] 0 0 0
         my jset cellWidth $cellWidth
         my jset cellHeight $cellHeight
-        my jset halfWidth ([expr {[my getWidth] >> 1}])
-        my jset halfHeight ([expr {[my getHeight] >> 1}])
-        my jset halfCellWidth ([expr {$cellWidth >> 1}])
-        my jset halfCellHeight ([expr {$cellHeight >> 1}])
+        my jset halfWidth [expr {[my getWidth] >> 1}]
+        my jset halfHeight [expr {[my getHeight] >> 1}]
+        my jset halfCellWidth [expr {$cellWidth >> 1}]
+        my jset halfCellHeight [expr {$cellHeight >> 1}]
     }
     
 
@@ -68,7 +70,7 @@ oo::define ::AllBinaryTiledLayer {
         $stringBuffer appendint [my getRows]
         $stringBuffer append " columns: "
         $stringBuffer appendint [my getColumns]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "setCells"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "setCells"
         set rows [my getRows]
         set columns [my getColumns]
         for {set col 0} {[expr {$col < $columns}]} {jpostincr col 1} {
@@ -117,7 +119,7 @@ oo::define ::AllBinaryTiledLayer {
     
 
     method getZ2 {} {
-        return [jint ([expr {[my jget z] + [my getDepth]}])]
+        return [jint [expr {[my jget z] + [my getDepth]}]]
     }
     
 
@@ -188,6 +190,7 @@ oo::define ::AllBinaryTiledLayer {
         return $animationTileIndex
     }
 }
+jregisterclass {org.allbinary.game.layer.AllBinaryTiledLayer} ::AllBinaryTiledLayer {::NamedInterface ::PaintableInterface}
 
 namespace eval ::AllBinaryTiledLayer {
 }

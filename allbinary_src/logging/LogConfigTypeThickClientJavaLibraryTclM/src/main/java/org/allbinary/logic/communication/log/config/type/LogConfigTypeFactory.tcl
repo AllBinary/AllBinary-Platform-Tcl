@@ -22,7 +22,7 @@ oo::class create ::LogConfigTypeFactory {
 }
 
 oo::define ::LogConfigTypeFactory {
-    method initFields_LogConfigTypeFactory {} {
+    method initDefaults_LogConfigTypeFactory {} {
         my jset NO_DESCRIPTION {}
         my jset OS {}
         my jset FACTORYERROR {}
@@ -32,6 +32,8 @@ oo::define ::LogConfigTypeFactory {
         my jset REPLACE {}
         my jset REPLACE_INFO {}
         my jset REPLACEERROR {}
+    }
+    method initFields_LogConfigTypeFactory {} {
         my jset NO_DESCRIPTION "No Description"
         my jset OS [::LogConfigType new "Operating System" [my jget NO_DESCRIPTION]]
         my jset FACTORYERROR [::LogConfigType new "Factory Error" [my jget NO_DESCRIPTION]]
@@ -45,14 +47,15 @@ oo::define ::LogConfigTypeFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_LogConfigTypeFactory
         next
         my initFields_LogConfigTypeFactory
         [::LogConfigTypes::staticGet_LOGGING] add [my jget OS]
         [::LogConfigTypes::staticGet_LOGGING] add [my jget FACTORYERROR]
     }
 }
+jregisterclass {org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory} ::LogConfigTypeFactory
 
 namespace eval ::LogConfigTypeFactory {
     variable instanceValue {}

@@ -23,18 +23,20 @@ oo::class create ::TouchJ2ME {
 }
 
 oo::define ::TouchJ2ME {
-    method initFields_TouchJ2ME {} {
+    method initDefaults_TouchJ2ME {} {
         my jset logUtil {}
         my jset DEVICE_ID 0
         my jset motionRecognizer {}
+    }
+    method initFields_TouchJ2ME {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset DEVICE_ID 0
         my jset motionRecognizer [::AllMotionRecognizer new]
         return
     }
     
-
     constructor {} {
+        my initDefaults_TouchJ2ME
         next
         my initFields_TouchJ2ME
         set motionGesturesHandler [[[my jget motionRecognizer] getMotionGestureRecognizer] getMotionGesturesHandler]
@@ -45,7 +47,8 @@ oo::define ::TouchJ2ME {
     method pointerDragged {x y} {
         try {
             [my jget motionRecognizer] processDraggedMotionEvent $x $y [my jget DEVICE_ID] 0
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "pointerDragged" $e
         }
@@ -55,7 +58,8 @@ oo::define ::TouchJ2ME {
     method pointerPressed {x y} {
         try {
             [my jget motionRecognizer] processStartMotionEvent $x $y [my jget DEVICE_ID] 0
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "pointerPressed" $e
         }
@@ -65,12 +69,14 @@ oo::define ::TouchJ2ME {
     method pointerReleased {x y} {
         try {
             [my jget motionRecognizer] processEndMotionEvent $x $y [my jget DEVICE_ID] 0
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "pointerReleased" $e
         }
     }
 }
+jregisterclass {org.allbinary.input.TouchJ2ME} ::TouchJ2ME
 
 namespace eval ::TouchJ2ME {
 }

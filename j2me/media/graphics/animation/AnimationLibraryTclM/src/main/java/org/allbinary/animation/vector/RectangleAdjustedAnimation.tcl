@@ -23,11 +23,13 @@ oo::class create ::RectangleAdjustedAnimation {
 }
 
 oo::define ::RectangleAdjustedAnimation {
-    method initFields_RectangleAdjustedAnimation {} {
+    method initDefaults_RectangleAdjustedAnimation {} {
         my jset width 0
         my jset height 0
         my jset offsetX 0
         my jset offsetY 0
+    }
+    method initFields_RectangleAdjustedAnimation {} {
         
         
         
@@ -35,8 +37,8 @@ oo::define ::RectangleAdjustedAnimation {
         return
     }
     
-
     constructor {width height offsetX offsetY basicColor} {
+        my initDefaults_RectangleAdjustedAnimation
         next
         my initFields_RectangleAdjustedAnimation
         my jset width $width
@@ -78,14 +80,19 @@ oo::define ::RectangleAdjustedAnimation {
     
 
     method getBasicColorP {} {
-        return [next]
+        return [my [jsupermethod [self class] getBasicColorP]]
     }
     
-
-    method setBasicColorP {basicColor} {
-        next $basicColor
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
+        my [jsupermethod [self class] setBasicColorP] $basicColor
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.animation.vector.RectangleAdjustedAnimation} ::RectangleAdjustedAnimation {::ColorCompositeInterface}
 
 namespace eval ::RectangleAdjustedAnimation {
 }

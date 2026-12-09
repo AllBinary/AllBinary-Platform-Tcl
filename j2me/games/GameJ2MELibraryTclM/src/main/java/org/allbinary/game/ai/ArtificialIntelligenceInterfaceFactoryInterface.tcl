@@ -22,15 +22,18 @@ oo::class create ::ArtificialIntelligenceInterfaceFactoryInterface {
 }
 
 oo::define ::ArtificialIntelligenceInterfaceFactoryInterface {
+    method initDefaults_ArtificialIntelligenceInterfaceFactoryInterface {} {
+    }
     method initFields_ArtificialIntelligenceInterfaceFactoryInterface {} {
         return
     }
     
 
     method getInstance {hashtable ownerLayerInterface gameInput} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface} ::ArtificialIntelligenceInterfaceFactoryInterface
 
 namespace eval ::ArtificialIntelligenceInterfaceFactoryInterface {
 }

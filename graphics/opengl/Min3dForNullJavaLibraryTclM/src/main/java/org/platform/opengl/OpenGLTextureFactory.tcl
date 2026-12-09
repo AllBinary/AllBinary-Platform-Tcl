@@ -11,24 +11,31 @@ oo::class create ::OpenGLTextureFactory {
 }
 
 oo::define ::OpenGLTextureFactory {
-    method initFields_OpenGLTextureFactory {} {
+    method initDefaults_OpenGLTextureFactory {} {
         my jset gluUtils {}
+    }
+    method initFields_OpenGLTextureFactory {} {
         my jset gluUtils [::OpenGLGLUUtils::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_OpenGLTextureFactory
         next
         my initFields_OpenGLTextureFactory
     }
     
-
-    method load {gl target level image border flip} {
-        error [jexception RuntimeException {}]
+    method load {args} {
+        if {[llength $args] == 6} {
+            lassign $args gl target level image border flip
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.platform.opengl.OpenGLTextureFactory} ::OpenGLTextureFactory
 
 namespace eval ::OpenGLTextureFactory {
     variable instanceValue {}

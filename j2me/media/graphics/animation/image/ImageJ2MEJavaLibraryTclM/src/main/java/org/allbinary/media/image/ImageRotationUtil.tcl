@@ -22,15 +22,17 @@ oo::class create ::ImageRotationUtil {
 }
 
 oo::define ::ImageRotationUtil {
-    method initFields_ImageRotationUtil {} {
+    method initDefaults_ImageRotationUtil {} {
         my jset anchor 0
+    }
+    method initFields_ImageRotationUtil {} {
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ImageRotationUtil
         next
         my initFields_ImageRotationUtil
     }
@@ -40,6 +42,7 @@ oo::define ::ImageRotationUtil {
         return $originalImage
     }
 }
+jregisterclass {org.allbinary.media.image.ImageRotationUtil} ::ImageRotationUtil
 
 namespace eval ::ImageRotationUtil {
     variable instanceValue {}

@@ -24,9 +24,11 @@ oo::class create ::PathFindingInfoFactory {
 }
 
 oo::define ::PathFindingInfoFactory {
-    method initFields_PathFindingInfoFactory {} {
+    method initDefaults_PathFindingInfoFactory {} {
         my jset pathFindingInfo {}
         my jset pathFinder {}
+    }
+    method initFields_PathFindingInfoFactory {} {
         
         
         return
@@ -34,8 +36,8 @@ oo::define ::PathFindingInfoFactory {
     
     
     
-
     constructor {} {
+        my initDefaults_PathFindingInfoFactory
         next
         my initFields_PathFindingInfoFactory
         my jset pathFindingInfo [::PathFindingInfo new [::PathFindingNodeCostInfoFactory new [::PathFindingInfoFactory::staticGet_MAX]] [::BasicArrayListS new 1] [::BasicArrayListS new 1]]
@@ -52,10 +54,14 @@ oo::define ::PathFindingInfoFactory {
         return $pathFindingInfo
     }
     
-
-    method init {geographicMapInterface pathFindingInfo mapArray} {
-        next $geographicMapInterface $pathFindingInfo $mapArray
+    method init {args} {
+        if {[llength $args] == 3} {
+            lassign $args geographicMapInterface pathFindingInfo mapArray
+        my [jsupermethod [self class] init] $geographicMapInterface $pathFindingInfo $mapArray
         my buildPathFindingNodes $geographicMapInterface $pathFindingInfo $mapArray
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -75,6 +81,7 @@ oo::define ::PathFindingInfoFactory {
         }
     }
 }
+jregisterclass {org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory} ::PathFindingInfoFactory
 
 namespace eval ::PathFindingInfoFactory {
     variable instanceValue {}

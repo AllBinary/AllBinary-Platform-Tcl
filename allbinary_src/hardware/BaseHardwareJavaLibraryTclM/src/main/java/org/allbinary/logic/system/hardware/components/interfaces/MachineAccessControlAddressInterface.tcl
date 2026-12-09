@@ -22,10 +22,13 @@ oo::class create ::MachineAccessControlAddressInterface {
 }
 
 oo::define ::MachineAccessControlAddressInterface {
+    method initDefaults_MachineAccessControlAddressInterface {} {
+    }
     method initFields_MachineAccessControlAddressInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface} ::MachineAccessControlAddressInterface
 
 namespace eval ::MachineAccessControlAddressInterface {
 }

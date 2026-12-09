@@ -23,16 +23,19 @@ oo::class create ::UsernameValidator {
 }
 
 oo::define ::UsernameValidator {
+    method initDefaults_UsernameValidator {} {
+    }
     method initFields_UsernameValidator {} {
         return
     }
     
-
     constructor {textFieldItem min max allowOnEmpty} {
+        my initDefaults_UsernameValidator
         next $textFieldItem $min $max $allowOnEmpty
         my initFields_UsernameValidator
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.validation.UsernameValidator} ::UsernameValidator
 
 namespace eval ::UsernameValidator {
 }

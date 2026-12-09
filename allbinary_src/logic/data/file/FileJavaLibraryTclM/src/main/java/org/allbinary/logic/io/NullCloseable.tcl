@@ -22,11 +22,14 @@ oo::class create ::NullCloseable {
 }
 
 oo::define ::NullCloseable {
+    method initDefaults_NullCloseable {} {
+    }
     method initFields_NullCloseable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullCloseable
         next
         my initFields_NullCloseable
     }
@@ -35,6 +38,7 @@ oo::define ::NullCloseable {
     method close {} {
     }
 }
+jregisterclass {org.allbinary.logic.io.NullCloseable} ::NullCloseable {::Closeable}
 
 namespace eval ::NullCloseable {
     variable NULL_CLOSEABLEValue {}

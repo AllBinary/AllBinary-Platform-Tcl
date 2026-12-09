@@ -22,11 +22,13 @@ oo::class create ::AdvancedRTSProperties {
 }
 
 oo::define ::AdvancedRTSProperties {
-    method initFields_AdvancedRTSProperties {} {
+    method initDefaults_AdvancedRTSProperties {} {
         my jset shakeListener {}
         my jset vibration {}
         my jset duration 0
         my jset waypointBehaviorBase {}
+    }
+    method initFields_AdvancedRTSProperties {} {
         
         
         
@@ -36,8 +38,8 @@ oo::define ::AdvancedRTSProperties {
     
     
     
-
     constructor {shakeListener vibration duration waypointBehaviorBase} {
+        my initDefaults_AdvancedRTSProperties
         next
         my initFields_AdvancedRTSProperties
         my jset shakeListener $shakeListener
@@ -46,13 +48,14 @@ oo::define ::AdvancedRTSProperties {
         my jset waypointBehaviorBase $waypointBehaviorBase
     }
 }
+jregisterclass {org.allbinary.game.layer.AdvancedRTSProperties} ::AdvancedRTSProperties
 
 namespace eval ::AdvancedRTSProperties {
     proc createPropertiesSimulated {} {
         return [::AdvancedRTSProperties new [::NoShakeAnimationListener::staticGet_NO_SHAKE_ANIMATION_LISTENER] [::AllBinaryNoVibration::staticGet_NO_VIBRATION] 0 [::WaypointBehaviorBase new]]
     }
     proc createProperties {} {
-        return [::AdvancedRTSProperties new [::ShakeAnimationListenerFactory::getInstance] [::AllBinaryVibration::getInstance] [expr {[[[[::GameConfigurationCentral::getInstance] jget VIBRATION] getValue] intValue] * 100}] [::WaypointBehaviorBase new]]
+        return [::AdvancedRTSProperties new [::ShakeAnimationListenerFactory::getInstance] [::AllBinaryVibration::getInstance] [expr {[junbox [[[::GameConfigurationCentral::getInstance] jget VIBRATION] getValue] intValue] * 100}] [::WaypointBehaviorBase new]]
     }
 }
 

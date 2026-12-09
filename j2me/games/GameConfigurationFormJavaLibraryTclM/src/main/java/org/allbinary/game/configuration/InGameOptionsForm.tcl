@@ -23,12 +23,14 @@ oo::class create ::InGameOptionsForm {
 }
 
 oo::define ::InGameOptionsForm {
+    method initDefaults_InGameOptionsForm {} {
+    }
     method initFields_InGameOptionsForm {} {
         return
     }
     
-
     constructor {commandListener title backgrounBasicColor foregroundBasicColor} {
+        my initDefaults_InGameOptionsForm
         next $commandListener $title $backgrounBasicColor $foregroundBasicColor
         my initFields_InGameOptionsForm
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -46,6 +48,7 @@ oo::define ::InGameOptionsForm {
         my setCommandListener $cmdListener
     }
 }
+jregisterclass {org.allbinary.game.configuration.InGameOptionsForm} ::InGameOptionsForm
 
 namespace eval ::InGameOptionsForm {
     variable DISPLAYValue {}

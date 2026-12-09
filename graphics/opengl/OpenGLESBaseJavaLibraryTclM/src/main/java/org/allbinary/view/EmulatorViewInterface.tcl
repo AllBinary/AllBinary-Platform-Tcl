@@ -10,25 +10,28 @@ oo::class create ::EmulatorViewInterface {
 }
 
 oo::define ::EmulatorViewInterface {
+    method initDefaults_EmulatorViewInterface {} {
+    }
     method initFields_EmulatorViewInterface {} {
         return
     }
     
 
     method setMidlet {midlet} {
-        error [jexception AbstractMethodError setMidlet]
+        ::error [jexception AbstractMethodError setMidlet]
     }
     
 
     method onEmulatorInitComplete {midletActivity} {
-        error [jexception AbstractMethodError onEmulatorInitComplete]
+        ::error [jexception AbstractMethodError onEmulatorInitComplete]
     }
     
 
     method onSetDisplayable {displayable} {
-        error [jexception AbstractMethodError onSetDisplayable]
+        ::error [jexception AbstractMethodError onSetDisplayable]
     }
 }
+jregisterclass {org.allbinary.view.EmulatorViewInterface} ::EmulatorViewInterface
 
 namespace eval ::EmulatorViewInterface {
 }

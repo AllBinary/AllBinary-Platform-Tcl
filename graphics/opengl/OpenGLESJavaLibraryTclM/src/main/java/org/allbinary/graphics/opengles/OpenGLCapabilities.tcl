@@ -22,7 +22,7 @@ oo::class create ::OpenGLCapabilities {
 }
 
 oo::define ::OpenGLCapabilities {
-    method initFields_OpenGLCapabilities {} {
+    method initDefaults_OpenGLCapabilities {} {
         my jset logUtil {}
         my jset CUSTOM_GL_SURFACE_VIEW false
         my jset stringUtil {}
@@ -53,6 +53,8 @@ oo::define ::OpenGLCapabilities {
         my jset glExtensionGPUShader4 false
         my jset glExtensionGPUShader100 false
         my jset vertexBufferObjectSupport false
+    }
+    method initFields_OpenGLCapabilities {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset CUSTOM_GL_SURFACE_VIEW true
         my jset stringUtil [::StringUtil::getInstance]
@@ -63,7 +65,7 @@ oo::define ::OpenGLCapabilities {
         my jset glRenderer [[my jget stringUtil] jget EMPTY_STRING]
         my jset glVendor [[my jget stringUtil] jget EMPTY_STRING]
         my jset glExtensions [[my jget stringUtil] jget EMPTY_STRING]
-        my jset possiblyAccelerated false
+        
         my jset acceleratedString [[my jget stringUtil] jget EMPTY_STRING]
         my jset maxTextureSize 64
         my jset VERSION_1_0 "1.0"
@@ -78,17 +80,17 @@ oo::define ::OpenGLCapabilities {
         my jset GL_EXT_GPU_SHADER4 "GL_EXT_gpu_shader4"
         my jset glVersion [my jget glVersionString]
         my jset glInstanceVersion [my jget VERSION_UNK]
-        my jset glExtensionDrawTexture false
-        my jset glThreedDrawTexture false
-        my jset glExtensionGPUShader4 false
-        my jset glExtensionGPUShader100 false
-        my jset vertexBufferObjectSupport false
+        
+        
+        
+        
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_OpenGLCapabilities
         next
         my initFields_OpenGLCapabilities
     }
@@ -117,26 +119,27 @@ oo::define ::OpenGLCapabilities {
                 my jset glShaderVersionString [[my jget stringUtil] jget EMPTY_STRING]
             }
             try {
-                if {[expr {[expr {[my jget glShaderVersionString] ne {}}] && [expr {[string first [scan "." %c] [my jget glShaderVersionString]] >= 0}]}]} {
-                    set startIndex [jlastindexof [my jget glShaderVersionString] [scan " " %c]]
+                if {[expr {[expr {[my jget glShaderVersionString] ne {}}] && [expr {[jstringfind [my jget glShaderVersionString] [jchar [scan "." %c]] first] >= 0}]}]} {
+                    set startIndex [jstringfind [my jget glShaderVersionString] [jchar [scan " " %c]] last]
                     if {[expr {$startIndex >= 0}]} {
                         my jset glShaderVersionString [jsubstring [my jget glShaderVersionString] [jint [expr {$startIndex + 1}]]]
                     }
                     my jset shaderVersion [string trim [jreplace [my jget glShaderVersionString] [[::CommonSeps::getInstance] jget PERIOD] [[::StringUtil::getInstance] jget EMPTY_STRING]]]
                 }
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 set commonStrings [::CommonStrings::getInstance]
                 [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] $METHOD_NAME $e
             }
             my jset glRenderer [$gl glGetString [::GL10::staticGet_GL_RENDERER]]
             my jset glVendor [$gl glGetString [::GL10::staticGet_GL_VENDOR]]
             my jset glExtensions [$gl glGetString [::GL10::staticGet_GL_EXTENSIONS]]
-            if {[expr {[string first [my jget GL_EXT_GPU_SHADER_100] [my jget glExtensions]] >= 0}]} {
+            if {[expr {[jstringfind [my jget glExtensions] [my jget GL_EXT_GPU_SHADER_100] first] >= 0}]} {
                 my jset glExtensionGPUShader100 true
             } else {
                 my jset glExtensionGPUShader100 false
             }
-            if {[expr {[string first [my jget GL_EXT_GPU_SHADER4] [my jget glExtensions]] >= 0}]} {
+            if {[expr {[jstringfind [my jget glExtensions] [my jget GL_EXT_GPU_SHADER4] first] >= 0}]} {
                 my jset glExtensionGPUShader4 true
             } else {
                 my jset glExtensionGPUShader4 false
@@ -144,7 +147,7 @@ oo::define ::OpenGLCapabilities {
             if {[expr {[my jget glRenderer] eq {}}]} {
                 my jset glRenderer [[my jget stringUtil] jget EMPTY_STRING]
             }
-            if {[expr {[string first "pixelflinger" [string tolower [my jget glRenderer]]] >= 0}]} {
+            if {[expr {[jstringfind [string tolower [my jget glRenderer]] "pixelflinger" first] >= 0}]} {
                 my jset acceleratedString [string cat "Probably Not for " [my jget glRenderer]]
                 my jset possiblyAccelerated false
             } else {
@@ -155,9 +158,9 @@ oo::define ::OpenGLCapabilities {
             if {[expr {[my jget glVersionString] eq {}}]} {
                 my jset glVersionString [[my jget stringUtil] jget EMPTY_STRING]
                 my jset glVersion [my jget VERSION_UNK]
-            } elseif {[expr {[string first " 1.0" [my jget glVersionString]] >= 0}]} {
+            } elseif {[expr {[jstringfind [my jget glVersionString] " 1.0" first] >= 0}]} {
                 my jset glVersion [my jget VERSION_1_0]
-            } elseif {[expr {[string first " 1.1" [my jget glVersionString]] >= 0}]} {
+            } elseif {[expr {[jstringfind [my jget glVersionString] " 1.1" first] >= 0}]} {
                 my jset glVersion [my jget VERSION_1_1]
             } else {
                 my jset glVersion [my jget VERSION_UNK]
@@ -174,8 +177,8 @@ oo::define ::OpenGLCapabilities {
                 my jset glExtensions [[my jget stringUtil] jget EMPTY_STRING]
             }
             if {[my jget possiblyAccelerated]} {
-                ::PreLogUtil::put [[[[[[::StringMaker new] append "VBO:?"] appendboolean ([expr {[my jget glInstanceVersion] eq [my jget VERSION_1_1]}])] append "||"] appendboolean [my isExtension [$openGLFeatureFactory jget OPENGL_VERTEX_BUFFER_OBJECT]]] toString] [self] $METHOD_NAME
-                if {([expr {[expr {[my jget glInstanceVersion] eq [my jget VERSION_1_1]}] || [my isExtension [$openGLFeatureFactory jget OPENGL_VERTEX_BUFFER_OBJECT]]}])} {
+                ::PreLogUtil::put [jstr [[[[[::StringMaker new] append "VBO:?"] appendboolean [expr {[my jget glInstanceVersion] eq [my jget VERSION_1_1]}]] append "||"] appendboolean [my isExtension [$openGLFeatureFactory jget OPENGL_VERTEX_BUFFER_OBJECT]]]] [self] $METHOD_NAME
+                if {[expr {[expr {[my jget glInstanceVersion] eq [my jget VERSION_1_1]}] || [my isExtension [$openGLFeatureFactory jget OPENGL_VERTEX_BUFFER_OBJECT]]}]} {
                     if {[::AndroidUtil::isAndroid]} {
                         ::PreLogUtil::put "VBO implementation was detected, but disabled by default for Android" [self] $METHOD_NAME
                     } else {
@@ -191,20 +194,21 @@ oo::define ::OpenGLCapabilities {
                     $stringBuffer append "OpenGL is on but "
                     $stringBuffer append [$stringUtil toString1 [$openGLFeatureFactory jget OPENGL_DRAW_TEXTURE]]
                     $stringBuffer append " was not available"
-                    ::PreLogUtil::put [$stringBuffer toString] [self] $METHOD_NAME
+                    ::PreLogUtil::put [jstr $stringBuffer] [self] $METHOD_NAME
                     $openGLImageSpecificFactory setImageFactory [::OpenGLESGL10ImageFactory new]
                 }
             } else {
                 $stringBuffer append [$stringUtil toString1 [$openGLFeatureFactory jget OPENGL_AUTO_SELECT]]
                 $stringBuffer append " is not on"
-                ::PreLogUtil::put [$stringBuffer toString] [self] $METHOD_NAME
+                ::PreLogUtil::put [jstr $stringBuffer] [self] $METHOD_NAME
                 $openGLImageSpecificFactory setImageFactory [::OpenGLESGL10ImageFactory new]
             }
-            set maxTextureSizeArray [jarray 1 0]
+            set maxTextureSizeArray [jarray 1 0 {INT}]
             $gl glGetIntegerv [::GL10::staticGet_GL_MAX_TEXTURE_SIZE] $maxTextureSizeArray 0
             my jset maxTextureSize [$maxTextureSizeArray get 0]
             my jset initialized true
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] $METHOD_NAME $e
         }
@@ -212,7 +216,7 @@ oo::define ::OpenGLCapabilities {
     
 
     method isExtension {gameFeature} {
-        set index [string first [$gameFeature getName] [my jget glExtensions]]
+        set index [jstringfind [my jget glExtensions] [$gameFeature getName] first]
         if {[expr {$index >= 0}]} {
             return true
         } else {
@@ -313,13 +317,15 @@ oo::define ::OpenGLCapabilities {
                 $stringBuffer append [$commonSeps jget NEW_LINE]
                 $stringBuffer append [[my jget stringUtil] toString1 [[$list jget objectArray] get $index]]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             ::PreLogUtil::putOE [$commonStrings jget EXCEPTION] [self] [$commonStrings jget TOSTRING] $e
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLCapabilities} ::OpenGLCapabilities
 
 namespace eval ::OpenGLCapabilities {
     variable instanceValue {}

@@ -23,7 +23,7 @@ oo::class create ::PtsDamageFloaters {
 }
 
 oo::define ::PtsDamageFloaters {
-    method initFields_PtsDamageFloaters {} {
+    method initDefaults_PtsDamageFloaters {} {
         my jset basicSetColorUtil {}
         my jset layerInterface {}
         my jset lastDamage {}
@@ -32,19 +32,21 @@ oo::define ::PtsDamageFloaters {
         my jset circularIndexUtil {}
         my jset primitiveLongUtil {}
         my jset myRandomFactory {}
+    }
+    method initFields_PtsDamageFloaters {} {
         my jset basicSetColorUtil [::BasicColorSetUtil::getInstance]
         
-        my jset lastDamage [jarray 5 0]
+        my jset lastDamage [jarray 5 0 {INT}]
         my jset lastDamageString [jarrayof 5 {jarray 0 0}]
-        my jset lastDamageStringSizeArray [jarray 5 0]
+        my jset lastDamageStringSizeArray [jarray 5 0 {INT}]
         my jset circularIndexUtil [::CircularIndexUtil::createInstance 5]
         
         my jset myRandomFactory [::MyRandomFactory::getInstance]
         return
     }
     
-
     constructor {layerInterface} {
+        my initDefaults_PtsDamageFloaters
         next
         my initFields_PtsDamageFloaters
         my jset primitiveLongUtil [::PrimitiveLongUtil::createPowerOfTen 100000]
@@ -71,15 +73,16 @@ oo::define ::PtsDamageFloaters {
         set y [$viewPosition getY]
         for {set index [jint [expr {[[my jget lastDamage] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             if {[expr {[[my jget lastDamage] get $index] != 0}]} {
-                set delta [jint [expr {10 * ([jint [expr {$index + 2}]])}]]
+                set delta [jint [expr {10 * [jint [expr {$index + 2}]]}]]
                 [my jget basicSetColorUtil] setBasicColorP $graphics [[::PtsDamageFloaters::staticGet_basicColorArrayIndexer] get]
-                $graphics drawChars [[my jget lastDamageString] get $index] 0 [[my jget lastDamageStringSizeArray] get $index] [expr {$x - [[my jget myRandomFactory] getNextInt $delta]}] [jint [expr {$y - $delta}]] 0
+                $graphics drawChars [[my jget lastDamageString] get $index] 0 [[my jget lastDamageStringSizeArray] get $index] [jint [expr {$x - [[my jget myRandomFactory] getNextInt $delta]}]] [jint [expr {$y - $delta}]] 0
                 [::PtsDamageFloaters::staticGet_basicColorArrayIndexer] next
             }
             [my jget lastDamage] set $index 0
         }
     }
 }
+jregisterclass {org.allbinary.game.combat.damage.PtsDamageFloaters} ::PtsDamageFloaters
 
 namespace eval ::PtsDamageFloaters {
     variable basicColorArrayIndexerValue {}
@@ -89,7 +92,7 @@ namespace eval ::PtsDamageFloaters {
         variable basicColorArrayIndexerSet
         if {!$basicColorArrayIndexerSet} {
             set basicColorArrayIndexerSet 1
-            set basicColorArrayIndexerValue [::BasicColorArrayIndexer new [jarrayfrom [list [[::BasicColorFactory::getInstance] jget WHITE] [[::BasicColorFactory::getInstance] jget RED] [[::BasicColorFactory::getInstance] jget YELLOW] [[::BasicColorFactory::getInstance] jget BLUE]]]]
+            set basicColorArrayIndexerValue [::BasicColorArrayIndexer new [jarrayfrom [list [[::BasicColorFactory::getInstance] jget WHITE] [[::BasicColorFactory::getInstance] jget RED] [[::BasicColorFactory::getInstance] jget YELLOW] [[::BasicColorFactory::getInstance] jget BLUE]] {ClassOrInterfaceType}]]
         }
         return $basicColorArrayIndexerValue
     }

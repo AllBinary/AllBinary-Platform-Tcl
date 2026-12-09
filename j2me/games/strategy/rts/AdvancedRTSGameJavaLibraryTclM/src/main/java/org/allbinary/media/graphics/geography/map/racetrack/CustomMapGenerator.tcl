@@ -23,11 +23,13 @@ oo::class create ::CustomMapGenerator {
 }
 
 oo::define ::CustomMapGenerator {
-    method initFields_CustomMapGenerator {} {
+    method initDefaults_CustomMapGenerator {} {
         my jset customMapArray {}
         my jset raceTrackGeographicMap {}
         my jset geographicMapCellTypeFactory {}
         my jset dropCellPositionHistory {}
+    }
+    method initFields_CustomMapGenerator {} {
         
         
         
@@ -35,8 +37,8 @@ oo::define ::CustomMapGenerator {
         return
     }
     
-
     constructor {raceTrackGeographicMap} {
+        my initDefaults_CustomMapGenerator
         next
         my initFields_CustomMapGenerator
         my jset raceTrackGeographicMap $raceTrackGeographicMap
@@ -45,7 +47,7 @@ oo::define ::CustomMapGenerator {
         set size2 [[$mapArray get 0] length]
         my jset customMapArray [jarrayof [$mapArray length] {jarray $size2 0}]
         if {[expr {[expr {[$mapArray length] != [[my jget customMapArray] length]}] || [expr {[[$mapArray get 0] length] != [[[my jget customMapArray] get 0] length]}]}]} {
-            error [jexception Exception "Array Incorrect"]
+            ::error [jexception Exception "Array Incorrect"]
         }
     }
     
@@ -71,7 +73,7 @@ oo::define ::CustomMapGenerator {
                 return $emptyType
             }
             set rtsLayer $layer
-            if {[expr {!([expr {[$rtsLayer getType] == [::WaypointLayer::getStaticType]}])}]} {
+            if {[expr {![expr {[$rtsLayer getType] == [::WaypointLayer::getStaticType]}]}]} {
                 return $emptyType
             }
         }
@@ -83,6 +85,7 @@ oo::define ::CustomMapGenerator {
         return [my jget customMapArray]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.CustomMapGenerator} ::CustomMapGenerator
 
 namespace eval ::CustomMapGenerator {
 }

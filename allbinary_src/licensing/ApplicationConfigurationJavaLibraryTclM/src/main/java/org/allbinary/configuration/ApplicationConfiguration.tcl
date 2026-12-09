@@ -10,12 +10,14 @@ oo::class create ::ApplicationConfiguration {
 }
 
 oo::define ::ApplicationConfiguration {
-    method initFields_ApplicationConfiguration {} {
+    method initDefaults_ApplicationConfiguration {} {
         my jset logUtil {}
         my jset fullscreen false
         my jset showTitleBar false
         my jset progressBarView false
         my jset FILE {}
+    }
+    method initFields_ApplicationConfiguration {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset fullscreen true
         my jset showTitleBar false
@@ -25,8 +27,8 @@ oo::define ::ApplicationConfiguration {
     }
     
     
-
     constructor {} {
+        my initDefaults_ApplicationConfiguration
         next
         my initFields_ApplicationConfiguration
         try {
@@ -35,7 +37,8 @@ oo::define ::ApplicationConfiguration {
             } else {
                 my write
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
@@ -52,7 +55,7 @@ oo::define ::ApplicationConfiguration {
         } elseif {[expr {$fullScreen == 1}]} {
             my setFullscreen true
         } else {
-            error [jexception Exception "Invalid FullScreen ActivityConfiguration"]
+            ::error [jexception Exception "Invalid FullScreen ActivityConfiguration"]
         }
         set progressBarView [$dataInputStream readInt]
         if {[expr {$progressBarView == 0}]} {
@@ -60,7 +63,7 @@ oo::define ::ApplicationConfiguration {
         } elseif {[expr {$progressBarView == 1}]} {
             my setProgressBarView true
         } else {
-            error [jexception Exception "Invalid ProgressBarView ActivityConfiguration"]
+            ::error [jexception Exception "Invalid ProgressBarView ActivityConfiguration"]
         }
         set showTitleBar [$dataInputStream readInt]
         if {[expr {$showTitleBar == 0}]} {
@@ -68,16 +71,16 @@ oo::define ::ApplicationConfiguration {
         } elseif {[expr {$showTitleBar == 1}]} {
             my setShowTitleBar true
         } else {
-            error [jexception Exception "Invalid ShowTitleBar ActivityConfiguration"]
+            ::error [jexception Exception "Invalid ShowTitleBar ActivityConfiguration"]
         }
-        [my jget logUtil] putF [string cat "Read Configuration: " [my toString]] [self] "read"
+        [my jget logUtil] putF [string cat "Read Configuration: " [jstr [self]]] [self] "read"
     }
     
 
     method write {} {
         set closeable [::NullCloseable::staticGet_NULL_CLOSEABLE]
         try {
-            [my jget logUtil] putF [string cat "Write Configuration: " [my toString]] [self] "write"
+            [my jget logUtil] putF [string cat "Write Configuration: " [jstr [self]]] [self] "write"
             set fileInputStreamFactory [::FileStreamFactory::getInstance]
             set fileOutputStream [$fileInputStreamFactory getFileOutputStreamInstance [[::StringUtil::getInstance] jget EMPTY_STRING] [my jget FILE]]
             set dataOutputStream [::AbDataOutputStream new $fileOutputStream]
@@ -98,8 +101,9 @@ oo::define ::ApplicationConfiguration {
                 $dataOutputStream writeInt 0
             }
             $dataOutputStream flush
-        } on error {e} {
-            error $e
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error $e
         } finally {
             [::StreamUtil::getInstance] close $closeable
         }
@@ -162,9 +166,10 @@ oo::define ::ApplicationConfiguration {
         $stringBuffer appendboolean [my isProgressBarView]
         $stringBuffer append " isShowTitleBar: "
         $stringBuffer appendboolean [my isShowTitleBar]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.configuration.ApplicationConfiguration} ::ApplicationConfiguration
 
 namespace eval ::ApplicationConfiguration {
     variable instanceValue {}

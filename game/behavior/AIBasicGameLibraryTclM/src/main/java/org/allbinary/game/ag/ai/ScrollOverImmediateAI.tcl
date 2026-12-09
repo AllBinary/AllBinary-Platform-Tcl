@@ -23,12 +23,14 @@ oo::class create ::ScrollOverImmediateAI {
 }
 
 oo::define ::ScrollOverImmediateAI {
+    method initDefaults_ScrollOverImmediateAI {} {
+    }
     method initFields_ScrollOverImmediateAI {} {
         return
     }
     
-
     constructor {ownerLayerInterface gameInput} {
+        my initDefaults_ScrollOverImmediateAI
         next $ownerLayerInterface $gameInput
         my initFields_ScrollOverImmediateAI
     }
@@ -50,13 +52,14 @@ oo::define ::ScrollOverImmediateAI {
             $ownerLayerInterface setPosition $x 0 [$ownerLayerInterface getZP]
         }
         if {[expr {$x < 0}]} {
-            $ownerLayerInterface setPosition [expr {[$displayInfo getLastWidth] - $width}] $y [$ownerLayerInterface getZP]
+            $ownerLayerInterface setPosition [jint [expr {[$displayInfo getLastWidth] - $width}]] $y [$ownerLayerInterface getZP]
         }
         if {[expr {$y < 0}]} {
-            $ownerLayerInterface setPosition $x [expr {[$displayInfo getLastHeight] - $height}] [$ownerLayerInterface getZP]
+            $ownerLayerInterface setPosition $x [jint [expr {[$displayInfo getLastHeight] - $height}]] [$ownerLayerInterface getZP]
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.ScrollOverImmediateAI} ::ScrollOverImmediateAI
 
 namespace eval ::ScrollOverImmediateAI {
 }

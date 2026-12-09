@@ -22,16 +22,18 @@ oo::class create ::GeographicMapCellType {
 }
 
 oo::define ::GeographicMapCellType {
-    method initFields_GeographicMapCellType {} {
+    method initDefaults_GeographicMapCellType {} {
         my jset logUtil {}
         my jset type 0
+    }
+    method initFields_GeographicMapCellType {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {type reset} {
+        my initDefaults_GeographicMapCellType
         next
         my initFields_GeographicMapCellType
         my jset type $type
@@ -42,7 +44,7 @@ oo::define ::GeographicMapCellType {
                 $geographicMapCellTypeArray set $type [self]
             } else {
                 if {[expr {$reset != [expr {-1}]}]} {
-                    error [jexception RuntimeException {}]
+                    ::error [jexception RuntimeException {}]
                 }
             }
         }
@@ -55,9 +57,10 @@ oo::define ::GeographicMapCellType {
     
 
     method toString {} {
-        return [[[::SmallIntegerSingletonFactory::getInstance] getAt [my jget type]] toString]
+        return [jstr [[::SmallIntegerSingletonFactory::getInstance] getAt [my jget type]]]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapCellType} ::GeographicMapCellType
 
 namespace eval ::GeographicMapCellType {
     variable NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue {}
@@ -67,7 +70,7 @@ namespace eval ::GeographicMapCellType {
         variable NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet
         if {!$NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet} {
             set NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYSet 1
-            set NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue [jarray 0 {}]
+            set NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue [jarray 0 {} {ClassOrInterfaceType}]
         }
         return $NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAYValue
     }

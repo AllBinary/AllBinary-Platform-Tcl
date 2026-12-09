@@ -22,10 +22,13 @@ oo::class create ::HardDriveInterface {
 }
 
 oo::define ::HardDriveInterface {
+    method initDefaults_HardDriveInterface {} {
+    }
     method initFields_HardDriveInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface} ::HardDriveInterface
 
 namespace eval ::HardDriveInterface {
 }

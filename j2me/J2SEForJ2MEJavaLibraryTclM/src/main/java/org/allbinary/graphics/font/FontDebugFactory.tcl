@@ -22,11 +22,14 @@ oo::class create ::FontDebugFactory {
 }
 
 oo::define ::FontDebugFactory {
+    method initDefaults_FontDebugFactory {} {
+    }
     method initFields_FontDebugFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_FontDebugFactory
         next
         my initFields_FontDebugFactory
     }
@@ -37,6 +40,7 @@ oo::define ::FontDebugFactory {
         $graphics setFont $font
     }
 }
+jregisterclass {org.allbinary.graphics.font.FontDebugFactory} ::FontDebugFactory
 
 namespace eval ::FontDebugFactory {
     variable instanceValue {}

@@ -23,16 +23,20 @@ oo::class create ::OpenGLVUtil {
 }
 
 oo::define ::OpenGLVUtil {
+    method initDefaults_OpenGLVUtil {} {
+    }
     method initFields_OpenGLVUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLVUtil
         next
         my initFields_OpenGLVUtil
     }
     
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLVUtil} ::OpenGLVUtil
 
 namespace eval ::OpenGLVUtil {
     variable instanceValue {}

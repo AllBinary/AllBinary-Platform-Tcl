@@ -23,18 +23,21 @@ oo::class create ::WorkWaypoint {
 }
 
 oo::define ::WorkWaypoint {
+    method initDefaults_WorkWaypoint {} {
+    }
     method initFields_WorkWaypoint {} {
         return
     }
     
-
     constructor {ownerLayer} {
+        my initDefaults_WorkWaypoint
         next $ownerLayer [::WorkSound::getInstance]
         my initFields_WorkWaypoint
     }
     
-
-    method visit {unitLayer} {
+    method visit {args} {
+        if {[llength $args] == 1 && [joverload $args {UnitLayer}]} {
+            lassign $args unitLayer
         if {[expr {[[$unitLayer getGroupInterface] get 0] != [[[my jget ownerLayer] getGroupInterface] get 0]}]} {
             return
         }
@@ -72,6 +75,9 @@ oo::define ::WorkWaypoint {
                 }
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -79,6 +85,7 @@ oo::define ::WorkWaypoint {
         return 2
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.WorkWaypoint} ::WorkWaypoint
 
 namespace eval ::WorkWaypoint {
     variable IDValue {}

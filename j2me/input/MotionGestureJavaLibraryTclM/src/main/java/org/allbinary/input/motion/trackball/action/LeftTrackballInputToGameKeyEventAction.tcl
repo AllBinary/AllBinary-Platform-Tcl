@@ -23,17 +23,20 @@ oo::class create ::LeftTrackballInputToGameKeyEventAction {
 }
 
 oo::define ::LeftTrackballInputToGameKeyEventAction {
+    method initDefaults_LeftTrackballInputToGameKeyEventAction {} {
+    }
     method initFields_LeftTrackballInputToGameKeyEventAction {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_LeftTrackballInputToGameKeyEventAction
         next "Left Action" [[::TrackballMotionGestureFactory::getInstance] jget LEFT] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
         my initFields_LeftTrackballInputToGameKeyEventAction
     }
 }
+jregisterclass {org.allbinary.input.motion.trackball.action.LeftTrackballInputToGameKeyEventAction} ::LeftTrackballInputToGameKeyEventAction
 
 namespace eval ::LeftTrackballInputToGameKeyEventAction {
     variable instanceValue {}

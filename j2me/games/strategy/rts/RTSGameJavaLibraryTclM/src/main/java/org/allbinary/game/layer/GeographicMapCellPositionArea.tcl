@@ -23,7 +23,7 @@ oo::class create ::GeographicMapCellPositionArea {
 }
 
 oo::define ::GeographicMapCellPositionArea {
-    method initFields_GeographicMapCellPositionArea {} {
+    method initDefaults_GeographicMapCellPositionArea {} {
         my jset cellPositionsUtil {}
         my jset layerCoveringCellPositionsUtil {}
         my jset reusableOccupyingGeographicMapCellPositionList {}
@@ -33,6 +33,8 @@ oo::define ::GeographicMapCellPositionArea {
         my jset LIST {}
         my jset occupyingGeographicMapCellPositionList {}
         my jset surroundingGeographicMapCellPositionList {}
+    }
+    method initFields_GeographicMapCellPositionArea {} {
         my jset cellPositionsUtil [::CellPositionsUtil::getInstance]
         my jset layerCoveringCellPositionsUtil [::LayerCoveringCellPositionsUtil::getInstance]
         my jset reusableOccupyingGeographicMapCellPositionList [::BasicArrayListS new 4]
@@ -45,8 +47,8 @@ oo::define ::GeographicMapCellPositionArea {
         return
     }
     
-
     constructor {layerInterface} {
+        my initDefaults_GeographicMapCellPositionArea
         next
         my initFields_GeographicMapCellPositionArea
         my jset layerInterface $layerInterface
@@ -76,6 +78,7 @@ oo::define ::GeographicMapCellPositionArea {
         return $geographicMapCellPosition
     }
 }
+jregisterclass {org.allbinary.game.layer.GeographicMapCellPositionArea} ::GeographicMapCellPositionArea
 
 namespace eval ::GeographicMapCellPositionArea {
 }

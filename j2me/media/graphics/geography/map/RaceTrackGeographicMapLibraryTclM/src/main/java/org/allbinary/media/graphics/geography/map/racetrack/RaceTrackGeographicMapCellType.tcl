@@ -23,16 +23,18 @@ oo::class create ::RaceTrackGeographicMapCellType {
 }
 
 oo::define ::RaceTrackGeographicMapCellType {
-    method initFields_RaceTrackGeographicMapCellType {} {
+    method initDefaults_RaceTrackGeographicMapCellType {} {
         my jset name {}
         my jset travelCost 0
+    }
+    method initFields_RaceTrackGeographicMapCellType {} {
         
         
         return
     }
     
-
     constructor {name type travelCost reset} {
+        my initDefaults_RaceTrackGeographicMapCellType
         next $type $reset
         my initFields_RaceTrackGeographicMapCellType
         my jset name $name
@@ -44,6 +46,7 @@ oo::define ::RaceTrackGeographicMapCellType {
         return [my jget travelCost]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType} ::RaceTrackGeographicMapCellType
 
 namespace eval ::RaceTrackGeographicMapCellType {
 }

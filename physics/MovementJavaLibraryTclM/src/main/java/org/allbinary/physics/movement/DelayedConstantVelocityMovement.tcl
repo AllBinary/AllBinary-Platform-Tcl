@@ -23,29 +23,36 @@ oo::class create ::DelayedConstantVelocityMovement {
 }
 
 oo::define ::DelayedConstantVelocityMovement {
-    method initFields_DelayedConstantVelocityMovement {} {
+    method initDefaults_DelayedConstantVelocityMovement {} {
         my jset timeDelayHelper {}
+    }
+    method initFields_DelayedConstantVelocityMovement {} {
         my jset timeDelayHelper [::TimeDelayHelper new 60]
         return
     }
     
-
     constructor {basicDecimal velocityProperties} {
+        my initDefaults_DelayedConstantVelocityMovement
         next $basicDecimal $velocityProperties
         my initFields_DelayedConstantVelocityMovement
     }
     
-
-    method init {speedBasicDecimal angle otherAngle} {
+    method init {args} {
+        if {[llength $args] == 3} {
+            lassign $args speedBasicDecimal angle otherAngle
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method process {layer} {
         if {[[my jget timeDelayHelper] isTime [[::GameTickTimeDelayHelperFactory::getInstance] jget startTime]]} {
-            next $layer
+            my [jsupermethod [self class] process] $layer
         }
     }
 }
+jregisterclass {org.allbinary.physics.movement.DelayedConstantVelocityMovement} ::DelayedConstantVelocityMovement
 
 namespace eval ::DelayedConstantVelocityMovement {
 }

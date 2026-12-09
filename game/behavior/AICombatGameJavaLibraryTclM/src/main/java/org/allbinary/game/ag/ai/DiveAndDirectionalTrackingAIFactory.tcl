@@ -22,11 +22,14 @@ oo::class create ::DiveAndDirectionalTrackingAIFactory {
 }
 
 oo::define ::DiveAndDirectionalTrackingAIFactory {
+    method initDefaults_DiveAndDirectionalTrackingAIFactory {} {
+    }
     method initFields_DiveAndDirectionalTrackingAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DiveAndDirectionalTrackingAIFactory
         next
         my initFields_DiveAndDirectionalTrackingAIFactory
     }
@@ -43,6 +46,7 @@ oo::define ::DiveAndDirectionalTrackingAIFactory {
         return [::DiveAndDirectionalTrackingAI new $ownerLayerInterface $artificialIntelligenceInterface $gameInput $visitorCanBeNull]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAIFactory} ::DiveAndDirectionalTrackingAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::DiveAndDirectionalTrackingAIFactory {
 }

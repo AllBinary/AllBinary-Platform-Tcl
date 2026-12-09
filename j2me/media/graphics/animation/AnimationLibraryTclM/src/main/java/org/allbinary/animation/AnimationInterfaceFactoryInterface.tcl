@@ -22,20 +22,23 @@ oo::class create ::AnimationInterfaceFactoryInterface {
 }
 
 oo::define ::AnimationInterfaceFactoryInterface {
+    method initDefaults_AnimationInterfaceFactoryInterface {} {
+    }
     method initFields_AnimationInterfaceFactoryInterface {} {
         return
     }
     
 
     method getInstance {instanceId} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
     
 
     method setInitialScale {scaleProperties} {
-        error [jexception AbstractMethodError setInitialScale]
+        ::error [jexception AbstractMethodError setInitialScale]
     }
 }
+jregisterclass {org.allbinary.animation.AnimationInterfaceFactoryInterface} ::AnimationInterfaceFactoryInterface {::BasicAnimationInterfaceFactoryInterface}
 
 namespace eval ::AnimationInterfaceFactoryInterface {
 }

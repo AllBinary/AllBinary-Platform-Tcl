@@ -23,10 +23,12 @@ oo::class create ::WaypointSelectedLogHelper {
 }
 
 oo::define ::WaypointSelectedLogHelper {
-    method initFields_WaypointSelectedLogHelper {} {
+    method initDefaults_WaypointSelectedLogHelper {} {
         my jset logUtil {}
         my jset commonSeps {}
         my jset stringUtil {}
+    }
+    method initFields_WaypointSelectedLogHelper {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonSeps [::CommonSeps::getInstance]
         my jset stringUtil [::StringUtil::getInstance]
@@ -34,6 +36,7 @@ oo::define ::WaypointSelectedLogHelper {
     }
 
     constructor {} {
+        my initDefaults_WaypointSelectedLogHelper
         next
         my initFields_WaypointSelectedLogHelper
     }
@@ -49,7 +52,7 @@ oo::define ::WaypointSelectedLogHelper {
             $stringBuffer append " With Parent: "
             $stringBuffer append [[$advancedRTSGameLayer getParentLayer] getName]
         }
-        [my jget logUtil] putF [$stringBuffer toString] [self] "onWaypointEvent"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "onWaypointEvent"
     }
     
 
@@ -62,7 +65,7 @@ oo::define ::WaypointSelectedLogHelper {
             $stringBuffer append " With Parent: "
             $stringBuffer append [[$advancedRTSGameLayer getParentLayer] getName]
         }
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: onWaypointEvent"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: onWaypointEvent"
     }
     
 
@@ -71,7 +74,7 @@ oo::define ::WaypointSelectedLogHelper {
         $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
         $stringBuffer append " Waypoints: "
         $stringBuffer append [[my jget stringUtil] toString1 $list]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: onWaypointEvent"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: onWaypointEvent"
     }
     
 
@@ -83,7 +86,7 @@ oo::define ::WaypointSelectedLogHelper {
         $stringBuffer append " Insert: "
         $stringBuffer append [$rtsLayer getName]
         $stringBuffer append " for Waypoint: "
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: insertWaypoint"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: insertWaypoint"
     }
     
 
@@ -96,7 +99,7 @@ oo::define ::WaypointSelectedLogHelper {
         $stringBuffer append [$rtsLayer getName]
         $stringBuffer append " Waypoints: "
         $stringBuffer append [[my jget stringUtil] toString1 $list]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: insertWaypoint"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: insertWaypoint"
     }
     
 
@@ -109,38 +112,43 @@ oo::define ::WaypointSelectedLogHelper {
         $stringBuffer appendint $size
         $stringBuffer append " -> "
         $stringBuffer append [[my jget stringUtil] toString1 $pathsList]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: setRandomGeographicMapCellHistory"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: setRandomGeographicMapCellHistory"
     }
     
 
     method moveAwayFromBuilding {associatedAdvancedRTSGameLayer} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Trying to move away from building"] toString] [self] "selected: moveAwayFromBuilding"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Trying to move away from building"]] [self] "selected: moveAwayFromBuilding"
     }
     
-
-    method needToMove {associatedAdvancedRTSGameLayer unitWaypointBehavior} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append [$unitWaypointBehavior getMovementLogicAsString]] toString] [self] "needToMove"
+    method needToMove {args} {
+        if {[llength $args] == 2} {
+            lassign $args associatedAdvancedRTSGameLayer unitWaypointBehavior
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append [$unitWaypointBehavior getMovementLogicAsString]]] [self] "needToMove"
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method setRandomGeographicMapCellHistory {associatedAdvancedRTSGameLayer} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " pathsList is null"] toString] [self] "setRandomGeographicMapCellHistory"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " pathsList is null"]] [self] "setRandomGeographicMapCellHistory"
     }
     
 
     method setCurrentPathGeographicMapCellPosition {associatedAdvancedRTSGameLayer existingCurrentPathGeographicMapCellPosition currentPathGeographicMapCellPosition} {
         if {[expr {$existingCurrentPathGeographicMapCellPosition eq {}}]} {
-            [my jget logUtil] putF [[[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " currentPathGeographicMapCellPosition: "] append [[my jget stringUtil] toString1 $currentPathGeographicMapCellPosition]] toString] [self] "setCurrentPathGeographicMapCellPosition"
+            [my jget logUtil] putF [jstr [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " currentPathGeographicMapCellPosition: "] append [[my jget stringUtil] toString1 $currentPathGeographicMapCellPosition]]] [self] "setCurrentPathGeographicMapCellPosition"
         }
     }
     
 
     method setNextUnvisitedPathGeographicMapCellPosition {associatedAdvancedRTSGameLayer existingNextUnvisitedPathGeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition} {
         if {[expr {$existingNextUnvisitedPathGeographicMapCellPosition ne $nextUnvisitedPathGeographicMapCellPosition}]} {
-            [my jget logUtil] putF [[[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " nextUnvisitedPathGeographicMapCellPosition: "] append [[my jget stringUtil] toString1 $nextUnvisitedPathGeographicMapCellPosition]] toString] [self] "setNextUnvisitedPathGeographicMapCellPosition"
+            [my jget logUtil] putF [jstr [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " nextUnvisitedPathGeographicMapCellPosition: "] append [[my jget stringUtil] toString1 $nextUnvisitedPathGeographicMapCellPosition]]] [self] "setNextUnvisitedPathGeographicMapCellPosition"
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.WaypointSelectedLogHelper} ::WaypointSelectedLogHelper
 
 namespace eval ::WaypointSelectedLogHelper {
     variable instanceCValue {}

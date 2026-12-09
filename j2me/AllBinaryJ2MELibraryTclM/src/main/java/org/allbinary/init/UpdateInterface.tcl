@@ -22,15 +22,18 @@ oo::class create ::UpdateInterface {
 }
 
 oo::define ::UpdateInterface {
+    method initDefaults_UpdateInterface {} {
+    }
     method initFields_UpdateInterface {} {
         return
     }
     
 
     method update {} {
-        error [jexception AbstractMethodError update]
+        ::error [jexception AbstractMethodError update]
     }
 }
+jregisterclass {org.allbinary.init.UpdateInterface} ::UpdateInterface
 
 namespace eval ::UpdateInterface {
 }

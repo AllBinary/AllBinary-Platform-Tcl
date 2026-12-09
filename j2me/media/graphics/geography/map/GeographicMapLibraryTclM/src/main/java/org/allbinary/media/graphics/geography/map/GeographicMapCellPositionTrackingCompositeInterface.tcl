@@ -10,15 +10,18 @@ oo::class create ::GeographicMapCellPositionTrackingCompositeInterface {
 }
 
 oo::define ::GeographicMapCellPositionTrackingCompositeInterface {
+    method initDefaults_GeographicMapCellPositionTrackingCompositeInterface {} {
+    }
     method initFields_GeographicMapCellPositionTrackingCompositeInterface {} {
         return
     }
     
 
     method getGeographicMapCellPositionTracking {} {
-        error [jexception AbstractMethodError getGeographicMapCellPositionTracking]
+        ::error [jexception AbstractMethodError getGeographicMapCellPositionTracking]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTrackingCompositeInterface} ::GeographicMapCellPositionTrackingCompositeInterface
 
 namespace eval ::GeographicMapCellPositionTrackingCompositeInterface {
 }

@@ -22,13 +22,16 @@ oo::class create ::LockableFeatureFactory {
 }
 
 oo::define ::LockableFeatureFactory {
-    method initFields_LockableFeatureFactory {} {
+    method initDefaults_LockableFeatureFactory {} {
         my jset list {}
+    }
+    method initFields_LockableFeatureFactory {} {
         my jset list [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_LockableFeatureFactory
         next
         my initFields_LockableFeatureFactory
     }
@@ -39,6 +42,7 @@ oo::define ::LockableFeatureFactory {
         return [my jget list]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LockableFeatureFactory} ::LockableFeatureFactory
 
 namespace eval ::LockableFeatureFactory {
     variable instanceValue {}

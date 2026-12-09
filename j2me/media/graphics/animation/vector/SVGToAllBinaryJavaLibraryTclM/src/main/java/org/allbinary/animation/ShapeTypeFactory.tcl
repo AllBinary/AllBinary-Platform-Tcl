@@ -22,7 +22,7 @@ oo::class create ::ShapeTypeFactory {
 }
 
 oo::define ::ShapeTypeFactory {
-    method initFields_ShapeTypeFactory {} {
+    method initDefaults_ShapeTypeFactory {} {
         my jset KEY_LINE {}
         my jset KEY_CIRCLE {}
         my jset KEY_RECTANGLE {}
@@ -30,6 +30,8 @@ oo::define ::ShapeTypeFactory {
         my jset LINE {}
         my jset CIRCLE {}
         my jset RECTANGLE {}
+    }
+    method initFields_ShapeTypeFactory {} {
         my jset KEY_LINE "line"
         my jset KEY_CIRCLE "circle"
         my jset KEY_RECTANGLE "rectangle"
@@ -41,8 +43,8 @@ oo::define ::ShapeTypeFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_ShapeTypeFactory
         next
         my initFields_ShapeTypeFactory
         my jset LINE [::ShapeType new [my jget KEY_LINE]]
@@ -50,6 +52,7 @@ oo::define ::ShapeTypeFactory {
         my jset RECTANGLE [::ShapeType new [my jget KEY_RECTANGLE]]
     }
 }
+jregisterclass {org.allbinary.animation.ShapeTypeFactory} ::ShapeTypeFactory
 
 namespace eval ::ShapeTypeFactory {
     variable instanceValue {}

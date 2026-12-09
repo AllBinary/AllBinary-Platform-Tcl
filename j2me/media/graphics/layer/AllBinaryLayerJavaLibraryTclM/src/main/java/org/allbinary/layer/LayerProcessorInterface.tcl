@@ -22,25 +22,28 @@ oo::class create ::LayerProcessorInterface {
 }
 
 oo::define ::LayerProcessorInterface {
+    method initDefaults_LayerProcessorInterface {} {
+    }
     method initFields_LayerProcessorInterface {} {
         return
     }
     
 
     method getLayerManager {} {
-        error [jexception AbstractMethodError getLayerManager]
+        ::error [jexception AbstractMethodError getLayerManager]
     }
     
 
     method processAt {allBinaryLayerManager layerInterface index} {
-        error [jexception AbstractMethodError processAt]
+        ::error [jexception AbstractMethodError processAt]
     }
     
 
     method isProcessorLayer {layerInterface} {
-        error [jexception AbstractMethodError isProcessorLayer]
+        ::error [jexception AbstractMethodError isProcessorLayer]
     }
 }
+jregisterclass {org.allbinary.layer.LayerProcessorInterface} ::LayerProcessorInterface {::BasicLayerProcessorInterface}
 
 namespace eval ::LayerProcessorInterface {
 }

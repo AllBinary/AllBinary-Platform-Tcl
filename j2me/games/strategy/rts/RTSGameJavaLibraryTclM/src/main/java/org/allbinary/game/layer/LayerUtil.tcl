@@ -22,16 +22,20 @@ oo::class create ::LayerUtil {
 }
 
 oo::define ::LayerUtil {
+    method initDefaults_LayerUtil {} {
+    }
     method initFields_LayerUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LayerUtil
         next
         my initFields_LayerUtil
     }
     
 }
+jregisterclass {org.allbinary.game.layer.LayerUtil} ::LayerUtil
 
 namespace eval ::LayerUtil {
     variable HASHTABLEValue {}
@@ -51,7 +55,7 @@ namespace eval ::LayerUtil {
         set HASHTABLESet 1
         set HASHTABLEValue $value
     }
-    proc toString {hashtable x y z} {
+    proc toString4 {hashtable x y z} {
         set commonSeps [::CommonSeps::getInstance]
         set positionStrings [::PositionStrings::getInstance]
         set stringBuffer [::StringMaker new]
@@ -66,7 +70,7 @@ namespace eval ::LayerUtil {
         $stringBuffer append [$commonSeps jget SPACE]
         $stringBuffer append [$positionStrings jget Z_LABEL]
         $stringBuffer appendint $z
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 

@@ -23,12 +23,14 @@ oo::class create ::MotionJ2MEDefaultGameInputMapping {
 }
 
 oo::define ::MotionJ2MEDefaultGameInputMapping {
+    method initDefaults_MotionJ2MEDefaultGameInputMapping {} {
+    }
     method initFields_MotionJ2MEDefaultGameInputMapping {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_MotionJ2MEDefaultGameInputMapping
         next [[::GamePersistanceStrings::getInstance] jget DEFAULT_INPUT_MAPPING_RECORD_ID]
         my initFields_MotionJ2MEDefaultGameInputMapping
         set inputToGameKeyMapping [my getInputMapping]
@@ -73,6 +75,7 @@ oo::define ::MotionJ2MEDefaultGameInputMapping {
         $inputToGameKeyMapping add [$gameKeyFactory jget KEY_NUM2] [$basicTouchInputFactory jget SPECIAL_BUTTON_SIX]
     }
 }
+jregisterclass {org.allbinary.game.input.MotionJ2MEDefaultGameInputMapping} ::MotionJ2MEDefaultGameInputMapping
 
 namespace eval ::MotionJ2MEDefaultGameInputMapping {
 }

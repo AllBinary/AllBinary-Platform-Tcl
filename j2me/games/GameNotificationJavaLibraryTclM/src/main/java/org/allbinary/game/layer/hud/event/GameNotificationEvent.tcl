@@ -23,11 +23,13 @@ oo::class create ::GameNotificationEvent {
 }
 
 oo::define ::GameNotificationEvent {
-    method initFields_GameNotificationEvent {} {
+    method initDefaults_GameNotificationEvent {} {
         my jset string {}
         my jset seconds {}
         my jset basicColor {}
         my jset removeable {}
+    }
+    method initFields_GameNotificationEvent {} {
         my jset string [[::StringUtil::getInstance] jget EMPTY_STRING]
         
         my jset basicColor [[::BasicColorFactory::getInstance] jget BLACK]
@@ -35,8 +37,8 @@ oo::define ::GameNotificationEvent {
         return
     }
     
-
     constructor {anyType string seconds basicColor permanent} {
+        my initDefaults_GameNotificationEvent
         next $anyType
         my initFields_GameNotificationEvent
         my setString $string
@@ -75,6 +77,7 @@ oo::define ::GameNotificationEvent {
         my jset basicColor $basicColor
     }
 }
+jregisterclass {org.allbinary.game.layer.hud.event.GameNotificationEvent} ::GameNotificationEvent
 
 namespace eval ::GameNotificationEvent {
 }

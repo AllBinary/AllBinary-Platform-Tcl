@@ -22,7 +22,7 @@ oo::class create ::UnitWaypointStrings {
 }
 
 oo::define ::UnitWaypointStrings {
-    method initFields_UnitWaypointStrings {} {
+    method initDefaults_UnitWaypointStrings {} {
         my jset PATHING {}
         my jset WANDERING {}
         my jset THINKING {}
@@ -41,6 +41,8 @@ oo::define ::UnitWaypointStrings {
         my jset _ALREADY_THERE_SHORT {}
         my jset VISITED_MOST_OF_THE_PATH {}
         my jset RETURNING_AS_WAYPOINT_PATH_LIST {}
+    }
+    method initFields_UnitWaypointStrings {} {
         my jset PATHING "Pathing"
         my jset WANDERING "Order?"
         my jset THINKING "Thinking"
@@ -54,7 +56,7 @@ oo::define ::UnitWaypointStrings {
         my jset ALL_VISITED "All Visited"
         my jset ALREADY_THERE_SHORT "Again?"
         my jset ALREADY_THERE "Already There"
-        my jset NEXT_PATH_NODE [string cat [jstr [[::CommonLabels::getInstance] jget NEXT]] " Path Node"]
+        my jset NEXT_PATH_NODE [string cat [[::CommonLabels::getInstance] jget NEXT] " Path Node"]
         my jset _ALL_VISITED_SHORT " Arrived"
         my jset _ALREADY_THERE_SHORT " Again?"
         my jset VISITED_MOST_OF_THE_PATH " visited most of the path"
@@ -63,11 +65,13 @@ oo::define ::UnitWaypointStrings {
     }
 
     constructor {} {
+        my initDefaults_UnitWaypointStrings
         next
         my initFields_UnitWaypointStrings
     }
     
 }
+jregisterclass {org.allbinary.game.layer.unit.UnitWaypointStrings} ::UnitWaypointStrings
 
 namespace eval ::UnitWaypointStrings {
     variable instanceValue {}

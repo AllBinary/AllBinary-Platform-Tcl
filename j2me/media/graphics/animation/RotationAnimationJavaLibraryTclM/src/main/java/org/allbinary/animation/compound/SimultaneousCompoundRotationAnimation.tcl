@@ -23,14 +23,16 @@ oo::class create ::SimultaneousCompoundRotationAnimation {
 }
 
 oo::define ::SimultaneousCompoundRotationAnimation {
-    method initFields_SimultaneousCompoundRotationAnimation {} {
+    method initDefaults_SimultaneousCompoundRotationAnimation {} {
         my jset animationInterfaceArray {}
+    }
+    method initFields_SimultaneousCompoundRotationAnimation {} {
         
         return
     }
     
-
     constructor {animationInterfaceArray animationBehavior} {
+        my initDefaults_SimultaneousCompoundRotationAnimation
         next [::AngleInfo::getInstance [[::AngleFactory::getInstance] jget QUARTER_TOTAL_ANGLE]] [::CircularIndexUtil::createInstance 4] $animationBehavior
         my initFields_SimultaneousCompoundRotationAnimation
         my jset animationInterfaceArray $animationInterfaceArray
@@ -150,13 +152,18 @@ oo::define ::SimultaneousCompoundRotationAnimation {
         my jset animationInterfaceArray $animationInterfaceArray
     }
     
-
-    method set {gl} {
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
         for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
             [[my jget animationInterfaceArray] get $index] set $gl
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.animation.compound.SimultaneousCompoundRotationAnimation} ::SimultaneousCompoundRotationAnimation
 
 namespace eval ::SimultaneousCompoundRotationAnimation {
 }

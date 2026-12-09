@@ -22,33 +22,36 @@ oo::class create ::HighScoresBase {
 }
 
 oo::define ::HighScoresBase {
-    method initFields_HighScoresBase {} {
+    method initDefaults_HighScoresBase {} {
         my jset commonStrings {}
+    }
+    method initFields_HighScoresBase {} {
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_HighScoresBase
         next
         my initFields_HighScoresBase
     }
     
 
     method fetchHighScores {gameInfo highScoresResultsListener} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method fetchHighScoresPreload {gameInfo highScoresResultsListener preload} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method createHighScoresHelper {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresBase} ::HighScoresBase {::HighScoresFactoryInterface}
 
 namespace eval ::HighScoresBase {
 }

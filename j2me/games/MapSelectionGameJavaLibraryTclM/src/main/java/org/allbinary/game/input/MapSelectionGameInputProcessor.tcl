@@ -23,7 +23,7 @@ oo::class create ::MapSelectionGameInputProcessor {
 }
 
 oo::define ::MapSelectionGameInputProcessor {
-    method initFields_MapSelectionGameInputProcessor {} {
+    method initDefaults_MapSelectionGameInputProcessor {} {
         my jset logUtil {}
         my jset gameCanvas {}
         my jset raceTrackGeographicMapInterfaceFactoryInterface {}
@@ -32,6 +32,8 @@ oo::define ::MapSelectionGameInputProcessor {
         my jset playerGameInput {}
         my jset lockedIndex 0
         my jset abRunnable {}
+    }
+    method initFields_MapSelectionGameInputProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -39,12 +41,12 @@ oo::define ::MapSelectionGameInputProcessor {
         my jset inputTimeHelper [::TimeDelayHelper new 650]
         
         
-        my jset abRunnable [::MapSelectionGameInputProcessor_MapSelectionRunnable new [self]]
+        my jset abRunnable [::MapSelectionGameInputProcessor_MapSelectionRunnable new [self] [self]]
         return
     }
     
-
     constructor {gameCanvas raceTrackGeographicMapInterfaceFactoryInterface mapSelectorPaintable lockedIndex} {
+        my initDefaults_MapSelectionGameInputProcessor
         next
         my initFields_MapSelectionGameInputProcessor
         my jset gameCanvas $gameCanvas
@@ -54,9 +56,12 @@ oo::define ::MapSelectionGameInputProcessor {
         my jset lockedIndex $lockedIndex
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         [my getPlayerGameInput] update
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -97,7 +102,7 @@ oo::define ::MapSelectionGameInputProcessor {
     
 
     method getName {} {
-        return [my toString]
+        return [jstr [self]]
     }
     
 
@@ -105,6 +110,7 @@ oo::define ::MapSelectionGameInputProcessor {
         return [my jget playerGameInput]
     }
 }
+jregisterclass {org.allbinary.game.input.MapSelectionGameInputProcessor} ::MapSelectionGameInputProcessor {::GameInputProcessorInterface ::PlayerGameInputCompositeInterface}
 
 namespace eval ::MapSelectionGameInputProcessor {
 }
@@ -118,38 +124,48 @@ oo::class create ::MapSelectionGameInputProcessor_MapSelectionRunnable {
 }
 
 oo::define ::MapSelectionGameInputProcessor_MapSelectionRunnable {
-    method initFields_MapSelectionGameInputProcessor_MapSelectionRunnable {} {
+    method initDefaults_MapSelectionGameInputProcessor_MapSelectionRunnable {} {
+        my jset jouter {}
         my jset inputProcessor {}
+    }
+    method initFields_MapSelectionGameInputProcessor_MapSelectionRunnable {} {
+            
             
         return
     }
         
-
-        constructor {inputProcessor} {
+    constructor {jouter inputProcessor} {
+        my initDefaults_MapSelectionGameInputProcessor_MapSelectionRunnable
         next
         my initFields_MapSelectionGameInputProcessor_MapSelectionRunnable
+            my jset jouter $jouter
             my jset inputProcessor $inputProcessor
         }
         
-
-        method run {} {
+        method run {args} {
+        if {[llength $args] == 0} {
             try {
                 my setRunning true
                 [::SecondaryPlayerQueueFactory::getInstance] add [::SelectSound::getInstance]
-                set track [expr {[[[[my jget inputProcessor] jget preGameSelectorPaintable] getPreGameSelectionForm] getSelectedIndex] + 1}]
+                set track [jint [expr {[[[[my jget inputProcessor] jget preGameSelectorPaintable] getPreGameSelectionForm] getSelectedIndex] + 1}]]
                 set wave [[[my jget inputProcessor] jget raceTrackGeographicMapInterfaceFactoryInterface] getFirstWaveWithTrack $track]
                 [[[[my jget inputProcessor] jget gameCanvas] getLayerManager] getGameInfo] setCurrentLevel $wave
                 [[my jget inputProcessor] jget gameCanvas] buildGameInit false
                 [::GameKeyEventHandler::getInstance] removeListener [[my jget inputProcessor] getPlayerGameInput]
                 my setRunning false
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 my setRunning false
                 set logUtil [::LogUtil::getInstance]
                 set commonStrings [::CommonStrings::getInstance]
                 $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             }
+            return
         }
+        return [next {*}$args]
+    }
 }
+jregisterclass {org.allbinary.game.input.MapSelectionGameInputProcessor_MapSelectionRunnable} ::MapSelectionGameInputProcessor_MapSelectionRunnable
 
 namespace eval ::MapSelectionGameInputProcessor_MapSelectionRunnable {
 }

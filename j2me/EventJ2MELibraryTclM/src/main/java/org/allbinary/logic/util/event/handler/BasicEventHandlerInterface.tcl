@@ -22,35 +22,38 @@ oo::class create ::BasicEventHandlerInterface {
 }
 
 oo::define ::BasicEventHandlerInterface {
+    method initDefaults_BasicEventHandlerInterface {} {
+    }
     method initFields_BasicEventHandlerInterface {} {
         return
     }
     
 
     method addListenerInterface {eventListenerInterface} {
-        error [jexception AbstractMethodError addListenerInterface]
+        ::error [jexception AbstractMethodError addListenerInterface]
     }
     
 
     method addListeners {basicArrayList} {
-        error [jexception AbstractMethodError addListeners]
+        ::error [jexception AbstractMethodError addListeners]
     }
     
 
     method fireEvent {eventObject} {
-        error [jexception AbstractMethodError fireEvent]
+        ::error [jexception AbstractMethodError fireEvent]
     }
     
 
     method removeAllListeners {} {
-        error [jexception AbstractMethodError removeAllListeners]
+        ::error [jexception AbstractMethodError removeAllListeners]
     }
     
 
     method removeListener {eventListenerInterface} {
-        error [jexception AbstractMethodError removeListener]
+        ::error [jexception AbstractMethodError removeListener]
     }
 }
+jregisterclass {org.allbinary.logic.util.event.handler.BasicEventHandlerInterface} ::BasicEventHandlerInterface
 
 namespace eval ::BasicEventHandlerInterface {
 }

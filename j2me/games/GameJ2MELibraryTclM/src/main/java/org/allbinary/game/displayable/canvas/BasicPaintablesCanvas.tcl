@@ -23,32 +23,39 @@ oo::class create ::BasicPaintablesCanvas {
 }
 
 oo::define ::BasicPaintablesCanvas {
-    method initFields_BasicPaintablesCanvas {} {
+    method initDefaults_BasicPaintablesCanvas {} {
         my jset paintableArray {}
         my jset colorFillPaintable {}
+    }
+    method initFields_BasicPaintablesCanvas {} {
         
         
         return
     }
     
-
     constructor {cmdListener name allBinaryGameLayerManager paintableArray} {
+        my initDefaults_BasicPaintablesCanvas
         next $cmdListener $name [$allBinaryGameLayerManager getBackgroundBasicColor] [$allBinaryGameLayerManager getForegroundBasicColor]
         my initFields_BasicPaintablesCanvas
         my jset paintableArray $paintableArray
         my jset colorFillPaintable [[::ColorFillPaintableFactory::getInstance] getInstance [$allBinaryGameLayerManager getBackgroundBasicColor] false]
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget colorFillPaintable] paint $graphics
         $graphics setColor [my jget foregroundColor]
         for {set index [jint [expr {[[my jget paintableArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             [[my jget paintableArray] get $index] paint $graphics
         }
-        next $graphics
+        my [jsupermethod [self class] paint] $graphics
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.BasicPaintablesCanvas} ::BasicPaintablesCanvas
 
 namespace eval ::BasicPaintablesCanvas {
 }

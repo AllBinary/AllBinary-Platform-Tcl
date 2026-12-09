@@ -22,15 +22,18 @@ oo::class create ::TerrainEventListenerInterface {
 }
 
 oo::define ::TerrainEventListenerInterface {
+    method initDefaults_TerrainEventListenerInterface {} {
+    }
     method initFields_TerrainEventListenerInterface {} {
         return
     }
     
 
     method onTerrainEvent {trackingEvent} {
-        error [jexception AbstractMethodError onTerrainEvent]
+        ::error [jexception AbstractMethodError onTerrainEvent]
     }
 }
+jregisterclass {org.allbinary.game.terrain.TerrainEventListenerInterface} ::TerrainEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::TerrainEventListenerInterface {
 }

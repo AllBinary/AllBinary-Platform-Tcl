@@ -59,7 +59,7 @@ oo::define ::SaveHighScoreRunnable {
         }
     }
 }
-jregisterclass {org.allbinary.game.displayable.canvas.SaveHighScoreRunnable} ::SaveHighScoreRunnable
+jregisterclass {org.allbinary.game.displayable.canvas.SaveHighScoreRunnable} ::SaveHighScoreRunnable {::Runnable}
 
 namespace eval ::SaveHighScoreRunnable {
 }

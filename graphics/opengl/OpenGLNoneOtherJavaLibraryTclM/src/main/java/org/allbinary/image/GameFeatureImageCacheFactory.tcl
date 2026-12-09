@@ -22,11 +22,14 @@ oo::class create ::GameFeatureImageCacheFactory {
 }
 
 oo::define ::GameFeatureImageCacheFactory {
+    method initDefaults_GameFeatureImageCacheFactory {} {
+    }
     method initFields_GameFeatureImageCacheFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GameFeatureImageCacheFactory
         next
         my initFields_GameFeatureImageCacheFactory
     }
@@ -34,6 +37,7 @@ oo::define ::GameFeatureImageCacheFactory {
     
     
 }
+jregisterclass {org.allbinary.image.GameFeatureImageCacheFactory} ::GameFeatureImageCacheFactory
 
 namespace eval ::GameFeatureImageCacheFactory {
     proc getInstance {} {

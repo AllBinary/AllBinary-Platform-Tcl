@@ -22,12 +22,14 @@ oo::class create ::GameTickDisplayInfoSingleton {
 }
 
 oo::define ::GameTickDisplayInfoSingleton {
-    method initFields_GameTickDisplayInfoSingleton {} {
+    method initDefaults_GameTickDisplayInfoSingleton {} {
         my jset displayInfoSingleton {}
         my jset lastWidth 0
         my jset lastHeight 0
         my jset lastHalfWidth 0
         my jset lastHalfHeight 0
+    }
+    method initFields_GameTickDisplayInfoSingleton {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
         my jset lastWidth [[my jget displayInfoSingleton] getLastWidth]
         my jset lastHeight [[my jget displayInfoSingleton] getLastHeight]
@@ -37,6 +39,7 @@ oo::define ::GameTickDisplayInfoSingleton {
     }
 
     constructor {} {
+        my initDefaults_GameTickDisplayInfoSingleton
         next
         my initFields_GameTickDisplayInfoSingleton
     }
@@ -70,6 +73,7 @@ oo::define ::GameTickDisplayInfoSingleton {
         return [my jget lastHalfHeight]
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton} ::GameTickDisplayInfoSingleton
 
 namespace eval ::GameTickDisplayInfoSingleton {
     variable instanceValue {}

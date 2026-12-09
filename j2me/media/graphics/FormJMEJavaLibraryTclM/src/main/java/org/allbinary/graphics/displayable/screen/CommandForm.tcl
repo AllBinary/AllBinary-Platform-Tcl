@@ -78,18 +78,18 @@ oo::define ::CommandForm {
 
     method addCommand {command} {
         [my jget commandStack] push $command
-        next $command
+        my [jsupermethod [self class] addCommand] $command
     }
     
 
     method removeAllCommands {} {
         set size [[my jget commandStack] size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            next [[my jget commandStack] pop]
+            my [jsupermethod [self class] removeCommand] [[my jget commandStack] pop]
         }
     }
 }
-jregisterclass {org.allbinary.graphics.displayable.screen.CommandForm} ::CommandForm
+jregisterclass {org.allbinary.graphics.displayable.screen.CommandForm} ::CommandForm {::MyCommandInterface ::MenuListener}
 
 namespace eval ::CommandForm {
     variable NULL_COMMAND_FORMValue {}

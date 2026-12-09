@@ -22,7 +22,7 @@ oo::class create ::OpenGLCapabilities {
 }
 
 oo::define ::OpenGLCapabilities {
-    method initFields_OpenGLCapabilities {} {
+    method initDefaults_OpenGLCapabilities {} {
         my jset CUSTOM_GL_SURFACE_VIEW false
         my jset VERSION_1_0 {}
         my jset VERSION_1_1 {}
@@ -35,6 +35,8 @@ oo::define ::OpenGLCapabilities {
         my jset shaderVersion 0
         my jset glInstanceVersion {}
         my jset maxTextureSize 0
+    }
+    method initFields_OpenGLCapabilities {} {
         my jset CUSTOM_GL_SURFACE_VIEW true
         my jset VERSION_1_0 "1.0"
         my jset VERSION_1_1 "1.1"
@@ -51,8 +53,8 @@ oo::define ::OpenGLCapabilities {
     }
     
     
-
     constructor {} {
+        my initDefaults_OpenGLCapabilities
         next
         my initFields_OpenGLCapabilities
     }
@@ -86,6 +88,7 @@ oo::define ::OpenGLCapabilities {
         return true
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLCapabilities} ::OpenGLCapabilities
 
 namespace eval ::OpenGLCapabilities {
     variable instanceValue {}

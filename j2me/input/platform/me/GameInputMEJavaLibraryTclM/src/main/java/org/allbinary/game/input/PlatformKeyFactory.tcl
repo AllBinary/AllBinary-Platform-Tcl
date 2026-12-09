@@ -22,11 +22,14 @@ oo::class create ::PlatformKeyFactory {
 }
 
 oo::define ::PlatformKeyFactory {
+    method initDefaults_PlatformKeyFactory {} {
+    }
     method initFields_PlatformKeyFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PlatformKeyFactory
         next
         my initFields_PlatformKeyFactory
     }
@@ -77,6 +80,7 @@ oo::define ::PlatformKeyFactory {
         return [[::J2MEKeyFactory::getInstance] isEnter $input]
     }
 }
+jregisterclass {org.allbinary.game.input.PlatformKeyFactory} ::PlatformKeyFactory
 
 namespace eval ::PlatformKeyFactory {
     variable instanceValue {}

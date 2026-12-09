@@ -23,15 +23,19 @@ oo::class create ::NoShakeAnimationListener {
 }
 
 oo::define ::NoShakeAnimationListener {
+    method initDefaults_NoShakeAnimationListener {} {
+    }
     method initFields_NoShakeAnimationListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NoShakeAnimationListener
         next
         my initFields_NoShakeAnimationListener
     }
 }
+jregisterclass {org.allbinary.animation.transition.shake.NoShakeAnimationListener} ::NoShakeAnimationListener
 
 namespace eval ::NoShakeAnimationListener {
     variable NO_SHAKE_ANIMATION_LISTENERValue {}

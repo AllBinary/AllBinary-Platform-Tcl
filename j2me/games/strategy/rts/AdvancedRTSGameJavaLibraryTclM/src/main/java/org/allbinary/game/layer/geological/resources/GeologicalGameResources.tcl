@@ -23,13 +23,15 @@ oo::class create ::GeologicalGameResources {
 }
 
 oo::define ::GeologicalGameResources {
+    method initDefaults_GeologicalGameResources {} {
+    }
     method initFields_GeologicalGameResources {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_GeologicalGameResources
         next
         my initFields_GeologicalGameResources
         set ROOT "/resource"
@@ -38,13 +40,17 @@ oo::define ::GeologicalGameResources {
         set SIZE_FOUR $SMALL
         set SIZE_FIVE $SMALL
         set SIZE_SIX $SMALL
-        set SIZE [jarrayfrom [list $SMALL $MEDIUM $SIZE_FOUR $SIZE_FIVE $SIZE_SIX]]
-        next $ROOT $SIZE
+        set SIZE [jarrayfrom [list $SMALL $MEDIUM $SIZE_FOUR $SIZE_FIVE $SIZE_SIX] {ClassOrInterfaceType}]
+        my [jsupermethod [self class] init] $ROOT $SIZE
     }
     
-
-    method append {ROOT sizeString} {
-        next $ROOT $sizeString
+    method append {args} {
+        if {[llength $args] == 2} {
+            lassign $args ROOT sizeString
+        my [jsupermethod [self class] append] $ROOT $sizeString
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -52,10 +58,11 @@ oo::define ::GeologicalGameResources {
         if {[::AndroidUtil::isAndroid]} {
             return [[::GameGraphicsResourceUtil::getInstance] getStringForFeature [[::GraphicsFeatureFactory::getInstance] jget SPRITE_QUARTER_ROTATION_GRAPHICS]]
         } else {
-            return [next]
+            return [my [jsupermethod [self class] getString]]
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.geological.resources.GeologicalGameResources} ::GeologicalGameResources
 
 namespace eval ::GeologicalGameResources {
     variable instanceValue {}

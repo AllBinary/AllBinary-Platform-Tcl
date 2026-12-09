@@ -23,17 +23,20 @@ oo::class create ::GenericTrackingLayerCircularStaticPool {
 }
 
 oo::define ::GenericTrackingLayerCircularStaticPool {
+    method initDefaults_GenericTrackingLayerCircularStaticPool {} {
+    }
     method initFields_GenericTrackingLayerCircularStaticPool {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GenericTrackingLayerCircularStaticPool
         next
         my initFields_GenericTrackingLayerCircularStaticPool
     }
     
 }
+jregisterclass {org.allbinary.game.tracking.GenericTrackingLayerCircularStaticPool} ::GenericTrackingLayerCircularStaticPool
 
 namespace eval ::GenericTrackingLayerCircularStaticPool {
     variable SINGLETONValue {}

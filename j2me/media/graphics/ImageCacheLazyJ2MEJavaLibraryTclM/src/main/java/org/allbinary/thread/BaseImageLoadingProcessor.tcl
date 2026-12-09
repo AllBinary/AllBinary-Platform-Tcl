@@ -22,11 +22,14 @@ oo::class create ::BaseImageLoadingProcessor {
 }
 
 oo::define ::BaseImageLoadingProcessor {
+    method initDefaults_BaseImageLoadingProcessor {} {
+    }
     method initFields_BaseImageLoadingProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BaseImageLoadingProcessor
         next
         my initFields_BaseImageLoadingProcessor
     }
@@ -36,6 +39,7 @@ oo::define ::BaseImageLoadingProcessor {
     method runTask {} {
     }
 }
+jregisterclass {org.allbinary.thread.BaseImageLoadingProcessor} ::BaseImageLoadingProcessor
 
 namespace eval ::BaseImageLoadingProcessor {
     variable instanceValue {}

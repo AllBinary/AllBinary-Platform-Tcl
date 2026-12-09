@@ -22,12 +22,14 @@ oo::class create ::TerrainEventFactory {
 }
 
 oo::define ::TerrainEventFactory {
+    method initDefaults_TerrainEventFactory {} {
+    }
     method initFields_TerrainEventFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_TerrainEventFactory
         next
         my initFields_TerrainEventFactory
     }
@@ -37,6 +39,7 @@ oo::define ::TerrainEventFactory {
         return [::TerrainEvent new [[::NullUtil::getInstance] jget NULL_OBJECT]]
     }
 }
+jregisterclass {org.allbinary.game.terrain.TerrainEventFactory} ::TerrainEventFactory {::AllBinaryEventObjectFactoryInterface}
 
 namespace eval ::TerrainEventFactory {
 }

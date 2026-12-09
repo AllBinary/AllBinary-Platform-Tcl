@@ -12,7 +12,7 @@
 #   
 # Generated Code Do Not Modify
 # package org.allbinary.game.layer
-apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WaypointPathRunnableBase ::ARunnable ::ARunnable ::ARunnable}
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::WaypointPathRunnableBase ::ARunnable ::ARunnable ::ARunnable ::ARunnable}
 
 if {[info object isa class ::MultipassWaypointPathRunnable]} {
     oo::define ::MultipassWaypointPathRunnable superclass ::WaypointPathRunnableBase
@@ -23,7 +23,7 @@ oo::class create ::MultipassWaypointPathRunnable {
 }
 
 oo::define ::MultipassWaypointPathRunnable {
-    method initFields_MultipassWaypointPathRunnable {} {
+    method initDefaults_MultipassWaypointPathRunnable {} {
         my jset logUtil {}
         my jset basicArrayListUtil {}
         my jset multipassState {}
@@ -35,28 +35,24 @@ oo::define ::MultipassWaypointPathRunnable {
         my jset END_RUNNABLE {}
         my jset ALREADY_ENDED_RUNNABLE {}
         my jset currentPassRunnable {}
+    }
+    method initFields_MultipassWaypointPathRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
         my jset multipassState [::MultipassState new]
         my jset done false
         my jset list [[my jget basicArrayListUtil] getImmutableInstance]
         my jset pathFindingInfo [[::NullUtil::getInstance] jget NULL_OBJECT]
-        my jset FIRST_RUNNABLE [::MultipassWaypointPathRunnable_FirstRunnable new [self]]
-        my jset SECOND_RUNNABLE [::MultipassWaypointPathRunnable_SecondRunnable new [self]]
-        my jset END_RUNNABLE [::MultipassWaypointPathRunnable_EndRunnable new [self]]
-        my jset ALREADY_ENDED_RUNNABLE [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
-        
-
-        method run {} {
-            error [jexception RuntimeException {}]
-        }
-    }; return $jo}} ::ARunnable]
+        my jset FIRST_RUNNABLE [::MultipassWaypointPathRunnable_FirstRunnable new [self] [self]]
+        my jset SECOND_RUNNABLE [::MultipassWaypointPathRunnable_SecondRunnable new [self] [self]]
+        my jset END_RUNNABLE [::MultipassWaypointPathRunnable_EndRunnable new [self] [self]]
+        my jset ALREADY_ENDED_RUNNABLE [::MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 new]
         my jset currentPassRunnable [my jget FIRST_RUNNABLE]
         return
     }
     
-
     constructor {} {
+        my initDefaults_MultipassWaypointPathRunnable
         next
         my initFields_MultipassWaypointPathRunnable
     }
@@ -75,7 +71,8 @@ oo::define ::MultipassWaypointPathRunnable {
         set logUtil [::LogUtil::getInstance]
         try {
             [my jget currentPassRunnable] run
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             my setRunning false
@@ -116,7 +113,7 @@ oo::define ::MultipassWaypointPathRunnable {
             my reset2
             set geographicMapCellPosition [[my jget pathFindingLayer] getCurrentGeographicMapCellPosition]
             if {[expr {$geographicMapCellPosition eq {}}]} {
-                error [jexception Exception "Should never be running here"]
+                ::error [jexception Exception "Should never be running here"]
             }
             my jset pathFindingInfo [[[[my jget targetPathFindingLayer] getWaypointBehavior] getWaypoint] getPathFindingInfo $geographicMapCellPosition]
             set localPathFindingInfo [my jget pathFindingInfo]
@@ -126,7 +123,8 @@ oo::define ::MultipassWaypointPathRunnable {
             } else {
                 my jset currentPassRunnable [my jget SECOND_RUNNABLE]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             my setRunning false
@@ -143,7 +141,8 @@ oo::define ::MultipassWaypointPathRunnable {
             if {[expr {[my jget list] ne [[my jget basicArrayListUtil] getImmutableInstance]}]} {
                 [my jget END_RUNNABLE] run
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             my setRunning false
@@ -157,7 +156,8 @@ oo::define ::MultipassWaypointPathRunnable {
             set waypointBehavior [[my jget pathFindingLayer] getWaypointBehavior]
             $waypointBehavior setWaypointPathsList [my jget list]
             [[my jget pathFindingLayer] getWaypointRunnableLogHelper] end [my jget pathFindingLayer]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             my setRunning false
@@ -165,6 +165,7 @@ oo::define ::MultipassWaypointPathRunnable {
         my finish
     }
 }
+jregisterclass {org.allbinary.game.layer.MultipassWaypointPathRunnable} ::MultipassWaypointPathRunnable
 
 namespace eval ::MultipassWaypointPathRunnable {
 }
@@ -178,16 +179,21 @@ oo::class create ::MultipassWaypointPathRunnable_FirstRunnable {
 }
 
 oo::define ::MultipassWaypointPathRunnable_FirstRunnable {
-    method initFields_MultipassWaypointPathRunnable_FirstRunnable {} {
+    method initDefaults_MultipassWaypointPathRunnable_FirstRunnable {} {
+        my jset jouter {}
         my jset multipassWaypointPathRunnable {}
+    }
+    method initFields_MultipassWaypointPathRunnable_FirstRunnable {} {
+            
             
         return
     }
         
-
-        constructor {multipassWaypointPathRunnable} {
+    constructor {jouter multipassWaypointPathRunnable} {
+        my initDefaults_MultipassWaypointPathRunnable_FirstRunnable
         next
         my initFields_MultipassWaypointPathRunnable_FirstRunnable
+            my jset jouter $jouter
             my jset multipassWaypointPathRunnable $multipassWaypointPathRunnable
         }
         
@@ -196,6 +202,7 @@ oo::define ::MultipassWaypointPathRunnable_FirstRunnable {
             [my jget multipassWaypointPathRunnable] processFirstRunnable
         }
 }
+jregisterclass {org.allbinary.game.layer.MultipassWaypointPathRunnable_FirstRunnable} ::MultipassWaypointPathRunnable_FirstRunnable
 
 namespace eval ::MultipassWaypointPathRunnable_FirstRunnable {
 }
@@ -210,16 +217,21 @@ oo::class create ::MultipassWaypointPathRunnable_SecondRunnable {
 }
 
 oo::define ::MultipassWaypointPathRunnable_SecondRunnable {
-    method initFields_MultipassWaypointPathRunnable_SecondRunnable {} {
+    method initDefaults_MultipassWaypointPathRunnable_SecondRunnable {} {
+        my jset jouter {}
         my jset multipassWaypointPathRunnable {}
+    }
+    method initFields_MultipassWaypointPathRunnable_SecondRunnable {} {
+            
             
         return
     }
         
-
-        constructor {multipassWaypointPathRunnable} {
+    constructor {jouter multipassWaypointPathRunnable} {
+        my initDefaults_MultipassWaypointPathRunnable_SecondRunnable
         next
         my initFields_MultipassWaypointPathRunnable_SecondRunnable
+            my jset jouter $jouter
             my jset multipassWaypointPathRunnable $multipassWaypointPathRunnable
         }
         
@@ -228,6 +240,7 @@ oo::define ::MultipassWaypointPathRunnable_SecondRunnable {
             [my jget multipassWaypointPathRunnable] processSecondRunnable
         }
 }
+jregisterclass {org.allbinary.game.layer.MultipassWaypointPathRunnable_SecondRunnable} ::MultipassWaypointPathRunnable_SecondRunnable
 
 namespace eval ::MultipassWaypointPathRunnable_SecondRunnable {
 }
@@ -241,16 +254,21 @@ oo::class create ::MultipassWaypointPathRunnable_EndRunnable {
 }
 
 oo::define ::MultipassWaypointPathRunnable_EndRunnable {
-    method initFields_MultipassWaypointPathRunnable_EndRunnable {} {
+    method initDefaults_MultipassWaypointPathRunnable_EndRunnable {} {
+        my jset jouter {}
         my jset multipassWaypointPathRunnable {}
+    }
+    method initFields_MultipassWaypointPathRunnable_EndRunnable {} {
+            
             
         return
     }
         
-
-        constructor {multipassWaypointPathRunnable} {
+    constructor {jouter multipassWaypointPathRunnable} {
+        my initDefaults_MultipassWaypointPathRunnable_EndRunnable
         next
         my initFields_MultipassWaypointPathRunnable_EndRunnable
+            my jset jouter $jouter
             my jset multipassWaypointPathRunnable $multipassWaypointPathRunnable
         }
         
@@ -259,8 +277,40 @@ oo::define ::MultipassWaypointPathRunnable_EndRunnable {
             [my jget multipassWaypointPathRunnable] processEndRunnable
         }
 }
+jregisterclass {org.allbinary.game.layer.MultipassWaypointPathRunnable_EndRunnable} ::MultipassWaypointPathRunnable_EndRunnable
 
 namespace eval ::MultipassWaypointPathRunnable_EndRunnable {
+}
+
+if {[info object isa class ::MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1]} {
+    oo::define ::MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 superclass ::ARunnable
+} else {
+oo::class create ::MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 {
+    superclass ::ARunnable
+}
+}
+
+oo::define ::MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 {
+    method initDefaults_MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 {} {
+    }
+    method initFields_MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 {} {
+        return
+    }
+        
+    constructor {} {
+        my initDefaults_MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1
+            next
+            my initFields_MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1
+        }
+        
+
+        method run {} {
+            ::error [jexception RuntimeException {}]
+        }
+}
+jregisterclass {org.allbinary.game.layer.MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1} ::MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1
+
+namespace eval ::MultipassWaypointPathRunnable_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 {
 }
 
 

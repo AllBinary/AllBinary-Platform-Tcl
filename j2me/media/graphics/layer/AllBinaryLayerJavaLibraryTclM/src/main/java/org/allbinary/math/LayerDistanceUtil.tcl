@@ -22,13 +22,16 @@ oo::class create ::LayerDistanceUtil {
 }
 
 oo::define ::LayerDistanceUtil {
-    method initFields_LayerDistanceUtil {} {
+    method initDefaults_LayerDistanceUtil {} {
         my jset mathUtil {}
+    }
+    method initFields_LayerDistanceUtil {} {
         my jset mathUtil [::MathUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_LayerDistanceUtil
         next
         my initFields_LayerDistanceUtil
     }
@@ -36,26 +39,27 @@ oo::define ::LayerDistanceUtil {
     
 
     method getDistance {layerInterface layerInterface2} {
-        set dx [expr {([expr {[$layerInterface getXP] + [$layerInterface getHalfWidth]}]) - ([expr {[$layerInterface2 getXP] + [$layerInterface2 getHalfWidth]}])}]
-        set dy [expr {([expr {[$layerInterface getYP] + [$layerInterface getHalfHeight]}]) - ([expr {[$layerInterface2 getYP] + [$layerInterface2 getHalfHeight]}])}]
-        return [jint [[my jget mathUtil] sqrt [jint [expr {([jint [expr {$dx * $dx}]]) + ([jint [expr {$dy * $dy}]])}]]]]
+        set dx [jint [expr {[jint [expr {[$layerInterface getXP] + [$layerInterface getHalfWidth]}]] - [jint [expr {[$layerInterface2 getXP] + [$layerInterface2 getHalfWidth]}]]}]]
+        set dy [jint [expr {[jint [expr {[$layerInterface getYP] + [$layerInterface getHalfHeight]}]] - [jint [expr {[$layerInterface2 getYP] + [$layerInterface2 getHalfHeight]}]]}]]
+        return [[my jget mathUtil] sqrt [jint [expr {[jint [expr {$dx * $dx}]] + [jint [expr {$dy * $dy}]]}]]]
     }
     
 
     method getDistance3D {layerInterface layerInterface2} {
-        set dx [expr {([expr {[$layerInterface getXP] + [$layerInterface getHalfWidth]}]) - ([expr {[$layerInterface2 getXP] + [$layerInterface2 getHalfWidth]}])}]
-        set dy [expr {([expr {[$layerInterface getYP] + [$layerInterface getHalfHeight]}]) - ([expr {[$layerInterface2 getYP] + [$layerInterface2 getHalfHeight]}])}]
-        set dz [expr {([expr {[$layerInterface getZP] + [$layerInterface getHalfDepth]}]) - ([expr {[$layerInterface2 getZP] + [$layerInterface2 getHalfDepth]}])}]
-        return [jint [[my jget mathUtil] sqrt [jint [expr {[jint [expr {([jint [expr {$dx * $dx}]]) + ([jint [expr {$dy * $dy}]])}]] + ([jint [expr {$dz * $dz}]])}]]]]
+        set dx [jint [expr {[jint [expr {[$layerInterface getXP] + [$layerInterface getHalfWidth]}]] - [jint [expr {[$layerInterface2 getXP] + [$layerInterface2 getHalfWidth]}]]}]]
+        set dy [jint [expr {[jint [expr {[$layerInterface getYP] + [$layerInterface getHalfHeight]}]] - [jint [expr {[$layerInterface2 getYP] + [$layerInterface2 getHalfHeight]}]]}]]
+        set dz [jint [expr {[jint [expr {[$layerInterface getZP] + [$layerInterface getHalfDepth]}]] - [jint [expr {[$layerInterface2 getZP] + [$layerInterface2 getHalfDepth]}]]}]]
+        return [[my jget mathUtil] sqrt [jint [expr {[jint [expr {[jint [expr {$dx * $dx}]] + [jint [expr {$dy * $dy}]]}]] + [jint [expr {$dz * $dz}]]}]]]
     }
     
 
     method getDistanceAt {layerInterface point} {
-        set dx [expr {[$layerInterface getXP] - [$point getX]}]
-        set dy [expr {[$layerInterface getYP] - [$point getY]}]
-        return [jint [[my jget mathUtil] sqrt [jint [expr {([jint [expr {$dx * $dx}]]) + ([jint [expr {$dy * $dy}]])}]]]]
+        set dx [jint [expr {[$layerInterface getXP] - [$point getX]}]]
+        set dy [jint [expr {[$layerInterface getYP] - [$point getY]}]]
+        return [[my jget mathUtil] sqrt [jint [expr {[jint [expr {$dx * $dx}]] + [jint [expr {$dy * $dy}]]}]]]
     }
 }
+jregisterclass {org.allbinary.math.LayerDistanceUtil} ::LayerDistanceUtil
 
 namespace eval ::LayerDistanceUtil {
     variable instanceValue {}

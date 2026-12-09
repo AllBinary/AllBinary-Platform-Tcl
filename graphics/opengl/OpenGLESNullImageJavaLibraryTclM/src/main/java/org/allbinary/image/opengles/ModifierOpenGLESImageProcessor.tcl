@@ -23,16 +23,20 @@ oo::class create ::ModifierOpenGLESImageProcessor {
 }
 
 oo::define ::ModifierOpenGLESImageProcessor {
+    method initDefaults_ModifierOpenGLESImageProcessor {} {
+    }
     method initFields_ModifierOpenGLESImageProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ModifierOpenGLESImageProcessor
         next
         my initFields_ModifierOpenGLESImageProcessor
     }
     
 }
+jregisterclass {org.allbinary.image.opengles.ModifierOpenGLESImageProcessor} ::ModifierOpenGLESImageProcessor
 
 namespace eval ::ModifierOpenGLESImageProcessor {
     variable instanceCValue {}

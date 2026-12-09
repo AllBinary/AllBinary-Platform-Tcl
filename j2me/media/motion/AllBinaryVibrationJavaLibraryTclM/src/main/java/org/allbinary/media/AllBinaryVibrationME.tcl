@@ -22,11 +22,14 @@ oo::class create ::AllBinaryVibrationME {
 }
 
 oo::define ::AllBinaryVibrationME {
+    method initDefaults_AllBinaryVibrationME {} {
+    }
     method initFields_AllBinaryVibrationME {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AllBinaryVibrationME
         next
         my initFields_AllBinaryVibrationME
     }
@@ -35,6 +38,7 @@ oo::define ::AllBinaryVibrationME {
     method vibrate {duration type volume} {
     }
 }
+jregisterclass {org.allbinary.media.AllBinaryVibrationME} ::AllBinaryVibrationME
 
 namespace eval ::AllBinaryVibrationME {
 }

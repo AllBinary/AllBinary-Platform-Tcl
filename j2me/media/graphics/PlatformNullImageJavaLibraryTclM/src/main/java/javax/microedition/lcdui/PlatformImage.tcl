@@ -23,11 +23,14 @@ oo::class create ::PlatformImage {
 }
 
 oo::define ::PlatformImage {
+    method initDefaults_PlatformImage {} {
+    }
     method initFields_PlatformImage {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PlatformImage
         next
         my initFields_PlatformImage
     }
@@ -59,7 +62,7 @@ oo::define ::PlatformImage {
     
 
     method getGraphics {graphicsSurface width height image} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -83,6 +86,7 @@ oo::define ::PlatformImage {
         return [[::NullUtil::getInstance] jget NULL_INT_ARRAY]
     }
 }
+jregisterclass {javax.microedition.lcdui.PlatformImage} ::PlatformImage
 
 namespace eval ::PlatformImage {
 }

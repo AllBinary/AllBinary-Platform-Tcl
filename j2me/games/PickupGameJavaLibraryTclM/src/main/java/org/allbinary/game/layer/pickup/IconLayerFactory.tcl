@@ -22,16 +22,20 @@ oo::class create ::IconLayerFactory {
 }
 
 oo::define ::IconLayerFactory {
+    method initDefaults_IconLayerFactory {} {
+    }
     method initFields_IconLayerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_IconLayerFactory
         next
         my initFields_IconLayerFactory
     }
     
 }
+jregisterclass {org.allbinary.game.layer.pickup.IconLayerFactory} ::IconLayerFactory
 
 namespace eval ::IconLayerFactory {
     proc getInstance {animationInterface width height} {

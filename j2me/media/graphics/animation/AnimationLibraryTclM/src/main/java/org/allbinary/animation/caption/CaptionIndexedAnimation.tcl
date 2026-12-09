@@ -23,7 +23,7 @@ oo::class create ::CaptionIndexedAnimation {
 }
 
 oo::define ::CaptionIndexedAnimation {
-    method initFields_CaptionIndexedAnimation {} {
+    method initDefaults_CaptionIndexedAnimation {} {
         my jset animationInterface {}
         my jset movieIndexedAnimationInterface {}
         my jset captionDx 0
@@ -34,6 +34,8 @@ oo::define ::CaptionIndexedAnimation {
         my jset END_EVENT {}
         my jset timeDelayHelper {}
         my jset player {}
+    }
+    method initFields_CaptionIndexedAnimation {} {
         
         
         
@@ -47,8 +49,8 @@ oo::define ::CaptionIndexedAnimation {
         return
     }
     
-
     constructor {animationInterface movieIndexedAnimationInterface player captionDx captionDy dx dy time animationBehavior} {
+        my initDefaults_CaptionIndexedAnimation
         next $animationBehavior
         my initFields_CaptionIndexedAnimation
         my jset animationInterface $animationInterface
@@ -125,6 +127,7 @@ oo::define ::CaptionIndexedAnimation {
         [my jget movieIndexedAnimationInterface] paintThreedXYZ $graphics [jint [expr {[jint [expr {$x + [my jget captionDx]}]] + [my jget dx]}]] [jint [expr {[jint [expr {$y + [my jget captionDy]}]] + [my jget dy]}]] $z
     }
 }
+jregisterclass {org.allbinary.animation.caption.CaptionIndexedAnimation} ::CaptionIndexedAnimation
 
 namespace eval ::CaptionIndexedAnimation {
 }

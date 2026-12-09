@@ -23,25 +23,30 @@ oo::class create ::ImageMiniMapLayer {
 }
 
 oo::define ::ImageMiniMapLayer {
-    method initFields_ImageMiniMapLayer {} {
+    method initDefaults_ImageMiniMapLayer {} {
         my jset image {}
         my jset anchor 0
+    }
+    method initFields_ImageMiniMapLayer {} {
         my jset image [::NullImage::staticGet_NULL_IMAGE]
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
     
-
     constructor {geographicMapInterface viewPosition} {
+        my initDefaults_ImageMiniMapLayer
         next $geographicMapInterface $viewPosition
         my initFields_ImageMiniMapLayer
     }
     
-
-    method init {} {
+    method init {args} {
+        if {[llength $args] == 0} {
         set aWidth [[my jget allBinaryTiledLayer] getWidth]
         set aHeight [[my jget allBinaryTiledLayer] getHeight]
         my jset image [::PaintableToImageUtil::getImage [my jget allBinaryTiledLayer] $aWidth $aHeight]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -50,6 +55,7 @@ oo::define ::ImageMiniMapLayer {
         my paintDots $graphics
     }
 }
+jregisterclass {org.allbinary.game.layer.geographic.map.ImageMiniMapLayer} ::ImageMiniMapLayer
 
 namespace eval ::ImageMiniMapLayer {
 }

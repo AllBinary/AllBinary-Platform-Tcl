@@ -22,7 +22,7 @@ oo::class create ::CommonStateStrings {
 }
 
 oo::define ::CommonStateStrings {
-    method initFields_CommonStateStrings {} {
+    method initDefaults_CommonStateStrings {} {
         my jset CONTEXT {}
         my jset FINISH {}
         my jset CREATE {}
@@ -35,6 +35,8 @@ oo::define ::CommonStateStrings {
         my jset BIND {}
         my jset ON_SAVE_INSTANCE_STATE {}
         my jset ON_START_COMMAND {}
+    }
+    method initFields_CommonStateStrings {} {
         my jset CONTEXT "Context: "
         my jset FINISH "finish"
         my jset CREATE "onCreate"
@@ -51,11 +53,13 @@ oo::define ::CommonStateStrings {
     }
 
     constructor {} {
+        my initDefaults_CommonStateStrings
         next
         my initFields_CommonStateStrings
     }
     
 }
+jregisterclass {org.allbinary.string.CommonStateStrings} ::CommonStateStrings
 
 namespace eval ::CommonStateStrings {
     variable instanceValue {}

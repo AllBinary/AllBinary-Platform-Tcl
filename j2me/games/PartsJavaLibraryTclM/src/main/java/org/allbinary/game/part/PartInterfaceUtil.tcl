@@ -22,16 +22,20 @@ oo::class create ::PartInterfaceUtil {
 }
 
 oo::define ::PartInterfaceUtil {
+    method initDefaults_PartInterfaceUtil {} {
+    }
     method initFields_PartInterfaceUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PartInterfaceUtil
         next
         my initFields_PartInterfaceUtil
     }
     
 }
+jregisterclass {org.allbinary.game.part.PartInterfaceUtil} ::PartInterfaceUtil
 
 namespace eval ::PartInterfaceUtil {
     variable SINGLETONValue {}
@@ -41,7 +45,7 @@ namespace eval ::PartInterfaceUtil {
         variable SINGLETONSet
         if {!$SINGLETONSet} {
             set SINGLETONSet 1
-            set SINGLETONValue [jarray 0 {}]
+            set SINGLETONValue [jarray 0 {} {ClassOrInterfaceType}]
         }
         return $SINGLETONValue
     }

@@ -54,8 +54,11 @@ oo::define ::GamePerformanceInitUpdatePaintable {
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
     
-
-    method init {} {
+    method init {args} {
+        if {[llength $args] == 0} {
+            return
+        }
+        return [next {*}$args]
     }
     
     method update {args} {

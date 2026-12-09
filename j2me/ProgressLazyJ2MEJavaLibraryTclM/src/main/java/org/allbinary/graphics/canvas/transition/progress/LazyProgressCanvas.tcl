@@ -23,19 +23,21 @@ oo::class create ::LazyProgressCanvas {
 }
 
 oo::define ::LazyProgressCanvas {
+    method initDefaults_LazyProgressCanvas {} {
+    }
     method initFields_LazyProgressCanvas {} {
         return
     }
     
-
     constructor {title backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_LazyProgressCanvas
         next $title $backgroundBasicColor $foregroundBasicColor
         my initFields_LazyProgressCanvas
     }
     
 
     method start {} {
-        next
+        my [jsupermethod [self class] start]
         my jset hasPainted false
     }
     
@@ -47,7 +49,8 @@ oo::define ::LazyProgressCanvas {
             my jset paintable [my jget GAUGE_PAINTABLE]
             [::ImageCacheFactory::getInstance] runTask
             [::ImageCacheFactory::getInstance] progressEnded
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] putF [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget END_METHOD_NAME]
         }
     }
@@ -59,7 +62,7 @@ oo::define ::LazyProgressCanvas {
     
 
     method endFromInitialLazyLoadingComplete {} {
-        next
+        my [jsupermethod [self class] endFromInitialLazyLoadingComplete]
         my jset paintable [::NullPaintable::getInstance]
     }
     
@@ -70,6 +73,7 @@ oo::define ::LazyProgressCanvas {
         }
     }
 }
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.LazyProgressCanvas} ::LazyProgressCanvas
 
 namespace eval ::LazyProgressCanvas {
 }

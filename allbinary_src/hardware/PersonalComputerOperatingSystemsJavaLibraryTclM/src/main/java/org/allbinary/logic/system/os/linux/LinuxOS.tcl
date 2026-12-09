@@ -23,12 +23,14 @@ oo::class create ::LinuxOS {
 }
 
 oo::define ::LinuxOS {
+    method initDefaults_LinuxOS {} {
+    }
     method initFields_LinuxOS {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_LinuxOS
         next
         my initFields_LinuxOS
         my jset scalable true
@@ -39,6 +41,7 @@ oo::define ::LinuxOS {
         return true
     }
 }
+jregisterclass {org.allbinary.logic.system.os.linux.LinuxOS} ::LinuxOS
 
 namespace eval ::LinuxOS {
 }

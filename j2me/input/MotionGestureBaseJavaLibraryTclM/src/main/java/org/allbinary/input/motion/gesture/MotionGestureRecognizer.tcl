@@ -100,7 +100,7 @@ oo::define ::MotionGestureRecognizer {
         [my jget line] setP1 [my jget previous]
         [my jget line] setP2 $current
         set minimumMotionGesture [[::MotionGestureConfigurationFactory::getInstance] getMinimumMotionGesture]
-        if {[expr {[expr {[[my jget j2seMath] abs [expr {double([[my jget line] getDeltaX])}]] < [expr {double($minimumMotionGesture)}]}] && [expr {[[my jget j2seMath] abs [expr {double([[my jget line] getDeltaY])}]] < [expr {double($minimumMotionGesture)}]}]}]} {
+        if {[expr {[expr {[[my jget j2seMath] abs [expr {double([[my jget line] getDeltaX])}]] < $minimumMotionGesture}] && [expr {[[my jget j2seMath] abs [expr {double([[my jget line] getDeltaY])}]] < $minimumMotionGesture}]}]} {
             my jset intermediate $current
             return
         }

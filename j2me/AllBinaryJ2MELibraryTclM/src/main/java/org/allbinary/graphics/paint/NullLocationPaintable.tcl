@@ -23,16 +23,20 @@ oo::class create ::NullLocationPaintable {
 }
 
 oo::define ::NullLocationPaintable {
+    method initDefaults_NullLocationPaintable {} {
+    }
     method initFields_NullLocationPaintable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullLocationPaintable
         next
         my initFields_NullLocationPaintable
     }
     
 }
+jregisterclass {org.allbinary.graphics.paint.NullLocationPaintable} ::NullLocationPaintable
 
 namespace eval ::NullLocationPaintable {
     variable instanceCValue {}

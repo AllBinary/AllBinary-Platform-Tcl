@@ -22,10 +22,12 @@ oo::class create ::CommonButtons {
 }
 
 oo::define ::CommonButtons {
-    method initFields_CommonButtons {} {
+    method initDefaults_CommonButtons {} {
         my jset STANDARD_BUTTON_SIZE 0
         my jset NORMAL_BUTTON {}
         my jset LARGE_BUTTON {}
+    }
+    method initFields_CommonButtons {} {
         
         
         
@@ -33,15 +35,15 @@ oo::define ::CommonButtons {
     }
     
     
-
     constructor {} {
+        my initDefaults_CommonButtons
         next
         my initFields_CommonButtons
         set displayInfo [::DisplayInfoSingleton::getInstance]
         set commonButtonSize 128
         while {[expr {$commonButtonSize > 64}]} {
-            set totalColumns [expr {[$displayInfo getLastWidth] / $commonButtonSize}]
-            set totalRows [expr {[$displayInfo getLastHeight] / $commonButtonSize}]
+            set totalColumns [jdiv [$displayInfo getLastWidth] $commonButtonSize]
+            set totalRows [jdiv [$displayInfo getLastHeight] $commonButtonSize]
             set max $totalColumns
             if {[expr {$totalRows > $max}]} {
                 set max $totalRows
@@ -56,6 +58,7 @@ oo::define ::CommonButtons {
         my jset LARGE_BUTTON [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] [jint [expr {[my jget STANDARD_BUTTON_SIZE] << 1}]] [jint [expr {[my jget STANDARD_BUTTON_SIZE] << 1}]]]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.CommonButtons} ::CommonButtons
 
 namespace eval ::CommonButtons {
     variable instanceValue {}

@@ -22,17 +22,20 @@ oo::class create ::WorkSound {
 }
 
 oo::define ::WorkSound {
+    method initDefaults_WorkSound {} {
+    }
     method initFields_WorkSound {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_WorkSound
         next "resource:/wav/work.wav"
         my initFields_WorkSound
     }
     
 }
+jregisterclass {org.allbinary.media.audio.WorkSound} ::WorkSound
 
 namespace eval ::WorkSound {
     variable soundInterfaceValue {}

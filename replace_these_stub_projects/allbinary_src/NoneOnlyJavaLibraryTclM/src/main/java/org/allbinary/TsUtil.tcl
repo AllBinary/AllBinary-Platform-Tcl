@@ -23,11 +23,14 @@ oo::class create ::TsUtil {
 }
 
 oo::define ::TsUtil {
+    method initDefaults_TsUtil {} {
+    }
     method initFields_TsUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TsUtil
         next
         my initFields_TsUtil
     }
@@ -35,7 +38,7 @@ oo::define ::TsUtil {
     
 
     method hashCode1 {anyType} {
-        return [$anyType hashCode]
+        return [jobjecthash $anyType]
     }
     
 
@@ -46,7 +49,7 @@ oo::define ::TsUtil {
     
 
     method getRecord {anyType recordId} {
-        return [jarray 0 0]
+        return [jarray 0 0 {BYTE}]
     }
     
 
@@ -61,7 +64,7 @@ oo::define ::TsUtil {
     
 
     method equalsNotstring {anyType object2} {
-        return [$anyType equals $object2]
+        return [jequals $anyType $object2]
     }
     
 
@@ -93,6 +96,7 @@ oo::define ::TsUtil {
         ::System::gc
     }
 }
+jregisterclass {org.allbinary.TsUtil} ::TsUtil
 
 namespace eval ::TsUtil {
     variable instanceValue {}

@@ -22,11 +22,14 @@ oo::class create ::NullXmlRpcHandler {
 }
 
 oo::define ::NullXmlRpcHandler {
+    method initDefaults_NullXmlRpcHandler {} {
+    }
     method initFields_NullXmlRpcHandler {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullXmlRpcHandler
         next
         my initFields_NullXmlRpcHandler
     }
@@ -36,6 +39,7 @@ oo::define ::NullXmlRpcHandler {
         return [[::NullUtil::getInstance] jget NULL_OBJECT]
     }
 }
+jregisterclass {org.apache.xmlrpc.NullXmlRpcHandler} ::NullXmlRpcHandler {::XmlRpcHandler}
 
 namespace eval ::NullXmlRpcHandler {
     variable NULL_XML_RPC_HANDLERValue {}

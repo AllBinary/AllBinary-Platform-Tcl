@@ -22,14 +22,16 @@ oo::class create ::PointsLayerFactory {
 }
 
 oo::define ::PointsLayerFactory {
-    method initFields_PointsLayerFactory {} {
+    method initDefaults_PointsLayerFactory {} {
         my jset points 0
+    }
+    method initFields_PointsLayerFactory {} {
         
         return
     }
     
-
     constructor {points} {
+        my initDefaults_PointsLayerFactory
         next
         my initFields_PointsLayerFactory
         my jset points $points
@@ -40,6 +42,7 @@ oo::define ::PointsLayerFactory {
         return [::PointsLayer new [my jget points]]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.points.PointsLayerFactory} ::PointsLayerFactory {::AllBinaryLayerFactoryInterface}
 
 namespace eval ::PointsLayerFactory {
 }

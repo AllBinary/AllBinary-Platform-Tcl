@@ -23,16 +23,19 @@ oo::class create ::InputFeature {
 }
 
 oo::define ::InputFeature {
+    method initDefaults_InputFeature {} {
+    }
     method initFields_InputFeature {} {
         return
     }
     
-
     constructor {name} {
+        my initDefaults_InputFeature
         next $name
         my initFields_InputFeature
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.InputFeature} ::InputFeature
 
 namespace eval ::InputFeature {
 }

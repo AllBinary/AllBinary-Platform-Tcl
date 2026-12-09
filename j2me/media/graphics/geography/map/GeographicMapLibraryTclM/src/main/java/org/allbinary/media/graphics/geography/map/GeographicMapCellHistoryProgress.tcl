@@ -23,16 +23,18 @@ oo::class create ::GeographicMapCellHistoryProgress {
 }
 
 oo::define ::GeographicMapCellHistoryProgress {
-    method initFields_GeographicMapCellHistoryProgress {} {
+    method initDefaults_GeographicMapCellHistoryProgress {} {
         my jset totalVisitedArray {}
         my jset geographicMapCellHistoryArray {}
+    }
+    method initFields_GeographicMapCellHistoryProgress {} {
         my jset totalVisitedArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY]
         my jset geographicMapCellHistoryArray [::GeographicMapCellHistory::staticGet_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY]
         return
     }
     
-
     constructor {geographicMapCellHistoryArray} {
+        my initDefaults_GeographicMapCellHistoryProgress
         next
         my initFields_GeographicMapCellHistoryProgress
         my jset geographicMapCellHistoryArray $geographicMapCellHistoryArray
@@ -41,7 +43,7 @@ oo::define ::GeographicMapCellHistoryProgress {
     
 
     method init {} {
-        my jset totalVisitedArray [jarray [[my jget geographicMapCellHistoryArray] length] 0]
+        my jset totalVisitedArray [jarray [[my jget geographicMapCellHistoryArray] length] 0 {INT}]
     }
     
 
@@ -61,6 +63,7 @@ oo::define ::GeographicMapCellHistoryProgress {
         return $isProgressing
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgress} ::GeographicMapCellHistoryProgress
 
 namespace eval ::GeographicMapCellHistoryProgress {
 }

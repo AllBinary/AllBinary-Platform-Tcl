@@ -22,12 +22,14 @@ oo::class create ::MyCommandsFactory {
 }
 
 oo::define ::MyCommandsFactory {
-    method initFields_MyCommandsFactory {} {
+    method initDefaults_MyCommandsFactory {} {
         my jset NO_COMMAND {}
         my jset GAUGE_CHANGE {}
         my jset SET_DISPLAYABLE {}
         my jset PAUSE_COMMAND {}
         my jset RESUME_COMMAND {}
+    }
+    method initFields_MyCommandsFactory {} {
         my jset NO_COMMAND [::Command new [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING] [expr {-1}] [expr {-1}]]
         my jset GAUGE_CHANGE [::Command new "GAUGE_CHANGE" [[::StringUtil::getInstance] jget EMPTY_STRING] [::Command::staticGet_ITEM] 1]
         my jset SET_DISPLAYABLE [::Command new "Display" [[::StringUtil::getInstance] jget EMPTY_STRING] [::Command::staticGet_SCREEN] 2]
@@ -37,12 +39,13 @@ oo::define ::MyCommandsFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_MyCommandsFactory
         next
         my initFields_MyCommandsFactory
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.command.MyCommandsFactory} ::MyCommandsFactory
 
 namespace eval ::MyCommandsFactory {
     variable instanceValue {}

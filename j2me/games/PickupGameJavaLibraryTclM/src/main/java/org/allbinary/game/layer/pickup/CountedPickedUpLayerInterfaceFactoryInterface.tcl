@@ -22,20 +22,23 @@ oo::class create ::CountedPickedUpLayerInterfaceFactoryInterface {
 }
 
 oo::define ::CountedPickedUpLayerInterfaceFactoryInterface {
+    method initDefaults_CountedPickedUpLayerInterfaceFactoryInterface {} {
+    }
     method initFields_CountedPickedUpLayerInterfaceFactoryInterface {} {
         return
     }
     
 
     method getId {} {
-        error [jexception AbstractMethodError getId]
+        ::error [jexception AbstractMethodError getId]
     }
     
 
     method getTotal {} {
-        error [jexception AbstractMethodError getTotal]
+        ::error [jexception AbstractMethodError getTotal]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryInterface} ::CountedPickedUpLayerInterfaceFactoryInterface {::PickedUpLayerInterfaceFactoryInterface ::LayerInterfaceFactoryInterface}
 
 namespace eval ::CountedPickedUpLayerInterfaceFactoryInterface {
 }

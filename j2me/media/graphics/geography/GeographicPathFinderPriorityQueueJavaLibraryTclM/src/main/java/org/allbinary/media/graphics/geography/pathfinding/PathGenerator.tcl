@@ -22,13 +22,15 @@ oo::class create ::PathGenerator {
 }
 
 oo::define ::PathGenerator {
+    method initDefaults_PathGenerator {} {
+    }
     method initFields_PathGenerator {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_PathGenerator
         next
         my initFields_PathGenerator
     }
@@ -45,7 +47,7 @@ oo::define ::PathGenerator {
     
 
     method createList {geographicMapInterface geographicMapCellHistory pathFindingInfo totalPaths} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -68,9 +70,10 @@ oo::define ::PathGenerator {
     
 
     method isValid {pathList geographicMapCellHistory} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathGenerator} ::PathGenerator {::PathGeneratorInterface}
 
 namespace eval ::PathGenerator {
     variable SINGLETONValue {}

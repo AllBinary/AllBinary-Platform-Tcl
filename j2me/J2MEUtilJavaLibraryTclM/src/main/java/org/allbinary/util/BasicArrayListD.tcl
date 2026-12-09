@@ -23,16 +23,19 @@ oo::class create ::BasicArrayListD {
 }
 
 oo::define ::BasicArrayListD {
+    method initDefaults_BasicArrayListD {} {
+    }
     method initFields_BasicArrayListD {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_BasicArrayListD
         next 7
         my initFields_BasicArrayListD
     }
 }
+jregisterclass {org.allbinary.util.BasicArrayListD} ::BasicArrayListD
 
 namespace eval ::BasicArrayListD {
 }

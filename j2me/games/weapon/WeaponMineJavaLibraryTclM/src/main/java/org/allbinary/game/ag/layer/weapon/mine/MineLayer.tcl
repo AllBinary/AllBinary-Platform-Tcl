@@ -23,14 +23,16 @@ oo::class create ::MineLayer {
 }
 
 oo::define ::MineLayer {
-    method initFields_MineLayer {} {
+    method initDefaults_MineLayer {} {
         my jset viewPositionEventHandler {}
+    }
+    method initFields_MineLayer {} {
         my jset viewPositionEventHandler [::ViewPositionEventHandler::getInstance]
         return
     }
     
-
     constructor {viewPosition} {
+        my initDefaults_MineLayer
         next [::MineLayer::staticGet_NAME] [::RemoteInfo::staticGet_REMOTE_INFO] [expr {-1}] [[::NoMovementFactory::getInstance] getMovmentInstance] [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::MineWeaponResources::getInstance] jget RESOURCE]] getInstance 0] [::SimpleWeaponLayer::createDestroyed] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] 10 10] $viewPosition
         my initFields_MineLayer
     }
@@ -44,23 +46,28 @@ oo::define ::MineLayer {
     
 
     method damage {damage damageType} {
-        my jset totalDamage [expr {[my getInitDamage] + 1}]
+        my jset totalDamage [jint [expr {[my getInitDamage] + 1}]]
     }
     
-
-    method getDamage {damageType} {
-        next $damageType
+    method getDamage {args} {
+        if {[llength $args] == 1} {
+            lassign $args damageType
+        my [jsupermethod [self class] getDamage] $damageType
         return [my getInitDamage]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method setDestroyed {destroyed} {
-        next $destroyed
+        my [jsupermethod [self class] setDestroyed] $destroyed
         if {[my isDestroyed]} {
             [my jget viewPositionEventHandler] removeListener [self]
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.weapon.mine.MineLayer} ::MineLayer
 
 namespace eval ::MineLayer {
     variable NAMEValue {}

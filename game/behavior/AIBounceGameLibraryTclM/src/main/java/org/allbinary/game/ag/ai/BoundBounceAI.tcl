@@ -23,28 +23,34 @@ oo::class create ::BoundBounceAI {
 }
 
 oo::define ::BoundBounceAI {
-    method initFields_BoundBounceAI {} {
+    method initDefaults_BoundBounceAI {} {
         my jset currentRelativeAngle 0
         my jset layerBounds {}
         my jset boundsVisitorInterface {}
+    }
+    method initFields_BoundBounceAI {} {
         my jset currentRelativeAngle 0
         
         
         return
     }
     
-
     constructor {ownerLayerInterface gameInput layerBounds boundsVisitorInterface} {
+        my initDefaults_BoundBounceAI
         next $ownerLayerInterface $gameInput
         my initFields_BoundBounceAI
         my jset layerBounds $layerBounds
         my jset boundsVisitorInterface $boundsVisitorInterface
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         set rectange [[my jget layerBounds] getRectangleP]
         $graphics drawRect [[$rectange getPoint] getX] [[$rectange getPoint] getY] [$rectange getWidth] [$rectange getHeight]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -52,6 +58,7 @@ oo::define ::BoundBounceAI {
         [my jget layerBounds] visit [my jget boundsVisitorInterface]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.BoundBounceAI} ::BoundBounceAI
 
 namespace eval ::BoundBounceAI {
 }

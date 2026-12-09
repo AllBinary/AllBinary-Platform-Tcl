@@ -23,12 +23,14 @@ oo::class create ::CollidableInterfaceLayerProcessor {
 }
 
 oo::define ::CollidableInterfaceLayerProcessor {
+    method initDefaults_CollidableInterfaceLayerProcessor {} {
+    }
     method initFields_CollidableInterfaceLayerProcessor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_CollidableInterfaceLayerProcessor
         next [::CollidableInterfaceLayerManager new]
         my initFields_CollidableInterfaceLayerProcessor
     }
@@ -50,6 +52,7 @@ oo::define ::CollidableInterfaceLayerProcessor {
         }
     }
 }
+jregisterclass {org.allbinary.game.collision.layer.CollidableInterfaceLayerProcessor} ::CollidableInterfaceLayerProcessor
 
 namespace eval ::CollidableInterfaceLayerProcessor {
 }

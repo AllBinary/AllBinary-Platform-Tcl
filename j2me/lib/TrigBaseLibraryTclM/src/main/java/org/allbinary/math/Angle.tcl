@@ -22,14 +22,16 @@ oo::class create ::Angle {
 }
 
 oo::define ::Angle {
-    method initFields_Angle {} {
+    method initDefaults_Angle {} {
         my jset value 0
+    }
+    method initFields_Angle {} {
         
         return
     }
     
-
     constructor {angle} {
+        my initDefaults_Angle
         next
         my initFields_Angle
         my jset value $angle
@@ -40,6 +42,7 @@ oo::define ::Angle {
         return [my jget value]
     }
 }
+jregisterclass {org.allbinary.math.Angle} ::Angle
 
 namespace eval ::Angle {
 }

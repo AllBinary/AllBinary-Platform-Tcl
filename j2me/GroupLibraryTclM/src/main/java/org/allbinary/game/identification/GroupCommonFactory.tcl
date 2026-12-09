@@ -22,12 +22,14 @@ oo::class create ::GroupCommonFactory {
 }
 
 oo::define ::GroupCommonFactory {
-    method initFields_GroupCommonFactory {} {
+    method initDefaults_GroupCommonFactory {} {
         my jset ID {}
         my jset GROUP_NAME_LABEL {}
         my jset ID_LABEL {}
         my jset ADDING_LABEL {}
         my jset TO_LABEL {}
+    }
+    method initFields_GroupCommonFactory {} {
         my jset ID [[::SmallIntegerSingletonFactory::getInstance] getAt 10]
         my jset GROUP_NAME_LABEL "Group Name: "
         my jset ID_LABEL " Id: "
@@ -37,11 +39,13 @@ oo::define ::GroupCommonFactory {
     }
 
     constructor {} {
+        my initDefaults_GroupCommonFactory
         next
         my initFields_GroupCommonFactory
     }
     
 }
+jregisterclass {org.allbinary.game.identification.GroupCommonFactory} ::GroupCommonFactory
 
 namespace eval ::GroupCommonFactory {
     variable instanceValue {}

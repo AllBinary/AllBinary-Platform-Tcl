@@ -23,9 +23,11 @@ oo::class create ::PooledImageArrayRotationAnimationFactory {
 }
 
 oo::define ::PooledImageArrayRotationAnimationFactory {
-    method initFields_PooledImageArrayRotationAnimationFactory {} {
+    method initDefaults_PooledImageArrayRotationAnimationFactory {} {
         my jset allBinaryImageRotationAnimationInfo {}
         my jset animationBehaviorFactory {}
+    }
+    method initFields_PooledImageArrayRotationAnimationFactory {} {
         my jset allBinaryImageRotationAnimationInfo [[::NullUtil::getInstance] jget NULL_OBJECT]
         
         return
@@ -33,8 +35,8 @@ oo::define ::PooledImageArrayRotationAnimationFactory {
     
     
     
-
     constructor {image width height dx dy angleIncrement animationBehaviorFactory} {
+        my initDefaults_PooledImageArrayRotationAnimationFactory
         next
         my initFields_PooledImageArrayRotationAnimationFactory
         my jset animationBehaviorFactory $animationBehaviorFactory
@@ -52,16 +54,17 @@ oo::define ::PooledImageArrayRotationAnimationFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.image.PooledImageArrayRotationAnimationFactory} ::PooledImageArrayRotationAnimationFactory {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::PooledImageArrayRotationAnimationFactory {
     proc createFactory {image animationBehaviorFactory} {
         set totalAngle [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]]
-        set angleIncrement ([expr {$totalAngle / [[::GameConfigurationCentral::getInstance] getGameControlFidelity]}])
-        return [::PooledImageArrayRotationAnimationFactory new $image [$image getWidth] [$image getHeight] [expr {-([expr {[$image getWidth] >> 2}])}] [expr {-([expr {[$image getHeight] >> 2}])}] $angleIncrement $animationBehaviorFactory]
+        set angleIncrement [jdiv $totalAngle [[::GameConfigurationCentral::getInstance] getGameControlFidelity]]
+        return [::PooledImageArrayRotationAnimationFactory new $image [$image getWidth] [$image getHeight] [expr {-[expr {[$image getWidth] >> 2}]}] [expr {-[expr {[$image getHeight] >> 2}]}] $angleIncrement $animationBehaviorFactory]
     }
     proc createDXY {image dx dy animationBehaviorFactory} {
         set totalAngle [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]]
-        set angleIncrement ([expr {$totalAngle / [[::GameConfigurationCentral::getInstance] getGameControlFidelity]}])
+        set angleIncrement [jdiv $totalAngle [[::GameConfigurationCentral::getInstance] getGameControlFidelity]]
         return [::PooledImageArrayRotationAnimationFactory new $image [$image getWidth] [$image getHeight] $dx $dy $angleIncrement $animationBehaviorFactory]
     }
 }

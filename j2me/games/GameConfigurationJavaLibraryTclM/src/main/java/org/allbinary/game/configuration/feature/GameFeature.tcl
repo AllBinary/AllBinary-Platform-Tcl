@@ -23,16 +23,19 @@ oo::class create ::GameFeature {
 }
 
 oo::define ::GameFeature {
+    method initDefaults_GameFeature {} {
+    }
     method initFields_GameFeature {} {
         return
     }
     
-
     constructor {name} {
+        my initDefaults_GameFeature
         next $name
         my initFields_GameFeature
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.GameFeature} ::GameFeature
 
 namespace eval ::GameFeature {
 }

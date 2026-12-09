@@ -23,23 +23,26 @@ oo::class create ::AllBinaryVisualDebugVibration {
 }
 
 oo::define ::AllBinaryVisualDebugVibration {
-    method initFields_AllBinaryVisualDebugVibration {} {
+    method initDefaults_AllBinaryVisualDebugVibration {} {
         my jset displayInfoSingleton {}
         my jset timeDelayHelper {}
         my jset VIBRATING {}
         my jset myFontProcessor {}
         my jset anchor 0
         my jset width 0
+    }
+    method initFields_AllBinaryVisualDebugVibration {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
         my jset timeDelayHelper [::TimeDelayHelper new [::Integer::staticGet_MAX_VALUE]]
         my jset VIBRATING "Vibrating"
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
-        my jset width 0
+        
         return
     }
 
     constructor {} {
+        my initDefaults_AllBinaryVisualDebugVibration
         next
         my initFields_AllBinaryVisualDebugVibration
     }
@@ -51,9 +54,13 @@ oo::define ::AllBinaryVisualDebugVibration {
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
     
-
-    method vibrate {duration type volume} {
+    method vibrate {args} {
+        if {[llength $args] == 3} {
+            lassign $args duration type volume
         [my jget timeDelayHelper] jset delay $duration
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -61,10 +68,11 @@ oo::define ::AllBinaryVisualDebugVibration {
         if {[[my jget timeDelayHelper] isTimeTNT]} {
             [my jget timeDelayHelper] jset delay [::Integer::staticGet_MAX_VALUE]
             [my jget myFontProcessor] process $graphics
-            $graphics drawString [my jget VIBRATING] [expr {[[my jget displayInfoSingleton] getLastHalfWidth] - ([expr {[my jget width] >> 1}])}] 0 [my jget anchor]
+            $graphics drawString [my jget VIBRATING] [jint [expr {[[my jget displayInfoSingleton] getLastHalfWidth] - [expr {[my jget width] >> 1}]}]] 0 [my jget anchor]
         }
     }
 }
+jregisterclass {org.allbinary.media.AllBinaryVisualDebugVibration} ::AllBinaryVisualDebugVibration {::UpdateMyFontInterface}
 
 namespace eval ::AllBinaryVisualDebugVibration {
 }

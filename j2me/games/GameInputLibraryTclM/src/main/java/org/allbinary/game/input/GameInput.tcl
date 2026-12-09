@@ -22,12 +22,14 @@ oo::class create ::GameInput {
 }
 
 oo::define ::GameInput {
-    method initFields_GameInput {} {
+    method initDefaults_GameInput {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset gameKeyEventList {}
         my jset removalGameKeyEventList {}
         my jset isRemoveDuplicateKeyPresses false
+    }
+    method initFields_GameInput {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
@@ -36,8 +38,8 @@ oo::define ::GameInput {
         return
     }
     
-
     constructor {gameKeyEventList removalGameKeyEventList} {
+        my initDefaults_GameInput
         next
         my initFields_GameInput
         my jset gameKeyEventList $gameKeyEventList
@@ -110,6 +112,7 @@ oo::define ::GameInput {
         return [my jget gameKeyEventList]
     }
 }
+jregisterclass {org.allbinary.game.input.GameInput} ::GameInput
 
 namespace eval ::GameInput {
 }

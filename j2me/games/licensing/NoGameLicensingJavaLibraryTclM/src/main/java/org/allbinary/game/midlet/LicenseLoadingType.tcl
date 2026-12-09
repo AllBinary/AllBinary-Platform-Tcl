@@ -22,16 +22,19 @@ oo::class create ::LicenseLoadingType {
 }
 
 oo::define ::LicenseLoadingType {
+    method initDefaults_LicenseLoadingType {} {
+    }
     method initFields_LicenseLoadingType {} {
         return
     }
     
-
     constructor {name} {
+        my initDefaults_LicenseLoadingType
         next
         my initFields_LicenseLoadingType
     }
 }
+jregisterclass {org.allbinary.game.midlet.LicenseLoadingType} ::LicenseLoadingType
 
 namespace eval ::LicenseLoadingType {
 }

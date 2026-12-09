@@ -279,7 +279,7 @@ oo::define ::AbFile {
     
 
     method hashCode {} {
-        return [[my jget file] hashCode]
+        return [jobjecthash [my jget file]]
     }
     
 

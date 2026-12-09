@@ -10,36 +10,44 @@ oo::class create ::FixedPoint {
 }
 
 oo::define ::FixedPoint {
-    method initFields_FixedPoint {} {
+    method initDefaults_FixedPoint {} {
         my jset ONE 0
+    }
+    method initFields_FixedPoint {} {
         my jset ONE [jint [expr {1 << 16}]]
         return
     }
 
     constructor {} {
+        my initDefaults_FixedPoint
         next
         my initFields_FixedPoint
     }
     
     
-
-    method toFixed {val} {
-        return [jint [jd2i ([expr {$val * 65536.0}])]]
+    method toFixed {args} {
+        if {[llength $args] == 1 && [joverload $args {DOUBLE}]} {
+            lassign $args val
+        return [jint [jd2i [expr {$val * 65536.0}]]]
+            return
+        }
+        if {[llength $args] == 1 && [joverload $args {FLOAT}]} {
+            lassign $args val
+        return [jint [jd2i [expr {$val * 65536.0}]]]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method toFixed {val} {
-        return [jint [jd2i ([expr {$val * 65536.0}])]]
-    }
     
 
     method mul {a b} {
-        return [jint ([expr {([jlong [expr {$a * $b}]]) >> 16}])]
+        return [jint [expr {[jlong [expr {$a * $b}]] >> 16}]]
     }
     
 
     method div {a b} {
-        return [jint ([jdiv ([jlong [expr {($a) << 16}]]) $b])]
+        return [jint [jdiv [jlong [expr {$a << 16}]] $b]]
     }
     
 
@@ -47,6 +55,7 @@ oo::define ::FixedPoint {
         return [expr {$fixed >> 16}]
     }
 }
+jregisterclass {org.allbinary.animation.FixedPoint} ::FixedPoint
 
 namespace eval ::FixedPoint {
     variable instanceValue {}

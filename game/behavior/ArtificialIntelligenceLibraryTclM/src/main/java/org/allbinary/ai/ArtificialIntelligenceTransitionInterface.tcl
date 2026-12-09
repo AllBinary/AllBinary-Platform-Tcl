@@ -22,15 +22,18 @@ oo::class create ::ArtificialIntelligenceTransitionInterface {
 }
 
 oo::define ::ArtificialIntelligenceTransitionInterface {
+    method initDefaults_ArtificialIntelligenceTransitionInterface {} {
+    }
     method initFields_ArtificialIntelligenceTransitionInterface {} {
         return
     }
     
 
     method transition {} {
-        error [jexception AbstractMethodError transition]
+        ::error [jexception AbstractMethodError transition]
     }
 }
+jregisterclass {org.allbinary.ai.ArtificialIntelligenceTransitionInterface} ::ArtificialIntelligenceTransitionInterface
 
 namespace eval ::ArtificialIntelligenceTransitionInterface {
 }

@@ -23,13 +23,15 @@ oo::class create ::ScoreHudWidget {
 }
 
 oo::define ::ScoreHudWidget {
+    method initDefaults_ScoreHudWidget {} {
+    }
     method initFields_ScoreHudWidget {} {
         return
     }
     
     
-
     constructor {maxscore location direction bufferZone basicColor} {
+        my initDefaults_ScoreHudWidget
         next "Pts " $maxscore $location $direction $bufferZone $basicColor
         my initFields_ScoreHudWidget
         my jset updateMaxHeight 14
@@ -38,10 +40,11 @@ oo::define ::ScoreHudWidget {
 
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
-        my jset updateMaxWidth [expr {[$font getSize] * 5}]
-        next $graphics
+        my jset updateMaxWidth [jint [expr {[$font getSize] * 5}]]
+        my [jsupermethod [self class] updateMeasurement] $graphics
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.score.ScoreHudWidget} ::ScoreHudWidget
 
 namespace eval ::ScoreHudWidget {
     proc getInstance {maxscore location direction} {

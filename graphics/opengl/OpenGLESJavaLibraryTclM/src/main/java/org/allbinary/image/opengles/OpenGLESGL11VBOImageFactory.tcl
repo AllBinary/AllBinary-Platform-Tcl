@@ -23,11 +23,14 @@ oo::class create ::OpenGLESGL11VBOImageFactory {
 }
 
 oo::define ::OpenGLESGL11VBOImageFactory {
+    method initDefaults_OpenGLESGL11VBOImageFactory {} {
+    }
     method initFields_OpenGLESGL11VBOImageFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESGL11VBOImageFactory
         next
         my initFields_OpenGLESGL11VBOImageFactory
     }
@@ -37,6 +40,7 @@ oo::define ::OpenGLESGL11VBOImageFactory {
         return [::OpenGLESGL10Image new $image $bitmapFactory $textureFactory]
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLESGL11VBOImageFactory} ::OpenGLESGL11VBOImageFactory
 
 namespace eval ::OpenGLESGL11VBOImageFactory {
 }

@@ -22,10 +22,13 @@ oo::class create ::HardwareFactoryInterface {
 }
 
 oo::define ::HardwareFactoryInterface {
+    method initDefaults_HardwareFactoryInterface {} {
+    }
     method initFields_HardwareFactoryInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.HardwareFactoryInterface} ::HardwareFactoryInterface
 
 namespace eval ::HardwareFactoryInterface {
 }

@@ -22,22 +22,25 @@ oo::class create ::CapitalEventHandler {
 }
 
 oo::define ::CapitalEventHandler {
+    method initDefaults_CapitalEventHandler {} {
+    }
     method initFields_CapitalEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_CapitalEventHandler
         next
         my initFields_CapitalEventHandler
     }
     
 
     method process {eventObject eventListenerInterface} {
-        set capitalEventListenerInterface ($eventListenerInterface)
+        set capitalEventListenerInterface $eventListenerInterface
         $capitalEventListenerInterface onCapitalChangeEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.game.layer.capital.event.CapitalEventHandler} ::CapitalEventHandler
 
 namespace eval ::CapitalEventHandler {
 }

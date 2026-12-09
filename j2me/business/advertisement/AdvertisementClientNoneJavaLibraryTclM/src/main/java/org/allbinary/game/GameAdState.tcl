@@ -23,12 +23,14 @@ oo::class create ::GameAdState {
 }
 
 oo::define ::GameAdState {
+    method initDefaults_GameAdState {} {
+    }
     method initFields_GameAdState {} {
         return
     }
     
-
     constructor {adConfiguration} {
+        my initDefaults_GameAdState
         next $adConfiguration
         my initFields_GameAdState
         [::VirtualKeyboardEventHandler::getInstance] addListenerInterface [self]
@@ -40,9 +42,10 @@ oo::define ::GameAdState {
     
 
     method onEvent {eventObject} {
-        next $eventObject
+        my [jsupermethod [self class] onEvent] $eventObject
     }
 }
+jregisterclass {org.allbinary.game.GameAdState} ::GameAdState {::VirtualKeyboardEventListenerInterface}
 
 namespace eval ::GameAdState {
 }

@@ -23,32 +23,38 @@ oo::class create ::TrueTypeFontUtil {
 }
 
 oo::define ::TrueTypeFontUtil {
-    method initFields_TrueTypeFontUtil {} {
+    method initDefaults_TrueTypeFontUtil {} {
         my jset fontImage {}
+    }
+    method initFields_TrueTypeFontUtil {} {
         my jset fontImage [::OpenGLESImage::staticGet_NULL_OPENGL_IMAGE]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TrueTypeFontUtil
         next 1
         my initFields_TrueTypeFontUtil
     }
     
 
     method getAsTextureSize {textureSize} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCellSize {cellSize} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
-
-    method getFontBitmap {filename fontSize cellSize basicColor} {
-        error [jexception RuntimeException {}]
+    method getFontBitmap {args} {
+        if {[llength $args] == 4} {
+            lassign $args filename fontSize cellSize basicColor
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -57,14 +63,15 @@ oo::define ::TrueTypeFontUtil {
     
 
     method getFontBitmapGL {gl filename cellSize basicColor} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getFontWidths {filename fontSize} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.emulator.device.TrueTypeFontUtil} ::TrueTypeFontUtil
 
 namespace eval ::TrueTypeFontUtil {
     variable instanceValue {}

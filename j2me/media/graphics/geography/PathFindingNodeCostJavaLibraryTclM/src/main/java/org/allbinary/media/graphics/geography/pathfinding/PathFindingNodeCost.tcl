@@ -23,24 +23,26 @@ oo::class create ::PathFindingNodeCost {
 }
 
 oo::define ::PathFindingNodeCost {
-    method initFields_PathFindingNodeCost {} {
+    method initDefaults_PathFindingNodeCost {} {
         my jset commonSeps {}
         my jset pathFindingNodeCostInfoP {}
+    }
+    method initFields_PathFindingNodeCost {} {
         my jset commonSeps [::CommonSeps::getInstance]
         
         return
     }
     
-
     constructor {parent geographicMapCellPosition pathFindingNodeCostInfo} {
+        my initDefaults_PathFindingNodeCost
         next $parent $geographicMapCellPosition
         my initFields_PathFindingNodeCost
         my jset pathFindingNodeCostInfoP $pathFindingNodeCostInfo
         if {[expr {[my jget geographicMapCellPosition] eq {}}]} {
-            error [jexception Exception "No GeographicMapCellPosition"]
+            ::error [jexception Exception "No GeographicMapCellPosition"]
         }
         if {[expr {[my getPathFindingNodeCostInfo] eq {}}]} {
-            error [jexception Exception "No PathFindingNodeCostInfo"]
+            ::error [jexception Exception "No PathFindingNodeCostInfo"]
         }
     }
     
@@ -64,18 +66,19 @@ oo::define ::PathFindingNodeCost {
         set stringBuffer [::StringMaker new]
         $stringBuffer append [jclassname [self]]
         $stringBuffer append [[::CommonLabels::getInstance] jget COLON_SEP]
-        $stringBuffer append [[my getPathFindingNodeCostInfo] toString]
+        $stringBuffer append [jstr [my getPathFindingNodeCostInfo]]
         $stringBuffer append " Path: "
-        $stringBuffer append [[my jget geographicMapCellPosition] toString]
+        $stringBuffer append [jstr [my jget geographicMapCellPosition]]
         set pathFindingNode [my jget parent]
         while {[expr {$pathFindingNode ne {}}]} {
-            $stringBuffer append [[$pathFindingNode jget geographicMapCellPosition] toString]
+            $stringBuffer append [jstr [$pathFindingNode jget geographicMapCellPosition]]
             $stringBuffer append [[my jget commonSeps] jget SPACE]
             set pathFindingNode [$pathFindingNode jget parent]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCost} ::PathFindingNodeCost {::Comparable}
 
 namespace eval ::PathFindingNodeCost {
     variable NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAYValue {}

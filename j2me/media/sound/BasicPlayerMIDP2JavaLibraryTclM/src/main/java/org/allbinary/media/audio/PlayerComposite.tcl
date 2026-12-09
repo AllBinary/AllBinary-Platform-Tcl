@@ -23,12 +23,14 @@ oo::class create ::PlayerComposite {
 }
 
 oo::define ::PlayerComposite {
-    method initFields_PlayerComposite {} {
+    method initDefaults_PlayerComposite {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset player {}
         my jset timeElapsedHelper {}
         my jset gameTickTimeDelayHelper {}
+    }
+    method initFields_PlayerComposite {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
@@ -37,8 +39,8 @@ oo::define ::PlayerComposite {
         return
     }
     
-
     constructor {player repeatTime} {
+        my initDefaults_PlayerComposite
         next
         my initFields_PlayerComposite
         my jset player $player
@@ -82,19 +84,20 @@ oo::define ::PlayerComposite {
     
 
     method getTimeBase {} {
-        return [([my jget player]) getTimeBase]
+        return [[my jget player] getTimeBase]
     }
     
 
     method setTimeBase {timeBase} {
-        ([my jget player]) setTimeBase $timeBase
+        [my jget player] setTimeBase $timeBase
     }
     
 
     method prefetch {} {
         try {
             [my jget player] prefetch
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "prefetch" $e
         }
     }
@@ -103,7 +106,8 @@ oo::define ::PlayerComposite {
     method realize {} {
         try {
             [my jget player] realize
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "realize" $e
         }
     }
@@ -122,7 +126,8 @@ oo::define ::PlayerComposite {
     method setMediaTime {now} {
         try {
             return [[my jget player] setMediaTime $now]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "setMediaTime" $e
             return [expr {-1}]
         }
@@ -134,7 +139,8 @@ oo::define ::PlayerComposite {
             if {[[my jget timeElapsedHelper] isTime [[my jget gameTickTimeDelayHelper] jget startTime]]} {
                 [my jget player] start
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget START_METHOD_NAME] $e
         }
     }
@@ -143,7 +149,8 @@ oo::define ::PlayerComposite {
     method stop {} {
         try {
             [my jget player] stop
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "stop" $e
         }
     }
@@ -155,12 +162,12 @@ oo::define ::PlayerComposite {
     
 
     method getControls {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method setVolume {leftVolume rightVolume} {
-        set controllable2 ([my jget player])
+        set controllable2 [my jget player]
         $controllable2 setVolume $leftVolume $rightVolume
     }
     
@@ -169,8 +176,15 @@ oo::define ::PlayerComposite {
         return [my jget player]
     }
 }
+jregisterclass {org.allbinary.media.audio.PlayerComposite} ::PlayerComposite {::Controllable ::Player}
 
 namespace eval ::PlayerComposite {
+    proc staticGet_UNREALIZED {} {::Player::staticGet_UNREALIZED}
+    proc staticGet_REALIZED {} {::Player::staticGet_REALIZED}
+    proc staticGet_PREFETCHED {} {::Player::staticGet_PREFETCHED}
+    proc staticGet_STARTED {} {::Player::staticGet_STARTED}
+    proc staticGet_CLOSED {} {::Player::staticGet_CLOSED}
+    proc staticGet_TIME_UNKNOWN {} {::Player::staticGet_TIME_UNKNOWN}
 }
 
 

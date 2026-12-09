@@ -22,7 +22,7 @@ oo::class create ::CommonLabels {
 }
 
 oo::define ::CommonLabels {
-    method initFields_CommonLabels {} {
+    method initDefaults_CommonLabels {} {
         my jset WIDTH_LABEL {}
         my jset HEIGHT_LABEL {}
         my jset END_LABEL {}
@@ -38,6 +38,8 @@ oo::define ::CommonLabels {
         my jset ITEM_LABEL {}
         my jset RESULT_ {}
         my jset COLON_SEP {}
+    }
+    method initFields_CommonLabels {} {
         my jset WIDTH_LABEL " Width: "
         my jset HEIGHT_LABEL " Height: "
         my jset END_LABEL "End: "
@@ -57,11 +59,13 @@ oo::define ::CommonLabels {
     }
 
     constructor {} {
+        my initDefaults_CommonLabels
         next
         my initFields_CommonLabels
     }
     
 }
+jregisterclass {org.allbinary.string.CommonLabels} ::CommonLabels
 
 namespace eval ::CommonLabels {
     variable instanceValue {}

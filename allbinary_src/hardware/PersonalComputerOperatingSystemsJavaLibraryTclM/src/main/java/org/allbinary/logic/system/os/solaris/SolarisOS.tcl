@@ -23,12 +23,14 @@ oo::class create ::SolarisOS {
 }
 
 oo::define ::SolarisOS {
+    method initDefaults_SolarisOS {} {
+    }
     method initFields_SolarisOS {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_SolarisOS
         next
         my initFields_SolarisOS
         my jset scalable true
@@ -39,6 +41,7 @@ oo::define ::SolarisOS {
         return true
     }
 }
+jregisterclass {org.allbinary.logic.system.os.solaris.SolarisOS} ::SolarisOS
 
 namespace eval ::SolarisOS {
 }

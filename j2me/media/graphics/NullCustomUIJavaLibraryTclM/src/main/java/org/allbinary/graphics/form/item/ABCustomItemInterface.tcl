@@ -10,35 +10,38 @@ oo::class create ::ABCustomItemInterface {
 }
 
 oo::define ::ABCustomItemInterface {
+    method initDefaults_ABCustomItemInterface {} {
+    }
     method initFields_ABCustomItemInterface {} {
         return
     }
     
 
     method getMinimumWidth {} {
-        error [jexception AbstractMethodError getMinimumWidth]
+        ::error [jexception AbstractMethodError getMinimumWidth]
     }
     
 
     method getMinimumHeight {} {
-        error [jexception AbstractMethodError getMinimumHeight]
+        ::error [jexception AbstractMethodError getMinimumHeight]
     }
     
 
     method getLabel {} {
-        error [jexception AbstractMethodError getLabel]
+        ::error [jexception AbstractMethodError getLabel]
     }
     
 
     method paintXY {graphics x y} {
-        error [jexception AbstractMethodError paintXY]
+        ::error [jexception AbstractMethodError paintXY]
     }
     
 
     method paintUnselected {graphics x y} {
-        error [jexception AbstractMethodError paintUnselected]
+        ::error [jexception AbstractMethodError paintUnselected]
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ABCustomItemInterface} ::ABCustomItemInterface
 
 namespace eval ::ABCustomItemInterface {
 }

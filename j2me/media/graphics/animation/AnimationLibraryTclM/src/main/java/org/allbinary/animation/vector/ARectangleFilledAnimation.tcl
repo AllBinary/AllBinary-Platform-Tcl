@@ -11,16 +11,18 @@ oo::class create ::ARectangleFilledAnimation {
 }
 
 oo::define ::ARectangleFilledAnimation {
+    method initDefaults_ARectangleFilledAnimation {} {
+        my jset x 0
+        my jset y 0
+    }
     method initFields_ARectangleFilledAnimation {} {
-        my jset x 0
-        my jset y 0
-        my jset x 0
-        my jset y 0
+        
+        
         return
     }
     
-
     constructor {} {
+        my initDefaults_ARectangleFilledAnimation
         next 0 0 [[::BasicColorFactory::getInstance] jget BLACK]
         my initFields_ARectangleFilledAnimation
     }
@@ -31,9 +33,10 @@ oo::define ::ARectangleFilledAnimation {
     
 
     method paintXY {graphics unusedX unusedY} {
-        next $graphics [my jget x] [my jget y]
+        my [jsupermethod [self class] paintXY] $graphics [my jget x] [my jget y]
     }
 }
+jregisterclass {org.allbinary.animation.vector.ARectangleFilledAnimation} ::ARectangleFilledAnimation
 
 namespace eval ::ARectangleFilledAnimation {
 }

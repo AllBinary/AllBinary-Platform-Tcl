@@ -22,11 +22,14 @@ oo::class create ::VectorUtil {
 }
 
 oo::define ::VectorUtil {
+    method initDefaults_VectorUtil {} {
+    }
     method initFields_VectorUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_VectorUtil
         next
         my initFields_VectorUtil
     }
@@ -44,6 +47,7 @@ oo::define ::VectorUtil {
         return [$vector elementAt $index]
     }
 }
+jregisterclass {org.allbinary.logic.VectorUtil} ::VectorUtil
 
 namespace eval ::VectorUtil {
     variable instanceValue {}

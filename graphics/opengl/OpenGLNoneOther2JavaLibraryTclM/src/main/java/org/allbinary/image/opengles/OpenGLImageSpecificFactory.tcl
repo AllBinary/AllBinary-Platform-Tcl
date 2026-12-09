@@ -22,18 +22,22 @@ oo::class create ::OpenGLImageSpecificFactory {
 }
 
 oo::define ::OpenGLImageSpecificFactory {
-    method initFields_OpenGLImageSpecificFactory {} {
+    method initDefaults_OpenGLImageSpecificFactory {} {
         my jset updating false
+    }
+    method initFields_OpenGLImageSpecificFactory {} {
         my jset updating false
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLImageSpecificFactory
         next
         my initFields_OpenGLImageSpecificFactory
     }
     
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLImageSpecificFactory} ::OpenGLImageSpecificFactory
 
 namespace eval ::OpenGLImageSpecificFactory {
     variable instanceValue {}

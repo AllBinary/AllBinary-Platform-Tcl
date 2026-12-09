@@ -23,15 +23,19 @@ oo::class create ::ABVector {
 }
 
 oo::define ::ABVector {
+    method initDefaults_ABVector {} {
+    }
     method initFields_ABVector {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ABVector
         next
         my initFields_ABVector
     }
 }
+jregisterclass {org.allbinary.util.ABVector} ::ABVector
 
 namespace eval ::ABVector {
 }

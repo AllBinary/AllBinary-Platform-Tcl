@@ -23,17 +23,20 @@ oo::class create ::HighScoreCommandsFactory {
 }
 
 oo::define ::HighScoreCommandsFactory {
+    method initDefaults_HighScoreCommandsFactory {} {
+    }
     method initFields_HighScoreCommandsFactory {} {
         return
     }
     
     
-
     constructor {} {
-        next [jarrayfrom [list [[::HighScoreCommands::getInstance] jget PERSONAL] [[::HighScoreCommands::getInstance] jget WORLD]]]
+        my initDefaults_HighScoreCommandsFactory
+        next [jarrayfrom [list [[::HighScoreCommands::getInstance] jget PERSONAL] [[::HighScoreCommands::getInstance] jget WORLD]] {ClassOrInterfaceType}]
         my initFields_HighScoreCommandsFactory
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoreCommandsFactory} ::HighScoreCommandsFactory
 
 namespace eval ::HighScoreCommandsFactory {
     variable instanceValue {}

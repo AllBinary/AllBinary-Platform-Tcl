@@ -23,20 +23,22 @@ oo::class create ::CustomGPoint {
 }
 
 oo::define ::CustomGPoint {
+    method initDefaults_CustomGPoint {} {
+        my jset cx 0
+        my jset cy 0
+        my jset cz 0
+    }
     method initFields_CustomGPoint {} {
-        my jset cx 0
-        my jset cy 0
-        my jset cz 0
-        my jset cx 0
-        my jset cy 0
-        my jset cz 0
+        
+        
+        
         return
     }
     
     
     
-
     constructor {x y z} {
+        my initDefaults_CustomGPoint
         next $x $y $z
         my initFields_CustomGPoint
     }
@@ -71,6 +73,7 @@ oo::define ::CustomGPoint {
         return [my jget cz]
     }
 }
+jregisterclass {org.allbinary.graphics.CustomGPoint} ::CustomGPoint
 
 namespace eval ::CustomGPoint {
     variable NULL_CUSTOM_POINTValue {}

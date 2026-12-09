@@ -22,18 +22,22 @@ oo::class create ::LockedResources {
 }
 
 oo::define ::LockedResources {
-    method initFields_LockedResources {} {
+    method initDefaults_LockedResources {} {
         my jset LOCKED_DEMO_GAME_FEATURE_RESOURCE {}
+    }
+    method initFields_LockedResources {} {
         my jset LOCKED_DEMO_GAME_FEATURE_RESOURCE "/locked_demo_game_feature_64_by_64.png"
         return
     }
 
     constructor {} {
+        my initDefaults_LockedResources
         next
         my initFields_LockedResources
     }
     
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LockedResources} ::LockedResources
 
 namespace eval ::LockedResources {
     variable instanceValue {}

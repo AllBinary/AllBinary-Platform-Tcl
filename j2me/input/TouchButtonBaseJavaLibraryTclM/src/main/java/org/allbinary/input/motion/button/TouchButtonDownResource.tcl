@@ -23,17 +23,20 @@ oo::class create ::TouchButtonDownResource {
 }
 
 oo::define ::TouchButtonDownResource {
+    method initDefaults_TouchButtonDownResource {} {
+    }
     method initFields_TouchButtonDownResource {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchButtonDownResource
         next "/touch_button_down_arrow_64_by_64.png" "/touch_button_down_arrow_hint_64_by_64.png"
         my initFields_TouchButtonDownResource
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonDownResource} ::TouchButtonDownResource
 
 namespace eval ::TouchButtonDownResource {
     variable instanceValue {}

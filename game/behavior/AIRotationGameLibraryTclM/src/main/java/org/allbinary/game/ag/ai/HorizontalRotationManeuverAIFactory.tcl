@@ -22,11 +22,14 @@ oo::class create ::HorizontalRotationManeuverAIFactory {
 }
 
 oo::define ::HorizontalRotationManeuverAIFactory {
+    method initDefaults_HorizontalRotationManeuverAIFactory {} {
+    }
     method initFields_HorizontalRotationManeuverAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_HorizontalRotationManeuverAIFactory
         next
         my initFields_HorizontalRotationManeuverAIFactory
     }
@@ -36,6 +39,7 @@ oo::define ::HorizontalRotationManeuverAIFactory {
         return [::HorizontaRotationManeuverAI new $ownerLayerInterface $gameInput]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.HorizontalRotationManeuverAIFactory} ::HorizontalRotationManeuverAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::HorizontalRotationManeuverAIFactory {
 }

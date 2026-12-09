@@ -22,10 +22,13 @@ oo::class create ::ColorChangeListener {
 }
 
 oo::define ::ColorChangeListener {
+    method initDefaults_ColorChangeListener {} {
+    }
     method initFields_ColorChangeListener {} {
         return
     }
 }
+jregisterclass {org.allbinary.graphics.color.ColorChangeListener} ::ColorChangeListener {::EventListenerInterface}
 
 namespace eval ::ColorChangeListener {
 }

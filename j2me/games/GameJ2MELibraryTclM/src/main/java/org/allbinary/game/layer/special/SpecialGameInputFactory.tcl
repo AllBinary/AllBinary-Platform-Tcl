@@ -22,15 +22,19 @@ oo::class create ::SpecialGameInputFactory {
 }
 
 oo::define ::SpecialGameInputFactory {
+    method initDefaults_SpecialGameInputFactory {} {
+    }
     method initFields_SpecialGameInputFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SpecialGameInputFactory
         next
         my initFields_SpecialGameInputFactory
     }
 }
+jregisterclass {org.allbinary.game.layer.special.SpecialGameInputFactory} ::SpecialGameInputFactory
 
 namespace eval ::SpecialGameInputFactory {
     variable NO_SPECIAL_GAME_INPUTValue {}

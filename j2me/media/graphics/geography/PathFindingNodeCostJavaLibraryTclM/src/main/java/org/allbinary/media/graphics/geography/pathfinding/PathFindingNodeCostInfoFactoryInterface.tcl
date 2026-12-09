@@ -22,25 +22,37 @@ oo::class create ::PathFindingNodeCostInfoFactoryInterface {
 }
 
 oo::define ::PathFindingNodeCostInfoFactoryInterface {
+    method initDefaults_PathFindingNodeCostInfoFactoryInterface {} {
+    }
     method initFields_PathFindingNodeCostInfoFactoryInterface {} {
         return
     }
     
-
-    method getInstance {comingFromGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd} {
-        error [jexception AbstractMethodError getInstance]
+    method getInstance {args} {
+        if {[llength $args] == 4} {
+            lassign $args comingFromGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd
+        ::error [jexception AbstractMethodError getInstance]
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args comingFromGeographicMapCellPosition geographicMapCellPosition
+        ::error [jexception AbstractMethodError getInstance]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method getInstance {comingFromGeographicMapCellPosition geographicMapCellPosition} {
-        error [jexception AbstractMethodError getInstance]
-    }
     
-
-    method getTotalCost {comingFromGeographicMapCellPosition geographicMapCellPosition} {
-        error [jexception AbstractMethodError getTotalCost]
+    method getTotalCost {args} {
+        if {[llength $args] == 2} {
+            lassign $args comingFromGeographicMapCellPosition geographicMapCellPosition
+        ::error [jexception AbstractMethodError getTotalCost]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryInterface} ::PathFindingNodeCostInfoFactoryInterface {::PathFindingNodeCostInfoFactoryBaseInterface}
 
 namespace eval ::PathFindingNodeCostInfoFactoryInterface {
 }

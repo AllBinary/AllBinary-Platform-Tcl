@@ -22,20 +22,23 @@ oo::class create ::DownKeyEventListenerInterface {
 }
 
 oo::define ::DownKeyEventListenerInterface {
+    method initDefaults_DownKeyEventListenerInterface {} {
+    }
     method initFields_DownKeyEventListenerInterface {} {
         return
     }
     
 
     method onDownKeyEvent {keyInteger} {
-        error [jexception AbstractMethodError onDownKeyEvent]
+        ::error [jexception AbstractMethodError onDownKeyEvent]
     }
     
 
     method onDownKey {keyInteger} {
-        error [jexception AbstractMethodError onDownKey]
+        ::error [jexception AbstractMethodError onDownKey]
     }
 }
+jregisterclass {org.allbinary.game.input.event.DownKeyEventListenerInterface} ::DownKeyEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::DownKeyEventListenerInterface {
 }

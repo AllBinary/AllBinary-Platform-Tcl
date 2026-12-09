@@ -22,12 +22,14 @@ oo::class create ::BasicColorUtil {
 }
 
 oo::define ::BasicColorUtil {
-    method initFields_BasicColorUtil {} {
+    method initDefaults_BasicColorUtil {} {
         my jset ZERO_ARRAY {}
         my jset ALPHA 0
         my jset isAlpha false
         my jset ffOpaque false
-        my jset ZERO_ARRAY [jarray 0 {}]
+    }
+    method initFields_BasicColorUtil {} {
+        my jset ZERO_ARRAY [jarray 0 {} {ClassOrInterfaceType}]
         my jset ALPHA 0xFF000000
         my jset isAlpha true
         my jset ffOpaque true
@@ -35,6 +37,7 @@ oo::define ::BasicColorUtil {
     }
 
     constructor {} {
+        my initDefaults_BasicColorUtil
         next
         my initFields_BasicColorUtil
     }
@@ -48,27 +51,28 @@ oo::define ::BasicColorUtil {
                 set value [my jget ALPHA]
             }
         }
-        set value [expr {([jint [expr {$red << 16}]]) | $value}]
-        set value [expr {([jint [expr {$green << 8}]]) | $value}]
+        set value [expr {[jint [expr {$red << 16}]] | $value}]
+        set value [expr {[jint [expr {$green << 8}]] | $value}]
         set value [expr {$blue | $value}]
         return $value
     }
     
 
     method getARGB {alphaValue r g b} {
-        return [jint [expr {[jint [expr {[jint [expr {([expr {([jint [expr {$alphaValue << 24}]]) & [my jget ALPHA]}]) + ([expr {([jint [expr {$r << 16}]]) & 0x00FF0000}])}]] + ([expr {([jint [expr {$g << 8}]]) & 0x0000FF00}])}]] + ([expr {$b & 0x000000FF}])}]]
+        return [jint [expr {[jint [expr {[jint [expr {[expr {[jint [expr {$alphaValue << 24}]] & [my jget ALPHA]}] + [expr {[jint [expr {$r << 16}]] & 0x00FF0000}]}]] + [expr {[jint [expr {$g << 8}]] & 0x0000FF00}]}]] + [expr {$b & 0x000000FF}]}]]
     }
     
 
     method get {alphaValue color} {
-        return [jint [expr {([expr {([jint [expr {$alphaValue << 24}]]) & [my jget ALPHA]}]) + $color}]]
+        return [jint [expr {[expr {[jint [expr {$alphaValue << 24}]] & [my jget ALPHA]}] + $color}]]
     }
     
 
     method invert {color} {
-        return [expr {([jint [expr {0xFFFFFF - $color}]]) | [my jget ALPHA]}]
+        return [expr {[jint [expr {0xFFFFFF - $color}]] | [my jget ALPHA]}]
     }
 }
+jregisterclass {org.allbinary.graphics.color.BasicColorUtil} ::BasicColorUtil
 
 namespace eval ::BasicColorUtil {
     variable instanceValue {}

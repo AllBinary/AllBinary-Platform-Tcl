@@ -23,12 +23,14 @@ oo::class create ::RTSPlayerFireGameInputProcessor {
 }
 
 oo::define ::RTSPlayerFireGameInputProcessor {
+    method initDefaults_RTSPlayerFireGameInputProcessor {} {
+    }
     method initFields_RTSPlayerFireGameInputProcessor {} {
         return
     }
     
-
     constructor {rtsPlayerGameInput} {
+        my initDefaults_RTSPlayerFireGameInputProcessor
         next $rtsPlayerGameInput
         my initFields_RTSPlayerFireGameInputProcessor
     }
@@ -38,6 +40,7 @@ oo::define ::RTSPlayerFireGameInputProcessor {
         [my jget rtsPlayerGameInput] addForRemoval $gameKeyEvent
     }
 }
+jregisterclass {org.allbinary.game.input.RTSPlayerFireGameInputProcessor} ::RTSPlayerFireGameInputProcessor
 
 namespace eval ::RTSPlayerFireGameInputProcessor {
 }

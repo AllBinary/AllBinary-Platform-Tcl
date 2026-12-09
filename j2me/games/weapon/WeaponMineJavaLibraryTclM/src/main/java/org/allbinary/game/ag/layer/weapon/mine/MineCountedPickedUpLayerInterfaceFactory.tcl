@@ -54,7 +54,7 @@ oo::define ::MineCountedPickedUpLayerInterfaceFactory {
         set sourceLayerInterface [$hashtable get [[my jget smallIntegerSingletonFactory] getAt 0]]
         set angle [$hashtable get [[my jget smallIntegerSingletonFactory] getAt 1]]
         set scoreableInterface $sourceLayerInterface
-        return [[my jget weaponLayerCircularStaticPool] getInstanceWeaponLayer $sourceLayerInterface $x $y $z [jint [junbox $angle intValue]] 0 [my jget weaponProperties] $scoreableInterface]
+        return [[my jget weaponLayerCircularStaticPool] getInstanceWeaponLayer $sourceLayerInterface $x $y $z [junbox $angle intValue] 0 [my jget weaponProperties] $scoreableInterface]
             return
         }
         return [next {*}$args]

@@ -11,12 +11,14 @@ oo::class create ::NullIndexedAnimation {
 }
 
 oo::define ::NullIndexedAnimation {
+    method initDefaults_NullIndexedAnimation {} {
+    }
     method initFields_NullIndexedAnimation {} {
         return
     }
     
-
     constructor {animationBehavior} {
+        my initDefaults_NullIndexedAnimation
         next $animationBehavior
         my initFields_NullIndexedAnimation
     }
@@ -26,6 +28,7 @@ oo::define ::NullIndexedAnimation {
         return 0
     }
 }
+jregisterclass {org.allbinary.animation.NullIndexedAnimation} ::NullIndexedAnimation
 
 namespace eval ::NullIndexedAnimation {
 }

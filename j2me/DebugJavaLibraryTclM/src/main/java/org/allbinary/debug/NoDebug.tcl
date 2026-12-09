@@ -22,11 +22,14 @@ oo::class create ::NoDebug {
 }
 
 oo::define ::NoDebug {
+    method initDefaults_NoDebug {} {
+    }
     method initFields_NoDebug {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NoDebug
         next
         my initFields_NoDebug
     }
@@ -55,6 +58,7 @@ oo::define ::NoDebug {
         return false
     }
 }
+jregisterclass {org.allbinary.debug.NoDebug} ::NoDebug {::DebugInterface}
 
 namespace eval ::NoDebug {
     variable SINGLETONValue {}

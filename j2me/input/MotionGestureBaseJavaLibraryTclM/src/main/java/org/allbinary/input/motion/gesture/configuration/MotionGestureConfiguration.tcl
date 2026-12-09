@@ -22,7 +22,7 @@ oo::class create ::MotionGestureConfiguration {
 }
 
 oo::define ::MotionGestureConfiguration {
-    method initFields_MotionGestureConfiguration {} {
+    method initDefaults_MotionGestureConfiguration {} {
         my jset diagonalMotionGestureAllowed false
         my jset diagonalTolerance 0
         my jset minimumMotionGesture 0
@@ -31,6 +31,8 @@ oo::define ::MotionGestureConfiguration {
         my jset executingActions false
         my jset mouseButtonMask 0
         my jset activeCommands {}
+    }
+    method initFields_MotionGestureConfiguration {} {
         my jset diagonalMotionGestureAllowed true
         my jset diagonalTolerance 7
         my jset minimumMotionGesture 9
@@ -42,8 +44,8 @@ oo::define ::MotionGestureConfiguration {
         return
     }
     
-
     constructor {} {
+        my initDefaults_MotionGestureConfiguration
         next
         my initFields_MotionGestureConfiguration
     }
@@ -133,6 +135,7 @@ oo::define ::MotionGestureConfiguration {
         my jset mouseButtonMask $mouseButtonMask
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration} ::MotionGestureConfiguration
 
 namespace eval ::MotionGestureConfiguration {
 }

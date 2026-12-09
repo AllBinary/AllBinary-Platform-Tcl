@@ -22,18 +22,22 @@ oo::class create ::SWTProcessorUtil {
 }
 
 oo::define ::SWTProcessorUtil {
-    method initFields_SWTProcessorUtil {} {
+    method initDefaults_SWTProcessorUtil {} {
         my jset swtProcessor {}
+    }
+    method initFields_SWTProcessorUtil {} {
         my jset swtProcessor [::SWTProcessor::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_SWTProcessorUtil
         next
         my initFields_SWTProcessorUtil
     }
     
 }
+jregisterclass {org.allbinary.emulator.swt.SWTProcessorUtil} ::SWTProcessorUtil
 
 namespace eval ::SWTProcessorUtil {
     variable instanceValue {}

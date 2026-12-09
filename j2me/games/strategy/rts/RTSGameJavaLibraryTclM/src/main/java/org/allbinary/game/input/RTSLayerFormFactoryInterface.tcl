@@ -22,15 +22,18 @@ oo::class create ::RTSLayerFormFactoryInterface {
 }
 
 oo::define ::RTSLayerFormFactoryInterface {
+    method initDefaults_RTSLayerFormFactoryInterface {} {
+    }
     method initFields_RTSLayerFormFactoryInterface {} {
         return
     }
     
 
     method getInstance {rtsLayer} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.game.input.RTSLayerFormFactoryInterface} ::RTSLayerFormFactoryInterface
 
 namespace eval ::RTSLayerFormFactoryInterface {
 }

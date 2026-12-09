@@ -23,11 +23,14 @@ oo::class create ::LogFactory {
 }
 
 oo::define ::LogFactory {
+    method initDefaults_LogFactory {} {
+    }
     method initFields_LogFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LogFactory
         next
         my initFields_LogFactory
     }
@@ -35,6 +38,7 @@ oo::define ::LogFactory {
     
     
 }
+jregisterclass {org.allbinary.logic.communication.log.LogFactory} ::LogFactory
 
 namespace eval ::LogFactory {
     variable LOGValue {}

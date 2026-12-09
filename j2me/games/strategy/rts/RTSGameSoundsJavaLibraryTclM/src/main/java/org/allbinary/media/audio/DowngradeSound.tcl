@@ -22,17 +22,20 @@ oo::class create ::DowngradeSound {
 }
 
 oo::define ::DowngradeSound {
+    method initDefaults_DowngradeSound {} {
+    }
     method initFields_DowngradeSound {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_DowngradeSound
         next "resource:/wav/downgrade.wav"
         my initFields_DowngradeSound
     }
     
 }
+jregisterclass {org.allbinary.media.audio.DowngradeSound} ::DowngradeSound
 
 namespace eval ::DowngradeSound {
     variable soundInterfaceValue {}

@@ -23,12 +23,14 @@ oo::class create ::GameFeatureCanvas {
 }
 
 oo::define ::GameFeatureCanvas {
+    method initDefaults_GameFeatureCanvas {} {
+    }
     method initFields_GameFeatureCanvas {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameFeatureCanvas
         next
         my initFields_GameFeatureCanvas
     }
@@ -37,6 +39,7 @@ oo::define ::GameFeatureCanvas {
     method paint {graphics} {
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.GameFeatureCanvas} ::GameFeatureCanvas
 
 namespace eval ::GameFeatureCanvas {
 }

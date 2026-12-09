@@ -22,20 +22,24 @@ oo::class create ::OrthogonalLightingOpenGLProcessorFactory {
 }
 
 oo::define ::OrthogonalLightingOpenGLProcessorFactory {
-    method initFields_OrthogonalLightingOpenGLProcessorFactory {} {
+    method initDefaults_OrthogonalLightingOpenGLProcessorFactory {} {
         my jset sceneLightingOrthogonalModeOpenGLProcessor {}
         my jset sceneLightsOrthogonalModeOpenGLProcessor {}
+    }
+    method initFields_OrthogonalLightingOpenGLProcessorFactory {} {
         my jset sceneLightingOrthogonalModeOpenGLProcessor [::NullOpenGLProcessorFactory::getInstance]
         my jset sceneLightsOrthogonalModeOpenGLProcessor [::NullOpenGLProcessorFactory::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_OrthogonalLightingOpenGLProcessorFactory
         next
         my initFields_OrthogonalLightingOpenGLProcessorFactory
     }
     
 }
+jregisterclass {org.allbinary.graphics.opengles.OrthogonalLightingOpenGLProcessorFactory} ::OrthogonalLightingOpenGLProcessorFactory
 
 namespace eval ::OrthogonalLightingOpenGLProcessorFactory {
     variable instanceValue {}

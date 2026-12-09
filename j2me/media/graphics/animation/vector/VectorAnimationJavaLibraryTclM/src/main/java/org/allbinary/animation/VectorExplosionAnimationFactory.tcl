@@ -22,18 +22,20 @@ oo::class create ::VectorExplosionAnimationFactory {
 }
 
 oo::define ::VectorExplosionAnimationFactory {
-    method initFields_VectorExplosionAnimationFactory {} {
+    method initDefaults_VectorExplosionAnimationFactory {} {
         my jset vectorExplosionGenerator {}
         my jset basicColor {}
         my jset animationBehaviorFactory {}
+    }
+    method initFields_VectorExplosionAnimationFactory {} {
         my jset vectorExplosionGenerator [::VectorExplosionGenerator::getInstance]
         my jset basicColor [[::BasicColorFactory::getInstance] jget WHITE]
         
         return
     }
     
-
     constructor {basicColor animationBehaviorFactory} {
+        my initDefaults_VectorExplosionAnimationFactory
         next
         my initFields_VectorExplosionAnimationFactory
         my jset animationBehaviorFactory $animationBehaviorFactory
@@ -59,6 +61,7 @@ oo::define ::VectorExplosionAnimationFactory {
         return [my jget basicColor]
     }
 }
+jregisterclass {org.allbinary.animation.VectorExplosionAnimationFactory} ::VectorExplosionAnimationFactory {::ProceduralAnimationInterfaceFactoryInterface}
 
 namespace eval ::VectorExplosionAnimationFactory {
 }

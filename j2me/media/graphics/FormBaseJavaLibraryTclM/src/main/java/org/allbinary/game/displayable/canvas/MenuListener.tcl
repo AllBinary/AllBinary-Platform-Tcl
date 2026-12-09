@@ -22,20 +22,23 @@ oo::class create ::MenuListener {
 }
 
 oo::define ::MenuListener {
+    method initDefaults_MenuListener {} {
+    }
     method initFields_MenuListener {} {
         return
     }
     
 
     method open {} {
-        error [jexception AbstractMethodError open]
+        ::error [jexception AbstractMethodError open]
     }
     
 
     method close {} {
-        error [jexception AbstractMethodError close]
+        ::error [jexception AbstractMethodError close]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.MenuListener} ::MenuListener {::GameKeyEventSourceInterface}
 
 namespace eval ::MenuListener {
 }

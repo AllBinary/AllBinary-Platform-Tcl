@@ -23,26 +23,32 @@ oo::class create ::InitGameProcessor {
 }
 
 oo::define ::InitGameProcessor {
-    method initFields_InitGameProcessor {} {
+    method initDefaults_InitGameProcessor {} {
         my jset gameCanvas {}
+    }
+    method initFields_InitGameProcessor {} {
         
         return
     }
     
-
     constructor {gameCanvas} {
+        my initDefaults_InitGameProcessor
         next
         my initFields_InitGameProcessor
         my jset gameCanvas $gameCanvas
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         if {[[::ProgressCanvasFactory::getInstance] isInGame]} {
             [my jget gameCanvas] setProcessGameProcessorInit
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.InitGameProcessor} ::InitGameProcessor
 
 namespace eval ::InitGameProcessor {
 }

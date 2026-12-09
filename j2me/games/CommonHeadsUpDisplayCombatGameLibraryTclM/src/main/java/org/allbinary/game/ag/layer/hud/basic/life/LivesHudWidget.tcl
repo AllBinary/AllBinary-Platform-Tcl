@@ -23,46 +23,48 @@ oo::class create ::LivesHudWidget {
 }
 
 oo::define ::LivesHudWidget {
-    method initFields_LivesHudWidget {} {
+    method initDefaults_LivesHudWidget {} {
         my jset lifeInterface {}
         my jset xArray {}
         my jset animationInterface {}
+    }
+    method initFields_LivesHudWidget {} {
         
         
         
         return
     }
     
-
     constructor {animationInterface lifeInterface location direction} {
+        my initDefaults_LivesHudWidget
         next $location $direction 2 [[::BasicColorFactory::getInstance] jget WHITE]
         my initFields_LivesHudWidget
         my jset lifeInterface $lifeInterface
         set size [jint [[my getLifeInterface] getMaxlives]]
-        my jset xArray [jarray $size 0]
+        my jset xArray [jarray $size 0 {INT}]
         my jset animationInterface $animationInterface
-        my jset updateMaxWidth [expr {[[my jget lifeInterface] getMaxlives] * 16}]
+        my jset updateMaxWidth [jint [expr {[jint [[my jget lifeInterface] getMaxlives]] * 16}]]
         my jset updateMaxHeight 16
     }
     
 
     method updateMeasurement {graphics} {
-        next $graphics
+        my [jsupermethod [self class] updateMeasurement] $graphics
         set maxLives [jint [[my getLifeInterface] getMaxlives]]
         for {set index 0} {[expr {$index < $maxLives}]} {jpostincr index 1} {
-            [my jget xArray] set $index [expr {[my getX] + ([jint [expr {$index * 16}]])}]
+            [my jget xArray] set $index [jint [expr {[my getX] + [jint [expr {$index * 16}]]}]]
         }
     }
     
 
     method onDisplayChangeEvent {displayChangeEvent} {
-        next $displayChangeEvent
+        my [jsupermethod [self class] onDisplayChangeEvent] $displayChangeEvent
         my jset myFontProcessor [my jget updateMyFontProcessor]
     }
     
 
     method setX {x} {
-        next $x
+        my [jsupermethod [self class] setX] $x
         my jset myFontProcessor [my jget updateMyFontProcessor]
     }
     
@@ -83,6 +85,7 @@ oo::define ::LivesHudWidget {
         return [my jget lifeInterface]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.life.LivesHudWidget} ::LivesHudWidget {::PaintableInterface}
 
 namespace eval ::LivesHudWidget {
 }

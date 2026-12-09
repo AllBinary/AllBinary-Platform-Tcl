@@ -22,60 +22,63 @@ oo::class create ::MotionGestureEventListener {
 }
 
 oo::define ::MotionGestureEventListener {
+    method initDefaults_MotionGestureEventListener {} {
+    }
     method initFields_MotionGestureEventListener {} {
         return
     }
     
 
     method onPressedMotionGestureEvent {ev} {
-        error [jexception AbstractMethodError onPressedMotionGestureEvent]
+        ::error [jexception AbstractMethodError onPressedMotionGestureEvent]
     }
     
 
     method onUpMotionGestureEvent {ev} {
-        error [jexception AbstractMethodError onUpMotionGestureEvent]
+        ::error [jexception AbstractMethodError onUpMotionGestureEvent]
     }
     
 
     method onDownMotionGestureEvent {ev} {
-        error [jexception AbstractMethodError onDownMotionGestureEvent]
+        ::error [jexception AbstractMethodError onDownMotionGestureEvent]
     }
     
 
     method onLeftMotionGestureEvent {ev} {
-        error [jexception AbstractMethodError onLeftMotionGestureEvent]
+        ::error [jexception AbstractMethodError onLeftMotionGestureEvent]
     }
     
 
     method onRightMotionGestureEvent {ev} {
-        error [jexception AbstractMethodError onRightMotionGestureEvent]
+        ::error [jexception AbstractMethodError onRightMotionGestureEvent]
     }
     
 
     method onDiagonalDownRightMotionGestureEvent {ev} {
-        error [jexception AbstractMethodError onDiagonalDownRightMotionGestureEvent]
+        ::error [jexception AbstractMethodError onDiagonalDownRightMotionGestureEvent]
     }
     
 
     method onDiagonalDownLeftMotionGestureEvent {ev} {
-        error [jexception AbstractMethodError onDiagonalDownLeftMotionGestureEvent]
+        ::error [jexception AbstractMethodError onDiagonalDownLeftMotionGestureEvent]
     }
     
 
     method onDiagonalUpRightMotionGestureEvent {ev} {
-        error [jexception AbstractMethodError onDiagonalUpRightMotionGestureEvent]
+        ::error [jexception AbstractMethodError onDiagonalUpRightMotionGestureEvent]
     }
     
 
     method onDiagonalUpLeftMotionGestureEvent {ev} {
-        error [jexception AbstractMethodError onDiagonalUpLeftMotionGestureEvent]
+        ::error [jexception AbstractMethodError onDiagonalUpLeftMotionGestureEvent]
     }
     
 
     method released {ev} {
-        error [jexception AbstractMethodError released]
+        ::error [jexception AbstractMethodError released]
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.observer.MotionGestureEventListener} ::MotionGestureEventListener {::BaseMotionGestureEventListener}
 
 namespace eval ::MotionGestureEventListener {
 }

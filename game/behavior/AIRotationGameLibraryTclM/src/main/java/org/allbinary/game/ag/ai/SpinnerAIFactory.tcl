@@ -22,21 +22,25 @@ oo::class create ::SpinnerAIFactory {
 }
 
 oo::define ::SpinnerAIFactory {
+    method initDefaults_SpinnerAIFactory {} {
+    }
     method initFields_SpinnerAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SpinnerAIFactory
         next
         my initFields_SpinnerAIFactory
     }
     
 
     method getInstance {hashtable ownerLayerInterface gameInput} {
-        set direction [jarrayfrom [list [::Canvas::staticGet_LEFT]]]
+        set direction [jarrayfrom [list [::Canvas::staticGet_LEFT]] {INT}]
         return [::SpinnerAI new $direction $ownerLayerInterface $gameInput]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.SpinnerAIFactory} ::SpinnerAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::SpinnerAIFactory {
 }

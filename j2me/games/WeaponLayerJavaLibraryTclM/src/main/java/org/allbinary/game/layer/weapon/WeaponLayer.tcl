@@ -23,7 +23,7 @@ oo::class create ::WeaponLayer {
 }
 
 oo::define ::WeaponLayer {
-    method initFields_WeaponLayer {} {
+    method initDefaults_WeaponLayer {} {
         my jset animationInterface {}
         my jset initAnimationInterface {}
         my jset destroyedAnimationInterface {}
@@ -36,12 +36,14 @@ oo::define ::WeaponLayer {
         my jset weaponProperties {}
         my jset multiPlayerType 0
         my jset collidableWeaponBehavior {}
+    }
+    method initFields_WeaponLayer {} {
         my jset animationInterface [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
         
         
         my jset sourceLayerInterface [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]
-        my jset totalDamage 0
-        my jset initDamage 0
+        
+        
         my jset destroyed true
         my jset scoreableInterface [::NoScoreable::getInstance]
         
@@ -51,8 +53,8 @@ oo::define ::WeaponLayer {
         return
     }
     
-
     constructor {name remoteInfo multiPlayerType movement animationInterface destroyedAnimationInterface rectangle viewPosition} {
+        my initDefaults_WeaponLayer
         next $remoteInfo [[::BasicGroupFactory::getInstance] jget NONE_ARRAY] $name $rectangle $viewPosition
         my initFields_WeaponLayer
         my jset initAnimationInterface $animationInterface
@@ -64,7 +66,7 @@ oo::define ::WeaponLayer {
     
 
     method setCollidableInferface {collidableInferface} {
-        next $collidableInferface
+        my [jsupermethod [self class] setCollidableInferface] $collidableInferface
         my jset collidableWeaponBehavior [my getCollidableInferface]
     }
     
@@ -75,8 +77,9 @@ oo::define ::WeaponLayer {
         my jset z $z
     }
     
-
-    method init {sourceLayerInterface angle otherAngle weaponProperties scoreable} {
+    method init {args} {
+        if {[llength $args] == 5} {
+            lassign $args sourceLayerInterface angle otherAngle weaponProperties scoreable
         my setWeaponPropertiesP $weaponProperties
         my setReadyForExplosion false
         my setAnimationInterface [my getInitAnimationInterfaceP]
@@ -90,6 +93,9 @@ oo::define ::WeaponLayer {
         my jset initDamage [$weaponProperties getDamage]
         my setDestroyed false
         [my jget movement] init [$weaponProperties getSpeed] $angle $otherAngle
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -108,7 +114,7 @@ oo::define ::WeaponLayer {
             if {[my isReadyForExplosion]} {
                 set indexedAnimationInterface [my getAnimationInterface]
                 set currentFrame [$indexedAnimationInterface getFrame]
-                if {[expr {$currentFrame < [expr {[$indexedAnimationInterface getAnimationSize] - 1}]}]} {
+                if {[expr {$currentFrame < [jint [expr {[$indexedAnimationInterface getAnimationSize] - 1}]]}]} {
                     $indexedAnimationInterface nextFrame
                 } else {
                     my setDestroyed true
@@ -125,7 +131,7 @@ oo::define ::WeaponLayer {
             }
         }
         [my jget movement] process [self]
-        my jset totalDamage [jint [expr {[my jget totalDamage] + [[my jget weaponProperties] getDissipation]}]]
+        my jset totalDamage [jint [expr {[my jget totalDamage] + [jint [[my jget weaponProperties] getDissipation]]}]]
     }
     
 
@@ -140,7 +146,7 @@ oo::define ::WeaponLayer {
     
 
     method givePoints {total} {
-        [my jget scoreableInterface] addPoints [expr {[[::GameConfigurationUtil::getInstance] getCompetitionValue] * $total}]
+        [my jget scoreableInterface] addPoints [jint [expr {[[::GameConfigurationUtil::getInstance] getCompetitionValue] * $total}]]
     }
     
 
@@ -152,14 +158,18 @@ oo::define ::WeaponLayer {
         }
     }
     
-
-    method getDamage {damageType} {
+    method getDamage {args} {
+        if {[llength $args] == 1} {
+            lassign $args damageType
         if {[expr {![my isExhausted]}]} {
             set total [jint [expr {[my getInitDamage] - [my jget totalDamage]}]]
             my givePoints $total
             return $total
         }
         return 0
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -211,16 +221,20 @@ oo::define ::WeaponLayer {
         my jset sourceLayerInterface $sourceLayerInterface
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         set viewPosition [my getViewPosition]
-        [my jget animationInterface] paintXY $graphics [expr {[$viewPosition getX] - [my getHalfWidth]}] [expr {[$viewPosition getY] - [my getHalfHeight]}]
+        [my jget animationInterface] paintXY $graphics [jint [expr {[$viewPosition getX] - [my getHalfWidth]}]] [jint [expr {[$viewPosition getY] - [my getHalfHeight]}]]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method paintThreed {graphics} {
         set viewPosition [my getViewPosition]
-        [my jget animationInterface] paintThreedXYZ $graphics [expr {[$viewPosition getX] - [my getHalfWidth]}] [expr {[$viewPosition getY] - [my getHalfHeight]}] [expr {[$viewPosition getZ] - [my getHalfDepth]}]
+        [my jget animationInterface] paintThreedXYZ $graphics [jint [expr {[$viewPosition getX] - [my getHalfWidth]}]] [jint [expr {[$viewPosition getY] - [my getHalfHeight]}]] [jint [expr {[$viewPosition getZ] - [my getHalfDepth]}]]
     }
     
 
@@ -259,11 +273,16 @@ oo::define ::WeaponLayer {
         return true
     }
     
-
-    method set {gl} {
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
         [my jget initAnimationInterface] set $gl
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.weapon.WeaponLayer} ::WeaponLayer {::TickableInterface}
 
 namespace eval ::WeaponLayer {
     proc getStaticType {} {

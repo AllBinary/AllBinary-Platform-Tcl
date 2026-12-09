@@ -22,10 +22,13 @@ oo::class create ::FireWireInterface {
 }
 
 oo::define ::FireWireInterface {
+    method initDefaults_FireWireInterface {} {
+    }
     method initFields_FireWireInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.interfaces.FireWireInterface} ::FireWireInterface
 
 namespace eval ::FireWireInterface {
 }

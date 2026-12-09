@@ -22,19 +22,22 @@ oo::class create ::LifeResources {
 }
 
 oo::define ::LifeResources {
-    method initFields_LifeResources {} {
+    method initDefaults_LifeResources {} {
         my jset RESOURCE {}
+    }
+    method initFields_LifeResources {} {
         my jset RESOURCE "life_drop_20_by_20.png"
         return
     }
     
-
     constructor {} {
+        my initDefaults_LifeResources
         next
         my initFields_LifeResources
     }
     
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.life.LifeResources} ::LifeResources
 
 namespace eval ::LifeResources {
     variable SINGLETONValue {}

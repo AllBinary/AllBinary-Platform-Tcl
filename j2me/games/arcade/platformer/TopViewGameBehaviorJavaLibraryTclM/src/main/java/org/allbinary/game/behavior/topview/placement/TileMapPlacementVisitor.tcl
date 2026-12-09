@@ -22,11 +22,14 @@ oo::class create ::TileMapPlacementVisitor {
 }
 
 oo::define ::TileMapPlacementVisitor {
+    method initDefaults_TileMapPlacementVisitor {} {
+    }
     method initFields_TileMapPlacementVisitor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TileMapPlacementVisitor
         next
         my initFields_TileMapPlacementVisitor
     }
@@ -35,6 +38,7 @@ oo::define ::TileMapPlacementVisitor {
     method visit {lastMap mapData} {
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor} ::TileMapPlacementVisitor
 
 namespace eval ::TileMapPlacementVisitor {
 }

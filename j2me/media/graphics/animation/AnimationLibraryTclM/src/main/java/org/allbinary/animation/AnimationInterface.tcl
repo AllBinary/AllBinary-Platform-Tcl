@@ -22,20 +22,23 @@ oo::class create ::AnimationInterface {
 }
 
 oo::define ::AnimationInterface {
+    method initDefaults_AnimationInterface {} {
+    }
     method initFields_AnimationInterface {} {
         return
     }
     
 
     method nextFrame {} {
-        error [jexception AbstractMethodError nextFrame]
+        ::error [jexception AbstractMethodError nextFrame]
     }
     
 
     method paintThreedXYZ {graphics x y z} {
-        error [jexception AbstractMethodError paintThreedXYZ]
+        ::error [jexception AbstractMethodError paintThreedXYZ]
     }
 }
+jregisterclass {org.allbinary.animation.AnimationInterface} ::AnimationInterface {::LocationPaintableInterface}
 
 namespace eval ::AnimationInterface {
 }

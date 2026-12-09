@@ -23,32 +23,39 @@ oo::class create ::AdjustedRightToLeftImageAnimation {
 }
 
 oo::define ::AdjustedRightToLeftImageAnimation {
+    method initDefaults_AdjustedRightToLeftImageAnimation {} {
+        my jset dx 0
+        my jset dy 0
+    }
     method initFields_AdjustedRightToLeftImageAnimation {} {
-        my jset dx 0
-        my jset dy 0
-        my jset dx 0
-        my jset dy 0
+        
+        
         return
     }
     
-
     constructor {image dx dy animationBehavior} {
+        my initDefaults_AdjustedRightToLeftImageAnimation
         next $image $animationBehavior
         my initFields_AdjustedRightToLeftImageAnimation
         my init $dx $dy
     }
     
-
-    method init {dx dy} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args dx dy
         my jset dx $dx
         my jset dy $dy
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method paintXY {graphics x y} {
-        next $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
+        my [jsupermethod [self class] paintXY] $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
     }
 }
+jregisterclass {org.allbinary.animation.image.AdjustedRightToLeftImageAnimation} ::AdjustedRightToLeftImageAnimation
 
 namespace eval ::AdjustedRightToLeftImageAnimation {
 }

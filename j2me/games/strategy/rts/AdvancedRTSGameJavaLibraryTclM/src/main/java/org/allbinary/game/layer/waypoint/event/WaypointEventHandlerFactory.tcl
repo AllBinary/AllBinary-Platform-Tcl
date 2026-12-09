@@ -22,17 +22,21 @@ oo::class create ::WaypointEventHandlerFactory {
 }
 
 oo::define ::WaypointEventHandlerFactory {
+    method initDefaults_WaypointEventHandlerFactory {} {
+    }
     method initFields_WaypointEventHandlerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_WaypointEventHandlerFactory
         next
         my initFields_WaypointEventHandlerFactory
     }
     
     
 }
+jregisterclass {org.allbinary.game.layer.waypoint.event.WaypointEventHandlerFactory} ::WaypointEventHandlerFactory
 
 namespace eval ::WaypointEventHandlerFactory {
     variable eventHandlerArrayValue {}
@@ -42,7 +46,7 @@ namespace eval ::WaypointEventHandlerFactory {
         variable eventHandlerArraySet
         if {!$eventHandlerArraySet} {
             set eventHandlerArraySet 1
-            set eventHandlerArrayValue [jarrayfrom [list [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new]]]
+            set eventHandlerArrayValue [jarrayfrom [list [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new] [::WaypointEventHandler new]] {ClassOrInterfaceType}]
         }
         return $eventHandlerArrayValue
     }

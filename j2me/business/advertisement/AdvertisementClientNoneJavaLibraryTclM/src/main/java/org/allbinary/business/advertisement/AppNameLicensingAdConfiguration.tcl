@@ -11,16 +11,19 @@ oo::class create ::AppNameLicensingAdConfiguration {
 }
 
 oo::define ::AppNameLicensingAdConfiguration {
+    method initDefaults_AppNameLicensingAdConfiguration {} {
+    }
     method initFields_AppNameLicensingAdConfiguration {} {
         return
     }
     
-
     constructor {} {
-        next [jarrayfrom [list [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING]]]
+        my initDefaults_AppNameLicensingAdConfiguration
+        next [jarrayfrom [list [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING]] {ClassOrInterfaceType}]
         my initFields_AppNameLicensingAdConfiguration
     }
 }
+jregisterclass {org.allbinary.business.advertisement.AppNameLicensingAdConfiguration} ::AppNameLicensingAdConfiguration
 
 namespace eval ::AppNameLicensingAdConfiguration {
 }

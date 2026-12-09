@@ -22,15 +22,18 @@ oo::class create ::ShaderUpdater {
 }
 
 oo::define ::ShaderUpdater {
-    method initFields_ShaderUpdater {} {
+    method initDefaults_ShaderUpdater {} {
         my jset commonStrings {}
         my jset rendererStrings {}
+    }
+    method initFields_ShaderUpdater {} {
         my jset commonStrings [::CommonStrings::getInstance]
         my jset rendererStrings [::RendererStrings::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_ShaderUpdater
         next
         my initFields_ShaderUpdater
     }
@@ -40,6 +43,7 @@ oo::define ::ShaderUpdater {
     method onSurfaceCreated {gl eglConfig} {
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.ShaderUpdater} ::ShaderUpdater
 
 namespace eval ::ShaderUpdater {
     variable instanceValue {}

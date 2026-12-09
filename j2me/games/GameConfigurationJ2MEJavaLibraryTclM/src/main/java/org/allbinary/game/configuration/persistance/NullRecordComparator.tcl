@@ -22,11 +22,14 @@ oo::class create ::NullRecordComparator {
 }
 
 oo::define ::NullRecordComparator {
+    method initDefaults_NullRecordComparator {} {
+    }
     method initFields_NullRecordComparator {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullRecordComparator
         next
         my initFields_NullRecordComparator
     }
@@ -36,6 +39,7 @@ oo::define ::NullRecordComparator {
         return 0
     }
 }
+jregisterclass {org.allbinary.game.configuration.persistance.NullRecordComparator} ::NullRecordComparator {::RecordComparator}
 
 namespace eval ::NullRecordComparator {
     variable NULL_RECORD_COMPARATORValue {}
@@ -55,6 +59,9 @@ namespace eval ::NullRecordComparator {
         set NULL_RECORD_COMPARATORSet 1
         set NULL_RECORD_COMPARATORValue $value
     }
+    proc staticGet_EQUIVALENT {} {::RecordComparator::staticGet_EQUIVALENT}
+    proc staticGet_FOLLOWS {} {::RecordComparator::staticGet_FOLLOWS}
+    proc staticGet_PRECEDES {} {::RecordComparator::staticGet_PRECEDES}
 }
 
 

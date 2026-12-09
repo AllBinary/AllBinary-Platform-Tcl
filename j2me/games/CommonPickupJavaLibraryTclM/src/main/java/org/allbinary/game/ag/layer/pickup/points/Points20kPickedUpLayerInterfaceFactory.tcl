@@ -23,15 +23,17 @@ oo::class create ::Points20kPickedUpLayerInterfaceFactory {
 }
 
 oo::define ::Points20kPickedUpLayerInterfaceFactory {
-    method initFields_Points20kPickedUpLayerInterfaceFactory {} {
+    method initDefaults_Points20kPickedUpLayerInterfaceFactory {} {
         my jset pool {}
-        my jset pool [::PointsLayerCircularStaticPool new [::PointsLayerFactory new [expr {[[::GameConfigurationUtil::getInstance] getCompetitionValue] * 20000}]] 1]
+    }
+    method initFields_Points20kPickedUpLayerInterfaceFactory {} {
+        my jset pool [::PointsLayerCircularStaticPool new [::PointsLayerFactory new [jint [expr {[[::GameConfigurationUtil::getInstance] getCompetitionValue] * 20000}]]] 1]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_Points20kPickedUpLayerInterfaceFactory
         next [[::PickedUpLayerTypeFactory::getInstance] jget POINTS] [::IconLayerFactory::getInstance [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::PointsResources::getInstance] jget RESOURCE_2]] getInstance 0] 10 10] [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::PointsResources::getInstance] jget RESOURCE_2]] getInstance 0]
         my initFields_Points20kPickedUpLayerInterfaceFactory
     }
@@ -47,6 +49,7 @@ oo::define ::Points20kPickedUpLayerInterfaceFactory {
         [my jget pool] visit $sourceLayerInterface
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.points.Points20kPickedUpLayerInterfaceFactory} ::Points20kPickedUpLayerInterfaceFactory {::PickupProcessorInterface}
 
 namespace eval ::Points20kPickedUpLayerInterfaceFactory {
     variable pickedUpLayerInterfaceFactoryInterfaceValue {}

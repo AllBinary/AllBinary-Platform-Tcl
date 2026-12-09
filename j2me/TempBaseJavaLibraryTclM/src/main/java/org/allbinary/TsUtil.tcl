@@ -23,11 +23,14 @@ oo::class create ::TsUtil {
 }
 
 oo::define ::TsUtil {
+    method initDefaults_TsUtil {} {
+    }
     method initFields_TsUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TsUtil
         next
         my initFields_TsUtil
     }
@@ -45,7 +48,7 @@ oo::define ::TsUtil {
     
 
     method hashCode1 {anyType} {
-        return [$anyType hashCode]
+        return [jobjecthash $anyType]
     }
     
 
@@ -59,6 +62,7 @@ oo::define ::TsUtil {
         return [jcompareto $a $b]
     }
 }
+jregisterclass {org.allbinary.TsUtil} ::TsUtil
 
 namespace eval ::TsUtil {
     variable instanceValue {}

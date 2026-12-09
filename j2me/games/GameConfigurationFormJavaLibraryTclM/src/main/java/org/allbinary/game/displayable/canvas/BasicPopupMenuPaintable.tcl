@@ -23,7 +23,7 @@ oo::class create ::BasicPopupMenuPaintable {
 }
 
 oo::define ::BasicPopupMenuPaintable {
-    method initFields_BasicPopupMenuPaintable {} {
+    method initDefaults_BasicPopupMenuPaintable {} {
         my jset basicSetColorUtil {}
         my jset drawStringUtil {}
         my jset label {}
@@ -34,21 +34,23 @@ oo::define ::BasicPopupMenuPaintable {
         my jset heightOffset 0
         my jset offset 0
         my jset animationInterface {}
+    }
+    method initFields_BasicPopupMenuPaintable {} {
         my jset basicSetColorUtil [::BasicColorSetUtil::getInstance]
         my jset drawStringUtil [::DrawVerticalStringUtil::getInstance]
         
         
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
         
-        my jset BORDER 0
-        my jset heightOffset 0
-        my jset offset 0
-        my jset animationInterface {}
+        
+        
+        
+        
         return
     }
     
-
     constructor {rectangle backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_BasicPopupMenuPaintable
         next
         my initFields_BasicPopupMenuPaintable
         my jset foregroundBasicColor $foregroundBasicColor
@@ -62,36 +64,41 @@ oo::define ::BasicPopupMenuPaintable {
         my init $rectangle
     }
     
-
-    method updateMeasurement {graphics} {
+    method updateMeasurement {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         set font [$graphics getFont]
         set features [::Features::getInstance]
         set isOpenGL [$features isDefault [[::OpenGLFeatureFactory::getInstance] jget OPENGL]]
         [my jget drawStringUtil] updateMeasurement $graphics [my jget label]
         set BORDER 0
         if {[expr {[::J2MEUtil::isHTML] || $isOpenGL}]} {
-            set BORDER [expr {[::MyFontProcessor::defaultCharWidth $font] / 2}]
+            set BORDER [jdiv [::MyFontProcessor::defaultCharWidth $font] 2]
         } elseif {[expr {[expr {[::AndroidUtil::isAndroid] || [::J2MEUtil::isJ2SE]}] || [::SWTUtil::staticGet_isSWT]}]} {
             set BORDER [::MyFontProcessor::defaultCharWidth $font]
         } else {
-            set BORDER [expr {[::MyFontProcessor::defaultCharWidth $font] * 2}]
+            set BORDER [jint [expr {[::MyFontProcessor::defaultCharWidth $font] * 2}]]
         }
         my jset BORDER $BORDER
-        my jset heightOffset [expr {[[my jget rectangle] getHeight] - ([expr {[$font getHeight] * [[::BasicPopupMenuPaintable::staticGet_NAME] length]}])}]
+        my jset heightOffset [jint [expr {[[my jget rectangle] getHeight] - [jint [expr {[$font getHeight] * [[::BasicPopupMenuPaintable::staticGet_NAME] length]}]]}]]
         if {[[::OpenGLFeatureUtil::getInstance] isAnyThreed]} {
-            my jset heightOffset [jint [expr {[my jget heightOffset] - [expr {[$font getHeight] + 2}]}]]
+            my jset heightOffset [jint [expr {[my jget heightOffset] - [jint [expr {[$font getHeight] + 2}]]}]]
             if {[::AndroidUtil::isAndroid]} {
                 my jset heightOffset [$font getHeight]
             } else {
-                my jset heightOffset [jint [expr {[my jget heightOffset] - [expr {[$font getHeight] + 2}]}]]
+                my jset heightOffset [jint [expr {[my jget heightOffset] - [jint [expr {[$font getHeight] + 2}]]}]]
             }
         }
-        my jset offset [jint [expr {([expr {[my jget heightOffset] >> 1}]) + ([expr {[[::SWTJOGLProcessor::getInstance] isJOGL] ? 4 : 0}])}]]
+        my jset offset [jint [expr {[expr {[my jget heightOffset] >> 1}] + [expr {[[::SWTJOGLProcessor::getInstance] isJOGL] ? 4 : 0}]}]]
         my jset myFontProcessor [::MyFontProcessor::getInstance]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method init {rectangle} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args rectangle
         my jset rectangle $rectangle
         set width [[my jget rectangle] getWidth]
         set height [[my jget rectangle] getHeight]
@@ -101,6 +108,9 @@ oo::define ::BasicPopupMenuPaintable {
             $rectangleFilledAnimation setWidth $width
             $rectangleFilledAnimation setHeight $height
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -117,6 +127,7 @@ oo::define ::BasicPopupMenuPaintable {
         $graphics drawRect $x $y $width $height
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.BasicPopupMenuPaintable} ::BasicPopupMenuPaintable {::UpdateMyFontInterface}
 
 namespace eval ::BasicPopupMenuPaintable {
     variable NAMEValue {}

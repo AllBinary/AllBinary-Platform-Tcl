@@ -22,11 +22,14 @@ oo::class create ::NotificationUtil {
 }
 
 oo::define ::NotificationUtil {
+    method initDefaults_NotificationUtil {} {
+    }
     method initFields_NotificationUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NotificationUtil
         next
         my initFields_NotificationUtil
     }
@@ -36,6 +39,7 @@ oo::define ::NotificationUtil {
     method notify {command resource message} {
     }
 }
+jregisterclass {org.allbinary.content.NotificationUtil} ::NotificationUtil
 
 namespace eval ::NotificationUtil {
     variable SINGLETONValue {}

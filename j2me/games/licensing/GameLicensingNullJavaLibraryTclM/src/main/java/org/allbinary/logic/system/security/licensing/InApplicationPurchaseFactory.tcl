@@ -22,13 +22,15 @@ oo::class create ::InApplicationPurchaseFactory {
 }
 
 oo::define ::InApplicationPurchaseFactory {
+    method initDefaults_InApplicationPurchaseFactory {} {
+    }
     method initFields_InApplicationPurchaseFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_InApplicationPurchaseFactory
         next
         my initFields_InApplicationPurchaseFactory
     }
@@ -84,6 +86,7 @@ oo::define ::InApplicationPurchaseFactory {
         return false
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.InApplicationPurchaseFactory} ::InApplicationPurchaseFactory
 
 namespace eval ::InApplicationPurchaseFactory {
     variable instanceValue {}

@@ -22,15 +22,18 @@ oo::class create ::PathGeneratorInterface {
 }
 
 oo::define ::PathGeneratorInterface {
+    method initDefaults_PathGeneratorInterface {} {
+    }
     method initFields_PathGeneratorInterface {} {
         return
     }
     
 
     method createList {geographicMapInterface geographicMapCellHistory pathFindingInfo totalPaths} {
-        error [jexception AbstractMethodError createList]
+        ::error [jexception AbstractMethodError createList]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathGeneratorInterface} ::PathGeneratorInterface
 
 namespace eval ::PathGeneratorInterface {
 }

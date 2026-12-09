@@ -23,16 +23,19 @@ oo::class create ::VirtualKeyboardEvent {
 }
 
 oo::define ::VirtualKeyboardEvent {
+    method initDefaults_VirtualKeyboardEvent {} {
+    }
     method initFields_VirtualKeyboardEvent {} {
         return
     }
     
-
     constructor {anyType} {
+        my initDefaults_VirtualKeyboardEvent
         next $anyType
         my initFields_VirtualKeyboardEvent
     }
 }
+jregisterclass {org.allbinary.input.event.VirtualKeyboardEvent} ::VirtualKeyboardEvent
 
 namespace eval ::VirtualKeyboardEvent {
 }

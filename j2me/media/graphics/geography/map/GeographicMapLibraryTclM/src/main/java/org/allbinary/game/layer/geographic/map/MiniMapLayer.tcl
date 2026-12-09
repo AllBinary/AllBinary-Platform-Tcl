@@ -23,13 +23,15 @@ oo::class create ::MiniMapLayer {
 }
 
 oo::define ::MiniMapLayer {
-    method initFields_MiniMapLayer {} {
+    method initDefaults_MiniMapLayer {} {
         my jset allBinaryTiledLayer {}
         my jset geographicMapCellPositionFactory {}
         my jset list {}
         my jset basicColorList {}
         my jset positionList {}
         my jset animationInterface {}
+    }
+    method initFields_MiniMapLayer {} {
         
         
         
@@ -39,8 +41,8 @@ oo::define ::MiniMapLayer {
         return
     }
     
-
     constructor {geographicMapInterface viewPosition} {
+        my initDefaults_MiniMapLayer
         next [[::StringUtil::getInstance] jget EMPTY_STRING] [::Rectangle new [[::PointFactory::getInstance] createXY 0 [$viewPosition getY]] [[$geographicMapInterface getAllBinaryTiledLayer] getWidth] [[$geographicMapInterface getAllBinaryTiledLayer] getHeight]] $viewPosition
         my initFields_MiniMapLayer
         my jset allBinaryTiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
@@ -53,9 +55,12 @@ oo::define ::MiniMapLayer {
         my init
     }
     
-
-    method init {} {
+    method init {args} {
+        if {[llength $args] == 0} {
         [my jget allBinaryTiledLayer] setPosition [my jget x] [my jget y] [my jget z]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -110,7 +115,7 @@ oo::define ::MiniMapLayer {
         for {set index $length} {[expr {[jpreincr index -1] >= 0}]} {} {
             set point [$localPositionList get $index]
             set basicColor [$localBasicColorList get $index]
-            $graphics setColor [$basicColor intValue]
+            $graphics setColor [junbox $basicColor intValue]
             [my jget animationInterface] setBasicColorP $basicColor
             [my jget animationInterface] paintXY $graphics [expr {[$point getX] + [my jget x]}] [expr {[$point getY] + [my jget y]}]
         }
@@ -122,6 +127,7 @@ oo::define ::MiniMapLayer {
         my paintDots $graphics
     }
 }
+jregisterclass {org.allbinary.game.layer.geographic.map.MiniMapLayer} ::MiniMapLayer {::GeographicMapCellPositionEventListenerInterface}
 
 namespace eval ::MiniMapLayer {
 }

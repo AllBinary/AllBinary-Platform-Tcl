@@ -22,13 +22,15 @@ oo::class create ::GameTypeFactory {
 }
 
 oo::define ::GameTypeFactory {
-    method initFields_GameTypeFactory {} {
+    method initDefaults_GameTypeFactory {} {
         my jset NULL_GAME_TYPE_ARRAY {}
         my jset NONE {}
         my jset SINGLE_PLAYER {}
         my jset MULTI_PLAYER {}
         my jset BOT {}
-        my jset NULL_GAME_TYPE_ARRAY [jarray 0 {}]
+    }
+    method initFields_GameTypeFactory {} {
+        my jset NULL_GAME_TYPE_ARRAY [jarray 0 {} {ClassOrInterfaceType}]
         my jset NONE [::GameType new [[::StringUtil::getInstance] jget NULL_STRING]]
         my jset SINGLE_PLAYER [::GameType new "Single Player"]
         my jset MULTI_PLAYER [::GameType new "Multi Player"]
@@ -37,11 +39,13 @@ oo::define ::GameTypeFactory {
     }
 
     constructor {} {
+        my initDefaults_GameTypeFactory
         next
         my initFields_GameTypeFactory
     }
     
 }
+jregisterclass {org.allbinary.game.GameTypeFactory} ::GameTypeFactory
 
 namespace eval ::GameTypeFactory {
     variable instanceValue {}

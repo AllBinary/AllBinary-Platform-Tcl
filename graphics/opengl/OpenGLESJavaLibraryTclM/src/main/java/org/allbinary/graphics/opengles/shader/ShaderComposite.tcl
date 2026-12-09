@@ -22,7 +22,7 @@ oo::class create ::ShaderComposite {
 }
 
 oo::define ::ShaderComposite {
-    method initFields_ShaderComposite {} {
+    method initDefaults_ShaderComposite {} {
         my jset disableProgramShaderOpenGLProcessor {}
         my jset requiresOpenGLVersion {}
         my jset shaderArray {}
@@ -46,6 +46,8 @@ oo::define ::ShaderComposite {
         my jset uniformCameraPositionOpenGLProcessor {}
         my jset uniformTextureUnitOpenGLProcessor {}
         my jset programHandle 0
+    }
+    method initFields_ShaderComposite {} {
         
         
         
@@ -68,12 +70,12 @@ oo::define ::ShaderComposite {
         my jset uniformLightColorOpenGLProcessor [::NullOpenGLTextureProcessor::getInstance]
         my jset uniformCameraPositionOpenGLProcessor [::NullOpenGLTextureProcessor::getInstance]
         my jset uniformTextureUnitOpenGLProcessor [::NullOpenGLTextureProcessor::getInstance]
-        my jset programHandle 0
+        
         return
     }
     
-
     constructor {requiresOpenGLVersion shaderArray compositeShaderUpdater shaderInitializer modelViewProjection colorOpenGLProcessor vertexOpenGLProcessor disableProgramShaderOpenGLProcessor} {
+        my initDefaults_ShaderComposite
         next
         my initFields_ShaderComposite
         my jset requiresOpenGLVersion $requiresOpenGLVersion
@@ -91,6 +93,7 @@ oo::define ::ShaderComposite {
         my jset programHandle [[my jget shaderInitializer] init $gl [my jget shaderArray] [[my jget compositeShaderUpdater] jget attributeArray]]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.ShaderComposite} ::ShaderComposite
 
 namespace eval ::ShaderComposite {
 }

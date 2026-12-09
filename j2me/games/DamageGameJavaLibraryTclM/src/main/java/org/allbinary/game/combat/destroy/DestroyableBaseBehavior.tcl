@@ -22,11 +22,14 @@ oo::class create ::DestroyableBaseBehavior {
 }
 
 oo::define ::DestroyableBaseBehavior {
+    method initDefaults_DestroyableBaseBehavior {} {
+    }
     method initFields_DestroyableBaseBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DestroyableBaseBehavior
         next
         my initFields_DestroyableBaseBehavior
     }
@@ -39,13 +42,14 @@ oo::define ::DestroyableBaseBehavior {
     
 
     method isDestroyed {} {
-        error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
     }
     
 
     method setDestroyed {destroyed} {
     }
 }
+jregisterclass {org.allbinary.game.combat.destroy.DestroyableBaseBehavior} ::DestroyableBaseBehavior {::DestroyableInterface}
 
 namespace eval ::DestroyableBaseBehavior {
     variable instanceValue {}

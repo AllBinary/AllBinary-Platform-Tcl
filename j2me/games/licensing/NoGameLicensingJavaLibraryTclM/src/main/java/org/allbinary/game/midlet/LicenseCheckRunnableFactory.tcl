@@ -22,11 +22,14 @@ oo::class create ::LicenseCheckRunnableFactory {
 }
 
 oo::define ::LicenseCheckRunnableFactory {
+    method initDefaults_LicenseCheckRunnableFactory {} {
+    }
     method initFields_LicenseCheckRunnableFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LicenseCheckRunnableFactory
         next
         my initFields_LicenseCheckRunnableFactory
     }
@@ -36,6 +39,7 @@ oo::define ::LicenseCheckRunnableFactory {
         return [::NullABRunnable::getInstance]
     }
 }
+jregisterclass {org.allbinary.game.midlet.LicenseCheckRunnableFactory} ::LicenseCheckRunnableFactory
 
 namespace eval ::LicenseCheckRunnableFactory {
 }

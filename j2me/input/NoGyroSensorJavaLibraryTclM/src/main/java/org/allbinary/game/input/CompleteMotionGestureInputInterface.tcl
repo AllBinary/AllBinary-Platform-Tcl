@@ -22,10 +22,13 @@ oo::class create ::CompleteMotionGestureInputInterface {
 }
 
 oo::define ::CompleteMotionGestureInputInterface {
+    method initDefaults_CompleteMotionGestureInputInterface {} {
+    }
     method initFields_CompleteMotionGestureInputInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.game.input.CompleteMotionGestureInputInterface} ::CompleteMotionGestureInputInterface {::NamedInterface}
 
 namespace eval ::CompleteMotionGestureInputInterface {
 }

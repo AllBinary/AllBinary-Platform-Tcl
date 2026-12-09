@@ -22,25 +22,28 @@ oo::class create ::ScoreableInterface {
 }
 
 oo::define ::ScoreableInterface {
+    method initDefaults_ScoreableInterface {} {
+    }
     method initFields_ScoreableInterface {} {
         return
     }
     
 
     method getPoints {} {
-        error [jexception AbstractMethodError getPoints]
+        ::error [jexception AbstractMethodError getPoints]
     }
     
 
     method addPoints {points} {
-        error [jexception AbstractMethodError addPoints]
+        ::error [jexception AbstractMethodError addPoints]
     }
     
 
     method removePoints {points} {
-        error [jexception AbstractMethodError removePoints]
+        ::error [jexception AbstractMethodError removePoints]
     }
 }
+jregisterclass {org.allbinary.game.score.ScoreableInterface} ::ScoreableInterface
 
 namespace eval ::ScoreableInterface {
 }

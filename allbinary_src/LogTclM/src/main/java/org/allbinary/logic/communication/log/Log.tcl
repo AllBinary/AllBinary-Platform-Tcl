@@ -22,12 +22,14 @@ oo::class create ::Log {
 }
 
 oo::define ::Log {
-    method initFields_Log {} {
+    method initDefaults_Log {} {
         my jset logFormatUtil {}
         my jset specialMessage {}
         my jset anyType {}
         my jset functionName {}
         my jset exception {}
+    }
+    method initFields_Log {} {
         my jset logFormatUtil [::LogFormatUtil::getInstance]
         
         
@@ -36,8 +38,8 @@ oo::define ::Log {
         return
     }
     
-
     constructor {specialMessage anyType functionName exception} {
+        my initDefaults_Log
         next
         my initFields_Log
         my jset specialMessage $specialMessage
@@ -76,6 +78,7 @@ oo::define ::Log {
         return [[my jget logFormatUtil] get $className [my jget functionName] [my jget specialMessage] [my jget exception]]
     }
 }
+jregisterclass {org.allbinary.logic.communication.log.Log} ::Log
 
 namespace eval ::Log {
 }

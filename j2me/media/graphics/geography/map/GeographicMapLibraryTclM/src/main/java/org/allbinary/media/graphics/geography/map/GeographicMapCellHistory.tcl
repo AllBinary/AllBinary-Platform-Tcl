@@ -22,7 +22,7 @@ oo::class create ::GeographicMapCellHistory {
 }
 
 oo::define ::GeographicMapCellHistory {
-    method initFields_GeographicMapCellHistory {} {
+    method initDefaults_GeographicMapCellHistory {} {
         my jset logUtil {}
         my jset booleanFactory {}
         my jset list {}
@@ -34,6 +34,8 @@ oo::define ::GeographicMapCellHistory {
         my jset halfWidth 0
         my jset fontHeight 0
         my jset RED 0
+    }
+    method initFields_GeographicMapCellHistory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset booleanFactory [::BooleanFactory::getInstance]
         
@@ -41,15 +43,15 @@ oo::define ::GeographicMapCellHistory {
         my jset MISSED_INFO "Missed"
         my jset animation [::TextAnimation new [my jget MISSED_INFO] [::AnimationBehavior::getInstance]]
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
-        my jset totalVisited 0
+        
         my jset halfWidth 0
         my jset fontHeight 0
-        my jset RED [[[::BasicColorFactory::getInstance] jget RED] intValue]
+        my jset RED [junbox [[::BasicColorFactory::getInstance] jget RED] intValue]
         return
     }
     
-
     constructor {} {
+        my initDefaults_GeographicMapCellHistory
         next
         my initFields_GeographicMapCellHistory
         my jset list [::BasicArrayListD new]
@@ -214,7 +216,7 @@ oo::define ::GeographicMapCellHistory {
 
     method isPortionVisited {basicDecimal} {
         set size [my getSize]
-        set numberRequired [jdiv ([expr {$size << [$basicDecimal getScaledFactor]}]) [jint [$basicDecimal getUnscaled]]]
+        set numberRequired [jdiv [jint [expr {$size << [$basicDecimal getScaledFactor]}]] [jint [$basicDecimal getUnscaled]]]
         set numberNotVisited [jint [expr {[jint [expr {[my getSize] - 1}]] - [my jget totalVisited]}]]
         if {[expr {[jint [expr {$size - $numberNotVisited}]] > $numberRequired}]} {
             return true
@@ -236,13 +238,13 @@ oo::define ::GeographicMapCellHistory {
     
 
     method paintNotVisitedRelativeToPoint {graphics tiledLayer point} {
-        set x [expr {[$point getX] - [$tiledLayer getXP]}]
-        set y [expr {[$point getY] - [$tiledLayer getYP]}]
+        set x [jint [expr {[$point getX] - [$tiledLayer getXP]}]]
+        set y [jint [expr {[$point getY] - [$tiledLayer getYP]}]]
         if {[expr {[my jget halfWidth] == 0}]} {
-            my jset halfWidth ([expr {[[$graphics getFont] stringWidth [my jget MISSED_INFO]] >> 1}])
+            my jset halfWidth [expr {[[$graphics getFont] stringWidth [my jget MISSED_INFO]] >> 1}]
         }
         set height [jint [expr {2 * [my jget fontHeight]}]]
-        [my jget animation] paintXY $graphics [jint [expr {$x + [my jget halfWidth]}]] [jint [expr {$y + ($height)}]]
+        [my jget animation] paintXY $graphics [jint [expr {$x + [my jget halfWidth]}]] [jint [expr {$y + $height}]]
     }
     
 
@@ -257,11 +259,12 @@ oo::define ::GeographicMapCellHistory {
             for {set index $size} {[expr {[jpreincr index -1] >= 0}]} {} {
                 set geographicMapCellPosition [[my jget list] get $index]
                 set isCellVisitedBoolean [$localVisitedList get $index]
-                if {[expr {![$isCellVisitedBoolean booleanValue]}]} {
+                if {[expr {![junbox $isCellVisitedBoolean booleanValue]}]} {
                     my paintNotVisitedRelativeToPoint $graphics [$geographicMapInterface getAllBinaryTiledLayer] [$geographicMapCellPosition getPoint]
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "paintNotVisited" $e
         }
@@ -274,6 +277,7 @@ oo::define ::GeographicMapCellHistory {
         my jset totalVisited 0
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapCellHistory} ::GeographicMapCellHistory {::UpdateMyFontInterface}
 
 namespace eval ::GeographicMapCellHistory {
     variable NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue {}
@@ -283,7 +287,7 @@ namespace eval ::GeographicMapCellHistory {
         variable NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYSet
         if {!$NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYSet} {
             set NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYSet 1
-            set NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue [jarray 0 {}]
+            set NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue [jarray 0 {} {ClassOrInterfaceType}]
         }
         return $NULL_GEOGRPAHIC_MAP_HISTORY_ARRAYValue
     }

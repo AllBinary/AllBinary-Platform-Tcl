@@ -22,18 +22,20 @@ oo::class create ::WaypointBase {
 }
 
 oo::define ::WaypointBase {
-    method initFields_WaypointBase {} {
+    method initDefaults_WaypointBase {} {
         my jset connectedWaypointList {}
         my jset sound {}
         my jset allBinaryGameLayerManagerP {}
+    }
+    method initFields_WaypointBase {} {
         my jset connectedWaypointList [::BasicArrayListD new]
         
         my jset allBinaryGameLayerManagerP [::AllBinaryGameLayerManager::getNullInstance]
         return
     }
     
-
     constructor {sound} {
+        my initDefaults_WaypointBase
         next
         my initFields_WaypointBase
         my jset sound $sound
@@ -61,22 +63,22 @@ oo::define ::WaypointBase {
     
 
     method getPathFindingInfo {geographicMapCellPosition} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getPathsList {geographicMapCellPosition pathFindingInfo multipassState} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getPathsListRunnable {geographicMapCellPosition} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getPathsListFromCacheOnly {geographicMapCellPosition} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -92,6 +94,7 @@ oo::define ::WaypointBase {
         return 0
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.WaypointBase} ::WaypointBase {::EventListenerInterface}
 
 namespace eval ::WaypointBase {
     variable NULL_WAYPOINT_BASEValue {}

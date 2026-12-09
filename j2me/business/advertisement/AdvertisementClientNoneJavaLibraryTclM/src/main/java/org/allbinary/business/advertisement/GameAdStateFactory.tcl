@@ -10,15 +10,18 @@ oo::class create ::GameAdStateFactory {
 }
 
 oo::define ::GameAdStateFactory {
-    method initFields_GameAdStateFactory {} {
+    method initDefaults_GameAdStateFactory {} {
         my jset gameAdStateArray {}
         my jset gameAdState {}
-        my jset gameAdStateArray [jarrayfrom [list [::GameAdState new [::AppNameLicensingAdConfiguration new]]]]
+    }
+    method initFields_GameAdStateFactory {} {
+        my jset gameAdStateArray [jarrayfrom [list [::GameAdState new [::AppNameLicensingAdConfiguration new]]] {ClassOrInterfaceType}]
         my jset gameAdState [[my jget gameAdStateArray] get 0]
         return
     }
 
     constructor {} {
+        my initDefaults_GameAdStateFactory
         next
         my initFields_GameAdStateFactory
     }
@@ -40,6 +43,7 @@ oo::define ::GameAdStateFactory {
         return false
     }
 }
+jregisterclass {org.allbinary.business.advertisement.GameAdStateFactory} ::GameAdStateFactory {::GameAdStateFactoryInterface}
 
 namespace eval ::GameAdStateFactory {
     variable instanceValue {}

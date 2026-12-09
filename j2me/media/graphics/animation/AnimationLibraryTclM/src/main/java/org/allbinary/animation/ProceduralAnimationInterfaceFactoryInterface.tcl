@@ -22,15 +22,18 @@ oo::class create ::ProceduralAnimationInterfaceFactoryInterface {
 }
 
 oo::define ::ProceduralAnimationInterfaceFactoryInterface {
+    method initDefaults_ProceduralAnimationInterfaceFactoryInterface {} {
+    }
     method initFields_ProceduralAnimationInterfaceFactoryInterface {} {
         return
     }
     
 
     method getInstanceAnimation {animationInterface} {
-        error [jexception AbstractMethodError getInstanceAnimation]
+        ::error [jexception AbstractMethodError getInstanceAnimation]
     }
 }
+jregisterclass {org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface} ::ProceduralAnimationInterfaceFactoryInterface {::BasicAnimationInterfaceFactoryInterface}
 
 namespace eval ::ProceduralAnimationInterfaceFactoryInterface {
 }

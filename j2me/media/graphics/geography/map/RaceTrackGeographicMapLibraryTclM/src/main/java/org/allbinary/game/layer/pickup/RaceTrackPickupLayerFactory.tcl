@@ -22,11 +22,14 @@ oo::class create ::RaceTrackPickupLayerFactory {
 }
 
 oo::define ::RaceTrackPickupLayerFactory {
+    method initDefaults_RaceTrackPickupLayerFactory {} {
+    }
     method initFields_RaceTrackPickupLayerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RaceTrackPickupLayerFactory
         next
         my initFields_RaceTrackPickupLayerFactory
     }
@@ -36,6 +39,7 @@ oo::define ::RaceTrackPickupLayerFactory {
         return [::RaceTrackPickupLayer new]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.RaceTrackPickupLayerFactory} ::RaceTrackPickupLayerFactory {::AllBinaryLayerFactoryInterface}
 
 namespace eval ::RaceTrackPickupLayerFactory {
 }

@@ -23,11 +23,14 @@ oo::class create ::SWTJOGLProcessor {
 }
 
 oo::define ::SWTJOGLProcessor {
+    method initDefaults_SWTJOGLProcessor {} {
+    }
     method initFields_SWTJOGLProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SWTJOGLProcessor
         next
         my initFields_SWTJOGLProcessor
     }
@@ -102,24 +105,25 @@ oo::define ::SWTJOGLProcessor {
     
 
     method charWidth {font ch} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method charsWidth {font ch offset length} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method stringWidth {font str} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method substringWidth {font str offset len} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.graphics.threed.SWTJOGLProcessor} ::SWTJOGLProcessor {::Runnable}
 
 namespace eval ::SWTJOGLProcessor {
     variable instanceValue {}

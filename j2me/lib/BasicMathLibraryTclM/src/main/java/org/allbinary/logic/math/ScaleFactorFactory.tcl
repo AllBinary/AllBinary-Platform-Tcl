@@ -22,20 +22,24 @@ oo::class create ::ScaleFactorFactory {
 }
 
 oo::define ::ScaleFactorFactory {
-    method initFields_ScaleFactorFactory {} {
+    method initDefaults_ScaleFactorFactory {} {
         my jset DEFAULT_SCALE_FACTOR 0
         my jset DEFAULT_SCALE_VALUE 0
+    }
+    method initFields_ScaleFactorFactory {} {
         my jset DEFAULT_SCALE_FACTOR 10
         my jset DEFAULT_SCALE_VALUE 1024
         return
     }
 
     constructor {} {
+        my initDefaults_ScaleFactorFactory
         next
         my initFields_ScaleFactorFactory
     }
     
 }
+jregisterclass {org.allbinary.logic.math.ScaleFactorFactory} ::ScaleFactorFactory
 
 namespace eval ::ScaleFactorFactory {
     variable instanceValue {}

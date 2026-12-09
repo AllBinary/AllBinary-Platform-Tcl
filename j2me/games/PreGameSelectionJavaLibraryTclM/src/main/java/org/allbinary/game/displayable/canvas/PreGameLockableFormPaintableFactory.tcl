@@ -23,14 +23,16 @@ oo::class create ::PreGameLockableFormPaintableFactory {
 }
 
 oo::define ::PreGameLockableFormPaintableFactory {
-    method initFields_PreGameLockableFormPaintableFactory {} {
+    method initDefaults_PreGameLockableFormPaintableFactory {} {
         my jset lockedIndex 0
+    }
+    method initFields_PreGameLockableFormPaintableFactory {} {
         
         return
     }
     
-
     constructor {lockedIndex} {
+        my initDefaults_PreGameLockableFormPaintableFactory
         next
         my initFields_PreGameLockableFormPaintableFactory
         my jset lockedIndex $lockedIndex
@@ -41,6 +43,7 @@ oo::define ::PreGameLockableFormPaintableFactory {
         return [::PreGameLockablePaintable new $paintableForm [my jget lockedIndex]]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.PreGameLockableFormPaintableFactory} ::PreGameLockableFormPaintableFactory
 
 namespace eval ::PreGameLockableFormPaintableFactory {
 }

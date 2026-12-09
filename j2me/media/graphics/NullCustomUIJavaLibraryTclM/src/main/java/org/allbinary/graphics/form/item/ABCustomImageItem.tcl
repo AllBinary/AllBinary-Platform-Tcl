@@ -11,23 +11,29 @@ oo::class create ::ABCustomImageItem {
 }
 
 oo::define ::ABCustomImageItem {
-    method initFields_ABCustomImageItem {} {
+    method initDefaults_ABCustomImageItem {} {
         my jset yOffset 0
+    }
+    method initFields_ABCustomImageItem {} {
         my jset yOffset 0
         return
     }
     
-
     constructor {label image layout altText basicColor yOffset} {
+        my initDefaults_ABCustomImageItem
         next $label $basicColor $basicColor
         my initFields_ABCustomImageItem
     }
     
-
-    method getImage {} {
+    method getImage {args} {
+        if {[llength $args] == 0} {
         return [::NullImage::staticGet_NULL_IMAGE]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ABCustomImageItem} ::ABCustomImageItem
 
 namespace eval ::ABCustomImageItem {
 }

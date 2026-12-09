@@ -22,14 +22,16 @@ oo::class create ::MirrorMotionGestureEventUtil {
 }
 
 oo::define ::MirrorMotionGestureEventUtil {
-    method initFields_MirrorMotionGestureEventUtil {} {
+    method initDefaults_MirrorMotionGestureEventUtil {} {
         my jset motionEventCircularPool {}
+    }
+    method initFields_MirrorMotionGestureEventUtil {} {
         
         return
     }
     
-
     constructor {} {
+        my initDefaults_MirrorMotionGestureEventUtil
         next
         my initFields_MirrorMotionGestureEventUtil
         my jset motionEventCircularPool [::MotionEventCircularPool::createPool [::Integer::staticGet_MAX_VALUE]]
@@ -52,14 +54,15 @@ oo::define ::MirrorMotionGestureEventUtil {
     method getNewX {x halfWidth} {
         set newX 0
         if {[expr {$x > $halfWidth}]} {
-            set newX [jint [expr {$halfWidth - ([jint [expr {$x - $halfWidth}]])}]]
+            set newX [jint [expr {$halfWidth - [jint [expr {$x - $halfWidth}]]}]]
         } else {
-            set newX [jint [expr {$halfWidth + ([jint [expr {$halfWidth - $x}]])}]]
+            set newX [jint [expr {$halfWidth + [jint [expr {$halfWidth - $x}]]}]]
         }
         return $newX
     }
     
 }
+jregisterclass {org.allbinary.input.motion.gesture.MirrorMotionGestureEventUtil} ::MirrorMotionGestureEventUtil
 
 namespace eval ::MirrorMotionGestureEventUtil {
     variable instanceValue {}

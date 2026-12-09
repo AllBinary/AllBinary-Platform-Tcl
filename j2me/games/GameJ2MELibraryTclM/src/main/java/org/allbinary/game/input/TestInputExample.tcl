@@ -22,13 +22,16 @@ oo::class create ::TestInputExample {
 }
 
 oo::define ::TestInputExample {
+    method initDefaults_TestInputExample {} {
+        my jset testValue 0
+    }
     method initFields_TestInputExample {} {
-        my jset testValue 0
-        my jset testValue 0
+        
         return
     }
 
     constructor {} {
+        my initDefaults_TestInputExample
         next
         my initFields_TestInputExample
     }
@@ -67,6 +70,7 @@ oo::define ::TestInputExample {
     method paintThreed {graphics} {
     }
 }
+jregisterclass {org.allbinary.game.input.TestInputExample} ::TestInputExample {::TestInputInterface}
 
 namespace eval ::TestInputExample {
 }

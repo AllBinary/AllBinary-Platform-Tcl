@@ -22,13 +22,16 @@ oo::class create ::NoMovementFactory {
 }
 
 oo::define ::NoMovementFactory {
-    method initFields_NoMovementFactory {} {
+    method initDefaults_NoMovementFactory {} {
         my jset movement {}
+    }
+    method initFields_NoMovementFactory {} {
         my jset movement [::Movement new]
         return
     }
 
     constructor {} {
+        my initDefaults_NoMovementFactory
         next
         my initFields_NoMovementFactory
     }
@@ -39,6 +42,7 @@ oo::define ::NoMovementFactory {
         return [my jget movement]
     }
 }
+jregisterclass {org.allbinary.physics.movement.NoMovementFactory} ::NoMovementFactory
 
 namespace eval ::NoMovementFactory {
     variable instanceValue {}

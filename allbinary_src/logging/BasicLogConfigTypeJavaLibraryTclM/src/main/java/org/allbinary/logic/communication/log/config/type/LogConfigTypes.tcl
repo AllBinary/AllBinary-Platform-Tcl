@@ -22,16 +22,19 @@ oo::class create ::LogConfigTypes {
 }
 
 oo::define ::LogConfigTypes {
+    method initDefaults_LogConfigTypes {} {
+    }
     method initFields_LogConfigTypes {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_LogConfigTypes
         next
         my initFields_LogConfigTypes
     }
 }
+jregisterclass {org.allbinary.logic.communication.log.config.type.LogConfigTypes} ::LogConfigTypes
 
 namespace eval ::LogConfigTypes {
     variable LOGGINGValue {}

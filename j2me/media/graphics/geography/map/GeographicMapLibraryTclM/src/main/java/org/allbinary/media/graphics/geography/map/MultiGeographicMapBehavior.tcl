@@ -22,11 +22,14 @@ oo::class create ::MultiGeographicMapBehavior {
 }
 
 oo::define ::MultiGeographicMapBehavior {
+    method initDefaults_MultiGeographicMapBehavior {} {
+    }
     method initFields_MultiGeographicMapBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_MultiGeographicMapBehavior
         next
         my initFields_MultiGeographicMapBehavior
     }
@@ -42,6 +45,7 @@ oo::define ::MultiGeographicMapBehavior {
         return $geographicMapCellTypeArray
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior} ::MultiGeographicMapBehavior
 
 namespace eval ::MultiGeographicMapBehavior {
 }

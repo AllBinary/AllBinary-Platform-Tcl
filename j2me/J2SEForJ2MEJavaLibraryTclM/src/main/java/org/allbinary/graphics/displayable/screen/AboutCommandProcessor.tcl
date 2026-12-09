@@ -22,11 +22,14 @@ oo::class create ::AboutCommandProcessor {
 }
 
 oo::define ::AboutCommandProcessor {
+    method initDefaults_AboutCommandProcessor {} {
+    }
     method initFields_AboutCommandProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AboutCommandProcessor
         next
         my initFields_AboutCommandProcessor
     }
@@ -37,6 +40,7 @@ oo::define ::AboutCommandProcessor {
         $midletCommandListener commandAction $command $canvas
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.screen.AboutCommandProcessor} ::AboutCommandProcessor
 
 namespace eval ::AboutCommandProcessor {
     variable instanceValue {}

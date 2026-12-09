@@ -22,16 +22,18 @@ oo::class create ::BasicEventHandler {
 }
 
 oo::define ::BasicEventHandler {
-    method initFields_BasicEventHandler {} {
+    method initDefaults_BasicEventHandler {} {
         my jset logUtil {}
         my jset eventListenerInterfaceList {}
+    }
+    method initFields_BasicEventHandler {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {} {
+        my initDefaults_BasicEventHandler
         next
         my initFields_BasicEventHandler
         my jset eventListenerInterfaceList [::BasicArrayListD new]
@@ -50,13 +52,14 @@ oo::define ::BasicEventHandler {
                 set eventListenerInterface [[[my jget eventListenerInterfaceList] jget objectArray] get $index]
                 $stringBuffer append $LISTENER
                 $stringBuffer append [[::StringUtil::getInstance] toString1 $eventListenerInterface]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 set commonStrings [::CommonStrings::getInstance]
                 [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget TOSTRING] $e
             }
             jpostincr index 1
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
 
@@ -96,7 +99,8 @@ oo::define ::BasicEventHandler {
             try {
                 set eventListenerInterface [[[my jget eventListenerInterfaceList] jget objectArray] get $index]
                 my process $eventObject $eventListenerInterface
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 set commonStrings [::CommonStrings::getInstance]
                 [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
@@ -114,6 +118,7 @@ oo::define ::BasicEventHandler {
         return [my jget eventListenerInterfaceList]
     }
 }
+jregisterclass {org.allbinary.logic.util.event.handler.BasicEventHandler} ::BasicEventHandler {::BasicEventHandlerInterface}
 
 namespace eval ::BasicEventHandler {
     variable PERFORMANCE_MESSAGEValue {}

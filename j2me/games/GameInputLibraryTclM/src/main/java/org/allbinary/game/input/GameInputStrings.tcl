@@ -22,7 +22,7 @@ oo::class create ::GameInputStrings {
 }
 
 oo::define ::GameInputStrings {
-    method initFields_GameInputStrings {} {
+    method initDefaults_GameInputStrings {} {
         my jset PROCESS_INPUT {}
         my jset KEY_PRESSED {}
         my jset KEY_RELEASED {}
@@ -39,6 +39,8 @@ oo::define ::GameInputStrings {
         my jset UDPATE_CURRENT_TOUCH_INPUT_FACTORY {}
         my jset ENABLE_PLAYER_GAME_INPUTS {}
         my jset ENABLE_PLAYER_GAME_INPUT {}
+    }
+    method initFields_GameInputStrings {} {
         my jset PROCESS_INPUT "processInput"
         my jset KEY_PRESSED "keyPressed"
         my jset KEY_RELEASED "keyReleased"
@@ -59,11 +61,13 @@ oo::define ::GameInputStrings {
     }
 
     constructor {} {
+        my initDefaults_GameInputStrings
         next
         my initFields_GameInputStrings
     }
     
 }
+jregisterclass {org.allbinary.game.input.GameInputStrings} ::GameInputStrings
 
 namespace eval ::GameInputStrings {
     variable instanceValue {}

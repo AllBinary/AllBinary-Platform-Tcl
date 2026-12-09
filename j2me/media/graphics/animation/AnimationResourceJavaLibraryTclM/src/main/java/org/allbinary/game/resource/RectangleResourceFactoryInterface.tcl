@@ -22,20 +22,23 @@ oo::class create ::RectangleResourceFactoryInterface {
 }
 
 oo::define ::RectangleResourceFactoryInterface {
+    method initDefaults_RectangleResourceFactoryInterface {} {
+    }
     method initFields_RectangleResourceFactoryInterface {} {
         return
     }
     
 
     method getRectangle {resource} {
-        error [jexception AbstractMethodError getRectangle]
+        ::error [jexception AbstractMethodError getRectangle]
     }
     
 
     method getRectangleArrayOfArrays {resource} {
-        error [jexception AbstractMethodError getRectangleArrayOfArrays]
+        ::error [jexception AbstractMethodError getRectangleArrayOfArrays]
     }
 }
+jregisterclass {org.allbinary.game.resource.RectangleResourceFactoryInterface} ::RectangleResourceFactoryInterface
 
 namespace eval ::RectangleResourceFactoryInterface {
 }

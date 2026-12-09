@@ -22,17 +22,21 @@ oo::class create ::AccelerometerSensorFactory {
 }
 
 oo::define ::AccelerometerSensorFactory {
+    method initDefaults_AccelerometerSensorFactory {} {
+    }
     method initFields_AccelerometerSensorFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AccelerometerSensorFactory
         next
         my initFields_AccelerometerSensorFactory
     }
     
     
 }
+jregisterclass {org.allbinary.input.accelerometer.AccelerometerSensorFactory} ::AccelerometerSensorFactory
 
 namespace eval ::AccelerometerSensorFactory {
     variable allBinaryAccelerometerSensorValue {}
@@ -56,13 +60,13 @@ namespace eval ::AccelerometerSensorFactory {
         set features [::Features::getInstance]
         set sensorFeatureFactory [::SensorFeatureFactory::getInstance]
         if {[$features isFeature [$sensorFeatureFactory jget ORIENTATION_SENSORS]]} {
-            error [jexception Exception "No Orientation Sensors"]
+            ::error [jexception Exception "No Orientation Sensors"]
         } elseif {[$features isFeature [$sensorFeatureFactory jget SIMULATED_ORIENTATION_SENSORS]]} {
-            error [jexception Exception "No Simulation Sensors"]
+            ::error [jexception Exception "No Simulation Sensors"]
         } elseif {[$features isFeature [$sensorFeatureFactory jget NO_ORIENTATION]]} {
             ::AccelerometerSensorFactory::staticSet_allBinaryAccelerometerSensor [::NoAccelerometerSensor new]
         } else {
-            error [jexception Exception "Not Such SensorFeature"]
+            ::error [jexception Exception "Not Such SensorFeature"]
         }
     }
     proc getInstance {} {

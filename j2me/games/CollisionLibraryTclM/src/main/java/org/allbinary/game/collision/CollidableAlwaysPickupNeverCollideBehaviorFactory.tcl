@@ -23,13 +23,16 @@ oo::class create ::CollidableAlwaysPickupNeverCollideBehaviorFactory {
 }
 
 oo::define ::CollidableAlwaysPickupNeverCollideBehaviorFactory {
-    method initFields_CollidableAlwaysPickupNeverCollideBehaviorFactory {} {
+    method initDefaults_CollidableAlwaysPickupNeverCollideBehaviorFactory {} {
         my jset instance {}
+    }
+    method initFields_CollidableAlwaysPickupNeverCollideBehaviorFactory {} {
         my jset instance [::CollidableAlwaysPickupNeverCollideBehavior new]
         return
     }
 
     constructor {} {
+        my initDefaults_CollidableAlwaysPickupNeverCollideBehaviorFactory
         next
         my initFields_CollidableAlwaysPickupNeverCollideBehaviorFactory
     }
@@ -40,6 +43,7 @@ oo::define ::CollidableAlwaysPickupNeverCollideBehaviorFactory {
         return [my jget instance]
     }
 }
+jregisterclass {org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory} ::CollidableAlwaysPickupNeverCollideBehaviorFactory
 
 namespace eval ::CollidableAlwaysPickupNeverCollideBehaviorFactory {
     variable instanceCValue {}

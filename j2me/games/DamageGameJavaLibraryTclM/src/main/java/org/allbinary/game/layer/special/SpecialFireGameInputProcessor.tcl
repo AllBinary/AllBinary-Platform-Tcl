@@ -23,12 +23,14 @@ oo::class create ::SpecialFireGameInputProcessor {
 }
 
 oo::define ::SpecialFireGameInputProcessor {
+    method initDefaults_SpecialFireGameInputProcessor {} {
+    }
     method initFields_SpecialFireGameInputProcessor {} {
         return
     }
     
-
     constructor {collidableDestroyableDamageableLayer} {
+        my initDefaults_SpecialFireGameInputProcessor
         next $collidableDestroyableDamageableLayer
         my initFields_SpecialFireGameInputProcessor
     }
@@ -38,6 +40,7 @@ oo::define ::SpecialFireGameInputProcessor {
         [my jget collidableDestroyableDamageableLayer] fire $allbinaryLayerManager $gameKeyEvent
     }
 }
+jregisterclass {org.allbinary.game.layer.special.SpecialFireGameInputProcessor} ::SpecialFireGameInputProcessor
 
 namespace eval ::SpecialFireGameInputProcessor {
 }

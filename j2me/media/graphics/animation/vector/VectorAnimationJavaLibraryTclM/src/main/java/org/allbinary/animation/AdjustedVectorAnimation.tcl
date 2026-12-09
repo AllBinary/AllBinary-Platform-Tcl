@@ -23,16 +23,18 @@ oo::class create ::AdjustedVectorAnimation {
 }
 
 oo::define ::AdjustedVectorAnimation {
-    method initFields_AdjustedVectorAnimation {} {
+    method initDefaults_AdjustedVectorAnimation {} {
         my jset dx 0
         my jset dy 0
+    }
+    method initFields_AdjustedVectorAnimation {} {
         
         
         return
     }
     
-
     constructor {currentPoints basicColor dx dy animationBehavior} {
+        my initDefaults_AdjustedVectorAnimation
         next $currentPoints $basicColor $animationBehavior
         my initFields_AdjustedVectorAnimation
         my jset dx $dx
@@ -41,9 +43,10 @@ oo::define ::AdjustedVectorAnimation {
     
 
     method paintXY {graphics x y} {
-        next $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
+        my [jsupermethod [self class] paintXY] $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
     }
 }
+jregisterclass {org.allbinary.animation.AdjustedVectorAnimation} ::AdjustedVectorAnimation
 
 namespace eval ::AdjustedVectorAnimation {
 }

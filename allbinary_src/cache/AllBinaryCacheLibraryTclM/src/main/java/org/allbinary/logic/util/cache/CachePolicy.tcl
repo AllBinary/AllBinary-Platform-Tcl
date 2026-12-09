@@ -22,18 +22,20 @@ oo::class create ::CachePolicy {
 }
 
 oo::define ::CachePolicy {
-    method initFields_CachePolicy {} {
+    method initDefaults_CachePolicy {} {
         my jset name {}
         my jset maxTime 0
         my jset maxSize 0
+    }
+    method initFields_CachePolicy {} {
         
-        my jset maxTime 0
-        my jset maxSize 0
+        
+        
         return
     }
     
-
     constructor {name maxTime maxSize} {
+        my initDefaults_CachePolicy
         next
         my initFields_CachePolicy
         my jset name $name
@@ -66,6 +68,7 @@ oo::define ::CachePolicy {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.CachePolicy} ::CachePolicy
 
 namespace eval ::CachePolicy {
 }

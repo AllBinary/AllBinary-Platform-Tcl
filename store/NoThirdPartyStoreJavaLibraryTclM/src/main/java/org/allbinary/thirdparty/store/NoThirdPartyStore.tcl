@@ -23,12 +23,14 @@ oo::class create ::NoThirdPartyStore {
 }
 
 oo::define ::NoThirdPartyStore {
+    method initDefaults_NoThirdPartyStore {} {
+    }
     method initFields_NoThirdPartyStore {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NoThirdPartyStore
         next [[::StringUtil::getInstance] jget EMPTY_STRING]
         my initFields_NoThirdPartyStore
     }
@@ -38,6 +40,7 @@ oo::define ::NoThirdPartyStore {
         my setAuthorized true
     }
 }
+jregisterclass {org.allbinary.thirdparty.store.NoThirdPartyStore} ::NoThirdPartyStore
 
 namespace eval ::NoThirdPartyStore {
 }

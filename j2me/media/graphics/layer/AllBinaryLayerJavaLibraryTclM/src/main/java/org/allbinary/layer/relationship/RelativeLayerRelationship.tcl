@@ -23,14 +23,16 @@ oo::class create ::RelativeLayerRelationship {
 }
 
 oo::define ::RelativeLayerRelationship {
-    method initFields_RelativeLayerRelationship {} {
+    method initDefaults_RelativeLayerRelationship {} {
         my jset layer {}
+    }
+    method initFields_RelativeLayerRelationship {} {
         my jset layer [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]
         return
     }
     
-
     constructor {layer point typesAllowedList} {
+        my initDefaults_RelativeLayerRelationship
         next $point $typesAllowedList
         my initFields_RelativeLayerRelationship
         my jset layer $layer
@@ -38,19 +40,20 @@ oo::define ::RelativeLayerRelationship {
     
 
     method getX {} {
-        return [expr {[[my jget layer] getXP] + [next]}]
+        return [expr {[[my jget layer] getXP] + [my [jsupermethod [self class] getX]]}]
     }
     
 
     method getY {} {
-        return [expr {[[my jget layer] getYP] + [next]}]
+        return [expr {[[my jget layer] getYP] + [my [jsupermethod [self class] getY]]}]
     }
     
 
     method getZ {} {
-        return [expr {[[my jget layer] getZP] + [next]}]
+        return [expr {[[my jget layer] getZP] + [my [jsupermethod [self class] getZ]]}]
     }
 }
+jregisterclass {org.allbinary.layer.relationship.RelativeLayerRelationship} ::RelativeLayerRelationship
 
 namespace eval ::RelativeLayerRelationship {
 }

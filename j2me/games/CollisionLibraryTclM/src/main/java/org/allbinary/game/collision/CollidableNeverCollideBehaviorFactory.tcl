@@ -23,13 +23,16 @@ oo::class create ::CollidableNeverCollideBehaviorFactory {
 }
 
 oo::define ::CollidableNeverCollideBehaviorFactory {
-    method initFields_CollidableNeverCollideBehaviorFactory {} {
+    method initDefaults_CollidableNeverCollideBehaviorFactory {} {
         my jset instance {}
+    }
+    method initFields_CollidableNeverCollideBehaviorFactory {} {
         my jset instance [::CollidableNeverCollideBehavior new false]
         return
     }
 
     constructor {} {
+        my initDefaults_CollidableNeverCollideBehaviorFactory
         next
         my initFields_CollidableNeverCollideBehaviorFactory
     }
@@ -40,6 +43,7 @@ oo::define ::CollidableNeverCollideBehaviorFactory {
         return [my jget instance]
     }
 }
+jregisterclass {org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory} ::CollidableNeverCollideBehaviorFactory
 
 namespace eval ::CollidableNeverCollideBehaviorFactory {
     variable instanceCValue {}

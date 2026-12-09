@@ -23,12 +23,14 @@ oo::class create ::OptimizedGameInputLayerProcessorForCollidableLayer {
 }
 
 oo::define ::OptimizedGameInputLayerProcessorForCollidableLayer {
+    method initDefaults_OptimizedGameInputLayerProcessorForCollidableLayer {} {
+    }
     method initFields_OptimizedGameInputLayerProcessorForCollidableLayer {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_OptimizedGameInputLayerProcessorForCollidableLayer
         next [::OptimizedGameInputLayerManager new]
         my initFields_OptimizedGameInputLayerProcessorForCollidableLayer
     }
@@ -48,6 +50,7 @@ oo::define ::OptimizedGameInputLayerProcessorForCollidableLayer {
         }
     }
 }
+jregisterclass {org.allbinary.game.input.OptimizedGameInputLayerProcessorForCollidableLayer} ::OptimizedGameInputLayerProcessorForCollidableLayer
 
 namespace eval ::OptimizedGameInputLayerProcessorForCollidableLayer {
 }

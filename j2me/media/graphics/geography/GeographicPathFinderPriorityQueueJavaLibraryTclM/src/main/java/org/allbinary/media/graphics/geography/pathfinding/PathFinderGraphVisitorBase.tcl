@@ -23,35 +23,39 @@ oo::class create ::PathFinderGraphVisitorBase {
 }
 
 oo::define ::PathFinderGraphVisitorBase {
+    method initDefaults_PathFinderGraphVisitorBase {} {
+    }
     method initFields_PathFinderGraphVisitorBase {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PathFinderGraphVisitorBase
         next
         my initFields_PathFinderGraphVisitorBase
     }
     
 
     method visit {graph startPathFindingNodeList endPathFindingNodeList} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method fixPath {startPathFindingNodeList endPathFindingNodeList pathList} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method isValid {graphPath} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getInvalidReason {graphPath} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase} ::PathFinderGraphVisitorBase
 
 namespace eval ::PathFinderGraphVisitorBase {
 }

@@ -10,17 +10,21 @@ oo::class create ::KotlinUtil {
 }
 
 oo::define ::KotlinUtil {
+    method initDefaults_KotlinUtil {} {
+    }
     method initFields_KotlinUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_KotlinUtil
         next
         my initFields_KotlinUtil
     }
     
     
 }
+jregisterclass {org.allbinary.KotlinUtil} ::KotlinUtil
 
 namespace eval ::KotlinUtil {
     proc isKotlin {} {

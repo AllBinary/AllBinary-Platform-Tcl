@@ -22,15 +22,18 @@ oo::class create ::BasicColorCompositeSetterInterface {
 }
 
 oo::define ::BasicColorCompositeSetterInterface {
+    method initDefaults_BasicColorCompositeSetterInterface {} {
+    }
     method initFields_BasicColorCompositeSetterInterface {} {
         return
     }
     
 
     method setBasicColorP {basicColor} {
-        error [jexception AbstractMethodError setBasicColorP]
+        ::error [jexception AbstractMethodError setBasicColorP]
     }
 }
+jregisterclass {org.allbinary.graphics.color.BasicColorCompositeSetterInterface} ::BasicColorCompositeSetterInterface
 
 namespace eval ::BasicColorCompositeSetterInterface {
 }

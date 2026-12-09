@@ -23,19 +23,22 @@ oo::class create ::ScrollMapGameInputProcessor {
 }
 
 oo::define ::ScrollMapGameInputProcessor {
-    method initFields_ScrollMapGameInputProcessor {} {
+    method initDefaults_ScrollMapGameInputProcessor {} {
         my jset scrollMapPlayerGameInput {}
+    }
+    method initFields_ScrollMapGameInputProcessor {} {
         
         return
     }
     
-
     constructor {scrollMapPlayerGameInput} {
+        my initDefaults_ScrollMapGameInputProcessor
         next
         my initFields_ScrollMapGameInputProcessor
         my jset scrollMapPlayerGameInput $scrollMapPlayerGameInput
     }
 }
+jregisterclass {org.allbinary.game.input.ScrollMapGameInputProcessor} ::ScrollMapGameInputProcessor
 
 namespace eval ::ScrollMapGameInputProcessor {
 }

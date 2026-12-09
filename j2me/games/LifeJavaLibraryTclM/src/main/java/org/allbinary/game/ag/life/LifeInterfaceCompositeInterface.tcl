@@ -22,15 +22,18 @@ oo::class create ::LifeInterfaceCompositeInterface {
 }
 
 oo::define ::LifeInterfaceCompositeInterface {
+    method initDefaults_LifeInterfaceCompositeInterface {} {
+    }
     method initFields_LifeInterfaceCompositeInterface {} {
         return
     }
     
 
     method getLifeInterface {} {
-        error [jexception AbstractMethodError getLifeInterface]
+        ::error [jexception AbstractMethodError getLifeInterface]
     }
 }
+jregisterclass {org.allbinary.game.ag.life.LifeInterfaceCompositeInterface} ::LifeInterfaceCompositeInterface
 
 namespace eval ::LifeInterfaceCompositeInterface {
 }

@@ -23,37 +23,39 @@ oo::class create ::RTSLayerHudPaintable {
 }
 
 oo::define ::RTSLayerHudPaintable {
-    method initFields_RTSLayerHudPaintable {} {
+    method initDefaults_RTSLayerHudPaintable {} {
         my jset weaponProperties {}
         my jset rtsLayer {}
         my jset costY 0
         my jset costY1 0
         my jset fontHeight 0
+    }
+    method initFields_RTSLayerHudPaintable {} {
         my jset weaponProperties [[::StringUtil::getInstance] getArrayInstance]
         my jset rtsLayer [::CollidableDestroyableDamageableLayer::getNullInstance]
-        my jset costY 0
-        my jset costY1 0
-        my jset fontHeight 0
+        
+        
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_RTSLayerHudPaintable
         next
         my initFields_RTSLayerHudPaintable
     }
     
 
     method updateMeasurement {graphics} {
-        next $graphics
+        my [jsupermethod [self class] updateMeasurement] $graphics
         set font [$graphics getFont]
         my jset fontHeight [$font getHeight]
-        my jset costY1 ([expr {[my jget y] + ([jint [expr {([jint [expr {[[my jget weaponProperties] length] + 1}]]) * [my jget fontHeight]}]])}])
+        my jset costY1 [expr {[my jget y] + [jint [expr {[jint [expr {[[my jget weaponProperties] length] + 1}]] * [my jget fontHeight]}]]}]
         if {[expr {![::AndroidUtil::isAndroid]}]} {
             my jset costY [my jget costY1]
         } else {
-            my jset costY ([expr {[my jget y] + ([jint [expr {([jint [expr {[[my jget weaponProperties] length] + 2}]]) * [my jget fontHeight]}]])}])
+            my jset costY [expr {[my jget y] + [jint [expr {[jint [expr {[[my jget weaponProperties] length] + 2}]] * [my jget fontHeight]}]]}]
         }
     }
     
@@ -65,13 +67,17 @@ oo::define ::RTSLayerHudPaintable {
         my jset myFontProcessor [my jget updateMyFontProcessor]
     }
     
-
-    method paint {graphics} {
-        next $graphics
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
+        my [jsupermethod [self class] paint] $graphics
         set size [[my jget weaponProperties] length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            $graphics drawString [[my jget weaponProperties] get $index] [my jget textX] [expr {[my jget y] + ([jint [expr {([jint [expr {$index + 1}]]) * [my jget fontHeight]}]])}] 0
+            $graphics drawString [[my jget weaponProperties] get $index] [my jget textX] [expr {[my jget y] + [jint [expr {[jint [expr {$index + 1}]] * [my jget fontHeight]}]]}] 0
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -84,6 +90,7 @@ oo::define ::RTSLayerHudPaintable {
         return [my jget rtsLayer]
     }
 }
+jregisterclass {org.allbinary.game.layer.RTSLayerHudPaintable} ::RTSLayerHudPaintable {::UpdateMyFontInterface}
 
 namespace eval ::RTSLayerHudPaintable {
     variable instanceValue {}

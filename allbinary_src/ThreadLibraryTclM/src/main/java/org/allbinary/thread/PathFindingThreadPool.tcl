@@ -24,25 +24,27 @@ oo::class create ::PathFindingThreadPool {
 }
 
 oo::define ::PathFindingThreadPool {
+    method initDefaults_PathFindingThreadPool {} {
+    }
     method initFields_PathFindingThreadPool {} {
         return
     }
     
     
-
     constructor {poolName numThreads priority} {
+        my initDefaults_PathFindingThreadPool
         next $poolName $numThreads [::ThreadPool::staticGet_NORMAL_PRIORITY]
         my initFields_PathFindingThreadPool
     }
     
 
     method runTaskWithPriority {task} {
-        next $task
+        my [jsupermethod [self class] runTaskWithPriority] $task
     }
     
 
     method runTask {task} {
-        next $task
+        my [jsupermethod [self class] runTask] $task
     }
     
 
@@ -53,6 +55,7 @@ oo::define ::PathFindingThreadPool {
     method completedTask {task} {
     }
 }
+jregisterclass {org.allbinary.thread.PathFindingThreadPool} ::PathFindingThreadPool
 
 namespace eval ::PathFindingThreadPool {
     variable instanceValue {}

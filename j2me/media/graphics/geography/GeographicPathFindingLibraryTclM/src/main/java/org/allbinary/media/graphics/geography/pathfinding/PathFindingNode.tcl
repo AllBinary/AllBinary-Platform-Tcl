@@ -22,22 +22,24 @@ oo::class create ::PathFindingNode {
 }
 
 oo::define ::PathFindingNode {
-    method initFields_PathFindingNode {} {
+    method initDefaults_PathFindingNode {} {
         my jset parent {}
         my jset geographicMapCellPosition {}
+    }
+    method initFields_PathFindingNode {} {
         my jset parent [[::NullUtil::getInstance] jget NULL_OBJECT]
         my jset geographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
         return
     }
     
-
     constructor {parent geographicMapCellPosition} {
+        my initDefaults_PathFindingNode
         next
         my initFields_PathFindingNode
         my jset parent $parent
         my setGeographicMapCellPositionP $geographicMapCellPosition
         if {[expr {[my jget geographicMapCellPosition] eq [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
-            error [jexception Exception "No GeographicMapCellPosition"]
+            ::error [jexception Exception "No GeographicMapCellPosition"]
         }
     }
     
@@ -57,16 +59,17 @@ oo::define ::PathFindingNode {
         $stringBuffer append [jclassname [self]]
         $stringBuffer append [[::CommonLabels::getInstance] jget COLON_SEP]
         $stringBuffer append " Path: "
-        $stringBuffer append [[my jget geographicMapCellPosition] toString]
+        $stringBuffer append [jstr [my jget geographicMapCellPosition]]
         set pathFindingNode [my getParentP]
         while {[expr {$pathFindingNode ne {}}]} {
-            $stringBuffer append [[$pathFindingNode jget geographicMapCellPosition] toString]
+            $stringBuffer append [jstr [$pathFindingNode jget geographicMapCellPosition]]
             $stringBuffer append [[::CommonSeps::getInstance] jget SPACE]
             set pathFindingNode [$pathFindingNode getParentP]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFindingNode} ::PathFindingNode
 
 namespace eval ::PathFindingNode {
 }

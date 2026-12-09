@@ -23,14 +23,16 @@ oo::class create ::ImmutableBasicArrayList {
 }
 
 oo::define ::ImmutableBasicArrayList {
-    method initFields_ImmutableBasicArrayList {} {
+    method initDefaults_ImmutableBasicArrayList {} {
         my jset name {}
+    }
+    method initFields_ImmutableBasicArrayList {} {
         
         return
     }
     
-
     constructor {name size} {
+        my initDefaults_ImmutableBasicArrayList
         next $size
         my initFields_ImmutableBasicArrayList
         my jset name $name
@@ -52,6 +54,7 @@ oo::define ::ImmutableBasicArrayList {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.util.ImmutableBasicArrayList} ::ImmutableBasicArrayList
 
 namespace eval ::ImmutableBasicArrayList {
 }

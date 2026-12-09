@@ -22,14 +22,16 @@ oo::class create ::DestroyEventFactory {
 }
 
 oo::define ::DestroyEventFactory {
-    method initFields_DestroyEventFactory {} {
+    method initDefaults_DestroyEventFactory {} {
         my jset combatGameCanvas {}
+    }
+    method initFields_DestroyEventFactory {} {
         
         return
     }
     
-
     constructor {combatGameCanvas} {
+        my initDefaults_DestroyEventFactory
         next
         my initFields_DestroyEventFactory
         my jset combatGameCanvas $combatGameCanvas
@@ -40,6 +42,7 @@ oo::define ::DestroyEventFactory {
         return [::DestroyedEvent new [my jget combatGameCanvas]]
     }
 }
+jregisterclass {org.allbinary.game.combat.destroy.event.DestroyEventFactory} ::DestroyEventFactory {::AllBinaryEventObjectFactoryInterface}
 
 namespace eval ::DestroyEventFactory {
 }

@@ -22,11 +22,14 @@ oo::class create ::LicenseLevelUtil {
 }
 
 oo::define ::LicenseLevelUtil {
+    method initDefaults_LicenseLevelUtil {} {
+    }
     method initFields_LicenseLevelUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LicenseLevelUtil
         next
         my initFields_LicenseLevelUtil
     }
@@ -37,6 +40,7 @@ oo::define ::LicenseLevelUtil {
         return $demoLevel
     }
 }
+jregisterclass {org.allbinary.game.midlet.LicenseLevelUtil} ::LicenseLevelUtil
 
 namespace eval ::LicenseLevelUtil {
     variable instanceValue {}

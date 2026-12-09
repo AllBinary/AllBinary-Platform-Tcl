@@ -22,11 +22,14 @@ oo::class create ::AnimationBehavior {
 }
 
 oo::define ::AnimationBehavior {
+    method initDefaults_AnimationBehavior {} {
+    }
     method initFields_AnimationBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AnimationBehavior
         next
         my initFields_AnimationBehavior
     }
@@ -36,6 +39,7 @@ oo::define ::AnimationBehavior {
     method reset {} {
     }
 }
+jregisterclass {org.allbinary.animation.AnimationBehavior} ::AnimationBehavior
 
 namespace eval ::AnimationBehavior {
     variable instanceValue {}

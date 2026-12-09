@@ -22,15 +22,18 @@ oo::class create ::CacheableInterfaceFactoryInterface {
 }
 
 oo::define ::CacheableInterfaceFactoryInterface {
+    method initDefaults_CacheableInterfaceFactoryInterface {} {
+    }
     method initFields_CacheableInterfaceFactoryInterface {} {
         return
     }
     
 
     method getInstance {key} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.CacheableInterfaceFactoryInterface} ::CacheableInterfaceFactoryInterface
 
 namespace eval ::CacheableInterfaceFactoryInterface {
 }

@@ -23,16 +23,19 @@ oo::class create ::DisplayChangeEvent {
 }
 
 oo::define ::DisplayChangeEvent {
+    method initDefaults_DisplayChangeEvent {} {
+    }
     method initFields_DisplayChangeEvent {} {
         return
     }
     
-
     constructor {anyType} {
+        my initDefaults_DisplayChangeEvent
         next $anyType
         my initFields_DisplayChangeEvent
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.event.DisplayChangeEvent} ::DisplayChangeEvent
 
 namespace eval ::DisplayChangeEvent {
 }

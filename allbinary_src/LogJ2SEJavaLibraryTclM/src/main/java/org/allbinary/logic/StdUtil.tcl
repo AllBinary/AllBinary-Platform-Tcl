@@ -23,10 +23,12 @@ oo::class create ::StdUtil {
 }
 
 oo::define ::StdUtil {
-    method initFields_StdUtil {} {
+    method initDefaults_StdUtil {} {
         my jset EMPTY_VECTOR {}
         my jset NULL_TABLE {}
         my jset NULL_MAP {}
+    }
+    method initFields_StdUtil {} {
         my jset EMPTY_VECTOR [my createVector]
         my jset NULL_TABLE [my createHashtable]
         my jset NULL_MAP [my createHashMap]
@@ -34,6 +36,7 @@ oo::define ::StdUtil {
     }
 
     constructor {} {
+        my initDefaults_StdUtil
         next
         my initFields_StdUtil
     }
@@ -59,6 +62,7 @@ oo::define ::StdUtil {
         return [::ABHashMap new]
     }
 }
+jregisterclass {org.allbinary.logic.StdUtil} ::StdUtil
 
 namespace eval ::StdUtil {
     variable instanceValue {}

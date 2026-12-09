@@ -23,13 +23,16 @@ oo::class create ::EndLevelTouchButtonsBuilder {
 }
 
 oo::define ::EndLevelTouchButtonsBuilder {
-    method initFields_EndLevelTouchButtonsBuilder {} {
+    method initDefaults_EndLevelTouchButtonsBuilder {} {
         my jset logUtil {}
+    }
+    method initFields_EndLevelTouchButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_EndLevelTouchButtonsBuilder
         next
         my initFields_EndLevelTouchButtonsBuilder
     }
@@ -44,12 +47,14 @@ oo::define ::EndLevelTouchButtonsBuilder {
             $list addAllList [[::UpgradeDowngradeTouchButtonsBuilder new] getList]
             my addList $list
             return $list
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.EndLevelTouchButtonsBuilder} ::EndLevelTouchButtonsBuilder
 
 namespace eval ::EndLevelTouchButtonsBuilder {
 }

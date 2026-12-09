@@ -23,12 +23,14 @@ oo::class create ::DesktopDefaultGameInputMapping {
 }
 
 oo::define ::DesktopDefaultGameInputMapping {
+    method initDefaults_DesktopDefaultGameInputMapping {} {
+    }
     method initFields_DesktopDefaultGameInputMapping {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_DesktopDefaultGameInputMapping
         next [[::GamePersistanceStrings::getInstance] jget DEFAULT_INPUT_MAPPING_RECORD_ID]
         my initFields_DesktopDefaultGameInputMapping
         set pcKeyFactory [::PCKeyFactory::getInstance]
@@ -98,6 +100,7 @@ oo::define ::DesktopDefaultGameInputMapping {
         $inputToGameKeyMapping add [$gameKeyFactory jget LEVEL_UP] [$pcKeyFactory jget PERIOD]
     }
 }
+jregisterclass {org.allbinary.game.input.DesktopDefaultGameInputMapping} ::DesktopDefaultGameInputMapping
 
 namespace eval ::DesktopDefaultGameInputMapping {
 }

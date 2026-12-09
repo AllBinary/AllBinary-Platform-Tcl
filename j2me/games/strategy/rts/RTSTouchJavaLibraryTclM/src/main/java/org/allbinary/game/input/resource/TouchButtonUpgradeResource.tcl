@@ -23,17 +23,20 @@ oo::class create ::TouchButtonUpgradeResource {
 }
 
 oo::define ::TouchButtonUpgradeResource {
+    method initDefaults_TouchButtonUpgradeResource {} {
+    }
     method initFields_TouchButtonUpgradeResource {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchButtonUpgradeResource
         next "/touch_button_upgrade_64_by_64.png" "/touch_button_upgrade_hint_64_by_64.png"
         my initFields_TouchButtonUpgradeResource
     }
 }
+jregisterclass {org.allbinary.game.input.resource.TouchButtonUpgradeResource} ::TouchButtonUpgradeResource
 
 namespace eval ::TouchButtonUpgradeResource {
     variable instanceValue {}

@@ -22,11 +22,13 @@ oo::class create ::GamePersistanceStrings {
 }
 
 oo::define ::GamePersistanceStrings {
-    method initFields_GamePersistanceStrings {} {
+    method initDefaults_GamePersistanceStrings {} {
         my jset SAVED_GAME_RECORD_ID {}
         my jset SAVED_GAME_CONFIGURATION_RECORD_ID {}
         my jset DEFAULT_INPUT_MAPPING_RECORD_ID {}
         my jset SAVED_INPUT_CONFIGURATION_RECORD_ID {}
+    }
+    method initFields_GamePersistanceStrings {} {
         my jset SAVED_GAME_RECORD_ID "_SG"
         my jset SAVED_GAME_CONFIGURATION_RECORD_ID "_SGC"
         my jset DEFAULT_INPUT_MAPPING_RECORD_ID "_DIM"
@@ -35,11 +37,13 @@ oo::define ::GamePersistanceStrings {
     }
 
     constructor {} {
+        my initDefaults_GamePersistanceStrings
         next
         my initFields_GamePersistanceStrings
     }
     
 }
+jregisterclass {org.allbinary.game.configuration.persistance.GamePersistanceStrings} ::GamePersistanceStrings
 
 namespace eval ::GamePersistanceStrings {
     variable instanceValue {}

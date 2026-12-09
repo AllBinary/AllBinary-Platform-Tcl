@@ -22,11 +22,14 @@ oo::class create ::VelocityBehaviorBase {
 }
 
 oo::define ::VelocityBehaviorBase {
+    method initDefaults_VelocityBehaviorBase {} {
+    }
     method initFields_VelocityBehaviorBase {} {
         return
     }
 
     constructor {} {
+        my initDefaults_VelocityBehaviorBase
         next
         my initFields_VelocityBehaviorBase
     }
@@ -43,6 +46,7 @@ oo::define ::VelocityBehaviorBase {
     method reduceY {velocityProperties nominator denominator} {
     }
 }
+jregisterclass {org.allbinary.game.physics.velocity.VelocityBehaviorBase} ::VelocityBehaviorBase
 
 namespace eval ::VelocityBehaviorBase {
 }

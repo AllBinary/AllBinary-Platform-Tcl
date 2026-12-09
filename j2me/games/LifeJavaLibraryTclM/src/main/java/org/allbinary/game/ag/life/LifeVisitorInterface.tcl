@@ -22,15 +22,18 @@ oo::class create ::LifeVisitorInterface {
 }
 
 oo::define ::LifeVisitorInterface {
+    method initDefaults_LifeVisitorInterface {} {
+    }
     method initFields_LifeVisitorInterface {} {
         return
     }
     
 
     method visit {lifeInterface} {
-        error [jexception AbstractMethodError visit]
+        ::error [jexception AbstractMethodError visit]
     }
 }
+jregisterclass {org.allbinary.game.ag.life.LifeVisitorInterface} ::LifeVisitorInterface
 
 namespace eval ::LifeVisitorInterface {
 }

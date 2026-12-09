@@ -22,17 +22,20 @@ oo::class create ::UpgradeSound {
 }
 
 oo::define ::UpgradeSound {
+    method initDefaults_UpgradeSound {} {
+    }
     method initFields_UpgradeSound {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_UpgradeSound
         next "resource:/wav/upgrade.wav"
         my initFields_UpgradeSound
     }
     
 }
+jregisterclass {org.allbinary.media.audio.UpgradeSound} ::UpgradeSound
 
 namespace eval ::UpgradeSound {
     variable soundInterfaceValue {}

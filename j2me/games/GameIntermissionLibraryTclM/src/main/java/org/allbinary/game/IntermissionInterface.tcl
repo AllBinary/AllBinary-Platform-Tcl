@@ -22,30 +22,33 @@ oo::class create ::IntermissionInterface {
 }
 
 oo::define ::IntermissionInterface {
+    method initDefaults_IntermissionInterface {} {
+    }
     method initFields_IntermissionInterface {} {
         return
     }
     
 
     method getTimeDelayHelper {} {
-        error [jexception AbstractMethodError getTimeDelayHelper]
+        ::error [jexception AbstractMethodError getTimeDelayHelper]
     }
     
 
     method isEnabled {} {
-        error [jexception AbstractMethodError isEnabled]
+        ::error [jexception AbstractMethodError isEnabled]
     }
     
 
     method setEnabled {value} {
-        error [jexception AbstractMethodError setEnabled]
+        ::error [jexception AbstractMethodError setEnabled]
     }
     
 
     method setListener {enableListener} {
-        error [jexception AbstractMethodError setListener]
+        ::error [jexception AbstractMethodError setListener]
     }
 }
+jregisterclass {org.allbinary.game.IntermissionInterface} ::IntermissionInterface
 
 namespace eval ::IntermissionInterface {
 }

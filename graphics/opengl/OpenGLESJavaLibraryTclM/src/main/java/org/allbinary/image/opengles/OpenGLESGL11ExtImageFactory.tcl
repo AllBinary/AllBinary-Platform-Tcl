@@ -23,11 +23,14 @@ oo::class create ::OpenGLESGL11ExtImageFactory {
 }
 
 oo::define ::OpenGLESGL11ExtImageFactory {
+    method initDefaults_OpenGLESGL11ExtImageFactory {} {
+    }
     method initFields_OpenGLESGL11ExtImageFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESGL11ExtImageFactory
         next
         my initFields_OpenGLESGL11ExtImageFactory
     }
@@ -37,6 +40,7 @@ oo::define ::OpenGLESGL11ExtImageFactory {
         return [::OpenGLESGL11ExtImage new $image $bitmapFactory $textureFactory]
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLESGL11ExtImageFactory} ::OpenGLESGL11ExtImageFactory
 
 namespace eval ::OpenGLESGL11ExtImageFactory {
 }

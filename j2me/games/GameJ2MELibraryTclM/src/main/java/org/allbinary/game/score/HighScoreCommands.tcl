@@ -22,10 +22,12 @@ oo::class create ::HighScoreCommands {
 }
 
 oo::define ::HighScoreCommands {
-    method initFields_HighScoreCommands {} {
+    method initDefaults_HighScoreCommands {} {
         my jset DISPLAY {}
         my jset PERSONAL {}
         my jset WORLD {}
+    }
+    method initFields_HighScoreCommands {} {
         my jset DISPLAY [::Command new "Scores" [[::StringUtil::getInstance] jget EMPTY_STRING] [::Command::staticGet_SCREEN] 1]
         my jset PERSONAL [::Command new "Personal" [[::StringUtil::getInstance] jget EMPTY_STRING] [::Command::staticGet_SCREEN] 1]
         my jset WORLD [::Command new "World" [[::StringUtil::getInstance] jget EMPTY_STRING] [::Command::staticGet_SCREEN] 1]
@@ -33,11 +35,13 @@ oo::define ::HighScoreCommands {
     }
 
     constructor {} {
+        my initDefaults_HighScoreCommands
         next
         my initFields_HighScoreCommands
     }
     
 }
+jregisterclass {org.allbinary.game.score.HighScoreCommands} ::HighScoreCommands
 
 namespace eval ::HighScoreCommands {
     variable instanceValue {}

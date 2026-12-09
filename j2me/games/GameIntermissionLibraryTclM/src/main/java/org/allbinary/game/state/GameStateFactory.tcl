@@ -22,12 +22,14 @@ oo::class create ::GameStateFactory {
 }
 
 oo::define ::GameStateFactory {
-    method initFields_GameStateFactory {} {
+    method initDefaults_GameStateFactory {} {
         my jset index 0
         my jset NO_GAME_STATE {}
         my jset PLAYING_GAME_STATE {}
         my jset SHOW_END_RESULT_GAME_STATE {}
         my jset SHOW_HIGH_SCORE_GAME_STATE {}
+    }
+    method initFields_GameStateFactory {} {
         my jset index 0
         my jset NO_GAME_STATE [my createGameState "NO_GAME_STATE"]
         my jset PLAYING_GAME_STATE [my createGameState "PLAYING_GAME_STATE"]
@@ -37,8 +39,8 @@ oo::define ::GameStateFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_GameStateFactory
         next
         my initFields_GameStateFactory
     }
@@ -48,6 +50,7 @@ oo::define ::GameStateFactory {
         return [::GameState new $name [my jpostinc index 1]]
     }
 }
+jregisterclass {org.allbinary.game.state.GameStateFactory} ::GameStateFactory
 
 namespace eval ::GameStateFactory {
     variable instanceValue {}

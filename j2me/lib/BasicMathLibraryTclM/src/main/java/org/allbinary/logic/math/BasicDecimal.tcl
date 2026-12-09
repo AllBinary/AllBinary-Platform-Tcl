@@ -22,21 +22,23 @@ oo::class create ::BasicDecimal {
 }
 
 oo::define ::BasicDecimal {
-    method initFields_BasicDecimal {} {
+    method initDefaults_BasicDecimal {} {
         my jset units 0
         my jset scaled 0
         my jset factor 0
         my jset factorValue 0
+    }
+    method initFields_BasicDecimal {} {
         
-        my jset scaled 0
+        
         my jset factor [[::ScaleFactorFactory::getInstance] jget DEFAULT_SCALE_FACTOR]
         my jset factorValue [[::ScaleFactorFactory::getInstance] jget DEFAULT_SCALE_VALUE]
         return
     }
     
     
-
     constructor {units} {
+        my initDefaults_BasicDecimal
         next
         my initFields_BasicDecimal
         my jset units $units
@@ -140,7 +142,7 @@ oo::define ::BasicDecimal {
     
 
     method updateScaled {} {
-        my jset scaled [jint ([jdiv [my jget units] [my jget factorValue]])]
+        my jset scaled [jint [jdiv [my jget units] [my jget factorValue]]]
     }
     
 
@@ -163,6 +165,7 @@ oo::define ::BasicDecimal {
         return [my jget factorValue]
     }
 }
+jregisterclass {org.allbinary.logic.math.BasicDecimal} ::BasicDecimal
 
 namespace eval ::BasicDecimal {
     variable ZERO_BIGDECIMALValue {}

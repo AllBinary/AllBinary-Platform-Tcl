@@ -22,20 +22,23 @@ oo::class create ::RaceTrackGeographicMapInterfaceFactoryInterface {
 }
 
 oo::define ::RaceTrackGeographicMapInterfaceFactoryInterface {
+    method initDefaults_RaceTrackGeographicMapInterfaceFactoryInterface {} {
+    }
     method initFields_RaceTrackGeographicMapInterfaceFactoryInterface {} {
         return
     }
     
 
     method getLevelInstance {id} {
-        error [jexception AbstractMethodError getLevelInstance]
+        ::error [jexception AbstractMethodError getLevelInstance]
     }
     
 
     method getTrackInstance {id} {
-        error [jexception AbstractMethodError getTrackInstance]
+        ::error [jexception AbstractMethodError getTrackInstance]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterfaceFactoryInterface} ::RaceTrackGeographicMapInterfaceFactoryInterface
 
 namespace eval ::RaceTrackGeographicMapInterfaceFactoryInterface {
 }

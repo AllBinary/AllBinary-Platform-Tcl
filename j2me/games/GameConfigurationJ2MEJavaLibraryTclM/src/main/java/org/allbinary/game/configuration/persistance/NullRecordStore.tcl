@@ -23,15 +23,19 @@ oo::class create ::NullRecordStore {
 }
 
 oo::define ::NullRecordStore {
+    method initDefaults_NullRecordStore {} {
+    }
     method initFields_NullRecordStore {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullRecordStore
         next
         my initFields_NullRecordStore
     }
 }
+jregisterclass {org.allbinary.game.configuration.persistance.NullRecordStore} ::NullRecordStore
 
 namespace eval ::NullRecordStore {
     variable NULL_RECORD_STOREValue {}

@@ -23,12 +23,14 @@ oo::class create ::StatePaintable {
 }
 
 oo::define ::StatePaintable {
+    method initDefaults_StatePaintable {} {
+    }
     method initFields_StatePaintable {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_StatePaintable
         next
         my initFields_StatePaintable
     }
@@ -37,6 +39,7 @@ oo::define ::StatePaintable {
     method setState {state} {
     }
 }
+jregisterclass {org.allbinary.graphics.paint.StatePaintable} ::StatePaintable {::StateControlledInterface}
 
 namespace eval ::StatePaintable {
 }

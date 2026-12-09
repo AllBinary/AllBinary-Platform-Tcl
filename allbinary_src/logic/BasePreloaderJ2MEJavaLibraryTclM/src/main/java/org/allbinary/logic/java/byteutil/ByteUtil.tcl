@@ -22,26 +22,28 @@ oo::class create ::ByteUtil {
 }
 
 oo::define ::ByteUtil {
+    method initDefaults_ByteUtil {} {
+    }
     method initFields_ByteUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ByteUtil
         next
         my initFields_ByteUtil
     }
     
 
     method xor {array mask} {
-        set bytes [jarray [$array length] 0]
+        set bytes [jarray [$array length] 0 {BYTE}]
         set size [$array length]
         set index 0
         set currentByte 0
         while {[expr {$index < $size}]} {
             set currentByte [$array get $index]
-            $bytes set $index [jbyte ([expr {$currentByte ^ $mask}])]
+            $bytes set $index [jbyte [expr {$currentByte ^ $mask}]]
             jpostincr index 1
         }
         return $bytes
@@ -49,7 +51,7 @@ oo::define ::ByteUtil {
     
 
     method not {array} {
-        set bytes [jarray [$array length] 0]
+        set bytes [jarray [$array length] 0 {BYTE}]
         set size [$array length]
         set index 0
         while {[expr {$index < $size}]} {
@@ -125,6 +127,7 @@ oo::define ::ByteUtil {
         return true
     }
 }
+jregisterclass {org.allbinary.logic.java.byteutil.ByteUtil} ::ByteUtil
 
 namespace eval ::ByteUtil {
     variable instanceValue {}

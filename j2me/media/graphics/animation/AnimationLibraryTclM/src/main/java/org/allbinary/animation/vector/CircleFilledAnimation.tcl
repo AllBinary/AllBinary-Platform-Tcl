@@ -23,16 +23,18 @@ oo::class create ::CircleFilledAnimation {
 }
 
 oo::define ::CircleFilledAnimation {
-    method initFields_CircleFilledAnimation {} {
+    method initDefaults_CircleFilledAnimation {} {
         my jset width 0
         my jset height 0
+    }
+    method initFields_CircleFilledAnimation {} {
         
         
         return
     }
     
-
     constructor {width height basicColor} {
+        my initDefaults_CircleFilledAnimation
         next
         my initFields_CircleFilledAnimation
         my jset width $width
@@ -52,14 +54,19 @@ oo::define ::CircleFilledAnimation {
     
 
     method getBasicColorP {} {
-        return [next]
+        return [my [jsupermethod [self class] getBasicColorP]]
     }
     
-
-    method setBasicColorP {basicColor} {
-        next $basicColor
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
+        my [jsupermethod [self class] setBasicColorP] $basicColor
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.animation.vector.CircleFilledAnimation} ::CircleFilledAnimation {::ColorCompositeInterface}
 
 namespace eval ::CircleFilledAnimation {
 }

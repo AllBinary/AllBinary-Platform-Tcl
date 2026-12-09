@@ -22,16 +22,20 @@ oo::class create ::PrimaryPlayerQueueFactory {
 }
 
 oo::define ::PrimaryPlayerQueueFactory {
+    method initDefaults_PrimaryPlayerQueueFactory {} {
+    }
     method initFields_PrimaryPlayerQueueFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PrimaryPlayerQueueFactory
         next
         my initFields_PrimaryPlayerQueueFactory
     }
     
 }
+jregisterclass {org.allbinary.media.audio.PrimaryPlayerQueueFactory} ::PrimaryPlayerQueueFactory
 
 namespace eval ::PrimaryPlayerQueueFactory {
     variable SINGLETONValue {}

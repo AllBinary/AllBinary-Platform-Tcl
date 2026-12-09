@@ -22,15 +22,18 @@ oo::class create ::FeatureResourceAnimationInterfaceFactoryInterface {
 }
 
 oo::define ::FeatureResourceAnimationInterfaceFactoryInterface {
+    method initDefaults_FeatureResourceAnimationInterfaceFactoryInterface {} {
+    }
     method initFields_FeatureResourceAnimationInterfaceFactoryInterface {} {
         return
     }
     
 
     method getHashtable {} {
-        error [jexception AbstractMethodError getHashtable]
+        ::error [jexception AbstractMethodError getHashtable]
     }
 }
+jregisterclass {org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface} ::FeatureResourceAnimationInterfaceFactoryInterface {::ResourceAnimationInterfaceFactoryInterface ::RectangleResourceFactoryInterface ::GameFeatureControlledInterface}
 
 namespace eval ::FeatureResourceAnimationInterfaceFactoryInterface {
 }

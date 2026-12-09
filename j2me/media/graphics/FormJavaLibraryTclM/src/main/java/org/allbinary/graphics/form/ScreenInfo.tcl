@@ -10,11 +10,13 @@ oo::class create ::ScreenInfo {
 }
 
 oo::define ::ScreenInfo {
-    method initFields_ScreenInfo {} {
+    method initDefaults_ScreenInfo {} {
         my jset SMALL_WIDTH 0
         my jset SMALL_HEIGHT 0
         my jset MEDIUM_WIDTH 0
         my jset MEDIUM_HEIGHT 0
+    }
+    method initFields_ScreenInfo {} {
         my jset SMALL_WIDTH 320
         my jset SMALL_HEIGHT 240
         my jset MEDIUM_WIDTH 800
@@ -23,11 +25,13 @@ oo::define ::ScreenInfo {
     }
 
     constructor {} {
+        my initDefaults_ScreenInfo
         next
         my initFields_ScreenInfo
     }
     
 }
+jregisterclass {org.allbinary.graphics.form.ScreenInfo} ::ScreenInfo
 
 namespace eval ::ScreenInfo {
     variable instanceValue {}

@@ -22,13 +22,16 @@ oo::class create ::AbIOSystem {
 }
 
 oo::define ::AbIOSystem {
-    method initFields_AbIOSystem {} {
+    method initDefaults_AbIOSystem {} {
         my jset type {}
+    }
+    method initFields_AbIOSystem {} {
         my jset type "java.io"
         return
     }
 
     constructor {} {
+        my initDefaults_AbIOSystem
         next
         my initFields_AbIOSystem
     }
@@ -48,6 +51,7 @@ oo::define ::AbIOSystem {
         }
     }
 }
+jregisterclass {org.allbinary.logic.io.AbIOSystem} ::AbIOSystem
 
 namespace eval ::AbIOSystem {
     variable instanceValue {}

@@ -22,12 +22,14 @@ oo::class create ::CenterStaticViewPositionFactory {
 }
 
 oo::define ::CenterStaticViewPositionFactory {
+    method initDefaults_CenterStaticViewPositionFactory {} {
+    }
     method initFields_CenterStaticViewPositionFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_CenterStaticViewPositionFactory
         next
         my initFields_CenterStaticViewPositionFactory
     }
@@ -35,9 +37,10 @@ oo::define ::CenterStaticViewPositionFactory {
 
     method getInstance {z} {
         set displayInfoSingleton [::DisplayInfoSingleton::getInstance]
-        return [::StaticViewPosition new ([expr {[$displayInfoSingleton getLastWidth] >> 1}]) ([expr {[$displayInfoSingleton getLastHeight] >> 1}]) $z]
+        return [::StaticViewPosition new [expr {[$displayInfoSingleton getLastWidth] >> 1}] [expr {[$displayInfoSingleton getLastHeight] >> 1}] $z]
     }
 }
+jregisterclass {org.allbinary.view.CenterStaticViewPositionFactory} ::CenterStaticViewPositionFactory
 
 namespace eval ::CenterStaticViewPositionFactory {
 }

@@ -23,12 +23,14 @@ oo::class create ::InitUpdatePaintable {
 }
 
 oo::define ::InitUpdatePaintable {
+    method initDefaults_InitUpdatePaintable {} {
+    }
     method initFields_InitUpdatePaintable {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_InitUpdatePaintable
         next
         my initFields_InitUpdatePaintable
     }
@@ -41,6 +43,7 @@ oo::define ::InitUpdatePaintable {
     method update {} {
     }
 }
+jregisterclass {org.allbinary.graphics.paint.InitUpdatePaintable} ::InitUpdatePaintable {::InitUpdatePaintableInterface}
 
 namespace eval ::InitUpdatePaintable {
 }

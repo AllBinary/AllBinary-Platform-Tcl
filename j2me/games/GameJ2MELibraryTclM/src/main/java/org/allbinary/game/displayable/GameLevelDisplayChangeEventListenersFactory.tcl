@@ -22,13 +22,16 @@ oo::class create ::GameLevelDisplayChangeEventListenersFactory {
 }
 
 oo::define ::GameLevelDisplayChangeEventListenersFactory {
-    method initFields_GameLevelDisplayChangeEventListenersFactory {} {
+    method initDefaults_GameLevelDisplayChangeEventListenersFactory {} {
         my jset list {}
+    }
+    method initFields_GameLevelDisplayChangeEventListenersFactory {} {
         my jset list [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_GameLevelDisplayChangeEventListenersFactory
         next
         my initFields_GameLevelDisplayChangeEventListenersFactory
     }
@@ -51,6 +54,7 @@ oo::define ::GameLevelDisplayChangeEventListenersFactory {
         [my jget list] clear
     }
 }
+jregisterclass {org.allbinary.game.displayable.GameLevelDisplayChangeEventListenersFactory} ::GameLevelDisplayChangeEventListenersFactory
 
 namespace eval ::GameLevelDisplayChangeEventListenersFactory {
     variable instanceValue {}

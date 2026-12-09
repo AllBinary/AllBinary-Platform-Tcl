@@ -22,15 +22,18 @@ oo::class create ::GLUtil {
 }
 
 oo::define ::GLUtil {
-    method initFields_GLUtil {} {
+    method initDefaults_GLUtil {} {
         my jset BYTES_PER_FLOAT 0
         my jset NULL_FLOAT_BUFFER {}
+    }
+    method initFields_GLUtil {} {
         my jset BYTES_PER_FLOAT 4
         my jset NULL_FLOAT_BUFFER [[::ByteBuffer::allocateDirect 0] asFloatBuffer]
         return
     }
 
     constructor {} {
+        my initDefaults_GLUtil
         next
         my initFields_GLUtil
     }
@@ -69,8 +72,8 @@ oo::define ::GLUtil {
         set unsigned 0
         set v 0.0
         while {[$byteBuffer hasRemaining]} {
-            set unsigned [expr {([jint [$byteBuffer get]]) & 0xFF}]
-            set v [expr {([expr {double($unsigned)}]) / 255.0}]
+            set unsigned [expr {[jint [$byteBuffer get]] & 0xFF}]
+            set v [expr {[expr {double($unsigned)}] / 255.0}]
             $buffer put $v
         }
         my position $buffer 0
@@ -92,13 +95,14 @@ oo::define ::GLUtil {
             set v [$uvs get [jint [expr {$i + 1}]]]
             set du [expr {$u - $pivotU}]
             set dv [expr {$v - $pivotV}]
-            set ru [expr {[expr {double(([expr {[expr {[expr {double($du)}] * $cosA}] - [expr {[expr {double($dv)}] * $sinA}]}]))}] + $pivotU}]
-            set rv [expr {[expr {double(([expr {[expr {[expr {double($du)}] * $sinA}] + [expr {[expr {double($dv)}] * $cosA}]}]))}] + $pivotV}]
+            set ru [expr {[expr {double([expr {[expr {[expr {double($du)}] * $cosA}] - [expr {[expr {double($dv)}] * $sinA}]}])}] + $pivotU}]
+            set rv [expr {[expr {double([expr {[expr {[expr {double($du)}] * $sinA}] + [expr {[expr {double($dv)}] * $cosA}]}])}] + $pivotV}]
             $uvs set $i $ru
             $uvs set [jint [expr {$i + 1}]] $rv
         }
     }
 }
+jregisterclass {org.allbinary.opengles.GLUtil} ::GLUtil
 
 namespace eval ::GLUtil {
     variable instanceValue {}

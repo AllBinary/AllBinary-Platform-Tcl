@@ -23,16 +23,19 @@ oo::class create ::SimpleCompositeShaderUpdater {
 }
 
 oo::define ::SimpleCompositeShaderUpdater {
+    method initDefaults_SimpleCompositeShaderUpdater {} {
+    }
     method initFields_SimpleCompositeShaderUpdater {} {
         return
     }
     
-
     constructor {uniformBlockArray uniformArray attributeArray attributeHandleArray} {
+        my initDefaults_SimpleCompositeShaderUpdater
         next $uniformBlockArray $uniformArray $attributeArray $attributeHandleArray
         my initFields_SimpleCompositeShaderUpdater
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.SimpleCompositeShaderUpdater} ::SimpleCompositeShaderUpdater
 
 namespace eval ::SimpleCompositeShaderUpdater {
 }

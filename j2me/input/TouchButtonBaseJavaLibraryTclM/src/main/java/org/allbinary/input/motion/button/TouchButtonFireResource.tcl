@@ -23,17 +23,20 @@ oo::class create ::TouchButtonFireResource {
 }
 
 oo::define ::TouchButtonFireResource {
+    method initDefaults_TouchButtonFireResource {} {
+    }
     method initFields_TouchButtonFireResource {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchButtonFireResource
         next "/touch_button_fire_64_by_64.png" "/touch_button_fire_hint_64_by_64.png"
         my initFields_TouchButtonFireResource
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonFireResource} ::TouchButtonFireResource
 
 namespace eval ::TouchButtonFireResource {
     variable instanceValue {}

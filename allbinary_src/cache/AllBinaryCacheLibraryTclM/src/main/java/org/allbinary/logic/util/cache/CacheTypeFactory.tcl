@@ -10,11 +10,13 @@ oo::class create ::CacheTypeFactory {
 }
 
 oo::define ::CacheTypeFactory {
-    method initFields_CacheTypeFactory {} {
+    method initDefaults_CacheTypeFactory {} {
         my jset NO_CACHE {}
         my jset CACHE {}
         my jset SET {}
         my jset CACHE_VECTOR {}
+    }
+    method initFields_CacheTypeFactory {} {
         my jset NO_CACHE [::CacheType new [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING]]
         my jset CACHE [::CacheType new [[::StringUtil::getInstance] jget EMPTY_STRING] [[::StringUtil::getInstance] jget EMPTY_STRING]]
         my jset SET [::CacheType new [[::StringUtil::getInstance] jget EMPTY_STRING] "Set"]
@@ -23,11 +25,13 @@ oo::define ::CacheTypeFactory {
     }
 
     constructor {} {
+        my initDefaults_CacheTypeFactory
         next
         my initFields_CacheTypeFactory
     }
     
 }
+jregisterclass {org.allbinary.logic.util.cache.CacheTypeFactory} ::CacheTypeFactory
 
 namespace eval ::CacheTypeFactory {
     variable instanceValue {}

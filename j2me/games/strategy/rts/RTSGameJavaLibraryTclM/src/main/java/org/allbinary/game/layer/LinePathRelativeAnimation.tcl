@@ -23,21 +23,29 @@ oo::class create ::LinePathRelativeAnimation {
 }
 
 oo::define ::LinePathRelativeAnimation {
+    method initDefaults_LinePathRelativeAnimation {} {
+    }
     method initFields_LinePathRelativeAnimation {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LinePathRelativeAnimation
         next
         my initFields_LinePathRelativeAnimation
     }
     
     
-
-    method paint {graphics point nextPoint tiledLayer} {
-        $graphics drawLine [expr {[$nextPoint getX] - [$tiledLayer getXP]}] [expr {[$nextPoint getY] - [$tiledLayer getYP]}] [expr {[$point getX] - [$tiledLayer getXP]}] [expr {[$point getY] - [$tiledLayer getYP]}]
+    method paint {args} {
+        if {[llength $args] == 4} {
+            lassign $args graphics point nextPoint tiledLayer
+        $graphics drawLine [jint [expr {[$nextPoint getX] - [$tiledLayer getXP]}]] [jint [expr {[$nextPoint getY] - [$tiledLayer getYP]}]] [jint [expr {[$point getX] - [$tiledLayer getXP]}]] [jint [expr {[$point getY] - [$tiledLayer getYP]}]]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.LinePathRelativeAnimation} ::LinePathRelativeAnimation
 
 namespace eval ::LinePathRelativeAnimation {
     variable instanceCValue {}

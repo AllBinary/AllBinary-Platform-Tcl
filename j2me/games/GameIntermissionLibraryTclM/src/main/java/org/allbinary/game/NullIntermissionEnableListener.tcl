@@ -22,13 +22,15 @@ oo::class create ::NullIntermissionEnableListener {
 }
 
 oo::define ::NullIntermissionEnableListener {
+    method initDefaults_NullIntermissionEnableListener {} {
+    }
     method initFields_NullIntermissionEnableListener {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NullIntermissionEnableListener
         next
         my initFields_NullIntermissionEnableListener
     }
@@ -37,6 +39,7 @@ oo::define ::NullIntermissionEnableListener {
     method notifyIntermission {enable} {
     }
 }
+jregisterclass {org.allbinary.game.NullIntermissionEnableListener} ::NullIntermissionEnableListener {::IntermissionEnableListenerInterface}
 
 namespace eval ::NullIntermissionEnableListener {
     variable SINGLETONValue {}

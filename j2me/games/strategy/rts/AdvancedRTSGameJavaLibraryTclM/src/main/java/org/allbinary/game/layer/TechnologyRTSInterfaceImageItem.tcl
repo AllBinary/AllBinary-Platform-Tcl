@@ -23,7 +23,7 @@ oo::class create ::TechnologyRTSInterfaceImageItem {
 }
 
 oo::define ::TechnologyRTSInterfaceImageItem {
-    method initFields_TechnologyRTSInterfaceImageItem {} {
+    method initDefaults_TechnologyRTSInterfaceImageItem {} {
         my jset rtsInterface {}
         my jset primitiveLongUtil {}
         my jset LEVEL {}
@@ -39,6 +39,8 @@ oo::define ::TechnologyRTSInterfaceImageItem {
         my jset adjustedCostY 0
         my jset adjustedLevelX 0
         my jset adjustedLevelY 0
+    }
+    method initFields_TechnologyRTSInterfaceImageItem {} {
         
         my jset primitiveLongUtil [::PrimitiveLongUtil::createPowerOfTen 10000]
         my jset LEVEL "Level"
@@ -46,19 +48,19 @@ oo::define ::TechnologyRTSInterfaceImageItem {
         my jset DOLLAR "\$"
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset costString [[::CharArrayFactory::getInstance] getZeroCharArray]
-        my jset costLength 0
+        
         my jset levelString [[::CharArrayFactory::getInstance] getZeroCharArray]
-        my jset levelLength 0
-        my jset adjustedCostLabelY 0
-        my jset adjustedCostX 0
-        my jset adjustedCostY 0
-        my jset adjustedLevelX 0
-        my jset adjustedLevelY 0
+        
+        
+        
+        
+        
+        
         return
     }
     
-
     constructor {label img layout altText basicColor rtsInterface} {
+        my initDefaults_TechnologyRTSInterfaceImageItem
         next $label $img $layout $altText $basicColor 0
         my initFields_TechnologyRTSInterfaceImageItem
         my jset rtsInterface $rtsInterface
@@ -74,11 +76,11 @@ oo::define ::TechnologyRTSInterfaceImageItem {
         if {[expr {$image ne [::NullImage::staticGet_NULL_IMAGE]}]} {
             set imageHeight [$image getHeight]
         }
-        my jset adjustedCostLabelY [expr {[expr {[expr {-[my jget yOffset]}] + $imageHeight}] - ([jint [expr {3 * $fontHeight}]])}]
-        my jset adjustedCostY [expr {[expr {[expr {-[my jget yOffset]}] + $imageHeight}] - ([jint [expr {2 * $fontHeight}]])}]
-        my jset adjustedCostX [jint [expr {2 + ([jint [expr {[string length [my jget DOLLAR]] * ([jint [expr {$fontHeight - 1}]])}]])}]]
+        my jset adjustedCostLabelY [expr {[expr {[expr {-[my jget yOffset]}] + $imageHeight}] - [jint [expr {3 * $fontHeight}]]}]
+        my jset adjustedCostY [expr {[expr {[expr {-[my jget yOffset]}] + $imageHeight}] - [jint [expr {2 * $fontHeight}]]}]
+        my jset adjustedCostX [jint [expr {2 + [jint [expr {[string length [my jget DOLLAR]] * [jint [expr {$fontHeight - 1}]]}]]}]]
         my jset adjustedLevelY [expr {[expr {[expr {-[my jget yOffset]}] + $imageHeight}] - $fontHeight}]
-        my jset adjustedLevelX [jint [expr {2 + ([jint [expr {[string length [my jget LEVEL]] * ([jint [expr {$fontHeight - 1}]])}]])}]]
+        my jset adjustedLevelX [jint [expr {2 + [jint [expr {[string length [my jget LEVEL]] * [jint [expr {$fontHeight - 1}]]}]]}]]
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
     
@@ -96,7 +98,7 @@ oo::define ::TechnologyRTSInterfaceImageItem {
 
     method paintXY {graphics x y} {
         [my jget myFontProcessor] process $graphics
-        next $graphics $x $y
+        my [jsupermethod [self class] paintXY] $graphics $x $y
         set xa [jint [expr {$x + 2}]]
         $graphics drawString [my jget COST] $xa [jint [expr {$y + [my jget adjustedCostLabelY]}]] 0
         $graphics drawString [my jget DOLLAR] $xa [jint [expr {$y + [my jget adjustedCostY]}]] 0
@@ -105,6 +107,7 @@ oo::define ::TechnologyRTSInterfaceImageItem {
         $graphics drawChars [my jget levelString] 0 [my jget levelLength] [jint [expr {$x + [my jget adjustedLevelX]}]] [jint [expr {$y + [my jget adjustedLevelY]}]] 0
     }
 }
+jregisterclass {org.allbinary.game.layer.TechnologyRTSInterfaceImageItem} ::TechnologyRTSInterfaceImageItem {::UpdateMyFontInterface}
 
 namespace eval ::TechnologyRTSInterfaceImageItem {
 }

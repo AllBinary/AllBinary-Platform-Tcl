@@ -22,22 +22,24 @@ oo::class create ::OrientationToGameKeyEvent {
 }
 
 oo::define ::OrientationToGameKeyEvent {
-    method initFields_OrientationToGameKeyEvent {} {
+    method initDefaults_OrientationToGameKeyEvent {} {
         my jset allBinaryGyroSensor {}
         my jset MIN 0
-        my jset allBinaryGyroSensor {}
+    }
+    method initFields_OrientationToGameKeyEvent {} {
+        
         my jset MIN 15
         return
     }
     
-
     constructor {} {
+        my initDefaults_OrientationToGameKeyEvent
         next
         my initFields_OrientationToGameKeyEvent
         if {[[::Features::getInstance] isFeature [[::SensorFeatureFactory::getInstance] jget NO_ORIENTATION]]} {
             my jset allBinaryGyroSensor [::NoGyroSensor new]
         } else {
-            error [jexception Exception "Not Such Feature"]
+            ::error [jexception Exception "Not Such Feature"]
         }
     }
     
@@ -59,6 +61,7 @@ oo::define ::OrientationToGameKeyEvent {
     method updateGameKeyEvents {orientation yaw pitch roll} {
     }
 }
+jregisterclass {org.allbinary.input.gyro.OrientationToGameKeyEvent} ::OrientationToGameKeyEvent
 
 namespace eval ::OrientationToGameKeyEvent {
 }

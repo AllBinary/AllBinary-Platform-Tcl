@@ -23,14 +23,16 @@ oo::class create ::StoreAppClientInformation {
 }
 
 oo::define ::StoreAppClientInformation {
-    method initFields_StoreAppClientInformation {} {
+    method initDefaults_StoreAppClientInformation {} {
         my jset longArrayIdentifier {}
+    }
+    method initFields_StoreAppClientInformation {} {
         
         return
     }
     
-
     constructor {name version specialName shortName longArrayIdentifier} {
+        my initDefaults_StoreAppClientInformation
         next $name $version $specialName $shortName
         my initFields_StoreAppClientInformation
         my jset longArrayIdentifier $longArrayIdentifier
@@ -41,6 +43,7 @@ oo::define ::StoreAppClientInformation {
         return [my jget longArrayIdentifier]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.StoreAppClientInformation} ::StoreAppClientInformation {::LongArrayIdentifierInterface}
 
 namespace eval ::StoreAppClientInformation {
 }

@@ -23,17 +23,20 @@ oo::class create ::UpTouchInputToGameKeyEventAction {
 }
 
 oo::define ::UpTouchInputToGameKeyEventAction {
+    method initDefaults_UpTouchInputToGameKeyEventAction {} {
+    }
     method initFields_UpTouchInputToGameKeyEventAction {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_UpTouchInputToGameKeyEventAction
         next "Up Action" [[::TouchMotionGestureFactory::getInstance] jget UP] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
         my initFields_UpTouchInputToGameKeyEventAction
     }
 }
+jregisterclass {org.allbinary.input.motion.touch.action.UpTouchInputToGameKeyEventAction} ::UpTouchInputToGameKeyEventAction
 
 namespace eval ::UpTouchInputToGameKeyEventAction {
     variable instanceValue {}

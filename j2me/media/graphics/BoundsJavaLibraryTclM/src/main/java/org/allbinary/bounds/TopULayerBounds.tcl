@@ -23,12 +23,14 @@ oo::class create ::TopULayerBounds {
 }
 
 oo::define ::TopULayerBounds {
+    method initDefaults_TopULayerBounds {} {
+    }
     method initFields_TopULayerBounds {} {
         return
     }
     
-
     constructor {rectangle} {
+        my initDefaults_TopULayerBounds
         next $rectangle
         my initFields_TopULayerBounds
     }
@@ -46,6 +48,7 @@ oo::define ::TopULayerBounds {
         }
     }
 }
+jregisterclass {org.allbinary.bounds.TopULayerBounds} ::TopULayerBounds
 
 namespace eval ::TopULayerBounds {
 }

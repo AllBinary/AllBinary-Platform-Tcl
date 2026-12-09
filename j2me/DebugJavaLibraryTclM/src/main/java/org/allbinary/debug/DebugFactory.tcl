@@ -22,16 +22,20 @@ oo::class create ::DebugFactory {
 }
 
 oo::define ::DebugFactory {
+    method initDefaults_DebugFactory {} {
+    }
     method initFields_DebugFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DebugFactory
         next
         my initFields_DebugFactory
     }
     
 }
+jregisterclass {org.allbinary.debug.DebugFactory} ::DebugFactory
 
 namespace eval ::DebugFactory {
     proc getInstance {} {

@@ -22,11 +22,14 @@ oo::class create ::VectorAnimationFactory {
 }
 
 oo::define ::VectorAnimationFactory {
+    method initDefaults_VectorAnimationFactory {} {
+    }
     method initFields_VectorAnimationFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_VectorAnimationFactory
         next
         my initFields_VectorAnimationFactory
     }
@@ -36,6 +39,7 @@ oo::define ::VectorAnimationFactory {
         return [::VectorAnimation new $points $basicColor [::AnimationBehavior::getInstance]]
     }
 }
+jregisterclass {org.allbinary.animation.VectorAnimationFactory} ::VectorAnimationFactory {::VectorAnimationFactoryInterface}
 
 namespace eval ::VectorAnimationFactory {
 }

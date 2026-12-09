@@ -10,10 +10,13 @@ oo::class create ::GL11Ext {
 }
 
 oo::define ::GL11Ext {
+    method initDefaults_GL11Ext {} {
+    }
     method initFields_GL11Ext {} {
         return
     }
 }
+jregisterclass {javax.microedition.khronos.opengles.GL11Ext} ::GL11Ext {::GL}
 
 namespace eval ::GL11Ext {
 }

@@ -23,11 +23,14 @@ oo::class create ::DragVelocityBehavior {
 }
 
 oo::define ::DragVelocityBehavior {
+    method initDefaults_DragVelocityBehavior {} {
+    }
     method initFields_DragVelocityBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DragVelocityBehavior
         next
         my initFields_DragVelocityBehavior
     }
@@ -64,6 +67,7 @@ oo::define ::DragVelocityBehavior {
         }
     }
 }
+jregisterclass {org.allbinary.game.physics.velocity.DragVelocityBehavior} ::DragVelocityBehavior
 
 namespace eval ::DragVelocityBehavior {
     variable instanceValue {}

@@ -22,15 +22,18 @@ oo::class create ::LayerInterfaceVisitor {
 }
 
 oo::define ::LayerInterfaceVisitor {
+    method initDefaults_LayerInterfaceVisitor {} {
+    }
     method initFields_LayerInterfaceVisitor {} {
         return
     }
     
 
     method visit {layerInterface} {
-        error [jexception AbstractMethodError visit]
+        ::error [jexception AbstractMethodError visit]
     }
 }
+jregisterclass {org.allbinary.layer.LayerInterfaceVisitor} ::LayerInterfaceVisitor
 
 namespace eval ::LayerInterfaceVisitor {
 }

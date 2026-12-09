@@ -51,7 +51,7 @@ oo::define ::LayerInterfaceFactory {
         set commonStrings [::CommonStrings::getInstance]
         [my jget logUtil] putF [jstr [[[::StringMaker new] append [my jget HASHTABLE_LABEL]] append [[::StringUtil::getInstance] toString1 $hashtable]]] [self] [$commonStrings jget GET_INSTANCE]
         set typeInteger [$hashtable get [::Layer::staticGet_ID]]
-        set layerInterfaceFactoryInterface [[[my jget list] jget objectArray] get [expr {[junbox $typeInteger intValue] - 1}]]
+        set layerInterfaceFactoryInterface [[[my jget list] jget objectArray] get [jint [expr {[junbox $typeInteger intValue] - 1}]]]
         return [$layerInterfaceFactoryInterface getNextInstance $hashtable $x $y $z]
     }
     

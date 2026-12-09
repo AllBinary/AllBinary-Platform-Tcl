@@ -22,13 +22,15 @@ oo::class create ::ImageScaleUtil {
 }
 
 oo::define ::ImageScaleUtil {
+    method initDefaults_ImageScaleUtil {} {
+    }
     method initFields_ImageScaleUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ImageScaleUtil
         next
         my initFields_ImageScaleUtil
     }
@@ -43,6 +45,7 @@ oo::define ::ImageScaleUtil {
         return $originalImage
     }
 }
+jregisterclass {org.allbinary.media.image.ImageScaleUtil} ::ImageScaleUtil
 
 namespace eval ::ImageScaleUtil {
     variable instanceValue {}

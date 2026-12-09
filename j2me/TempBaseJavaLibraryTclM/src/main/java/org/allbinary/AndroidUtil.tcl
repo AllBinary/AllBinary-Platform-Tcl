@@ -22,18 +22,21 @@ oo::class create ::AndroidUtil {
 }
 
 oo::define ::AndroidUtil {
+    method initDefaults_AndroidUtil {} {
+    }
     method initFields_AndroidUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_AndroidUtil
         next
         my initFields_AndroidUtil
     }
     
     
 }
+jregisterclass {org.allbinary.AndroidUtil} ::AndroidUtil
 
 namespace eval ::AndroidUtil {
     proc isMemoryRestrictive {} {

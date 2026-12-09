@@ -23,14 +23,16 @@ oo::class create ::CommandTextItem {
 }
 
 oo::define ::CommandTextItem {
-    method initFields_CommandTextItem {} {
+    method initDefaults_CommandTextItem {} {
         my jset command {}
+    }
+    method initFields_CommandTextItem {} {
         
         return
     }
     
-
     constructor {command layout altText backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_CommandTextItem
         next [$command getLabel] $layout $altText $backgroundBasicColor $foregroundBasicColor
         my initFields_CommandTextItem
         my jset command $command
@@ -46,6 +48,7 @@ oo::define ::CommandTextItem {
         return [my jget command]
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.CommandTextItem} ::CommandTextItem
 
 namespace eval ::CommandTextItem {
 }

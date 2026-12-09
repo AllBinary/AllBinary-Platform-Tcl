@@ -23,27 +23,34 @@ oo::class create ::CompositeShaderUpdater {
 }
 
 oo::define ::CompositeShaderUpdater {
-    method initFields_CompositeShaderUpdater {} {
+    method initDefaults_CompositeShaderUpdater {} {
         my jset commonSeps {}
+    }
+    method initFields_CompositeShaderUpdater {} {
         my jset commonSeps [::CommonSeps::getInstance]
         return
     }
     
     
-
     constructor {uniformBlockArray uniformArray attributeArray attributeHandleArray} {
+        my initDefaults_CompositeShaderUpdater
         next
         my initFields_CompositeShaderUpdater
     }
     
-
-    method onSurfaceCreated {gl eglConfig programHandle} {
+    method onSurfaceCreated {args} {
+        if {[llength $args] == 3} {
+            lassign $args gl eglConfig programHandle
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method onSurfaceDestroyed {gl} {
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.CompositeShaderUpdater} ::CompositeShaderUpdater
 
 namespace eval ::CompositeShaderUpdater {
     variable instanceCValue {}

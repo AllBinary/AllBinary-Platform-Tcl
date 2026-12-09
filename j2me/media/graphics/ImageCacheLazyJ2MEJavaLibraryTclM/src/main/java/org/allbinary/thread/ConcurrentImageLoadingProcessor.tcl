@@ -23,28 +23,34 @@ oo::class create ::ConcurrentImageLoadingProcessor {
 }
 
 oo::define ::ConcurrentImageLoadingProcessor {
-    method initFields_ConcurrentImageLoadingProcessor {} {
+    method initDefaults_ConcurrentImageLoadingProcessor {} {
         my jset logUtil {}
         my jset runnable {}
+    }
+    method initFields_ConcurrentImageLoadingProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {imageCache} {
+        my initDefaults_ConcurrentImageLoadingProcessor
         next
         my initFields_ConcurrentImageLoadingProcessor
-        my jset runnable [::ConcurrentImageLoadingProcessor_ImageCacheRunnable new $imageCache]
+        my jset runnable [::ConcurrentImageLoadingProcessor_ImageCacheRunnable new [self] $imageCache]
     }
     
-
-    method runTask {} {
+    method runTask {args} {
+        if {[llength $args] == 0} {
         if {[expr {![[my jget runnable] isRunning]}]} {
             [::ImageThreadPool::getInstance] runTask [my jget runnable]
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.thread.ConcurrentImageLoadingProcessor} ::ConcurrentImageLoadingProcessor
 
 namespace eval ::ConcurrentImageLoadingProcessor {
 }
@@ -58,16 +64,21 @@ oo::class create ::ConcurrentImageLoadingProcessor_ImageCacheRunnable {
 }
 
 oo::define ::ConcurrentImageLoadingProcessor_ImageCacheRunnable {
-    method initFields_ConcurrentImageLoadingProcessor_ImageCacheRunnable {} {
+    method initDefaults_ConcurrentImageLoadingProcessor_ImageCacheRunnable {} {
+        my jset jouter {}
         my jset imageCache {}
+    }
+    method initFields_ConcurrentImageLoadingProcessor_ImageCacheRunnable {} {
+            
             
         return
     }
         
-
-        constructor {imageCache} {
+    constructor {jouter imageCache} {
+        my initDefaults_ConcurrentImageLoadingProcessor_ImageCacheRunnable
         next
         my initFields_ConcurrentImageLoadingProcessor_ImageCacheRunnable
+            my jset jouter $jouter
             my jset imageCache $imageCache
         }
         
@@ -84,13 +95,15 @@ oo::define ::ConcurrentImageLoadingProcessor_ImageCacheRunnable {
                 if {[expr {![$progressCanvas jget inProgress]}]} {
                     $progressCanvas endFromInitialLazyLoadingComplete
                 }
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 my setRunning false
                 set commonStrings [::CommonStrings::getInstance]
                 $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             }
         }
 }
+jregisterclass {org.allbinary.thread.ConcurrentImageLoadingProcessor_ImageCacheRunnable} ::ConcurrentImageLoadingProcessor_ImageCacheRunnable
 
 namespace eval ::ConcurrentImageLoadingProcessor_ImageCacheRunnable {
 }

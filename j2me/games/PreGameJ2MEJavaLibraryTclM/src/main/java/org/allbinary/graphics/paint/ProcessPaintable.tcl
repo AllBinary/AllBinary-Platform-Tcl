@@ -23,11 +23,14 @@ oo::class create ::ProcessPaintable {
 }
 
 oo::define ::ProcessPaintable {
+    method initDefaults_ProcessPaintable {} {
+    }
     method initFields_ProcessPaintable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ProcessPaintable
         next
         my initFields_ProcessPaintable
     }
@@ -36,6 +39,7 @@ oo::define ::ProcessPaintable {
     method process {} {
     }
 }
+jregisterclass {org.allbinary.graphics.paint.ProcessPaintable} ::ProcessPaintable
 
 namespace eval ::ProcessPaintable {
 }

@@ -23,17 +23,20 @@ oo::class create ::AnimationEventHandler {
 }
 
 oo::define ::AnimationEventHandler {
+    method initDefaults_AnimationEventHandler {} {
+    }
     method initFields_AnimationEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_AnimationEventHandler
         next
         my initFields_AnimationEventHandler
     }
     
 }
+jregisterclass {org.allbinary.animation.AnimationEventHandler} ::AnimationEventHandler
 
 namespace eval ::AnimationEventHandler {
     variable eventHandlerValue {}

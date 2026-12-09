@@ -23,7 +23,7 @@ oo::class create ::UpgradableRTSLayerHudPaintable {
 }
 
 oo::define ::UpgradableRTSLayerHudPaintable {
-    method initFields_UpgradableRTSLayerHudPaintable {} {
+    method initDefaults_UpgradableRTSLayerHudPaintable {} {
         my jset PERCENT {}
         my jset rtsLayer {}
         my jset costY 0
@@ -36,42 +36,44 @@ oo::define ::UpgradableRTSLayerHudPaintable {
         my jset percentCompleteX 0
         my jset percentCompleteArray {}
         my jset currentTotalDigits 0
+    }
+    method initFields_UpgradableRTSLayerHudPaintable {} {
         my jset PERCENT "%"
         my jset rtsLayer [::CollidableDestroyableDamageableLayer::getNullInstance]
-        my jset costY 0
-        my jset costY1 0
-        my jset percentCompleteX2 0
-        my jset rtsLayerCompositePaintableLateInit {}
-        my jset charHeight 0
-        my jset charWidth 0
-        my jset percentComplete 0
-        my jset percentCompleteX 0
+        
+        
+        
+        
+        
+        
+        
+        
         my jset percentCompleteArray [[::CharArrayFactory::getInstance] getZeroCharArray]
-        my jset currentTotalDigits 0
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_UpgradableRTSLayerHudPaintable
         next
         my initFields_UpgradableRTSLayerHudPaintable
     }
     
 
     method updateMeasurement {graphics} {
-        next $graphics
+        my [jsupermethod [self class] updateMeasurement] $graphics
         set font [$graphics getFont]
         my jset charHeight [$font getHeight]
         my jset charWidth [::MyFontProcessor::defaultCharWidth $font]
     }
     
-
-    method update {} {
-        next
+    method update {args} {
+        if {[llength $args] == 0} {
+        my [jsupermethod [self class] update]
         set commonButtons [::CommonButtons::getInstance]
-        my jset costY ([expr {[my jget y] + [$commonButtons jget STANDARD_BUTTON_SIZE]}])
-        my jset costY1 ([expr {[expr {[my jget y] + [$commonButtons jget STANDARD_BUTTON_SIZE]}] - [my jget charHeight]}])
+        my jset costY [expr {[my jget y] + [$commonButtons jget STANDARD_BUTTON_SIZE]}]
+        my jset costY1 [expr {[expr {[my jget y] + [$commonButtons jget STANDARD_BUTTON_SIZE]}] - [my jget charHeight]}]
         my jset percentCompleteX2 [expr {[expr {[my jget imageX] + [$commonButtons jget STANDARD_BUTTON_SIZE]}] - [my jget charWidth]}]
         set displayInfoSingleton [::DisplayInfoSingleton::getInstance]
         if {[expr {[$displayInfoSingleton getLastWidth] > 320}]} {
@@ -79,6 +81,9 @@ oo::define ::UpgradableRTSLayerHudPaintable {
         } else {
             my jset rtsLayerCompositePaintableLateInit [::RTSLayerCompositePaintable new [self]]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -104,13 +109,17 @@ oo::define ::UpgradableRTSLayerHudPaintable {
         my jset currentTotalDigits [[my getPrimitiveLongUtil] getCurrentTotalDigits]
     }
     
-
-    method paint {graphics} {
-        next $graphics
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
+        my [jsupermethod [self class] paint] $graphics
         [my jget rtsLayerCompositePaintableLateInit] paint $graphics
         $graphics drawChars [my jget percentCompleteArray] 0 [my jget currentTotalDigits] [expr {[my jget imageX] + [my jget percentCompleteX]}] [my jget costY] 0
         $graphics drawString [my jget PERCENT] [my jget percentCompleteX2] [my jget costY] 0
         [my getAnimationInterface] paintXY $graphics [my jget imageX] [my jget y]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -123,6 +132,7 @@ oo::define ::UpgradableRTSLayerHudPaintable {
         return [my jget rtsLayer]
     }
 }
+jregisterclass {org.allbinary.game.layer.UpgradableRTSLayerHudPaintable} ::UpgradableRTSLayerHudPaintable
 
 namespace eval ::UpgradableRTSLayerHudPaintable {
     variable instanceValue {}

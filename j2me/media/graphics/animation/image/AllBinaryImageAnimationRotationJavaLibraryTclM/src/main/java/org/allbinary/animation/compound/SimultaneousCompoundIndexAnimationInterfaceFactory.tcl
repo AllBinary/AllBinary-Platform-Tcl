@@ -22,16 +22,18 @@ oo::class create ::SimultaneousCompoundIndexAnimationInterfaceFactory {
 }
 
 oo::define ::SimultaneousCompoundIndexAnimationInterfaceFactory {
-    method initFields_SimultaneousCompoundIndexAnimationInterfaceFactory {} {
+    method initDefaults_SimultaneousCompoundIndexAnimationInterfaceFactory {} {
         my jset basicAnimationInterfaceFactoryInterfaceArray {}
         my jset animationBehaviorFactory {}
+    }
+    method initFields_SimultaneousCompoundIndexAnimationInterfaceFactory {} {
         
         
         return
     }
     
-
     constructor {basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory} {
+        my initDefaults_SimultaneousCompoundIndexAnimationInterfaceFactory
         next
         my initFields_SimultaneousCompoundIndexAnimationInterfaceFactory
         my jset basicAnimationInterfaceFactoryInterfaceArray $basicAnimationInterfaceFactoryInterfaceArray
@@ -41,7 +43,7 @@ oo::define ::SimultaneousCompoundIndexAnimationInterfaceFactory {
 
     method getInstance {instanceId} {
         set size [[my jget basicAnimationInterfaceFactoryInterfaceArray] length]
-        set animationInterfaceArray [jarray $size {}]
+        set animationInterfaceArray [jarray $size {} {ClassOrInterfaceType}]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             $animationInterfaceArray set $index [[[my jget basicAnimationInterfaceFactoryInterfaceArray] get $index] getInstance $instanceId]
         }
@@ -62,6 +64,7 @@ oo::define ::SimultaneousCompoundIndexAnimationInterfaceFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.compound.SimultaneousCompoundIndexAnimationInterfaceFactory} ::SimultaneousCompoundIndexAnimationInterfaceFactory {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::SimultaneousCompoundIndexAnimationInterfaceFactory {
 }

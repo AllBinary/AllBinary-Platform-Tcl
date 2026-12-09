@@ -22,18 +22,20 @@ oo::class create ::AbstractArrayListPool {
 }
 
 oo::define ::AbstractArrayListPool {
-    method initFields_AbstractArrayListPool {} {
+    method initDefaults_AbstractArrayListPool {} {
         my jset commonStrings {}
         my jset buffers {}
         my jset cacheableInterfaceFactoryInterface {}
+    }
+    method initFields_AbstractArrayListPool {} {
         my jset commonStrings [::CommonStrings::getInstance]
         my jset buffers [::BasicArrayListD new]
         
         return
     }
     
-
     constructor {cacheableInterfaceFactoryInterface} {
+        my initDefaults_AbstractArrayListPool
         next
         my initFields_AbstractArrayListPool
         my jset cacheableInterfaceFactoryInterface $cacheableInterfaceFactoryInterface
@@ -41,12 +43,12 @@ oo::define ::AbstractArrayListPool {
     
 
     method clear {} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
     method remove {key} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -61,6 +63,7 @@ oo::define ::AbstractArrayListPool {
         }
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.AbstractArrayListPool} ::AbstractArrayListPool {::PoolInterface}
 
 namespace eval ::AbstractArrayListPool {
 }

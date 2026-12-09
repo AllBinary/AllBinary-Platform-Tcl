@@ -22,45 +22,48 @@ oo::class create ::LifeInterface {
 }
 
 oo::define ::LifeInterface {
+    method initDefaults_LifeInterface {} {
+    }
     method initFields_LifeInterface {} {
         return
     }
     
 
     method get {} {
-        error [jexception AbstractMethodError get]
+        ::error [jexception AbstractMethodError get]
     }
     
 
     method set {lives} {
-        error [jexception AbstractMethodError set]
+        ::error [jexception AbstractMethodError set]
     }
     
 
     method reset {} {
-        error [jexception AbstractMethodError reset]
+        ::error [jexception AbstractMethodError reset]
     }
     
 
     method add {lives} {
-        error [jexception AbstractMethodError add]
+        ::error [jexception AbstractMethodError add]
     }
     
 
     method deaths {lives} {
-        error [jexception AbstractMethodError deaths]
+        ::error [jexception AbstractMethodError deaths]
     }
     
 
     method getMaxlives {} {
-        error [jexception AbstractMethodError getMaxlives]
+        ::error [jexception AbstractMethodError getMaxlives]
     }
     
 
     method isAlive {} {
-        error [jexception AbstractMethodError isAlive]
+        ::error [jexception AbstractMethodError isAlive]
     }
 }
+jregisterclass {org.allbinary.game.ag.life.LifeInterface} ::LifeInterface
 
 namespace eval ::LifeInterface {
 }

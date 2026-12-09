@@ -22,11 +22,14 @@ oo::class create ::CapitalEventHandlerFactory {
 }
 
 oo::define ::CapitalEventHandlerFactory {
+    method initDefaults_CapitalEventHandlerFactory {} {
+    }
     method initFields_CapitalEventHandlerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_CapitalEventHandlerFactory
         next
         my initFields_CapitalEventHandlerFactory
     }
@@ -34,6 +37,7 @@ oo::define ::CapitalEventHandlerFactory {
     
     
 }
+jregisterclass {org.allbinary.game.layer.capital.event.CapitalEventHandlerFactory} ::CapitalEventHandlerFactory
 
 namespace eval ::CapitalEventHandlerFactory {
     variable capitalEventHandlerArrayValue {}
@@ -44,7 +48,7 @@ namespace eval ::CapitalEventHandlerFactory {
         variable capitalEventHandlerArraySet
         if {!$capitalEventHandlerArraySet} {
             set capitalEventHandlerArraySet 1
-            set capitalEventHandlerArrayValue [jarray 10 {}]
+            set capitalEventHandlerArrayValue [jarray 10 {} {ClassOrInterfaceType}]
         }
         return $capitalEventHandlerArrayValue
     }

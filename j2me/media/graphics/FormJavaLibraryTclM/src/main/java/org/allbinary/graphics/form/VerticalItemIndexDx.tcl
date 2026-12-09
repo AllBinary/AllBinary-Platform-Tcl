@@ -23,24 +23,31 @@ oo::class create ::VerticalItemIndexDx {
 }
 
 oo::define ::VerticalItemIndexDx {
-    method initFields_VerticalItemIndexDx {} {
+    method initDefaults_VerticalItemIndexDx {} {
         my jset scrollCurrentSelectionForm {}
+    }
+    method initFields_VerticalItemIndexDx {} {
         
         return
     }
     
-
     constructor {scrollCurrentSelectionForm} {
+        my initDefaults_VerticalItemIndexDx
         next
         my initFields_VerticalItemIndexDx
         my jset scrollCurrentSelectionForm $scrollCurrentSelectionForm
     }
     
-
-    method getDx {index item dx dy} {
+    method getDx {args} {
+        if {[llength $args] == 4} {
+            lassign $args index item dx dy
         return [[my jget scrollCurrentSelectionForm] getXVerticalForm $index $item $dx $dy]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.form.VerticalItemIndexDx} ::VerticalItemIndexDx
 
 namespace eval ::VerticalItemIndexDx {
 }

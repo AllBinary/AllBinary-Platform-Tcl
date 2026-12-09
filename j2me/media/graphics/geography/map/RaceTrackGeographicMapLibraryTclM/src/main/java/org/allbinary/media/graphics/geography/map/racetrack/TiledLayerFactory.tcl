@@ -22,11 +22,14 @@ oo::class create ::TiledLayerFactory {
 }
 
 oo::define ::TiledLayerFactory {
+    method initDefaults_TiledLayerFactory {} {
+    }
     method initFields_TiledLayerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TiledLayerFactory
         next
         my initFields_TiledLayerFactory
     }
@@ -43,6 +46,7 @@ oo::define ::TiledLayerFactory {
         return [::TiledLayer new [[$mapArray get 0] length] [$mapArray length] [$raceTrackData getMiniTileSetImage] [$raceTrackData getMiniCellWidth] [$raceTrackData getMiniCellHeight]]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory} ::TiledLayerFactory
 
 namespace eval ::TiledLayerFactory {
 }

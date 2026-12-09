@@ -22,11 +22,14 @@ oo::class create ::RTSLayerLogHelper {
 }
 
 oo::define ::RTSLayerLogHelper {
+    method initDefaults_RTSLayerLogHelper {} {
+    }
     method initFields_RTSLayerLogHelper {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RTSLayerLogHelper
         next
         my initFields_RTSLayerLogHelper
     }
@@ -96,6 +99,7 @@ oo::define ::RTSLayerLogHelper {
     method notOnPath {associatedAdvancedRTSGameLayer geographicMapCellHistory currentGeographicMapCellPosition pathList} {
     }
 }
+jregisterclass {org.allbinary.game.layer.RTSLayerLogHelper} ::RTSLayerLogHelper
 
 namespace eval ::RTSLayerLogHelper {
     variable instanceValue {}

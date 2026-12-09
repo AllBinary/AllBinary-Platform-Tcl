@@ -22,7 +22,7 @@ oo::class create ::ComponentFactory {
 }
 
 oo::define ::ComponentFactory {
-    method initFields_ComponentFactory {} {
+    method initDefaults_ComponentFactory {} {
         my jset VGA {}
         my jset IDE {}
         my jset SCSI {}
@@ -36,6 +36,8 @@ oo::define ::ComponentFactory {
         my jset PIC {}
         my jset Class {}
         my jset UNKNOWN {}
+    }
+    method initFields_ComponentFactory {} {
         my jset VGA [::Component new "VGA"]
         my jset IDE [::Component new "IDE"]
         my jset SCSI [::Component new "SCSI"]
@@ -53,11 +55,13 @@ oo::define ::ComponentFactory {
     }
 
     constructor {} {
+        my initDefaults_ComponentFactory
         next
         my initFields_ComponentFactory
     }
     
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.ComponentFactory} ::ComponentFactory
 
 namespace eval ::ComponentFactory {
     variable instanceValue {}

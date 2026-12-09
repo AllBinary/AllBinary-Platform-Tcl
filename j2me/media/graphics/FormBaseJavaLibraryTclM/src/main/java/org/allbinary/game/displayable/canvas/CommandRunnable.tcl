@@ -58,7 +58,7 @@ oo::define ::CommandRunnable {
         }
     }
 }
-jregisterclass {org.allbinary.game.displayable.canvas.CommandRunnable} ::CommandRunnable
+jregisterclass {org.allbinary.game.displayable.canvas.CommandRunnable} ::CommandRunnable {::Runnable}
 
 namespace eval ::CommandRunnable {
 }

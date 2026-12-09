@@ -23,12 +23,14 @@ oo::class create ::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
 }
 
 oo::define ::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
+    method initDefaults_OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {} {
+    }
     method initFields_OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer
         next [::OptimizedAllBinaryCollisionLayerManager new]
         my initFields_OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer
     }
@@ -62,6 +64,7 @@ oo::define ::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
         }
     }
 }
+jregisterclass {org.allbinary.game.collision.OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer} ::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer
 
 namespace eval ::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
 }

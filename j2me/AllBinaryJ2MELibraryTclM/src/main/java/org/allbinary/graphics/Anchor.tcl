@@ -22,15 +22,19 @@ oo::class create ::Anchor {
 }
 
 oo::define ::Anchor {
+    method initDefaults_Anchor {} {
+    }
     method initFields_Anchor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_Anchor
         next
         my initFields_Anchor
     }
 }
+jregisterclass {org.allbinary.graphics.Anchor} ::Anchor
 
 namespace eval ::Anchor {
     variable TOP_LEFTValue {}

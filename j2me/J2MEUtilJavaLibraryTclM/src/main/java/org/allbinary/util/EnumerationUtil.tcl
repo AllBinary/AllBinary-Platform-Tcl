@@ -23,11 +23,14 @@ oo::class create ::EnumerationUtil {
 }
 
 oo::define ::EnumerationUtil {
+    method initDefaults_EnumerationUtil {} {
+    }
     method initFields_EnumerationUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_EnumerationUtil
         next
         my initFields_EnumerationUtil
     }
@@ -52,6 +55,7 @@ oo::define ::EnumerationUtil {
         return [$basicArrayList toArray]
     }
 }
+jregisterclass {org.allbinary.util.EnumerationUtil} ::EnumerationUtil
 
 namespace eval ::EnumerationUtil {
     variable instanceValue {}

@@ -22,15 +22,18 @@ oo::class create ::VirtualKeyboardEventListenerInterface {
 }
 
 oo::define ::VirtualKeyboardEventListenerInterface {
+    method initDefaults_VirtualKeyboardEventListenerInterface {} {
+    }
     method initFields_VirtualKeyboardEventListenerInterface {} {
         return
     }
     
 
     method onVirtualKeyboardEvent {virtualKeyboardEvent} {
-        error [jexception AbstractMethodError onVirtualKeyboardEvent]
+        ::error [jexception AbstractMethodError onVirtualKeyboardEvent]
     }
 }
+jregisterclass {org.allbinary.input.event.VirtualKeyboardEventListenerInterface} ::VirtualKeyboardEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::VirtualKeyboardEventListenerInterface {
 }

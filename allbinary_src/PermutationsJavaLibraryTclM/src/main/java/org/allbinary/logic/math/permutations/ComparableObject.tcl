@@ -22,11 +22,14 @@ oo::class create ::ComparableObject {
 }
 
 oo::define ::ComparableObject {
+    method initDefaults_ComparableObject {} {
+    }
     method initFields_ComparableObject {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ComparableObject
         next
         my initFields_ComparableObject
     }
@@ -41,6 +44,7 @@ oo::define ::ComparableObject {
         return 0
     }
 }
+jregisterclass {org.allbinary.logic.math.permutations.ComparableObject} ::ComparableObject {::Comparable}
 
 namespace eval ::ComparableObject {
 }

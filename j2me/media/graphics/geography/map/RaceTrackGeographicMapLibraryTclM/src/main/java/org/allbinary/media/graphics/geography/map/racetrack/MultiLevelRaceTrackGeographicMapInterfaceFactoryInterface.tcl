@@ -22,25 +22,28 @@ oo::class create ::MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {
 }
 
 oo::define ::MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {
+    method initDefaults_MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {} {
+    }
     method initFields_MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {} {
         return
     }
     
 
     method getFirstWaveWithTrack {track} {
-        error [jexception AbstractMethodError getFirstWaveWithTrack]
+        ::error [jexception AbstractMethodError getFirstWaveWithTrack]
     }
     
 
     method getTotalTracks {} {
-        error [jexception AbstractMethodError getTotalTracks]
+        ::error [jexception AbstractMethodError getTotalTracks]
     }
     
 
     method getTotalLevels {} {
-        error [jexception AbstractMethodError getTotalLevels]
+        ::error [jexception AbstractMethodError getTotalLevels]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface} ::MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {::RaceTrackGeographicMapInterfaceFactoryInterface}
 
 namespace eval ::MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {
 }

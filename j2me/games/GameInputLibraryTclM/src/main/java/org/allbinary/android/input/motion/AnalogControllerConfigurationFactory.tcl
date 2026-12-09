@@ -22,21 +22,23 @@ oo::class create ::AnalogControllerConfigurationFactory {
 }
 
 oo::define ::AnalogControllerConfigurationFactory {
-    method initFields_AnalogControllerConfigurationFactory {} {
+    method initDefaults_AnalogControllerConfigurationFactory {} {
         my jset SCALE_FACTOR 0
         my jset SCALE_VALUE 0
         my jset available false
         my jset analogControllerConfigurationEvent {}
+    }
+    method initFields_AnalogControllerConfigurationFactory {} {
         my jset SCALE_FACTOR [[::ScaleFactorFactory::getInstance] jget DEFAULT_SCALE_FACTOR]
         my jset SCALE_VALUE [[::ScaleFactorFactory::getInstance] jget DEFAULT_SCALE_VALUE]
-        my jset available false
+        
         my jset analogControllerConfigurationEvent [::AnalogControllerConfigurationEvent new [self]]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_AnalogControllerConfigurationFactory
         next
         my initFields_AnalogControllerConfigurationFactory
     }
@@ -52,6 +54,7 @@ oo::define ::AnalogControllerConfigurationFactory {
         [::AnalogControllerConfigurationEventHandler::getInstance] fireEvent [my jget analogControllerConfigurationEvent]
     }
 }
+jregisterclass {org.allbinary.android.input.motion.AnalogControllerConfigurationFactory} ::AnalogControllerConfigurationFactory
 
 namespace eval ::AnalogControllerConfigurationFactory {
     variable instanceValue {}

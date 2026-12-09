@@ -22,11 +22,14 @@ oo::class create ::LayerManagerLoggingBase {
 }
 
 oo::define ::LayerManagerLoggingBase {
+    method initDefaults_LayerManagerLoggingBase {} {
+    }
     method initFields_LayerManagerLoggingBase {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LayerManagerLoggingBase
         next
         my initFields_LayerManagerLoggingBase
     }
@@ -51,6 +54,7 @@ oo::define ::LayerManagerLoggingBase {
     method clear {} {
     }
 }
+jregisterclass {org.allbinary.layer.LayerManagerLoggingBase} ::LayerManagerLoggingBase
 
 namespace eval ::LayerManagerLoggingBase {
 }

@@ -22,16 +22,20 @@ oo::class create ::ScreenRepaintUtil {
 }
 
 oo::define ::ScreenRepaintUtil {
+    method initDefaults_ScreenRepaintUtil {} {
+    }
     method initFields_ScreenRepaintUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ScreenRepaintUtil
         next
         my initFields_ScreenRepaintUtil
     }
     
 }
+jregisterclass {org.allbinary.graphics.displayable.screen.ScreenRepaintUtil} ::ScreenRepaintUtil
 
 namespace eval ::ScreenRepaintUtil {
     proc repaint {displayable} {

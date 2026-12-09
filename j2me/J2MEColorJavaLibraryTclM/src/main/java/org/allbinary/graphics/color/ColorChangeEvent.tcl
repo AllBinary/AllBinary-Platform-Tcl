@@ -23,14 +23,16 @@ oo::class create ::ColorChangeEvent {
 }
 
 oo::define ::ColorChangeEvent {
-    method initFields_ColorChangeEvent {} {
+    method initDefaults_ColorChangeEvent {} {
         my jset basicColor {}
+    }
+    method initFields_ColorChangeEvent {} {
         my jset basicColor [[::BasicColorFactory::getInstance] jget WHITE]
         return
     }
     
-
     constructor {anyType} {
+        my initDefaults_ColorChangeEvent
         next $anyType
         my initFields_ColorChangeEvent
     }
@@ -45,6 +47,7 @@ oo::define ::ColorChangeEvent {
         return [my jget basicColor]
     }
 }
+jregisterclass {org.allbinary.graphics.color.ColorChangeEvent} ::ColorChangeEvent
 
 namespace eval ::ColorChangeEvent {
 }

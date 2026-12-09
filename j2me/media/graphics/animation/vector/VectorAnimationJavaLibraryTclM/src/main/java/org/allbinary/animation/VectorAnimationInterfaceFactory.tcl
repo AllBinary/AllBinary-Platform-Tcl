@@ -22,18 +22,20 @@ oo::class create ::VectorAnimationInterfaceFactory {
 }
 
 oo::define ::VectorAnimationInterfaceFactory {
-    method initFields_VectorAnimationInterfaceFactory {} {
+    method initDefaults_VectorAnimationInterfaceFactory {} {
         my jset currentPoints {}
         my jset basicColor {}
         my jset animationBehaviorFactory {}
+    }
+    method initFields_VectorAnimationInterfaceFactory {} {
         
         my jset basicColor [[::BasicColorFactory::getInstance] jget WHITE]
         
         return
     }
     
-
     constructor {currentPoints basicColor animationBehaviorFactory} {
+        my initDefaults_VectorAnimationInterfaceFactory
         next
         my initFields_VectorAnimationInterfaceFactory
         my jset currentPoints $currentPoints
@@ -60,6 +62,7 @@ oo::define ::VectorAnimationInterfaceFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.VectorAnimationInterfaceFactory} ::VectorAnimationInterfaceFactory {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::VectorAnimationInterfaceFactory {
 }

@@ -22,20 +22,23 @@ oo::class create ::GameStateCompositeInterface {
 }
 
 oo::define ::GameStateCompositeInterface {
+    method initDefaults_GameStateCompositeInterface {} {
+    }
     method initFields_GameStateCompositeInterface {} {
         return
     }
     
 
     method setGameState {gameState} {
-        error [jexception AbstractMethodError setGameState]
+        ::error [jexception AbstractMethodError setGameState]
     }
     
 
     method getGameState {} {
-        error [jexception AbstractMethodError getGameState]
+        ::error [jexception AbstractMethodError getGameState]
     }
 }
+jregisterclass {org.allbinary.game.state.GameStateCompositeInterface} ::GameStateCompositeInterface
 
 namespace eval ::GameStateCompositeInterface {
 }

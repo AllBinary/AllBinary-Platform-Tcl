@@ -22,19 +22,23 @@ oo::class create ::ABCharacter {
 }
 
 oo::define ::ABCharacter {
+    method initDefaults_ABCharacter {} {
+    }
     method initFields_ABCharacter {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ABCharacter
         next
         my initFields_ABCharacter
     }
     
 }
+jregisterclass {org.allbinary.util.ABCharacter} ::ABCharacter
 
 namespace eval ::ABCharacter {
-    proc toString {ch} {
+    proc toString1 {ch} {
         return [jchar $ch]
     }
 }

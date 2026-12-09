@@ -22,15 +22,18 @@ oo::class create ::GeographicMapCellPositionFactoryInitVisitorInterface {
 }
 
 oo::define ::GeographicMapCellPositionFactoryInitVisitorInterface {
+    method initDefaults_GeographicMapCellPositionFactoryInitVisitorInterface {} {
+    }
     method initFields_GeographicMapCellPositionFactoryInitVisitorInterface {} {
         return
     }
     
 
     method visit {tiledLayer cellPosition} {
-        error [jexception AbstractMethodError visit]
+        ::error [jexception AbstractMethodError visit]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface} ::GeographicMapCellPositionFactoryInitVisitorInterface
 
 namespace eval ::GeographicMapCellPositionFactoryInitVisitorInterface {
 }

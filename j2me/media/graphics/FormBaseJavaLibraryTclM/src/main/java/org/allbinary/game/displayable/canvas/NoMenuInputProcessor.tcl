@@ -23,13 +23,15 @@ oo::class create ::NoMenuInputProcessor {
 }
 
 oo::define ::NoMenuInputProcessor {
+    method initDefaults_NoMenuInputProcessor {} {
+    }
     method initFields_NoMenuInputProcessor {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NoMenuInputProcessor
         next [[::BasicArrayListUtil::getInstance] getImmutableInstance] [expr {-1}] [::NullCanvas::staticGet_NULL_CANVAS]
         my initFields_NoMenuInputProcessor
     }
@@ -46,6 +48,7 @@ oo::define ::NoMenuInputProcessor {
     method onMotionGestureEvent {motionGestureEvent} {
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.NoMenuInputProcessor} ::NoMenuInputProcessor
 
 namespace eval ::NoMenuInputProcessor {
     variable SINGLETONValue {}

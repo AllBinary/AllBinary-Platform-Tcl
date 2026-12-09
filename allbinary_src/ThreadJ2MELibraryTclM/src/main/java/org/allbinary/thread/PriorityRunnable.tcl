@@ -22,25 +22,28 @@ oo::class create ::PriorityRunnable {
 }
 
 oo::define ::PriorityRunnable {
+    method initDefaults_PriorityRunnable {} {
+    }
     method initFields_PriorityRunnable {} {
         return
     }
     
 
     method getPriority {} {
-        error [jexception AbstractMethodError getPriority]
+        ::error [jexception AbstractMethodError getPriority]
     }
     
 
     method isDone {} {
-        error [jexception AbstractMethodError isDone]
+        ::error [jexception AbstractMethodError isDone]
     }
     
 
     method reset {} {
-        error [jexception AbstractMethodError reset]
+        ::error [jexception AbstractMethodError reset]
     }
 }
+jregisterclass {org.allbinary.thread.PriorityRunnable} ::PriorityRunnable {::Runnable}
 
 namespace eval ::PriorityRunnable {
 }

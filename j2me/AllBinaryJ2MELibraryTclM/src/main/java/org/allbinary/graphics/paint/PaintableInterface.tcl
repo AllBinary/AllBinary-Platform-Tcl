@@ -22,20 +22,23 @@ oo::class create ::PaintableInterface {
 }
 
 oo::define ::PaintableInterface {
+    method initDefaults_PaintableInterface {} {
+    }
     method initFields_PaintableInterface {} {
         return
     }
     
 
     method paint {graphics} {
-        error [jexception AbstractMethodError paint]
+        ::error [jexception AbstractMethodError paint]
     }
     
 
     method paintThreed {graphics} {
-        error [jexception AbstractMethodError paintThreed]
+        ::error [jexception AbstractMethodError paintThreed]
     }
 }
+jregisterclass {org.allbinary.graphics.paint.PaintableInterface} ::PaintableInterface
 
 namespace eval ::PaintableInterface {
 }

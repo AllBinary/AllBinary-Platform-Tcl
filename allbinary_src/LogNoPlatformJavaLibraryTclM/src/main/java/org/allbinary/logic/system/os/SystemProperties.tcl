@@ -23,37 +23,40 @@ oo::class create ::SystemProperties {
 }
 
 oo::define ::SystemProperties {
+    method initDefaults_SystemProperties {} {
+    }
     method initFields_SystemProperties {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_SystemProperties
         next
         my initFields_SystemProperties
     }
     
 
     method getName {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getArch {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getVersion {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getUserHomePath {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.logic.system.os.SystemProperties} ::SystemProperties
 
 namespace eval ::SystemProperties {
     variable instanceValue {}

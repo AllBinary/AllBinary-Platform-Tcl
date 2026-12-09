@@ -22,14 +22,16 @@ oo::class create ::AnimationInterfaceFactoryInterfaceComposite {
 }
 
 oo::define ::AnimationInterfaceFactoryInterfaceComposite {
-    method initFields_AnimationInterfaceFactoryInterfaceComposite {} {
+    method initDefaults_AnimationInterfaceFactoryInterfaceComposite {} {
         my jset animationInterfaceFactoryInterfaceArray {}
+    }
+    method initFields_AnimationInterfaceFactoryInterfaceComposite {} {
         
         return
     }
     
-
     constructor {basicAnimationInterfaceFactoryInterfaceArray} {
+        my initDefaults_AnimationInterfaceFactoryInterfaceComposite
         next
         my initFields_AnimationInterfaceFactoryInterfaceComposite
         my jset animationInterfaceFactoryInterfaceArray $basicAnimationInterfaceFactoryInterfaceArray
@@ -49,6 +51,7 @@ oo::define ::AnimationInterfaceFactoryInterfaceComposite {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.AnimationInterfaceFactoryInterfaceComposite} ::AnimationInterfaceFactoryInterfaceComposite {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::AnimationInterfaceFactoryInterfaceComposite {
 }

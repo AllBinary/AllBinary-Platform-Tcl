@@ -22,21 +22,24 @@ oo::class create ::OrientationData {
 }
 
 oo::define ::OrientationData {
-    method initFields_OrientationData {} {
+    method initDefaults_OrientationData {} {
         my jset ORIENTATION_SENSOR_INPUT {}
         my jset ORIENTATION_TYPE {}
+    }
+    method initFields_OrientationData {} {
         my jset ORIENTATION_SENSOR_INPUT "Orientation Sensor Input"
         my jset ORIENTATION_TYPE "Orientation Type"
         return
     }
     
-
     constructor {} {
+        my initDefaults_OrientationData
         next
         my initFields_OrientationData
     }
     
 }
+jregisterclass {org.allbinary.input.gyro.OrientationData} ::OrientationData
 
 namespace eval ::OrientationData {
     variable SINGLETONValue {}

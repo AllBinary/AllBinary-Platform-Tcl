@@ -22,16 +22,20 @@ oo::class create ::NullHighScoresSingletonFactory {
 }
 
 oo::define ::NullHighScoresSingletonFactory {
+    method initDefaults_NullHighScoresSingletonFactory {} {
+    }
     method initFields_NullHighScoresSingletonFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullHighScoresSingletonFactory
         next
         my initFields_NullHighScoresSingletonFactory
     }
     
 }
+jregisterclass {org.allbinary.game.score.NullHighScoresSingletonFactory} ::NullHighScoresSingletonFactory
 
 namespace eval ::NullHighScoresSingletonFactory {
     variable SINGLETONValue {}

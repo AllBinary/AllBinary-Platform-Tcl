@@ -23,13 +23,15 @@ oo::class create ::CloseLoopRaceTrackGeographicMapCellTypeFactory {
 }
 
 oo::define ::CloseLoopRaceTrackGeographicMapCellTypeFactory {
+    method initDefaults_CloseLoopRaceTrackGeographicMapCellTypeFactory {} {
+    }
     method initFields_CloseLoopRaceTrackGeographicMapCellTypeFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_CloseLoopRaceTrackGeographicMapCellTypeFactory
         next
         my initFields_CloseLoopRaceTrackGeographicMapCellTypeFactory
         my jset EMPTY_CELL_TYPE [[::EmptyRaceRaceTrackGeographicMapCellTypeFactory::getInstance] jget EMPTY_CELL_TYPE]
@@ -37,6 +39,7 @@ oo::define ::CloseLoopRaceTrackGeographicMapCellTypeFactory {
         my jset FINISH_LINE_ROAD_CELL_TYPE [my jget START_LINE_ROAD_CELL_TYPE]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.CloseLoopRaceTrackGeographicMapCellTypeFactory} ::CloseLoopRaceTrackGeographicMapCellTypeFactory
 
 namespace eval ::CloseLoopRaceTrackGeographicMapCellTypeFactory {
     variable instanceCValue {}

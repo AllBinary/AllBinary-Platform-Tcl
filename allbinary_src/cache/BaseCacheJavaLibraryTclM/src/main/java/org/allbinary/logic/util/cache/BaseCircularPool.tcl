@@ -22,15 +22,18 @@ oo::class create ::BaseCircularPool {
 }
 
 oo::define ::BaseCircularPool {
-    method initFields_BaseCircularPool {} {
+    method initDefaults_BaseCircularPool {} {
         my jset circularIndexUtil {}
         my jset OBJECT_ARRAY {}
+    }
+    method initFields_BaseCircularPool {} {
         my jset circularIndexUtil [::CircularIndexUtil::staticGet_NULL_CIRCULAR_INDEX_UTIL]
         my jset OBJECT_ARRAY [[::NullUtil::getInstance] jget NULL_OBJECT_ARRAY]
         return
     }
 
     constructor {} {
+        my initDefaults_BaseCircularPool
         next
         my initFields_BaseCircularPool
     }
@@ -56,6 +59,7 @@ oo::define ::BaseCircularPool {
         return [[my jget OBJECT_ARRAY] get $index]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.BaseCircularPool} ::BaseCircularPool
 
 namespace eval ::BaseCircularPool {
 }

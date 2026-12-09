@@ -23,20 +23,27 @@ oo::class create ::UniformTextureOpenGLProcessor {
 }
 
 oo::define ::UniformTextureOpenGLProcessor {
+    method initDefaults_UniformTextureOpenGLProcessor {} {
+    }
     method initFields_UniformTextureOpenGLProcessor {} {
         return
     }
     
-
     constructor {shaderComposite handleIndex} {
+        my initDefaults_UniformTextureOpenGLProcessor
         next
         my initFields_UniformTextureOpenGLProcessor
     }
     
-
-    method process {gl unused index} {
+    method process {args} {
+        if {[llength $args] == 3} {
+            lassign $args gl unused index
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.UniformTextureOpenGLProcessor} ::UniformTextureOpenGLProcessor
 
 namespace eval ::UniformTextureOpenGLProcessor {
 }

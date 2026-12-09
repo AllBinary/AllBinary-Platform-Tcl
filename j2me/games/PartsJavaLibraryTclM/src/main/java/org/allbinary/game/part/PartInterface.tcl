@@ -22,10 +22,13 @@ oo::class create ::PartInterface {
 }
 
 oo::define ::PartInterface {
+    method initDefaults_PartInterface {} {
+    }
     method initFields_PartInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.game.part.PartInterface} ::PartInterface {::PaintableInterface ::AnimationInterfaceCompositeInterface}
 
 namespace eval ::PartInterface {
 }

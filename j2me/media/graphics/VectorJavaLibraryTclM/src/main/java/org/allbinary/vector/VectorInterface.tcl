@@ -22,20 +22,23 @@ oo::class create ::VectorInterface {
 }
 
 oo::define ::VectorInterface {
+    method initDefaults_VectorInterface {} {
+    }
     method initFields_VectorInterface {} {
         return
     }
     
 
     method getPoints {frame} {
-        error [jexception AbstractMethodError getPoints]
+        ::error [jexception AbstractMethodError getPoints]
     }
     
 
     method setPoints {currentPoints} {
-        error [jexception AbstractMethodError setPoints]
+        ::error [jexception AbstractMethodError setPoints]
     }
 }
+jregisterclass {org.allbinary.vector.VectorInterface} ::VectorInterface
 
 namespace eval ::VectorInterface {
 }

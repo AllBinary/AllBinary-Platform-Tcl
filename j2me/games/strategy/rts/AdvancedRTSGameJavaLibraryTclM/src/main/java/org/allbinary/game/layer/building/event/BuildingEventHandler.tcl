@@ -23,12 +23,14 @@ oo::class create ::BuildingEventHandler {
 }
 
 oo::define ::BuildingEventHandler {
+    method initDefaults_BuildingEventHandler {} {
+    }
     method initFields_BuildingEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_BuildingEventHandler
         next
         my initFields_BuildingEventHandler
     }
@@ -36,10 +38,11 @@ oo::define ::BuildingEventHandler {
     
 
     method process {eventObject eventListenerInterface} {
-        set buildingEventListenerInterface ($eventListenerInterface)
+        set buildingEventListenerInterface $eventListenerInterface
         $buildingEventListenerInterface onBuildingEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.game.layer.building.event.BuildingEventHandler} ::BuildingEventHandler
 
 namespace eval ::BuildingEventHandler {
     variable eventHandlerValue {}

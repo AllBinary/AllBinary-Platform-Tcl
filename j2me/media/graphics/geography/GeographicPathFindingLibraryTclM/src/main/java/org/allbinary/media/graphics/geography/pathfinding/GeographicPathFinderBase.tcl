@@ -22,27 +22,31 @@ oo::class create ::GeographicPathFinderBase {
 }
 
 oo::define ::GeographicPathFinderBase {
-    method initFields_GeographicPathFinderBase {} {
+    method initDefaults_GeographicPathFinderBase {} {
         my jset commonStrings {}
+    }
+    method initFields_GeographicPathFinderBase {} {
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_GeographicPathFinderBase
         next
         my initFields_GeographicPathFinderBase
     }
     
 
     method searchTotalPath {startPathFindingNodeList endPathFindingNodeList totalPaths} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method searchTotalPathN {startPathFindingNodeList endPathFindingNodeList totalPaths multipassState} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.GeographicPathFinderBase} ::GeographicPathFinderBase
 
 namespace eval ::GeographicPathFinderBase {
     variable NULL_GEOGRAPHIC_PATH_FINDER_BASEValue {}

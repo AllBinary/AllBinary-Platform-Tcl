@@ -24,17 +24,20 @@ oo::class create ::FireworksSound {
 }
 
 oo::define ::FireworksSound {
+    method initDefaults_FireworksSound {} {
+    }
     method initFields_FireworksSound {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_FireworksSound
         next "resource:/wav/fireworks.wav"
         my initFields_FireworksSound
     }
     
 }
+jregisterclass {org.allbinary.media.audio.FireworksSound} ::FireworksSound
 
 namespace eval ::FireworksSound {
     variable soundInterfaceValue {}

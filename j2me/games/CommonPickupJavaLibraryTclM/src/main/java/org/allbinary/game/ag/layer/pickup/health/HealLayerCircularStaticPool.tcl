@@ -23,15 +23,17 @@ oo::class create ::HealLayerCircularStaticPool {
 }
 
 oo::define ::HealLayerCircularStaticPool {
+    method initDefaults_HealLayerCircularStaticPool {} {
+    }
     method initFields_HealLayerCircularStaticPool {} {
         return
     }
     
-
     constructor {allbinaryLayerFactoryInterface total} {
+        my initDefaults_HealLayerCircularStaticPool
         next
         my initFields_HealLayerCircularStaticPool
-        next $allbinaryLayerFactoryInterface $total
+        my [jsupermethod [self class] initAllBinaryLayerCircularPool] $allbinaryLayerFactoryInterface $total
     }
     
 
@@ -42,6 +44,7 @@ oo::define ::HealLayerCircularStaticPool {
         $healLayer visit $healthInterface
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.health.HealLayerCircularStaticPool} ::HealLayerCircularStaticPool
 
 namespace eval ::HealLayerCircularStaticPool {
 }

@@ -22,10 +22,12 @@ oo::class create ::WebCommandProcessor {
 }
 
 oo::define ::WebCommandProcessor {
-    method initFields_WebCommandProcessor {} {
+    method initDefaults_WebCommandProcessor {} {
         my jset logUtil {}
         my jset aboutCommandProcessor {}
         my jset list {}
+    }
+    method initFields_WebCommandProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset aboutCommandProcessor [::AboutCommandProcessor::getInstance]
         my jset list [::BasicArrayListD new]
@@ -33,6 +35,7 @@ oo::define ::WebCommandProcessor {
     }
 
     constructor {} {
+        my initDefaults_WebCommandProcessor
         next
         my initFields_WebCommandProcessor
     }
@@ -42,12 +45,14 @@ oo::define ::WebCommandProcessor {
     method process {midletCommandListener command canvas} {
         try {
             [my jget list] removeAt 0
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget PROCESS] $e
         }
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.screen.WebCommandProcessor} ::WebCommandProcessor
 
 namespace eval ::WebCommandProcessor {
     variable instanceValue {}

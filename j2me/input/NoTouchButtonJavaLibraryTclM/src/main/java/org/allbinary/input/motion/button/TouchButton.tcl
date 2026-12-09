@@ -23,7 +23,7 @@ oo::class create ::TouchButton {
 }
 
 oo::define ::TouchButton {
-    method initFields_TouchButton {} {
+    method initDefaults_TouchButton {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset touchButtonInput {}
@@ -35,6 +35,8 @@ oo::define ::TouchButton {
         my jset cellPosition {}
         my jset animationX 0
         my jset animationY 0
+    }
+    method initFields_TouchButton {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
@@ -44,13 +46,13 @@ oo::define ::TouchButton {
         
         my jset rectangle [::RectangleFactory::staticGet_SINGLETON]
         
-        my jset animationX 0
-        my jset animationY 0
+        
+        
         return
     }
     
-
     constructor {touchButtonInput animationInterface rawRectangle cellPosition xBorder yBorder} {
+        my initDefaults_TouchButton
         next
         my initFields_TouchButton
         my jset touchButtonInput $touchButtonInput
@@ -60,7 +62,7 @@ oo::define ::TouchButton {
         my jset xBorder $xBorder
         my jset yBorder $yBorder
         my updateRectangle
-        [my jget logUtil] putF [[[[::StringMaker new] append "Created: "] append [my toString]] toString] [self] [[my jget commonStrings] jget CONSTRUCTOR]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Created: "] append [jstr [self]]]] [self] [[my jget commonStrings] jget CONSTRUCTOR]
     }
     
 
@@ -71,14 +73,15 @@ oo::define ::TouchButton {
 
     method updateRectangle {} {
         try {
-            set x [expr {[[my jget rawRectangle] getWidth] * [[my jget cellPosition] getColumn]}]
-            set y [expr {[[my jget rawRectangle] getHeight] * [[my jget cellPosition] getRow]}]
+            set x [jint [expr {[[my jget rawRectangle] getWidth] * [[my jget cellPosition] getColumn]}]]
+            set y [jint [expr {[[my jget rawRectangle] getHeight] * [[my jget cellPosition] getRow]}]]
             set pointFactory [::PointFactory::getInstance]
             my jset rectangle [::Rectangle new [$pointFactory createXY [jint [expr {$x + [my jget xBorder]}]] [jint [expr {$y + [my jget yBorder]}]]] [[my jget rawRectangle] getWidth] [[my jget rawRectangle] getHeight]]
             set point [[my jget rectangle] getPoint]
             my jset animationX [$point getX]
             my jset animationY [$point getY]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "updateRectangle" $e
         }
     }
@@ -110,9 +113,10 @@ oo::define ::TouchButton {
         $stringBuffer appendint [my jget xBorder]
         $stringBuffer append " yBorder: "
         $stringBuffer appendint [my jget yBorder]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButton} ::TouchButton
 
 namespace eval ::TouchButton {
 }

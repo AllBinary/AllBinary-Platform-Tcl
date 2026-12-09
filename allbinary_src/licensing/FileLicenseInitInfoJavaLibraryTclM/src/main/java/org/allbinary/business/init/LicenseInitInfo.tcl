@@ -22,16 +22,18 @@ oo::class create ::LicenseInitInfo {
 }
 
 oo::define ::LicenseInitInfo {
-    method initFields_LicenseInitInfo {} {
+    method initDefaults_LicenseInitInfo {} {
         my jset id {}
         my jset serverVector {}
+    }
+    method initFields_LicenseInitInfo {} {
         my jset id [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset serverVector [::BasicArrayListD new]
         return
     }
     
-
     constructor {} {
+        my initDefaults_LicenseInitInfo
         next
         my initFields_LicenseInitInfo
     }
@@ -83,6 +85,7 @@ oo::define ::LicenseInitInfo {
         }
     }
 }
+jregisterclass {org.allbinary.business.init.LicenseInitInfo} ::LicenseInitInfo
 
 namespace eval ::LicenseInitInfo {
 }

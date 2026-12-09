@@ -23,12 +23,14 @@ oo::class create ::AllBinaryGameLayer {
 }
 
 oo::define ::AllBinaryGameLayer {
-    method initFields_AllBinaryGameLayer {} {
+    method initDefaults_AllBinaryGameLayer {} {
         my jset commonStrings {}
         my jset basicSetColorUtil {}
         my jset RED {}
         my jset paintable {}
         my jset gameKeyEventList {}
+    }
+    method initFields_AllBinaryGameLayer {} {
         my jset commonStrings [::CommonStrings::getInstance]
         my jset basicSetColorUtil [::BasicColorSetUtil::getInstance]
         my jset RED [[::BasicColorFactory::getInstance] jget RED]
@@ -38,19 +40,26 @@ oo::define ::AllBinaryGameLayer {
     }
     
     
-
     constructor {name layerInfo viewPosition} {
+        my initDefaults_AllBinaryGameLayer
         next $name $layerInfo $viewPosition
         my initFields_AllBinaryGameLayer
     }
     
-
-    method set {gl} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method move {} {
+    method move {args} {
+        if {[llength $args] == 0} {
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -60,12 +69,12 @@ oo::define ::AllBinaryGameLayer {
     
 
     method processInput {allBinaryLayerManager} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
     method processTick {allBinaryLayerManager} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -103,16 +112,17 @@ oo::define ::AllBinaryGameLayer {
     
 
     method setWidth {width} {
-        next $width
+        my [jsupermethod [self class] setLayerWidth] $width
         my setHalfWidth [expr {$width >> 1}]
     }
     
 
     method setHeight {height} {
-        next $height
+        my [jsupermethod [self class] setLayerHeight] $height
         my setHalfHeight [expr {$height >> 1}]
     }
 }
+jregisterclass {org.allbinary.game.layer.AllBinaryGameLayer} ::AllBinaryGameLayer {::ViewPositionEventListenerInterface ::OpenGLSurfaceChangedInterface}
 
 namespace eval ::AllBinaryGameLayer {
     proc createPaintable {} {

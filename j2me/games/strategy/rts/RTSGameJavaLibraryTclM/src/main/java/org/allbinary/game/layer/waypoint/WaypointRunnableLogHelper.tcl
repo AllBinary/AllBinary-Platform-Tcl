@@ -22,11 +22,14 @@ oo::class create ::WaypointRunnableLogHelper {
 }
 
 oo::define ::WaypointRunnableLogHelper {
+    method initDefaults_WaypointRunnableLogHelper {} {
+    }
     method initFields_WaypointRunnableLogHelper {} {
         return
     }
 
     constructor {} {
+        my initDefaults_WaypointRunnableLogHelper
         next
         my initFields_WaypointRunnableLogHelper
     }
@@ -40,6 +43,7 @@ oo::define ::WaypointRunnableLogHelper {
     method end {pathFindingLayerInterface} {
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper} ::WaypointRunnableLogHelper
 
 namespace eval ::WaypointRunnableLogHelper {
     variable instanceValue {}

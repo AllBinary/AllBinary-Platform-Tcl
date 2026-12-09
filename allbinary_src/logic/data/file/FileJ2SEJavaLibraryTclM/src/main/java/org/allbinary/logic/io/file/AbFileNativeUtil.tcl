@@ -22,16 +22,20 @@ oo::class create ::AbFileNativeUtil {
 }
 
 oo::define ::AbFileNativeUtil {
+    method initDefaults_AbFileNativeUtil {} {
+    }
     method initFields_AbFileNativeUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AbFileNativeUtil
         next
         my initFields_AbFileNativeUtil
     }
     
 }
+jregisterclass {org.allbinary.logic.io.file.AbFileNativeUtil} ::AbFileNativeUtil
 
 namespace eval ::AbFileNativeUtil {
     proc get {file} {

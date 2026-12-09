@@ -22,15 +22,18 @@ oo::class create ::EventListenerInterface {
 }
 
 oo::define ::EventListenerInterface {
+    method initDefaults_EventListenerInterface {} {
+    }
     method initFields_EventListenerInterface {} {
         return
     }
     
 
     method onEvent {eventObject} {
-        error [jexception AbstractMethodError onEvent]
+        ::error [jexception AbstractMethodError onEvent]
     }
 }
+jregisterclass {org.allbinary.logic.util.event.EventListenerInterface} ::EventListenerInterface
 
 namespace eval ::EventListenerInterface {
 }

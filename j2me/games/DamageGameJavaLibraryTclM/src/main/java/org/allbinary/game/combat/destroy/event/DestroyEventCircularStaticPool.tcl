@@ -22,15 +22,17 @@ oo::class create ::DestroyEventCircularStaticPool {
 }
 
 oo::define ::DestroyEventCircularStaticPool {
-    method initFields_DestroyEventCircularStaticPool {} {
+    method initDefaults_DestroyEventCircularStaticPool {} {
         my jset EVENT_POOL {}
+    }
+    method initFields_DestroyEventCircularStaticPool {} {
         my jset EVENT_POOL [::AllBinaryEventCircularPool new 20]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_DestroyEventCircularStaticPool
         next
         my initFields_DestroyEventCircularStaticPool
     }
@@ -47,6 +49,7 @@ oo::define ::DestroyEventCircularStaticPool {
         return $destroyedEvent
     }
 }
+jregisterclass {org.allbinary.game.combat.destroy.event.DestroyEventCircularStaticPool} ::DestroyEventCircularStaticPool
 
 namespace eval ::DestroyEventCircularStaticPool {
     variable instanceValue {}

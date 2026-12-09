@@ -22,25 +22,28 @@ oo::class create ::IndexedAnimationInterface {
 }
 
 oo::define ::IndexedAnimationInterface {
+    method initDefaults_IndexedAnimationInterface {} {
+    }
     method initFields_IndexedAnimationInterface {} {
         return
     }
     
 
     method reset {} {
-        error [jexception AbstractMethodError reset]
+        ::error [jexception AbstractMethodError reset]
     }
     
 
     method setFrame {index} {
-        error [jexception AbstractMethodError setFrame]
+        ::error [jexception AbstractMethodError setFrame]
     }
     
 
     method getFrame {} {
-        error [jexception AbstractMethodError getFrame]
+        ::error [jexception AbstractMethodError getFrame]
     }
 }
+jregisterclass {org.allbinary.animation.IndexedAnimationInterface} ::IndexedAnimationInterface {::SequentialAnimationInterface}
 
 namespace eval ::IndexedAnimationInterface {
 }

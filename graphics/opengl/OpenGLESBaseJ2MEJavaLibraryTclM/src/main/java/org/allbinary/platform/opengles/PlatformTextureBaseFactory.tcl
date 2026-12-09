@@ -22,13 +22,16 @@ oo::class create ::PlatformTextureBaseFactory {
 }
 
 oo::define ::PlatformTextureBaseFactory {
-    method initFields_PlatformTextureBaseFactory {} {
+    method initDefaults_PlatformTextureBaseFactory {} {
         my jset commonStrings {}
+    }
+    method initFields_PlatformTextureBaseFactory {} {
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_PlatformTextureBaseFactory
         next
         my initFields_PlatformTextureBaseFactory
     }
@@ -37,6 +40,7 @@ oo::define ::PlatformTextureBaseFactory {
     method load {gl target level image border flip} {
     }
 }
+jregisterclass {org.allbinary.platform.opengles.PlatformTextureBaseFactory} ::PlatformTextureBaseFactory
 
 namespace eval ::PlatformTextureBaseFactory {
     variable NULL_PLATFORM_TEXTURE_BASE_FACTORYValue {}

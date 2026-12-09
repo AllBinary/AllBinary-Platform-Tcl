@@ -22,7 +22,7 @@ oo::class create ::GameCommandsFactory {
 }
 
 oo::define ::GameCommandsFactory {
-    method initFields_GameCommandsFactory {} {
+    method initDefaults_GameCommandsFactory {} {
         my jset TOGGLE_FULLSCREEN {}
         my jset TOGGLE_KEYBOARD {}
         my jset SET_MENU_DISPLAYABLE {}
@@ -50,6 +50,8 @@ oo::define ::GameCommandsFactory {
         my jset SELECT_COMMAND {}
         my jset FEATURE_UPDATE {}
         my jset BUY_COMMAND {}
+    }
+    method initFields_GameCommandsFactory {} {
         my jset TOGGLE_FULLSCREEN [::Command new "Toggle FullScreen" [[::StringUtil::getInstance] jget EMPTY_STRING] [::Command::staticGet_SCREEN] 1]
         my jset TOGGLE_KEYBOARD [::Command new "Keyboard" [[::StringUtil::getInstance] jget EMPTY_STRING] [::Command::staticGet_SCREEN] 1]
         my jset SET_MENU_DISPLAYABLE [::Command new "Set Menu Displayable" [[::StringUtil::getInstance] jget EMPTY_STRING] [::Command::staticGet_SCREEN] 1]
@@ -81,12 +83,13 @@ oo::define ::GameCommandsFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_GameCommandsFactory
         next
         my initFields_GameCommandsFactory
     }
 }
+jregisterclass {org.allbinary.game.commands.GameCommandsFactory} ::GameCommandsFactory
 
 namespace eval ::GameCommandsFactory {
     variable instanceValue {}

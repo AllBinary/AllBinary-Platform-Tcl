@@ -23,12 +23,14 @@ oo::class create ::SpecialAnalogLeftTriggerGameInputProcessor {
 }
 
 oo::define ::SpecialAnalogLeftTriggerGameInputProcessor {
+    method initDefaults_SpecialAnalogLeftTriggerGameInputProcessor {} {
+    }
     method initFields_SpecialAnalogLeftTriggerGameInputProcessor {} {
         return
     }
     
-
     constructor {collidableDestroyableDamageableLayer} {
+        my initDefaults_SpecialAnalogLeftTriggerGameInputProcessor
         next $collidableDestroyableDamageableLayer
         my initFields_SpecialAnalogLeftTriggerGameInputProcessor
     }
@@ -38,6 +40,7 @@ oo::define ::SpecialAnalogLeftTriggerGameInputProcessor {
         [my jget collidableDestroyableDamageableLayer] leftTrigger $allbinaryLayerManager $gameKeyEvent $yAnalogValue
     }
 }
+jregisterclass {org.allbinary.game.layer.special.SpecialAnalogLeftTriggerGameInputProcessor} ::SpecialAnalogLeftTriggerGameInputProcessor
 
 namespace eval ::SpecialAnalogLeftTriggerGameInputProcessor {
 }

@@ -23,16 +23,19 @@ oo::class create ::RaceTrackGameFeature {
 }
 
 oo::define ::RaceTrackGameFeature {
+    method initDefaults_RaceTrackGameFeature {} {
+    }
     method initFields_RaceTrackGameFeature {} {
         return
     }
     
-
     constructor {name} {
+        my initDefaults_RaceTrackGameFeature
         next $name
         my initFields_RaceTrackGameFeature
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGameFeature} ::RaceTrackGameFeature
 
 namespace eval ::RaceTrackGameFeature {
     variable MINI_MAPValue {}

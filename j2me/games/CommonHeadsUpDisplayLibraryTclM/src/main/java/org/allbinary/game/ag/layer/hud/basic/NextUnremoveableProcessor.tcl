@@ -23,24 +23,30 @@ oo::class create ::NextUnremoveableProcessor {
 }
 
 oo::define ::NextUnremoveableProcessor {
-    method initFields_NextUnremoveableProcessor {} {
+    method initDefaults_NextUnremoveableProcessor {} {
         my jset updateMeasurementProcessor {}
+    }
+    method initFields_NextUnremoveableProcessor {} {
         
         return
     }
     
-
     constructor {updateMeasurementProcessor} {
+        my initDefaults_NextUnremoveableProcessor
         next
         my initFields_NextUnremoveableProcessor
         my jset updateMeasurementProcessor $updateMeasurementProcessor
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         [my jget updateMeasurementProcessor] setNextUnremoveableProcess
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.NextUnremoveableProcessor} ::NextUnremoveableProcessor
 
 namespace eval ::NextUnremoveableProcessor {
 }

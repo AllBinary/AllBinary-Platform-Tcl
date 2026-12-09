@@ -22,70 +22,73 @@ oo::class create ::ThirdPartyInApplicationPurchaseInterface {
 }
 
 oo::define ::ThirdPartyInApplicationPurchaseInterface {
+    method initDefaults_ThirdPartyInApplicationPurchaseInterface {} {
+    }
     method initFields_ThirdPartyInApplicationPurchaseInterface {} {
         return
     }
     
 
     method isPurchased {lockableFeature} {
-        error [jexception AbstractMethodError isPurchased]
+        ::error [jexception AbstractMethodError isPurchased]
     }
     
 
     method onCreate {anyType stateObject} {
-        error [jexception AbstractMethodError onCreate]
+        ::error [jexception AbstractMethodError onCreate]
     }
     
 
     method onDestroy {} {
-        error [jexception AbstractMethodError onDestroy]
+        ::error [jexception AbstractMethodError onDestroy]
     }
     
 
     method onStart {} {
-        error [jexception AbstractMethodError onStart]
+        ::error [jexception AbstractMethodError onStart]
     }
     
 
     method onActivityResult {requestCode resultCode dataObject} {
-        error [jexception AbstractMethodError onActivityResult]
+        ::error [jexception AbstractMethodError onActivityResult]
     }
     
 
     method onSaveInstanceState {anyType} {
-        error [jexception AbstractMethodError onSaveInstanceState]
+        ::error [jexception AbstractMethodError onSaveInstanceState]
     }
     
 
     method onStop {} {
-        error [jexception AbstractMethodError onStop]
+        ::error [jexception AbstractMethodError onStop]
     }
     
 
     method requestPurchase {lockableFeature} {
-        error [jexception AbstractMethodError requestPurchase]
+        ::error [jexception AbstractMethodError requestPurchase]
     }
     
 
     method requestReceipts {} {
-        error [jexception AbstractMethodError requestReceipts]
+        ::error [jexception AbstractMethodError requestReceipts]
     }
     
 
     method add {lockableFeature} {
-        error [jexception AbstractMethodError add]
+        ::error [jexception AbstractMethodError add]
     }
     
 
     method getUserName {} {
-        error [jexception AbstractMethodError getUserName]
+        ::error [jexception AbstractMethodError getUserName]
     }
     
 
     method isEnabled {} {
-        error [jexception AbstractMethodError isEnabled]
+        ::error [jexception AbstractMethodError isEnabled]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.ThirdPartyInApplicationPurchaseInterface} ::ThirdPartyInApplicationPurchaseInterface
 
 namespace eval ::ThirdPartyInApplicationPurchaseInterface {
 }

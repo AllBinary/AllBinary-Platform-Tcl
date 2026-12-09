@@ -22,7 +22,7 @@ oo::class create ::GameStrings {
 }
 
 oo::define ::GameStrings {
-    method initFields_GameStrings {} {
+    method initDefaults_GameStrings {} {
         my jset PROCESS_TICK {}
         my jset ON_GAME_INITIALIZED {}
         my jset UPDATESURFACE {}
@@ -33,6 +33,8 @@ oo::define ::GameStrings {
         my jset GAME_STATE {}
         my jset SET_GAME_STATE {}
         my jset STOP_GAME_CANVAS_RUNNABLE_INTERFACE {}
+    }
+    method initFields_GameStrings {} {
         my jset PROCESS_TICK "processTick"
         my jset ON_GAME_INITIALIZED "onGameInitialized"
         my jset UPDATESURFACE "updateSurface"
@@ -47,11 +49,13 @@ oo::define ::GameStrings {
     }
 
     constructor {} {
+        my initDefaults_GameStrings
         next
         my initFields_GameStrings
     }
     
 }
+jregisterclass {org.allbinary.game.GameStrings} ::GameStrings
 
 namespace eval ::GameStrings {
     variable instanceValue {}

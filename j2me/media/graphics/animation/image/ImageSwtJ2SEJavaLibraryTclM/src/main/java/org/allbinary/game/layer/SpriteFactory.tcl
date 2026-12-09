@@ -22,13 +22,16 @@ oo::class create ::SpriteFactory {
 }
 
 oo::define ::SpriteFactory {
-    method initFields_SpriteFactory {} {
+    method initDefaults_SpriteFactory {} {
         my jset logUtil {}
+    }
+    method initFields_SpriteFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_SpriteFactory
         next
         my initFields_SpriteFactory
     }
@@ -39,6 +42,7 @@ oo::define ::SpriteFactory {
         return [::Sprite new $image $frameWidth $frameHeight]
     }
 }
+jregisterclass {org.allbinary.game.layer.SpriteFactory} ::SpriteFactory {::SpriteFactoryInterface}
 
 namespace eval ::SpriteFactory {
     variable instanceValue {}

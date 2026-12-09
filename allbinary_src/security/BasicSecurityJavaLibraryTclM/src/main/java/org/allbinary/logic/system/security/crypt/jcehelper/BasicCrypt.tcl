@@ -79,7 +79,7 @@ oo::define ::BasicCrypt {
         return $array
     }
 }
-jregisterclass {org.allbinary.logic.system.security.crypt.jcehelper.BasicCrypt} ::BasicCrypt
+jregisterclass {org.allbinary.logic.system.security.crypt.jcehelper.BasicCrypt} ::BasicCrypt {::CryptInterface}
 
 namespace eval ::BasicCrypt {
 }

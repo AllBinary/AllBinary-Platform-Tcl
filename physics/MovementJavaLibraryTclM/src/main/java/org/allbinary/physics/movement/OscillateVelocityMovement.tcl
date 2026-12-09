@@ -23,20 +23,22 @@ oo::class create ::OscillateVelocityMovement {
 }
 
 oo::define ::OscillateVelocityMovement {
-    method initFields_OscillateVelocityMovement {} {
+    method initDefaults_OscillateVelocityMovement {} {
         my jset oscillateMin 0
         my jset oscillateMax 0
         my jset oscillate 0
         my jset oscillatePositive false
+    }
+    method initFields_OscillateVelocityMovement {} {
         
         
-        my jset oscillate 0
-        my jset oscillatePositive false
+        
+        
         return
     }
     
-
     constructor {speedBasicDecimal oscillateMin oscillateMax} {
+        my initDefaults_OscillateVelocityMovement
         next $speedBasicDecimal [::VelocityProperties new [jint [$speedBasicDecimal getUnscaled]] [jint [$speedBasicDecimal getUnscaled]]]
         my initFields_OscillateVelocityMovement
         my jset oscillateMin $oscillateMin
@@ -45,7 +47,7 @@ oo::define ::OscillateVelocityMovement {
     
 
     method process {layer} {
-        next $layer
+        my [jsupermethod [self class] process] $layer
         if {[expr {[my jget oscillate] < [my jget oscillateMin]}]} {
             my jset oscillatePositive true
         } elseif {[expr {[my jget oscillate] > [my jget oscillateMax]}]} {
@@ -60,6 +62,7 @@ oo::define ::OscillateVelocityMovement {
         }
     }
 }
+jregisterclass {org.allbinary.physics.movement.OscillateVelocityMovement} ::OscillateVelocityMovement
 
 namespace eval ::OscillateVelocityMovement {
 }

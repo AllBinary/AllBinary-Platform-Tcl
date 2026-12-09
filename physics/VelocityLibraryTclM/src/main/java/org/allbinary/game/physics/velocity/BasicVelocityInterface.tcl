@@ -22,70 +22,73 @@ oo::class create ::BasicVelocityInterface {
 }
 
 oo::define ::BasicVelocityInterface {
+    method initDefaults_BasicVelocityInterface {} {
+    }
     method initFields_BasicVelocityInterface {} {
         return
     }
     
 
     method getVelocityXBasicDecimalP {} {
-        error [jexception AbstractMethodError getVelocityXBasicDecimalP]
+        ::error [jexception AbstractMethodError getVelocityXBasicDecimalP]
     }
     
 
     method getVelocityYBasicDecimalP {} {
-        error [jexception AbstractMethodError getVelocityYBasicDecimalP]
+        ::error [jexception AbstractMethodError getVelocityYBasicDecimalP]
     }
     
 
     method zero {} {
-        error [jexception AbstractMethodError zero]
+        ::error [jexception AbstractMethodError zero]
     }
     
 
     method setVelocityWithBigDecimalAndDirection {magnitudeBasicDecimal direction otherDirection} {
-        error [jexception AbstractMethodError setVelocityWithBigDecimalAndDirection]
+        ::error [jexception AbstractMethodError setVelocityWithBigDecimalAndDirection]
     }
     
 
     method addVelocityWithBigDecimalAndDirection {magnitudeBasicDecimal direction otherDirection} {
-        error [jexception AbstractMethodError addVelocityWithBigDecimalAndDirection]
+        ::error [jexception AbstractMethodError addVelocityWithBigDecimalAndDirection]
     }
     
 
     method setVelocityWithDirection {magnitude direction otherDirection} {
-        error [jexception AbstractMethodError setVelocityWithDirection]
+        ::error [jexception AbstractMethodError setVelocityWithDirection]
     }
     
 
     method addVelocityWithDirection {magnitude direction otherDirection} {
-        error [jexception AbstractMethodError addVelocityWithDirection]
+        ::error [jexception AbstractMethodError addVelocityWithDirection]
     }
     
 
     method setVelocityWithBigDecimal {magnitudeBasicDecimal angle otherAngle} {
-        error [jexception AbstractMethodError setVelocityWithBigDecimal]
+        ::error [jexception AbstractMethodError setVelocityWithBigDecimal]
     }
     
 
     method addVelocityWithBigDecimal {magnitudeBasicDecimal angle otherAngle} {
-        error [jexception AbstractMethodError addVelocityWithBigDecimal]
+        ::error [jexception AbstractMethodError addVelocityWithBigDecimal]
     }
     
 
     method setVelocity {magnitude angle otherAngle} {
-        error [jexception AbstractMethodError setVelocity]
+        ::error [jexception AbstractMethodError setVelocity]
     }
     
 
     method addVelocity {magnitude angle otherAngle} {
-        error [jexception AbstractMethodError addVelocity]
+        ::error [jexception AbstractMethodError addVelocity]
     }
     
 
     method addVelocityi {magnitude angle otherAngle} {
-        error [jexception AbstractMethodError addVelocityi]
+        ::error [jexception AbstractMethodError addVelocityi]
     }
 }
+jregisterclass {org.allbinary.game.physics.velocity.BasicVelocityInterface} ::BasicVelocityInterface
 
 namespace eval ::BasicVelocityInterface {
 }

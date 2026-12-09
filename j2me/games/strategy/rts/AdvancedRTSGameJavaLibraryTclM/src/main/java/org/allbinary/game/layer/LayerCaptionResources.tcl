@@ -22,19 +22,22 @@ oo::class create ::LayerCaptionResources {
 }
 
 oo::define ::LayerCaptionResources {
-    method initFields_LayerCaptionResources {} {
+    method initDefaults_LayerCaptionResources {} {
         my jset RESOURCE {}
+    }
+    method initFields_LayerCaptionResources {} {
         my jset RESOURCE "/unit_message_bubbled_box.png"
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_LayerCaptionResources
         next
         my initFields_LayerCaptionResources
     }
 }
+jregisterclass {org.allbinary.game.layer.LayerCaptionResources} ::LayerCaptionResources
 
 namespace eval ::LayerCaptionResources {
     variable instanceValue {}

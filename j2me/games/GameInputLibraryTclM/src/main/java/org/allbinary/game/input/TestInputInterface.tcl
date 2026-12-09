@@ -22,40 +22,43 @@ oo::class create ::TestInputInterface {
 }
 
 oo::define ::TestInputInterface {
+    method initDefaults_TestInputInterface {} {
+    }
     method initFields_TestInputInterface {} {
         return
     }
     
 
     method up {} {
-        error [jexception AbstractMethodError up]
+        ::error [jexception AbstractMethodError up]
     }
     
 
     method down {} {
-        error [jexception AbstractMethodError down]
+        ::error [jexception AbstractMethodError down]
     }
     
 
     method left {} {
-        error [jexception AbstractMethodError left]
+        ::error [jexception AbstractMethodError left]
     }
     
 
     method right {} {
-        error [jexception AbstractMethodError right]
+        ::error [jexception AbstractMethodError right]
     }
     
 
     method strafeLeft {} {
-        error [jexception AbstractMethodError strafeLeft]
+        ::error [jexception AbstractMethodError strafeLeft]
     }
     
 
     method strafeRight {} {
-        error [jexception AbstractMethodError strafeRight]
+        ::error [jexception AbstractMethodError strafeRight]
     }
 }
+jregisterclass {org.allbinary.game.input.TestInputInterface} ::TestInputInterface {::PaintableInterface}
 
 namespace eval ::TestInputInterface {
 }

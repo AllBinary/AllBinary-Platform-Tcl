@@ -22,11 +22,13 @@ oo::class create ::EventStrings {
 }
 
 oo::define ::EventStrings {
-    method initFields_EventStrings {} {
+    method initDefaults_EventStrings {} {
         my jset PERFORMANCE_MESSAGE {}
         my jset TOTAL_LISTENERS {}
         my jset LISTENER_LABEL {}
         my jset FIRE_EVENT {}
+    }
+    method initFields_EventStrings {} {
         my jset PERFORMANCE_MESSAGE "Use Custom onEvent Methods for needed optimization"
         my jset TOTAL_LISTENERS "Total Listeners: "
         my jset LISTENER_LABEL " Listener: "
@@ -35,11 +37,13 @@ oo::define ::EventStrings {
     }
 
     constructor {} {
+        my initDefaults_EventStrings
         next
         my initFields_EventStrings
     }
     
 }
+jregisterclass {org.allbinary.logic.util.event.EventStrings} ::EventStrings
 
 namespace eval ::EventStrings {
     variable instanceValue {}

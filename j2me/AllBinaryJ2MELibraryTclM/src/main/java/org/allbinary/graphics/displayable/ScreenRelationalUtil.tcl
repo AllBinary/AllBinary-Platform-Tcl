@@ -10,11 +10,14 @@ oo::class create ::ScreenRelationalUtil {
 }
 
 oo::define ::ScreenRelationalUtil {
+    method initDefaults_ScreenRelationalUtil {} {
+    }
     method initFields_ScreenRelationalUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ScreenRelationalUtil
         next
         my initFields_ScreenRelationalUtil
     }
@@ -40,20 +43,21 @@ oo::define ::ScreenRelationalUtil {
         if {[expr {$largestSize < $height}]} {
             set largestSize $height
         }
-        set scale [expr {($largestSize) / [expr {double($aWidth)}]}]
+        set scale [expr {$largestSize / [expr {double($aWidth)}]}]
         return $scale
     }
     
 
     method getScaledHeight {aWidth aHeight} {
-        return [jint [jd2i ([expr {[my getScaleWH $aWidth $aHeight] * [expr {double($aHeight)}]}])]]
+        return [jint [jd2i [expr {[my getScaleWH $aWidth $aHeight] * [expr {double($aHeight)}]}]]]
     }
     
 
     method getScaledHeightAdd {aWidth aHeight add} {
-        return [jint [jd2i ([expr {[my getScaleWHA $aWidth $aHeight $add] * [expr {double($aHeight)}]}])]]
+        return [jint [jd2i [expr {[my getScaleWHA $aWidth $aHeight $add] * [expr {double($aHeight)}]}]]]
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.ScreenRelationalUtil} ::ScreenRelationalUtil
 
 namespace eval ::ScreenRelationalUtil {
     variable instanceValue {}

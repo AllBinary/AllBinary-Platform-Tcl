@@ -166,9 +166,15 @@ oo::define ::PlayerComposite {
         return [my jget player]
     }
 }
-jregisterclass {org.allbinary.media.audio.PlayerComposite} ::PlayerComposite
+jregisterclass {org.allbinary.media.audio.PlayerComposite} ::PlayerComposite {::Controllable ::Player}
 
 namespace eval ::PlayerComposite {
+    proc staticGet_UNREALIZED {} {::Player::staticGet_UNREALIZED}
+    proc staticGet_REALIZED {} {::Player::staticGet_REALIZED}
+    proc staticGet_PREFETCHED {} {::Player::staticGet_PREFETCHED}
+    proc staticGet_STARTED {} {::Player::staticGet_STARTED}
+    proc staticGet_CLOSED {} {::Player::staticGet_CLOSED}
+    proc staticGet_TIME_UNKNOWN {} {::Player::staticGet_TIME_UNKNOWN}
 }
 
 

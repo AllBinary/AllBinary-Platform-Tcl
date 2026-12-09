@@ -23,16 +23,18 @@ oo::class create ::GameNotificationHud {
 }
 
 oo::define ::GameNotificationHud {
-    method initFields_GameNotificationHud {} {
+    method initDefaults_GameNotificationHud {} {
         my jset METHOD_NAME {}
         my jset lastGameNotificationEvent {}
+    }
+    method initFields_GameNotificationHud {} {
         my jset METHOD_NAME "onGameNotificationEvent"
         my jset lastGameNotificationEvent [::GameNotification::staticGet_NULL_GAME_NOTIFICATION_EVENT]
         return
     }
     
-
     constructor {location direction bufferZone basicColor} {
+        my initDefaults_GameNotificationHud
         next $location $direction $bufferZone $basicColor
         my initFields_GameNotificationHud
     }
@@ -51,8 +53,12 @@ oo::define ::GameNotificationHud {
         my add [$gameNotificationEvent getString] [$gameNotificationEvent getSeconds] [$gameNotificationEvent getBasicColorP] [$gameNotificationEvent getPermanent]
     }
     
-
-    method add {string seconds basicColor permanent} {
+    method add {args} {
+        if {[llength $args] == 4} {
+            lassign $args string seconds basicColor permanent
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -67,6 +73,7 @@ oo::define ::GameNotificationHud {
     method clear {} {
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud} ::GameNotificationHud {::GameNotificationListenerInterface}
 
 namespace eval ::GameNotificationHud {
     variable NULL_GAME_NOTIFICATIONValue {}

@@ -23,13 +23,16 @@ oo::class create ::RTSTouchButtonsBuilder {
 }
 
 oo::define ::RTSTouchButtonsBuilder {
-    method initFields_RTSTouchButtonsBuilder {} {
+    method initDefaults_RTSTouchButtonsBuilder {} {
         my jset logUtil {}
+    }
+    method initFields_RTSTouchButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_RTSTouchButtonsBuilder
         next
         my initFields_RTSTouchButtonsBuilder
     }
@@ -43,12 +46,14 @@ oo::define ::RTSTouchButtonsBuilder {
             $list addAllList [[::BuildingScrollTouchButtonsBuilder new] getList]
             $list addAllList [[::UpgradeDowngradeTouchButtonsBuilder new] getList]
             return $list
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.RTSTouchButtonsBuilder} ::RTSTouchButtonsBuilder
 
 namespace eval ::RTSTouchButtonsBuilder {
 }

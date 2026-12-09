@@ -22,15 +22,19 @@ oo::class create ::NullAudioFormat {
 }
 
 oo::define ::NullAudioFormat {
+    method initDefaults_NullAudioFormat {} {
+    }
     method initFields_NullAudioFormat {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullAudioFormat
         next
         my initFields_NullAudioFormat
     }
 }
+jregisterclass {org.allbinary.media.audio.NullAudioFormat} ::NullAudioFormat
 
 namespace eval ::NullAudioFormat {
     variable NULL_AUDIO_FORMATValue {}

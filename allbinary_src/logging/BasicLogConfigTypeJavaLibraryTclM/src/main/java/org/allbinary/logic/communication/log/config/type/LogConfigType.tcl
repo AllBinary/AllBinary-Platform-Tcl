@@ -22,16 +22,18 @@ oo::class create ::LogConfigType {
 }
 
 oo::define ::LogConfigType {
-    method initFields_LogConfigType {} {
+    method initDefaults_LogConfigType {} {
         my jset name {}
         my jset description {}
+    }
+    method initFields_LogConfigType {} {
         
         
         return
     }
     
-
     constructor {name description} {
+        my initDefaults_LogConfigType
         next
         my initFields_LogConfigType
         my jset name $name
@@ -58,6 +60,7 @@ oo::define ::LogConfigType {
         my jset description $value
     }
 }
+jregisterclass {org.allbinary.logic.communication.log.config.type.LogConfigType} ::LogConfigType
 
 namespace eval ::LogConfigType {
 }

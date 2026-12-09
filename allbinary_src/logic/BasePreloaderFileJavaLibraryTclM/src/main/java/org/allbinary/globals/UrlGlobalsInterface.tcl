@@ -22,11 +22,14 @@ oo::class create ::UrlGlobalsInterface {
 }
 
 oo::define ::UrlGlobalsInterface {
+    method initDefaults_UrlGlobalsInterface {} {
+    }
     method initFields_UrlGlobalsInterface {} {
         return
     }
 
     constructor {} {
+        my initDefaults_UrlGlobalsInterface
         next
         my initFields_UrlGlobalsInterface
     }
@@ -51,6 +54,7 @@ oo::define ::UrlGlobalsInterface {
         return false
     }
 }
+jregisterclass {org.allbinary.globals.UrlGlobalsInterface} ::UrlGlobalsInterface
 
 namespace eval ::UrlGlobalsInterface {
 }

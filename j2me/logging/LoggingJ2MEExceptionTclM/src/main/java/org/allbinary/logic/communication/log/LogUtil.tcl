@@ -23,17 +23,19 @@ oo::class create ::LogUtil {
 }
 
 oo::define ::LogUtil {
-    method initFields_LogUtil {} {
+    method initDefaults_LogUtil {} {
         my jset logFormatUtil {}
         my jset LOG_SUCCESS {}
+    }
+    method initFields_LogUtil {} {
         my jset logFormatUtil [::LogFormatUtil::getInstance]
         my jset LOG_SUCCESS "org.allbinary: "
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_LogUtil
         next
         my initFields_LogUtil
     }
@@ -72,6 +74,7 @@ oo::define ::LogUtil {
         puts [jstr $message]
     }
 }
+jregisterclass {org.allbinary.logic.communication.log.LogUtil} ::LogUtil
 
 namespace eval ::LogUtil {
     variable instanceValue {}

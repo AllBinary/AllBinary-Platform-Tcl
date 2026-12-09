@@ -22,13 +22,16 @@ oo::class create ::BasicGeographicMapUtil {
 }
 
 oo::define ::BasicGeographicMapUtil {
-    method initFields_BasicGeographicMapUtil {} {
+    method initDefaults_BasicGeographicMapUtil {} {
         my jset logUtil {}
+    }
+    method initFields_BasicGeographicMapUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_BasicGeographicMapUtil
         next
         my initFields_BasicGeographicMapUtil
     }
@@ -43,11 +46,11 @@ oo::define ::BasicGeographicMapUtil {
         } elseif {$switchSelector == 1} {
                 return [$oldGeographicMapCellPosition getRow]
         } elseif {$switchSelector == 2} {
-                return [expr {[$oldGeographicMapCellPosition getRow] + $LOCATION_CHANGE}]
+                return [jint [expr {[$oldGeographicMapCellPosition getRow] + $LOCATION_CHANGE}]]
         } elseif {$switchSelector == 3} {
-                return [expr {[$oldGeographicMapCellPosition getRow] - $LOCATION_CHANGE}]
+                return [jint [expr {[$oldGeographicMapCellPosition getRow] - $LOCATION_CHANGE}]]
         } else {
-                error [jexception Exception "Only Four Directions"]
+                ::error [jexception Exception "Only Four Directions"]
         }
     }
     
@@ -56,15 +59,15 @@ oo::define ::BasicGeographicMapUtil {
         set LOCATION_CHANGE 1
         set switchSelector $direction
         if {$switchSelector == 0} {
-                return [expr {[$oldGeographicMapCellPosition getColumn] - $LOCATION_CHANGE}]
+                return [jint [expr {[$oldGeographicMapCellPosition getColumn] - $LOCATION_CHANGE}]]
         } elseif {$switchSelector == 1} {
-                return [expr {[$oldGeographicMapCellPosition getColumn] + $LOCATION_CHANGE}]
+                return [jint [expr {[$oldGeographicMapCellPosition getColumn] + $LOCATION_CHANGE}]]
         } elseif {$switchSelector == 2} {
                 return [$oldGeographicMapCellPosition getColumn]
         } elseif {$switchSelector == 3} {
                 return [$oldGeographicMapCellPosition getColumn]
         } else {
-                error [jexception Exception "Only Four Directions"]
+                ::error [jexception Exception "Only Four Directions"]
         }
     }
     
@@ -83,7 +86,7 @@ oo::define ::BasicGeographicMapUtil {
     
 
     method createAllBinaryTiledLayerArray {geographicMapInterfaceArray} {
-        set tiledLayerArray [jarray [$geographicMapInterfaceArray length] {}]
+        set tiledLayerArray [jarray [$geographicMapInterfaceArray length] {} {ClassOrInterfaceType}]
         return [my getAllBinaryTiledLayerArray $geographicMapInterfaceArray $tiledLayerArray 0]
     }
     
@@ -119,6 +122,7 @@ oo::define ::BasicGeographicMapUtil {
         }
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil} ::BasicGeographicMapUtil
 
 namespace eval ::BasicGeographicMapUtil {
     variable instanceValue {}

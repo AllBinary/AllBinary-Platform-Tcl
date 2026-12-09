@@ -23,29 +23,33 @@ oo::class create ::NonPlayerTopViewCharacterBehavior {
 }
 
 oo::define ::NonPlayerTopViewCharacterBehavior {
-    method initFields_NonPlayerTopViewCharacterBehavior {} {
+    method initDefaults_NonPlayerTopViewCharacterBehavior {} {
         my jset geographicMapBehavior {}
         my jset CLIFF {}
+    }
+    method initFields_NonPlayerTopViewCharacterBehavior {} {
         my jset geographicMapBehavior [::MultiGeographicMapBehavior new]
         my jset CLIFF [::BasicTerrainInfo new [[::AngleFactory::getInstance] jget DOWN]]
         return
     }
 
     constructor {} {
+        my initDefaults_NonPlayerTopViewCharacterBehavior
         next
         my initFields_NonPlayerTopViewCharacterBehavior
     }
     
-
-    method terrainEvent {layer direction x y geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition} {
+    method terrainEvent {args} {
+        if {[llength $args] == 7} {
+            lassign $args layer direction x y geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition
         set maxColumns [[[$geographicMapInterfaceArray get 0] getAllBinaryTiledLayer] getColumns]
         if {[expr {[expr {[$geographicMapCellPosition getColumn] > 0}] && [expr {[$geographicMapCellPosition getColumn] < $maxColumns}]}]} {
             set nextTerrainGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
             set geographicMapCellPositionFactory [[$geographicMapInterfaceArray get 0] getGeographicMapCellPositionFactory]
             if {[expr {$direction eq [[::DirectionFactory::getInstance] jget LEFT]}]} {
-                set nextTerrainGeographicMapCellPosition [$geographicMapCellPositionFactory getAt [expr {[$geographicMapCellPosition getColumn] - 1}] [$geographicMapCellPosition getRow]]
+                set nextTerrainGeographicMapCellPosition [$geographicMapCellPositionFactory getAt [jint [expr {[$geographicMapCellPosition getColumn] - 1}]] [$geographicMapCellPosition getRow]]
             } elseif {[expr {$direction eq [[::DirectionFactory::getInstance] jget RIGHT]}]} {
-                set nextTerrainGeographicMapCellPosition [$geographicMapCellPositionFactory getAt [expr {[$geographicMapCellPosition getColumn] + 1}] [$geographicMapCellPosition getRow]]
+                set nextTerrainGeographicMapCellPosition [$geographicMapCellPositionFactory getAt [jint [expr {[$geographicMapCellPosition getColumn] + 1}]] [$geographicMapCellPosition getRow]]
             }
             [my jget geographicMapBehavior] getCellTypeAt $geographicMapInterfaceArray $geographicMapCellTypeArray $nextTerrainGeographicMapCellPosition
             set hasSolidBlock [my hasSolidBlock $geographicMapInterfaceArray $geographicMapCellTypeArray]
@@ -54,6 +58,9 @@ oo::define ::NonPlayerTopViewCharacterBehavior {
                 [::TerrainEventHandler::getInstance $layer] fireEvent $terrainEvent
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -61,6 +68,7 @@ oo::define ::NonPlayerTopViewCharacterBehavior {
         $layer moveDXY $x $y
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.NonPlayerTopViewCharacterBehavior} ::NonPlayerTopViewCharacterBehavior
 
 namespace eval ::NonPlayerTopViewCharacterBehavior {
 }

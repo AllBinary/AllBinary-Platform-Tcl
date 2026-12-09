@@ -10,18 +10,22 @@ oo::class create ::PoolTypeFactory {
 }
 
 oo::define ::PoolTypeFactory {
-    method initFields_PoolTypeFactory {} {
+    method initDefaults_PoolTypeFactory {} {
         my jset VECTOR_POOL {}
+    }
+    method initFields_PoolTypeFactory {} {
         my jset VECTOR_POOL [::PoolType new [[::CacheTypeFactory::getInstance] jget NO_CACHE]]
         return
     }
 
     constructor {} {
+        my initDefaults_PoolTypeFactory
         next
         my initFields_PoolTypeFactory
     }
     
 }
+jregisterclass {org.allbinary.logic.util.cache.PoolTypeFactory} ::PoolTypeFactory
 
 namespace eval ::PoolTypeFactory {
     variable instanceValue {}

@@ -23,16 +23,18 @@ oo::class create ::OnlyTouchButtonRecognizer {
 }
 
 oo::define ::OnlyTouchButtonRecognizer {
-    method initFields_OnlyTouchButtonRecognizer {} {
+    method initDefaults_OnlyTouchButtonRecognizer {} {
         my jset touchButtonRecognizer {}
         my jset touchButtonProcessing false
+    }
+    method initFields_OnlyTouchButtonRecognizer {} {
         
         my jset touchButtonProcessing false
         return
     }
     
-
     constructor {} {
+        my initDefaults_OnlyTouchButtonRecognizer
         next
         my initFields_OnlyTouchButtonRecognizer
         my jset touchButtonRecognizer [::TouchButtonRecognizer new]
@@ -62,6 +64,7 @@ oo::define ::OnlyTouchButtonRecognizer {
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.OnlyTouchButtonRecognizer} ::OnlyTouchButtonRecognizer
 
 namespace eval ::OnlyTouchButtonRecognizer {
 }

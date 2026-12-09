@@ -22,17 +22,20 @@ oo::class create ::ResourceRelativeRelationshipFactory {
 }
 
 oo::define ::ResourceRelativeRelationshipFactory {
-    method initFields_ResourceRelativeRelationshipFactory {} {
+    method initDefaults_ResourceRelativeRelationshipFactory {} {
         my jset basicArrayListUtil {}
         my jset hashtable {}
         my jset initialized false
+    }
+    method initFields_ResourceRelativeRelationshipFactory {} {
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
-        my jset initialized false
+        
         return
     }
 
     constructor {} {
+        my initDefaults_ResourceRelativeRelationshipFactory
         next
         my initFields_ResourceRelativeRelationshipFactory
     }
@@ -81,6 +84,7 @@ oo::define ::ResourceRelativeRelationshipFactory {
         return [my jget initialized]
     }
 }
+jregisterclass {org.allbinary.game.resource.ResourceRelativeRelationshipFactory} ::ResourceRelativeRelationshipFactory {::ResourceRelativeRelationshipFactoryInterface}
 
 namespace eval ::ResourceRelativeRelationshipFactory {
 }

@@ -23,11 +23,14 @@ oo::class create ::SimulatedBuildingPropertiesFactory {
 }
 
 oo::define ::SimulatedBuildingPropertiesFactory {
+    method initDefaults_SimulatedBuildingPropertiesFactory {} {
+    }
     method initFields_SimulatedBuildingPropertiesFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SimulatedBuildingPropertiesFactory
         next
         my initFields_SimulatedBuildingPropertiesFactory
     }
@@ -55,11 +58,16 @@ oo::define ::SimulatedBuildingPropertiesFactory {
         return [[::StdUtil::getInstance] jget NULL_TABLE]
     }
     
-
-    method getTrackingEvent {buildingLayer} {
+    method getTrackingEvent {args} {
+        if {[llength $args] == 1} {
+            lassign $args buildingLayer
         return [::TrackingEvent new [::TrackingEventHandler::getInstance]]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.building.SimulatedBuildingPropertiesFactory} ::SimulatedBuildingPropertiesFactory
 
 namespace eval ::SimulatedBuildingPropertiesFactory {
     variable instanceCValue {}

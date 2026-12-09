@@ -22,15 +22,18 @@ oo::class create ::AutomaticCacheInterface {
 }
 
 oo::define ::AutomaticCacheInterface {
+    method initDefaults_AutomaticCacheInterface {} {
+    }
     method initFields_AutomaticCacheInterface {} {
         return
     }
     
 
     method get {key} {
-        error [jexception AbstractMethodError get]
+        ::error [jexception AbstractMethodError get]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.AutomaticCacheInterface} ::AutomaticCacheInterface {::CacheInterface}
 
 namespace eval ::AutomaticCacheInterface {
 }

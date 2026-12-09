@@ -22,20 +22,23 @@ oo::class create ::SequenceInterface {
 }
 
 oo::define ::SequenceInterface {
+    method initDefaults_SequenceInterface {} {
+    }
     method initFields_SequenceInterface {} {
         return
     }
     
 
     method setSequence {sequence} {
-        error [jexception AbstractMethodError setSequence]
+        ::error [jexception AbstractMethodError setSequence]
     }
     
 
     method getSequence {} {
-        error [jexception AbstractMethodError getSequence]
+        ::error [jexception AbstractMethodError getSequence]
     }
 }
+jregisterclass {org.allbinary.animation.SequenceInterface} ::SequenceInterface
 
 namespace eval ::SequenceInterface {
 }

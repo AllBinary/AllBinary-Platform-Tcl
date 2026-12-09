@@ -10,19 +10,21 @@ oo::class create ::StringMaker {
 }
 
 oo::define ::StringMaker {
-    method initFields_StringMaker {} {
+    method initDefaults_StringMaker {} {
         my jset charArray {}
         my jset currentLength 0
+    }
+    method initFields_StringMaker {} {
         
-        my jset currentLength 0
+        
         return
     }
     
-
     constructor {} {
+        my initDefaults_StringMaker
         next
         my initFields_StringMaker
-        my jset charArray [jarray 20 0]
+        my jset charArray [jarray 20 0 {CHAR}]
     }
     
 
@@ -43,7 +45,7 @@ oo::define ::StringMaker {
     
 
     method appendCharArray {charArray start end} {
-        my ensureCapacity [jint [expr {[my jget currentLength] + ([jint [expr {$end - $start}]])}]]
+        my ensureCapacity [jint [expr {[my jget currentLength] + [jint [expr {$end - $start}]]}]]
         for {set index $start} {[expr {$index < $end}]} {jpostincr index 1} {
             [my jget charArray] set [my jpostinc currentLength 1] [$charArray get $index]
         }
@@ -107,7 +109,7 @@ oo::define ::StringMaker {
             if {[expr {$newCapacity < $minSize}]} {
                 set newCapacity $minSize
             }
-            set copy [jarray $newCapacity 0]
+            set copy [jarray $newCapacity 0 {CHAR}]
             set min [my min [[my jget charArray] length] $newCapacity]
             jarraycopy [my jget charArray] 0 $copy 0 $min
             my jset charArray $copy
@@ -116,12 +118,12 @@ oo::define ::StringMaker {
     
 
     method min {value value2} {
-        return [expr {([expr {$value <= $value2}]) ? $value : $value2}]
+        return [expr {[expr {$value <= $value2}] ? $value : $value2}]
     }
     
 
     method delete {start end} {
-        my jset currentLength [jint [expr {[my jget currentLength] - ([jint [expr {$end - $start}]])}]]
+        my jset currentLength [jint [expr {[my jget currentLength] - [jint [expr {$end - $start}]]}]]
         return [self]
     }
     
@@ -135,6 +137,7 @@ oo::define ::StringMaker {
         return [jfromchars [my jget charArray] 0 [my jget currentLength]]
     }
 }
+jregisterclass {org.allbinary.logic.string.StringMaker} ::StringMaker
 
 namespace eval ::StringMaker {
 }

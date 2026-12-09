@@ -23,13 +23,16 @@ oo::class create ::EndLevelNoBuildingSelectedTouchButtonsBuilder {
 }
 
 oo::define ::EndLevelNoBuildingSelectedTouchButtonsBuilder {
-    method initFields_EndLevelNoBuildingSelectedTouchButtonsBuilder {} {
+    method initDefaults_EndLevelNoBuildingSelectedTouchButtonsBuilder {} {
         my jset logUtil {}
+    }
+    method initFields_EndLevelNoBuildingSelectedTouchButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_EndLevelNoBuildingSelectedTouchButtonsBuilder
         next
         my initFields_EndLevelNoBuildingSelectedTouchButtonsBuilder
     }
@@ -43,12 +46,14 @@ oo::define ::EndLevelNoBuildingSelectedTouchButtonsBuilder {
             $list addAllList [[::BuildingScrollTouchButtonsBuilder new] getList]
             my addList $list
             return $list
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.EndLevelNoBuildingSelectedTouchButtonsBuilder} ::EndLevelNoBuildingSelectedTouchButtonsBuilder
 
 namespace eval ::EndLevelNoBuildingSelectedTouchButtonsBuilder {
 }

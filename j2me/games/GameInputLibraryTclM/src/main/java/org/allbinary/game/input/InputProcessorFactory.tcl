@@ -22,13 +22,16 @@ oo::class create ::InputProcessorFactory {
 }
 
 oo::define ::InputProcessorFactory {
-    method initFields_InputProcessorFactory {} {
+    method initDefaults_InputProcessorFactory {} {
         my jset inputProcessor {}
+    }
+    method initFields_InputProcessorFactory {} {
         my jset inputProcessor [::InputProcessor new]
         return
     }
 
     constructor {} {
+        my initDefaults_InputProcessorFactory
         next
         my initFields_InputProcessorFactory
     }
@@ -39,6 +42,7 @@ oo::define ::InputProcessorFactory {
         return [my jget inputProcessor]
     }
 }
+jregisterclass {org.allbinary.game.input.InputProcessorFactory} ::InputProcessorFactory
 
 namespace eval ::InputProcessorFactory {
     variable instanceValue {}

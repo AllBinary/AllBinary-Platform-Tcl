@@ -22,12 +22,14 @@ oo::class create ::Tracking {
 }
 
 oo::define ::Tracking {
+    method initDefaults_Tracking {} {
+    }
     method initFields_Tracking {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_Tracking
         next
         my initFields_Tracking
     }
@@ -36,6 +38,7 @@ oo::define ::Tracking {
     method paint {graphics} {
     }
 }
+jregisterclass {org.allbinary.game.tracking.Tracking} ::Tracking
 
 namespace eval ::Tracking {
 }

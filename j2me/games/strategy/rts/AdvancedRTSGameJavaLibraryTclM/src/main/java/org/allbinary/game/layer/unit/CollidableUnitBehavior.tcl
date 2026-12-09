@@ -23,16 +23,18 @@ oo::class create ::CollidableUnitBehavior {
 }
 
 oo::define ::CollidableUnitBehavior {
-    method initFields_CollidableUnitBehavior {} {
+    method initDefaults_CollidableUnitBehavior {} {
         my jset layerPartialCellPositionsUtil {}
         my jset simpleSteeringVisitor {}
+    }
+    method initFields_CollidableUnitBehavior {} {
         my jset layerPartialCellPositionsUtil [::LayerPartialCellPositionsUtil::getInstance]
-        my jset simpleSteeringVisitor [::CollidableUnitBehavior_SimpleSteeringVisitor new]
+        my jset simpleSteeringVisitor [::CollidableUnitBehavior_SimpleSteeringVisitor new [self]]
         return
     }
     
-
     constructor {collidable} {
+        my initDefaults_CollidableUnitBehavior
         next $collidable
         my initFields_CollidableUnitBehavior
     }
@@ -52,14 +54,14 @@ oo::define ::CollidableUnitBehavior {
         set unitLayer $collidableInterfaceCompositeInterface
         set angleInfo2 [[$unitLayer getRotationAnimationInterface] getAngleInfoP]
         set angleInfo [[$ownerUnitLayer getRotationAnimationInterface] getAngleInfoP]
-        set angle [expr {[$angleInfo getAngle] - [$angleInfo2 getAngle]}]
+        set angle [jint [expr {[$angleInfo getAngle] - [$angleInfo2 getAngle]}]]
         if {[expr {[expr {$angle < 90}] || [expr {$angle > 270}]}]} {
             return true
         } elseif {[expr {[expr {$angle >= 90}] || [expr {$angle <= 270}]}]} {
             [$ownerUnitLayer getGameKeyEventList] add [[::GameKeyEventFactory::getInstance] getInstanceForKey $ownerUnitLayer [::Canvas::staticGet_RIGHT]]
             return false
         }
-        error [jexception Exception "Error"]
+        ::error [jexception Exception "Error"]
     }
     
 
@@ -88,10 +90,10 @@ oo::define ::CollidableUnitBehavior {
         set tiledLayerUtil [::TiledLayerUtil::getInstance]
         set tiledLayer [$basicGeographicMap getAllBinaryTiledLayer]
         if {[expr {[expr {[$ownerLayer getXP] < [$unitLayer getXP]}] && [expr {[$ownerLayer getX2] > [$unitLayer getXP]}]}]} {
-            set diff [expr {[$ownerLayer getWidth] + 1}]
+            set diff [jint [expr {[$ownerLayer getWidth] + 1}]]
             [my jget layerPartialCellPositionsUtil] getAllDXY $basicGeographicMap $ownerLayer [expr {-$diff}] 0 $partialPositionList
             if {[expr {![$dropCellPositionHistory anyCellPositionWithDrop $partialPositionList]}]} {
-                set x [expr {[$unitLayer getXP] - $diff}]
+                set x [jint [expr {[$unitLayer getXP] - $diff}]]
                 set y [$ownerLayer getYP]
                 set x [$tiledLayerUtil keepOnMapX $tiledLayer $x [$ownerLayer getWidth]]
                 set y [$tiledLayerUtil keepOnMapY $tiledLayer $y [$ownerLayer getHeight]]
@@ -99,7 +101,7 @@ oo::define ::CollidableUnitBehavior {
             }
             [my jget layerPartialCellPositionsUtil] getAllDXY $basicGeographicMap $unitLayer $diff 0 $partialPositionList
             if {[expr {![$dropCellPositionHistory anyCellPositionWithDrop $partialPositionList]}]} {
-                set x [expr {[$unitLayer getXP] + $diff}]
+                set x [jint [expr {[$unitLayer getXP] + $diff}]]
                 set y [$unitLayer getYP]
                 set x [$tiledLayerUtil keepOnMapX $tiledLayer $x [$unitLayer getWidth]]
                 set y [$tiledLayerUtil keepOnMapY $tiledLayer $y [$unitLayer getHeight]]
@@ -107,11 +109,11 @@ oo::define ::CollidableUnitBehavior {
             }
         }
         if {[expr {[expr {[$ownerLayer getYP] < [$unitLayer getYP]}] && [expr {[$ownerLayer getY2] > [$unitLayer getYP]}]}]} {
-            set diff [expr {[$ownerLayer getHeight] + 1}]
+            set diff [jint [expr {[$ownerLayer getHeight] + 1}]]
             [my jget layerPartialCellPositionsUtil] getAllDXY $basicGeographicMap $ownerLayer 0 [expr {-$diff}] $partialPositionList
             if {[expr {![$dropCellPositionHistory anyCellPositionWithDrop $partialPositionList]}]} {
                 set x [$ownerLayer getXP]
-                set y [expr {[$unitLayer getYP] - $diff}]
+                set y [jint [expr {[$unitLayer getYP] - $diff}]]
                 set x [$tiledLayerUtil keepOnMapX $tiledLayer $x [$ownerLayer getWidth]]
                 set y [$tiledLayerUtil keepOnMapY $tiledLayer $y [$ownerLayer getHeight]]
                 $ownerLayer setPosition $x $y [$ownerLayer getZP]
@@ -119,7 +121,7 @@ oo::define ::CollidableUnitBehavior {
             [my jget layerPartialCellPositionsUtil] getAllDXY $basicGeographicMap $unitLayer 0 $diff $partialPositionList
             if {[expr {![$dropCellPositionHistory anyCellPositionWithDrop $partialPositionList]}]} {
                 set x [$unitLayer getXP]
-                set y [expr {[$unitLayer getYP] + $diff}]
+                set y [jint [expr {[$unitLayer getYP] + $diff}]]
                 set x [$tiledLayerUtil keepOnMapX $tiledLayer $x [$unitLayer getWidth]]
                 set y [$tiledLayerUtil keepOnMapY $tiledLayer $y [$unitLayer getHeight]]
                 $unitLayer setPosition $x $y [$unitLayer getZP]
@@ -127,6 +129,7 @@ oo::define ::CollidableUnitBehavior {
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.unit.CollidableUnitBehavior} ::CollidableUnitBehavior
 
 namespace eval ::CollidableUnitBehavior {
 }
@@ -140,13 +143,12 @@ oo::class create ::CollidableUnitBehavior_SimpleSteeringVisitor {
 }
 
 oo::define ::CollidableUnitBehavior_SimpleSteeringVisitor {
-    method initFields_CollidableUnitBehavior_SimpleSteeringVisitor {} {
-        return
+    method initDefaults_CollidableUnitBehavior_SimpleSteeringVisitor {} {
+        my jset jouter {}
     }
-
-    constructor {} {
-        next
-        my initFields_CollidableUnitBehavior_SimpleSteeringVisitor
+    method initFields_CollidableUnitBehavior_SimpleSteeringVisitor {} {
+            
+        return
     }
         
 
@@ -156,7 +158,7 @@ oo::define ::CollidableUnitBehavior_SimpleSteeringVisitor {
                 set ownerLayer $anyType
                 if {[expr {[[my getList] size] > 0}]} {
                     set allbinaryLayer [[my getList] get 0]
-                    set clear [my steer $ownerLayer $allbinaryLayer]
+                    set clear [[my jget jouter] steer $ownerLayer $allbinaryLayer]
                     if {$clear} {
                         [my getList] clear
                         return [[::NullUtil::getInstance] jget NULL_OBJECT]
@@ -164,13 +166,22 @@ oo::define ::CollidableUnitBehavior_SimpleSteeringVisitor {
                     return [[::BooleanFactory::getInstance] jget TRUE]
                 }
                 return [[::NullUtil::getInstance] jget NULL_OBJECT]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 set commonStrings [::CommonStrings::getInstance]
                 $logUtil put [$commonStrings jget EXCEPTION] [self] "visit" $e
                 return [[::NullUtil::getInstance] jget NULL_OBJECT]
             }
         }
+        
+    constructor {jouter} {
+        my initDefaults_CollidableUnitBehavior_SimpleSteeringVisitor
+        next
+        my initFields_CollidableUnitBehavior_SimpleSteeringVisitor
+            my jset jouter $jouter
+        }
 }
+jregisterclass {org.allbinary.game.layer.unit.CollidableUnitBehavior_SimpleSteeringVisitor} ::CollidableUnitBehavior_SimpleSteeringVisitor
 
 namespace eval ::CollidableUnitBehavior_SimpleSteeringVisitor {
 }

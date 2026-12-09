@@ -23,12 +23,14 @@ oo::class create ::SelectedRTSLayersPlayerDowngradeGameInputProcessor {
 }
 
 oo::define ::SelectedRTSLayersPlayerDowngradeGameInputProcessor {
+    method initDefaults_SelectedRTSLayersPlayerDowngradeGameInputProcessor {} {
+    }
     method initFields_SelectedRTSLayersPlayerDowngradeGameInputProcessor {} {
         return
     }
     
-
     constructor {selectedRTSLayersPlayerGameInput} {
+        my initDefaults_SelectedRTSLayersPlayerDowngradeGameInputProcessor
         next $selectedRTSLayersPlayerGameInput
         my initFields_SelectedRTSLayersPlayerDowngradeGameInputProcessor
     }
@@ -38,6 +40,7 @@ oo::define ::SelectedRTSLayersPlayerDowngradeGameInputProcessor {
         [my jget selectedRTSLayersPlayerGameInput] downgrade
     }
 }
+jregisterclass {org.allbinary.game.input.SelectedRTSLayersPlayerDowngradeGameInputProcessor} ::SelectedRTSLayersPlayerDowngradeGameInputProcessor
 
 namespace eval ::SelectedRTSLayersPlayerDowngradeGameInputProcessor {
 }

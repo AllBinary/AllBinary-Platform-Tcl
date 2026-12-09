@@ -22,11 +22,13 @@ oo::class create ::TouchButtonFactory {
 }
 
 oo::define ::TouchButtonFactory {
-    method initFields_TouchButtonFactory {} {
+    method initDefaults_TouchButtonFactory {} {
         my jset LIST {}
         my jset list {}
         my jset savedList {}
         my jset saved false
+    }
+    method initFields_TouchButtonFactory {} {
         my jset LIST [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         my jset list [my jget LIST]
         my jset savedList [my jget LIST]
@@ -35,8 +37,8 @@ oo::define ::TouchButtonFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchButtonFactory
         next
         my initFields_TouchButtonFactory
     }
@@ -72,7 +74,7 @@ oo::define ::TouchButtonFactory {
 
     method setList {list} {
         if {[expr {$list eq {}}]} {
-            error [jexception Exception "Null List"]
+            ::error [jexception Exception "Null List"]
         }
         my jset list $list
     }
@@ -82,6 +84,7 @@ oo::define ::TouchButtonFactory {
         return [my jget list]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonFactory} ::TouchButtonFactory
 
 namespace eval ::TouchButtonFactory {
     variable SINGLETONValue {}

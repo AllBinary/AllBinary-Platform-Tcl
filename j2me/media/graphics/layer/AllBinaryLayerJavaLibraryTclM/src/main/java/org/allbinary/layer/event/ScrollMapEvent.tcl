@@ -23,16 +23,18 @@ oo::class create ::ScrollMapEvent {
 }
 
 oo::define ::ScrollMapEvent {
+    method initDefaults_ScrollMapEvent {} {
+        my jset dx 0
+        my jset dy 0
+    }
     method initFields_ScrollMapEvent {} {
-        my jset dx 0
-        my jset dy 0
-        my jset dx 0
-        my jset dy 0
+        
+        
         return
     }
     
-
     constructor {anyType} {
+        my initDefaults_ScrollMapEvent
         next $anyType
         my initFields_ScrollMapEvent
     }
@@ -63,6 +65,7 @@ oo::define ::ScrollMapEvent {
         my jset dy $dy
     }
 }
+jregisterclass {org.allbinary.layer.event.ScrollMapEvent} ::ScrollMapEvent
 
 namespace eval ::ScrollMapEvent {
 }

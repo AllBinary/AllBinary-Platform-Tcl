@@ -22,14 +22,16 @@ oo::class create ::SingletonAnimationInterfaceFactory {
 }
 
 oo::define ::SingletonAnimationInterfaceFactory {
-    method initFields_SingletonAnimationInterfaceFactory {} {
+    method initDefaults_SingletonAnimationInterfaceFactory {} {
         my jset animationInterface {}
+    }
+    method initFields_SingletonAnimationInterfaceFactory {} {
         
         return
     }
     
-
     constructor {animationInterface} {
+        my initDefaults_SingletonAnimationInterfaceFactory
         next
         my initFields_SingletonAnimationInterfaceFactory
         my jset animationInterface $animationInterface
@@ -49,6 +51,7 @@ oo::define ::SingletonAnimationInterfaceFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.SingletonAnimationInterfaceFactory} ::SingletonAnimationInterfaceFactory {::AnimationInterfaceFactoryInterface ::ProceduralAnimationInterfaceFactoryInterface}
 
 namespace eval ::SingletonAnimationInterfaceFactory {
 }

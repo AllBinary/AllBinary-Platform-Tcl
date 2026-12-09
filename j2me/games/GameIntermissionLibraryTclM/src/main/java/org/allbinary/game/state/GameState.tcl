@@ -22,14 +22,16 @@ oo::class create ::GameState {
 }
 
 oo::define ::GameState {
-    method initFields_GameState {} {
+    method initDefaults_GameState {} {
         my jset name {}
+    }
+    method initFields_GameState {} {
         
         return
     }
     
-
     constructor {name state} {
+        my initDefaults_GameState
         next
         my initFields_GameState
         my jset name $name
@@ -40,6 +42,7 @@ oo::define ::GameState {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.game.state.GameState} ::GameState
 
 namespace eval ::GameState {
 }

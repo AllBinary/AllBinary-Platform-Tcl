@@ -22,20 +22,23 @@ oo::class create ::IntermissionCompositeInterface {
 }
 
 oo::define ::IntermissionCompositeInterface {
+    method initDefaults_IntermissionCompositeInterface {} {
+    }
     method initFields_IntermissionCompositeInterface {} {
         return
     }
     
 
     method getStartIntermissionInterface {} {
-        error [jexception AbstractMethodError getStartIntermissionInterface]
+        ::error [jexception AbstractMethodError getStartIntermissionInterface]
     }
     
 
     method getEndLevelIntermissionInterface {} {
-        error [jexception AbstractMethodError getEndLevelIntermissionInterface]
+        ::error [jexception AbstractMethodError getEndLevelIntermissionInterface]
     }
 }
+jregisterclass {org.allbinary.game.IntermissionCompositeInterface} ::IntermissionCompositeInterface
 
 namespace eval ::IntermissionCompositeInterface {
 }

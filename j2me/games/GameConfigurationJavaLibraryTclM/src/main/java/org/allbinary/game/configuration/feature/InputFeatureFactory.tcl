@@ -22,12 +22,14 @@ oo::class create ::InputFeatureFactory {
 }
 
 oo::define ::InputFeatureFactory {
-    method initFields_InputFeatureFactory {} {
+    method initDefaults_InputFeatureFactory {} {
         my jset REMOVE_DUPLICATE_KEY_PRESSES {}
         my jset INPUT_MAPPING {}
         my jset MULTI_KEY_PRESS {}
         my jset SINGLE_KEY_REPEAT_PRESS {}
         my jset SINGLE_KEY_PRESS {}
+    }
+    method initFields_InputFeatureFactory {} {
         my jset REMOVE_DUPLICATE_KEY_PRESSES [::InputFeature new "Remove Duplicate Key Presses"]
         my jset INPUT_MAPPING [::InputFeature new "Input Mapping"]
         my jset MULTI_KEY_PRESS [::InputFeature new "Multi Key Press"]
@@ -37,8 +39,8 @@ oo::define ::InputFeatureFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_InputFeatureFactory
         next
         my initFields_InputFeatureFactory
     }
@@ -53,6 +55,7 @@ oo::define ::InputFeatureFactory {
         }
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.InputFeatureFactory} ::InputFeatureFactory
 
 namespace eval ::InputFeatureFactory {
     variable instanceValue {}

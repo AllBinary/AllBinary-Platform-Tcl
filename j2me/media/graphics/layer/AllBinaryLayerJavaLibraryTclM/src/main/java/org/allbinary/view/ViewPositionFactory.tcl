@@ -22,11 +22,14 @@ oo::class create ::ViewPositionFactory {
 }
 
 oo::define ::ViewPositionFactory {
+    method initDefaults_ViewPositionFactory {} {
+    }
     method initFields_ViewPositionFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ViewPositionFactory
         next
         my initFields_ViewPositionFactory
     }
@@ -36,6 +39,7 @@ oo::define ::ViewPositionFactory {
         return [::ViewPosition::getInstanceD]
     }
 }
+jregisterclass {org.allbinary.view.ViewPositionFactory} ::ViewPositionFactory {::ViewPositionFactoryInterface}
 
 namespace eval ::ViewPositionFactory {
 }

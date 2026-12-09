@@ -22,11 +22,13 @@ oo::class create ::HttpData {
 }
 
 oo::define ::HttpData {
-    method initFields_HttpData {} {
+    method initDefaults_HttpData {} {
         my jset EQUALS {}
         my jset PARAM_SEP {}
         my jset URL_PARAM_SEP {}
         my jset URL_LABEL {}
+    }
+    method initFields_HttpData {} {
         
         
         
@@ -35,8 +37,8 @@ oo::define ::HttpData {
     }
     
     
-
     constructor {} {
+        my initDefaults_HttpData
         next
         my initFields_HttpData
         set commonSeps [::CommonSeps::getInstance]
@@ -45,6 +47,7 @@ oo::define ::HttpData {
         my jset URL_PARAM_SEP [$commonSeps jget QUESTION]
     }
 }
+jregisterclass {org.allbinary.logic.communication.http.HttpData} ::HttpData
 
 namespace eval ::HttpData {
     variable instanceValue {}

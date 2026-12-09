@@ -22,20 +22,24 @@ oo::class create ::BasicHighScoresGameInfoFactory {
 }
 
 oo::define ::BasicHighScoresGameInfoFactory {
-    method initFields_BasicHighScoresGameInfoFactory {} {
+    method initDefaults_BasicHighScoresGameInfoFactory {} {
         my jset MULTI_PLAYER_SERVER {}
         my jset SINGLE_PLAYER_SERVER {}
+    }
+    method initFields_BasicHighScoresGameInfoFactory {} {
         my jset MULTI_PLAYER_SERVER [::GameInfo new [[::GameTypeFactory::getInstance] jget MULTI_PLAYER] [::GameMode::staticGet_SERVER] [[::PlayerTypesFactory::getInstance] jget PLAYER_TYPE_ONE] 0 0]
         my jset SINGLE_PLAYER_SERVER [::GameInfo new [[::GameTypeFactory::getInstance] jget SINGLE_PLAYER] [::GameMode::staticGet_SERVER] [[::PlayerTypesFactory::getInstance] jget PLAYER_TYPE_ONE] 0 0]
         return
     }
 
     constructor {} {
+        my initDefaults_BasicHighScoresGameInfoFactory
         next
         my initFields_BasicHighScoresGameInfoFactory
     }
     
 }
+jregisterclass {org.allbinary.game.BasicHighScoresGameInfoFactory} ::BasicHighScoresGameInfoFactory
 
 namespace eval ::BasicHighScoresGameInfoFactory {
     variable SINGLETONValue {}

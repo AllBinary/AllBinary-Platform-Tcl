@@ -23,16 +23,19 @@ oo::class create ::PlatformShaderComposite {
 }
 
 oo::define ::PlatformShaderComposite {
+    method initDefaults_PlatformShaderComposite {} {
+    }
     method initFields_PlatformShaderComposite {} {
         return
     }
     
-
     constructor {requiresOpenGLVersion shaderArray compositeShaderUpdater shaderInitializer modelViewProjection colorOpenGLProcessor vertexOpenGLProcessor} {
+        my initDefaults_PlatformShaderComposite
         next $requiresOpenGLVersion $shaderArray $compositeShaderUpdater $shaderInitializer $modelViewProjection $colorOpenGLProcessor $vertexOpenGLProcessor [::NullOpenGLProcessorFactory::getInstance]
         my initFields_PlatformShaderComposite
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.PlatformShaderComposite} ::PlatformShaderComposite
 
 namespace eval ::PlatformShaderComposite {
 }

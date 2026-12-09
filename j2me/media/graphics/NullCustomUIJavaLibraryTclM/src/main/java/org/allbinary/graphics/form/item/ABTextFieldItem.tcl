@@ -11,14 +11,16 @@ oo::class create ::ABTextFieldItem {
 }
 
 oo::define ::ABTextFieldItem {
-    method initFields_ABTextFieldItem {} {
+    method initDefaults_ABTextFieldItem {} {
         my jset font {}
+    }
+    method initFields_ABTextFieldItem {} {
         
         return
     }
     
-
     constructor {canvas visitor label value maxSize layout altText font backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_ABTextFieldItem
         next $label $layout $altText $backgroundBasicColor $foregroundBasicColor
         my initFields_ABTextFieldItem
         my jset font $font
@@ -42,8 +44,12 @@ oo::define ::ABTextFieldItem {
     method setString {string} {
     }
     
-
-    method setFocus {state} {
+    method setFocus {args} {
+        if {[llength $args] == 1} {
+            lassign $args state
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -59,6 +65,7 @@ oo::define ::ABTextFieldItem {
     method setForegroundBasicColorP {basicColor} {
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ABTextFieldItem} ::ABTextFieldItem
 
 namespace eval ::ABTextFieldItem {
 }

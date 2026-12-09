@@ -23,16 +23,19 @@ oo::class create ::OptimizedArtificialIntelligenceLayerManager {
 }
 
 oo::define ::OptimizedArtificialIntelligenceLayerManager {
+    method initDefaults_OptimizedArtificialIntelligenceLayerManager {} {
+    }
     method initFields_OptimizedArtificialIntelligenceLayerManager {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_OptimizedArtificialIntelligenceLayerManager
         next [::LayerManagerNoDebug::getInstance]
         my initFields_OptimizedArtificialIntelligenceLayerManager
     }
 }
+jregisterclass {org.allbinary.ai.OptimizedArtificialIntelligenceLayerManager} ::OptimizedArtificialIntelligenceLayerManager
 
 namespace eval ::OptimizedArtificialIntelligenceLayerManager {
 }

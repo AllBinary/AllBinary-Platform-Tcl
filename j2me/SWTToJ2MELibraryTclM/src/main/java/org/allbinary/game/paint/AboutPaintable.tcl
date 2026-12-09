@@ -24,7 +24,7 @@ oo::class create ::AboutPaintable {
 }
 
 oo::define ::AboutPaintable {
-    method initFields_AboutPaintable {} {
+    method initDefaults_AboutPaintable {} {
         my jset displayInfoSingleton {}
         my jset ABOUT {}
         my jset info {}
@@ -36,14 +36,16 @@ oo::define ::AboutPaintable {
         my jset infoBeginWidth {}
         my jset developersBeginWidth {}
         my jset anchor 0
+    }
+    method initFields_AboutPaintable {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
         my jset ABOUT [[::CanvasStrings::getInstance] jget ABOUT]
         
         
-        my jset paintableArray [jarrayfrom [list [self]]]
+        my jset paintableArray [jarrayfrom [list [self]] {ClassOrInterfaceType}]
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
-        my jset charHeight 0
-        my jset aboutBeginWidth 0
+        
+        
         
         
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
@@ -51,28 +53,28 @@ oo::define ::AboutPaintable {
     }
     
     
-
     constructor {info developers} {
+        my initDefaults_AboutPaintable
         next
         my initFields_AboutPaintable
         my jset info $info
-        my jset infoBeginWidth [jarray [[my jget info] length] 0]
+        my jset infoBeginWidth [jarray [[my jget info] length] 0 {INT}]
         my jset developers $developers
-        my jset developersBeginWidth [jarray [[my jget developers] length] 0]
+        my jset developersBeginWidth [jarray [[my jget developers] length] 0 {INT}]
     }
     
 
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
         my jset charHeight [$font getHeight]
-        my jset aboutBeginWidth ([expr {[$font stringWidth [my jget ABOUT]] >> 1}])
+        my jset aboutBeginWidth [expr {[$font stringWidth [my jget ABOUT]] >> 1}]
         set infoSize [[my jget info] length]
         for {set index 0} {[expr {$index < $infoSize}]} {jpostincr index 1} {
-            [my jget infoBeginWidth] set $index ([expr {[$font stringWidth [[my jget info] get $index]] >> 1}])
+            [my jget infoBeginWidth] set $index [expr {[$font stringWidth [[my jget info] get $index]] >> 1}]
         }
         set size [[my jget developers] length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            [my jget developersBeginWidth] set $index ([expr {[$font stringWidth [[my jget developers] get $index]] >> 1}])
+            [my jget developersBeginWidth] set $index [expr {[$font stringWidth [[my jget developers] get $index]] >> 1}]
         }
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
@@ -89,14 +91,15 @@ oo::define ::AboutPaintable {
         $graphics drawString [my jget ABOUT] [jint [expr {$halfWidth - [my jget aboutBeginWidth]}]] [jint [expr {2 * [my jget charHeight]}]] [my jget anchor]
         set infoSize [[my jget info] length]
         for {set index 0} {[expr {$index < $infoSize}]} {jpostincr index 1} {
-            $graphics drawString [[my jget info] get $index] [jint [expr {$halfWidth - [[my jget infoBeginWidth] get $index]}]] [jint [expr {([jint [expr {4 + $index}]]) * [my jget charHeight]}]] [my jget anchor]
+            $graphics drawString [[my jget info] get $index] [jint [expr {$halfWidth - [[my jget infoBeginWidth] get $index]}]] [jint [expr {[jint [expr {4 + $index}]] * [my jget charHeight]}]] [my jget anchor]
         }
         set size [[my jget developers] length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            $graphics drawString [[my jget developers] get $index] [jint [expr {$halfWidth - [[my jget developersBeginWidth] get $index]}]] [jint [expr {([jint [expr {[jint [expr {5 + $infoSize}]] + $index}]]) * [my jget charHeight]}]] [my jget anchor]
+            $graphics drawString [[my jget developers] get $index] [jint [expr {$halfWidth - [[my jget developersBeginWidth] get $index]}]] [jint [expr {[jint [expr {[jint [expr {5 + $infoSize}]] + $index}]] * [my jget charHeight]}]] [my jget anchor]
         }
     }
 }
+jregisterclass {org.allbinary.game.paint.AboutPaintable} ::AboutPaintable {::UpdateMyFontInterface}
 
 namespace eval ::AboutPaintable {
     proc getInstance {info developers} {

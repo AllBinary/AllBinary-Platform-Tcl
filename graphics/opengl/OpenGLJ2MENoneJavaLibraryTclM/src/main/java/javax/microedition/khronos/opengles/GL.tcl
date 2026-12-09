@@ -10,10 +10,13 @@ oo::class create ::GL {
 }
 
 oo::define ::GL {
+    method initDefaults_GL {} {
+    }
     method initFields_GL {} {
         return
     }
 }
+jregisterclass {javax.microedition.khronos.opengles.GL} ::GL
 
 namespace eval ::GL {
 }

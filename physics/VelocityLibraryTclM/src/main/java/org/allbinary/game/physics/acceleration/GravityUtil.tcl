@@ -22,15 +22,18 @@ oo::class create ::GravityUtil {
 }
 
 oo::define ::GravityUtil {
-    method initFields_GravityUtil {} {
+    method initDefaults_GravityUtil {} {
         my jset GAME_GRAVITY_VELOCITY 0
         my jset MAX_GAME_VELOCITY 0
+    }
+    method initFields_GravityUtil {} {
         my jset GAME_GRAVITY_VELOCITY 1800
         my jset MAX_GAME_VELOCITY 18000
         return
     }
 
     constructor {} {
+        my initDefaults_GravityUtil
         next
         my initFields_GravityUtil
     }
@@ -41,6 +44,7 @@ oo::define ::GravityUtil {
         [$velocityProperties getVelocityYBasicDecimalP] addint $customGravity
     }
 }
+jregisterclass {org.allbinary.game.physics.acceleration.GravityUtil} ::GravityUtil
 
 namespace eval ::GravityUtil {
     variable instanceValue {}

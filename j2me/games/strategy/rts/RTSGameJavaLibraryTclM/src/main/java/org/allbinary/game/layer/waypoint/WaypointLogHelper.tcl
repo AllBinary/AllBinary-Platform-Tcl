@@ -22,11 +22,14 @@ oo::class create ::WaypointLogHelper {
 }
 
 oo::define ::WaypointLogHelper {
+    method initDefaults_WaypointLogHelper {} {
+    }
     method initFields_WaypointLogHelper {} {
         return
     }
 
     constructor {} {
+        my initDefaults_WaypointLogHelper
         next
         my initFields_WaypointLogHelper
     }
@@ -76,6 +79,7 @@ oo::define ::WaypointLogHelper {
     method setNextUnvisitedPathGeographicMapCellPosition {associatedAdvancedRTSGameLayer existingNextUnvisitedPathGeographicMapCellPosition nextUnvisitedPathGeographicMapCellPosition} {
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.WaypointLogHelper} ::WaypointLogHelper
 
 namespace eval ::WaypointLogHelper {
     variable instanceValue {}

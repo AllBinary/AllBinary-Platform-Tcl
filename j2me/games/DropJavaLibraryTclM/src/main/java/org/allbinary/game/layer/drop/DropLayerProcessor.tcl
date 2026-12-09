@@ -23,19 +23,22 @@ oo::class create ::DropLayerProcessor {
 }
 
 oo::define ::DropLayerProcessor {
+    method initDefaults_DropLayerProcessor {} {
+    }
     method initFields_DropLayerProcessor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_DropLayerProcessor
         next
         my initFields_DropLayerProcessor
     }
     
     
-
-    method process {allBinaryLayerManager} {
+    method process {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryLayerManager
         set list [my getList]
         set size [$list size]
         set layerInterface {}
@@ -47,8 +50,12 @@ oo::define ::DropLayerProcessor {
             $allBinaryLayerManager append $layerInterface
         }
         $list clear
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.drop.DropLayerProcessor} ::DropLayerProcessor
 
 namespace eval ::DropLayerProcessor {
     variable LAYER_PROCESSORValue {}

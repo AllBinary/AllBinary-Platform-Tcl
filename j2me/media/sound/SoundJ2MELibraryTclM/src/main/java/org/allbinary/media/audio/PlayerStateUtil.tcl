@@ -22,13 +22,15 @@ oo::class create ::PlayerStateUtil {
 }
 
 oo::define ::PlayerStateUtil {
-    method initFields_PlayerStateUtil {} {
+    method initDefaults_PlayerStateUtil {} {
         my jset commonStrings {}
         my jset UNREALIZED {}
         my jset REALIZED {}
         my jset PREFETCHED {}
         my jset STARTED {}
         my jset CLOSED {}
+    }
+    method initFields_PlayerStateUtil {} {
         my jset commonStrings [::CommonStrings::getInstance]
         my jset UNREALIZED "UNREALIZED"
         my jset REALIZED "REALIZED"
@@ -39,6 +41,7 @@ oo::define ::PlayerStateUtil {
     }
 
     constructor {} {
+        my initDefaults_PlayerStateUtil
         next
         my initFields_PlayerStateUtil
     }
@@ -60,6 +63,7 @@ oo::define ::PlayerStateUtil {
         return [[my jget commonStrings] jget UNKNOWN]
     }
 }
+jregisterclass {org.allbinary.media.audio.PlayerStateUtil} ::PlayerStateUtil
 
 namespace eval ::PlayerStateUtil {
     variable instanceValue {}

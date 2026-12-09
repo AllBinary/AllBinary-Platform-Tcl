@@ -11,11 +11,14 @@ oo::class create ::NullCanvas {
 }
 
 oo::define ::NullCanvas {
+    method initDefaults_NullCanvas {} {
+    }
     method initFields_NullCanvas {} {
         return
     }
     
     constructor {} {
+        my initDefaults_NullCanvas
         next
         my initFields_NullCanvas
     }
@@ -24,18 +27,22 @@ oo::define ::NullCanvas {
     method setFullScreenMode {mode} {
     }
     
-
-    method sizeChanged {w h} {
+    method sizeChanged {args} {
+        if {[llength $args] == 2} {
+            lassign $args w h
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method getCommandStack {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method isCommand {command} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -56,12 +63,12 @@ oo::define ::NullCanvas {
     
 
     method getCustomCommandListener {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method isPaused {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -90,7 +97,7 @@ oo::define ::NullCanvas {
     
 
     method setPaused {isPaused} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -105,6 +112,7 @@ oo::define ::NullCanvas {
     method pointerReleased {x y} {
     }
 }
+jregisterclass {javax.microedition.lcdui.NullCanvas} ::NullCanvas
 
 namespace eval ::NullCanvas {
     variable NULL_CANVASValue {}

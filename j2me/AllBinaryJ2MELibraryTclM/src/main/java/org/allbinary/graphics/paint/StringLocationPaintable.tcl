@@ -23,14 +23,16 @@ oo::class create ::StringLocationPaintable {
 }
 
 oo::define ::StringLocationPaintable {
-    method initFields_StringLocationPaintable {} {
+    method initDefaults_StringLocationPaintable {} {
         my jset value {}
+    }
+    method initFields_StringLocationPaintable {} {
         
         return
     }
     
-
     constructor {value} {
+        my initDefaults_StringLocationPaintable
         next
         my initFields_StringLocationPaintable
         my jset value $value
@@ -41,6 +43,7 @@ oo::define ::StringLocationPaintable {
         $graphics drawString [my jget value] $x $y 0
     }
 }
+jregisterclass {org.allbinary.graphics.paint.StringLocationPaintable} ::StringLocationPaintable
 
 namespace eval ::StringLocationPaintable {
 }

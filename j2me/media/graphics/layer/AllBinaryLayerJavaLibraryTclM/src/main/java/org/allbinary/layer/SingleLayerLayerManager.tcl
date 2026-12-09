@@ -23,16 +23,19 @@ oo::class create ::SingleLayerLayerManager {
 }
 
 oo::define ::SingleLayerLayerManager {
+    method initDefaults_SingleLayerLayerManager {} {
+    }
     method initFields_SingleLayerLayerManager {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_SingleLayerLayerManager
         next [::LayerManagerNoDebug::getInstance]
         my initFields_SingleLayerLayerManager
     }
 }
+jregisterclass {org.allbinary.layer.SingleLayerLayerManager} ::SingleLayerLayerManager
 
 namespace eval ::SingleLayerLayerManager {
 }

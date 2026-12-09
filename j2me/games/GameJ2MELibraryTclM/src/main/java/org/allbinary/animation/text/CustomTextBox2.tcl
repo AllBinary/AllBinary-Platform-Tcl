@@ -23,17 +23,20 @@ oo::class create ::CustomTextBox2 {
 }
 
 oo::define ::CustomTextBox2 {
+    method initDefaults_CustomTextBox2 {} {
+    }
     method initFields_CustomTextBox2 {} {
         return
     }
     
-
     constructor {cmdListener label text maxSize constraints font backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_CustomTextBox2
         next $cmdListener $label $text $maxSize $constraints $font $backgroundBasicColor $foregroundBasicColor
         my initFields_CustomTextBox2
         [my getTextFieldItem] setFocus true
     }
 }
+jregisterclass {org.allbinary.animation.text.CustomTextBox2} ::CustomTextBox2
 
 namespace eval ::CustomTextBox2 {
 }

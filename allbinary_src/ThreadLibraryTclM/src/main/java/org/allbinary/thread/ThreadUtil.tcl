@@ -22,15 +22,18 @@ oo::class create ::ThreadUtil {
 }
 
 oo::define ::ThreadUtil {
-    method initFields_ThreadUtil {} {
+    method initDefaults_ThreadUtil {} {
         my jset logUtil {}
         my jset JOIN {}
+    }
+    method initFields_ThreadUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset JOIN "join"
         return
     }
 
     constructor {} {
+        my initDefaults_ThreadUtil
         next
         my initFields_ThreadUtil
     }
@@ -53,6 +56,7 @@ oo::define ::ThreadUtil {
         }
     }
 }
+jregisterclass {org.allbinary.thread.ThreadUtil} ::ThreadUtil
 
 namespace eval ::ThreadUtil {
     variable instanceValue {}

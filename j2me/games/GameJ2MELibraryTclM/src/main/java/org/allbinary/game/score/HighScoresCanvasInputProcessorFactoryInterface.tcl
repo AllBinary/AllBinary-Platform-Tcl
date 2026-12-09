@@ -22,15 +22,18 @@ oo::class create ::HighScoresCanvasInputProcessorFactoryInterface {
 }
 
 oo::define ::HighScoresCanvasInputProcessorFactoryInterface {
+    method initDefaults_HighScoresCanvasInputProcessorFactoryInterface {} {
+    }
     method initFields_HighScoresCanvasInputProcessorFactoryInterface {} {
         return
     }
     
 
     method getInstance {highScoresCanvas} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresCanvasInputProcessorFactoryInterface} ::HighScoresCanvasInputProcessorFactoryInterface
 
 namespace eval ::HighScoresCanvasInputProcessorFactoryInterface {
 }

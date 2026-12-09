@@ -22,15 +22,18 @@ oo::class create ::TrackListenerInterface {
 }
 
 oo::define ::TrackListenerInterface {
+    method initDefaults_TrackListenerInterface {} {
+    }
     method initFields_TrackListenerInterface {} {
         return
     }
     
 
     method finished {layerInterface} {
-        error [jexception AbstractMethodError finished]
+        ::error [jexception AbstractMethodError finished]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.TrackListenerInterface} ::TrackListenerInterface
 
 namespace eval ::TrackListenerInterface {
 }

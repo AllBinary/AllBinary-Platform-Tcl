@@ -22,15 +22,19 @@ oo::class create ::NullControl {
 }
 
 oo::define ::NullControl {
+    method initDefaults_NullControl {} {
+    }
     method initFields_NullControl {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullControl
         next
         my initFields_NullControl
     }
 }
+jregisterclass {org.allbinary.media.audio.NullControl} ::NullControl {::Control}
 
 namespace eval ::NullControl {
 }

@@ -22,7 +22,7 @@ oo::class create ::RTSFormInput {
 }
 
 oo::define ::RTSFormInput {
-    method initFields_RTSFormInput {} {
+    method initDefaults_RTSFormInput {} {
         my jset logUtil {}
         my jset groupCommonFactory {}
         my jset hashtable {}
@@ -32,20 +32,22 @@ oo::define ::RTSFormInput {
         my jset stickyItemSelected false
         my jset selectedStickyItemIndex 0
         my jset selectedStickyItem {}
+    }
+    method initFields_RTSFormInput {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset groupCommonFactory [::GroupCommonFactory::getInstance]
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
-        my jset newUnconstructedRTSLayerInterfaceArray [jarray 7 {}]
+        my jset newUnconstructedRTSLayerInterfaceArray [jarray 7 {} {ClassOrInterfaceType}]
         
         my jset selectedGeographicCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
-        my jset stickyItemSelected false
-        my jset selectedStickyItemIndex 0
+        
+        
         my jset selectedStickyItem [::ABCustomItem::getNullInstance]
         return
     }
     
-
     constructor {groupInterfaceArray} {
+        my initDefaults_RTSFormInput
         next
         my initFields_RTSFormInput
         set size [[my jget newUnconstructedRTSLayerInterfaceArray] length]
@@ -107,14 +109,14 @@ oo::define ::RTSFormInput {
     
 
     method getItemAt {rtsPlayerLayerInterface point} {
-        [my jget logUtil] putF [[[[::StringMaker new] append "Point: "] append [[::StringUtil::getInstance] toString1 $point]] toString] [self] "getItemAt"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Point: "] append [[::StringUtil::getInstance] toString1 $point]]] [self] "getItemAt"
         set scrollSelectionForm [$rtsPlayerLayerInterface getCurrentScrollSelectionForm]
         return [$scrollSelectionForm getSelectedItem $point]
     }
     
 
     method getIndexAt {rtsPlayerLayerInterface point} {
-        [my jget logUtil] putF [[[[::StringMaker new] append "Point: "] append [[::StringUtil::getInstance] toString1 $point]] toString] [self] "getItemAt"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Point: "] append [[::StringUtil::getInstance] toString1 $point]]] [self] "getItemAt"
         set scrollSelectionForm [$rtsPlayerLayerInterface getCurrentScrollSelectionForm]
         return [$scrollSelectionForm getSelectedIndexForPoint $point]
     }
@@ -138,7 +140,7 @@ oo::define ::RTSFormInput {
     
 
     method setSelectedGeographicCellPosition {selectedGeographicCellPosition} {
-        [my jget logUtil] putF [[[[::StringMaker new] append "Selected GeographicMapCellPosition: "] append [$selectedGeographicCellPosition toString]] toString] [self] "setSelectedGeographicCellPosition"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Selected GeographicMapCellPosition: "] append [jstr $selectedGeographicCellPosition]]] [self] "setSelectedGeographicCellPosition"
         my jset selectedGeographicCellPosition $selectedGeographicCellPosition
     }
     
@@ -177,6 +179,7 @@ oo::define ::RTSFormInput {
         return [my jget hashtable]
     }
 }
+jregisterclass {org.allbinary.game.input.form.RTSFormInput} ::RTSFormInput
 
 namespace eval ::RTSFormInput {
 }

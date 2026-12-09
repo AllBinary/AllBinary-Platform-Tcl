@@ -23,11 +23,14 @@ oo::class create ::J2SEUtil {
 }
 
 oo::define ::J2SEUtil {
+    method initDefaults_J2SEUtil {} {
+    }
     method initFields_J2SEUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_J2SEUtil
         next
         my initFields_J2SEUtil
     }
@@ -51,6 +54,7 @@ oo::define ::J2SEUtil {
         return $objectArray
     }
 }
+jregisterclass {org.allbinary.J2SEUtil} ::J2SEUtil
 
 namespace eval ::J2SEUtil {
     variable instanceValue {}

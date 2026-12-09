@@ -23,16 +23,18 @@ oo::class create ::TerrainEventHandler {
 }
 
 oo::define ::TerrainEventHandler {
-    method initFields_TerrainEventHandler {} {
+    method initDefaults_TerrainEventHandler {} {
         my jset list {}
+    }
+    method initFields_TerrainEventHandler {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
     
     
-
     constructor {} {
+        my initDefaults_TerrainEventHandler
         next
         my initFields_TerrainEventHandler
     }
@@ -47,13 +49,13 @@ oo::define ::TerrainEventHandler {
 
     method removeAllListeners {} {
         [my jget list] clear
-        next
+        my [jsupermethod [self class] removeAllListeners]
     }
     
 
     method removeListener {eventListenerInterface} {
         [my jget list] remove $eventListenerInterface
-        next $eventListenerInterface
+        my [jsupermethod [self class] removeListener] $eventListenerInterface
     }
     
 
@@ -62,11 +64,12 @@ oo::define ::TerrainEventHandler {
             try {
                 set terrainEventListener [[my jget list] get $index]
                 $terrainEventListener onTerrainEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
-        next $eventObject
+        my [jsupermethod [self class] fireEvent] $eventObject
     }
     
 
@@ -75,6 +78,7 @@ oo::define ::TerrainEventHandler {
         $terrainEventListenerInterface onTerrainEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.game.terrain.TerrainEventHandler} ::TerrainEventHandler
 
 namespace eval ::TerrainEventHandler {
     variable hashtableValue {}

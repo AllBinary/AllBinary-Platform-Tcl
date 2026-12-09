@@ -22,13 +22,16 @@ oo::class create ::BaseSoundsFactory {
 }
 
 oo::define ::BaseSoundsFactory {
+    method initDefaults_BaseSoundsFactory {} {
+        my jset initialized false
+    }
     method initFields_BaseSoundsFactory {} {
-        my jset initialized false
-        my jset initialized false
+        
         return
     }
 
     constructor {} {
+        my initDefaults_BaseSoundsFactory
         next
         my initFields_BaseSoundsFactory
     }
@@ -39,7 +42,7 @@ oo::define ::BaseSoundsFactory {
     
 
     method getSoundInterfaceArray {} {
-        return [jarray 0 {}]
+        return [jarray 0 {} {ClassOrInterfaceType}]
     }
     
 
@@ -52,6 +55,7 @@ oo::define ::BaseSoundsFactory {
         return [my jget initialized]
     }
 }
+jregisterclass {org.allbinary.media.audio.BaseSoundsFactory} ::BaseSoundsFactory {::SoundsFactoryInterface}
 
 namespace eval ::BaseSoundsFactory {
 }

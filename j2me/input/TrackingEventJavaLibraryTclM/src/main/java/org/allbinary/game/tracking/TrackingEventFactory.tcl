@@ -22,12 +22,14 @@ oo::class create ::TrackingEventFactory {
 }
 
 oo::define ::TrackingEventFactory {
+    method initDefaults_TrackingEventFactory {} {
+    }
     method initFields_TrackingEventFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_TrackingEventFactory
         next
         my initFields_TrackingEventFactory
     }
@@ -37,6 +39,7 @@ oo::define ::TrackingEventFactory {
         return [::TrackingEvent new [::TrackingEventHandler::getInstance]]
     }
 }
+jregisterclass {org.allbinary.game.tracking.TrackingEventFactory} ::TrackingEventFactory {::AllBinaryEventObjectFactoryInterface}
 
 namespace eval ::TrackingEventFactory {
 }

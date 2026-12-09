@@ -40,9 +40,13 @@ oo::define ::TrackingEvent {
         }
     }
     
-
-    method init {anyType} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args anyType
         my setSource $anyType
+            return
+        }
+        return [next {*}$args]
     }
     
 

@@ -22,22 +22,26 @@ oo::class create ::GDLazyResources {
 }
 
 oo::define ::GDLazyResources {
-    method initFields_GDLazyResources {} {
+    method initDefaults_GDLazyResources {} {
         my jset imageResourceWidthArray {}
         my jset imageResourceHeightArray {}
         my jset requiredResourcesBeforeLoadingArray {}
-        my jset imageResourceWidthArray [jarrayfrom [list ]]
-        my jset imageResourceHeightArray [jarrayfrom [list ]]
-        my jset requiredResourcesBeforeLoadingArray [jarrayfrom [list ]]
+    }
+    method initFields_GDLazyResources {} {
+        my jset imageResourceWidthArray [jarrayfrom [list ] {INT}]
+        my jset imageResourceHeightArray [jarrayfrom [list ] {INT}]
+        my jset requiredResourcesBeforeLoadingArray [jarrayfrom [list ] {ClassOrInterfaceType}]
         return
     }
 
     constructor {} {
+        my initDefaults_GDLazyResources
         next
         my initFields_GDLazyResources
     }
     
 }
+jregisterclass {org.allbinary.game.gd.resource.GDLazyResources} ::GDLazyResources
 
 namespace eval ::GDLazyResources {
     variable instanceValue {}

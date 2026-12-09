@@ -23,7 +23,7 @@ oo::class create ::PreGameSelectionGameInputProcessor {
 }
 
 oo::define ::PreGameSelectionGameInputProcessor {
-    method initFields_PreGameSelectionGameInputProcessor {} {
+    method initDefaults_PreGameSelectionGameInputProcessor {} {
         my jset logUtil {}
         my jset gameCanvas {}
         my jset preGameSelectorPaintable {}
@@ -32,6 +32,8 @@ oo::define ::PreGameSelectionGameInputProcessor {
         my jset playerGameInput {}
         my jset lockedIndex 0
         my jset abRunnable {}
+    }
+    method initFields_PreGameSelectionGameInputProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -39,12 +41,12 @@ oo::define ::PreGameSelectionGameInputProcessor {
         
         
         
-        my jset abRunnable [::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable new [self]]
+        my jset abRunnable [::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable new [self] [self]]
         return
     }
     
-
     constructor {gameCanvas preGameSelectorPaintable nextGameState lockedIndex} {
+        my initDefaults_PreGameSelectionGameInputProcessor
         next
         my initFields_PreGameSelectionGameInputProcessor
         my jset gameCanvas $gameCanvas
@@ -54,9 +56,12 @@ oo::define ::PreGameSelectionGameInputProcessor {
         my jset lockedIndex $lockedIndex
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         [my getPlayerGameInput] update
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -102,7 +107,7 @@ oo::define ::PreGameSelectionGameInputProcessor {
     
 
     method getName {} {
-        return [my toString]
+        return [jstr [self]]
     }
     
 
@@ -110,6 +115,7 @@ oo::define ::PreGameSelectionGameInputProcessor {
         return [my jget playerGameInput]
     }
 }
+jregisterclass {org.allbinary.game.input.PreGameSelectionGameInputProcessor} ::PreGameSelectionGameInputProcessor {::GameInputProcessorInterface ::PlayerGameInputCompositeInterface}
 
 namespace eval ::PreGameSelectionGameInputProcessor {
 }
@@ -123,35 +129,45 @@ oo::class create ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {
 }
 
 oo::define ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {
-    method initFields_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {} {
+    method initDefaults_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {} {
+        my jset jouter {}
         my jset inputProcessor {}
+    }
+    method initFields_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {} {
+            
             
         return
     }
         
-
-        constructor {inputProcessor} {
+    constructor {jouter inputProcessor} {
+        my initDefaults_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable
         next
         my initFields_PreGameSelectionGameInputProcessor_PreGameSelectionRunnable
+            my jset jouter $jouter
             my jset inputProcessor $inputProcessor
         }
         
-
-        method run {} {
+        method run {args} {
+        if {[llength $args] == 0} {
             try {
                 my setRunning true
                 [::SecondaryPlayerQueueFactory::getInstance] add [::SelectSound::getInstance]
                 [[my jget inputProcessor] jget gameCanvas] setGameState [[my jget inputProcessor] jget nextGameState]
                 [::GameKeyEventHandler::getInstance] removeListener [[my jget inputProcessor] getPlayerGameInput]
                 my setRunning false
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 my setRunning false
                 set logUtil [::LogUtil::getInstance]
                 set commonStrings [::CommonStrings::getInstance]
                 $logUtil put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             }
+            return
         }
+        return [next {*}$args]
+    }
 }
+jregisterclass {org.allbinary.game.input.PreGameSelectionGameInputProcessor_PreGameSelectionRunnable} ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable
 
 namespace eval ::PreGameSelectionGameInputProcessor_PreGameSelectionRunnable {
 }

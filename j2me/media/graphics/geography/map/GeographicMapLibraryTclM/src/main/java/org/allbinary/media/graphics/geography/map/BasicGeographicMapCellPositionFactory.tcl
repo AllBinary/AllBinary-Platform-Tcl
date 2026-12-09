@@ -22,7 +22,7 @@ oo::class create ::BasicGeographicMapCellPositionFactory {
 }
 
 oo::define ::BasicGeographicMapCellPositionFactory {
-    method initFields_BasicGeographicMapCellPositionFactory {} {
+    method initDefaults_BasicGeographicMapCellPositionFactory {} {
         my jset logUtil {}
         my jset geographicMapCellPositionArray {}
         my jset geographicMapInterface {}
@@ -30,6 +30,8 @@ oo::define ::BasicGeographicMapCellPositionFactory {
         my jset columns 0
         my jset rows 0
         my jset tiledLayer {}
+    }
+    method initFields_BasicGeographicMapCellPositionFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -40,8 +42,8 @@ oo::define ::BasicGeographicMapCellPositionFactory {
         return
     }
     
-
     constructor {geographicMapInterface} {
+        my initDefaults_BasicGeographicMapCellPositionFactory
         next
         my initFields_BasicGeographicMapCellPositionFactory
         my jset geographicMapInterface $geographicMapInterface
@@ -80,10 +82,11 @@ oo::define ::BasicGeographicMapCellPositionFactory {
                     $geographicMapCelPositionFactoryInitVisitorInterface visit $tiledLayer $cellPosition
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonSeps [::CommonSeps::getInstance]
-            [my jget logUtil] put [[[[[[[[::StringMaker new] append [$commonSeps jget BRACKET_OPEN]] appendint $rows] append [$commonSeps jget BRACKET_CLOSE]] append [$commonSeps jget BRACKET_OPEN]] appendint $columns] append [$commonSeps jget BRACKET_CLOSE]] toString] [self] "visit" $e
-            error $e
+            [my jget logUtil] put [jstr [[[[[[[::StringMaker new] append [$commonSeps jget BRACKET_OPEN]] appendint $rows] append [$commonSeps jget BRACKET_CLOSE]] append [$commonSeps jget BRACKET_OPEN]] appendint $columns] append [$commonSeps jget BRACKET_CLOSE]]] [self] "visit" $e
+            ::error $e
         }
     }
     
@@ -117,6 +120,7 @@ oo::define ::BasicGeographicMapCellPositionFactory {
         return [my jget rows]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory} ::BasicGeographicMapCellPositionFactory
 
 namespace eval ::BasicGeographicMapCellPositionFactory {
 }

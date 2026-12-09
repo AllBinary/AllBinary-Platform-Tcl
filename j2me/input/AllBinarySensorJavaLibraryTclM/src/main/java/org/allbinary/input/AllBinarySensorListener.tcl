@@ -22,15 +22,18 @@ oo::class create ::AllBinarySensorListener {
 }
 
 oo::define ::AllBinarySensorListener {
+    method initDefaults_AllBinarySensorListener {} {
+    }
     method initFields_AllBinarySensorListener {} {
         return
     }
     
 
     method onSensorChange {} {
-        error [jexception AbstractMethodError onSensorChange]
+        ::error [jexception AbstractMethodError onSensorChange]
     }
 }
+jregisterclass {org.allbinary.input.AllBinarySensorListener} ::AllBinarySensorListener
 
 namespace eval ::AllBinarySensorListener {
 }

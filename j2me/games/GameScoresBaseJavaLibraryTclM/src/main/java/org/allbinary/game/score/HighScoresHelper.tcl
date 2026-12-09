@@ -23,22 +23,25 @@ oo::class create ::HighScoresHelper {
 }
 
 oo::define ::HighScoresHelper {
-    method initFields_HighScoresHelper {} {
+    method initDefaults_HighScoresHelper {} {
         my jset circularIndexUtil {}
         my jset lastIndex 0
+    }
+    method initFields_HighScoresHelper {} {
         my jset circularIndexUtil [::CircularIndexUtil::createInstanceAt 0 0]
         my jset lastIndex [expr {-1}]
         return
     }
 
     constructor {} {
+        my initDefaults_HighScoresHelper
         next
         my initFields_HighScoresHelper
     }
     
 
     method setHighScoresArray {highScoresArrayP} {
-        next $highScoresArrayP
+        my [jsupermethod [self class] setHighScoresArray] $highScoresArrayP
         [my jget circularIndexUtil] setSize [[my jget highScoresArrayP] length]
     }
     
@@ -46,7 +49,7 @@ oo::define ::HighScoresHelper {
     method getNextHighScores {} {
         set highScores [[my jget highScoresArrayP] get [[my jget circularIndexUtil] getIndex]]
         set index 0
-        while {[expr {([expr {[expr {[$highScores getTotal] < 1}] || [expr {[my jget lastIndex] == [[my jget circularIndexUtil] getIndex]}]}]) && [expr {$index < [[my jget highScoresArrayP] length]}]}]} {
+        while {[expr {[expr {[expr {[$highScores getTotal] < 1}] || [expr {[my jget lastIndex] == [[my jget circularIndexUtil] getIndex]}]}] && [expr {$index < [[my jget highScoresArrayP] length]}]}]} {
             [my jget circularIndexUtil] next
             set highScores [[my jget highScoresArrayP] get [[my jget circularIndexUtil] getIndex]]
             jpostincr index 1
@@ -71,6 +74,7 @@ oo::define ::HighScoresHelper {
         return $anyScores
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresHelper} ::HighScoresHelper
 
 namespace eval ::HighScoresHelper {
 }

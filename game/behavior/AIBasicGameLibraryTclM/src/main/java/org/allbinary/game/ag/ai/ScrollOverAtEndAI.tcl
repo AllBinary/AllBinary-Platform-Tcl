@@ -23,12 +23,14 @@ oo::class create ::ScrollOverAtEndAI {
 }
 
 oo::define ::ScrollOverAtEndAI {
+    method initDefaults_ScrollOverAtEndAI {} {
+    }
     method initFields_ScrollOverAtEndAI {} {
         return
     }
     
-
     constructor {ownerLayerInterface gameInput} {
+        my initDefaults_ScrollOverAtEndAI
         next $ownerLayerInterface $gameInput
         my initFields_ScrollOverAtEndAI
     }
@@ -48,13 +50,14 @@ oo::define ::ScrollOverAtEndAI {
             $ownerLayerInterface setPosition $x 0 [$ownerLayerInterface getZP]
         }
         if {[expr {$x < [expr {-$width}]}]} {
-            $ownerLayerInterface setPosition [expr {[$displayInfo getLastWidth] - $width}] $y [$ownerLayerInterface getZP]
+            $ownerLayerInterface setPosition [jint [expr {[$displayInfo getLastWidth] - $width}]] $y [$ownerLayerInterface getZP]
         }
         if {[expr {$y < [expr {-$height}]}]} {
-            $ownerLayerInterface setPosition $x [expr {[$displayInfo getLastHeight] - $height}] [$ownerLayerInterface getZP]
+            $ownerLayerInterface setPosition $x [jint [expr {[$displayInfo getLastHeight] - $height}]] [$ownerLayerInterface getZP]
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.ScrollOverAtEndAI} ::ScrollOverAtEndAI
 
 namespace eval ::ScrollOverAtEndAI {
 }

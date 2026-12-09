@@ -10,11 +10,14 @@ oo::class create ::OpenGLUtil {
 }
 
 oo::define ::OpenGLUtil {
+    method initDefaults_OpenGLUtil {} {
+    }
     method initFields_OpenGLUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLUtil
         next
         my initFields_OpenGLUtil
     }
@@ -33,6 +36,7 @@ oo::define ::OpenGLUtil {
     method addRunnable {runnable} {
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLUtil} ::OpenGLUtil
 
 namespace eval ::OpenGLUtil {
     variable instanceValue {}

@@ -22,11 +22,14 @@ oo::class create ::BasicBuildGameInitializerFactory {
 }
 
 oo::define ::BasicBuildGameInitializerFactory {
+    method initDefaults_BasicBuildGameInitializerFactory {} {
+    }
     method initFields_BasicBuildGameInitializerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BasicBuildGameInitializerFactory
         next
         my initFields_BasicBuildGameInitializerFactory
     }
@@ -36,6 +39,7 @@ oo::define ::BasicBuildGameInitializerFactory {
         return [::BaseGameInitialization::staticGet_NULL_BASE_GAME_INITIALIZATION]
     }
 }
+jregisterclass {org.allbinary.game.init.BasicBuildGameInitializerFactory} ::BasicBuildGameInitializerFactory {::GameInitializationInterfaceFactoryInterface}
 
 namespace eval ::BasicBuildGameInitializerFactory {
     variable NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORYValue {}

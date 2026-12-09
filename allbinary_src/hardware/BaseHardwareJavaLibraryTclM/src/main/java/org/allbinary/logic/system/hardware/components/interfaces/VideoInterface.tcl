@@ -22,10 +22,13 @@ oo::class create ::VideoInterface {
 }
 
 oo::define ::VideoInterface {
+    method initDefaults_VideoInterface {} {
+    }
     method initFields_VideoInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.interfaces.VideoInterface} ::VideoInterface
 
 namespace eval ::VideoInterface {
 }

@@ -24,16 +24,18 @@ oo::class create ::ProgressMidlet {
 }
 
 oo::define ::ProgressMidlet {
-    method initFields_ProgressMidlet {} {
+    method initDefaults_ProgressMidlet {} {
         my jset logUtil {}
         my jset abeClientInformation {}
+    }
+    method initFields_ProgressMidlet {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {clientInformationFactory} {
+        my initDefaults_ProgressMidlet
         next
         my initFields_ProgressMidlet
         my preInit
@@ -51,16 +53,19 @@ oo::define ::ProgressMidlet {
             set primaryThreadPool [::PrimaryThreadPool::getInstance]
             set runnable [::ExitRunnable new [self] $processor $isProgress]
             $primaryThreadPool runTask $runnable
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "exit" $e
             try {
                 $processor process
-            } on error {e2} {
+            } on error {e2 jcatchOptions} {
+            set e2 [jcaughtThrowable $e2 $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "exit" $e
             }
         }
     }
 }
+jregisterclass {org.allbinary.midlet.ProgressMidlet} ::ProgressMidlet
 
 namespace eval ::ProgressMidlet {
 }

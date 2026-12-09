@@ -23,16 +23,18 @@ oo::class create ::TechRTSFormInput {
 }
 
 oo::define ::TechRTSFormInput {
-    method initFields_TechRTSFormInput {} {
+    method initDefaults_TechRTSFormInput {} {
         my jset EVENT {}
         my jset noMoneyGameNotificationEvent {}
+    }
+    method initFields_TechRTSFormInput {} {
         my jset EVENT [::AllBinaryEventObject new [self]]
         
         return
     }
     
-
     constructor {groupInterface} {
+        my initDefaults_TechRTSFormInput
         next $groupInterface
         my initFields_TechRTSFormInput
         set basicColorFactory [::BasicColorFactory::getInstance]
@@ -41,7 +43,7 @@ oo::define ::TechRTSFormInput {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
-        next $allBinaryGameLayerManager
+        my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
         set geographicMapCompositeInterface $allBinaryGameLayerManager
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
         [my jget noMoneyGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
@@ -49,17 +51,17 @@ oo::define ::TechRTSFormInput {
     
 
     method processGameSpecific {associatedRtsLayer rtsPlayerLayerInterface layerManager item itemIndex} {
-        next $layerManager
+        my [jsupermethod [self class] process] $layerManager
         set commonStrings [::CommonStrings::getInstance]
         set stringMaker [::StringMaker new]
         set technologyRTSInterfaceImageItem $item
         set rtsInterface [$technologyRTSInterfaceImageItem getRtsInterface]
-        [my jget logUtil] putF [[[$stringMaker append "isUpgradeable: "] appendboolean [$rtsInterface isUpgradeable]] toString] [self] [$commonStrings jget PROCESS]
+        [my jget logUtil] putF [jstr [[$stringMaker append "isUpgradeable: "] appendboolean [$rtsInterface isUpgradeable]]] [self] [$commonStrings jget PROCESS]
         if {[$rtsInterface isUpgradeable]} {
             set cost [$rtsInterface getUpgradeCost]
             set capital [$rtsPlayerLayerInterface getCapital]
             $stringMaker delete 0 [$stringMaker length]
-            [my jget logUtil] putF [[[[$stringMaker appendint $cost] append "<="] appendint [jint [$capital getTotalMoney]]] toString] [self] [$commonStrings jget PROCESS]
+            [my jget logUtil] putF [jstr [[[$stringMaker appendint $cost] append "<="] appendint [$capital getTotalMoney]]] [self] [$commonStrings jget PROCESS]
             if {[expr {$cost <= [$capital getTotalMoney]}]} {
                 $rtsPlayerLayerInterface add [::BuildingSound::getInstance]
                 $capital removeMoney $cost
@@ -75,6 +77,7 @@ oo::define ::TechRTSFormInput {
         }
     }
 }
+jregisterclass {org.allbinary.game.input.form.TechRTSFormInput} ::TechRTSFormInput
 
 namespace eval ::TechRTSFormInput {
 }

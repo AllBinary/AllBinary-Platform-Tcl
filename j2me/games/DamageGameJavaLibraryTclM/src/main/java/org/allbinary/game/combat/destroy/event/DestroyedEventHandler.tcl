@@ -38,31 +38,23 @@ oo::define ::DestroyedEventHandler {
         my initFields_DestroyedEventHandler
     }
     
-    method addListener {args} {
-        if {[llength $args] == 1} {
-            lassign $args collidableDestroyableDamageableLayer
+
+    method addListener {collidableDestroyableDamageableLayer} {
         if {[expr {![[my jget list] contains $collidableDestroyableDamageableLayer]}]} {
             [my jget list] add $collidableDestroyableDamageableLayer
         }
-            return
-        }
-        return [next {*}$args]
     }
     
 
     method removeAllListeners {} {
         [my jget list] clear
-        next
+        my [jsupermethod [self class] removeAllListeners]
     }
     
-    method removeListener {args} {
-        if {[llength $args] == 1} {
-            lassign $args eventListenerInterface
+
+    method removeListener {eventListenerInterface} {
         [my jget list] remove $eventListenerInterface
-        next $eventListenerInterface
-            return
-        }
-        return [next {*}$args]
+        my [jsupermethod [self class] removeListener] $eventListenerInterface
     }
     
 
@@ -76,7 +68,7 @@ oo::define ::DestroyedEventHandler {
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
-        next $eventObject
+        my [jsupermethod [self class] fireEvent] $eventObject
     }
     
     method process {args} {

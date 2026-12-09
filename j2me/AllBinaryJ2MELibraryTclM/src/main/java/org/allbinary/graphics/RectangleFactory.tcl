@@ -22,15 +22,19 @@ oo::class create ::RectangleFactory {
 }
 
 oo::define ::RectangleFactory {
+    method initDefaults_RectangleFactory {} {
+    }
     method initFields_RectangleFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RectangleFactory
         next
         my initFields_RectangleFactory
     }
 }
+jregisterclass {org.allbinary.graphics.RectangleFactory} ::RectangleFactory
 
 namespace eval ::RectangleFactory {
     variable SINGLETONValue {}

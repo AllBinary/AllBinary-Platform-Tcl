@@ -22,15 +22,18 @@ oo::class create ::GameAdStateFactoryInterface {
 }
 
 oo::define ::GameAdStateFactoryInterface {
+    method initDefaults_GameAdStateFactoryInterface {} {
+    }
     method initFields_GameAdStateFactoryInterface {} {
         return
     }
     
 
     method getInstanceForApp {softwareInformation} {
-        error [jexception AbstractMethodError getInstanceForApp]
+        ::error [jexception AbstractMethodError getInstanceForApp]
     }
 }
+jregisterclass {org.allbinary.business.advertisement.GameAdStateFactoryInterface} ::GameAdStateFactoryInterface
 
 namespace eval ::GameAdStateFactoryInterface {
 }

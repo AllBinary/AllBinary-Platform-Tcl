@@ -23,12 +23,14 @@ oo::class create ::StaticViewPosition {
 }
 
 oo::define ::StaticViewPosition {
+    method initDefaults_StaticViewPosition {} {
+    }
     method initFields_StaticViewPosition {} {
         return
     }
     
-
     constructor {x y z} {
+        my initDefaults_StaticViewPosition
         next $x $y $z
         my initFields_StaticViewPosition
     }
@@ -48,6 +50,7 @@ oo::define ::StaticViewPosition {
         return [my getRawZ]
     }
 }
+jregisterclass {org.allbinary.view.StaticViewPosition} ::StaticViewPosition
 
 namespace eval ::StaticViewPosition {
 }

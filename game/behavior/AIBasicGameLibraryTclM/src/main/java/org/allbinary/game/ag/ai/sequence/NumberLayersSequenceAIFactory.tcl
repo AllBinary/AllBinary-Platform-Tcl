@@ -22,11 +22,14 @@ oo::class create ::NumberLayersSequenceAIFactory {
 }
 
 oo::define ::NumberLayersSequenceAIFactory {
+    method initDefaults_NumberLayersSequenceAIFactory {} {
+    }
     method initFields_NumberLayersSequenceAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NumberLayersSequenceAIFactory
         next
         my initFields_NumberLayersSequenceAIFactory
     }
@@ -36,6 +39,7 @@ oo::define ::NumberLayersSequenceAIFactory {
         return [::NumberLayersSequenceAI new $numberOfEnemiesLeft $artificialIntelligenceInterface $ownerLayerInterface $gameInput]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.sequence.NumberLayersSequenceAIFactory} ::NumberLayersSequenceAIFactory
 
 namespace eval ::NumberLayersSequenceAIFactory {
 }

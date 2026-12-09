@@ -22,74 +22,76 @@ oo::class create ::LinuxHardware {
 }
 
 oo::define ::LinuxHardware {
+    method initDefaults_LinuxHardware {} {
+    }
     method initFields_LinuxHardware {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_LinuxHardware
         next
         my initFields_LinuxHardware
     }
     
 
     method getMultimedia {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getBridge {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCpu {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getEthernet {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getFireWire {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getHardDriveController {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getHardDrive {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getMachineAccessControlAddress {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getMonitor {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getUsb {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getVideo {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getComponent {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -112,6 +114,7 @@ oo::define ::LinuxHardware {
         return false
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.linux.LinuxHardware} ::LinuxHardware {::HardwareInterface}
 
 namespace eval ::LinuxHardware {
 }

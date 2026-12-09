@@ -23,18 +23,21 @@ oo::class create ::SimpleWeaponLayer {
 }
 
 oo::define ::SimpleWeaponLayer {
+    method initDefaults_SimpleWeaponLayer {} {
+    }
     method initFields_SimpleWeaponLayer {} {
         return
     }
     
     
-
     constructor {name remoteInfo multiPlayerType movement animationInterface destroyedAnimationInterface rectangle viewPosition} {
+        my initDefaults_SimpleWeaponLayer
         next $name $remoteInfo $multiPlayerType $movement $animationInterface $destroyedAnimationInterface $rectangle $viewPosition
         my initFields_SimpleWeaponLayer
         my setCollidableInferface [::CollidableWeaponBehavior new true]
     }
 }
+jregisterclass {org.allbinary.game.layer.weapon.SimpleWeaponLayer} ::SimpleWeaponLayer
 
 namespace eval ::SimpleWeaponLayer {
     proc createDestroyed {} {

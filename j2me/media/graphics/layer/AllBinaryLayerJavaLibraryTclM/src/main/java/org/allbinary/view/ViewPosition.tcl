@@ -23,15 +23,17 @@ oo::class create ::ViewPosition {
 }
 
 oo::define ::ViewPosition {
-    method initFields_ViewPosition {} {
+    method initDefaults_ViewPosition {} {
         my jset allbinaryLayer {}
+    }
+    method initFields_ViewPosition {} {
         my jset allbinaryLayer [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]
         return
     }
     
     
-
     constructor {x y z} {
+        my initDefaults_ViewPosition
         next $x $y $z
         my initFields_ViewPosition
     }
@@ -53,17 +55,17 @@ oo::define ::ViewPosition {
     
 
     method getX2 {} {
-        return [expr {[my getX] + [[my jget allbinaryLayer] getWidth]}]
+        return [jint [expr {[my getX] + [[my jget allbinaryLayer] getWidth]}]]
     }
     
 
     method getY2 {} {
-        return [expr {[my getY] + [[my jget allbinaryLayer] getHeight]}]
+        return [jint [expr {[my getY] + [[my jget allbinaryLayer] getHeight]}]]
     }
     
 
     method getZ2 {} {
-        return [jint ([expr {[my getZ] + [[my jget allbinaryLayer] getDepth]}])]
+        return [jint [jlong [expr {[my getZ] + [[my jget allbinaryLayer] getDepth]}]]]
     }
     
 
@@ -71,6 +73,7 @@ oo::define ::ViewPosition {
         my jset allbinaryLayer $allbinaryLayer
     }
 }
+jregisterclass {org.allbinary.view.ViewPosition} ::ViewPosition
 
 namespace eval ::ViewPosition {
     proc getInstanceD {} {

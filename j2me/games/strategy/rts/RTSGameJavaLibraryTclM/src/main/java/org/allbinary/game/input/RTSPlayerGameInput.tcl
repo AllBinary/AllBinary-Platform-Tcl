@@ -23,7 +23,7 @@ oo::class create ::RTSPlayerGameInput {
 }
 
 oo::define ::RTSPlayerGameInput {
-    method initFields_RTSPlayerGameInput {} {
+    method initDefaults_RTSPlayerGameInput {} {
         my jset inputProcessorArray {}
         my jset removeInputProcessorArray {}
         my jset inputList {}
@@ -36,8 +36,10 @@ oo::define ::RTSPlayerGameInput {
         my jset rtsPlayerLayerInterface {}
         my jset layerPositionFinderInterface {}
         my jset selectedRtsFormInput {}
-        my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {}]
-        my jset removeInputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {}]
+    }
+    method initFields_RTSPlayerGameInput {} {
+        my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]
+        my jset removeInputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]
         
         my jset isSingleKeyProcessing [expr {[[::Features::getInstance] isFeature [[::InputFeatureFactory::getInstance] jget SINGLE_KEY_REPEAT_PRESS]] || [[::Features::getInstance] isFeature [[::InputFeatureFactory::getInstance] jget SINGLE_KEY_PRESS]]}]
         
@@ -51,8 +53,8 @@ oo::define ::RTSPlayerGameInput {
         return
     }
     
-
     constructor {gameCanvas inputList playerInputId towerInfoPaintable rtsPlayerLayerInterface layerPositionFinderInterface selectRTSLayerVisitorFactoryInterface} {
+        my initDefaults_RTSPlayerGameInput
         next $inputList [::BasicArrayListD new] $playerInputId
         my initFields_RTSPlayerGameInput
         my initInputProcessors
@@ -78,14 +80,19 @@ oo::define ::RTSPlayerGameInput {
         }
     }
     
-
-    method onDisplayChangeEvent {displayChangeEvent} {
+    method onDisplayChangeEvent {args} {
+        if {[llength $args] == 1} {
+            lassign $args displayChangeEvent
         try {
             [my jget logUtil] putF [[my jget commonStrings] jget START] [self] "onDisplayChangeEvent"
             [my getRTSLayerInfoPaintable] update
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "onDisplayChangeEvent" $e
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -134,7 +141,8 @@ oo::define ::RTSPlayerGameInput {
             } else {
                 my update
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget PROCESS_INPUT] $e
         }
     }
@@ -143,14 +151,15 @@ oo::define ::RTSPlayerGameInput {
     method processMotionInput {layerManager} {
     }
     
-
-    method select {motionGestureEvent} {
+    method select {args} {
+        if {[llength $args] == 1} {
+            lassign $args motionGestureEvent
         set point [$motionGestureEvent getCurrentPoint]
         set geographicMapCompositeInterface [[my jget gameCanvas] getLayerManager]
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
         set allBinaryTiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
-        set x [expr {[$point getX] + [$allBinaryTiledLayer getXP]}]
-        set y [expr {[$point getY] + [$allBinaryTiledLayer getYP]}]
+        set x [jint [expr {[$point getX] + [$allBinaryTiledLayer getXP]}]]
+        set y [jint [expr {[$point getY] + [$allBinaryTiledLayer getYP]}]]
         set geographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow $x $y]
         if {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
             [::SecondaryPlayerQueueFactory::getInstance] add [::SelectSound::getInstance]
@@ -164,22 +173,30 @@ oo::define ::RTSPlayerGameInput {
             my setSelectedRTSLayer $foundRTSLayer $geographicMapCellPosition
         } else {
             set commonLabels [::CommonLabels::getInstance]
-            [my jget logUtil] putF [[[[[[[::StringMaker new] append "Off Of Map -"] append [$commonLabels jget WIDTH_LABEL]] appendint [jint [$allBinaryTiledLayer getWidth]]] append [$commonLabels jget HEIGHT_LABEL]] appendint [jint [$allBinaryTiledLayer getHeight]]] toString] [self] "select"
+            [my jget logUtil] putF [jstr [[[[[[::StringMaker new] append "Off Of Map -"] append [$commonLabels jget WIDTH_LABEL]] appendint [$allBinaryTiledLayer getWidth]] append [$commonLabels jget HEIGHT_LABEL]] appendint [$allBinaryTiledLayer getHeight]]] [self] "select"
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method setSelectedRTSLayer {rtsLayer geographicMapCellPosition} {
+    method setSelectedRTSLayer {args} {
+        if {[llength $args] == 2} {
+            lassign $args rtsLayer geographicMapCellPosition
         [my getSelectedBuildingPlayerGameInput] setSelectedRTSLayer $rtsLayer
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         set geographicMapCellPosition [[my getSelectedRtsFormInput] getSelectedGeographicCellPosition]
         set geographicMapCompositeInterface [[my jget gameCanvas] getLayerManager]
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
         set allBinaryTiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
-        $graphics setColor [[[::BasicColorFactory::getInstance] jget GREEN] intValue]
+        $graphics setColor [junbox [[::BasicColorFactory::getInstance] jget GREEN] intValue]
         set list [[my getSelectedBuildingPlayerGameInput] getPaintSelectedRTSLayersList]
         set width 0
         set height 0
@@ -188,14 +205,17 @@ oo::define ::RTSPlayerGameInput {
                 set rtsLayer [$list get $index]
                 set width [$rtsLayer getWidth]
                 set height [$rtsLayer getHeight]
-                $graphics drawRect [expr {[$rtsLayer getXP] - [$allBinaryTiledLayer getXP]}] [expr {[$rtsLayer getYP] - [$allBinaryTiledLayer getYP]}] $width $height
+                $graphics drawRect [jint [expr {[$rtsLayer getXP] - [$allBinaryTiledLayer getXP]}]] [jint [expr {[$rtsLayer getYP] - [$allBinaryTiledLayer getYP]}]] $width $height
             }
         } elseif {[expr {$geographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
             set point [$geographicMapCellPosition getPoint]
             set width [$allBinaryTiledLayer getCellWidth]
             set height [$allBinaryTiledLayer getCellHeight]
-            $graphics drawRect [expr {[$point getX] - [$allBinaryTiledLayer getXP]}] [expr {[$point getY] - [$allBinaryTiledLayer getYP]}] $width $height
+            $graphics drawRect [jint [expr {[$point getX] - [$allBinaryTiledLayer getXP]}]] [jint [expr {[$point getY] - [$allBinaryTiledLayer getYP]}]] $width $height
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -214,7 +234,7 @@ oo::define ::RTSPlayerGameInput {
     
 
     method setSelectedRtsFormInput {selectedRtsFormInput} {
-        [my jget logUtil] putF [[[[::StringMaker new] append "RTSFormInput: "] append [[::StringUtil::getInstance] toString1 $selectedRtsFormInput]] toString] [self] "setSelectedRtsFormInput"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "RTSFormInput: "] append [[::StringUtil::getInstance] toString1 $selectedRtsFormInput]]] [self] "setSelectedRtsFormInput"
         my jset selectedRtsFormInput $selectedRtsFormInput
     }
     
@@ -248,6 +268,7 @@ oo::define ::RTSPlayerGameInput {
         return [my jget scrollPlayerGameInput]
     }
 }
+jregisterclass {org.allbinary.game.input.RTSPlayerGameInput} ::RTSPlayerGameInput
 
 namespace eval ::RTSPlayerGameInput {
 }

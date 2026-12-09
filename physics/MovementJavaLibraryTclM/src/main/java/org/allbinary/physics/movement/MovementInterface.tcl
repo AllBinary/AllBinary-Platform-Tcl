@@ -22,25 +22,28 @@ oo::class create ::MovementInterface {
 }
 
 oo::define ::MovementInterface {
+    method initDefaults_MovementInterface {} {
+    }
     method initFields_MovementInterface {} {
         return
     }
     
 
     method init {speedBasicDecimal angle otherAngle} {
-        error [jexception AbstractMethodError init]
+        ::error [jexception AbstractMethodError init]
     }
     
 
     method process {layer} {
-        error [jexception AbstractMethodError process]
+        ::error [jexception AbstractMethodError process]
     }
     
 
     method stop {} {
-        error [jexception AbstractMethodError stop]
+        ::error [jexception AbstractMethodError stop]
     }
 }
+jregisterclass {org.allbinary.physics.movement.MovementInterface} ::MovementInterface
 
 namespace eval ::MovementInterface {
 }

@@ -22,12 +22,14 @@ oo::class create ::ImageArrayRotationAnimationInfo {
 }
 
 oo::define ::ImageArrayRotationAnimationInfo {
-    method initFields_ImageArrayRotationAnimationInfo {} {
+    method initDefaults_ImageArrayRotationAnimationInfo {} {
         my jset imageArray {}
         my jset angleIncrement 0
         my jset totalAngle 0
         my jset dx 0
         my jset dy 0
+    }
+    method initFields_ImageArrayRotationAnimationInfo {} {
         
         
         
@@ -36,8 +38,8 @@ oo::define ::ImageArrayRotationAnimationInfo {
         return
     }
     
-
     constructor {imageArray angleIncrement totalAngle dx dy} {
+        my initDefaults_ImageArrayRotationAnimationInfo
         next
         my initFields_ImageArrayRotationAnimationInfo
         my jset imageArray $imageArray
@@ -92,6 +94,7 @@ oo::define ::ImageArrayRotationAnimationInfo {
         return [my jget dy]
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageArrayRotationAnimationInfo} ::ImageArrayRotationAnimationInfo
 
 namespace eval ::ImageArrayRotationAnimationInfo {
 }

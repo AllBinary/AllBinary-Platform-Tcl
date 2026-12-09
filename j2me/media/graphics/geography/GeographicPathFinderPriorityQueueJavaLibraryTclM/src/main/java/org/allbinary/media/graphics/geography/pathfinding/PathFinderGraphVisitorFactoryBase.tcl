@@ -22,20 +22,24 @@ oo::class create ::PathFinderGraphVisitorFactoryBase {
 }
 
 oo::define ::PathFinderGraphVisitorFactoryBase {
+    method initDefaults_PathFinderGraphVisitorFactoryBase {} {
+    }
     method initFields_PathFinderGraphVisitorFactoryBase {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PathFinderGraphVisitorFactoryBase
         next
         my initFields_PathFinderGraphVisitorFactoryBase
     }
     
 
     method getInstance {geographicMapInterface} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorFactoryBase} ::PathFinderGraphVisitorFactoryBase
 
 namespace eval ::PathFinderGraphVisitorFactoryBase {
 }

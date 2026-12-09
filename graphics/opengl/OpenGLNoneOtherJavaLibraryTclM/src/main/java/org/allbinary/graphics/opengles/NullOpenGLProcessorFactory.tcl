@@ -10,16 +10,20 @@ oo::class create ::NullOpenGLProcessorFactory {
 }
 
 oo::define ::NullOpenGLProcessorFactory {
+    method initDefaults_NullOpenGLProcessorFactory {} {
+    }
     method initFields_NullOpenGLProcessorFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullOpenGLProcessorFactory
         next
         my initFields_NullOpenGLProcessorFactory
     }
     
 }
+jregisterclass {org.allbinary.graphics.opengles.NullOpenGLProcessorFactory} ::NullOpenGLProcessorFactory
 
 namespace eval ::NullOpenGLProcessorFactory {
     variable instanceValue {}

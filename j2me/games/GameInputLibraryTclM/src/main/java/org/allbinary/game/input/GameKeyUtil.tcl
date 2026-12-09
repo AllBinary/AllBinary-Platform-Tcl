@@ -22,11 +22,14 @@ oo::class create ::GameKeyUtil {
 }
 
 oo::define ::GameKeyUtil {
+    method initDefaults_GameKeyUtil {} {
+    }
     method initFields_GameKeyUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GameKeyUtil
         next
         my initFields_GameKeyUtil
     }
@@ -41,6 +44,7 @@ oo::define ::GameKeyUtil {
     }
     
 }
+jregisterclass {org.allbinary.game.input.GameKeyUtil} ::GameKeyUtil
 
 namespace eval ::GameKeyUtil {
     variable instanceValue {}

@@ -23,12 +23,14 @@ oo::class create ::NoGyroSensor {
 }
 
 oo::define ::NoGyroSensor {
+    method initDefaults_NoGyroSensor {} {
+    }
     method initFields_NoGyroSensor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NoGyroSensor
         next
         my initFields_NoGyroSensor
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -43,6 +45,7 @@ oo::define ::NoGyroSensor {
     method onSensorChange {} {
     }
 }
+jregisterclass {org.allbinary.input.gyro.NoGyroSensor} ::NoGyroSensor {::AllBinarySensorListener}
 
 namespace eval ::NoGyroSensor {
 }

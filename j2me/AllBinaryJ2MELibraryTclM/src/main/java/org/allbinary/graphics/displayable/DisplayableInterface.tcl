@@ -22,35 +22,38 @@ oo::class create ::DisplayableInterface {
 }
 
 oo::define ::DisplayableInterface {
+    method initDefaults_DisplayableInterface {} {
+    }
     method initFields_DisplayableInterface {} {
         return
     }
     
 
     method addCommand {cmd} {
-        error [jexception AbstractMethodError addCommand]
+        ::error [jexception AbstractMethodError addCommand]
     }
     
 
     method getHeight {} {
-        error [jexception AbstractMethodError getHeight]
+        ::error [jexception AbstractMethodError getHeight]
     }
     
 
     method getWidth {} {
-        error [jexception AbstractMethodError getWidth]
+        ::error [jexception AbstractMethodError getWidth]
     }
     
 
     method removeCommand {cmd} {
-        error [jexception AbstractMethodError removeCommand]
+        ::error [jexception AbstractMethodError removeCommand]
     }
     
 
     method setCommandListener {l} {
-        error [jexception AbstractMethodError setCommandListener]
+        ::error [jexception AbstractMethodError setCommandListener]
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.DisplayableInterface} ::DisplayableInterface
 
 namespace eval ::DisplayableInterface {
 }

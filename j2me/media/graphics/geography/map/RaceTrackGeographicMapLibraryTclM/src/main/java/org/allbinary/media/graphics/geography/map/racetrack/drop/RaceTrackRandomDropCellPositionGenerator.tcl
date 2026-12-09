@@ -23,7 +23,7 @@ oo::class create ::RaceTrackRandomDropCellPositionGenerator {
 }
 
 oo::define ::RaceTrackRandomDropCellPositionGenerator {
-    method initFields_RaceTrackRandomDropCellPositionGenerator {} {
+    method initDefaults_RaceTrackRandomDropCellPositionGenerator {} {
         my jset myRandomFactory {}
         my jset cellsPerRowOrColumn 0
         my jset totalCells 0
@@ -31,29 +31,35 @@ oo::define ::RaceTrackRandomDropCellPositionGenerator {
         my jset columnArray {}
         my jset cellWidth 0
         my jset cellHeight 0
+    }
+    method initFields_RaceTrackRandomDropCellPositionGenerator {} {
         my jset myRandomFactory [::MyRandomFactory::getInstance]
         my jset cellsPerRowOrColumn 3
         my jset totalCells [jint [expr {[my jget cellsPerRowOrColumn] * [my jget cellsPerRowOrColumn]}]]
-        my jset rowArray [jarrayfrom [list 0 1 2 0 1 2 0 1 2]]
-        my jset columnArray [jarrayfrom [list 0 0 0 1 1 1 2 2 2]]
-        my jset cellWidth 0
-        my jset cellHeight 0
+        my jset rowArray [jarrayfrom [list 0 1 2 0 1 2 0 1 2] {INT}]
+        my jset columnArray [jarrayfrom [list 0 0 0 1 1 1 2 2 2] {INT}]
+        
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_RaceTrackRandomDropCellPositionGenerator
         next
         my initFields_RaceTrackRandomDropCellPositionGenerator
     }
     
-
-    method update {allBinaryGameLayerManager geographicMapInterface} {
-        next $allBinaryGameLayerManager $geographicMapInterface
+    method update {args} {
+        if {[llength $args] == 2} {
+            lassign $args allBinaryGameLayerManager geographicMapInterface
+        my [jsupermethod [self class] update] $allBinaryGameLayerManager $geographicMapInterface
         set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
-        my jset cellWidth [expr {[$tiledLayer getCellWidth] / [my jget cellsPerRowOrColumn]}]
-        my jset cellHeight [expr {[$tiledLayer getCellHeight] / [my jget cellsPerRowOrColumn]}]
+        my jset cellWidth [jdiv [$tiledLayer getCellWidth] [my jget cellsPerRowOrColumn]]
+        my jset cellHeight [jdiv [$tiledLayer getCellHeight] [my jget cellsPerRowOrColumn]]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -63,15 +69,16 @@ oo::define ::RaceTrackRandomDropCellPositionGenerator {
         set randomCell [[my jget myRandomFactory] getAbsoluteNextInt [my jget totalCells]]
         set row [[my jget rowArray] get $randomCell]
         set column [[my jget columnArray] get $randomCell]
-        set x [expr {[$point getX] + ([jint [expr {$row * [my jget cellWidth]}]])}]
-        set y [expr {[$point getY] + ([jint [expr {$column * [my jget cellHeight]}]])}]
+        set x [jint [expr {[$point getX] + [jint [expr {$row * [my jget cellWidth]}]]}]]
+        set y [jint [expr {[$point getY] + [jint [expr {$column * [my jget cellHeight]}]]}]]
         set pickedUpLayerInterfaceFactory [[::DropLayerFactory::getInstance] getRandomInstance]
         set tiledLayer [[my jget raceTrackGeographicMap] getAllBinaryTiledLayer]
-        set pickupLayer [[::PickupLayerCircularStaticPool::getInstance] getInstanceXYZ $pickedUpLayerInterfaceFactory $x $y [expr {[$tiledLayer getZP] + 3}]]
+        set pickupLayer [[::PickupLayerCircularStaticPool::getInstance] getInstanceXYZ $pickedUpLayerInterfaceFactory $x $y [jint [expr {[$tiledLayer getZP] + 3}]]]
         $pickupLayer setTiledLayer $tiledLayer
         $allBinaryLayerManager append $pickupLayer
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackRandomDropCellPositionGenerator} ::RaceTrackRandomDropCellPositionGenerator
 
 namespace eval ::RaceTrackRandomDropCellPositionGenerator {
     variable SINGLETONValue {}

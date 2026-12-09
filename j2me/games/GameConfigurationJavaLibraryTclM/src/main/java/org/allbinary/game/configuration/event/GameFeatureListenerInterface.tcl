@@ -22,15 +22,18 @@ oo::class create ::GameFeatureListenerInterface {
 }
 
 oo::define ::GameFeatureListenerInterface {
+    method initDefaults_GameFeatureListenerInterface {} {
+    }
     method initFields_GameFeatureListenerInterface {} {
         return
     }
     
 
     method onGameFeatureChange {gameFeatureEvent} {
-        error [jexception AbstractMethodError onGameFeatureChange]
+        ::error [jexception AbstractMethodError onGameFeatureChange]
     }
 }
+jregisterclass {org.allbinary.game.configuration.event.GameFeatureListenerInterface} ::GameFeatureListenerInterface {::EventListenerInterface}
 
 namespace eval ::GameFeatureListenerInterface {
 }

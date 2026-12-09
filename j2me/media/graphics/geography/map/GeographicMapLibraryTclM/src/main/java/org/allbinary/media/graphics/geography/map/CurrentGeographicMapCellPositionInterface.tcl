@@ -22,15 +22,18 @@ oo::class create ::CurrentGeographicMapCellPositionInterface {
 }
 
 oo::define ::CurrentGeographicMapCellPositionInterface {
+    method initDefaults_CurrentGeographicMapCellPositionInterface {} {
+    }
     method initFields_CurrentGeographicMapCellPositionInterface {} {
         return
     }
     
 
     method getCurrentGeographicMapCellPosition {} {
-        error [jexception AbstractMethodError getCurrentGeographicMapCellPosition]
+        ::error [jexception AbstractMethodError getCurrentGeographicMapCellPosition]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.CurrentGeographicMapCellPositionInterface} ::CurrentGeographicMapCellPositionInterface
 
 namespace eval ::CurrentGeographicMapCellPositionInterface {
 }

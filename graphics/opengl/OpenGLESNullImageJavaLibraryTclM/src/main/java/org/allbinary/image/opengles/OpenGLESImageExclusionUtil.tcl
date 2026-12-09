@@ -22,13 +22,16 @@ oo::class create ::OpenGLESImageExclusionUtil {
 }
 
 oo::define ::OpenGLESImageExclusionUtil {
-    method initFields_OpenGLESImageExclusionUtil {} {
+    method initDefaults_OpenGLESImageExclusionUtil {} {
         my jset list {}
+    }
+    method initFields_OpenGLESImageExclusionUtil {} {
         my jset list [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESImageExclusionUtil
         next
         my initFields_OpenGLESImageExclusionUtil
     }
@@ -39,6 +42,7 @@ oo::define ::OpenGLESImageExclusionUtil {
         return false
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLESImageExclusionUtil} ::OpenGLESImageExclusionUtil
 
 namespace eval ::OpenGLESImageExclusionUtil {
     variable instanceValue {}

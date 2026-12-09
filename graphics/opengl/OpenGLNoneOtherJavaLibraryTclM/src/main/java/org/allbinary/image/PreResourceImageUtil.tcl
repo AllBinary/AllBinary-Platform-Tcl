@@ -22,11 +22,14 @@ oo::class create ::PreResourceImageUtil {
 }
 
 oo::define ::PreResourceImageUtil {
+    method initDefaults_PreResourceImageUtil {} {
+    }
     method initFields_PreResourceImageUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PreResourceImageUtil
         next
         my initFields_PreResourceImageUtil
     }
@@ -45,6 +48,7 @@ oo::define ::PreResourceImageUtil {
     method update {graphics image} {
     }
 }
+jregisterclass {org.allbinary.image.PreResourceImageUtil} ::PreResourceImageUtil
 
 namespace eval ::PreResourceImageUtil {
     variable instanceValue {}

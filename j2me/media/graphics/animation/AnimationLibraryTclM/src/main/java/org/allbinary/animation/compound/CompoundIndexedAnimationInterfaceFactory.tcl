@@ -23,19 +23,21 @@ oo::class create ::CompoundIndexedAnimationInterfaceFactory {
 }
 
 oo::define ::CompoundIndexedAnimationInterfaceFactory {
+    method initDefaults_CompoundIndexedAnimationInterfaceFactory {} {
+    }
     method initFields_CompoundIndexedAnimationInterfaceFactory {} {
         return
     }
     
-
     constructor {basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory} {
+        my initDefaults_CompoundIndexedAnimationInterfaceFactory
         next $basicAnimationInterfaceFactoryInterfaceArray $animationBehaviorFactory
         my initFields_CompoundIndexedAnimationInterfaceFactory
     }
     
 
     method createArray {size} {
-        return [jarray $size {}]
+        return [jarray $size {} {ClassOrInterfaceType}]
     }
     
 
@@ -43,6 +45,7 @@ oo::define ::CompoundIndexedAnimationInterfaceFactory {
         return [::CompoundIndexedAnimation new $animationArray [[my jget animationBehaviorFactory] getOrCreateInstance]]
     }
 }
+jregisterclass {org.allbinary.animation.compound.CompoundIndexedAnimationInterfaceFactory} ::CompoundIndexedAnimationInterfaceFactory
 
 namespace eval ::CompoundIndexedAnimationInterfaceFactory {
 }

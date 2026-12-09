@@ -22,11 +22,14 @@ oo::class create ::TopUBoundBounceAIFactory {
 }
 
 oo::define ::TopUBoundBounceAIFactory {
+    method initDefaults_TopUBoundBounceAIFactory {} {
+    }
     method initFields_TopUBoundBounceAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TopUBoundBounceAIFactory
         next
         my initFields_TopUBoundBounceAIFactory
     }
@@ -35,15 +38,16 @@ oo::define ::TopUBoundBounceAIFactory {
     method getInstance {hashtable ownerLayerInterface gameInput} {
         set velocityInterfaceCompositeInterface $ownerLayerInterface
         set velocityInterface [$velocityInterfaceCompositeInterface getVelocityProperties]
-        set maxDistancePerTick ([expr {[$velocityInterface getMaxForwardVelocity] >> [[$velocityInterface getVelocityXBasicDecimalP] getScaledFactor]}])
-        set halfWidth [expr {[expr {[expr {[$ownerLayerInterface getWidth] * 2}] + $maxDistancePerTick}] + 1}]
-        set halfHeight [expr {[expr {[expr {[$ownerLayerInterface getHeight] * 2}] + $maxDistancePerTick}] + 1}]
+        set maxDistancePerTick [expr {[$velocityInterface getMaxForwardVelocity] >> [[$velocityInterface getVelocityXBasicDecimalP] getScaledFactor]}]
+        set halfWidth [jint [expr {[jint [expr {[jint [expr {[$ownerLayerInterface getWidth] * 2}]] + $maxDistancePerTick}]] + 1}]]
+        set halfHeight [jint [expr {[jint [expr {[jint [expr {[$ownerLayerInterface getHeight] * 2}]] + $maxDistancePerTick}]] + 1}]]
         set point [[::PointFactory::getInstance] createXY $halfWidth [jint [expr {$halfHeight + 60}]]]
         set displayInfo [::DisplayInfoSingleton::getInstance]
-        set rectangle [::Rectangle new $point ([expr {[expr {[$displayInfo getLastWidth] - $halfWidth}] - [$point getX]}]) ([expr {[expr {[$displayInfo getLastHeight] - $halfHeight}] - [$point getY]}])]
+        set rectangle [::Rectangle new $point [jint [expr {[jint [expr {[$displayInfo getLastWidth] - $halfWidth}]] - [$point getX]}]] [jint [expr {[jint [expr {[$displayInfo getLastHeight] - $halfHeight}]] - [$point getY]}]]]
         return [::BoundBounceAI new $ownerLayerInterface $gameInput [::TopULayerBounds new $rectangle] [::ReverseVelocityBoundsVisitor new $ownerLayerInterface]]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.TopUBoundBounceAIFactory} ::TopUBoundBounceAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::TopUBoundBounceAIFactory {
 }

@@ -22,14 +22,16 @@ oo::class create ::LineAnimationFactory {
 }
 
 oo::define ::LineAnimationFactory {
-    method initFields_LineAnimationFactory {} {
+    method initDefaults_LineAnimationFactory {} {
         my jset basicColor {}
+    }
+    method initFields_LineAnimationFactory {} {
         
         return
     }
     
-
     constructor {basicColor} {
+        my initDefaults_LineAnimationFactory
         next
         my initFields_LineAnimationFactory
         my jset basicColor $basicColor
@@ -44,6 +46,7 @@ oo::define ::LineAnimationFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.vector.LineAnimationFactory} ::LineAnimationFactory {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::LineAnimationFactory {
 }

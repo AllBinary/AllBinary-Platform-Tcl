@@ -22,13 +22,16 @@ oo::class create ::Init {
 }
 
 oo::define ::Init {
-    method initFields_Init {} {
+    method initDefaults_Init {} {
         my jset commonStrings {}
+    }
+    method initFields_Init {} {
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_Init
         next
         my initFields_Init
     }
@@ -37,6 +40,7 @@ oo::define ::Init {
     method init {} {
     }
 }
+jregisterclass {org.allbinary.init.Init} ::Init {::InitInterface}
 
 namespace eval ::Init {
 }

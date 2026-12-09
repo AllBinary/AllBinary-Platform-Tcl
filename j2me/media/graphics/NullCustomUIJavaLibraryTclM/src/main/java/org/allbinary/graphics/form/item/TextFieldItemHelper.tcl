@@ -10,15 +10,19 @@ oo::class create ::TextFieldItemHelper {
 }
 
 oo::define ::TextFieldItemHelper {
+    method initDefaults_TextFieldItemHelper {} {
+    }
     method initFields_TextFieldItemHelper {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TextFieldItemHelper
         next
         my initFields_TextFieldItemHelper
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.TextFieldItemHelper} ::TextFieldItemHelper
 
 namespace eval ::TextFieldItemHelper {
 }

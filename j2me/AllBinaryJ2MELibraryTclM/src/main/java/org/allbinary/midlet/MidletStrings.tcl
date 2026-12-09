@@ -22,18 +22,22 @@ oo::class create ::MidletStrings {
 }
 
 oo::define ::MidletStrings {
-    method initFields_MidletStrings {} {
+    method initDefaults_MidletStrings {} {
         my jset COMMAND_ACTION {}
+    }
+    method initFields_MidletStrings {} {
         my jset COMMAND_ACTION "commandAction"
         return
     }
 
     constructor {} {
+        my initDefaults_MidletStrings
         next
         my initFields_MidletStrings
     }
     
 }
+jregisterclass {org.allbinary.midlet.MidletStrings} ::MidletStrings
 
 namespace eval ::MidletStrings {
     variable instanceValue {}

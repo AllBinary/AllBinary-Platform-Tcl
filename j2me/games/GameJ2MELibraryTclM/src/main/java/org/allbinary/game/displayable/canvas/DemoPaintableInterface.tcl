@@ -22,15 +22,18 @@ oo::class create ::DemoPaintableInterface {
 }
 
 oo::define ::DemoPaintableInterface {
+    method initDefaults_DemoPaintableInterface {} {
+    }
     method initFields_DemoPaintableInterface {} {
         return
     }
     
 
     method showGamePaintable {} {
-        error [jexception AbstractMethodError showGamePaintable]
+        ::error [jexception AbstractMethodError showGamePaintable]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.DemoPaintableInterface} ::DemoPaintableInterface
 
 namespace eval ::DemoPaintableInterface {
 }

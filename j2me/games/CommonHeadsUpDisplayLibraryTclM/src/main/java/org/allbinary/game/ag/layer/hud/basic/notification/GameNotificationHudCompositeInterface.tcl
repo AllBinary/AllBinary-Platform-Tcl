@@ -22,15 +22,18 @@ oo::class create ::GameNotificationHudCompositeInterface {
 }
 
 oo::define ::GameNotificationHudCompositeInterface {
+    method initDefaults_GameNotificationHudCompositeInterface {} {
+    }
     method initFields_GameNotificationHudCompositeInterface {} {
         return
     }
     
 
     method getGameNotificationHud {} {
-        error [jexception AbstractMethodError getGameNotificationHud]
+        ::error [jexception AbstractMethodError getGameNotificationHud]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHudCompositeInterface} ::GameNotificationHudCompositeInterface
 
 namespace eval ::GameNotificationHudCompositeInterface {
 }

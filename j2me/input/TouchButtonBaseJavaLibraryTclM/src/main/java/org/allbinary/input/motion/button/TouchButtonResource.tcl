@@ -14,22 +14,25 @@ oo::class create ::TouchButtonResource {
 }
 
 oo::define ::TouchButtonResource {
-    method initFields_TouchButtonResource {} {
+    method initDefaults_TouchButtonResource {} {
         my jset RESOURCE {}
         my jset HINT {}
+    }
+    method initFields_TouchButtonResource {} {
         
         
         return
     }
     
-
     constructor {resource hint} {
+        my initDefaults_TouchButtonResource
         next
         my initFields_TouchButtonResource
         my jset RESOURCE $resource
         my jset HINT $hint
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonResource} ::TouchButtonResource
 
 namespace eval ::TouchButtonResource {
 }

@@ -23,14 +23,16 @@ oo::class create ::SimultaneousCompoundIndexAnimation {
 }
 
 oo::define ::SimultaneousCompoundIndexAnimation {
-    method initFields_SimultaneousCompoundIndexAnimation {} {
+    method initDefaults_SimultaneousCompoundIndexAnimation {} {
         my jset animationInterfaceArray {}
+    }
+    method initFields_SimultaneousCompoundIndexAnimation {} {
         
         return
     }
     
-
     constructor {animationInterfaceArray animationBehavior} {
+        my initDefaults_SimultaneousCompoundIndexAnimation
         next $animationBehavior
         my initFields_SimultaneousCompoundIndexAnimation
         my jset animationInterfaceArray $animationInterfaceArray
@@ -95,11 +97,15 @@ oo::define ::SimultaneousCompoundIndexAnimation {
         }
     }
     
-
-    method set {gl} {
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
         for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
             [[my jget animationInterfaceArray] get $index] set $gl
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -112,6 +118,7 @@ oo::define ::SimultaneousCompoundIndexAnimation {
         my jset animationInterfaceArray $animationInterfaceArray
     }
 }
+jregisterclass {org.allbinary.animation.compound.SimultaneousCompoundIndexAnimation} ::SimultaneousCompoundIndexAnimation
 
 namespace eval ::SimultaneousCompoundIndexAnimation {
 }

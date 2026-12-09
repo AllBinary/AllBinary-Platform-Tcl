@@ -22,70 +22,73 @@ oo::class create ::RTSInterface {
 }
 
 oo::define ::RTSInterface {
+    method initDefaults_RTSInterface {} {
+    }
     method initFields_RTSInterface {} {
         return
     }
     
 
     method isSelfUpgradeable {} {
-        error [jexception AbstractMethodError isSelfUpgradeable]
+        ::error [jexception AbstractMethodError isSelfUpgradeable]
     }
     
 
     method isCompleted {} {
-        error [jexception AbstractMethodError isCompleted]
+        ::error [jexception AbstractMethodError isCompleted]
     }
     
 
     method getPercentComplete {} {
-        error [jexception AbstractMethodError getPercentComplete]
+        ::error [jexception AbstractMethodError getPercentComplete]
     }
     
 
     method getLevel {} {
-        error [jexception AbstractMethodError getLevel]
+        ::error [jexception AbstractMethodError getLevel]
     }
     
 
     method getMaxLevel {} {
-        error [jexception AbstractMethodError getMaxLevel]
+        ::error [jexception AbstractMethodError getMaxLevel]
     }
     
 
     method getCost {} {
-        error [jexception AbstractMethodError getCost]
+        ::error [jexception AbstractMethodError getCost]
     }
     
 
     method downgrade {} {
-        error [jexception AbstractMethodError downgrade]
+        ::error [jexception AbstractMethodError downgrade]
     }
     
 
     method getDowngradeCost {} {
-        error [jexception AbstractMethodError getDowngradeCost]
+        ::error [jexception AbstractMethodError getDowngradeCost]
     }
     
 
     method isDowngradeable {} {
-        error [jexception AbstractMethodError isDowngradeable]
+        ::error [jexception AbstractMethodError isDowngradeable]
     }
     
 
     method getUpgradeCost {} {
-        error [jexception AbstractMethodError getUpgradeCost]
+        ::error [jexception AbstractMethodError getUpgradeCost]
     }
     
 
     method isUpgradeable {} {
-        error [jexception AbstractMethodError isUpgradeable]
+        ::error [jexception AbstractMethodError isUpgradeable]
     }
     
 
     method upgrade {} {
-        error [jexception AbstractMethodError upgrade]
+        ::error [jexception AbstractMethodError upgrade]
     }
 }
+jregisterclass {org.allbinary.game.layer.RTSInterface} ::RTSInterface
 
 namespace eval ::RTSInterface {
 }

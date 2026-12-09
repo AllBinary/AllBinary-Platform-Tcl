@@ -23,12 +23,14 @@ oo::class create ::ColorLessVectorAnimation {
 }
 
 oo::define ::ColorLessVectorAnimation {
+    method initDefaults_ColorLessVectorAnimation {} {
+    }
     method initFields_ColorLessVectorAnimation {} {
         return
     }
     
-
     constructor {currentPoints animationBehavior} {
+        my initDefaults_ColorLessVectorAnimation
         next $currentPoints [[::BasicColorFactory::getInstance] jget WHITE] $animationBehavior
         my initFields_ColorLessVectorAnimation
     }
@@ -38,6 +40,7 @@ oo::define ::ColorLessVectorAnimation {
         my paintVectors $graphics $x $y
     }
 }
+jregisterclass {org.allbinary.animation.ColorLessVectorAnimation} ::ColorLessVectorAnimation
 
 namespace eval ::ColorLessVectorAnimation {
 }

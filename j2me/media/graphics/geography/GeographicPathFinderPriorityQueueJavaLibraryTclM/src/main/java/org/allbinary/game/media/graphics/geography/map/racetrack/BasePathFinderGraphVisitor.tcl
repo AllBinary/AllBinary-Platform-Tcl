@@ -24,11 +24,13 @@ oo::class create ::BasePathFinderGraphVisitor {
 }
 
 oo::define ::BasePathFinderGraphVisitor {
-    method initFields_BasePathFinderGraphVisitor {} {
+    method initDefaults_BasePathFinderGraphVisitor {} {
         my jset geographicMapInterface {}
         my jset edgeMinimum 0
         my jset minPathWeight 0
         my jset maxPathWeight 0
+    }
+    method initFields_BasePathFinderGraphVisitor {} {
         
         
         
@@ -36,8 +38,8 @@ oo::define ::BasePathFinderGraphVisitor {
         return
     }
     
-
     constructor {geographicMapInterface edgeMinimum minPathWeight maxPathWeight} {
+        my initDefaults_BasePathFinderGraphVisitor
         next
         my initFields_BasePathFinderGraphVisitor
         my jset geographicMapInterface $geographicMapInterface
@@ -46,8 +48,12 @@ oo::define ::BasePathFinderGraphVisitor {
         my jset maxPathWeight $maxPathWeight
     }
     
-
-    method visit {graph startPathFindingNodeList endPathFindingNodeList} {
+    method visit {args} {
+        if {[llength $args] == 3} {
+            lassign $args graph startPathFindingNodeList endPathFindingNodeList
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -70,6 +76,7 @@ oo::define ::BasePathFinderGraphVisitor {
         return [[::StringUtil::getInstance] jget EMPTY_STRING]
     }
 }
+jregisterclass {org.allbinary.game.media.graphics.geography.map.racetrack.BasePathFinderGraphVisitor} ::BasePathFinderGraphVisitor
 
 namespace eval ::BasePathFinderGraphVisitor {
 }

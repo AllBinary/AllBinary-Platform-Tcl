@@ -46,6 +46,13 @@
             <!-- AllBinary Platform Version End -->
         </dependency>
 
+        <!-- Tcl check strength 2 (12-09): provider of a class a static initializer calls (Teal precedent) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-midp-for-polyglotTcl</artifactId>
+            <version>2.0.4</version>
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

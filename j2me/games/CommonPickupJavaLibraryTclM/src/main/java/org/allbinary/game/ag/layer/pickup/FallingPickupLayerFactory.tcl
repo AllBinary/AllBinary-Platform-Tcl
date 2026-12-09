@@ -22,11 +22,14 @@ oo::class create ::FallingPickupLayerFactory {
 }
 
 oo::define ::FallingPickupLayerFactory {
+    method initDefaults_FallingPickupLayerFactory {} {
+    }
     method initFields_FallingPickupLayerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_FallingPickupLayerFactory
         next
         my initFields_FallingPickupLayerFactory
     }
@@ -36,6 +39,7 @@ oo::define ::FallingPickupLayerFactory {
         return [::FallingPickupLayer new [::RemoteInfo::staticGet_REMOTE_INFO]]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.FallingPickupLayerFactory} ::FallingPickupLayerFactory {::AllBinaryLayerFactoryInterface}
 
 namespace eval ::FallingPickupLayerFactory {
 }

@@ -22,11 +22,14 @@ oo::class create ::NullEmulatorView {
 }
 
 oo::define ::NullEmulatorView {
+    method initDefaults_NullEmulatorView {} {
+    }
     method initFields_NullEmulatorView {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullEmulatorView
         next
         my initFields_NullEmulatorView
     }
@@ -43,6 +46,7 @@ oo::define ::NullEmulatorView {
     method onSetDisplayable {displayable} {
     }
 }
+jregisterclass {org.allbinary.view.NullEmulatorView} ::NullEmulatorView {::EmulatorViewInterface}
 
 namespace eval ::NullEmulatorView {
     variable NULL_EMULATOR_VIEWValue {}

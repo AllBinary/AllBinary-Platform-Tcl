@@ -22,11 +22,14 @@ oo::class create ::AnalogLocationInputProcessor {
 }
 
 oo::define ::AnalogLocationInputProcessor {
+    method initDefaults_AnalogLocationInputProcessor {} {
+    }
     method initFields_AnalogLocationInputProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AnalogLocationInputProcessor
         next
         my initFields_AnalogLocationInputProcessor
     }
@@ -35,6 +38,7 @@ oo::define ::AnalogLocationInputProcessor {
     method process {allbinaryLayerManager analogLocationInput} {
     }
 }
+jregisterclass {org.allbinary.android.input.motion.AnalogLocationInputProcessor} ::AnalogLocationInputProcessor
 
 namespace eval ::AnalogLocationInputProcessor {
 }

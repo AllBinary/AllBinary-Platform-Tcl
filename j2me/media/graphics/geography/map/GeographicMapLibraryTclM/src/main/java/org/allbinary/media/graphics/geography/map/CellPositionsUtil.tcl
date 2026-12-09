@@ -22,15 +22,18 @@ oo::class create ::CellPositionsUtil {
 }
 
 oo::define ::CellPositionsUtil {
-    method initFields_CellPositionsUtil {} {
+    method initDefaults_CellPositionsUtil {} {
         my jset reusableSingleThreadedSurroundingList {}
         my jset surroundArray {}
+    }
+    method initFields_CellPositionsUtil {} {
         my jset reusableSingleThreadedSurroundingList [::BasicArrayListS new 8]
-        my jset surroundArray [jarrayfrom [list [jarrayfrom [list [expr {-1}] [expr {-1}]]] [jarrayfrom [list 0 [expr {-1}]]] [jarrayfrom [list 1 [expr {-1}]]] [jarrayfrom [list [expr {-1}] 1]] [jarrayfrom [list 0 1]] [jarrayfrom [list 1 1]] [jarrayfrom [list 1 0]] [jarrayfrom [list [expr {-1}] 0]]]]
+        my jset surroundArray [jarrayfrom [list [jarrayfrom [list [expr {-1}] [expr {-1}]] {INT}] [jarrayfrom [list 0 [expr {-1}]] {INT}] [jarrayfrom [list 1 [expr {-1}]] {INT}] [jarrayfrom [list [expr {-1}] 1] {INT}] [jarrayfrom [list 0 1] {INT}] [jarrayfrom [list 1 1] {INT}] [jarrayfrom [list 1 0] {INT}] [jarrayfrom [list [expr {-1}] 0] {INT}]] {INT}]
         return
     }
 
     constructor {} {
+        my initDefaults_CellPositionsUtil
         next
         my initFields_CellPositionsUtil
     }
@@ -40,14 +43,14 @@ oo::define ::CellPositionsUtil {
     method getAll {geographicMapInterface topRightGeographicMapCellPosition columns rows reusableList} {
         $reusableList clear
         set geographicMapCellPositionFactory [$geographicMapInterface getGeographicMapCellPositionFactory]
-        set lastColumn [expr {[$topRightGeographicMapCellPosition getColumn] + $columns}]
-        set lastRow [expr {[$topRightGeographicMapCellPosition getRow] + $rows}]
-        if {[expr {([expr {[expr {$columns > 1}] && [expr {$lastColumn > [[$geographicMapInterface getAllBinaryTiledLayer] getColumns]}]}]) || ([expr {[expr {$rows > 1}] && [expr {$lastRow > [[$geographicMapInterface getAllBinaryTiledLayer] getRows]}]}])}]} {
+        set lastColumn [jint [expr {[$topRightGeographicMapCellPosition getColumn] + $columns}]]
+        set lastRow [jint [expr {[$topRightGeographicMapCellPosition getRow] + $rows}]]
+        if {[expr {[expr {[expr {$columns > 1}] && [expr {$lastColumn > [[$geographicMapInterface getAllBinaryTiledLayer] getColumns]}]}] || [expr {[expr {$rows > 1}] && [expr {$lastRow > [[$geographicMapInterface getAllBinaryTiledLayer] getRows]}]}]}]} {
             return $reusableList
         }
         for {set rowIndex 0} {[expr {$rowIndex < $rows}]} {jpostincr rowIndex 1} {
             for {set columnIndex 0} {[expr {$columnIndex < $columns}]} {jpostincr columnIndex 1} {
-                set geographicMapCellPosition [$geographicMapCellPositionFactory getAt [expr {[$topRightGeographicMapCellPosition getColumn] + $columnIndex}] [expr {[$topRightGeographicMapCellPosition getRow] + $rowIndex}]]
+                set geographicMapCellPosition [$geographicMapCellPositionFactory getAt [jint [expr {[$topRightGeographicMapCellPosition getColumn] + $columnIndex}]] [jint [expr {[$topRightGeographicMapCellPosition getRow] + $rowIndex}]]]
                 $reusableList add $geographicMapCellPosition
             }
         }
@@ -88,6 +91,7 @@ oo::define ::CellPositionsUtil {
         return $reusableSurroundingList
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.CellPositionsUtil} ::CellPositionsUtil
 
 namespace eval ::CellPositionsUtil {
     variable instanceValue {}

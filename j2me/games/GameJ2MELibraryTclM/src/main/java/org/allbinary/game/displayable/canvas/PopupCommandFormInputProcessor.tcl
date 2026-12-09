@@ -23,26 +23,29 @@ oo::class create ::PopupCommandFormInputProcessor {
 }
 
 oo::define ::PopupCommandFormInputProcessor {
+    method initDefaults_PopupCommandFormInputProcessor {} {
+    }
     method initFields_PopupCommandFormInputProcessor {} {
         return
     }
     
-
     constructor {gameKeyEventList playerInputId gameCanvas form popupMenuInputProcessor} {
+        my initDefaults_PopupCommandFormInputProcessor
         next $gameKeyEventList $playerInputId $gameCanvas $form
         my initFields_PopupCommandFormInputProcessor
     }
     
 
     method processInput {key} {
-        return [next $key]
+        return [my [jsupermethod [self class] processInput] $key]
     }
     
 
     method processMotionInput {motionGestureEvent} {
-        next $motionGestureEvent
+        my [jsupermethod [self class] processMotionInput] $motionGestureEvent
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.PopupCommandFormInputProcessor} ::PopupCommandFormInputProcessor
 
 namespace eval ::PopupCommandFormInputProcessor {
 }

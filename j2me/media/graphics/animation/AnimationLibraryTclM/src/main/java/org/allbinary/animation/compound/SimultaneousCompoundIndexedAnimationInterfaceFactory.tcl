@@ -23,19 +23,21 @@ oo::class create ::SimultaneousCompoundIndexedAnimationInterfaceFactory {
 }
 
 oo::define ::SimultaneousCompoundIndexedAnimationInterfaceFactory {
+    method initDefaults_SimultaneousCompoundIndexedAnimationInterfaceFactory {} {
+    }
     method initFields_SimultaneousCompoundIndexedAnimationInterfaceFactory {} {
         return
     }
     
-
     constructor {basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory} {
+        my initDefaults_SimultaneousCompoundIndexedAnimationInterfaceFactory
         next $basicAnimationInterfaceFactoryInterfaceArray $animationBehaviorFactory
         my initFields_SimultaneousCompoundIndexedAnimationInterfaceFactory
     }
     
 
     method createArray {size} {
-        return [jarray $size {}]
+        return [jarray $size {} {ClassOrInterfaceType}]
     }
     
 
@@ -43,6 +45,7 @@ oo::define ::SimultaneousCompoundIndexedAnimationInterfaceFactory {
         return [::SimultaneousCompoundIndexedAnimation new $animationArray [[my jget animationBehaviorFactory] getOrCreateInstance]]
     }
 }
+jregisterclass {org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimationInterfaceFactory} ::SimultaneousCompoundIndexedAnimationInterfaceFactory
 
 namespace eval ::SimultaneousCompoundIndexedAnimationInterfaceFactory {
 }

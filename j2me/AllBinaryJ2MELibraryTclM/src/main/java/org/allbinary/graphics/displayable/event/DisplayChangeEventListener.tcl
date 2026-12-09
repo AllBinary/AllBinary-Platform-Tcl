@@ -22,15 +22,18 @@ oo::class create ::DisplayChangeEventListener {
 }
 
 oo::define ::DisplayChangeEventListener {
+    method initDefaults_DisplayChangeEventListener {} {
+    }
     method initFields_DisplayChangeEventListener {} {
         return
     }
     
 
     method onDisplayChangeEvent {displayChangeEvent} {
-        error [jexception AbstractMethodError onDisplayChangeEvent]
+        ::error [jexception AbstractMethodError onDisplayChangeEvent]
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.event.DisplayChangeEventListener} ::DisplayChangeEventListener {::EventListenerInterface}
 
 namespace eval ::DisplayChangeEventListener {
 }

@@ -23,12 +23,14 @@ oo::class create ::NormalJ2MEDefaultGameInputMapping {
 }
 
 oo::define ::NormalJ2MEDefaultGameInputMapping {
+    method initDefaults_NormalJ2MEDefaultGameInputMapping {} {
+    }
     method initFields_NormalJ2MEDefaultGameInputMapping {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NormalJ2MEDefaultGameInputMapping
         next [[::GamePersistanceStrings::getInstance] jget DEFAULT_INPUT_MAPPING_RECORD_ID]
         my initFields_NormalJ2MEDefaultGameInputMapping
         set inputToGameKeyMapping [my getInputMapping]
@@ -58,6 +60,7 @@ oo::define ::NormalJ2MEDefaultGameInputMapping {
         $inputToGameKeyMapping add [$gameKeyFactory jget KEY_NUM1] [$gameKeyFactory jget FIRE]
     }
 }
+jregisterclass {org.allbinary.game.input.NormalJ2MEDefaultGameInputMapping} ::NormalJ2MEDefaultGameInputMapping
 
 namespace eval ::NormalJ2MEDefaultGameInputMapping {
 }

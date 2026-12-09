@@ -12,13 +12,15 @@ oo::class create ::NullDisplayable {
 }
 
 oo::define ::NullDisplayable {
+    method initDefaults_NullDisplayable {} {
+    }
     method initFields_NullDisplayable {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NullDisplayable
         next
         my initFields_NullDisplayable
     }
@@ -27,6 +29,7 @@ oo::define ::NullDisplayable {
     method paint {graphics} {
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.NullDisplayable} ::NullDisplayable
 
 namespace eval ::NullDisplayable {
     variable SINGLETONValue {}

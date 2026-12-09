@@ -22,12 +22,14 @@ oo::class create ::J2MEUtil {
 }
 
 oo::define ::J2MEUtil {
+    method initDefaults_J2MEUtil {} {
+    }
     method initFields_J2MEUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_J2MEUtil
         next
         my initFields_J2MEUtil
     }
@@ -35,6 +37,7 @@ oo::define ::J2MEUtil {
     
     
 }
+jregisterclass {org.allbinary.J2MEUtil} ::J2MEUtil
 
 namespace eval ::J2MEUtil {
     proc isJ2ME {} {

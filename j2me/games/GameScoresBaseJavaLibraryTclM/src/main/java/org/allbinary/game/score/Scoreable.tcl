@@ -22,14 +22,16 @@ oo::class create ::Scoreable {
 }
 
 oo::define ::Scoreable {
-    method initFields_Scoreable {} {
+    method initDefaults_Scoreable {} {
         my jset points 0
+    }
+    method initFields_Scoreable {} {
         
         return
     }
     
-
     constructor {points} {
+        my initDefaults_Scoreable
         next
         my initFields_Scoreable
         my jset points $points
@@ -55,6 +57,7 @@ oo::define ::Scoreable {
         return [my jget points]
     }
 }
+jregisterclass {org.allbinary.game.score.Scoreable} ::Scoreable {::ScoreableInterface}
 
 namespace eval ::Scoreable {
     variable IDValue {}

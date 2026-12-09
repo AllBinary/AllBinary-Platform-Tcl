@@ -22,16 +22,18 @@ oo::class create ::VehicleProperties {
 }
 
 oo::define ::VehicleProperties {
-    method initFields_VehicleProperties {} {
+    method initDefaults_VehicleProperties {} {
         my jset velocityProperties {}
         my jset vehicleFrictionProperties {}
+    }
+    method initFields_VehicleProperties {} {
         
         
         return
     }
     
-
     constructor {velocityProperties vehicleFrictionProperties} {
+        my initDefaults_VehicleProperties
         next
         my initFields_VehicleProperties
         my jset velocityProperties $velocityProperties
@@ -53,6 +55,7 @@ oo::define ::VehicleProperties {
         return [my jget velocityProperties]
     }
 }
+jregisterclass {org.allbinary.game.layer.VehicleProperties} ::VehicleProperties
 
 namespace eval ::VehicleProperties {
 }

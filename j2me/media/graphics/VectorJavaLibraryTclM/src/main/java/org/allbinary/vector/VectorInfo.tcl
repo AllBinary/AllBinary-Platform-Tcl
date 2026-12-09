@@ -22,11 +22,13 @@ oo::class create ::VectorInfo {
 }
 
 oo::define ::VectorInfo {
-    method initFields_VectorInfo {} {
+    method initDefaults_VectorInfo {} {
         my jset width 0
         my jset height 0
         my jset points {}
         my jset totalFrames 0
+    }
+    method initFields_VectorInfo {} {
         
         
         
@@ -34,8 +36,8 @@ oo::define ::VectorInfo {
         return
     }
     
-
     constructor {width height points totalFrames} {
+        my initDefaults_VectorInfo
         next
         my initFields_VectorInfo
         my jset width $width
@@ -84,6 +86,7 @@ oo::define ::VectorInfo {
         my jset totalFrames $totalFrames
     }
 }
+jregisterclass {org.allbinary.vector.VectorInfo} ::VectorInfo
 
 namespace eval ::VectorInfo {
 }

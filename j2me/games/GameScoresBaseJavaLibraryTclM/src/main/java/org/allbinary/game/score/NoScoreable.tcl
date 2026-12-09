@@ -23,13 +23,15 @@ oo::class create ::NoScoreable {
 }
 
 oo::define ::NoScoreable {
+    method initDefaults_NoScoreable {} {
+    }
     method initFields_NoScoreable {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NoScoreable
         next 0
         my initFields_NoScoreable
     }
@@ -42,6 +44,7 @@ oo::define ::NoScoreable {
     method removePoints {points} {
     }
 }
+jregisterclass {org.allbinary.game.score.NoScoreable} ::NoScoreable
 
 namespace eval ::NoScoreable {
     variable SINGLETONValue {}

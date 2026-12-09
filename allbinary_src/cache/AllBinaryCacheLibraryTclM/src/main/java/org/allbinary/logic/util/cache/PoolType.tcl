@@ -22,14 +22,16 @@ oo::class create ::PoolType {
 }
 
 oo::define ::PoolType {
-    method initFields_PoolType {} {
+    method initDefaults_PoolType {} {
         my jset cacheType {}
+    }
+    method initFields_PoolType {} {
         
         return
     }
     
-
     constructor {cacheType} {
+        my initDefaults_PoolType
         next
         my initFields_PoolType
         my jset cacheType $cacheType
@@ -43,9 +45,10 @@ oo::define ::PoolType {
 
     method toString {} {
         set POOL_TYPE "PoolType: "
-        return [string cat $POOL_TYPE [[my getCacheType] toString]]
+        return [string cat $POOL_TYPE [jstr [my getCacheType]]]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.PoolType} ::PoolType
 
 namespace eval ::PoolType {
 }

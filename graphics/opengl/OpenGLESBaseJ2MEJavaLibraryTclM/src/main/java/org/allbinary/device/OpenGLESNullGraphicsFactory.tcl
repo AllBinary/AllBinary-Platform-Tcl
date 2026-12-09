@@ -10,16 +10,20 @@ oo::class create ::OpenGLESNullGraphicsFactory {
 }
 
 oo::define ::OpenGLESNullGraphicsFactory {
+    method initDefaults_OpenGLESNullGraphicsFactory {} {
+    }
     method initFields_OpenGLESNullGraphicsFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESNullGraphicsFactory
         next
         my initFields_OpenGLESNullGraphicsFactory
     }
     
 }
+jregisterclass {org.allbinary.device.OpenGLESNullGraphicsFactory} ::OpenGLESNullGraphicsFactory
 
 namespace eval ::OpenGLESNullGraphicsFactory {
     variable instanceValue {}

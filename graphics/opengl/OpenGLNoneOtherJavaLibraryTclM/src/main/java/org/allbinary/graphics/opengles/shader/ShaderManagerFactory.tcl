@@ -22,11 +22,14 @@ oo::class create ::ShaderManagerFactory {
 }
 
 oo::define ::ShaderManagerFactory {
+    method initDefaults_ShaderManagerFactory {} {
+    }
     method initFields_ShaderManagerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ShaderManagerFactory
         next
         my initFields_ShaderManagerFactory
     }
@@ -37,6 +40,7 @@ oo::define ::ShaderManagerFactory {
         return [::ShaderManager::getInstance]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.ShaderManagerFactory} ::ShaderManagerFactory
 
 namespace eval ::ShaderManagerFactory {
     variable instanceValue {}

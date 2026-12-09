@@ -10,15 +10,18 @@ oo::class create ::Annotation {
 }
 
 oo::define ::Annotation {
+    method initDefaults_Annotation {} {
+    }
     method initFields_Annotation {} {
         return
     }
     
 
     method annotationType {} {
-        error [jexception AbstractMethodError annotationType]
+        ::error [jexception AbstractMethodError annotationType]
     }
 }
+jregisterclass {java.lang.annotation.Annotation} ::Annotation
 
 namespace eval ::Annotation {
 }

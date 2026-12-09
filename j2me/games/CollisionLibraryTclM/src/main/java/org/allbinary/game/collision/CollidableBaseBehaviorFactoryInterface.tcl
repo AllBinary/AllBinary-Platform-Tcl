@@ -22,15 +22,18 @@ oo::class create ::CollidableBaseBehaviorFactoryInterface {
 }
 
 oo::define ::CollidableBaseBehaviorFactoryInterface {
+    method initDefaults_CollidableBaseBehaviorFactoryInterface {} {
+    }
     method initFields_CollidableBaseBehaviorFactoryInterface {} {
         return
     }
     
 
     method createBehavior {} {
-        error [jexception AbstractMethodError createBehavior]
+        ::error [jexception AbstractMethodError createBehavior]
     }
 }
+jregisterclass {org.allbinary.game.collision.CollidableBaseBehaviorFactoryInterface} ::CollidableBaseBehaviorFactoryInterface
 
 namespace eval ::CollidableBaseBehaviorFactoryInterface {
 }

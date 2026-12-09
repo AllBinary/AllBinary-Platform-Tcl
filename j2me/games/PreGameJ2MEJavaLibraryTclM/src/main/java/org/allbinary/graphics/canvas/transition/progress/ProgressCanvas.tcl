@@ -96,7 +96,7 @@ oo::define ::ProgressCanvas {
     }
     
     method update {args} {
-        if {[llength $args] == 1 && [joverload $args {Graphics}]} {
+        if {[llength $args] == 1} {
             lassign $args graphics
             return
         }
@@ -242,13 +242,9 @@ oo::define ::ProgressCanvas {
         return [my jget text]
     }
     
-    method setBackground {args} {
-        if {[llength $args] == 1} {
-            lassign $args background
+
+    method setBackground {background} {
         my jset background $background
-            return
-        }
-        return [next {*}$args]
     }
     
 

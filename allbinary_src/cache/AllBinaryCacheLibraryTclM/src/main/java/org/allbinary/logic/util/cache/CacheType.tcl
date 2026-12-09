@@ -22,16 +22,18 @@ oo::class create ::CacheType {
 }
 
 oo::define ::CacheType {
-    method initFields_CacheType {} {
+    method initDefaults_CacheType {} {
         my jset vendor {}
         my jset type {}
+    }
+    method initFields_CacheType {} {
         
         
         return
     }
     
-
     constructor {vendor type} {
+        my initDefaults_CacheType
         next
         my initFields_CacheType
         my jset vendor $vendor
@@ -55,9 +57,10 @@ oo::define ::CacheType {
         $stringBuffer append [my getVendor]
         $stringBuffer append " Type: "
         $stringBuffer append [my getType]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.CacheType} ::CacheType
 
 namespace eval ::CacheType {
 }

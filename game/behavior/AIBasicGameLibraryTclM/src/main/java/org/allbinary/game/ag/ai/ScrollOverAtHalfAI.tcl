@@ -23,12 +23,14 @@ oo::class create ::ScrollOverAtHalfAI {
 }
 
 oo::define ::ScrollOverAtHalfAI {
+    method initDefaults_ScrollOverAtHalfAI {} {
+    }
     method initFields_ScrollOverAtHalfAI {} {
         return
     }
     
-
     constructor {ownerLayerInterface gameInput} {
+        my initDefaults_ScrollOverAtHalfAI
         next $ownerLayerInterface $gameInput
         my initFields_ScrollOverAtHalfAI
     }
@@ -41,20 +43,21 @@ oo::define ::ScrollOverAtHalfAI {
         set halfWidth [$ownerLayerInterface getHalfWidth]
         set halfHeight [$ownerLayerInterface getHalfHeight]
         set displayInfo [::DisplayInfoSingleton::getInstance]
-        if {[expr {$x > [expr {[$displayInfo getLastWidth] - $halfWidth}]}]} {
+        if {[expr {$x > [jint [expr {[$displayInfo getLastWidth] - $halfWidth}]]}]} {
             $ownerLayerInterface setPosition [jint [expr {$halfWidth + 1}]] $y [$ownerLayerInterface getZP]
         }
-        if {[expr {$y > [expr {[$displayInfo getLastHeight] - $halfHeight}]}]} {
+        if {[expr {$y > [jint [expr {[$displayInfo getLastHeight] - $halfHeight}]]}]} {
             $ownerLayerInterface setPosition $x [jint [expr {$halfHeight + 1}]] [$ownerLayerInterface getZP]
         }
         if {[expr {$x < [expr {-$halfWidth}]}]} {
-            $ownerLayerInterface setPosition [expr {[$displayInfo getLastWidth] - $halfWidth}] $y [$ownerLayerInterface getZP]
+            $ownerLayerInterface setPosition [jint [expr {[$displayInfo getLastWidth] - $halfWidth}]] $y [$ownerLayerInterface getZP]
         }
         if {[expr {$y < [expr {-$halfHeight}]}]} {
-            $ownerLayerInterface setPosition $x [expr {[$displayInfo getLastHeight] - $halfHeight}] [$ownerLayerInterface getZP]
+            $ownerLayerInterface setPosition $x [jint [expr {[$displayInfo getLastHeight] - $halfHeight}]] [$ownerLayerInterface getZP]
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.ScrollOverAtHalfAI} ::ScrollOverAtHalfAI
 
 namespace eval ::ScrollOverAtHalfAI {
 }

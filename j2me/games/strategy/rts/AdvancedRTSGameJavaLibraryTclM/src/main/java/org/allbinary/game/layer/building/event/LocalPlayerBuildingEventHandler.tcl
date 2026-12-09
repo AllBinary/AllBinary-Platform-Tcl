@@ -22,12 +22,14 @@ oo::class create ::LocalPlayerBuildingEventHandler {
 }
 
 oo::define ::LocalPlayerBuildingEventHandler {
+    method initDefaults_LocalPlayerBuildingEventHandler {} {
+    }
     method initFields_LocalPlayerBuildingEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_LocalPlayerBuildingEventHandler
         next
         my initFields_LocalPlayerBuildingEventHandler
     }
@@ -35,10 +37,11 @@ oo::define ::LocalPlayerBuildingEventHandler {
     
 
     method process {eventObject eventListenerInterface} {
-        set buildingEventListenerInterface ($eventListenerInterface)
+        set buildingEventListenerInterface $eventListenerInterface
         $buildingEventListenerInterface onBuildingEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler} ::LocalPlayerBuildingEventHandler
 
 namespace eval ::LocalPlayerBuildingEventHandler {
     variable eventHandlerValue {}

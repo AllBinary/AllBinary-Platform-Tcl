@@ -107,7 +107,7 @@ oo::define ::DirectionalAnalogLocationInputProcessor {
         return 0
     }
 }
-jregisterclass {org.allbinary.input.DirectionalAnalogLocationInputProcessor} ::DirectionalAnalogLocationInputProcessor
+jregisterclass {org.allbinary.input.DirectionalAnalogLocationInputProcessor} ::DirectionalAnalogLocationInputProcessor {::GameKeyEventSourceInterface}
 
 namespace eval ::DirectionalAnalogLocationInputProcessor {
 }

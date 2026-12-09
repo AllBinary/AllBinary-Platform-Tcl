@@ -22,15 +22,18 @@ oo::class create ::NamedInterface {
 }
 
 oo::define ::NamedInterface {
+    method initDefaults_NamedInterface {} {
+    }
     method initFields_NamedInterface {} {
         return
     }
     
 
     method getName {} {
-        error [jexception AbstractMethodError getName]
+        ::error [jexception AbstractMethodError getName]
     }
 }
+jregisterclass {org.allbinary.layer.NamedInterface} ::NamedInterface
 
 namespace eval ::NamedInterface {
 }

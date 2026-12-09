@@ -22,16 +22,20 @@ oo::class create ::BasicColorUtilFactory {
 }
 
 oo::define ::BasicColorUtilFactory {
+    method initDefaults_BasicColorUtilFactory {} {
+    }
     method initFields_BasicColorUtilFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BasicColorUtilFactory
         next
         my initFields_BasicColorUtilFactory
     }
     
 }
+jregisterclass {org.allbinary.graphics.color.BasicColorUtilFactory} ::BasicColorUtilFactory
 
 namespace eval ::BasicColorUtilFactory {
     proc getInstance {} {

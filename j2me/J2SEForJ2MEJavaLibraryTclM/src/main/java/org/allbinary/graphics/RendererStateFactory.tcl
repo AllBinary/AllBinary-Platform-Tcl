@@ -22,15 +22,18 @@ oo::class create ::RendererStateFactory {
 }
 
 oo::define ::RendererStateFactory {
-    method initFields_RendererStateFactory {} {
+    method initDefaults_RendererStateFactory {} {
         my jset loaded false
         my jset surfaceChanged false
+    }
+    method initFields_RendererStateFactory {} {
         my jset loaded false
         my jset surfaceChanged false
         return
     }
 
     constructor {} {
+        my initDefaults_RendererStateFactory
         next
         my initFields_RendererStateFactory
     }
@@ -56,6 +59,7 @@ oo::define ::RendererStateFactory {
         return [my jget surfaceChanged]
     }
 }
+jregisterclass {org.allbinary.graphics.RendererStateFactory} ::RendererStateFactory
 
 namespace eval ::RendererStateFactory {
     variable instanceValue {}

@@ -23,12 +23,14 @@ oo::class create ::SpecialDownGameInputInterfaceProcessor {
 }
 
 oo::define ::SpecialDownGameInputInterfaceProcessor {
+    method initDefaults_SpecialDownGameInputInterfaceProcessor {} {
+    }
     method initFields_SpecialDownGameInputInterfaceProcessor {} {
         return
     }
     
-
     constructor {collidableDestroyableDamageableLayer} {
+        my initDefaults_SpecialDownGameInputInterfaceProcessor
         next $collidableDestroyableDamageableLayer
         my initFields_SpecialDownGameInputInterfaceProcessor
     }
@@ -38,6 +40,7 @@ oo::define ::SpecialDownGameInputInterfaceProcessor {
         [my jget specialGameInputInterface] down
     }
 }
+jregisterclass {org.allbinary.game.layer.special.SpecialDownGameInputInterfaceProcessor} ::SpecialDownGameInputInterfaceProcessor
 
 namespace eval ::SpecialDownGameInputInterfaceProcessor {
 }

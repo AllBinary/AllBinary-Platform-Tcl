@@ -23,12 +23,14 @@ oo::class create ::Waypoint {
 }
 
 oo::define ::Waypoint {
-    method initFields_Waypoint {} {
+    method initDefaults_Waypoint {} {
         my jset logUtil {}
         my jset basicArrayListUtil {}
         my jset ownerLayer {}
         my jset endList {}
         my jset paths {}
+    }
+    method initFields_Waypoint {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
         
@@ -37,8 +39,8 @@ oo::define ::Waypoint {
         return
     }
     
-
     constructor {ownerLayer sound} {
+        my initDefaults_Waypoint
         next $sound
         my initFields_Waypoint
         my jset ownerLayer $ownerLayer
@@ -46,12 +48,12 @@ oo::define ::Waypoint {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
-        next $allBinaryGameLayerManager
+        my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
         set geographicMapCompositeInterface $allBinaryGameLayerManager
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
         set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
         if {[expr {[my jget paths] ne [[my jget basicArrayListUtil] jget NULL_ARRAY_OF_ARRAY]}]} {
-            error [jexception RuntimeException {}]
+            ::error [jexception RuntimeException {}]
         }
         my jset endList [[my jget ownerLayer] getEndGeographicMapCellPositionList]
         my jset paths [jarrayof [$tiledLayer getColumns] {jarray [$tiledLayer getRows] {}}]
@@ -112,7 +114,7 @@ oo::define ::Waypoint {
             if {[[my jget ownerLayer] shouldHandleStartSameAsEnd]} {
                 return [[my jget basicArrayListUtil] getImmutableInstance]
             } else {
-                error [jexception Exception [string cat "Start should not be End: " [jstr [[my jget endList] size]]]]
+                ::error [jexception Exception [string cat "Start should not be End: " [jstr [[my jget endList] size]]]]
             }
         }
         set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
@@ -127,7 +129,7 @@ oo::define ::Waypoint {
         set pathFindingInfo [[::PathFindingInfoFactory::getInstance] getInstancePathFindingInfo $raceTrackGeographicMap $customMapArray]
         set list [[::PathGenerator::getInstance] getInstanceNoCache $geographicMapInterface $pathFindingInfo 2]
         if {[expr {[$list size] < 1}]} {
-            error [jexception Exception "Path may have been cleared by clearing caching"]
+            ::error [jexception Exception "Path may have been cleared by clearing caching"]
         }
         return $list
     }
@@ -178,6 +180,7 @@ oo::define ::Waypoint {
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.Waypoint} ::Waypoint {::BuildingEventListenerInterface}
 
 namespace eval ::Waypoint {
 }

@@ -22,12 +22,14 @@ oo::class create ::WeaponLayerArrayLayerCircularStaticPool {
 }
 
 oo::define ::WeaponLayerArrayLayerCircularStaticPool {
-    method initFields_WeaponLayerArrayLayerCircularStaticPool {} {
+    method initDefaults_WeaponLayerArrayLayerCircularStaticPool {} {
         my jset MAX 0
         my jset circularIndexUtil {}
         my jset WEAPONLAYER_ARRAY {}
         my jset TWO_WEAPONLAYER_ARRAY {}
         my jset THREE_WEAPONLAYER_ARRAY {}
+    }
+    method initFields_WeaponLayerArrayLayerCircularStaticPool {} {
         my jset MAX 5
         my jset circularIndexUtil [::CircularIndexUtil::createInstance [my jget MAX]]
         my jset WEAPONLAYER_ARRAY [jarray [jint [expr {[my jget MAX] * 2}]] {}]
@@ -37,6 +39,7 @@ oo::define ::WeaponLayerArrayLayerCircularStaticPool {
     }
 
     constructor {} {
+        my initDefaults_WeaponLayerArrayLayerCircularStaticPool
         next
         my initFields_WeaponLayerArrayLayerCircularStaticPool
     }
@@ -45,9 +48,9 @@ oo::define ::WeaponLayerArrayLayerCircularStaticPool {
 
     method init {} {
         for {set index 0} {[expr {$index < [my jget MAX]}]} {jpostincr index 1} {
-            [my jget WEAPONLAYER_ARRAY] set $index [jarray 1 {}]
-            [my jget TWO_WEAPONLAYER_ARRAY] set $index [jarray 2 {}]
-            [my jget THREE_WEAPONLAYER_ARRAY] set $index [jarray 3 {}]
+            [my jget WEAPONLAYER_ARRAY] set $index [jarray 1 {} {ClassOrInterfaceType}]
+            [my jget TWO_WEAPONLAYER_ARRAY] set $index [jarray 2 {} {ClassOrInterfaceType}]
+            [my jget THREE_WEAPONLAYER_ARRAY] set $index [jarray 3 {} {ClassOrInterfaceType}]
         }
         my jset WEAPONLAYER_ARRAY [my jget WEAPONLAYER_ARRAY]
         my jset TWO_WEAPONLAYER_ARRAY [my jget TWO_WEAPONLAYER_ARRAY]
@@ -63,7 +66,7 @@ oo::define ::WeaponLayerArrayLayerCircularStaticPool {
         } elseif {[expr {$size == 3}]} {
             return [my jget THREE_WEAPONLAYER_ARRAY]
         }
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -73,6 +76,7 @@ oo::define ::WeaponLayerArrayLayerCircularStaticPool {
         return $weaponLayerArray
     }
 }
+jregisterclass {org.allbinary.game.layer.weapon.WeaponLayerArrayLayerCircularStaticPool} ::WeaponLayerArrayLayerCircularStaticPool
 
 namespace eval ::WeaponLayerArrayLayerCircularStaticPool {
     variable instanceValue {}

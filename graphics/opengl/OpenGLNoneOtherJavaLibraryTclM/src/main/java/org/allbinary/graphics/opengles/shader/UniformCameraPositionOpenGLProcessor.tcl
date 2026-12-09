@@ -23,20 +23,27 @@ oo::class create ::UniformCameraPositionOpenGLProcessor {
 }
 
 oo::define ::UniformCameraPositionOpenGLProcessor {
+    method initDefaults_UniformCameraPositionOpenGLProcessor {} {
+    }
     method initFields_UniformCameraPositionOpenGLProcessor {} {
         return
     }
     
-
     constructor {shaderComposite handleIndex} {
+        my initDefaults_UniformCameraPositionOpenGLProcessor
         next
         my initFields_UniformCameraPositionOpenGLProcessor
     }
     
-
-    method process {gl anyType} {
+    method process {args} {
+        if {[llength $args] == 2} {
+            lassign $args gl anyType
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.UniformCameraPositionOpenGLProcessor} ::UniformCameraPositionOpenGLProcessor
 
 namespace eval ::UniformCameraPositionOpenGLProcessor {
 }

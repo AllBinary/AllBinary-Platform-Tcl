@@ -22,11 +22,14 @@ oo::class create ::LayerManagerEventListener {
 }
 
 oo::define ::LayerManagerEventListener {
+    method initDefaults_LayerManagerEventListener {} {
+    }
     method initFields_LayerManagerEventListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LayerManagerEventListener
         next
         my initFields_LayerManagerEventListener
     }
@@ -43,6 +46,7 @@ oo::define ::LayerManagerEventListener {
     method onDeleteLayerManagerEvent {layerManagerEvent} {
     }
 }
+jregisterclass {org.allbinary.layer.event.LayerManagerEventListener} ::LayerManagerEventListener {::LayerManagerEventListenerInterface}
 
 namespace eval ::LayerManagerEventListener {
 }

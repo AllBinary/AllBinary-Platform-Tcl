@@ -23,16 +23,20 @@ oo::class create ::SimpleShaderInitializer {
 }
 
 oo::define ::SimpleShaderInitializer {
+    method initDefaults_SimpleShaderInitializer {} {
+    }
     method initFields_SimpleShaderInitializer {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SimpleShaderInitializer
         next
         my initFields_SimpleShaderInitializer
     }
     
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.SimpleShaderInitializer} ::SimpleShaderInitializer
 
 namespace eval ::SimpleShaderInitializer {
     variable instanceCValue {}

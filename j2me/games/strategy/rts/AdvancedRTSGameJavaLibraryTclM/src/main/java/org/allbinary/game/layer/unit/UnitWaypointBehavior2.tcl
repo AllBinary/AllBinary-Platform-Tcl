@@ -23,7 +23,7 @@ oo::class create ::UnitWaypointBehavior2 {
 }
 
 oo::define ::UnitWaypointBehavior2 {
-    method initFields_UnitWaypointBehavior2 {} {
+    method initDefaults_UnitWaypointBehavior2 {} {
         my jset logUtil {}
         my jset unitWaypointStrings {}
         my jset basicColorFactory {}
@@ -40,6 +40,8 @@ oo::define ::UnitWaypointBehavior2 {
         my jset waitingOnWaypointPath false
         my jset targetWithoutCachedPathLayerInterface {}
         my jset buildingSteeringVisitor {}
+    }
+    method initFields_UnitWaypointBehavior2 {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset unitWaypointStrings [::UnitWaypointStrings::getInstance]
         my jset basicColorFactory [::BasicColorFactory::getInstance]
@@ -52,15 +54,15 @@ oo::define ::UnitWaypointBehavior2 {
         my jset closeRange 0
         my jset nextUnvisitedPathGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
         my jset afterNextUnvisitedPathGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
-        my jset waitingOnTargetPath false
-        my jset waitingOnWaypointPath false
+        
+        
         my jset targetWithoutCachedPathLayerInterface [::CollidableDestroyableDamageableLayer::getNullInstance]
-        my jset buildingSteeringVisitor [::UnitWaypointBehavior2_BuildingSteeringVisitor new]
+        my jset buildingSteeringVisitor [::UnitWaypointBehavior2_BuildingSteeringVisitor new [self]]
         return
     }
     
-
     constructor {ownerAdvancedRTSGameLayer fakeWaypoint} {
+        my initDefaults_UnitWaypointBehavior2
         next $ownerAdvancedRTSGameLayer $fakeWaypoint
         my initFields_UnitWaypointBehavior2
         my jset progressTimeDelayHelper [::TimeDelayHelper new 5000]
@@ -69,12 +71,16 @@ oo::define ::UnitWaypointBehavior2 {
         my jset waypointPathRunnable [expr {[::J2MEUtil::isHTML] ? [::MultipassWaypointPathRunnable new] : [::WaypointPathRunnable new]}]
     }
     
-
-    method initRange {weaponRange} {
-        next $weaponRange
+    method initRange {args} {
+        if {[llength $args] == 1} {
+            lassign $args weaponRange
+        my [jsupermethod [self class] initRange] $weaponRange
         my jset closeRange $weaponRange
         my jset sensorRange [jint [expr {$weaponRange * 4}]]
         [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] initRange [my jget associatedAdvancedRTSGameLayer] [my jget closeRange] [my jget sensorRange]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -101,7 +107,7 @@ oo::define ::UnitWaypointBehavior2 {
                 } elseif {[my jget waitingOnWaypointPath]} {
                     my setWaypointPath [[my jget waypointPathRunnable] getTargetLayer]
                 } else {
-                    error [jexception Exception "Should not happen"]
+                    ::error [jexception Exception "Should not happen"]
                 }
             } else {
                 return
@@ -135,18 +141,22 @@ oo::define ::UnitWaypointBehavior2 {
         }
     }
     
-
-    method processPossibleTarget {layerInterface anotherTargetDistance} {
+    method processPossibleTarget {args} {
+        if {[llength $args] == 2} {
+            lassign $args layerInterface anotherTargetDistance
         set isShorterThanCurrentTargetDistance [expr {[my getCurrentTargetDistance] > $anotherTargetDistance}]
         set isCurrentTargetDestroyed [expr {[expr {[my jget currentTargetLayerInterfaceP] != [::CollidableDestroyableDamageableLayer::getNullInstance]}] && [[my jget currentTargetLayerInterfaceP] isDestroyed]}]
         [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] processPossibleTarget [my jget associatedAdvancedRTSGameLayer] [self] $layerInterface $anotherTargetDistance $isShorterThanCurrentTargetDistance $isCurrentTargetDestroyed
-        if {[expr {[expr {[my isWaypointListEmptyOrOnlyTargets] && [my isInSensorRange $layerInterface $anotherTargetDistance]}] && ([expr {$isShorterThanCurrentTargetDistance || $isCurrentTargetDestroyed}])}]} {
+        if {[expr {[expr {[my isWaypointListEmptyOrOnlyTargets] && [my isInSensorRange $layerInterface $anotherTargetDistance]}] && [expr {$isShorterThanCurrentTargetDistance || $isCurrentTargetDestroyed}]}]} {
             [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] processSetTarget [my jget associatedAdvancedRTSGameLayer] [self] $layerInterface $anotherTargetDistance
             my setTarget $layerInterface $anotherTargetDistance
-        } elseif {[expr {[my isCloseRange $layerInterface $anotherTargetDistance] && ([expr {$isShorterThanCurrentTargetDistance || $isCurrentTargetDestroyed}])}]} {
+        } elseif {[expr {[my isCloseRange $layerInterface $anotherTargetDistance] && [expr {$isShorterThanCurrentTargetDistance || $isCurrentTargetDestroyed}]}]} {
             [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] processPossibleTargetCloser [my jget associatedAdvancedRTSGameLayer] [self] $layerInterface $anotherTargetDistance
             my setTarget $layerInterface $anotherTargetDistance
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -156,14 +166,15 @@ oo::define ::UnitWaypointBehavior2 {
                 [my jget associatedAdvancedRTSGameLayer] teleportTo [my jget nextUnvisitedPathGeographicMapCellPosition]
             }
             if {[[my getCompleteTimeDelayHelper] isTimeTNT]} {
-                set geographicMapCellPosition [[[my jget currentGeographicMapCellHistoryP] getTracked] get [expr {[[my jget currentGeographicMapCellHistoryP] getSize] - 1}]]
+                set geographicMapCellPosition [[[my jget currentGeographicMapCellHistoryP] getTracked] get [jint [expr {[[my jget currentGeographicMapCellHistoryP] getSize] - 1}]]]
                 [my jget associatedAdvancedRTSGameLayer] teleportTo $geographicMapCellPosition
             }
         }
     }
     
-
-    method setTarget {layerInterface anotherTargetDistance} {
+    method setTarget {args} {
+        if {[llength $args] == 2} {
+            lassign $args layerInterface anotherTargetDistance
         [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] setTarget [my jget associatedAdvancedRTSGameLayer] [self] $layerInterface $anotherTargetDistance
         [[my jget associatedAdvancedRTSGameLayer] getCaptionAnimationHelper] update [[my jget unitWaypointStrings] jget TARGET] [[::BasicColorFactory::getInstance] jget GREEN]
         [my jget associatedAdvancedRTSGameLayer] setLoad 0
@@ -173,7 +184,7 @@ oo::define ::UnitWaypointBehavior2 {
         [my jget targetList] clear
         if {[expr {[expr {![my isCloseRange $layerInterface $anotherTargetDistance]}] && [my canInsertWaypoint 0 [my jget currentTargetLayerInterfaceP]]}]} {
             set geographicMapCellPosition [[my jget associatedAdvancedRTSGameLayer] getCurrentGeographicMapCellPosition]
-            set pathFindingLayerInterface ([my jget currentTargetLayerInterfaceP])
+            set pathFindingLayerInterface [my jget currentTargetLayerInterfaceP]
             set waypoint [[$pathFindingLayerInterface getWaypointBehavior] getWaypoint]
             set list [$waypoint getPathsListFromCacheOnly $geographicMapCellPosition]
             my setWaypointPathsList $list
@@ -183,10 +194,13 @@ oo::define ::UnitWaypointBehavior2 {
                 my setTargetPath
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method setTargetPath {} {
+    method setTargetPath {args} {
+        if {[llength $args] == 0} {
         if {[expr {[my jget currentTargetLayerInterfaceP] != [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
             if {[[my jget currentTargetLayerInterfaceP] isDestroyed]} {
                 [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] setTargetPath [my jget associatedAdvancedRTSGameLayer]
@@ -200,17 +214,20 @@ oo::define ::UnitWaypointBehavior2 {
                 my setRandomGeographicMapCellHistory [my jget waypointPathsListP]
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method setGeographicMapCellHistoryPath {geographicMapCellPositionBasicArrayList} {
         my setCurrentPathGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
         my jset nextUnvisitedPathGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
-        next $geographicMapCellPositionBasicArrayList
+        my [jsupermethod [self class] setGeographicMapCellHistoryPath] $geographicMapCellPositionBasicArrayList
     }
     
-
-    method processWaypoint {} {
+    method processWaypoint {args} {
+        if {[llength $args] == 0} {
         set size [[my jget targetList] size]
         if {[expr {$size > 0}]} {
             set targetLayer [[my jget targetList] get 0]
@@ -244,10 +261,13 @@ oo::define ::UnitWaypointBehavior2 {
                 }
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method wander {} {
+    method wander {args} {
+        if {[llength $args] == 0} {
         if {[[my jget currentGeographicMapCellHistoryP] isAllVisited2]} {
             [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] wander [my jget associatedAdvancedRTSGameLayer]
             [[my jget associatedAdvancedRTSGameLayer] getCaptionAnimationHelper] update [[my jget unitWaypointStrings] jget WANDERING] [[my jget basicColorFactory] jget RED]
@@ -258,6 +278,9 @@ oo::define ::UnitWaypointBehavior2 {
         my visitIfAtMidPoint [my getCurrentPathGeographicMapCellPosition]
         my updateCurrentPathGeographicMapCellPosition
         [my jget associatedAdvancedRTSGameLayer] trackTo [[my jget unitWaypointStrings] jget NEXT_PATH_NODE]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -269,21 +292,21 @@ oo::define ::UnitWaypointBehavior2 {
             set beyondMidPoint true
             if {[expr {[$geographicMapCellPosition getColumn] == [[my jget afterNextUnvisitedPathGeographicMapCellPosition] getColumn]}]} {
             } elseif {[expr {[$point getX] < [$afterNextPoint getX]}]} {
-                if {[expr {[expr {[$unitLayer getXP] + [$unitLayer getHalfWidth]}] < [$point getX]}]} {
+                if {[expr {[jint [expr {[$unitLayer getXP] + [$unitLayer getHalfWidth]}]] < [$point getX]}]} {
                     set beyondMidPoint false
                 }
             } else {
-                if {[expr {[expr {[$unitLayer getXP] + [$unitLayer getHalfWidth]}] > [$point getX]}]} {
+                if {[expr {[jint [expr {[$unitLayer getXP] + [$unitLayer getHalfWidth]}]] > [$point getX]}]} {
                     set beyondMidPoint false
                 }
             }
             if {[expr {[$geographicMapCellPosition getRow] == [[my jget afterNextUnvisitedPathGeographicMapCellPosition] getRow]}]} {
             } elseif {[expr {[$point getY] < [$afterNextPoint getY]}]} {
-                if {[expr {[expr {[$unitLayer getYP] + [$unitLayer getHalfHeight]}] < [$point getY]}]} {
+                if {[expr {[jint [expr {[$unitLayer getYP] + [$unitLayer getHalfHeight]}]] < [$point getY]}]} {
                     set beyondMidPoint false
                 }
             } else {
-                if {[expr {[expr {[$unitLayer getYP] + [$unitLayer getHalfHeight]}] > [$point getY]}]} {
+                if {[expr {[jint [expr {[$unitLayer getYP] + [$unitLayer getHalfHeight]}]] > [$point getY]}]} {
                     set beyondMidPoint false
                 }
             }
@@ -313,9 +336,9 @@ oo::define ::UnitWaypointBehavior2 {
         [my getPossibleTargetList] clear
     }
     
-
-    method processTargeting {} {
-        if {[expr {[expr {[my jget currentTargetLayerInterfaceP] != [::CollidableDestroyableDamageableLayer::getNullInstance]}] && ([expr {[my isInSensorRange [my jget currentTargetLayerInterfaceP] [my getCurrentTargetDistance]] || [my isTrackingWaypoint]}])}]} {
+    method processTargeting {args} {
+        if {[llength $args] == 0} {
+        if {[expr {[expr {[my jget currentTargetLayerInterfaceP] != [::CollidableDestroyableDamageableLayer::getNullInstance]}] && [expr {[my isInSensorRange [my jget currentTargetLayerInterfaceP] [my getCurrentTargetDistance]] || [my isTrackingWaypoint]}]}]} {
             if {[[my jget currentTargetLayerInterfaceP] isDestroyed]} {
                 [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] targetDestroyed [my jget associatedAdvancedRTSGameLayer]
                 [[my jget associatedAdvancedRTSGameLayer] getCaptionAnimationHelper] update [[my jget unitWaypointStrings] jget KILL] [[my jget basicColorFactory] jget ORANGE]
@@ -327,13 +350,13 @@ oo::define ::UnitWaypointBehavior2 {
             if {[my isTrackingWaypoint]} {
                 my updateCurrentPathGeographicMapCellPosition
                 set point [[my jget nextUnvisitedPathGeographicMapCellPosition] getMidPoint]
-                set dx [expr {[expr {[[my jget associatedAdvancedRTSGameLayer] getXP] + [[my jget associatedAdvancedRTSGameLayer] getHalfWidth]}] - [$point getX]}]
-                set dy [expr {[expr {[[my jget associatedAdvancedRTSGameLayer] getYP] + [[my jget associatedAdvancedRTSGameLayer] getHalfHeight]}] - [$point getY]}]
+                set dx [jint [expr {[jint [expr {[[my jget associatedAdvancedRTSGameLayer] getXP] + [[my jget associatedAdvancedRTSGameLayer] getHalfWidth]}]] - [$point getX]}]]
+                set dy [jint [expr {[jint [expr {[[my jget associatedAdvancedRTSGameLayer] getYP] + [[my jget associatedAdvancedRTSGameLayer] getHalfHeight]}]] - [$point getY]}]]
                 [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] processTargeting [my jget associatedAdvancedRTSGameLayer] $dx $dy
             } else {
                 [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] processTargetingNonWayPoint [my jget associatedAdvancedRTSGameLayer] $dx $dy
-                set dx [expr {([expr {[[my jget associatedAdvancedRTSGameLayer] getXP] + [[my jget associatedAdvancedRTSGameLayer] getHalfWidth]}]) - ([expr {[[my jget currentTargetLayerInterfaceP] getXP] + [[my jget currentTargetLayerInterfaceP] getHalfWidth]}])}]
-                set dy [expr {([expr {[[my jget associatedAdvancedRTSGameLayer] getYP] + [[my jget associatedAdvancedRTSGameLayer] getHalfHeight]}]) - ([expr {[[my jget currentTargetLayerInterfaceP] getYP] + [[my jget currentTargetLayerInterfaceP] getHalfHeight]}])}]
+                set dx [jint [expr {[jint [expr {[[my jget associatedAdvancedRTSGameLayer] getXP] + [[my jget associatedAdvancedRTSGameLayer] getHalfWidth]}]] - [jint [expr {[[my jget currentTargetLayerInterfaceP] getXP] + [[my jget currentTargetLayerInterfaceP] getHalfWidth]}]]}]]
+                set dy [jint [expr {[jint [expr {[[my jget associatedAdvancedRTSGameLayer] getYP] + [[my jget associatedAdvancedRTSGameLayer] getHalfHeight]}]] - [jint [expr {[[my jget currentTargetLayerInterfaceP] getYP] + [[my jget currentTargetLayerInterfaceP] getHalfHeight]}]]}]]
             }
             [my jget associatedAdvancedRTSGameLayer] trackToDXY $dx $dy
         } else {
@@ -346,6 +369,9 @@ oo::define ::UnitWaypointBehavior2 {
                 [my jget associatedAdvancedRTSGameLayer] allStop
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -377,7 +403,7 @@ oo::define ::UnitWaypointBehavior2 {
     method runWaypointPathTask {waypointLayer} {
         my setWaypointPathsList [::UnitWaypointBehavior2::staticGet_runningWaypointPathList]
         if {[[my jget waypointPathRunnable] isRunning]} {
-            error [jexception Exception "Should never be running here"]
+            ::error [jexception Exception "Should never be running here"]
         }
         [my jget waypointPathRunnable] setRunning true
         [my jget waypointPathRunnable] setUnitLayer [my jget associatedAdvancedRTSGameLayer]
@@ -385,8 +411,9 @@ oo::define ::UnitWaypointBehavior2 {
         [my jget pathFindingThreadPool] runTask [my jget waypointPathRunnable]
     }
     
-
-    method removeWaypoint {waypointLayer reason} {
+    method removeWaypoint {args} {
+        if {[llength $args] == 2} {
+            lassign $args waypointLayer reason
         [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] removeWaypoint [my jget associatedAdvancedRTSGameLayer] [self] $waypointLayer $reason
         [my jget targetList] remove $waypointLayer
         [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] removeWaypointList [my jget associatedAdvancedRTSGameLayer] [self] [my jget targetList]
@@ -394,16 +421,22 @@ oo::define ::UnitWaypointBehavior2 {
             [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] removeWaypointClear [my jget associatedAdvancedRTSGameLayer]
             my clearTarget
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method clearTarget {} {
+    method clearTarget {args} {
+        if {[llength $args] == 0} {
         [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] clearTarget [my jget associatedAdvancedRTSGameLayer]
         my setCurrentTargetLayerInterface [::CollidableDestroyableDamageableLayer::getNullInstance]
         my setTrackingWaypoint false
         set MAX [::Integer::staticGet_MAX_VALUE]
         my setCurrentTargetDistance $MAX
         [::TrackingEventHandler::getInstance] fireEvent [[my jget associatedAdvancedRTSGameLayer] getTrackingEvent]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -423,12 +456,12 @@ oo::define ::UnitWaypointBehavior2 {
     
 
     method isCloseRange {layerInterface targetDistance} {
-        return [expr {$targetDistance < [expr {[my jget closeRange] + [$layerInterface getHalfHeight]}]}]
+        return [expr {$targetDistance < [jint [expr {[my jget closeRange] + [$layerInterface getHalfHeight]}]]}]
     }
     
 
     method isInSensorRange {layerInterface targetDistance} {
-        return [expr {$targetDistance < [expr {[my jget sensorRange] + [$layerInterface getHalfHeight]}]}]
+        return [expr {$targetDistance < [jint [expr {[my jget sensorRange] + [$layerInterface getHalfHeight]}]]}]
     }
     
 
@@ -441,20 +474,24 @@ oo::define ::UnitWaypointBehavior2 {
             $stringBuffer append " with "
             $stringBuffer append [::UnitWaypointBehavior2::staticGet_TARGET_DISTANCE]
             $stringBuffer append [[my jget commonSeps] jget SPACE]
-            $stringBuffer appendint [jint [my getCurrentTargetDistance]]
+            $stringBuffer appendint [my getCurrentTargetDistance]
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
     
-
-    method addWaypointFromUser {advancedRTSGameLayer} {
+    method addWaypointFromUser {args} {
+        if {[llength $args] == 1} {
+            lassign $args advancedRTSGameLayer
         if {[$advancedRTSGameLayer isDestroyed]} {
-            error [jexception Exception [string cat "Trying to add a dead: " [jstr $advancedRTSGameLayer]]]
+            ::error [jexception Exception [string cat "Trying to add a dead: " [jstr $advancedRTSGameLayer]]]
         }
         [[my jget associatedAdvancedRTSGameLayer] jget waypoint2LogHelperP] addWaypointFromUser [my jget associatedAdvancedRTSGameLayer] $advancedRTSGameLayer
         [my jget targetList] clear
         [my jget targetList] add $advancedRTSGameLayer
         my clearTarget
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -473,6 +510,7 @@ oo::define ::UnitWaypointBehavior2 {
         return [[my jget associatedAdvancedRTSGameLayer] buildingChase $allbinaryLayer $cellPosition]
     }
 }
+jregisterclass {org.allbinary.game.layer.unit.UnitWaypointBehavior2} ::UnitWaypointBehavior2
 
 namespace eval ::UnitWaypointBehavior2 {
     variable runningWaypointPathListValue {}
@@ -537,15 +575,14 @@ oo::class create ::UnitWaypointBehavior2_BuildingSteeringVisitor {
 }
 
 oo::define ::UnitWaypointBehavior2_BuildingSteeringVisitor {
-    method initFields_UnitWaypointBehavior2_BuildingSteeringVisitor {} {
+    method initDefaults_UnitWaypointBehavior2_BuildingSteeringVisitor {} {
+        my jset jouter {}
         my jset positionList {}
+    }
+    method initFields_UnitWaypointBehavior2_BuildingSteeringVisitor {} {
+            
             my jset positionList [::BasicArrayListD new]
         return
-    }
-
-    constructor {} {
-        next
-        my initFields_UnitWaypointBehavior2_BuildingSteeringVisitor
     }
         
 
@@ -555,7 +592,7 @@ oo::define ::UnitWaypointBehavior2_BuildingSteeringVisitor {
                 if {[expr {[[my getList] size] > 0}]} {
                     set allbinaryLayer [[my getList] get 0]
                     set cellPosition [[my getPositionList] get 0]
-                    set clear [my buildingChase $allbinaryLayer $cellPosition]
+                    set clear [[my jget jouter] buildingChase $allbinaryLayer $cellPosition]
                     if {$clear} {
                         [my getList] clear
                         [my jget positionList] clear
@@ -564,7 +601,8 @@ oo::define ::UnitWaypointBehavior2_BuildingSteeringVisitor {
                     return [[::BooleanFactory::getInstance] jget FALSE]
                 }
                 return [[::NullUtil::getInstance] jget NULL_OBJECT]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 set commonStrings [::CommonStrings::getInstance]
                 $logUtil put [$commonStrings jget EXCEPTION] [self] "visit" $e
                 return [[::NullUtil::getInstance] jget NULL_OBJECT]
@@ -575,7 +613,15 @@ oo::define ::UnitWaypointBehavior2_BuildingSteeringVisitor {
         method getPositionList {} {
             return [my jget positionList]
         }
+        
+    constructor {jouter} {
+        my initDefaults_UnitWaypointBehavior2_BuildingSteeringVisitor
+        next
+        my initFields_UnitWaypointBehavior2_BuildingSteeringVisitor
+            my jset jouter $jouter
+        }
 }
+jregisterclass {org.allbinary.game.layer.unit.UnitWaypointBehavior2_BuildingSteeringVisitor} ::UnitWaypointBehavior2_BuildingSteeringVisitor
 
 namespace eval ::UnitWaypointBehavior2_BuildingSteeringVisitor {
 }

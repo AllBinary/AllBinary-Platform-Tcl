@@ -22,10 +22,13 @@ oo::class create ::MonitorInterface {
 }
 
 oo::define ::MonitorInterface {
+    method initDefaults_MonitorInterface {} {
+    }
     method initFields_MonitorInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface} ::MonitorInterface
 
 namespace eval ::MonitorInterface {
 }

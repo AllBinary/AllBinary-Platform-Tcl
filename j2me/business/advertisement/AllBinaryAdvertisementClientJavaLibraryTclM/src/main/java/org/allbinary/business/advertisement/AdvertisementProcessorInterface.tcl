@@ -22,11 +22,14 @@ oo::class create ::AdvertisementProcessorInterface {
 }
 
 oo::define ::AdvertisementProcessorInterface {
+    method initDefaults_AdvertisementProcessorInterface {} {
+    }
     method initFields_AdvertisementProcessorInterface {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AdvertisementProcessorInterface
         next
         my initFields_AdvertisementProcessorInterface
     }
@@ -43,6 +46,7 @@ oo::define ::AdvertisementProcessorInterface {
     method stop {} {
     }
 }
+jregisterclass {org.allbinary.business.advertisement.AdvertisementProcessorInterface} ::AdvertisementProcessorInterface
 
 namespace eval ::AdvertisementProcessorInterface {
 }

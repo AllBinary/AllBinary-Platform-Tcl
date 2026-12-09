@@ -22,16 +22,20 @@ oo::class create ::BufferedIOUtil {
 }
 
 oo::define ::BufferedIOUtil {
+    method initDefaults_BufferedIOUtil {} {
+    }
     method initFields_BufferedIOUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BufferedIOUtil
         next
         my initFields_BufferedIOUtil
     }
     
 }
+jregisterclass {org.allbinary.logic.io.BufferedIOUtil} ::BufferedIOUtil
 
 namespace eval ::BufferedIOUtil {
     proc copy {backupFile backupFileBak} {

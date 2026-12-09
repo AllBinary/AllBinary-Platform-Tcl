@@ -23,18 +23,20 @@ oo::class create ::WaypointInfoHudPaintable {
 }
 
 oo::define ::WaypointInfoHudPaintable {
-    method initFields_WaypointInfoHudPaintable {} {
+    method initDefaults_WaypointInfoHudPaintable {} {
         my jset keyvalueDrawString {}
         my jset rtsLayerP {}
         my jset textLine2Y 0
+    }
+    method initFields_WaypointInfoHudPaintable {} {
         
         my jset rtsLayerP [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]
-        my jset textLine2Y 0
+        
         return
     }
     
-
     constructor {} {
+        my initDefaults_WaypointInfoHudPaintable
         next
         my initFields_WaypointInfoHudPaintable
         my jset keyvalueDrawString [::KeyValueDrawString new "Owner: " [my jget textX]]
@@ -42,9 +44,9 @@ oo::define ::WaypointInfoHudPaintable {
     
 
     method updateMeasurement {graphics} {
-        next $graphics
+        my [jsupermethod [self class] updateMeasurement] $graphics
         set font [$graphics getFont]
-        my jset textLine2Y ([expr {[my jget y] + [$font getHeight]}])
+        my jset textLine2Y [expr {[my jget y] + [$font getHeight]}]
     }
     
 
@@ -65,13 +67,18 @@ oo::define ::WaypointInfoHudPaintable {
         return [my jget rtsLayerP]
     }
     
-
-    method paint {graphics} {
-        next $graphics
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
+        my [jsupermethod [self class] paint] $graphics
         [my jget keyvalueDrawString] paint $graphics [my jget textLine2Y]
         [my getAnimationInterface] paintXY $graphics [my jget imageX] [my jget y]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable} ::WaypointInfoHudPaintable
 
 namespace eval ::WaypointInfoHudPaintable {
 }

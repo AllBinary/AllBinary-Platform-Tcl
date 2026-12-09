@@ -22,18 +22,20 @@ oo::class create ::ReverseVelocityBoundsVisitor {
 }
 
 oo::define ::ReverseVelocityBoundsVisitor {
-    method initFields_ReverseVelocityBoundsVisitor {} {
+    method initDefaults_ReverseVelocityBoundsVisitor {} {
         my jset logUtil {}
         my jset velocityInterface {}
         my jset layerInterface {}
+    }
+    method initFields_ReverseVelocityBoundsVisitor {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
         return
     }
     
-
     constructor {layerInterface} {
+        my initDefaults_ReverseVelocityBoundsVisitor
         next
         my initFields_ReverseVelocityBoundsVisitor
         my jset layerInterface $layerInterface
@@ -79,6 +81,7 @@ oo::define ::ReverseVelocityBoundsVisitor {
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.ReverseVelocityBoundsVisitor} ::ReverseVelocityBoundsVisitor {::BoundsVisitorInterface}
 
 namespace eval ::ReverseVelocityBoundsVisitor {
 }

@@ -22,35 +22,42 @@ oo::class create ::RTSPlayerLayerInterface {
 }
 
 oo::define ::RTSPlayerLayerInterface {
+    method initDefaults_RTSPlayerLayerInterface {} {
+    }
     method initFields_RTSPlayerLayerInterface {} {
         return
     }
     
 
     method getCapital {} {
-        error [jexception AbstractMethodError getCapital]
+        ::error [jexception AbstractMethodError getCapital]
     }
     
 
     method getRTSFormInput {} {
-        error [jexception AbstractMethodError getRTSFormInput]
+        ::error [jexception AbstractMethodError getRTSFormInput]
     }
     
-
-    method add {sound} {
-        error [jexception AbstractMethodError add]
+    method add {args} {
+        if {[llength $args] == 1} {
+            lassign $args sound
+        ::error [jexception AbstractMethodError add]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method getPlayerOwnedRTSLayers {} {
-        error [jexception AbstractMethodError getPlayerOwnedRTSLayers]
+        ::error [jexception AbstractMethodError getPlayerOwnedRTSLayers]
     }
     
 
     method implmentsArtificialIntelligenceCompositeInterface {} {
-        error [jexception AbstractMethodError implmentsArtificialIntelligenceCompositeInterface]
+        ::error [jexception AbstractMethodError implmentsArtificialIntelligenceCompositeInterface]
     }
 }
+jregisterclass {org.allbinary.game.layer.RTSPlayerLayerInterface} ::RTSPlayerLayerInterface {::GameNotificationHudCompositeInterface ::BuildMenuCompositeInterface ::PlayerGameInputCompositeInterface ::DestroyedEventListenerInterface ::TickableInterface ::PathFindingLayerInterface}
 
 namespace eval ::RTSPlayerLayerInterface {
 }

@@ -23,12 +23,14 @@ oo::class create ::HealthBarTwodAnimation {
 }
 
 oo::define ::HealthBarTwodAnimation {
+    method initDefaults_HealthBarTwodAnimation {} {
+    }
     method initFields_HealthBarTwodAnimation {} {
         return
     }
     
-
     constructor {layerInterface location} {
+        my initDefaults_HealthBarTwodAnimation
         next $layerInterface $location
         my initFields_HealthBarTwodAnimation
     }
@@ -37,9 +39,10 @@ oo::define ::HealthBarTwodAnimation {
     method paintXY {graphics x y} {
         set ax [[[my jget allbinaryLayer] getViewPosition] getX]
         [my jget basicSetColorUtil] setBasicColorP3 $graphics [my jget basicColor] [my jget colorP]
-        $graphics fillRect $ax [expr {[my getY] - 1}] [my jget x2] [my jget thickness]
+        $graphics fillRect $ax [jint [expr {[my getY] - 1}]] [my jget x2] [my jget thickness]
     }
 }
+jregisterclass {org.allbinary.game.health.HealthBarTwodAnimation} ::HealthBarTwodAnimation
 
 namespace eval ::HealthBarTwodAnimation {
 }

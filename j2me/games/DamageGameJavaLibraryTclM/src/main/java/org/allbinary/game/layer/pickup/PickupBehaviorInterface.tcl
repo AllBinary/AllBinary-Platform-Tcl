@@ -22,20 +22,23 @@ oo::class create ::PickupBehaviorInterface {
 }
 
 oo::define ::PickupBehaviorInterface {
+    method initDefaults_PickupBehaviorInterface {} {
+    }
     method initFields_PickupBehaviorInterface {} {
         return
     }
     
 
     method doPickup {pickupProcessorInterface} {
-        error [jexception AbstractMethodError doPickup]
+        ::error [jexception AbstractMethodError doPickup]
     }
     
 
     method doPickupLayer {pickupLayerInterface} {
-        error [jexception AbstractMethodError doPickupLayer]
+        ::error [jexception AbstractMethodError doPickupLayer]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.PickupBehaviorInterface} ::PickupBehaviorInterface
 
 namespace eval ::PickupBehaviorInterface {
 }

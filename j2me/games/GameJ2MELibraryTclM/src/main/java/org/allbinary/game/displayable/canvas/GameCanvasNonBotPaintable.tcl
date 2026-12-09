@@ -23,24 +23,31 @@ oo::class create ::GameCanvasNonBotPaintable {
 }
 
 oo::define ::GameCanvasNonBotPaintable {
-    method initFields_GameCanvasNonBotPaintable {} {
+    method initDefaults_GameCanvasNonBotPaintable {} {
         my jset gameCanvas {}
+    }
+    method initFields_GameCanvasNonBotPaintable {} {
         
         return
     }
     
-
     constructor {gameCanvas} {
+        my initDefaults_GameCanvasNonBotPaintable
         next
         my initFields_GameCanvasNonBotPaintable
         my jset gameCanvas $gameCanvas
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget gameCanvas] nonBotPaint $graphics
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameCanvasNonBotPaintable} ::GameCanvasNonBotPaintable
 
 namespace eval ::GameCanvasNonBotPaintable {
 }

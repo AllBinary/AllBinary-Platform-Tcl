@@ -22,18 +22,21 @@ oo::class create ::GameLayerUtil {
 }
 
 oo::define ::GameLayerUtil {
+    method initDefaults_GameLayerUtil {} {
+    }
     method initFields_GameLayerUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameLayerUtil
         next
         my initFields_GameLayerUtil
     }
     
     
 }
+jregisterclass {org.allbinary.game.layer.GameLayerUtil} ::GameLayerUtil
 
 namespace eval ::GameLayerUtil {
     proc isOnScreen {layer} {

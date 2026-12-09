@@ -22,11 +22,14 @@ oo::class create ::AllBinaryTiledLayerFactory {
 }
 
 oo::define ::AllBinaryTiledLayerFactory {
+    method initDefaults_AllBinaryTiledLayerFactory {} {
+    }
     method initFields_AllBinaryTiledLayerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AllBinaryTiledLayerFactory
         next
         my initFields_AllBinaryTiledLayerFactory
     }
@@ -35,7 +38,7 @@ oo::define ::AllBinaryTiledLayerFactory {
     method getInstance {raceTrackInfo raceTrackData} {
         set allbinaryTiledLayer {}
         set tiledLayer [[::TiledLayerFactory new] getInstance $raceTrackData]
-        set allbinaryTiledLayer [::AllBinaryJ2METiledLayer new [$raceTrackData getId] $tiledLayer [$raceTrackData getMapArray] [[[::BasicColorFactory::getInstance] jget RED] intValue]]
+        set allbinaryTiledLayer [::AllBinaryJ2METiledLayer new [$raceTrackData getId] $tiledLayer [$raceTrackData getMapArray] [junbox [[::BasicColorFactory::getInstance] jget RED] intValue]]
         $allbinaryTiledLayer setCells [$raceTrackData getMapArray]
         return $allbinaryTiledLayer
     }
@@ -44,11 +47,12 @@ oo::define ::AllBinaryTiledLayerFactory {
     method getMiniInstance {raceTrackData} {
         set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
         set tiledLayer [[::TiledLayerFactory new] getMiniInstance $raceTrackData]
-        set allbinaryTiledLayer [::AllBinaryJ2METiledLayer new [$smallIntegerSingletonFactory getAt [expr {[expr {[[$raceTrackData getId] intValue] + 100}] + 1}]] $tiledLayer [$raceTrackData getMapArray] [[[::BasicColorFactory::getInstance] jget RED] intValue]]
+        set allbinaryTiledLayer [::AllBinaryJ2METiledLayer new [$smallIntegerSingletonFactory getAt [jint [expr {[jint [expr {[junbox [$raceTrackData getId] intValue] + 100}]] + 1}]]] $tiledLayer [$raceTrackData getMapArray] [junbox [[::BasicColorFactory::getInstance] jget RED] intValue]]
         $allbinaryTiledLayer setCells [$raceTrackData getMapArray]
         return $allbinaryTiledLayer
     }
 }
+jregisterclass {org.allbinary.game.layer.AllBinaryTiledLayerFactory} ::AllBinaryTiledLayerFactory {::AllBinaryTiledLayerFactoryInterface}
 
 namespace eval ::AllBinaryTiledLayerFactory {
 }

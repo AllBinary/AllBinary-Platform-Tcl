@@ -22,10 +22,13 @@ oo::class create ::BasicEventListenerInterface {
 }
 
 oo::define ::BasicEventListenerInterface {
+    method initDefaults_BasicEventListenerInterface {} {
+    }
     method initFields_BasicEventListenerInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.logic.util.event.BasicEventListenerInterface} ::BasicEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::BasicEventListenerInterface {
 }

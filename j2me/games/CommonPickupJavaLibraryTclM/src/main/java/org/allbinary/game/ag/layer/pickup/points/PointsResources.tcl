@@ -22,11 +22,13 @@ oo::class create ::PointsResources {
 }
 
 oo::define ::PointsResources {
-    method initFields_PointsResources {} {
+    method initDefaults_PointsResources {} {
         my jset RESOURCE {}
         my jset RESOURCE_2 {}
         my jset RESOURCE_3 {}
         my jset RESOURCE_4 {}
+    }
+    method initFields_PointsResources {} {
         my jset RESOURCE "points_drop_20_by_20.png"
         my jset RESOURCE_2 "points_2_drop_20_by_20.png"
         my jset RESOURCE_3 "points_3_drop_20_by_20.png"
@@ -34,13 +36,14 @@ oo::define ::PointsResources {
         return
     }
     
-
     constructor {} {
+        my initDefaults_PointsResources
         next
         my initFields_PointsResources
     }
     
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.points.PointsResources} ::PointsResources
 
 namespace eval ::PointsResources {
     variable SINGLETONValue {}

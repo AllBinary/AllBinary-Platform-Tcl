@@ -23,16 +23,19 @@ oo::class create ::ImageAnimationSingletonInterfaceFactory {
 }
 
 oo::define ::ImageAnimationSingletonInterfaceFactory {
+    method initDefaults_ImageAnimationSingletonInterfaceFactory {} {
+    }
     method initFields_ImageAnimationSingletonInterfaceFactory {} {
         return
     }
     
-
     constructor {animationInterface width height} {
+        my initDefaults_ImageAnimationSingletonInterfaceFactory
         next [::ImageAnimation new [[::AnimationFrameToImageUtil::getInstance] getInstanceWH $width $height $animationInterface] [::AnimationBehavior::getInstance]]
         my initFields_ImageAnimationSingletonInterfaceFactory
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageAnimationSingletonInterfaceFactory} ::ImageAnimationSingletonInterfaceFactory
 
 namespace eval ::ImageAnimationSingletonInterfaceFactory {
 }

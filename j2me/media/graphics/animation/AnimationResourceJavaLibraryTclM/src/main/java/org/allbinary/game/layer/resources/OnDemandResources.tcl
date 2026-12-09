@@ -22,14 +22,16 @@ oo::class create ::OnDemandResources {
 }
 
 oo::define ::OnDemandResources {
-    method initFields_OnDemandResources {} {
+    method initDefaults_OnDemandResources {} {
         my jset logUtil {}
+    }
+    method initFields_OnDemandResources {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_OnDemandResources
         next
         my initFields_OnDemandResources
     }
@@ -47,6 +49,7 @@ oo::define ::OnDemandResources {
         return 0
     }
 }
+jregisterclass {org.allbinary.game.layer.resources.OnDemandResources} ::OnDemandResources
 
 namespace eval ::OnDemandResources {
     variable NULL_ON_DEMAND_RESOURCESValue {}

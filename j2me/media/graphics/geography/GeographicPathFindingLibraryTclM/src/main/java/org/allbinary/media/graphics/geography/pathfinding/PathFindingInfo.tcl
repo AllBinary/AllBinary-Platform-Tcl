@@ -22,11 +22,13 @@ oo::class create ::PathFindingInfo {
 }
 
 oo::define ::PathFindingInfo {
-    method initFields_PathFindingInfo {} {
+    method initDefaults_PathFindingInfo {} {
         my jset pathFinder {}
         my jset startPathFindingNodeList {}
         my jset endPathFindingNodeList {}
         my jset pathFindingNodeCostInfoFactoryInterface {}
+    }
+    method initFields_PathFindingInfo {} {
         my jset pathFinder [::GeographicPathFinderBase::staticGet_NULL_GEOGRAPHIC_PATH_FINDER_BASE]
         
         
@@ -34,8 +36,8 @@ oo::define ::PathFindingInfo {
         return
     }
     
-
     constructor {pathFindingNodeCostInfoFactoryInterface startPathFindingNodeList endPathFindingNodeList} {
+        my initDefaults_PathFindingInfo
         next
         my initFields_PathFindingInfo
         my jset pathFindingNodeCostInfoFactoryInterface $pathFindingNodeCostInfoFactoryInterface
@@ -78,6 +80,7 @@ oo::define ::PathFindingInfo {
         return [my jget pathFindingNodeCostInfoFactoryInterface]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo} ::PathFindingInfo {::PathFindingInfoInterface}
 
 namespace eval ::PathFindingInfo {
     variable NULL_PATH_FINDING_INFOValue {}

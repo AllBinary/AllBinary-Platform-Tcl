@@ -22,11 +22,14 @@ oo::class create ::PaintableFactory {
 }
 
 oo::define ::PaintableFactory {
+    method initDefaults_PaintableFactory {} {
+    }
     method initFields_PaintableFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PaintableFactory
         next
         my initFields_PaintableFactory
     }
@@ -36,6 +39,7 @@ oo::define ::PaintableFactory {
         return [::NullPaintable::getInstance]
     }
 }
+jregisterclass {org.allbinary.graphics.paint.PaintableFactory} ::PaintableFactory
 
 namespace eval ::PaintableFactory {
 }

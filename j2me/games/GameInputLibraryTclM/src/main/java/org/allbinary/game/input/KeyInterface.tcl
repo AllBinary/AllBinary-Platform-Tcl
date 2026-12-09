@@ -22,30 +22,33 @@ oo::class create ::KeyInterface {
 }
 
 oo::define ::KeyInterface {
+    method initDefaults_KeyInterface {} {
+    }
     method initFields_KeyInterface {} {
         return
     }
     
 
     method keyPressed {keyCode} {
-        error [jexception AbstractMethodError keyPressed]
+        ::error [jexception AbstractMethodError keyPressed]
     }
     
 
     method keyReleased {keyCode} {
-        error [jexception AbstractMethodError keyReleased]
+        ::error [jexception AbstractMethodError keyReleased]
     }
     
 
     method keyPressedByDevice {keyCode deviceId} {
-        error [jexception AbstractMethodError keyPressedByDevice]
+        ::error [jexception AbstractMethodError keyPressedByDevice]
     }
     
 
     method keyReleasedByDevice {keyCode deviceId} {
-        error [jexception AbstractMethodError keyReleasedByDevice]
+        ::error [jexception AbstractMethodError keyReleasedByDevice]
     }
 }
+jregisterclass {org.allbinary.game.input.KeyInterface} ::KeyInterface
 
 namespace eval ::KeyInterface {
 }

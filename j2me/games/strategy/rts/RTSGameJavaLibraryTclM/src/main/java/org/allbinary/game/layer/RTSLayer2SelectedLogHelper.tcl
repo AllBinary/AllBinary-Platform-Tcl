@@ -23,10 +23,12 @@ oo::class create ::RTSLayer2SelectedLogHelper {
 }
 
 oo::define ::RTSLayer2SelectedLogHelper {
-    method initFields_RTSLayer2SelectedLogHelper {} {
+    method initDefaults_RTSLayer2SelectedLogHelper {} {
         my jset logUtil {}
         my jset TRACK_TO_FIRE_OR_MOVE {}
         my jset BUILDING_CHASE {}
+    }
+    method initFields_RTSLayer2SelectedLogHelper {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset TRACK_TO_FIRE_OR_MOVE "trackTo:fireOrMove"
         my jset BUILDING_CHASE "buildingChase"
@@ -34,6 +36,7 @@ oo::define ::RTSLayer2SelectedLogHelper {
     }
 
     constructor {} {
+        my initDefaults_RTSLayer2SelectedLogHelper
         next
         my initFields_RTSLayer2SelectedLogHelper
     }
@@ -41,54 +44,63 @@ oo::define ::RTSLayer2SelectedLogHelper {
     
 
     method steeringUp {pathFindingLayerInterface} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Up"] toString] [self] [my jget TRACK_TO_FIRE_OR_MOVE]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Up"]] [self] [my jget TRACK_TO_FIRE_OR_MOVE]
     }
     
 
     method steeringFireOrStop {pathFindingLayerInterface} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Fire/All Stop"] toString] [self] [my jget TRACK_TO_FIRE_OR_MOVE]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Fire/All Stop"]] [self] [my jget TRACK_TO_FIRE_OR_MOVE]
     }
     
 
     method buildingAbove {pathFindingLayerInterface} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " Building Above"] toString] [self] [my jget BUILDING_CHASE]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " Building Above"]] [self] [my jget BUILDING_CHASE]
     }
     
 
     method buildingChaseLeft {pathFindingLayerInterface angle} {
-        [my jget logUtil] putF [[[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Going Left: "] appendint $angle] toString] [self] [my jget BUILDING_CHASE]
+        [my jget logUtil] putF [jstr [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Going Left: "] appendint $angle]] [self] [my jget BUILDING_CHASE]
     }
     
 
     method buildingChaseRight {pathFindingLayerInterface angle} {
-        [my jget logUtil] putF [[[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Going Right: "] appendint $angle] toString] [self] [my jget BUILDING_CHASE]
+        [my jget logUtil] putF [jstr [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Going Right: "] appendint $angle]] [self] [my jget BUILDING_CHASE]
     }
     
 
     method buildingDown {pathFindingLayerInterface} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " Building Below"] toString] [self] [my jget BUILDING_CHASE]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " Building Below"]] [self] [my jget BUILDING_CHASE]
     }
     
 
     method buildingChaseDown {pathFindingLayerInterface angle} {
-        [my jget logUtil] putF [[[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Going Down: "] appendint $angle] toString] [self] [my jget BUILDING_CHASE]
+        [my jget logUtil] putF [jstr [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Going Down: "] appendint $angle]] [self] [my jget BUILDING_CHASE]
     }
     
 
     method buildingChaseUp {pathFindingLayerInterface angle} {
-        [my jget logUtil] putF [[[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Going Up: "] appendint $angle] toString] [self] [my jget BUILDING_CHASE]
+        [my jget logUtil] putF [jstr [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " steering - Going Up: "] appendint $angle]] [self] [my jget BUILDING_CHASE]
     }
     
-
-    method buildingLeft {pathFindingLayerInterface} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " Building Left"] toString] [self] [my jget BUILDING_CHASE]
+    method buildingLeft {args} {
+        if {[llength $args] == 1} {
+            lassign $args pathFindingLayerInterface
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " Building Left"]] [self] [my jget BUILDING_CHASE]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method buildingRight {pathFindingLayerInterface} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " Building Right"] toString] [self] [my jget BUILDING_CHASE]
+    method buildingRight {args} {
+        if {[llength $args] == 1} {
+            lassign $args pathFindingLayerInterface
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$pathFindingLayerInterface getName]] append " Building Right"]] [self] [my jget BUILDING_CHASE]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.RTSLayer2SelectedLogHelper} ::RTSLayer2SelectedLogHelper
 
 namespace eval ::RTSLayer2SelectedLogHelper {
     variable instanceCValue {}

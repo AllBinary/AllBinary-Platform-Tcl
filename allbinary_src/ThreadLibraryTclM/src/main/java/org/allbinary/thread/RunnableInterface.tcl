@@ -22,25 +22,28 @@ oo::class create ::RunnableInterface {
 }
 
 oo::define ::RunnableInterface {
+    method initDefaults_RunnableInterface {} {
+    }
     method initFields_RunnableInterface {} {
         return
     }
     
 
     method isRunning {} {
-        error [jexception AbstractMethodError isRunning]
+        ::error [jexception AbstractMethodError isRunning]
     }
     
 
     method setRunning {isRunning} {
-        error [jexception AbstractMethodError setRunning]
+        ::error [jexception AbstractMethodError setRunning]
     }
     
 
     method setThread {thread} {
-        error [jexception AbstractMethodError setThread]
+        ::error [jexception AbstractMethodError setThread]
     }
 }
+jregisterclass {org.allbinary.thread.RunnableInterface} ::RunnableInterface {::Runnable}
 
 namespace eval ::RunnableInterface {
 }

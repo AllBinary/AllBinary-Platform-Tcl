@@ -23,14 +23,16 @@ oo::class create ::ScoreableAddOnlyForHud {
 }
 
 oo::define ::ScoreableAddOnlyForHud {
-    method initFields_ScoreableAddOnlyForHud {} {
+    method initDefaults_ScoreableAddOnlyForHud {} {
         my jset scoreHudWidget {}
+    }
+    method initFields_ScoreableAddOnlyForHud {} {
         
         return
     }
     
-
     constructor {scoreVectorGraphic} {
+        my initDefaults_ScoreableAddOnlyForHud
         next 0
         my initFields_ScoreableAddOnlyForHud
         my jset scoreHudWidget $scoreVectorGraphic
@@ -43,7 +45,7 @@ oo::define ::ScoreableAddOnlyForHud {
     
 
     method addPoints {points} {
-        next $points
+        my [jsupermethod [self class] addPoints] $points
         [my getScoreHudWidget] add $points
     }
     
@@ -52,6 +54,7 @@ oo::define ::ScoreableAddOnlyForHud {
         return [my jget scoreHudWidget]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.score.ScoreableAddOnlyForHud} ::ScoreableAddOnlyForHud
 
 namespace eval ::ScoreableAddOnlyForHud {
 }

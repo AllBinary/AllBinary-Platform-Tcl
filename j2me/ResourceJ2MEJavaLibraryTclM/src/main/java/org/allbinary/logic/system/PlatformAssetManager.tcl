@@ -22,11 +22,14 @@ oo::class create ::PlatformAssetManager {
 }
 
 oo::define ::PlatformAssetManager {
+    method initDefaults_PlatformAssetManager {} {
+    }
     method initFields_PlatformAssetManager {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PlatformAssetManager
         next
         my initFields_PlatformAssetManager
     }
@@ -39,6 +42,7 @@ oo::define ::PlatformAssetManager {
         return $inputStream
     }
 }
+jregisterclass {org.allbinary.logic.system.PlatformAssetManager} ::PlatformAssetManager
 
 namespace eval ::PlatformAssetManager {
     variable instanceValue {}

@@ -22,7 +22,7 @@ oo::class create ::UpdateMyFontProperties {
 }
 
 oo::define ::UpdateMyFontProperties {
-    method initFields_UpdateMyFontProperties {} {
+    method initDefaults_UpdateMyFontProperties {} {
         my jset actionStringArray {}
         my jset keymappingBeginWidthArray {}
         my jset actionStringDeltaXArray {}
@@ -30,21 +30,25 @@ oo::define ::UpdateMyFontProperties {
         my jset sepArray {}
         my jset sepWidthArray {}
         my jset charHeight 0
+    }
+    method initFields_UpdateMyFontProperties {} {
         my jset actionStringArray [[::StringUtil::getInstance] getArrayInstance]
         my jset keymappingBeginWidthArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY]
         my jset actionStringDeltaXArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY]
         my jset inputDeltaXArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY]
         my jset sepArray [[::StringUtil::getInstance] jget ONE_EMPTY_STRING_ARRAY_OF_ARRAYS]
         my jset sepWidthArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY]
-        my jset charHeight 0
+        
         return
     }
 
     constructor {} {
+        my initDefaults_UpdateMyFontProperties
         next
         my initFields_UpdateMyFontProperties
     }
 }
+jregisterclass {org.allbinary.game.paint.help.UpdateMyFontProperties} ::UpdateMyFontProperties
 
 namespace eval ::UpdateMyFontProperties {
 }

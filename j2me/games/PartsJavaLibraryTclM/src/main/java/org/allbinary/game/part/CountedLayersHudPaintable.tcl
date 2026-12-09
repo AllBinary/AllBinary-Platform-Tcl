@@ -22,7 +22,7 @@ oo::class create ::CountedLayersHudPaintable {
 }
 
 oo::define ::CountedLayersHudPaintable {
-    method initFields_CountedLayersHudPaintable {} {
+    method initDefaults_CountedLayersHudPaintable {} {
         my jset displayInfoSingleton {}
         my jset partInterfaceArray {}
         my jset countedTotalStringColor 0
@@ -31,6 +31,8 @@ oo::define ::CountedLayersHudPaintable {
         my jset dropSize 0
         my jset myFontProcessor {}
         my jset height 0
+    }
+    method initFields_CountedLayersHudPaintable {} {
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
         
         
@@ -38,12 +40,12 @@ oo::define ::CountedLayersHudPaintable {
         
         
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
-        my jset height 0
+        
         return
     }
     
-
     constructor {partInterfaceArray dropSize startIndex countedTotalStringColor countedPartsBorder} {
+        my initDefaults_CountedLayersHudPaintable
         next
         my initFields_CountedLayersHudPaintable
         my jset partInterfaceArray $partInterfaceArray
@@ -84,19 +86,19 @@ oo::define ::CountedLayersHudPaintable {
             if {[expr {[$countedLayerInterfaceFactory getTotal] > 0}]} {
                 set pickedUpLayerInterfaceFactoryInterface [$countedLayerInterfaceFactory getCountedPickedUpLayerInterfaceFactory]
                 set layerInterface [$pickedUpLayerInterfaceFactoryInterface getIconLayer]
-                set y [jint [expr {40 + ([jint [expr {$count * [my jget height]}]])}]]
+                set y [jint [expr {40 + [jint [expr {$count * [my jget height]}]]}]]
                 $layerInterface setPosition $widthEdge $y [$layerInterface getZP]
                 $layerInterface paint $graphics
                 $graphics setColor [my jget countedTotalStringColor]
                 $countedLayerInterfaceFactory paint $graphics
                 set charArray [$countedLayerInterfaceFactory getTotalString]
-                $graphics drawChars $charArray 0 [$charArray length] [expr {$widthEdge - [$countedLayerInterfaceFactory getXOffset]}] $y 0
+                $graphics drawChars $charArray 0 [$charArray length] [jint [expr {$widthEdge - [$countedLayerInterfaceFactory getXOffset]}]] $y 0
                 jpostincr count 1
             }
         }
         if {[expr {$count > 0}]} {
             $graphics setColor [my jget countedPartsBorder]
-            $graphics drawRect [jint [expr {$lastWidth - ([jint [expr {[::CountedLayersHudPaintable::staticGet_XXStringWidth] + [my jget dropSize]}]])}]] 40 [jint [expr {[::CountedLayersHudPaintable::staticGet_XXStringWidth] + [my jget dropSize]}]] [jint [expr {([jint [expr {$count * [my jget height]}]]) + 3}]]
+            $graphics drawRect [jint [expr {$lastWidth - [jint [expr {[::CountedLayersHudPaintable::staticGet_XXStringWidth] + [my jget dropSize]}]]}]] 40 [jint [expr {[::CountedLayersHudPaintable::staticGet_XXStringWidth] + [my jget dropSize]}]] [jint [expr {[jint [expr {$count * [my jget height]}]] + 3}]]
         }
     }
     
@@ -104,6 +106,7 @@ oo::define ::CountedLayersHudPaintable {
     method paintThreed {graphics} {
     }
 }
+jregisterclass {org.allbinary.game.part.CountedLayersHudPaintable} ::CountedLayersHudPaintable {::PaintableInterface ::UpdateMyFontInterface}
 
 namespace eval ::CountedLayersHudPaintable {
     variable XXStringWidthValue {}

@@ -74,7 +74,7 @@ oo::define ::Sound {
         }
     }
 }
-jregisterclass {org.allbinary.media.audio.Sound} ::Sound
+jregisterclass {org.allbinary.media.audio.Sound} ::Sound {::SoundInterface ::Runnable}
 
 namespace eval ::Sound {
 }

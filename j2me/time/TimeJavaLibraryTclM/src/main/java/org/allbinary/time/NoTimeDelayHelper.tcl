@@ -23,12 +23,14 @@ oo::class create ::NoTimeDelayHelper {
 }
 
 oo::define ::NoTimeDelayHelper {
+    method initDefaults_NoTimeDelayHelper {} {
+    }
     method initFields_NoTimeDelayHelper {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NoTimeDelayHelper
         next 0
         my initFields_NoTimeDelayHelper
     }
@@ -53,6 +55,7 @@ oo::define ::NoTimeDelayHelper {
         return true
     }
 }
+jregisterclass {org.allbinary.time.NoTimeDelayHelper} ::NoTimeDelayHelper
 
 namespace eval ::NoTimeDelayHelper {
     variable SINGLETONValue {}

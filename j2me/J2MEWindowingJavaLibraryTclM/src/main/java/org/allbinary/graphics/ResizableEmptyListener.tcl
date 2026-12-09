@@ -22,11 +22,14 @@ oo::class create ::ResizableEmptyListener {
 }
 
 oo::define ::ResizableEmptyListener {
+    method initDefaults_ResizableEmptyListener {} {
+    }
     method initFields_ResizableEmptyListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ResizableEmptyListener
         next
         my initFields_ResizableEmptyListener
     }
@@ -35,6 +38,7 @@ oo::define ::ResizableEmptyListener {
     method onResizable {isResizable} {
     }
 }
+jregisterclass {org.allbinary.graphics.ResizableEmptyListener} ::ResizableEmptyListener {::ResizableListenerInterface}
 
 namespace eval ::ResizableEmptyListener {
 }

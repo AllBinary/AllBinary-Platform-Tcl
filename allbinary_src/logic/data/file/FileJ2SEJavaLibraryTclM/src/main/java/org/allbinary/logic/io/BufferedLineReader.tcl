@@ -22,14 +22,16 @@ oo::class create ::BufferedLineReader {
 }
 
 oo::define ::BufferedLineReader {
-    method initFields_BufferedLineReader {} {
+    method initDefaults_BufferedLineReader {} {
         my jset tmpIn {}
+    }
+    method initFields_BufferedLineReader {} {
         
         return
     }
     
-
     constructor {file} {
+        my initDefaults_BufferedLineReader
         next
         my initFields_BufferedLineReader
         my jset tmpIn [::BufferedReader new [::FileReader new [::AbFileNativeUtil::get $file]]]
@@ -59,6 +61,7 @@ oo::define ::BufferedLineReader {
         return 0
     }
 }
+jregisterclass {org.allbinary.logic.io.BufferedLineReader} ::BufferedLineReader
 
 namespace eval ::BufferedLineReader {
 }

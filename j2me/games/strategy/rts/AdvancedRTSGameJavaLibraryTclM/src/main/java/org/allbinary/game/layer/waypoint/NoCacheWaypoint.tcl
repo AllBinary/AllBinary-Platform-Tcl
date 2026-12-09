@@ -23,14 +23,16 @@ oo::class create ::NoCacheWaypoint {
 }
 
 oo::define ::NoCacheWaypoint {
-    method initFields_NoCacheWaypoint {} {
+    method initDefaults_NoCacheWaypoint {} {
         my jset ownerLayer {}
+    }
+    method initFields_NoCacheWaypoint {} {
         
         return
     }
     
-
     constructor {ownerLayer sound} {
+        my initDefaults_NoCacheWaypoint
         next $sound
         my initFields_NoCacheWaypoint
         my jset ownerLayer $ownerLayer
@@ -38,7 +40,7 @@ oo::define ::NoCacheWaypoint {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
-        next $allBinaryGameLayerManager
+        my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
     }
     
 
@@ -80,7 +82,7 @@ oo::define ::NoCacheWaypoint {
             if {[[my jget ownerLayer] shouldHandleStartSameAsEnd]} {
                 return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
             } else {
-                error [jexception Exception [string cat "Start should not be End: " [jstr $endGeographicMapCellPosition]]]
+                ::error [jexception Exception [string cat "Start should not be End: " [jstr $endGeographicMapCellPosition]]]
             }
         }
         set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
@@ -95,7 +97,7 @@ oo::define ::NoCacheWaypoint {
         set pathFindingInfo [[::PathFindingInfoFactory::getInstance] getInstancePathFindingInfo $raceTrackGeographicMap $customMapArray]
         set list [[::PathGenerator::getInstance] getInstanceNoCache $geographicMapInterface $pathFindingInfo 2]
         if {[expr {[$list size] < 1}]} {
-            error [jexception Exception "Path may have been cleared by clearing caching"]
+            ::error [jexception Exception "Path may have been cleared by clearing caching"]
         }
         return $list
     }
@@ -135,6 +137,7 @@ oo::define ::NoCacheWaypoint {
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.NoCacheWaypoint} ::NoCacheWaypoint {::BuildingEventListenerInterface}
 
 namespace eval ::NoCacheWaypoint {
 }

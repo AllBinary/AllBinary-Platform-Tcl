@@ -22,15 +22,18 @@ oo::class create ::SelectRTSLayerVisitorFactoryInterface {
 }
 
 oo::define ::SelectRTSLayerVisitorFactoryInterface {
+    method initDefaults_SelectRTSLayerVisitorFactoryInterface {} {
+    }
     method initFields_SelectRTSLayerVisitorFactoryInterface {} {
         return
     }
     
 
     method create {selectedRTSLayersPlayerGameInput} {
-        error [jexception AbstractMethodError create]
+        ::error [jexception AbstractMethodError create]
     }
 }
+jregisterclass {org.allbinary.game.input.SelectRTSLayerVisitorFactoryInterface} ::SelectRTSLayerVisitorFactoryInterface
 
 namespace eval ::SelectRTSLayerVisitorFactoryInterface {
 }

@@ -22,30 +22,34 @@ oo::class create ::PickedUpLayerInterfaceFactoryBase {
 }
 
 oo::define ::PickedUpLayerInterfaceFactoryBase {
+    method initDefaults_PickedUpLayerInterfaceFactoryBase {} {
+    }
     method initFields_PickedUpLayerInterfaceFactoryBase {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PickedUpLayerInterfaceFactoryBase
         next
         my initFields_PickedUpLayerInterfaceFactoryBase
     }
     
 
     method getIconLayer {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getAnimationInterface {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getPickedUpLayerType {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryBase} ::PickedUpLayerInterfaceFactoryBase {::PickedUpLayerInterfaceFactoryInterface}
 
 namespace eval ::PickedUpLayerInterfaceFactoryBase {
     variable NULL_PICKED_UP_LAYER_FACTORY_BASEValue {}

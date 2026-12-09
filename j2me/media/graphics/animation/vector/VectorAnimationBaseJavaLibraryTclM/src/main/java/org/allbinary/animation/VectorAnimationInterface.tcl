@@ -22,15 +22,18 @@ oo::class create ::VectorAnimationInterface {
 }
 
 oo::define ::VectorAnimationInterface {
+    method initDefaults_VectorAnimationInterface {} {
+    }
     method initFields_VectorAnimationInterface {} {
         return
     }
     
 
     method getPoints {frame} {
-        error [jexception AbstractMethodError getPoints]
+        ::error [jexception AbstractMethodError getPoints]
     }
 }
+jregisterclass {org.allbinary.animation.VectorAnimationInterface} ::VectorAnimationInterface {::IndexedAnimationInterface ::ColorCompositeInterface}
 
 namespace eval ::VectorAnimationInterface {
 }

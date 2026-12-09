@@ -22,13 +22,15 @@ oo::class create ::CustomMapGeneratorBaseFactory {
 }
 
 oo::define ::CustomMapGeneratorBaseFactory {
+    method initDefaults_CustomMapGeneratorBaseFactory {} {
+    }
     method initFields_CustomMapGeneratorBaseFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_CustomMapGeneratorBaseFactory
         next
         my initFields_CustomMapGeneratorBaseFactory
     }
@@ -38,6 +40,7 @@ oo::define ::CustomMapGeneratorBaseFactory {
         return [::CustomMapGeneratorBase new]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBaseFactory} ::CustomMapGeneratorBaseFactory
 
 namespace eval ::CustomMapGeneratorBaseFactory {
     variable instanceValue {}

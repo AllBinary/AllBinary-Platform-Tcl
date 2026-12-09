@@ -23,11 +23,14 @@ oo::class create ::NullABRunnable {
 }
 
 oo::define ::NullABRunnable {
+    method initDefaults_NullABRunnable {} {
+    }
     method initFields_NullABRunnable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullABRunnable
         next
         my initFields_NullABRunnable
     }
@@ -38,6 +41,7 @@ oo::define ::NullABRunnable {
         return false
     }
 }
+jregisterclass {org.allbinary.thread.NullABRunnable} ::NullABRunnable
 
 namespace eval ::NullABRunnable {
     variable instanceValue {}

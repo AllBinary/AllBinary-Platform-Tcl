@@ -23,24 +23,30 @@ oo::class create ::SetAndRemoveProcessor {
 }
 
 oo::define ::SetAndRemoveProcessor {
-    method initFields_SetAndRemoveProcessor {} {
+    method initDefaults_SetAndRemoveProcessor {} {
         my jset updateMeasurementProcessor {}
+    }
+    method initFields_SetAndRemoveProcessor {} {
         
         return
     }
     
-
     constructor {updateMeasurementProcessor} {
+        my initDefaults_SetAndRemoveProcessor
         next
         my initFields_SetAndRemoveProcessor
         my jset updateMeasurementProcessor $updateMeasurementProcessor
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         [my jget updateMeasurementProcessor] setAndRemoveProcess
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.SetAndRemoveProcessor} ::SetAndRemoveProcessor
 
 namespace eval ::SetAndRemoveProcessor {
 }

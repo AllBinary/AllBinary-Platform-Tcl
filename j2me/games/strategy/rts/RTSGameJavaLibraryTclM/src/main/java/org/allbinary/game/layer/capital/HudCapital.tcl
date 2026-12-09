@@ -23,14 +23,16 @@ oo::class create ::HudCapital {
 }
 
 oo::define ::HudCapital {
-    method initFields_HudCapital {} {
+    method initDefaults_HudCapital {} {
         my jset capitalGraphic {}
+    }
+    method initFields_HudCapital {} {
         
         return
     }
     
-
     constructor {moneyGraphic} {
+        my initDefaults_HudCapital
         next
         my initFields_HudCapital
         my jset capitalGraphic $moneyGraphic
@@ -38,7 +40,7 @@ oo::define ::HudCapital {
     
 
     method removeMoney {points} {
-        next $points
+        my [jsupermethod [self class] removeMoney] $points
         [my jget capitalGraphic] reduce $points
     }
     
@@ -49,10 +51,11 @@ oo::define ::HudCapital {
     
 
     method addMoney {points} {
-        next $points
+        my [jsupermethod [self class] addMoney] $points
         [my jget capitalGraphic] add $points
     }
 }
+jregisterclass {org.allbinary.game.layer.capital.HudCapital} ::HudCapital
 
 namespace eval ::HudCapital {
 }

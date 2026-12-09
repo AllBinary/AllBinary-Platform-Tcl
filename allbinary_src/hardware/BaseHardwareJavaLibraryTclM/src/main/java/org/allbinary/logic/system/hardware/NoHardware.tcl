@@ -22,11 +22,14 @@ oo::class create ::NoHardware {
 }
 
 oo::define ::NoHardware {
+    method initDefaults_NoHardware {} {
+    }
     method initFields_NoHardware {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NoHardware
         next
         my initFields_NoHardware
     }
@@ -52,6 +55,7 @@ oo::define ::NoHardware {
         return [[::StdUtil::getInstance] jget NULL_TABLE]
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.NoHardware} ::NoHardware {::HardwareInterface}
 
 namespace eval ::NoHardware {
     variable instanceValue {}

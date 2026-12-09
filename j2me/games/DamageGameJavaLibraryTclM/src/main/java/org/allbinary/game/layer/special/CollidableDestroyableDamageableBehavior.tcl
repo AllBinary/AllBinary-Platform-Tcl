@@ -23,14 +23,16 @@ oo::class create ::CollidableDestroyableDamageableBehavior {
 }
 
 oo::define ::CollidableDestroyableDamageableBehavior {
-    method initFields_CollidableDestroyableDamageableBehavior {} {
+    method initDefaults_CollidableDestroyableDamageableBehavior {} {
         my jset damageUtil {}
+    }
+    method initFields_CollidableDestroyableDamageableBehavior {} {
         my jset damageUtil [::DamageUtil::getInstance]
         return
     }
     
-
     constructor {collidable} {
+        my initDefaults_CollidableDestroyableDamageableBehavior
         next $collidable
         my initFields_CollidableDestroyableDamageableBehavior
     }
@@ -38,7 +40,7 @@ oo::define ::CollidableDestroyableDamageableBehavior {
 
     method isCollision {ownerLayer collisionLayer} {
         if {[expr {[[$ownerLayer getGroupInterface] get 0] != [[$collisionLayer getGroupInterface] get 0]}]} {
-            return [next $ownerLayer $collisionLayer]
+            return [my [jsupermethod [self class] isCollision] $ownerLayer $collisionLayer]
         }
         return false
     }
@@ -61,6 +63,7 @@ oo::define ::CollidableDestroyableDamageableBehavior {
         ::ForcedLogUtil::log "No Longer Used" [self]
     }
 }
+jregisterclass {org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior} ::CollidableDestroyableDamageableBehavior
 
 namespace eval ::CollidableDestroyableDamageableBehavior {
 }

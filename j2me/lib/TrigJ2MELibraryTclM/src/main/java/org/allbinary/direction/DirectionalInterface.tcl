@@ -22,30 +22,33 @@ oo::class create ::DirectionalInterface {
 }
 
 oo::define ::DirectionalInterface {
+    method initDefaults_DirectionalInterface {} {
+    }
     method initFields_DirectionalInterface {} {
         return
     }
     
 
     method setFrameByDirection {direction} {
-        error [jexception AbstractMethodError setFrameByDirection]
+        ::error [jexception AbstractMethodError setFrameByDirection]
     }
     
 
     method setFrameToAngle {angle} {
-        error [jexception AbstractMethodError setFrameToAngle]
+        ::error [jexception AbstractMethodError setFrameToAngle]
     }
     
 
     method adjustFrameToAngle {newAngle} {
-        error [jexception AbstractMethodError adjustFrameToAngle]
+        ::error [jexception AbstractMethodError adjustFrameToAngle]
     }
     
 
     method adjustFrame {angle} {
-        error [jexception AbstractMethodError adjustFrame]
+        ::error [jexception AbstractMethodError adjustFrame]
     }
 }
+jregisterclass {org.allbinary.direction.DirectionalInterface} ::DirectionalInterface
 
 namespace eval ::DirectionalInterface {
 }

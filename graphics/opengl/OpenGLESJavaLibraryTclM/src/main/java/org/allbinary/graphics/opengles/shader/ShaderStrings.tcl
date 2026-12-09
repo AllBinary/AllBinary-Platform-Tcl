@@ -22,11 +22,13 @@ oo::class create ::ShaderStrings {
 }
 
 oo::define ::ShaderStrings {
-    method initFields_ShaderStrings {} {
+    method initDefaults_ShaderStrings {} {
         my jset NO_PROGRAM_HANDLE {}
         my jset UNIFORM_BLOCK_HANDLE {}
         my jset UNIFORM_HANDLE {}
         my jset UNIFORM_ATTRIBUTE_HANDLE {}
+    }
+    method initFields_ShaderStrings {} {
         my jset NO_PROGRAM_HANDLE "No program handle"
         my jset UNIFORM_BLOCK_HANDLE "Uniform Block Handle: "
         my jset UNIFORM_HANDLE "Uniform Handle: "
@@ -35,11 +37,13 @@ oo::define ::ShaderStrings {
     }
 
     constructor {} {
+        my initDefaults_ShaderStrings
         next
         my initFields_ShaderStrings
     }
     
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.ShaderStrings} ::ShaderStrings
 
 namespace eval ::ShaderStrings {
     variable instanceValue {}

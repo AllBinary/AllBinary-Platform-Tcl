@@ -22,25 +22,28 @@ oo::class create ::GeographicMapCompositeInterface {
 }
 
 oo::define ::GeographicMapCompositeInterface {
+    method initDefaults_GeographicMapCompositeInterface {} {
+    }
     method initFields_GeographicMapCompositeInterface {} {
         return
     }
     
 
     method geographicMapCellTypeArray {} {
-        error [jexception AbstractMethodError geographicMapCellTypeArray]
+        ::error [jexception AbstractMethodError geographicMapCellTypeArray]
     }
     
 
     method getGeographicMapInterface {} {
-        error [jexception AbstractMethodError getGeographicMapInterface]
+        ::error [jexception AbstractMethodError getGeographicMapInterface]
     }
     
 
     method setGeographicMapInterface {geographicMapInterface} {
-        error [jexception AbstractMethodError setGeographicMapInterface]
+        ::error [jexception AbstractMethodError setGeographicMapInterface]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface} ::GeographicMapCompositeInterface
 
 namespace eval ::GeographicMapCompositeInterface {
 }

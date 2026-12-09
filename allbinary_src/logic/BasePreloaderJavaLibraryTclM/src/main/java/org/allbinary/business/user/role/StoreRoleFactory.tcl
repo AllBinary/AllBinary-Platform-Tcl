@@ -22,10 +22,12 @@ oo::class create ::StoreRoleFactory {
 }
 
 oo::define ::StoreRoleFactory {
-    method initFields_StoreRoleFactory {} {
+    method initDefaults_StoreRoleFactory {} {
         my jset roles {}
         my jset subscriberRoles {}
         my jset wholesaleRoles {}
+    }
+    method initFields_StoreRoleFactory {} {
         my jset roles [::BasicArrayListD new]
         my jset subscriberRoles [::BasicArrayListD new]
         my jset wholesaleRoles [::BasicArrayListD new]
@@ -33,8 +35,8 @@ oo::define ::StoreRoleFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_StoreRoleFactory
         next
         my initFields_StoreRoleFactory
         set basicUserRoleFactory [::BasicUserRoleFactory::getInstance]
@@ -60,6 +62,7 @@ oo::define ::StoreRoleFactory {
         return [my jget wholesaleRoles]
     }
 }
+jregisterclass {org.allbinary.business.user.role.StoreRoleFactory} ::StoreRoleFactory
 
 namespace eval ::StoreRoleFactory {
     variable instanceValue {}

@@ -22,15 +22,18 @@ oo::class create ::TickableInterface {
 }
 
 oo::define ::TickableInterface {
+    method initDefaults_TickableInterface {} {
+    }
     method initFields_TickableInterface {} {
         return
     }
     
 
     method processTick {allBinaryLayerManager} {
-        error [jexception AbstractMethodError processTick]
+        ::error [jexception AbstractMethodError processTick]
     }
 }
+jregisterclass {org.allbinary.game.tick.TickableInterface} ::TickableInterface {::NamedInterface}
 
 namespace eval ::TickableInterface {
 }

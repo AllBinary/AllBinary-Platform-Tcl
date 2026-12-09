@@ -11,11 +11,14 @@ oo::class create ::Collision2DProcessor {
 }
 
 oo::define ::Collision2DProcessor {
+    method initDefaults_Collision2DProcessor {} {
+    }
     method initFields_Collision2DProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_Collision2DProcessor
         next
         my initFields_Collision2DProcessor
     }
@@ -29,6 +32,7 @@ oo::define ::Collision2DProcessor {
         }
     }
 }
+jregisterclass {org.allbinary.game.collision.Collision2DProcessor} ::Collision2DProcessor
 
 namespace eval ::Collision2DProcessor {
 }

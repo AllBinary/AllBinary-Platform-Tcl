@@ -23,16 +23,18 @@ oo::class create ::IndexedAnimationBehaviorFactory {
 }
 
 oo::define ::IndexedAnimationBehaviorFactory {
-    method initFields_IndexedAnimationBehaviorFactory {} {
+    method initDefaults_IndexedAnimationBehaviorFactory {} {
         my jset frameDelayTime 0
         my jset loopTotal 0
+    }
+    method initFields_IndexedAnimationBehaviorFactory {} {
         
         
         return
     }
     
-
     constructor {loopTotal frameDelayTime} {
+        my initDefaults_IndexedAnimationBehaviorFactory
         next
         my initFields_IndexedAnimationBehaviorFactory
         my jset loopTotal $loopTotal
@@ -44,6 +46,7 @@ oo::define ::IndexedAnimationBehaviorFactory {
         return [::IndexedAnimationBehavior new [my jget loopTotal] [my jget frameDelayTime]]
     }
 }
+jregisterclass {org.allbinary.animation.IndexedAnimationBehaviorFactory} ::IndexedAnimationBehaviorFactory
 
 namespace eval ::IndexedAnimationBehaviorFactory {
 }

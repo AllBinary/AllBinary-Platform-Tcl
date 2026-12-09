@@ -22,15 +22,18 @@ oo::class create ::ItemArraySingletonFactoryInterface {
 }
 
 oo::define ::ItemArraySingletonFactoryInterface {
+    method initDefaults_ItemArraySingletonFactoryInterface {} {
+    }
     method initFields_ItemArraySingletonFactoryInterface {} {
         return
     }
     
 
     method getItems {} {
-        error [jexception AbstractMethodError getItems]
+        ::error [jexception AbstractMethodError getItems]
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface} ::ItemArraySingletonFactoryInterface
 
 namespace eval ::ItemArraySingletonFactoryInterface {
 }

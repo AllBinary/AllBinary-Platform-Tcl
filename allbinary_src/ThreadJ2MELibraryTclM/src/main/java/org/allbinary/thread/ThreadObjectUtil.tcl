@@ -10,13 +10,16 @@ oo::class create ::ThreadObjectUtil {
 }
 
 oo::define ::ThreadObjectUtil {
-    method initFields_ThreadObjectUtil {} {
+    method initDefaults_ThreadObjectUtil {} {
         my jset NULL_PRIORITY_RUNNABLE {}
+    }
+    method initFields_ThreadObjectUtil {} {
         my jset NULL_PRIORITY_RUNNABLE [::NullPriorityRunnable new]
         return
     }
 
     constructor {} {
+        my initDefaults_ThreadObjectUtil
         next
         my initFields_ThreadObjectUtil
     }
@@ -43,6 +46,7 @@ oo::define ::ThreadObjectUtil {
         $thread start
     }
 }
+jregisterclass {org.allbinary.thread.ThreadObjectUtil} ::ThreadObjectUtil
 
 namespace eval ::ThreadObjectUtil {
     variable instanceValue {}

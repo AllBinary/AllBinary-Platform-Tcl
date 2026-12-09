@@ -23,15 +23,19 @@ oo::class create ::ABPriorityQueue {
 }
 
 oo::define ::ABPriorityQueue {
+    method initDefaults_ABPriorityQueue {} {
+    }
     method initFields_ABPriorityQueue {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ABPriorityQueue
         next
         my initFields_ABPriorityQueue
     }
 }
+jregisterclass {org.allbinary.util.ABPriorityQueue} ::ABPriorityQueue
 
 namespace eval ::ABPriorityQueue {
 }

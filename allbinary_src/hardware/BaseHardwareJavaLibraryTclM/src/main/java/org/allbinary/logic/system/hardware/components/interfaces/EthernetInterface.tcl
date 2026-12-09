@@ -22,10 +22,13 @@ oo::class create ::EthernetInterface {
 }
 
 oo::define ::EthernetInterface {
+    method initDefaults_EthernetInterface {} {
+    }
     method initFields_EthernetInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface} ::EthernetInterface
 
 namespace eval ::EthernetInterface {
 }

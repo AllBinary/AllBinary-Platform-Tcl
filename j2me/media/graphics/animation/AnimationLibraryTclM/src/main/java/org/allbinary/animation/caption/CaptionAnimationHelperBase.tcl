@@ -23,11 +23,14 @@ oo::class create ::CaptionAnimationHelperBase {
 }
 
 oo::define ::CaptionAnimationHelperBase {
+    method initDefaults_CaptionAnimationHelperBase {} {
+    }
     method initFields_CaptionAnimationHelperBase {} {
         return
     }
 
     constructor {} {
+        my initDefaults_CaptionAnimationHelperBase
         next
         my initFields_CaptionAnimationHelperBase
     }
@@ -49,6 +52,7 @@ oo::define ::CaptionAnimationHelperBase {
     method paintXY {graphics x y} {
     }
 }
+jregisterclass {org.allbinary.animation.caption.CaptionAnimationHelperBase} ::CaptionAnimationHelperBase
 
 namespace eval ::CaptionAnimationHelperBase {
     variable INSTANCEValue {}

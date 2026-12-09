@@ -22,11 +22,14 @@ oo::class create ::BaseMenuBehavior {
 }
 
 oo::define ::BaseMenuBehavior {
+    method initDefaults_BaseMenuBehavior {} {
+    }
     method initFields_BaseMenuBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BaseMenuBehavior
         next
         my initFields_BaseMenuBehavior
     }
@@ -57,6 +60,7 @@ oo::define ::BaseMenuBehavior {
     method closeMenu {allBinaryGameCanvas} {
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.BaseMenuBehavior} ::BaseMenuBehavior
 
 namespace eval ::BaseMenuBehavior {
     variable instanceValue {}

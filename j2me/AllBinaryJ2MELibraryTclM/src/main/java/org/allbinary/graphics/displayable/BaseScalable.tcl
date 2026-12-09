@@ -22,11 +22,14 @@ oo::class create ::BaseScalable {
 }
 
 oo::define ::BaseScalable {
+    method initDefaults_BaseScalable {} {
+    }
     method initFields_BaseScalable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BaseScalable
         next
         my initFields_BaseScalable
     }
@@ -50,6 +53,7 @@ oo::define ::BaseScalable {
     method scale {ratio} {
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.BaseScalable} ::BaseScalable {::ScalableListener}
 
 namespace eval ::BaseScalable {
 }

@@ -23,10 +23,12 @@ oo::class create ::IndexedBasicArrayListCache {
 }
 
 oo::define ::IndexedBasicArrayListCache {
-    method initFields_IndexedBasicArrayListCache {} {
+    method initDefaults_IndexedBasicArrayListCache {} {
         my jset commonStrings {}
         my jset size 0
         my jset index 0
+    }
+    method initFields_IndexedBasicArrayListCache {} {
         my jset commonStrings [::CommonStrings::getInstance]
         my jset size 0
         my jset index 0
@@ -34,8 +36,8 @@ oo::define ::IndexedBasicArrayListCache {
     }
     
     
-
     constructor {} {
+        my initDefaults_IndexedBasicArrayListCache
         next
         my initFields_IndexedBasicArrayListCache
     }
@@ -72,7 +74,7 @@ oo::define ::IndexedBasicArrayListCache {
     
 
     method addArray {cacheableInterfaces} {
-        error [jexception Exception "No Imple"]
+        ::error [jexception Exception "No Imple"]
     }
     
 
@@ -80,6 +82,7 @@ oo::define ::IndexedBasicArrayListCache {
         my jset index 0
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.IndexedBasicArrayListCache} ::IndexedBasicArrayListCache {::CacheInterface}
 
 namespace eval ::IndexedBasicArrayListCache {
     proc createCache {size} {

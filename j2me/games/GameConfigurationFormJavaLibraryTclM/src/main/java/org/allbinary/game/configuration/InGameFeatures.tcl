@@ -23,11 +23,14 @@ oo::class create ::InGameFeatures {
 }
 
 oo::define ::InGameFeatures {
+    method initDefaults_InGameFeatures {} {
+    }
     method initFields_InGameFeatures {} {
         return
     }
 
     constructor {} {
+        my initDefaults_InGameFeatures
         next
         my initFields_InGameFeatures
     }
@@ -83,6 +86,7 @@ oo::define ::InGameFeatures {
         return false
     }
 }
+jregisterclass {org.allbinary.game.configuration.InGameFeatures} ::InGameFeatures
 
 namespace eval ::InGameFeatures {
 }

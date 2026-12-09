@@ -22,25 +22,29 @@ oo::class create ::PathFindingNodeCostInfoFactoryBase {
 }
 
 oo::define ::PathFindingNodeCostInfoFactoryBase {
+    method initDefaults_PathFindingNodeCostInfoFactoryBase {} {
+    }
     method initFields_PathFindingNodeCostInfoFactoryBase {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PathFindingNodeCostInfoFactoryBase
         next
         my initFields_PathFindingNodeCostInfoFactoryBase
     }
     
 
     method create {geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getTotalCost {geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase} ::PathFindingNodeCostInfoFactoryBase {::PathFindingNodeCostInfoFactoryBaseInterface}
 
 namespace eval ::PathFindingNodeCostInfoFactoryBase {
     variable NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASEValue {}

@@ -22,17 +22,19 @@ oo::class create ::RotationAnimationFactory {
 }
 
 oo::define ::RotationAnimationFactory {
-    method initFields_RotationAnimationFactory {} {
+    method initDefaults_RotationAnimationFactory {} {
         my jset totalAngle 0
         my jset angleIncrement 0
+    }
+    method initFields_RotationAnimationFactory {} {
         
         
         return
     }
     
     
-
     constructor {totalAngle angleIncrement} {
+        my initDefaults_RotationAnimationFactory
         next
         my initFields_RotationAnimationFactory
         my jset totalAngle $totalAngle
@@ -53,11 +55,12 @@ oo::define ::RotationAnimationFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.RotationAnimationFactory} ::RotationAnimationFactory {::AnimationInterfaceFactoryInterface ::ProceduralAnimationInterfaceFactoryInterface}
 
 namespace eval ::RotationAnimationFactory {
     proc createFactory {} {
         set totalAngle [[::AngleFactory::getInstance] jget TOTAL_ANGLE]
-        return [::RotationAnimationFactory new $totalAngle [jshort ([expr {$totalAngle / [[::GameConfigurationCentral::getInstance] getGameControlFidelity]}])]]
+        return [::RotationAnimationFactory new $totalAngle [jshort [jdiv [jint $totalAngle] [[::GameConfigurationCentral::getInstance] getGameControlFidelity]]]]
     }
 }
 

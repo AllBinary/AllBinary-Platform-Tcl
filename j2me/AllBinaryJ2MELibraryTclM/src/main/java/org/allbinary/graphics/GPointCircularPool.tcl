@@ -23,21 +23,24 @@ oo::class create ::GPointCircularPool {
 }
 
 oo::define ::GPointCircularPool {
+    method initDefaults_GPointCircularPool {} {
+    }
     method initFields_GPointCircularPool {} {
         return
     }
     
-
     constructor {size} {
+        my initDefaults_GPointCircularPool
         next
         my initFields_GPointCircularPool
         my jset circularIndexUtil [::CircularIndexUtil::createInstance $size]
-        my jset OBJECT_ARRAY [jarray $size {}]
+        my jset OBJECT_ARRAY [jarray $size {} {ClassOrInterfaceType}]
         for {set index [jint [expr {$size - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             [my jget OBJECT_ARRAY] set $index [::CustomGPoint::getInstance3 0 0]
         }
     }
 }
+jregisterclass {org.allbinary.graphics.GPointCircularPool} ::GPointCircularPool
 
 namespace eval ::GPointCircularPool {
 }

@@ -22,16 +22,18 @@ oo::class create ::CompoundAnimationInterfaceFactory {
 }
 
 oo::define ::CompoundAnimationInterfaceFactory {
-    method initFields_CompoundAnimationInterfaceFactory {} {
+    method initDefaults_CompoundAnimationInterfaceFactory {} {
         my jset basicAnimationInterfaceFactoryInterfaceArrayP {}
         my jset animationBehaviorFactory {}
+    }
+    method initFields_CompoundAnimationInterfaceFactory {} {
         
         
         return
     }
     
-
     constructor {basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory} {
+        my initDefaults_CompoundAnimationInterfaceFactory
         next
         my initFields_CompoundAnimationInterfaceFactory
         my jset basicAnimationInterfaceFactoryInterfaceArrayP $basicAnimationInterfaceFactoryInterfaceArray
@@ -71,6 +73,7 @@ oo::define ::CompoundAnimationInterfaceFactory {
         }
     }
 }
+jregisterclass {org.allbinary.animation.compound.CompoundAnimationInterfaceFactory} ::CompoundAnimationInterfaceFactory {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::CompoundAnimationInterfaceFactory {
 }

@@ -22,11 +22,14 @@ oo::class create ::NullHealthListener {
 }
 
 oo::define ::NullHealthListener {
+    method initDefaults_NullHealthListener {} {
+    }
     method initFields_NullHealthListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullHealthListener
         next
         my initFields_NullHealthListener
     }
@@ -35,6 +38,7 @@ oo::define ::NullHealthListener {
     method onHealthChange {} {
     }
 }
+jregisterclass {org.allbinary.game.health.NullHealthListener} ::NullHealthListener {::HealthListenerInterface}
 
 namespace eval ::NullHealthListener {
     variable NULL_HEALTH_LISTENERValue {}

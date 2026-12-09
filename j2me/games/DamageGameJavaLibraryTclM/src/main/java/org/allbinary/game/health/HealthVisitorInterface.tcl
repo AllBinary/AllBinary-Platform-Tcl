@@ -22,15 +22,18 @@ oo::class create ::HealthVisitorInterface {
 }
 
 oo::define ::HealthVisitorInterface {
+    method initDefaults_HealthVisitorInterface {} {
+    }
     method initFields_HealthVisitorInterface {} {
         return
     }
     
 
     method visit {healthInterface} {
-        error [jexception AbstractMethodError visit]
+        ::error [jexception AbstractMethodError visit]
     }
 }
+jregisterclass {org.allbinary.game.health.HealthVisitorInterface} ::HealthVisitorInterface
 
 namespace eval ::HealthVisitorInterface {
 }

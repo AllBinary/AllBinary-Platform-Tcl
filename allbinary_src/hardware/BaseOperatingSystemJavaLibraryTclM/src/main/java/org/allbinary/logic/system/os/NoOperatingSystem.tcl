@@ -23,16 +23,19 @@ oo::class create ::NoOperatingSystem {
 }
 
 oo::define ::NoOperatingSystem {
+    method initDefaults_NoOperatingSystem {} {
+    }
     method initFields_NoOperatingSystem {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NoOperatingSystem
         next
         my initFields_NoOperatingSystem
     }
 }
+jregisterclass {org.allbinary.logic.system.os.NoOperatingSystem} ::NoOperatingSystem
 
 namespace eval ::NoOperatingSystem {
     variable NO_OPERATING_SYSTEMValue {}

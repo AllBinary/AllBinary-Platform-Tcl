@@ -10,13 +10,15 @@ oo::class create ::ABCustomItem {
 }
 
 oo::define ::ABCustomItem {
+    method initDefaults_ABCustomItem {} {
+    }
     method initFields_ABCustomItem {} {
         return
     }
     
     
-
     constructor {label backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_ABCustomItem
         next
         my initFields_ABCustomItem
     }
@@ -79,6 +81,7 @@ oo::define ::ABCustomItem {
     method preMeasurement {graphics} {
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ABCustomItem} ::ABCustomItem
 
 namespace eval ::ABCustomItem {
     variable NULL_CUSTOM_ITEMValue {}

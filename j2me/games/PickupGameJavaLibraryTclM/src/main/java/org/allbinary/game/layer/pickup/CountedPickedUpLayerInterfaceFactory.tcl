@@ -23,14 +23,16 @@ oo::class create ::CountedPickedUpLayerInterfaceFactory {
 }
 
 oo::define ::CountedPickedUpLayerInterfaceFactory {
-    method initFields_CountedPickedUpLayerInterfaceFactory {} {
+    method initDefaults_CountedPickedUpLayerInterfaceFactory {} {
         my jset id 0
+    }
+    method initFields_CountedPickedUpLayerInterfaceFactory {} {
         
         return
     }
     
-
     constructor {pickeUpLayerType iconLayer animationInterface} {
+        my initDefaults_CountedPickedUpLayerInterfaceFactory
         next $pickeUpLayerType $iconLayer $animationInterface
         my initFields_CountedPickedUpLayerInterfaceFactory
         set list [[::CountedPickedUpLayerInterfaceFactoryPool::getInstance] getList]
@@ -40,7 +42,7 @@ oo::define ::CountedPickedUpLayerInterfaceFactory {
     
 
     method getNextInstance {hashtable x y z} {
-        error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -53,6 +55,7 @@ oo::define ::CountedPickedUpLayerInterfaceFactory {
         return [my jget id]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory} ::CountedPickedUpLayerInterfaceFactory {::CountedPickedUpLayerInterfaceFactoryInterface}
 
 namespace eval ::CountedPickedUpLayerInterfaceFactory {
     variable NULL_COUNTED_PICKUP_LAYER_FACTORYValue {}

@@ -11,12 +11,14 @@ oo::class create ::ShaderOpenGLProcessor {
 }
 
 oo::define ::ShaderOpenGLProcessor {
+    method initDefaults_ShaderOpenGLProcessor {} {
+    }
     method initFields_ShaderOpenGLProcessor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_ShaderOpenGLProcessor
         next
         my initFields_ShaderOpenGLProcessor
     }
@@ -41,6 +43,7 @@ oo::define ::ShaderOpenGLProcessor {
     method process3 {gl} {
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.ShaderOpenGLProcessor} ::ShaderOpenGLProcessor
 
 namespace eval ::ShaderOpenGLProcessor {
 }

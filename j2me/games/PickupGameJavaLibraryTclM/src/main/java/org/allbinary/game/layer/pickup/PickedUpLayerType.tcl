@@ -22,14 +22,16 @@ oo::class create ::PickedUpLayerType {
 }
 
 oo::define ::PickedUpLayerType {
-    method initFields_PickedUpLayerType {} {
+    method initDefaults_PickedUpLayerType {} {
         my jset name {}
+    }
+    method initFields_PickedUpLayerType {} {
         
         return
     }
     
-
     constructor {name} {
+        my initDefaults_PickedUpLayerType
         next
         my initFields_PickedUpLayerType
         my jset name $name
@@ -40,6 +42,7 @@ oo::define ::PickedUpLayerType {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.PickedUpLayerType} ::PickedUpLayerType
 
 namespace eval ::PickedUpLayerType {
 }

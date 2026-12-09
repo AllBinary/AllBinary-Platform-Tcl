@@ -22,20 +22,24 @@ oo::class create ::CollidableBaseBehaviorFactory {
 }
 
 oo::define ::CollidableBaseBehaviorFactory {
+    method initDefaults_CollidableBaseBehaviorFactory {} {
+    }
     method initFields_CollidableBaseBehaviorFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_CollidableBaseBehaviorFactory
         next
         my initFields_CollidableBaseBehaviorFactory
     }
     
 
     method createBehavior {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.game.collision.CollidableBaseBehaviorFactory} ::CollidableBaseBehaviorFactory {::CollidableBaseBehaviorFactoryInterface}
 
 namespace eval ::CollidableBaseBehaviorFactory {
 }

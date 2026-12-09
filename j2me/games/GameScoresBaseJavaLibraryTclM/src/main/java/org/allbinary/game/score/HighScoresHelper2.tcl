@@ -23,15 +23,18 @@ oo::class create ::HighScoresHelper2 {
 }
 
 oo::define ::HighScoresHelper2 {
-    method initFields_HighScoresHelper2 {} {
+    method initDefaults_HighScoresHelper2 {} {
         my jset circularIndexUtil {}
         my jset selectedHighScores {}
+    }
+    method initFields_HighScoresHelper2 {} {
         my jset circularIndexUtil [::CircularIndexUtil::createInstanceAt 0 0]
         my jset selectedHighScores [::NullHighScoresSingletonFactory::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_HighScoresHelper2
         next
         my initFields_HighScoresHelper2
     }
@@ -48,7 +51,7 @@ oo::define ::HighScoresHelper2 {
     
 
     method setHighScoresArray {highScoresArrayP} {
-        next $highScoresArrayP
+        my [jsupermethod [self class] setHighScoresArray] $highScoresArrayP
         [my jget circularIndexUtil] setSize [[my jget highScoresArrayP] length]
         my selectHighScores
     }
@@ -69,6 +72,7 @@ oo::define ::HighScoresHelper2 {
         my setSelectedHighScores $highScores
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresHelper2} ::HighScoresHelper2
 
 namespace eval ::HighScoresHelper2 {
 }

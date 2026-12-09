@@ -23,11 +23,14 @@ oo::class create ::NormalJ2MEGameInputMapping {
 }
 
 oo::define ::NormalJ2MEGameInputMapping {
+    method initDefaults_NormalJ2MEGameInputMapping {} {
+    }
     method initFields_NormalJ2MEGameInputMapping {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NormalJ2MEGameInputMapping
         next
         my initFields_NormalJ2MEGameInputMapping
     }
@@ -37,6 +40,7 @@ oo::define ::NormalJ2MEGameInputMapping {
         return [[::NormalJ2MEDefaultGameInputMapping new] getInputMapping]
     }
 }
+jregisterclass {org.allbinary.game.input.NormalJ2MEGameInputMapping} ::NormalJ2MEGameInputMapping
 
 namespace eval ::NormalJ2MEGameInputMapping {
 }

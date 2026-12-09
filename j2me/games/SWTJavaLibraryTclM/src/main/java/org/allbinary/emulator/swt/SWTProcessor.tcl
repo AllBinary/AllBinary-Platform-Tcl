@@ -22,15 +22,17 @@ oo::class create ::SWTProcessor {
 }
 
 oo::define ::SWTProcessor {
-    method initFields_SWTProcessor {} {
+    method initDefaults_SWTProcessor {} {
         my jset runnable {}
+    }
+    method initFields_SWTProcessor {} {
         my jset runnable [::NullRunnable::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_SWTProcessor
         next
         my initFields_SWTProcessor
     }
@@ -40,6 +42,7 @@ oo::define ::SWTProcessor {
         $display sleep
     }
 }
+jregisterclass {org.allbinary.emulator.swt.SWTProcessor} ::SWTProcessor
 
 namespace eval ::SWTProcessor {
     variable instanceValue {}

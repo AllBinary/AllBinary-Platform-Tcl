@@ -22,7 +22,7 @@ oo::class create ::BasicUserRoleFactory {
 }
 
 oo::define ::BasicUserRoleFactory {
-    method initFields_BasicUserRoleFactory {} {
+    method initDefaults_BasicUserRoleFactory {} {
         my jset INACTIVITYTIMEOUT 0
         my jset CUSTOMERTIMEOUT 0
         my jset CUSTOMERMAXSESSIONTIME 0
@@ -44,6 +44,8 @@ oo::define ::BasicUserRoleFactory {
         my jset WORKFLOWEDITOR {}
         my jset WIZARD {}
         my jset VIEWEDITOR {}
+    }
+    method initFields_BasicUserRoleFactory {} {
         my jset INACTIVITYTIMEOUT 360000000
         my jset CUSTOMERTIMEOUT 360000000
         my jset CUSTOMERMAXSESSIONTIME 360000000
@@ -69,11 +71,13 @@ oo::define ::BasicUserRoleFactory {
     }
 
     constructor {} {
+        my initDefaults_BasicUserRoleFactory
         next
         my initFields_BasicUserRoleFactory
     }
     
 }
+jregisterclass {org.allbinary.business.user.role.BasicUserRoleFactory} ::BasicUserRoleFactory
 
 namespace eval ::BasicUserRoleFactory {
     variable instanceValue {}

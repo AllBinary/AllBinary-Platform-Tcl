@@ -23,11 +23,14 @@ oo::class create ::BasicArrayListCacheable {
 }
 
 oo::define ::BasicArrayListCacheable {
+    method initDefaults_BasicArrayListCacheable {} {
+    }
     method initFields_BasicArrayListCacheable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BasicArrayListCacheable
         next
         my initFields_BasicArrayListCacheable
     }
@@ -37,6 +40,7 @@ oo::define ::BasicArrayListCacheable {
         return [[::StringUtil::getInstance] jget EMPTY_STRING]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.BasicArrayListCacheable} ::BasicArrayListCacheable {::CacheableInterface}
 
 namespace eval ::BasicArrayListCacheable {
 }

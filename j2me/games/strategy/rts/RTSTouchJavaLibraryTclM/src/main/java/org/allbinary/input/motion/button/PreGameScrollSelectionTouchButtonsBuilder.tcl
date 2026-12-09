@@ -23,13 +23,16 @@ oo::class create ::PreGameScrollSelectionTouchButtonsBuilder {
 }
 
 oo::define ::PreGameScrollSelectionTouchButtonsBuilder {
-    method initFields_PreGameScrollSelectionTouchButtonsBuilder {} {
+    method initDefaults_PreGameScrollSelectionTouchButtonsBuilder {} {
         my jset logUtil {}
+    }
+    method initFields_PreGameScrollSelectionTouchButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_PreGameScrollSelectionTouchButtonsBuilder
         next
         my initFields_PreGameScrollSelectionTouchButtonsBuilder
     }
@@ -49,12 +52,14 @@ oo::define ::PreGameScrollSelectionTouchButtonsBuilder {
             $list add $RIGHT
             $list add $START
             return $list
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_LIST] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.PreGameScrollSelectionTouchButtonsBuilder} ::PreGameScrollSelectionTouchButtonsBuilder
 
 namespace eval ::PreGameScrollSelectionTouchButtonsBuilder {
 }

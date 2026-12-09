@@ -23,12 +23,14 @@ oo::class create ::RectangleLayerBounds {
 }
 
 oo::define ::RectangleLayerBounds {
+    method initDefaults_RectangleLayerBounds {} {
+    }
     method initFields_RectangleLayerBounds {} {
         return
     }
     
-
     constructor {rectangle} {
+        my initDefaults_RectangleLayerBounds
         next $rectangle
         my initFields_RectangleLayerBounds
     }
@@ -49,6 +51,7 @@ oo::define ::RectangleLayerBounds {
         }
     }
 }
+jregisterclass {org.allbinary.bounds.RectangleLayerBounds} ::RectangleLayerBounds
 
 namespace eval ::RectangleLayerBounds {
 }

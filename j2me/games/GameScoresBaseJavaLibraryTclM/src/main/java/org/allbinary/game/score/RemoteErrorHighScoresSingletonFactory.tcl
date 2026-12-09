@@ -22,16 +22,20 @@ oo::class create ::RemoteErrorHighScoresSingletonFactory {
 }
 
 oo::define ::RemoteErrorHighScoresSingletonFactory {
+    method initDefaults_RemoteErrorHighScoresSingletonFactory {} {
+    }
     method initFields_RemoteErrorHighScoresSingletonFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_RemoteErrorHighScoresSingletonFactory
         next
         my initFields_RemoteErrorHighScoresSingletonFactory
     }
     
 }
+jregisterclass {org.allbinary.game.score.RemoteErrorHighScoresSingletonFactory} ::RemoteErrorHighScoresSingletonFactory
 
 namespace eval ::RemoteErrorHighScoresSingletonFactory {
     variable SINGLETONValue {}

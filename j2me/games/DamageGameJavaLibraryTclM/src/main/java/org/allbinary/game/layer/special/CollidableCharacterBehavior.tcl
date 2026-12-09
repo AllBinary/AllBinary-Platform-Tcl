@@ -23,12 +23,14 @@ oo::class create ::CollidableCharacterBehavior {
 }
 
 oo::define ::CollidableCharacterBehavior {
+    method initDefaults_CollidableCharacterBehavior {} {
+    }
     method initFields_CollidableCharacterBehavior {} {
         return
     }
     
-
     constructor {collidable} {
+        my initDefaults_CollidableCharacterBehavior
         next $collidable
         my initFields_CollidableCharacterBehavior
     }
@@ -41,7 +43,7 @@ oo::define ::CollidableCharacterBehavior {
             set collidableDestroyableDamageableLayer $ownerLayer
             [$collidableDestroyableDamageableLayer getPickupBehavior] doPickupLayer $collidableInterfaceCompositeInterface
         } else {
-            next $ownerLayer $collidableInterfaceCompositeInterface
+            my [jsupermethod [self class] collide] $ownerLayer $collidableInterfaceCompositeInterface
         }
     }
     
@@ -50,6 +52,7 @@ oo::define ::CollidableCharacterBehavior {
         ::ForcedLogUtil::log [[my jget commonStrings] jget NOT_IMPLEMENTED] [self]
     }
 }
+jregisterclass {org.allbinary.game.layer.special.CollidableCharacterBehavior} ::CollidableCharacterBehavior
 
 namespace eval ::CollidableCharacterBehavior {
 }

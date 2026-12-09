@@ -22,13 +22,16 @@ oo::class create ::NullGameCanvasRunnable {
 }
 
 oo::define ::NullGameCanvasRunnable {
-    method initFields_NullGameCanvasRunnable {} {
+    method initDefaults_NullGameCanvasRunnable {} {
         my jset gameStateFactory {}
+    }
+    method initFields_NullGameCanvasRunnable {} {
         my jset gameStateFactory [::GameStateFactory::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_NullGameCanvasRunnable
         next
         my initFields_NullGameCanvasRunnable
     }
@@ -135,6 +138,7 @@ oo::define ::NullGameCanvasRunnable {
     method run {} {
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.NullGameCanvasRunnable} ::NullGameCanvasRunnable {::GameCanvasRunnableInterface}
 
 namespace eval ::NullGameCanvasRunnable {
     variable NULL_GAME_CANVAS_RUNNABLEValue {}

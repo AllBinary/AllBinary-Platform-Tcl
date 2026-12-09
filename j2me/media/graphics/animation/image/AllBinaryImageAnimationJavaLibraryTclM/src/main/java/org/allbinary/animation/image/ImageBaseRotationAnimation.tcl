@@ -23,17 +23,19 @@ oo::class create ::ImageBaseRotationAnimation {
 }
 
 oo::define ::ImageBaseRotationAnimation {
-    method initFields_ImageBaseRotationAnimation {} {
+    method initDefaults_ImageBaseRotationAnimation {} {
         my jset image {}
         my jset anchor 0
+    }
+    method initFields_ImageBaseRotationAnimation {} {
         
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
     
-
     constructor {image angleInfo totalAngle animationBehavior} {
-        next $angleInfo [::CircularIndexUtil::createInstance [expr {$totalAngle / [[$angleInfo getAngleIncrementInfo] getAngleIncrement]}]] $animationBehavior
+        my initDefaults_ImageBaseRotationAnimation
+        next $angleInfo [::CircularIndexUtil::createInstance [jdiv $totalAngle [[$angleInfo getAngleIncrementInfo] getAngleIncrement]]] $animationBehavior
         my initFields_ImageBaseRotationAnimation
         my jset image $image
     }
@@ -57,19 +59,28 @@ oo::define ::ImageBaseRotationAnimation {
         $graphics drawImage [my jget image] $x $y [my jget anchor]
     }
     
-
-    method getImage {} {
+    method getImage {args} {
+        if {[llength $args] == 0} {
         return [my jget image]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method getWidth {} {
+    method getWidth {args} {
+        if {[llength $args] == 0} {
         return [[my jget image] getWidth]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method getHeight {} {
+    method getHeight {args} {
+        if {[llength $args] == 0} {
         return [[my jget image] getHeight]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -82,6 +93,7 @@ oo::define ::ImageBaseRotationAnimation {
         [::DisposalUtil::getInstance] disposeImage [my jget image]
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageBaseRotationAnimation} ::ImageBaseRotationAnimation
 
 namespace eval ::ImageBaseRotationAnimation {
 }

@@ -23,8 +23,10 @@ oo::class create ::OneRowSpriteIndexedAnimationFactory {
 }
 
 oo::define ::OneRowSpriteIndexedAnimationFactory {
-    method initFields_OneRowSpriteIndexedAnimationFactory {} {
+    method initDefaults_OneRowSpriteIndexedAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil {}
+    }
+    method initFields_OneRowSpriteIndexedAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil [::AnimationFactorySpriteScaleUtil::getInstance]
         return
     }
@@ -33,22 +35,26 @@ oo::define ::OneRowSpriteIndexedAnimationFactory {
     
     
     
-
     constructor {image sequenceArray width height dx dy animationBehaviorFactory} {
+        my initDefaults_OneRowSpriteIndexedAnimationFactory
         next $image $sequenceArray $width $height $dx $dy $animationBehaviorFactory
         my initFields_OneRowSpriteIndexedAnimationFactory
     }
     
-
-    method init {dx dy} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args dx dy
         [my jget animationFactoryInitializationVisitor] jset dx $dx
         [my jget animationFactoryInitializationVisitor] jset dy $dy
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method initW {dx} {
         my init $dx 0
-        [my jget animationFactoryInitializationVisitor] jset dx [expr {[[my jget animationFactoryInitializationVisitor] jget dx] + [expr {-([expr {[[my jget animationFactoryInitializationVisitor] jget width] >> 2}])}]}]
+        [my jget animationFactoryInitializationVisitor] jset dx [jint [expr {[[my jget animationFactoryInitializationVisitor] jget dx] + [expr {-[expr {[[my jget animationFactoryInitializationVisitor] jget width] >> 2}]}]}]]
     }
     
 
@@ -61,6 +67,7 @@ oo::define ::OneRowSpriteIndexedAnimationFactory {
         }
     }
 }
+jregisterclass {org.allbinary.animation.image.sprite.OneRowSpriteIndexedAnimationFactory} ::OneRowSpriteIndexedAnimationFactory
 
 namespace eval ::OneRowSpriteIndexedAnimationFactory {
     proc createFactoryDX {image dx animationBehaviorFactory} {

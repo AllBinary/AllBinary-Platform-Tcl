@@ -23,12 +23,14 @@ oo::class create ::MultitouchReleaseHelper {
 }
 
 oo::define ::MultitouchReleaseHelper {
+    method initDefaults_MultitouchReleaseHelper {} {
+    }
     method initFields_MultitouchReleaseHelper {} {
         return
     }
     
-
     constructor {touchButtonRecognizer} {
+        my initDefaults_MultitouchReleaseHelper
         next $touchButtonRecognizer
         my initFields_MultitouchReleaseHelper
     }
@@ -49,6 +51,7 @@ oo::define ::MultitouchReleaseHelper {
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.MultitouchReleaseHelper} ::MultitouchReleaseHelper
 
 namespace eval ::MultitouchReleaseHelper {
 }

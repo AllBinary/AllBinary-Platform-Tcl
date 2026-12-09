@@ -22,16 +22,18 @@ oo::class create ::GameInputMapping {
 }
 
 oo::define ::GameInputMapping {
-    method initFields_GameInputMapping {} {
+    method initDefaults_GameInputMapping {} {
         my jset name {}
         my jset gameKey {}
+    }
+    method initFields_GameInputMapping {} {
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset gameKey [::GameKey::staticGet_NULL_GAME_KEY]
         return
     }
     
-
     constructor {name gameKey} {
+        my initDefaults_GameInputMapping
         next
         my initFields_GameInputMapping
         my setName $name
@@ -58,6 +60,7 @@ oo::define ::GameInputMapping {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.game.input.mapping.GameInputMapping} ::GameInputMapping
 
 namespace eval ::GameInputMapping {
 }

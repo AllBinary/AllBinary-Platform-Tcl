@@ -22,14 +22,16 @@ oo::class create ::BasicTerrainInfo {
 }
 
 oo::define ::BasicTerrainInfo {
-    method initFields_BasicTerrainInfo {} {
+    method initDefaults_BasicTerrainInfo {} {
         my jset angle {}
+    }
+    method initFields_BasicTerrainInfo {} {
         
         return
     }
     
-
     constructor {angle} {
+        my initDefaults_BasicTerrainInfo
         next
         my initFields_BasicTerrainInfo
         my jset angle $angle
@@ -45,6 +47,7 @@ oo::define ::BasicTerrainInfo {
         my jset angle $angle
     }
 }
+jregisterclass {org.allbinary.game.terrain.BasicTerrainInfo} ::BasicTerrainInfo
 
 namespace eval ::BasicTerrainInfo {
     variable NULL_BASIC_TERRAIN_INFOValue {}

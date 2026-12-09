@@ -23,13 +23,15 @@ oo::class create ::ImageArrayRotationAnimationCacheable {
 }
 
 oo::define ::ImageArrayRotationAnimationCacheable {
+    method initDefaults_ImageArrayRotationAnimationCacheable {} {
+    }
     method initFields_ImageArrayRotationAnimationCacheable {} {
         return
     }
     
-
     constructor {anyType animationBehavior} {
-        next [($anyType) getImageArray] [($anyType) getAngleInfoP] [($anyType) getTotalAngle] [($anyType) getDx] [($anyType) getDy] $animationBehavior
+        my initDefaults_ImageArrayRotationAnimationCacheable
+        next [$anyType getImageArray] [$anyType getAngleInfoP] [$anyType getTotalAngle] [$anyType getDx] [$anyType getDy] $animationBehavior
         my initFields_ImageArrayRotationAnimationCacheable
     }
     
@@ -43,6 +45,7 @@ oo::define ::ImageArrayRotationAnimationCacheable {
         return [[::StringUtil::getInstance] jget EMPTY_STRING]
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageArrayRotationAnimationCacheable} ::ImageArrayRotationAnimationCacheable {::CacheableInterface}
 
 namespace eval ::ImageArrayRotationAnimationCacheable {
 }

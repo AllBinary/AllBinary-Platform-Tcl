@@ -23,23 +23,31 @@ oo::class create ::SingleSensorGameUpdateProcessor {
 }
 
 oo::define ::SingleSensorGameUpdateProcessor {
+    method initDefaults_SingleSensorGameUpdateProcessor {} {
+    }
     method initFields_SingleSensorGameUpdateProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SingleSensorGameUpdateProcessor
         next
         my initFields_SingleSensorGameUpdateProcessor
     }
     
-
-    method process {anyType} {
+    method process {args} {
+        if {[llength $args] == 1} {
+            lassign $args anyType
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method sendNotifications {anyType} {
     }
 }
+jregisterclass {org.allbinary.input.gyro.SingleSensorGameUpdateProcessor} ::SingleSensorGameUpdateProcessor
 
 namespace eval ::SingleSensorGameUpdateProcessor {
 }

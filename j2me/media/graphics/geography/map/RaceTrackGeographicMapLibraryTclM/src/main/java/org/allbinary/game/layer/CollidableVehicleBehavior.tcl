@@ -23,18 +23,20 @@ oo::class create ::CollidableVehicleBehavior {
 }
 
 oo::define ::CollidableVehicleBehavior {
+    method initDefaults_CollidableVehicleBehavior {} {
+        my jset totalImpactVelocity 0
+        my jset halfImpactVelocityX 0
+        my jset halfImpactVelocityY 0
+    }
     method initFields_CollidableVehicleBehavior {} {
         my jset totalImpactVelocity 0
-        my jset halfImpactVelocityX 0
-        my jset halfImpactVelocityY 0
-        my jset totalImpactVelocity 0
-        my jset halfImpactVelocityX 0
-        my jset halfImpactVelocityY 0
+        
+        
         return
     }
     
-
     constructor {collidable} {
+        my initDefaults_CollidableVehicleBehavior
         next $collidable
         my initFields_CollidableVehicleBehavior
     }
@@ -44,10 +46,10 @@ oo::define ::CollidableVehicleBehavior {
         set collisionTypeFactory [::CollisionTypeFactory::getInstance]
         set collisionType [[$collidableInterfaceCompositeInterface getCollidableInferface] getCollisionTypeWith $ownerLayer]
         if {[expr {$collisionType eq [$collisionTypeFactory jget PICKUP]}]} {
-            set collidableDestroyableDamageableLayer ($ownerLayer)
+            set collidableDestroyableDamageableLayer $ownerLayer
             [$collidableDestroyableDamageableLayer getPickupBehavior] doPickupLayer $collidableInterfaceCompositeInterface
         } elseif {[expr {$collisionType eq [$collisionTypeFactory jget COLLISION]}]} {
-            next $ownerLayer $collidableInterfaceCompositeInterface
+            my [jsupermethod [self class] collide] $ownerLayer $collidableInterfaceCompositeInterface
         } else {
             my collideVehicle $ownerLayer $collidableInterfaceCompositeInterface
         }
@@ -60,19 +62,19 @@ oo::define ::CollidableVehicleBehavior {
     
 
     method collideVehicle {ownerLayer vehiclePropertiesCompositeInterface} {
-        set ownerVehicleLayerInterface ($ownerLayer)
+        set ownerVehicleLayerInterface $ownerLayer
         set ownerVehicleProperties [$ownerVehicleLayerInterface getVehicleProperties]
         set vehicleProperties [$vehiclePropertiesCompositeInterface getVehicleProperties]
         set impactVelocityX [expr {[[[$ownerVehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] getUnscaled] - [[[$vehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] getUnscaled]}]
         set impactVelocityY [expr {[[[$ownerVehicleProperties getVelocityProperties] getVelocityYBasicDecimalP] getUnscaled] - [[[$vehicleProperties getVelocityProperties] getVelocityYBasicDecimalP] getUnscaled]}]
         if {[expr {$impactVelocityX != 0}]} {
-            my jset halfImpactVelocityX ([expr {$impactVelocityX >> 1}])
+            my jset halfImpactVelocityX [expr {$impactVelocityX >> 1}]
             [[$ownerVehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong [my jget halfImpactVelocityX]
             [[$vehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong [my jget halfImpactVelocityX]
         } else {
         }
         if {[expr {$impactVelocityY != 0}]} {
-            my jset halfImpactVelocityY ([expr {$impactVelocityY >> 1}])
+            my jset halfImpactVelocityY [expr {$impactVelocityY >> 1}]
             [[$ownerVehicleProperties getVelocityProperties] getVelocityYBasicDecimalP] addlong [my jget halfImpactVelocityY]
             [[$vehicleProperties getVelocityProperties] getVelocityXBasicDecimalP] addlong [my jget halfImpactVelocityY]
         } else {
@@ -88,6 +90,7 @@ oo::define ::CollidableVehicleBehavior {
         [[$vehiclePropertiesCompositeInterface getVehicleProperties] getVehicleFrictionProperties] friction [[$vehiclePropertiesCompositeInterface getVehicleProperties] getVelocityProperties] [$vehicleFrictionProperties getCrashFrictionNominator]
     }
 }
+jregisterclass {org.allbinary.game.layer.CollidableVehicleBehavior} ::CollidableVehicleBehavior
 
 namespace eval ::CollidableVehicleBehavior {
 }

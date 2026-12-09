@@ -23,7 +23,7 @@ oo::class create ::RaceTrackGeographicMapCellTypeFactory {
 }
 
 oo::define ::RaceTrackGeographicMapCellTypeFactory {
-    method initFields_RaceTrackGeographicMapCellTypeFactory {} {
+    method initDefaults_RaceTrackGeographicMapCellTypeFactory {} {
         my jset EMPTY_CELL_TYPE {}
         my jset EASY_CELL_TYPE {}
         my jset BOTTOM_LEFT_TURN_ROAD_CELL_TYPE {}
@@ -35,6 +35,8 @@ oo::define ::RaceTrackGeographicMapCellTypeFactory {
         my jset START_LINE_ROAD_CELL_TYPE {}
         my jset DEFAULT_FINISH_LINE_ROAD_CELL_TYPE {}
         my jset FINISH_LINE_ROAD_CELL_TYPE {}
+    }
+    method initFields_RaceTrackGeographicMapCellTypeFactory {} {
         my jset EMPTY_CELL_TYPE [::GeographicMapCellType new 0 [expr {-1}]]
         my jset EASY_CELL_TYPE [my jget EMPTY_CELL_TYPE]
         
@@ -50,8 +52,8 @@ oo::define ::RaceTrackGeographicMapCellTypeFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_RaceTrackGeographicMapCellTypeFactory
         next
         my initFields_RaceTrackGeographicMapCellTypeFactory
         set raceTrackGeographicMapCellTypes [::RaceTrackGeographicMapCellTypes::getInstance]
@@ -88,6 +90,7 @@ oo::define ::RaceTrackGeographicMapCellTypeFactory {
         return false
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory} ::RaceTrackGeographicMapCellTypeFactory
 
 namespace eval ::RaceTrackGeographicMapCellTypeFactory {
     variable instanceCValue {}

@@ -11,14 +11,16 @@ oo::class create ::NullRotationAnimation {
 }
 
 oo::define ::NullRotationAnimation {
+    method initDefaults_NullRotationAnimation {} {
+    }
     method initFields_NullRotationAnimation {} {
         return
     }
     
     
     
-
     constructor {angleInfo circularIndexUtil animationBehavior} {
+        my initDefaults_NullRotationAnimation
         next $angleInfo $circularIndexUtil $animationBehavior
         my initFields_NullRotationAnimation
     }
@@ -28,10 +30,11 @@ oo::define ::NullRotationAnimation {
         return 0
     }
 }
+jregisterclass {org.allbinary.animation.NullRotationAnimation} ::NullRotationAnimation
 
 namespace eval ::NullRotationAnimation {
     proc createTotalAngle {angleInfo totalAngle animationBehavior} {
-        return [::NullRotationAnimation new $angleInfo [::CircularIndexUtil::createInstance [expr {$totalAngle / [[$angleInfo getAngleIncrementInfo] getAngleIncrement]}]] $animationBehavior]
+        return [::NullRotationAnimation new $angleInfo [::CircularIndexUtil::createInstance [jdiv $totalAngle [[$angleInfo getAngleIncrementInfo] getAngleIncrement]]] $animationBehavior]
     }
     proc createQuarter {animationBehavior} {
         return [::NullRotationAnimation new [::AngleInfo::getInstance [[::AngleFactory::getInstance] jget QUARTER_TOTAL_ANGLE]] [::CircularIndexUtil::createInstance 4] $animationBehavior]

@@ -22,7 +22,7 @@ oo::class create ::PersistanceStrings {
 }
 
 oo::define ::PersistanceStrings {
-    method initFields_PersistanceStrings {} {
+    method initDefaults_PersistanceStrings {} {
         my jset SAVING {}
         my jset NUMBER_OF_RECORDS {}
         my jset LOADING_ID {}
@@ -34,6 +34,8 @@ oo::define ::PersistanceStrings {
         my jset ERROR_LOADING_ID {}
         my jset ID {}
         my jset GAME_ACTION_INPUT {}
+    }
+    method initFields_PersistanceStrings {} {
         my jset SAVING "Saving: "
         my jset NUMBER_OF_RECORDS "Number of records: "
         my jset LOADING_ID "Loading data with id: "
@@ -49,11 +51,13 @@ oo::define ::PersistanceStrings {
     }
 
     constructor {} {
+        my initDefaults_PersistanceStrings
         next
         my initFields_PersistanceStrings
     }
     
 }
+jregisterclass {org.allbinary.game.configuration.persistance.PersistanceStrings} ::PersistanceStrings
 
 namespace eval ::PersistanceStrings {
     variable instanceValue {}

@@ -23,19 +23,22 @@ oo::class create ::UnitGameInputProcessor {
 }
 
 oo::define ::UnitGameInputProcessor {
-    method initFields_UnitGameInputProcessor {} {
+    method initDefaults_UnitGameInputProcessor {} {
         my jset unitLayer {}
+    }
+    method initFields_UnitGameInputProcessor {} {
         
         return
     }
     
-
     constructor {unitLayer} {
+        my initDefaults_UnitGameInputProcessor
         next
         my initFields_UnitGameInputProcessor
         my jset unitLayer $unitLayer
     }
 }
+jregisterclass {org.allbinary.game.layer.unit.UnitGameInputProcessor} ::UnitGameInputProcessor
 
 namespace eval ::UnitGameInputProcessor {
 }

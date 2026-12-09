@@ -37,13 +37,13 @@ oo::define ::GameSpeed {
 
     method getSpeed {} {
         set speedGameConfiguration [[::GameConfigurationCentral::getInstance] jget SPEED]
-        return [expr {[expr {[junbox [$speedGameConfiguration getMaxValue] intValue] - [junbox [$speedGameConfiguration getValue] intValue]}] + 1}]
+        return [jint [expr {[jint [expr {[junbox [$speedGameConfiguration getMaxValue] intValue] - [junbox [$speedGameConfiguration getValue] intValue]}]] + 1}]]
     }
     
 
     method getDelay {} {
         set speedGameConfiguration [[::GameConfigurationCentral::getInstance] jget SPEED]
-        return [expr {19 * [expr {[junbox [$speedGameConfiguration getMaxValue] intValue] - [junbox [$speedGameConfiguration getValue] intValue]}]}]
+        return [jint [expr {19 * [jint [expr {[junbox [$speedGameConfiguration getMaxValue] intValue] - [junbox [$speedGameConfiguration getValue] intValue]}]]}]]
     }
     
 }

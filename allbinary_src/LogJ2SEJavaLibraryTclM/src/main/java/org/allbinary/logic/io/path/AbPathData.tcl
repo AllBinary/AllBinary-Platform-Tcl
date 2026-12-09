@@ -22,10 +22,12 @@ oo::class create ::AbPathData {
 }
 
 oo::define ::AbPathData {
-    method initFields_AbPathData {} {
+    method initDefaults_AbPathData {} {
         my jset EXTENSION_SEP {}
         my jset SEPARATORCHAR 0
         my jset SEPARATOR {}
+    }
+    method initFields_AbPathData {} {
         my jset EXTENSION_SEP [[::CommonSeps::getInstance] jget PERIOD]
         my jset SEPARATORCHAR [scan "/" %c]
         my jset SEPARATOR [[::CommonSeps::getInstance] jget FORWARD_SLASH]
@@ -33,16 +35,16 @@ oo::define ::AbPathData {
     }
     
     
-
     constructor {} {
+        my initDefaults_AbPathData
         next
         my initFields_AbPathData
     }
     
 
     method getExtensionIndex {filePath} {
-        set indexOfFileExtensionDelmiter [jlastindexof $filePath [my jget EXTENSION_SEP]]
-        set indexOfLatDelimiter [jlastindexof $filePath [my jget SEPARATORCHAR]]
+        set indexOfFileExtensionDelmiter [jstringfind $filePath [my jget EXTENSION_SEP] last]
+        set indexOfLatDelimiter [jstringfind $filePath [jchar [my jget SEPARATORCHAR]] last]
         if {[expr {$indexOfFileExtensionDelmiter < 0}]} {
             return [expr {-1}]
         }
@@ -74,9 +76,9 @@ oo::define ::AbPathData {
     
 
     method getNameFromPath {path} {
-        set endIndex [jlastindexof $path [my jget SEPARATORCHAR]]
+        set endIndex [jstringfind $path [jchar [my jget SEPARATORCHAR]] last]
         if {[expr {$endIndex < 0}]} {
-            set endIndex [jlastindexof $path [[::FilePathData::getInstance] jget SEPARATORCHAR]]
+            set endIndex [jstringfind $path [[::FilePathData::getInstance] jget SEPARATORCHAR] last]
         }
         if {[expr {$endIndex < 0}]} {
             return $path
@@ -92,9 +94,9 @@ oo::define ::AbPathData {
     
 
     method removeNameFromPath {path} {
-        set endIndex [jlastindexof $path [my jget SEPARATORCHAR]]
+        set endIndex [jstringfind $path [jchar [my jget SEPARATORCHAR]] last]
         if {[expr {$endIndex < 0}]} {
-            set endIndex [jlastindexof $path [[::FilePathData::getInstance] jget SEPARATORCHAR]]
+            set endIndex [jstringfind $path [[::FilePathData::getInstance] jget SEPARATORCHAR] last]
         }
         if {[expr {$endIndex < 0}]} {
             return [[::StringUtil::getInstance] jget EMPTY_STRING]
@@ -107,6 +109,7 @@ oo::define ::AbPathData {
         }
     }
 }
+jregisterclass {org.allbinary.logic.io.path.AbPathData} ::AbPathData
 
 namespace eval ::AbPathData {
     variable instanceValue {}

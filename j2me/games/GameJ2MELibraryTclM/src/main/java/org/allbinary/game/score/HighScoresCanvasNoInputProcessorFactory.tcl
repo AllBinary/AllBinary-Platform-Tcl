@@ -22,11 +22,14 @@ oo::class create ::HighScoresCanvasNoInputProcessorFactory {
 }
 
 oo::define ::HighScoresCanvasNoInputProcessorFactory {
+    method initDefaults_HighScoresCanvasNoInputProcessorFactory {} {
+    }
     method initFields_HighScoresCanvasNoInputProcessorFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_HighScoresCanvasNoInputProcessorFactory
         next
         my initFields_HighScoresCanvasNoInputProcessorFactory
     }
@@ -36,6 +39,7 @@ oo::define ::HighScoresCanvasNoInputProcessorFactory {
         return [::HighScoresCanvasInputProcessor new $highScoresCanvas]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresCanvasNoInputProcessorFactory} ::HighScoresCanvasNoInputProcessorFactory {::HighScoresCanvasInputProcessorFactoryInterface}
 
 namespace eval ::HighScoresCanvasNoInputProcessorFactory {
 }

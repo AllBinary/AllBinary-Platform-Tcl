@@ -22,10 +22,12 @@ oo::class create ::TextNotificationUtil {
 }
 
 oo::define ::TextNotificationUtil {
-    method initFields_TextNotificationUtil {} {
+    method initDefaults_TextNotificationUtil {} {
         my jset TWO {}
         my jset FALSE {}
         my jset gameNotificationEventHandler {}
+    }
+    method initFields_TextNotificationUtil {} {
         my jset TWO [[::SmallIntegerSingletonFactory::getInstance] getAt 2]
         my jset FALSE [[::BooleanFactory::getInstance] jget FALSE]
         my jset gameNotificationEventHandler [::GameNotificationEventHandler::getInstance]
@@ -33,6 +35,7 @@ oo::define ::TextNotificationUtil {
     }
 
     constructor {} {
+        my initDefaults_TextNotificationUtil
         next
         my initFields_TextNotificationUtil
     }
@@ -62,6 +65,7 @@ oo::define ::TextNotificationUtil {
         [my jget gameNotificationEventHandler] fireEvent $gameNotificationEvent
     }
 }
+jregisterclass {org.allbinary.game.input.TextNotificationUtil} ::TextNotificationUtil
 
 namespace eval ::TextNotificationUtil {
     variable instanceValue {}

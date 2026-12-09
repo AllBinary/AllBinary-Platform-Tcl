@@ -23,12 +23,14 @@ oo::class create ::CollidableWaypointBehavior {
 }
 
 oo::define ::CollidableWaypointBehavior {
+    method initDefaults_CollidableWaypointBehavior {} {
+    }
     method initFields_CollidableWaypointBehavior {} {
         return
     }
     
-
     constructor {collidable} {
+        my initDefaults_CollidableWaypointBehavior
         next $collidable
         my initFields_CollidableWaypointBehavior
     }
@@ -51,6 +53,7 @@ oo::define ::CollidableWaypointBehavior {
     method collideInterface {ownerLayer collidableInterface} {
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.CollidableWaypointBehavior} ::CollidableWaypointBehavior
 
 namespace eval ::CollidableWaypointBehavior {
 }

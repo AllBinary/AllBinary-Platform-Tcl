@@ -22,16 +22,20 @@ oo::class create ::MotionGestureReceiveInterfaceFactory {
 }
 
 oo::define ::MotionGestureReceiveInterfaceFactory {
+    method initDefaults_MotionGestureReceiveInterfaceFactory {} {
+    }
     method initFields_MotionGestureReceiveInterfaceFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_MotionGestureReceiveInterfaceFactory
         next
         my initFields_MotionGestureReceiveInterfaceFactory
     }
     
 }
+jregisterclass {org.allbinary.input.motion.gesture.observer.MotionGestureReceiveInterfaceFactory} ::MotionGestureReceiveInterfaceFactory
 
 namespace eval ::MotionGestureReceiveInterfaceFactory {
     proc getInstance {} {

@@ -22,13 +22,16 @@ oo::class create ::PlayerOwnedRTSLayers {
 }
 
 oo::define ::PlayerOwnedRTSLayers {
-    method initFields_PlayerOwnedRTSLayers {} {
+    method initDefaults_PlayerOwnedRTSLayers {} {
         my jset rtsLayerList {}
+    }
+    method initFields_PlayerOwnedRTSLayers {} {
         my jset rtsLayerList [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_PlayerOwnedRTSLayers
         next
         my initFields_PlayerOwnedRTSLayers
     }
@@ -38,9 +41,10 @@ oo::define ::PlayerOwnedRTSLayers {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "All: "
         $stringBuffer appendint [[my jget rtsLayerList] size]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.layer.PlayerOwnedRTSLayers} ::PlayerOwnedRTSLayers
 
 namespace eval ::PlayerOwnedRTSLayers {
 }

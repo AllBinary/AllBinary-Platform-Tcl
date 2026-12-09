@@ -23,15 +23,17 @@ oo::class create ::LifeLayerCircularStaticPool {
 }
 
 oo::define ::LifeLayerCircularStaticPool {
+    method initDefaults_LifeLayerCircularStaticPool {} {
+    }
     method initFields_LifeLayerCircularStaticPool {} {
         return
     }
     
-
     constructor {allbinaryLayerFactoryInterface total} {
+        my initDefaults_LifeLayerCircularStaticPool
         next
         my initFields_LifeLayerCircularStaticPool
-        next $allbinaryLayerFactoryInterface $total
+        my [jsupermethod [self class] initAllBinaryLayerCircularPool] $allbinaryLayerFactoryInterface $total
     }
     
 
@@ -42,6 +44,7 @@ oo::define ::LifeLayerCircularStaticPool {
         $lifeLayer visit $lifeInterface
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.life.LifeLayerCircularStaticPool} ::LifeLayerCircularStaticPool
 
 namespace eval ::LifeLayerCircularStaticPool {
 }

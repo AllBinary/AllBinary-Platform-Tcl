@@ -22,16 +22,20 @@ oo::class create ::LoadedShaderManager {
 }
 
 oo::define ::LoadedShaderManager {
+    method initDefaults_LoadedShaderManager {} {
+    }
     method initFields_LoadedShaderManager {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LoadedShaderManager
         next
         my initFields_LoadedShaderManager
     }
     
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.LoadedShaderManager} ::LoadedShaderManager
 
 namespace eval ::LoadedShaderManager {
     variable instanceValue {}

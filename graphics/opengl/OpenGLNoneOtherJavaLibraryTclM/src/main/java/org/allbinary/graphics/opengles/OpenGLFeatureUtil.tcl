@@ -22,13 +22,15 @@ oo::class create ::OpenGLFeatureUtil {
 }
 
 oo::define ::OpenGLFeatureUtil {
+    method initDefaults_OpenGLFeatureUtil {} {
+    }
     method initFields_OpenGLFeatureUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_OpenGLFeatureUtil
         next
         my initFields_OpenGLFeatureUtil
     }
@@ -38,6 +40,7 @@ oo::define ::OpenGLFeatureUtil {
         return false
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLFeatureUtil} ::OpenGLFeatureUtil
 
 namespace eval ::OpenGLFeatureUtil {
     variable instanceValue {}

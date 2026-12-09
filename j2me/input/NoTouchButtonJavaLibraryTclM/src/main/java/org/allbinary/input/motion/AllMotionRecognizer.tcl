@@ -22,17 +22,19 @@ oo::class create ::AllMotionRecognizer {
 }
 
 oo::define ::AllMotionRecognizer {
-    method initFields_AllMotionRecognizer {} {
+    method initDefaults_AllMotionRecognizer {} {
         my jset id 0
+    }
+    method initFields_AllMotionRecognizer {} {
         
         return
     }
     
-
     constructor {} {
+        my initDefaults_AllMotionRecognizer
         next
         my initFields_AllMotionRecognizer
-        my jset id [AllMotionRecognizer jpostinc index 1]
+        my jset id [jstaticinc ::AllMotionRecognizer index 1 true]
     }
     
 
@@ -60,6 +62,7 @@ oo::define ::AllMotionRecognizer {
         return [my jget id]
     }
 }
+jregisterclass {org.allbinary.input.motion.AllMotionRecognizer} ::AllMotionRecognizer
 
 namespace eval ::AllMotionRecognizer {
     variable indexValue {}

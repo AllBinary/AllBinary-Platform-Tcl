@@ -22,7 +22,7 @@ oo::class create ::AbeClientInformationData {
 }
 
 oo::define ::AbeClientInformationData {
-    method initFields_AbeClientInformationData {} {
+    method initDefaults_AbeClientInformationData {} {
         my jset KEY {}
         my jset NAME {}
         my jset VERSION {}
@@ -39,6 +39,8 @@ oo::define ::AbeClientInformationData {
         my jset NEWLICENSE {}
         my jset ISNEW {}
         my jset SPECIAL {}
+    }
+    method initFields_AbeClientInformationData {} {
         my jset KEY "KEY"
         my jset NAME "NAME"
         my jset VERSION "VERSION"
@@ -59,12 +61,13 @@ oo::define ::AbeClientInformationData {
     }
     
     
-
     constructor {} {
+        my initDefaults_AbeClientInformationData
         next
         my initFields_AbeClientInformationData
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.AbeClientInformationData} ::AbeClientInformationData
 
 namespace eval ::AbeClientInformationData {
     variable instanceValue {}

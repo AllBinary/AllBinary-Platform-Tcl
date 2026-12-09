@@ -22,14 +22,16 @@ oo::class create ::ImageCacheable {
 }
 
 oo::define ::ImageCacheable {
-    method initFields_ImageCacheable {} {
+    method initDefaults_ImageCacheable {} {
         my jset name {}
+    }
+    method initFields_ImageCacheable {} {
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
     
-
     constructor {name anyType} {
+        my initDefaults_ImageCacheable
         next
         my initFields_ImageCacheable
     }
@@ -44,6 +46,7 @@ oo::define ::ImageCacheable {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.ImageCacheable} ::ImageCacheable
 
 namespace eval ::ImageCacheable {
 }

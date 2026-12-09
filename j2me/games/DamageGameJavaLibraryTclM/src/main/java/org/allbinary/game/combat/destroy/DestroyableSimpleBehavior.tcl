@@ -23,16 +23,18 @@ oo::class create ::DestroyableSimpleBehavior {
 }
 
 oo::define ::DestroyableSimpleBehavior {
-    method initFields_DestroyableSimpleBehavior {} {
+    method initDefaults_DestroyableSimpleBehavior {} {
         my jset ownerLayer {}
         my jset destroyed false
+    }
+    method initFields_DestroyableSimpleBehavior {} {
         
         my jset destroyed false
         return
     }
     
-
     constructor {ownerLayer} {
+        my initDefaults_DestroyableSimpleBehavior
         next
         my initFields_DestroyableSimpleBehavior
         my jset ownerLayer $ownerLayer
@@ -51,6 +53,7 @@ oo::define ::DestroyableSimpleBehavior {
         }
     }
 }
+jregisterclass {org.allbinary.game.combat.destroy.DestroyableSimpleBehavior} ::DestroyableSimpleBehavior
 
 namespace eval ::DestroyableSimpleBehavior {
 }

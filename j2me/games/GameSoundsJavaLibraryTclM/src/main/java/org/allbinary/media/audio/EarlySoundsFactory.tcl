@@ -23,18 +23,21 @@ oo::class create ::EarlySoundsFactory {
 }
 
 oo::define ::EarlySoundsFactory {
+    method initDefaults_EarlySoundsFactory {} {
+    }
     method initFields_EarlySoundsFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_EarlySoundsFactory
         next
         my initFields_EarlySoundsFactory
     }
     
 
     method getSoundInterfaceArray {} {
-        set soundInterfaceArray [jarray 2 {}]
+        set soundInterfaceArray [jarray 2 {} {ClassOrInterfaceType}]
         set index 0
         $soundInterfaceArray set [jpostincr index 1] [::SelectSound::getInstance]
         $soundInterfaceArray set [jpostincr index 1] [::ErrorSound::getInstance]
@@ -42,6 +45,7 @@ oo::define ::EarlySoundsFactory {
     }
     
 }
+jregisterclass {org.allbinary.media.audio.EarlySoundsFactory} ::EarlySoundsFactory
 
 namespace eval ::EarlySoundsFactory {
     variable instanceValue {}

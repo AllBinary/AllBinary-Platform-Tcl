@@ -23,14 +23,16 @@ oo::class create ::LockableFormPaintableFactory {
 }
 
 oo::define ::LockableFormPaintableFactory {
-    method initFields_LockableFormPaintableFactory {} {
+    method initDefaults_LockableFormPaintableFactory {} {
         my jset lockedIndex 0
+    }
+    method initFields_LockableFormPaintableFactory {} {
         
         return
     }
     
-
     constructor {lockedIndex} {
+        my initDefaults_LockableFormPaintableFactory
         next
         my initFields_LockableFormPaintableFactory
         my jset lockedIndex $lockedIndex
@@ -41,6 +43,7 @@ oo::define ::LockableFormPaintableFactory {
         return [::LockablePaintable new [my jget lockedIndex]]
     }
 }
+jregisterclass {org.allbinary.graphics.form.LockableFormPaintableFactory} ::LockableFormPaintableFactory
 
 namespace eval ::LockableFormPaintableFactory {
 }

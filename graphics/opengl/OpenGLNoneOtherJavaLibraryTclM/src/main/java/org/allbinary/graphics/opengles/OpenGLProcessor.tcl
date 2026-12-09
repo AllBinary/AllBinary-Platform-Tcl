@@ -10,15 +10,18 @@ oo::class create ::OpenGLProcessor {
 }
 
 oo::define ::OpenGLProcessor {
-    method initFields_OpenGLProcessor {} {
+    method initDefaults_OpenGLProcessor {} {
         my jset logUtil {}
         my jset commonStrings {}
+    }
+    method initFields_OpenGLProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLProcessor
         next
         my initFields_OpenGLProcessor
     }
@@ -27,6 +30,7 @@ oo::define ::OpenGLProcessor {
     method process {gl} {
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLProcessor} ::OpenGLProcessor
 
 namespace eval ::OpenGLProcessor {
 }

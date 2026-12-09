@@ -22,17 +22,19 @@ oo::class create ::OrderedIntArrayPermutationUtil {
 }
 
 oo::define ::OrderedIntArrayPermutationUtil {
-    method initFields_OrderedIntArrayPermutationUtil {} {
+    method initDefaults_OrderedIntArrayPermutationUtil {} {
         my jset TOTAL_ITERATIONS_TABLE {}
         my jset FINISHED {}
+    }
+    method initFields_OrderedIntArrayPermutationUtil {} {
         my jset TOTAL_ITERATIONS_TABLE "Total Iterations: "
         my jset FINISHED "\nFINISHED"
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_OrderedIntArrayPermutationUtil
         next
         my initFields_OrderedIntArrayPermutationUtil
     }
@@ -89,6 +91,7 @@ oo::define ::OrderedIntArrayPermutationUtil {
     }
     
 }
+jregisterclass {org.allbinary.logic.math.permutations.OrderedIntArrayPermutationUtil} ::OrderedIntArrayPermutationUtil
 
 namespace eval ::OrderedIntArrayPermutationUtil {
     variable instanceValue {}
@@ -113,7 +116,7 @@ namespace eval ::OrderedIntArrayPermutationUtil {
     }
     proc main {args} {
         set TOTAL 3
-        set data [jarray $TOTAL 0]
+        set data [jarray $TOTAL 0 {INT}]
         for {set i 0} {[expr {$i < $TOTAL}]} {jpostincr i 1} {
             $data set $i $i
         }

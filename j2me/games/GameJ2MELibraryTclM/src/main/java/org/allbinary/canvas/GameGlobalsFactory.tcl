@@ -22,10 +22,12 @@ oo::class create ::GameGlobalsFactory {
 }
 
 oo::define ::GameGlobalsFactory {
-    method initFields_GameGlobalsFactory {} {
+    method initDefaults_GameGlobalsFactory {} {
         my jset newCanvas false
         my jset newDisplaybleTime 0
         my jset point {}
+    }
+    method initFields_GameGlobalsFactory {} {
         my jset newCanvas true
         my jset newDisplaybleTime [::Integer::staticGet_MIN_VALUE]
         my jset point [[::PointFactory::getInstance] jget ZERO_ZERO]
@@ -33,11 +35,13 @@ oo::define ::GameGlobalsFactory {
     }
 
     constructor {} {
+        my initDefaults_GameGlobalsFactory
         next
         my initFields_GameGlobalsFactory
     }
     
 }
+jregisterclass {org.allbinary.canvas.GameGlobalsFactory} ::GameGlobalsFactory
 
 namespace eval ::GameGlobalsFactory {
     variable instanceValue {}

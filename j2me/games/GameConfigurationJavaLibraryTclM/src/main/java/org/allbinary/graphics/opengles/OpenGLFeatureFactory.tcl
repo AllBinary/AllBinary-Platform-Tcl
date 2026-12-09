@@ -22,7 +22,7 @@ oo::class create ::OpenGLFeatureFactory {
 }
 
 oo::define ::OpenGLFeatureFactory {
-    method initFields_OpenGLFeatureFactory {} {
+    method initDefaults_OpenGLFeatureFactory {} {
         my jset OPENGL_OPTIONS {}
         my jset OPENGL {}
         my jset OPENGL_SURFACE_VIEW {}
@@ -45,6 +45,8 @@ oo::define ::OpenGLFeatureFactory {
         my jset OPENGL_COMPLEX_OBJECT3D_PROCESSOR {}
         my jset OPENGL_SIMPLE_TEXTURE_PROCESSOR {}
         my jset OPENGL_COMPLEX_TEXTURE_PROCESSOR {}
+    }
+    method initFields_OpenGLFeatureFactory {} {
         my jset OPENGL_OPTIONS [::OpenGLFeature new "OpenGL Options"]
         my jset OPENGL [::OpenGLFeature new "OpenGL"]
         my jset OPENGL_SURFACE_VIEW [::OpenGLFeature new "GLSurfaceView"]
@@ -71,12 +73,13 @@ oo::define ::OpenGLFeatureFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_OpenGLFeatureFactory
         next
         my initFields_OpenGLFeatureFactory
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLFeatureFactory} ::OpenGLFeatureFactory
 
 namespace eval ::OpenGLFeatureFactory {
     variable instanceValue {}

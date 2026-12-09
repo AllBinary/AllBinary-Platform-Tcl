@@ -23,14 +23,16 @@ oo::class create ::TimedVectorAnimation {
 }
 
 oo::define ::TimedVectorAnimation {
-    method initFields_TimedVectorAnimation {} {
+    method initDefaults_TimedVectorAnimation {} {
         my jset timeElapsedHelper {}
+    }
+    method initFields_TimedVectorAnimation {} {
         my jset timeElapsedHelper [::TimeDelayHelper new 200]
         return
     }
     
-
     constructor {currentPoints basicColor animationBehavior} {
+        my initDefaults_TimedVectorAnimation
         next $currentPoints $basicColor $animationBehavior
         my initFields_TimedVectorAnimation
     }
@@ -38,10 +40,11 @@ oo::define ::TimedVectorAnimation {
 
     method nextFrame {} {
         if {[[my jget timeElapsedHelper] isTime [[::GameTickTimeDelayHelperFactory::getInstance] jget startTime]]} {
-            next
+            my [jsupermethod [self class] nextFrame]
         }
     }
 }
+jregisterclass {org.allbinary.animation.TimedVectorAnimation} ::TimedVectorAnimation
 
 namespace eval ::TimedVectorAnimation {
 }

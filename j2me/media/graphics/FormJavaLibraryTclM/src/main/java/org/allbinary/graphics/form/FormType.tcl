@@ -22,14 +22,16 @@ oo::class create ::FormType {
 }
 
 oo::define ::FormType {
-    method initFields_FormType {} {
+    method initDefaults_FormType {} {
         my jset name {}
+    }
+    method initFields_FormType {} {
         
         return
     }
     
-
     constructor {name} {
+        my initDefaults_FormType
         next
         my initFields_FormType
         my jset name $name
@@ -40,6 +42,7 @@ oo::define ::FormType {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.graphics.form.FormType} ::FormType
 
 namespace eval ::FormType {
 }

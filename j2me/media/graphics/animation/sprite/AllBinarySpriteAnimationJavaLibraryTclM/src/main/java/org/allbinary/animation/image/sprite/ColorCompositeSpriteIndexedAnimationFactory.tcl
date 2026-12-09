@@ -23,16 +23,18 @@ oo::class create ::ColorCompositeSpriteIndexedAnimationFactory {
 }
 
 oo::define ::ColorCompositeSpriteIndexedAnimationFactory {
-    method initFields_ColorCompositeSpriteIndexedAnimationFactory {} {
+    method initDefaults_ColorCompositeSpriteIndexedAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil {}
         my jset basicColorArray {}
+    }
+    method initFields_ColorCompositeSpriteIndexedAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil [::AnimationFactorySpriteScaleUtil::getInstance]
         
         return
     }
     
-
     constructor {image basicColorArray width height animationBehaviorFactory} {
+        my initDefaults_ColorCompositeSpriteIndexedAnimationFactory
         next $image [::PrimitiveIntUtil::getArrayInstance] $width $height 0 0 $animationBehaviorFactory
         my initFields_ColorCompositeSpriteIndexedAnimationFactory
         my jset basicColorArray $basicColorArray
@@ -49,6 +51,7 @@ oo::define ::ColorCompositeSpriteIndexedAnimationFactory {
         return [my getInstance 0]
     }
 }
+jregisterclass {org.allbinary.animation.image.sprite.ColorCompositeSpriteIndexedAnimationFactory} ::ColorCompositeSpriteIndexedAnimationFactory {::ProceduralAnimationInterfaceFactoryInterface}
 
 namespace eval ::ColorCompositeSpriteIndexedAnimationFactory {
 }

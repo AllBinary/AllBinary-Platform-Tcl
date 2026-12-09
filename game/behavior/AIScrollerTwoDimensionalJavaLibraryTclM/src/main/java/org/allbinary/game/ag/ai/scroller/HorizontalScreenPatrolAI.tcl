@@ -23,7 +23,7 @@ oo::class create ::HorizontalScreenPatrolAI {
 }
 
 oo::define ::HorizontalScreenPatrolAI {
-    method initFields_HorizontalScreenPatrolAI {} {
+    method initDefaults_HorizontalScreenPatrolAI {} {
         my jset keyDirection 0
         my jset displayInfoSingleton {}
         my jset firingX 0
@@ -32,6 +32,8 @@ oo::define ::HorizontalScreenPatrolAI {
         my jset timeDelayHelper {}
         my jset secondaryPlayerQueue {}
         my jset sound {}
+    }
+    method initFields_HorizontalScreenPatrolAI {} {
         my jset keyDirection [::Canvas::staticGet_LEFT]
         my jset displayInfoSingleton [::DisplayInfoSingleton::getInstance]
         my jset firingX [[my jget displayInfoSingleton] getLastHalfWidth]
@@ -43,33 +45,33 @@ oo::define ::HorizontalScreenPatrolAI {
         return
     }
     
-
     constructor {hashtable ownerLayerInterface gameInput} {
+        my initDefaults_HorizontalScreenPatrolAI
         next $ownerLayerInterface $gameInput
         my initFields_HorizontalScreenPatrolAI
         my jset sound [$hashtable get [::HorizontalScreenPatrolAI::staticGet_SOUND]]
         if {[expr {[my jget sound] eq {}}]} {
-            error [jexception Exception "No Sound Provided!!"]
+            ::error [jexception Exception "No Sound Provided!!"]
         }
     }
     
 
     method processAI {allBinaryLayerManager} {
-        next [my jget keyDirection]
+        my [jsupermethod [self class] processKeyAI] [my jget keyDirection]
         if {[[my jget timeDelayHelper] isTimeTNT]} {
             set layerInterface [my getOwnerLayerInterface]
             set currentOwnerLayerX [$layerInterface getXP]
             if {[expr {$currentOwnerLayerX < [expr {-[$layerInterface getWidth]}]}]} {
                 set y [[::MyRandomFactory::getInstance] getAbsoluteNextIntAllowZero 50]
-                $layerInterface setPosition [expr {[expr {[[my jget displayInfoSingleton] getLastWidth] + [$layerInterface getWidth]}] + 50}] $y [$layerInterface getZP]
+                $layerInterface setPosition [jint [expr {[jint [expr {[[my jget displayInfoSingleton] getLastWidth] + [$layerInterface getWidth]}]] + 50}]] $y [$layerInterface getZP]
                 my jset firedIndex 0
-                my jset firingX [expr {[[my jget displayInfoSingleton] getLastHalfWidth] + [[::MyRandomFactory::getInstance] getNextInt [[my jget displayInfoSingleton] getLastHalfWidth]]}]
+                my jset firingX [jint [expr {[[my jget displayInfoSingleton] getLastHalfWidth] + [[::MyRandomFactory::getInstance] getNextInt [[my jget displayInfoSingleton] getLastHalfWidth]]}]]
                 [my jget secondaryPlayerQueue] add [my jget sound]
             }
             if {[expr {[expr {$currentOwnerLayerX < [my jget firingX]}] && [expr {$currentOwnerLayerX > [expr {-[$layerInterface getWidth]}]}]}]} {
-                next [::Canvas::staticGet_KEY_NUM1]
+                my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM1]
                 set gameLayerManager $allBinaryLayerManager
-                set FIRE [expr {([expr {[[$gameLayerManager getGameInfo] getCurrentLevel] + 12}]) >> 2}]
+                set FIRE [expr {[jint [expr {[[$gameLayerManager getGameInfo] getCurrentLevel] + 12}]] >> 2}]
                 if {[expr {$FIRE > [my jget MAX_FIRE]}]} {
                     set FIRE [my jget MAX_FIRE]
                 }
@@ -86,6 +88,7 @@ oo::define ::HorizontalScreenPatrolAI {
     method nextDirection {} {
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.HorizontalScreenPatrolAI} ::HorizontalScreenPatrolAI
 
 namespace eval ::HorizontalScreenPatrolAI {
     variable SOUNDValue {}

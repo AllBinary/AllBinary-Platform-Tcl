@@ -23,7 +23,7 @@ oo::class create ::RTSLayer {
 }
 
 oo::define ::RTSLayer {
-    method initFields_RTSLayer {} {
+    method initDefaults_RTSLayer {} {
         my jset debug false
         my jset showMoreCaptionStates false
         my jset inputProcessorArray {}
@@ -60,9 +60,11 @@ oo::define ::RTSLayer {
         my jset selected false
         my jset rtsLayerUtil {}
         my jset layerDistanceUtil {}
+    }
+    method initFields_RTSLayer {} {
         my jset debug true
         my jset showMoreCaptionStates [my jget debug]
-        my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {}]
+        my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]
         my jset rtsLayer2LogHelper [::RTSLayer2LogHelper::getInstance]
         my jset waypointLogHelperP [::WaypointLogHelper::getInstance]
         my jset waypoint2LogHelperP [::Waypoint2LogHelper::getInstance]
@@ -91,7 +93,7 @@ oo::define ::RTSLayer {
         my jset maxLevel 1
         my jset hackVerticleBuild [my jget BUILD_VALUE]
         my jset slightAngle 0
-        my jset percentCompleteP 0
+        
         my jset destroyed false
         my jset selected false
         my jset rtsLayerUtil [::RTSLayerUtil::getInstance]
@@ -100,8 +102,8 @@ oo::define ::RTSLayer {
     }
     
     
-
     constructor {remoteInfo groupInterface rootName name healthInterface rtsFormInput animationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y viewPosition} {
+        my initDefaults_RTSLayer
         next $remoteInfo $groupInterface $name $rectangle $viewPosition
         my initFields_RTSLayer
         my initInputProcessors
@@ -127,7 +129,7 @@ oo::define ::RTSLayer {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
-        next $allBinaryGameLayerManager
+        my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
         set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
         set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
@@ -193,17 +195,22 @@ oo::define ::RTSLayer {
         my jset animationInterface [my jget indexedButShouldBeRotationAnimationInterface]
     }
     
-
-    method processTick {allBinaryLayerManager} {
+    method processTick {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryLayerManager
         try {
             if {[my isCompleted]} {
                 my processBuiltTick $allBinaryLayerManager
             } else {
                 my build
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "processTick" $e
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -222,17 +229,25 @@ oo::define ::RTSLayer {
     method onMovementFound {trackingEvent} {
     }
     
-
-    method paint {graphics} {
-        next $graphics
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
+        my [jsupermethod [self class] paintFirst] $graphics
         set viewPosition [my getViewPosition]
         set viewX [$viewPosition getX]
         set viewY [$viewPosition getY]
         [my getAnimationInterface] paintXY $graphics $viewX $viewY
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method damage {damage damageType} {
+    method damage {args} {
+        if {[llength $args] == 2} {
+            lassign $args damage damageType
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -240,14 +255,20 @@ oo::define ::RTSLayer {
         return [::RTSLayer::staticGet_id]
     }
     
-
-    method downgrade {} {
+    method downgrade {args} {
+        if {[llength $args] == 0} {
         [my jget rtsLayerUtil] downgrade [self]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method upgrade {} {
+    method upgrade {args} {
+        if {[llength $args] == 0} {
         [my jget rtsLayerUtil] upgrade [self]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -275,19 +296,28 @@ oo::define ::RTSLayer {
         return true
     }
     
-
-    method getCost {} {
+    method getCost {args} {
+        if {[llength $args] == 0} {
         return [[my jget rtsLayerUtil] getCost [self]]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method getDowngradeCost {} {
+    method getDowngradeCost {args} {
+        if {[llength $args] == 0} {
         return [[my jget rtsLayerUtil] getDowngradeCost [self]]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method getUpgradeCost {} {
+    method getUpgradeCost {args} {
+        if {[llength $args] == 0} {
         return [[my jget rtsLayerUtil] getUpgradeCost [self]]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -333,21 +363,25 @@ oo::define ::RTSLayer {
         my jset animationInterface $animationInterface
     }
     
-
-    method setTarget {targetGameLayer} {
+    method setTarget {args} {
+        if {[llength $args] == 1} {
+            lassign $args targetGameLayer
         set anotherTargetDistance [[my jget layerDistanceUtil] getDistance [self] $targetGameLayer]
         set waypointBehaviorBase [my getWaypointBehavior]
         $waypointBehaviorBase setTargetWithDistance $targetGameLayer $anotherTargetDistance
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method createHudPaintable {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getHudPaintable {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -410,12 +444,12 @@ oo::define ::RTSLayer {
     
 
     method getWaypointBehavior {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getParentLayer {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -445,7 +479,7 @@ oo::define ::RTSLayer {
     
 
     method getCaptionAnimationHelper {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -453,23 +487,27 @@ oo::define ::RTSLayer {
         return [my jget showMoreCaptionStates]
     }
     
-
-    method init {geographicMapCellHistory geographicMapCellPositionBasicArrayList} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args geographicMapCellHistory geographicMapCellPositionBasicArrayList
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method getCurrentGeographicMapCellPosition {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getTopLeftGeographicMapCellPosition {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getMoveOutOfBuildAreaPath {geographicMapCellPosition} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -486,7 +524,7 @@ oo::define ::RTSLayer {
     
 
     method getSurroundingGeographicMapCellPositionList {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -504,7 +542,7 @@ oo::define ::RTSLayer {
     
 
     method getTrackingEvent {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -549,6 +587,7 @@ oo::define ::RTSLayer {
         my jset indexedButShouldBeRotationAnimationInterface $rotationAnimationInterface
     }
 }
+jregisterclass {org.allbinary.game.layer.RTSLayer} ::RTSLayer {::TickableInterface ::GameInputInterface ::GameKeyEventSourceInterface ::RTSInterface ::PathFindingLayerInterface}
 
 namespace eval ::RTSLayer {
     variable idValue {}

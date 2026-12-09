@@ -22,16 +22,20 @@ oo::class create ::ScrollSelectionFormNoneFactory {
 }
 
 oo::define ::ScrollSelectionFormNoneFactory {
+    method initDefaults_ScrollSelectionFormNoneFactory {} {
+    }
     method initFields_ScrollSelectionFormNoneFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ScrollSelectionFormNoneFactory
         next
         my initFields_ScrollSelectionFormNoneFactory
     }
     
 }
+jregisterclass {org.allbinary.graphics.form.ScrollSelectionFormNoneFactory} ::ScrollSelectionFormNoneFactory
 
 namespace eval ::ScrollSelectionFormNoneFactory {
     proc getInstance {} {

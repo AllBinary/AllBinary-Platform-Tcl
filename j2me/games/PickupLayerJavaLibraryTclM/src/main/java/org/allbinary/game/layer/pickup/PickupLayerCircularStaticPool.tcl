@@ -23,12 +23,14 @@ oo::class create ::PickupLayerCircularStaticPool {
 }
 
 oo::define ::PickupLayerCircularStaticPool {
+    method initDefaults_PickupLayerCircularStaticPool {} {
+    }
     method initFields_PickupLayerCircularStaticPool {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_PickupLayerCircularStaticPool
         next
         my initFields_PickupLayerCircularStaticPool
     }
@@ -42,6 +44,7 @@ oo::define ::PickupLayerCircularStaticPool {
         return $pickupLayer
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.PickupLayerCircularStaticPool} ::PickupLayerCircularStaticPool
 
 namespace eval ::PickupLayerCircularStaticPool {
     variable SINGLETONValue {}

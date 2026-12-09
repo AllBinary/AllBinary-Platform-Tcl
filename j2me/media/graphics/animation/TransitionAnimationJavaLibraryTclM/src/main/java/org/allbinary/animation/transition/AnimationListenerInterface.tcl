@@ -22,25 +22,28 @@ oo::class create ::AnimationListenerInterface {
 }
 
 oo::define ::AnimationListenerInterface {
+    method initDefaults_AnimationListenerInterface {} {
+    }
     method initFields_AnimationListenerInterface {} {
         return
     }
     
 
     method onPlatformAnimationStart {} {
-        error [jexception AbstractMethodError onPlatformAnimationStart]
+        ::error [jexception AbstractMethodError onPlatformAnimationStart]
     }
     
 
     method onPlatformAnimationEnd {} {
-        error [jexception AbstractMethodError onPlatformAnimationEnd]
+        ::error [jexception AbstractMethodError onPlatformAnimationEnd]
     }
     
 
     method onPlatformAnimationRepeat {} {
-        error [jexception AbstractMethodError onPlatformAnimationRepeat]
+        ::error [jexception AbstractMethodError onPlatformAnimationRepeat]
     }
 }
+jregisterclass {org.allbinary.animation.transition.AnimationListenerInterface} ::AnimationListenerInterface
 
 namespace eval ::AnimationListenerInterface {
 }

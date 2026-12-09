@@ -22,11 +22,14 @@ oo::class create ::ImageModifierUtil {
 }
 
 oo::define ::ImageModifierUtil {
+    method initDefaults_ImageModifierUtil {} {
+    }
     method initFields_ImageModifierUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ImageModifierUtil
         next
         my initFields_ImageModifierUtil
     }
@@ -57,6 +60,7 @@ oo::define ::ImageModifierUtil {
     method reset {} {
     }
 }
+jregisterclass {org.allbinary.media.image.ImageModifierUtil} ::ImageModifierUtil
 
 namespace eval ::ImageModifierUtil {
     variable instanceValue {}

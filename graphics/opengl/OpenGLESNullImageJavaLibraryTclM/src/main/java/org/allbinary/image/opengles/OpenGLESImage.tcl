@@ -24,13 +24,15 @@ oo::class create ::OpenGLESImage {
 }
 
 oo::define ::OpenGLESImage {
-    method initFields_OpenGLESImage {} {
+    method initDefaults_OpenGLESImage {} {
         my jset commonStrings {}
         my jset textureFactory {}
         my jset openGLBitmap {}
         my jset openGLESImageProperties {}
         my jset imageProcessor {}
         my jset openGLESImageTranslate {}
+    }
+    method initFields_OpenGLESImage {} {
         my jset commonStrings [::CommonStrings::getInstance]
         
         
@@ -40,17 +42,21 @@ oo::define ::OpenGLESImage {
         return
     }
     
-
     constructor {image bitmapFactory textureFactory} {
+        my initDefaults_OpenGLESImage
         next
         my initFields_OpenGLESImage
         my jset openGLBitmap [$bitmapFactory createBitmap $image]
         my jset textureFactory $textureFactory
     }
     
-
-    method set {gl} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -58,12 +64,20 @@ oo::define ::OpenGLESImage {
         return false
     }
     
-
-    method drawRegion {gl viewHeight x_src y_src width height x y z} {
+    method drawRegion {args} {
+        if {[llength $args] == 9} {
+            lassign $args gl viewHeight x_src y_src width height x y z
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method draw {gl x y z} {
+    method draw {args} {
+        if {[llength $args] == 4} {
+            lassign $args gl x y z
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -71,6 +85,7 @@ oo::define ::OpenGLESImage {
         return [::OpenGLESImage::staticGet_TYPE]
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLESImage} ::OpenGLESImage {::OpenGLSurfaceChangedInterface}
 
 namespace eval ::OpenGLESImage {
     variable NULL_OPENGL_IMAGEValue {}

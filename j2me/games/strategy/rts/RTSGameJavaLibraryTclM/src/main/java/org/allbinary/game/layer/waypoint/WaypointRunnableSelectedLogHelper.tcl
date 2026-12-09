@@ -23,15 +23,18 @@ oo::class create ::WaypointRunnableSelectedLogHelper {
 }
 
 oo::define ::WaypointRunnableSelectedLogHelper {
-    method initFields_WaypointRunnableSelectedLogHelper {} {
+    method initDefaults_WaypointRunnableSelectedLogHelper {} {
         my jset logUtil {}
         my jset commonStrings {}
+    }
+    method initFields_WaypointRunnableSelectedLogHelper {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_WaypointRunnableSelectedLogHelper
         next
         my initFields_WaypointRunnableSelectedLogHelper
     }
@@ -39,14 +42,15 @@ oo::define ::WaypointRunnableSelectedLogHelper {
     
 
     method start {pathFindingLayerInterface} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append [[my jget commonStrings] jget START_RUNNABLE]] toString] [self] [[my jget commonStrings] jget RUN]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$pathFindingLayerInterface getName]] append [[my jget commonStrings] jget START_RUNNABLE]]] [self] [[my jget commonStrings] jget RUN]
     }
     
 
     method end {pathFindingLayerInterface} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$pathFindingLayerInterface getName]] append [[my jget commonStrings] jget END_RUNNABLE]] toString] [self] [[my jget commonStrings] jget RUN]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$pathFindingLayerInterface getName]] append [[my jget commonStrings] jget END_RUNNABLE]]] [self] [[my jget commonStrings] jget RUN]
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.WaypointRunnableSelectedLogHelper} ::WaypointRunnableSelectedLogHelper
 
 namespace eval ::WaypointRunnableSelectedLogHelper {
     variable instanceCValue {}

@@ -23,11 +23,14 @@ oo::class create ::MIDPUtil {
 }
 
 oo::define ::MIDPUtil {
+    method initDefaults_MIDPUtil {} {
+    }
     method initFields_MIDPUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_MIDPUtil
         next
         my initFields_MIDPUtil
     }
@@ -58,6 +61,7 @@ oo::define ::MIDPUtil {
         return [$form append $item]
     }
 }
+jregisterclass {org.allbinary.MIDPUtil} ::MIDPUtil
 
 namespace eval ::MIDPUtil {
     variable instanceValue {}

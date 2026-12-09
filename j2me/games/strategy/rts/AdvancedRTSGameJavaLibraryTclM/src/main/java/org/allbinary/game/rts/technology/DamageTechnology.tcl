@@ -22,16 +22,18 @@ oo::class create ::DamageTechnology {
 }
 
 oo::define ::DamageTechnology {
-    method initFields_DamageTechnology {} {
+    method initDefaults_DamageTechnology {} {
         my jset level 0
         my jset maxLevel 0
-        my jset level 0
+    }
+    method initFields_DamageTechnology {} {
+        
         
         return
     }
     
-
     constructor {maxLevel} {
+        my initDefaults_DamageTechnology
         next
         my initFields_DamageTechnology
         my jset maxLevel $maxLevel
@@ -78,7 +80,7 @@ oo::define ::DamageTechnology {
     
 
     method getUpgradeCost {} {
-        return [jint [expr {([jint [expr {[my getLevel] * [my getLevel]}]]) * 1000}]]
+        return [jint [expr {[jint [expr {[my getLevel] * [my getLevel]}]] * 1000}]]
     }
     
 
@@ -94,7 +96,7 @@ oo::define ::DamageTechnology {
     method upgrade {} {
         my jpostinc level 1
         set unitTechnologySingletonFactory [::UnitTechnologySingletonFactory::getInstance]
-        $unitTechnologySingletonFactory setDamage [expr {[$unitTechnologySingletonFactory getDamage] + ([jint [expr {[my getLevel] * 100}]])}]
+        $unitTechnologySingletonFactory setDamage [jint [expr {[$unitTechnologySingletonFactory getDamage] + [jint [expr {[my getLevel] * 100}]]}]]
     }
     
 
@@ -102,6 +104,7 @@ oo::define ::DamageTechnology {
         return false
     }
 }
+jregisterclass {org.allbinary.game.rts.technology.DamageTechnology} ::DamageTechnology {::RTSInterface}
 
 namespace eval ::DamageTechnology {
 }

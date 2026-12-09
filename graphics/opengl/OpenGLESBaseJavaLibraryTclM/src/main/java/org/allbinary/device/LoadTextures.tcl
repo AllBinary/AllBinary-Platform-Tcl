@@ -22,11 +22,14 @@ oo::class create ::LoadTextures {
 }
 
 oo::define ::LoadTextures {
+    method initDefaults_LoadTextures {} {
+    }
     method initFields_LoadTextures {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LoadTextures
         next
         my initFields_LoadTextures
     }
@@ -35,6 +38,7 @@ oo::define ::LoadTextures {
     method load {gl} {
     }
 }
+jregisterclass {org.allbinary.device.LoadTextures} ::LoadTextures
 
 namespace eval ::LoadTextures {
 }

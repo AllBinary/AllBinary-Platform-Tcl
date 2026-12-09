@@ -23,15 +23,19 @@ oo::class create ::NoDragVelocityBehavior {
 }
 
 oo::define ::NoDragVelocityBehavior {
+    method initDefaults_NoDragVelocityBehavior {} {
+    }
     method initFields_NoDragVelocityBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NoDragVelocityBehavior
         next
         my initFields_NoDragVelocityBehavior
     }
 }
+jregisterclass {org.allbinary.game.physics.velocity.NoDragVelocityBehavior} ::NoDragVelocityBehavior
 
 namespace eval ::NoDragVelocityBehavior {
     variable instanceValue {}

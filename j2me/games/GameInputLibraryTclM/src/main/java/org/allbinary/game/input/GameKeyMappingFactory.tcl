@@ -22,15 +22,17 @@ oo::class create ::GameKeyMappingFactory {
 }
 
 oo::define ::GameKeyMappingFactory {
-    method initFields_GameKeyMappingFactory {} {
+    method initDefaults_GameKeyMappingFactory {} {
         my jset intKeyToGameKey {}
-        my jset intKeyToGameKey [jarray [[::InputFactory::getInstance] jget MAX] {}]
+    }
+    method initFields_GameKeyMappingFactory {} {
+        my jset intKeyToGameKey [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_GameKeyMappingFactory
         next
         my initFields_GameKeyMappingFactory
         set gameKeyFactory [::GameKeyFactory::getInstance]
@@ -70,6 +72,7 @@ oo::define ::GameKeyMappingFactory {
         [my jget intKeyToGameKey] set [$gameKey getId] $gameKey
     }
 }
+jregisterclass {org.allbinary.game.input.GameKeyMappingFactory} ::GameKeyMappingFactory
 
 namespace eval ::GameKeyMappingFactory {
     variable instanceValue {}

@@ -24,17 +24,20 @@ oo::class create ::GameBeginSound {
 }
 
 oo::define ::GameBeginSound {
+    method initDefaults_GameBeginSound {} {
+    }
     method initFields_GameBeginSound {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameBeginSound
         next "resource:/wav/begin.wav"
         my initFields_GameBeginSound
     }
     
 }
+jregisterclass {org.allbinary.media.audio.GameBeginSound} ::GameBeginSound
 
 namespace eval ::GameBeginSound {
     variable soundInterfaceValue {}

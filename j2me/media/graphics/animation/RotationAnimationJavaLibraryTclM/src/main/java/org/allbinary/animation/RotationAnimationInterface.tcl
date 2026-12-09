@@ -22,25 +22,28 @@ oo::class create ::RotationAnimationInterface {
 }
 
 oo::define ::RotationAnimationInterface {
+    method initDefaults_RotationAnimationInterface {} {
+    }
     method initFields_RotationAnimationInterface {} {
         return
     }
     
 
     method getAngleInfoP {} {
-        error [jexception AbstractMethodError getAngleInfoP]
+        ::error [jexception AbstractMethodError getAngleInfoP]
     }
     
 
     method nextRotation {} {
-        error [jexception AbstractMethodError nextRotation]
+        ::error [jexception AbstractMethodError nextRotation]
     }
     
 
     method previousRotation {} {
-        error [jexception AbstractMethodError previousRotation]
+        ::error [jexception AbstractMethodError previousRotation]
     }
 }
+jregisterclass {org.allbinary.animation.RotationAnimationInterface} ::RotationAnimationInterface {::IndexedAnimationInterface ::DirectionalInterface}
 
 namespace eval ::RotationAnimationInterface {
 }

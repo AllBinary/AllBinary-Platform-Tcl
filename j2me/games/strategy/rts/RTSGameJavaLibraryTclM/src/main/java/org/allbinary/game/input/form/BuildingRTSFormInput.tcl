@@ -23,7 +23,7 @@ oo::class create ::BuildingRTSFormInput {
 }
 
 oo::define ::BuildingRTSFormInput {
-    method initFields_BuildingRTSFormInput {} {
+    method initDefaults_BuildingRTSFormInput {} {
         my jset isUnitProducer false
         my jset buildOnPathGameNotificationEvent {}
         my jset spotTakenGameNotificationEvent {}
@@ -35,6 +35,8 @@ oo::define ::BuildingRTSFormInput {
         my jset buildingGameNotificationEvent {}
         my jset mapEdgeGameNotificationEvent {}
         my jset dropCellPositionHistory {}
+    }
+    method initFields_BuildingRTSFormInput {} {
         
         
         
@@ -49,8 +51,8 @@ oo::define ::BuildingRTSFormInput {
         return
     }
     
-
     constructor {groupInterface isUnitProducer} {
+        my initDefaults_BuildingRTSFormInput
         next $groupInterface
         my initFields_BuildingRTSFormInput
         my jset isUnitProducer $isUnitProducer
@@ -69,7 +71,7 @@ oo::define ::BuildingRTSFormInput {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
-        next $allBinaryGameLayerManager
+        my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
         set geographicMapCompositeInterface $allBinaryGameLayerManager
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
         [my jget buildOnPathGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
@@ -85,7 +87,7 @@ oo::define ::BuildingRTSFormInput {
     
 
     method processGameSpecific {associatedRtsLayer rtsPlayerLayerInterface layerManager item itemIndex} {
-        next $layerManager
+        my [jsupermethod [self class] process] $layerManager
         my buildFromMotionInput $rtsPlayerLayerInterface $layerManager $item $itemIndex
     }
     
@@ -94,8 +96,9 @@ oo::define ::BuildingRTSFormInput {
         return [[my jget dropCellPositionHistory] isCellPositionWithDrop [my getSelectedGeographicCellPosition]]
     }
     
-
-    method isDemoLocked {item} {
+    method isDemoLocked {args} {
+        if {[llength $args] == 1} {
+            lassign $args item
         set factoryItem $item
         set layerInterfaceFactoryInterface [$factoryItem getLayerInterfaceFactoryInterface]
         if {[expr {[[::LockedUtil::getInstance] isLocked] && [$layerInterfaceFactoryInterface isDemoLocked]}]} {
@@ -103,6 +106,9 @@ oo::define ::BuildingRTSFormInput {
         } else {
             return false
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -110,7 +116,7 @@ oo::define ::BuildingRTSFormInput {
         set commonStrings [::CommonStrings::getInstance]
         [my jget logUtil] putF [$commonStrings jget START] [self] "buildFromMotionInput"
         if {[expr {$layerManager eq {}}]} {
-            error [jexception RuntimeException {}]
+            ::error [jexception RuntimeException {}]
         }
         set geographicMapCompositeInterface $layerManager
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
@@ -157,7 +163,7 @@ oo::define ::BuildingRTSFormInput {
     
 
     method attemptBuild {rtsPlayerLayerInterface layerManager layerInterface itemIndex} {
-        [my jget logUtil] putF [[[[::StringMaker new] append "Layer: "] append [[::StringUtil::getInstance] toString1 $layerInterface]] toString] [self] "attemptBuild"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "Layer: "] append [[::StringUtil::getInstance] toString1 $layerInterface]]] [self] "attemptBuild"
         set geographicMapCellPositionArea [$layerInterface jget geographicMapCellPositionAreaBase]
         set occupyList [$geographicMapCellPositionArea getOccupyingGeographicMapCellPositionList]
         if {[expr {![my isBuildAttemptValid $rtsPlayerLayerInterface $layerInterface]}]} {
@@ -185,8 +191,8 @@ oo::define ::BuildingRTSFormInput {
         $stringBuffer append " for: \$"
         $stringBuffer appendint $cost
         $stringBuffer append " with "
-        $stringBuffer appendint [jint [$capital getTotalMoney]]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "attemptBuild"
+        $stringBuffer appendint [$capital getTotalMoney]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "attemptBuild"
         if {[expr {$cost <= [$capital getTotalMoney]}]} {
             $layerInterface construct $rtsPlayerLayerInterface
             [my jget newUnconstructedRTSLayerInterfaceArray] set $itemIndex [::CollidableDestroyableDamageableLayer::getNullInstance]
@@ -231,8 +237,9 @@ oo::define ::BuildingRTSFormInput {
         return true
     }
     
-
-    method add {rtsPlayerLayerInterface layerManager layerInterface} {
+    method add {args} {
+        if {[llength $args] == 3} {
+            lassign $args rtsPlayerLayerInterface layerManager layerInterface
         set geographicMapCellPositionArea [$layerInterface jget geographicMapCellPositionAreaBase]
         set occupyList [$geographicMapCellPositionArea getOccupyingGeographicMapCellPositionList]
         [my jget dropCellPositionHistory] addAll $occupyList $layerInterface
@@ -243,6 +250,9 @@ oo::define ::BuildingRTSFormInput {
         if {[expr {![$rtsPlayerLayerInterface implmentsArtificialIntelligenceCompositeInterface]}]} {
             [::GameNotificationEventHandler::getInstance] fireEvent [my jget buildingGameNotificationEvent]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -259,7 +269,7 @@ oo::define ::BuildingRTSFormInput {
         $stringBuffer appendint $surroundSize
         $stringBuffer append " surroundList: "
         $stringBuffer append [[::StringUtil::getInstance] toString1 $surroundList]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "isSurroundingCellsOffMap"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "isSurroundingCellsOffMap"
         set isSurroundOffMap false
         if {[expr {[expr {$occupySize == 1}] && [expr {$surroundSize != 8}]}]} {
             set isSurroundOffMap true
@@ -273,6 +283,7 @@ oo::define ::BuildingRTSFormInput {
         }
     }
 }
+jregisterclass {org.allbinary.game.input.form.BuildingRTSFormInput} ::BuildingRTSFormInput
 
 namespace eval ::BuildingRTSFormInput {
 }

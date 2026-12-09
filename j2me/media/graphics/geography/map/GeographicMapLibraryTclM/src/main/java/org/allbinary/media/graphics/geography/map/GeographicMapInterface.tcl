@@ -22,80 +22,83 @@ oo::class create ::GeographicMapInterface {
 }
 
 oo::define ::GeographicMapInterface {
+    method initDefaults_GeographicMapInterface {} {
+    }
     method initFields_GeographicMapInterface {} {
         return
     }
     
 
     method getId {} {
-        error [jexception AbstractMethodError getId]
+        ::error [jexception AbstractMethodError getId]
     }
     
 
     method getName {} {
-        error [jexception AbstractMethodError getName]
+        ::error [jexception AbstractMethodError getName]
     }
     
 
     method reset {} {
-        error [jexception AbstractMethodError reset]
+        ::error [jexception AbstractMethodError reset]
     }
     
 
     method getAllBinaryTiledLayer {} {
-        error [jexception AbstractMethodError getAllBinaryTiledLayer]
+        ::error [jexception AbstractMethodError getAllBinaryTiledLayer]
     }
     
 
     method getCellPositionsAt {layer currentCellPositionArray cellPositionArray} {
-        error [jexception AbstractMethodError getCellPositionsAt]
+        ::error [jexception AbstractMethodError getCellPositionsAt]
     }
     
 
     method getCellPositionAtXY {x y} {
-        error [jexception AbstractMethodError getCellPositionAtXY]
+        ::error [jexception AbstractMethodError getCellPositionAtXY]
     }
     
 
     method getCellPositionAtXYNoThrow {x y} {
-        error [jexception AbstractMethodError getCellPositionAtXYNoThrow]
+        ::error [jexception AbstractMethodError getCellPositionAtXYNoThrow]
     }
     
 
     method getCellTypeFromMapCellTypeInt {cellTypeId} {
-        error [jexception AbstractMethodError getCellTypeFromMapCellTypeInt]
+        ::error [jexception AbstractMethodError getCellTypeFromMapCellTypeInt]
     }
     
 
     method getCellTypeAtXY {x y} {
-        error [jexception AbstractMethodError getCellTypeAtXY]
+        ::error [jexception AbstractMethodError getCellTypeAtXY]
     }
     
 
     method getCellTypeAt {geographicMapCellPosition} {
-        error [jexception AbstractMethodError getCellTypeAt]
+        ::error [jexception AbstractMethodError getCellTypeAt]
     }
     
 
     method getGeographicMapCellPositionFactory {} {
-        error [jexception AbstractMethodError getGeographicMapCellPositionFactory]
+        ::error [jexception AbstractMethodError getGeographicMapCellPositionFactory]
     }
     
 
     method getGeographicMapCellPositionFactoryInterface {} {
-        error [jexception AbstractMethodError getGeographicMapCellPositionFactoryInterface]
+        ::error [jexception AbstractMethodError getGeographicMapCellPositionFactoryInterface]
     }
     
 
     method getForegroundBasicColor {} {
-        error [jexception AbstractMethodError getForegroundBasicColor]
+        ::error [jexception AbstractMethodError getForegroundBasicColor]
     }
     
 
     method getBackgroundBasicColor {} {
-        error [jexception AbstractMethodError getBackgroundBasicColor]
+        ::error [jexception AbstractMethodError getBackgroundBasicColor]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapInterface} ::GeographicMapInterface
 
 namespace eval ::GeographicMapInterface {
 }

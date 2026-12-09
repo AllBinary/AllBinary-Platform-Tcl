@@ -22,13 +22,15 @@ oo::class create ::FileStreamFactory {
 }
 
 oo::define ::FileStreamFactory {
+    method initDefaults_FileStreamFactory {} {
+    }
     method initFields_FileStreamFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_FileStreamFactory
         next
         my initFields_FileStreamFactory
     }
@@ -58,6 +60,7 @@ oo::define ::FileStreamFactory {
         $file delete
     }
 }
+jregisterclass {org.allbinary.logic.io.FileStreamFactory} ::FileStreamFactory
 
 namespace eval ::FileStreamFactory {
     variable SINGLETONValue {}

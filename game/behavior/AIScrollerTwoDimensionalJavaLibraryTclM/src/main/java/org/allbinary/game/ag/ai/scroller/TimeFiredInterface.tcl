@@ -22,15 +22,18 @@ oo::class create ::TimeFiredInterface {
 }
 
 oo::define ::TimeFiredInterface {
+    method initDefaults_TimeFiredInterface {} {
+    }
     method initFields_TimeFiredInterface {} {
         return
     }
     
 
     method getLastFireTime {} {
-        error [jexception AbstractMethodError getLastFireTime]
+        ::error [jexception AbstractMethodError getLastFireTime]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.TimeFiredInterface} ::TimeFiredInterface
 
 namespace eval ::TimeFiredInterface {
 }

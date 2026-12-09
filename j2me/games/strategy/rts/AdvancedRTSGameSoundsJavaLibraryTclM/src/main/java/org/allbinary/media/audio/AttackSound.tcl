@@ -22,17 +22,20 @@ oo::class create ::AttackSound {
 }
 
 oo::define ::AttackSound {
+    method initDefaults_AttackSound {} {
+    }
     method initFields_AttackSound {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_AttackSound
         next "resource:/wav/attack.wav"
         my initFields_AttackSound
     }
     
 }
+jregisterclass {org.allbinary.media.audio.AttackSound} ::AttackSound
 
 namespace eval ::AttackSound {
     variable soundInterfaceValue {}

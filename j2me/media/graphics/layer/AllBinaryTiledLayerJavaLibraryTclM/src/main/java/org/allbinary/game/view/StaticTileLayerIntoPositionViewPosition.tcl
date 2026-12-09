@@ -23,32 +23,35 @@ oo::class create ::StaticTileLayerIntoPositionViewPosition {
 }
 
 oo::define ::StaticTileLayerIntoPositionViewPosition {
+    method initDefaults_StaticTileLayerIntoPositionViewPosition {} {
+    }
     method initFields_StaticTileLayerIntoPositionViewPosition {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_StaticTileLayerIntoPositionViewPosition
         next 0 0 0
         my initFields_StaticTileLayerIntoPositionViewPosition
     }
     
 
     method getX {} {
-        return [expr {[next] - [[::StaticTileLayerIntoPositionViewPosition::staticGet_tiledLayer] getXP]}]
+        return [expr {[my [jsupermethod [self class] getX]] - [[::StaticTileLayerIntoPositionViewPosition::staticGet_tiledLayer] getXP]}]
     }
     
 
     method getY {} {
-        return [expr {[next] - [[::StaticTileLayerIntoPositionViewPosition::staticGet_tiledLayer] getYP]}]
+        return [expr {[my [jsupermethod [self class] getY]] - [[::StaticTileLayerIntoPositionViewPosition::staticGet_tiledLayer] getYP]}]
     }
     
 
     method getZ {} {
-        return [expr {[next] - [[::StaticTileLayerIntoPositionViewPosition::staticGet_tiledLayer] getZP]}]
+        return [expr {[my [jsupermethod [self class] getZ]] - [[::StaticTileLayerIntoPositionViewPosition::staticGet_tiledLayer] getZP]}]
     }
     
 }
+jregisterclass {org.allbinary.game.view.StaticTileLayerIntoPositionViewPosition} ::StaticTileLayerIntoPositionViewPosition
 
 namespace eval ::StaticTileLayerIntoPositionViewPosition {
     variable tiledLayerValue {}

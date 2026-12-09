@@ -22,7 +22,7 @@ oo::class create ::NumberInSameGroupSequence {
 }
 
 oo::define ::NumberInSameGroupSequence {
-    method initFields_NumberInSameGroupSequence {} {
+    method initDefaults_NumberInSameGroupSequence {} {
         my jset NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO {}
         my jset NUMBER_ON_SAME_TEAM_SEQUENCE_ONE {}
         my jset NUMBER_ON_SAME_TEAM_SEQUENCE_TWO {}
@@ -34,6 +34,8 @@ oo::define ::NumberInSameGroupSequence {
         my jset NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT {}
         my jset NUMBER_ON_SAME_TEAM_SEQUENCE_NINE {}
         my jset NUMBER_ON_SAME_TEAM_SEQUENCE {}
+    }
+    method initFields_NumberInSameGroupSequence {} {
         
         
         
@@ -49,8 +51,8 @@ oo::define ::NumberInSameGroupSequence {
     }
     
     
-
     constructor {} {
+        my initDefaults_NumberInSameGroupSequence
         next
         my initFields_NumberInSameGroupSequence
         set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
@@ -64,9 +66,10 @@ oo::define ::NumberInSameGroupSequence {
         my jset NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN [$smallIntegerSingletonFactory getAt 107]
         my jset NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT [$smallIntegerSingletonFactory getAt 108]
         my jset NUMBER_ON_SAME_TEAM_SEQUENCE_NINE [$smallIntegerSingletonFactory getAt 109]
-        my jset NUMBER_ON_SAME_TEAM_SEQUENCE [jarrayfrom [list [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_ONE] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_THREE] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_SIX] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_NINE]]]
+        my jset NUMBER_ON_SAME_TEAM_SEQUENCE [jarrayfrom [list [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_ONE] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_THREE] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_SIX] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT] [my jget NUMBER_ON_SAME_TEAM_SEQUENCE_NINE]] {ClassOrInterfaceType}]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.NumberInSameGroupSequence} ::NumberInSameGroupSequence
 
 namespace eval ::NumberInSameGroupSequence {
     proc getInstance {} {

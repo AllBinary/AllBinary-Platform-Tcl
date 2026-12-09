@@ -23,12 +23,14 @@ oo::class create ::ArtificialIntelligenceLayerProcessor {
 }
 
 oo::define ::ArtificialIntelligenceLayerProcessor {
+    method initDefaults_ArtificialIntelligenceLayerProcessor {} {
+    }
     method initFields_ArtificialIntelligenceLayerProcessor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_ArtificialIntelligenceLayerProcessor
         next [::ArtificialIntelligenceLayerManager new]
         my initFields_ArtificialIntelligenceLayerProcessor
     }
@@ -48,6 +50,7 @@ oo::define ::ArtificialIntelligenceLayerProcessor {
         }
     }
 }
+jregisterclass {org.allbinary.ai.ArtificialIntelligenceLayerProcessor} ::ArtificialIntelligenceLayerProcessor
 
 namespace eval ::ArtificialIntelligenceLayerProcessor {
 }

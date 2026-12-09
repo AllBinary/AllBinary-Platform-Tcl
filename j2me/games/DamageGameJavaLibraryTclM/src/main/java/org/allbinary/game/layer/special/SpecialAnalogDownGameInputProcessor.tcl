@@ -23,12 +23,14 @@ oo::class create ::SpecialAnalogDownGameInputProcessor {
 }
 
 oo::define ::SpecialAnalogDownGameInputProcessor {
+    method initDefaults_SpecialAnalogDownGameInputProcessor {} {
+    }
     method initFields_SpecialAnalogDownGameInputProcessor {} {
         return
     }
     
-
     constructor {collidableDestroyableDamageableLayer} {
+        my initDefaults_SpecialAnalogDownGameInputProcessor
         next $collidableDestroyableDamageableLayer
         my initFields_SpecialAnalogDownGameInputProcessor
     }
@@ -38,6 +40,7 @@ oo::define ::SpecialAnalogDownGameInputProcessor {
         [my jget collidableDestroyableDamageableLayer] downAnalog $yAnalogValue
     }
 }
+jregisterclass {org.allbinary.game.layer.special.SpecialAnalogDownGameInputProcessor} ::SpecialAnalogDownGameInputProcessor
 
 namespace eval ::SpecialAnalogDownGameInputProcessor {
 }

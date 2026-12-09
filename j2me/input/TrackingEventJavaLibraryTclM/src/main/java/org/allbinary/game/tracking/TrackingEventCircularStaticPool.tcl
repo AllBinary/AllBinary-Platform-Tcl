@@ -22,13 +22,16 @@ oo::class create ::TrackingEventCircularStaticPool {
 }
 
 oo::define ::TrackingEventCircularStaticPool {
-    method initFields_TrackingEventCircularStaticPool {} {
+    method initDefaults_TrackingEventCircularStaticPool {} {
         my jset EVENT_POOL {}
+    }
+    method initFields_TrackingEventCircularStaticPool {} {
         my jset EVENT_POOL [::AllBinaryEventCircularPool new 20]
         return
     }
 
     constructor {} {
+        my initDefaults_TrackingEventCircularStaticPool
         next
         my initFields_TrackingEventCircularStaticPool
     }
@@ -46,6 +49,7 @@ oo::define ::TrackingEventCircularStaticPool {
         return $trackingEvent
     }
 }
+jregisterclass {org.allbinary.game.tracking.TrackingEventCircularStaticPool} ::TrackingEventCircularStaticPool
 
 namespace eval ::TrackingEventCircularStaticPool {
     variable instanceValue {}

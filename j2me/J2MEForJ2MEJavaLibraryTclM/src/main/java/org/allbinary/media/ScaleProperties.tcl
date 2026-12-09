@@ -22,30 +22,34 @@ oo::class create ::ScaleProperties {
 }
 
 oo::define ::ScaleProperties {
-    method initFields_ScaleProperties {} {
+    method initDefaults_ScaleProperties {} {
         my jset scaleX 0.0
         my jset scaleY 0.0
         my jset scaleWidth 0
         my jset scaleHeight 0
         my jset shouldScale false
+    }
+    method initFields_ScaleProperties {} {
         my jset scaleX 1.0
         my jset scaleY 1.0
-        my jset scaleWidth 0
-        my jset scaleHeight 0
-        my jset shouldScale false
+        
+        
+        
         return
     }
 
     constructor {} {
+        my initDefaults_ScaleProperties
         next
         my initFields_ScaleProperties
     }
     
 
     method toString {} {
-        return [[[[[[[[[[[[::StringMaker new] append [[::CommonLabels::getInstance] jget COLON_SEP]] appendboolean [my jget shouldScale]] append "scaleX: "] appendfloat [my jget scaleX]] append "scaleY: "] appendfloat [my jget scaleY]] append "scaleWidth: "] appendint [my jget scaleWidth]] append "scaleHeight: "] appendint [my jget scaleHeight]] toString]
+        return [jstr [[[[[[[[[[[::StringMaker new] append [[::CommonLabels::getInstance] jget COLON_SEP]] appendboolean [my jget shouldScale]] append "scaleX: "] appendfloat [my jget scaleX]] append "scaleY: "] appendfloat [my jget scaleY]] append "scaleWidth: "] appendint [my jget scaleWidth]] append "scaleHeight: "] appendint [my jget scaleHeight]]]
     }
 }
+jregisterclass {org.allbinary.media.ScaleProperties} ::ScaleProperties
 
 namespace eval ::ScaleProperties {
     variable instanceValue {}

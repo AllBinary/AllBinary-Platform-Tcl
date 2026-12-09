@@ -23,11 +23,13 @@ oo::class create ::RTSLayerTextAnimation {
 }
 
 oo::define ::RTSLayerTextAnimation {
-    method initFields_RTSLayerTextAnimation {} {
+    method initDefaults_RTSLayerTextAnimation {} {
         my jset image {}
         my jset text {}
         my jset myFontProcessor {}
         my jset fontHeight 0
+    }
+    method initFields_RTSLayerTextAnimation {} {
         
         
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
@@ -35,8 +37,8 @@ oo::define ::RTSLayerTextAnimation {
         return
     }
     
-
     constructor {text image} {
+        my initDefaults_RTSLayerTextAnimation
         next
         my initFields_RTSLayerTextAnimation
         my jset text $text
@@ -53,11 +55,12 @@ oo::define ::RTSLayerTextAnimation {
 
     method paintXY {graphics x y} {
         [my jget myFontProcessor] process $graphics
-        next $graphics $x $y
-        set adjustedCostY [expr {[[my jget image] getHeight] - [my jget fontHeight]}]
+        my [jsupermethod [self class] paintXY] $graphics $x $y
+        set adjustedCostY [jint [expr {[[my jget image] getHeight] - [my jget fontHeight]}]]
         $graphics drawString [my jget text] $x [jint [expr {$y + $adjustedCostY}]] 0
     }
 }
+jregisterclass {org.allbinary.game.layer.item.RTSLayerTextAnimation} ::RTSLayerTextAnimation {::UpdateMyFontInterface}
 
 namespace eval ::RTSLayerTextAnimation {
 }

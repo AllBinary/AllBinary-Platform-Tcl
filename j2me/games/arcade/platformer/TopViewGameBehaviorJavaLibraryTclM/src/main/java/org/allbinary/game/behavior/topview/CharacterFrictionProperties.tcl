@@ -23,23 +23,25 @@ oo::class create ::CharacterFrictionProperties {
 }
 
 oo::define ::CharacterFrictionProperties {
-    method initFields_CharacterFrictionProperties {} {
+    method initDefaults_CharacterFrictionProperties {} {
         my jset WATER_FRICTION_NOMINATOR 0
         my jset AIR_FRICTION_NOMINATOR 0
         my jset COLLISION_FRICTION_NOMINATOR 0
+    }
+    method initFields_CharacterFrictionProperties {} {
         
         
         
         return
     }
     
-
     constructor {airFriction waterFriction collisionFriction} {
+        my initDefaults_CharacterFrictionProperties
         next
         my initFields_CharacterFrictionProperties
-        my jset AIR_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $airFriction}]
-        my jset COLLISION_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $collisionFriction}]
-        my jset WATER_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $waterFriction}]
+        my jset AIR_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $airFriction}]]
+        my jset COLLISION_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $collisionFriction}]]
+        my jset WATER_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $waterFriction}]]
     }
     
 
@@ -57,6 +59,7 @@ oo::define ::CharacterFrictionProperties {
         return [my jget COLLISION_FRICTION_NOMINATOR]
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.CharacterFrictionProperties} ::CharacterFrictionProperties
 
 namespace eval ::CharacterFrictionProperties {
 }

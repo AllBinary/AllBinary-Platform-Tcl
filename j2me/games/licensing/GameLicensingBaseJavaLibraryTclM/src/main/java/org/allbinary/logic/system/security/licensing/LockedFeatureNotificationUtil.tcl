@@ -22,13 +22,16 @@ oo::class create ::LockedFeatureNotificationUtil {
 }
 
 oo::define ::LockedFeatureNotificationUtil {
-    method initFields_LockedFeatureNotificationUtil {} {
+    method initDefaults_LockedFeatureNotificationUtil {} {
         my jset gameNotificationEvent {}
+    }
+    method initFields_LockedFeatureNotificationUtil {} {
         my jset gameNotificationEvent [::GameNotificationEvent new [self] [[::LicenseStrings::getInstance] jget LOCKED] [[::SmallIntegerSingletonFactory::getInstance] getAt 3] [[::BasicColorFactory::getInstance] jget RED] [[::BooleanFactory::getInstance] jget FALSE]]
         return
     }
 
     constructor {} {
+        my initDefaults_LockedFeatureNotificationUtil
         next
         my initFields_LockedFeatureNotificationUtil
     }
@@ -47,6 +50,7 @@ oo::define ::LockedFeatureNotificationUtil {
         [::GameNotificationEventHandler::getInstance] fireEvent [my jget gameNotificationEvent]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil} ::LockedFeatureNotificationUtil
 
 namespace eval ::LockedFeatureNotificationUtil {
     variable instanceValue {}

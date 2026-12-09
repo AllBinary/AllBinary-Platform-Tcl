@@ -22,21 +22,24 @@ oo::class create ::HudResources {
 }
 
 oo::define ::HudResources {
-    method initFields_HudResources {} {
+    method initDefaults_HudResources {} {
         my jset RESOURCE_LIFE {}
         my jset RESOURCE_HEALTH {}
+    }
+    method initFields_HudResources {} {
         my jset RESOURCE_LIFE "/hud_life_10_by_10.png"
         my jset RESOURCE_HEALTH "/hud_health_10_by_10.png"
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_HudResources
         next
         my initFields_HudResources
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.HudResources} ::HudResources
 
 namespace eval ::HudResources {
     variable instanceValue {}

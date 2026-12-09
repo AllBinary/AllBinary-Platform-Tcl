@@ -23,16 +23,18 @@ oo::class create ::LayerInterfaceFactoryImageItem {
 }
 
 oo::define ::LayerInterfaceFactoryImageItem {
-    method initFields_LayerInterfaceFactoryImageItem {} {
+    method initDefaults_LayerInterfaceFactoryImageItem {} {
         my jset animationArray {}
         my jset layerInterfaceFactoryInterface {}
+    }
+    method initFields_LayerInterfaceFactoryImageItem {} {
         
         
         return
     }
     
-
     constructor {label img layout altText basicColor animationArray layerInterfaceFactoryInterface} {
+        my initDefaults_LayerInterfaceFactoryImageItem
         next $label $img $layout $altText $basicColor 0
         my initFields_LayerInterfaceFactoryImageItem
         my jset animationArray $animationArray
@@ -46,12 +48,13 @@ oo::define ::LayerInterfaceFactoryImageItem {
     
 
     method paintXY {graphics x y} {
-        next $graphics $x $y
+        my [jsupermethod [self class] paintXY] $graphics $x $y
         for {set index [[my jget animationArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
             [[my jget animationArray] get $index] paintXY $graphics $x $y
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem} ::LayerInterfaceFactoryImageItem
 
 namespace eval ::LayerInterfaceFactoryImageItem {
 }

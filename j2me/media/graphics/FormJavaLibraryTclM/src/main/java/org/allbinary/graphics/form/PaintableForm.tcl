@@ -11,35 +11,41 @@ oo::class create ::PaintableForm {
 }
 
 oo::define ::PaintableForm {
-    method initFields_PaintableForm {} {
+    method initDefaults_PaintableForm {} {
         my jset canvasStrings {}
         my jset rectangle {}
         my jset x 0
         my jset y 0
         my jset formType {}
+    }
+    method initFields_PaintableForm {} {
         my jset canvasStrings [::CanvasStrings::getInstance]
         my jset rectangle [::RectangleFactory::staticGet_SINGLETON]
-        my jset x 0
-        my jset y 0
+        
+        
         my jset formType [[::FormTypeFactory::getInstance] jget NULL_FORM_TYPE]
         return
     }
     
     
-
     constructor {title items backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_PaintableForm
         next $title $items $backgroundBasicColor $foregroundBasicColor
         my initFields_PaintableForm
         my setSelectedIndex 0
     }
     
-
-    method init {rectangle formType} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args rectangle formType
         my jset rectangle $rectangle
         set point [[my jget rectangle] getPoint]
         my jset x [$point getX]
         my jset y [$point getY]
         my jset formType $formType
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -47,6 +53,7 @@ oo::define ::PaintableForm {
         return [[my jget rectangle] getWidth]
     }
 }
+jregisterclass {org.allbinary.graphics.form.PaintableForm} ::PaintableForm
 
 namespace eval ::PaintableForm {
     variable NULL_PAINTABLE_FORMValue {}
@@ -68,7 +75,7 @@ namespace eval ::PaintableForm {
     }
     proc getNullPaintableForm {} {
         if {[expr {[::PaintableForm::staticGet_NULL_PAINTABLE_FORM] eq [[::NullUtil::getInstance] jget NULL_OBJECT]}]} {
-            ::PaintableForm::staticSet_NULL_PAINTABLE_FORM [::PaintableForm new [[::StringUtil::getInstance] jget EMPTY_STRING] [jarray 0 {}] [[::BasicColorFactory::getInstance] jget BLACK] [[::BasicColorFactory::getInstance] jget WHITE]]
+            ::PaintableForm::staticSet_NULL_PAINTABLE_FORM [::PaintableForm new [[::StringUtil::getInstance] jget EMPTY_STRING] [jarray 0 {} {ClassOrInterfaceType}] [[::BasicColorFactory::getInstance] jget BLACK] [[::BasicColorFactory::getInstance] jget WHITE]]
         }
         return [::PaintableForm::staticGet_NULL_PAINTABLE_FORM]
     }

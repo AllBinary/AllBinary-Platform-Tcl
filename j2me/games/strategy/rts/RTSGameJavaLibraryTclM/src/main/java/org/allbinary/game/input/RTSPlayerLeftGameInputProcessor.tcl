@@ -23,12 +23,14 @@ oo::class create ::RTSPlayerLeftGameInputProcessor {
 }
 
 oo::define ::RTSPlayerLeftGameInputProcessor {
+    method initDefaults_RTSPlayerLeftGameInputProcessor {} {
+    }
     method initFields_RTSPlayerLeftGameInputProcessor {} {
         return
     }
     
-
     constructor {rtsPlayerGameInput} {
+        my initDefaults_RTSPlayerLeftGameInputProcessor
         next $rtsPlayerGameInput
         my initFields_RTSPlayerLeftGameInputProcessor
     }
@@ -38,6 +40,7 @@ oo::define ::RTSPlayerLeftGameInputProcessor {
         [my jget rtsPlayerGameInput] left
     }
 }
+jregisterclass {org.allbinary.game.input.RTSPlayerLeftGameInputProcessor} ::RTSPlayerLeftGameInputProcessor
 
 namespace eval ::RTSPlayerLeftGameInputProcessor {
 }

@@ -23,13 +23,16 @@ oo::class create ::BasicTouchButtonsBuilder {
 }
 
 oo::define ::BasicTouchButtonsBuilder {
-    method initFields_BasicTouchButtonsBuilder {} {
+    method initDefaults_BasicTouchButtonsBuilder {} {
         my jset logUtil {}
+    }
+    method initFields_BasicTouchButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_BasicTouchButtonsBuilder
         next
         my initFields_BasicTouchButtonsBuilder
     }
@@ -41,12 +44,14 @@ oo::define ::BasicTouchButtonsBuilder {
             [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget GET_LIST]
             set list [::BasicArrayListD new]
             return $list
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget GET_LIST] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.BasicTouchButtonsBuilder} ::BasicTouchButtonsBuilder
 
 namespace eval ::BasicTouchButtonsBuilder {
     variable SINGLETONValue {}

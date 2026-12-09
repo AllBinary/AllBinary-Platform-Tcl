@@ -22,11 +22,14 @@ oo::class create ::TouchButtonsBuilderFactory {
 }
 
 oo::define ::TouchButtonsBuilderFactory {
+    method initDefaults_TouchButtonsBuilderFactory {} {
+    }
     method initFields_TouchButtonsBuilderFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TouchButtonsBuilderFactory
         next
         my initFields_TouchButtonsBuilderFactory
     }
@@ -36,6 +39,7 @@ oo::define ::TouchButtonsBuilderFactory {
         return [::NoButtonsTouchInputFactory::getInstance]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonsBuilderFactory} ::TouchButtonsBuilderFactory
 
 namespace eval ::TouchButtonsBuilderFactory {
     variable NO_TOUCH_BUTTON_BUILDER_FACTORYValue {}

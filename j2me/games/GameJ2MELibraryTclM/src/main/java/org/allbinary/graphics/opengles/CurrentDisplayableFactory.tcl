@@ -115,8 +115,8 @@ oo::define ::CurrentDisplayableFactory {
     
 
     method update {} {
-        set jmonitorN97678 [self]
-        ::JThreads::enter $jmonitorN97678
+        set jmonitorN90873 [self]
+        ::JThreads::enter $jmonitorN90873
         try {
             set commonSeps [::CommonSeps::getInstance]
             set features [::Features::getInstance]
@@ -135,7 +135,7 @@ oo::define ::CurrentDisplayableFactory {
                 ::PreLogUtil::put [jstr [[$stringMaker append [my jget RUNNABLE]] append [[my jget stringUtil] toString1 [::NullRunnable::getInstance]]]] [self] [[my jget commonStrings] jget UPDATE]
                 my setUsedRunnable [::NullWaitGameRunnable::getInstance]
             }
-        } finally {::JThreads::leave $jmonitorN97678}
+        } finally {::JThreads::leave $jmonitorN90873}
     }
     
 

@@ -22,11 +22,14 @@ oo::class create ::LicensedDemoSetupFactory {
 }
 
 oo::define ::LicensedDemoSetupFactory {
+    method initDefaults_LicensedDemoSetupFactory {} {
+    }
     method initFields_LicensedDemoSetupFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LicensedDemoSetupFactory
         next
         my initFields_LicensedDemoSetupFactory
     }
@@ -36,6 +39,7 @@ oo::define ::LicensedDemoSetupFactory {
         return [::DemoSetup new]
     }
 }
+jregisterclass {org.allbinary.game.midlet.LicensedDemoSetupFactory} ::LicensedDemoSetupFactory
 
 namespace eval ::LicensedDemoSetupFactory {
 }

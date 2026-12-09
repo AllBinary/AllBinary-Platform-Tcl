@@ -22,13 +22,15 @@ oo::class create ::AnalogControllerHelper {
 }
 
 oo::define ::AnalogControllerHelper {
-    method initFields_AnalogControllerHelper {} {
+    method initDefaults_AnalogControllerHelper {} {
         my jset reduceTimeFactor 0
         my jset SCALE_VALUE 0
         my jset rightTimeElapsedHelper {}
         my jset leftTimeElapsedHelper {}
         my jset downTimeElapsedHelper {}
         my jset upTimeElapsedHelper {}
+    }
+    method initFields_AnalogControllerHelper {} {
         
         my jset SCALE_VALUE [[::AnalogControllerConfigurationFactory::getInstance] jget SCALE_VALUE]
         my jset rightTimeElapsedHelper [::TimeDelayHelper new 0]
@@ -38,8 +40,8 @@ oo::define ::AnalogControllerHelper {
         return
     }
     
-
     constructor {reduceTimeFactor} {
+        my initDefaults_AnalogControllerHelper
         next
         my initFields_AnalogControllerHelper
         my jset reduceTimeFactor $reduceTimeFactor
@@ -47,7 +49,7 @@ oo::define ::AnalogControllerHelper {
     
 
     method right {collidableDestroyableDamageableLayer xAnalogValue} {
-        [my jget rightTimeElapsedHelper] jset delay ([expr {([jint [expr {[my jget SCALE_VALUE] - $xAnalogValue}]]) >> [my jget reduceTimeFactor]}])
+        [my jget rightTimeElapsedHelper] jset delay [expr {[jint [expr {[my jget SCALE_VALUE] - $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
         if {[[my jget rightTimeElapsedHelper] isTimeTNT]} {
             $collidableDestroyableDamageableLayer right
         }
@@ -55,7 +57,7 @@ oo::define ::AnalogControllerHelper {
     
 
     method left {collidableDestroyableDamageableLayer xAnalogValue} {
-        [my jget leftTimeElapsedHelper] jset delay ([expr {([jint [expr {[my jget SCALE_VALUE] + $xAnalogValue}]]) >> [my jget reduceTimeFactor]}])
+        [my jget leftTimeElapsedHelper] jset delay [expr {[jint [expr {[my jget SCALE_VALUE] + $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
         if {[[my jget leftTimeElapsedHelper] isTimeTNT]} {
             $collidableDestroyableDamageableLayer left
         }
@@ -63,7 +65,7 @@ oo::define ::AnalogControllerHelper {
     
 
     method up {collidableDestroyableDamageableLayer xAnalogValue} {
-        [my jget upTimeElapsedHelper] jset delay ([expr {([jint [expr {[my jget SCALE_VALUE] - $xAnalogValue}]]) >> [my jget reduceTimeFactor]}])
+        [my jget upTimeElapsedHelper] jset delay [expr {[jint [expr {[my jget SCALE_VALUE] - $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
         if {[[my jget upTimeElapsedHelper] isTimeTNT]} {
             $collidableDestroyableDamageableLayer up
         }
@@ -71,12 +73,13 @@ oo::define ::AnalogControllerHelper {
     
 
     method down {collidableDestroyableDamageableLayer xAnalogValue} {
-        [my jget downTimeElapsedHelper] jset delay ([expr {([jint [expr {[my jget SCALE_VALUE] + $xAnalogValue}]]) >> [my jget reduceTimeFactor]}])
+        [my jget downTimeElapsedHelper] jset delay [expr {[jint [expr {[my jget SCALE_VALUE] + $xAnalogValue}]] >> [my jget reduceTimeFactor]}]
         if {[[my jget downTimeElapsedHelper] isTimeTNT]} {
             $collidableDestroyableDamageableLayer down
         }
     }
 }
+jregisterclass {org.allbinary.android.input.motion.AnalogControllerHelper} ::AnalogControllerHelper
 
 namespace eval ::AnalogControllerHelper {
 }

@@ -22,11 +22,14 @@ oo::class create ::MidletFactoryInterface {
 }
 
 oo::define ::MidletFactoryInterface {
+    method initDefaults_MidletFactoryInterface {} {
+    }
     method initFields_MidletFactoryInterface {} {
         return
     }
 
     constructor {} {
+        my initDefaults_MidletFactoryInterface
         next
         my initFields_MidletFactoryInterface
     }
@@ -36,6 +39,7 @@ oo::define ::MidletFactoryInterface {
         return [::AllBinaryMidlet::getNullInstance]
     }
 }
+jregisterclass {org.allbinary.midlet.MidletFactoryInterface} ::MidletFactoryInterface
 
 namespace eval ::MidletFactoryInterface {
 }

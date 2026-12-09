@@ -22,10 +22,12 @@ oo::class create ::RaceGameStateFactory {
 }
 
 oo::define ::RaceGameStateFactory {
-    method initFields_RaceGameStateFactory {} {
+    method initDefaults_RaceGameStateFactory {} {
         my jset START_GAME_STATE {}
         my jset YELLOW_LIGHT_GAME_STATE {}
         my jset RED_LIGHT_GAME_STATE {}
+    }
+    method initFields_RaceGameStateFactory {} {
         my jset START_GAME_STATE [[::GameStateFactory::getInstance] createGameState "START_GAME_STATE"]
         my jset YELLOW_LIGHT_GAME_STATE [[::GameStateFactory::getInstance] createGameState "YELLOW_LIGHT_GAME_STATE"]
         my jset RED_LIGHT_GAME_STATE [[::GameStateFactory::getInstance] createGameState "RED_LIGHT_GAME_STATE"]
@@ -33,11 +35,13 @@ oo::define ::RaceGameStateFactory {
     }
 
     constructor {} {
+        my initDefaults_RaceGameStateFactory
         next
         my initFields_RaceGameStateFactory
     }
     
 }
+jregisterclass {org.allbinary.game.state.RaceGameStateFactory} ::RaceGameStateFactory
 
 namespace eval ::RaceGameStateFactory {
     variable instanceValue {}

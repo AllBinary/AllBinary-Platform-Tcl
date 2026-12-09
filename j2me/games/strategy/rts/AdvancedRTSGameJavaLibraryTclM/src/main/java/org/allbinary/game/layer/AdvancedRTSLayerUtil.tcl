@@ -21,11 +21,14 @@ oo::class create ::AdvancedRTSLayerUtil {
 }
 
 oo::define ::AdvancedRTSLayerUtil {
+    method initDefaults_AdvancedRTSLayerUtil {} {
+    }
     method initFields_AdvancedRTSLayerUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AdvancedRTSLayerUtil
         next
         my initFields_AdvancedRTSLayerUtil
     }
@@ -38,6 +41,7 @@ oo::define ::AdvancedRTSLayerUtil {
         return $hashtable
     }
 }
+jregisterclass {org.allbinary.game.layer.AdvancedRTSLayerUtil} ::AdvancedRTSLayerUtil
 
 namespace eval ::AdvancedRTSLayerUtil {
     variable instanceValue {}

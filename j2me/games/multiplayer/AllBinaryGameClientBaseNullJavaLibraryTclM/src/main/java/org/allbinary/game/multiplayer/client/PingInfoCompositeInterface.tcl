@@ -22,15 +22,18 @@ oo::class create ::PingInfoCompositeInterface {
 }
 
 oo::define ::PingInfoCompositeInterface {
+    method initDefaults_PingInfoCompositeInterface {} {
+    }
     method initFields_PingInfoCompositeInterface {} {
         return
     }
     
 
     method setPingInfo {show} {
-        error [jexception AbstractMethodError setPingInfo]
+        ::error [jexception AbstractMethodError setPingInfo]
     }
 }
+jregisterclass {org.allbinary.game.multiplayer.client.PingInfoCompositeInterface} ::PingInfoCompositeInterface
 
 namespace eval ::PingInfoCompositeInterface {
 }

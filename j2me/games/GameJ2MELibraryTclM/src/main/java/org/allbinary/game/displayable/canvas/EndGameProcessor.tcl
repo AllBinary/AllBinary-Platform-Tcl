@@ -23,25 +23,27 @@ oo::class create ::EndGameProcessor {
 }
 
 oo::define ::EndGameProcessor {
-    method initFields_EndGameProcessor {} {
+    method initDefaults_EndGameProcessor {} {
         my jset gameStateFactory {}
         my jset gameCanvas {}
         my jset WAIT 0
+    }
+    method initFields_EndGameProcessor {} {
         my jset gameStateFactory [::GameStateFactory::getInstance]
         
         my jset WAIT 5000
         return
     }
     
-
     constructor {gameCanvas} {
+        my initDefaults_EndGameProcessor
         next
         my initFields_EndGameProcessor
         my jset gameCanvas $gameCanvas
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         if {[[my jget gameCanvas] isHighScoreSubmitted]} {
             if {[[[my jget gameCanvas] getGameStateTimeHelper] isElapsedTNT [my jget WAIT]]} {
                 if {[expr {[[my jget gameCanvas] getGameState] == [[my jget gameStateFactory] jget SHOW_END_RESULT_GAME_STATE]}]} {
@@ -59,8 +61,12 @@ oo::define ::EndGameProcessor {
                 }
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.EndGameProcessor} ::EndGameProcessor
 
 namespace eval ::EndGameProcessor {
 }

@@ -22,24 +22,26 @@ oo::class create ::StringValidationUtil {
 }
 
 oo::define ::StringValidationUtil {
-    method initFields_StringValidationUtil {} {
+    method initDefaults_StringValidationUtil {} {
         my jset stringUtil {}
         my jset tsUtil {}
+    }
+    method initFields_StringValidationUtil {} {
         my jset stringUtil [::StringUtil::getInstance]
         my jset tsUtil [::TsUtil::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_StringValidationUtil
         next
         my initFields_StringValidationUtil
     }
     
 
     method containsSpaces {value} {
-        if {[expr {[string first [scan " " %c] $value] >= 0}]} {
+        if {[expr {[jstringfind $value [jchar [scan " " %c]] first] >= 0}]} {
             return true
         }
         return false
@@ -122,6 +124,7 @@ oo::define ::StringValidationUtil {
         }
     }
 }
+jregisterclass {org.allbinary.logic.string.StringValidationUtil} ::StringValidationUtil
 
 namespace eval ::StringValidationUtil {
     variable instanceValue {}

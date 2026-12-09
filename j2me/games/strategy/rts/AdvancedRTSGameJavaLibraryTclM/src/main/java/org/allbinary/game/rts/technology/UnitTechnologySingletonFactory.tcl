@@ -22,23 +22,25 @@ oo::class create ::UnitTechnologySingletonFactory {
 }
 
 oo::define ::UnitTechnologySingletonFactory {
+    method initDefaults_UnitTechnologySingletonFactory {} {
+        my jset damage 0
+        my jset health 0
+        my jset reload 0
+        my jset repair 0
+        my jset speed 0
+    }
     method initFields_UnitTechnologySingletonFactory {} {
-        my jset damage 0
-        my jset health 0
-        my jset reload 0
-        my jset repair 0
-        my jset speed 0
-        my jset damage 0
-        my jset health 0
-        my jset reload 0
-        my jset repair 0
-        my jset speed 0
+        
+        
+        
+        
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_UnitTechnologySingletonFactory
         next
         my initFields_UnitTechnologySingletonFactory
     }
@@ -102,6 +104,7 @@ oo::define ::UnitTechnologySingletonFactory {
         my jset speed $speed
     }
 }
+jregisterclass {org.allbinary.game.rts.technology.UnitTechnologySingletonFactory} ::UnitTechnologySingletonFactory
 
 namespace eval ::UnitTechnologySingletonFactory {
     variable instanceValue {}

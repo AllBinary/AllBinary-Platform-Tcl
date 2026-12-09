@@ -22,11 +22,14 @@ oo::class create ::LayerPartialCellPositionsUtil {
 }
 
 oo::define ::LayerPartialCellPositionsUtil {
+    method initDefaults_LayerPartialCellPositionsUtil {} {
+    }
     method initFields_LayerPartialCellPositionsUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LayerPartialCellPositionsUtil
         next
         my initFields_LayerPartialCellPositionsUtil
     }
@@ -35,9 +38,9 @@ oo::define ::LayerPartialCellPositionsUtil {
     method getAll {geographicMapInterface layerInterface reusableList} {
         $reusableList clear
         set topLeftGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [$layerInterface getXP] [$layerInterface getYP]]
-        set topRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[$layerInterface getXP] + [$layerInterface getWidth]}] [$layerInterface getYP]]
-        set bottomLeftGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [$layerInterface getXP] [expr {[$layerInterface getYP] + [$layerInterface getHeight]}]]
-        set bottomRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[$layerInterface getXP] + [$layerInterface getWidth]}] [expr {[$layerInterface getYP] + [$layerInterface getHeight]}]]
+        set topRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [jint [expr {[$layerInterface getXP] + [$layerInterface getWidth]}]] [$layerInterface getYP]]
+        set bottomLeftGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [$layerInterface getXP] [jint [expr {[$layerInterface getYP] + [$layerInterface getHeight]}]]]
+        set bottomRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [jint [expr {[$layerInterface getXP] + [$layerInterface getWidth]}]] [jint [expr {[$layerInterface getYP] + [$layerInterface getHeight]}]]]
         if {[expr {$topLeftGeographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
             $reusableList add $topLeftGeographicMapCellPosition
         }
@@ -56,10 +59,10 @@ oo::define ::LayerPartialCellPositionsUtil {
 
     method getAllDXY {geographicMapInterface layerInterface dx dy reusableList} {
         $reusableList clear
-        set topLeftGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[$layerInterface getXP] + $dx}] [expr {[$layerInterface getYP] + $dy}]]
-        set topRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[expr {[$layerInterface getXP] + [$layerInterface getWidth]}] + $dx}] [expr {[$layerInterface getYP] + $dy}]]
-        set bottomLeftGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[$layerInterface getXP] + $dx}] [expr {[expr {[$layerInterface getYP] + [$layerInterface getHeight]}] + $dy}]]
-        set bottomRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [expr {[expr {[$layerInterface getXP] + [$layerInterface getWidth]}] + $dx}] [expr {[expr {[$layerInterface getYP] + [$layerInterface getHeight]}] + $dy}]]
+        set topLeftGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [jint [expr {[$layerInterface getXP] + $dx}]] [jint [expr {[$layerInterface getYP] + $dy}]]]
+        set topRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [jint [expr {[jint [expr {[$layerInterface getXP] + [$layerInterface getWidth]}]] + $dx}]] [jint [expr {[$layerInterface getYP] + $dy}]]]
+        set bottomLeftGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [jint [expr {[$layerInterface getXP] + $dx}]] [jint [expr {[jint [expr {[$layerInterface getYP] + [$layerInterface getHeight]}]] + $dy}]]]
+        set bottomRightGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXYNoThrow [jint [expr {[jint [expr {[$layerInterface getXP] + [$layerInterface getWidth]}]] + $dx}]] [jint [expr {[jint [expr {[$layerInterface getYP] + [$layerInterface getHeight]}]] + $dy}]]]
         if {[expr {$topLeftGeographicMapCellPosition ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
             $reusableList add $topLeftGeographicMapCellPosition
         }
@@ -76,6 +79,7 @@ oo::define ::LayerPartialCellPositionsUtil {
     }
     
 }
+jregisterclass {org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil} ::LayerPartialCellPositionsUtil
 
 namespace eval ::LayerPartialCellPositionsUtil {
     variable instanceValue {}

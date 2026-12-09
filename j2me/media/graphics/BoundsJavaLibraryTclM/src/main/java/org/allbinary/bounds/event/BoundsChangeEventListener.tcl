@@ -22,15 +22,18 @@ oo::class create ::BoundsChangeEventListener {
 }
 
 oo::define ::BoundsChangeEventListener {
+    method initDefaults_BoundsChangeEventListener {} {
+    }
     method initFields_BoundsChangeEventListener {} {
         return
     }
     
 
     method onBoundsChangeEvent {boundsChangeEvent} {
-        error [jexception AbstractMethodError onBoundsChangeEvent]
+        ::error [jexception AbstractMethodError onBoundsChangeEvent]
     }
 }
+jregisterclass {org.allbinary.bounds.event.BoundsChangeEventListener} ::BoundsChangeEventListener {::EventListenerInterface}
 
 namespace eval ::BoundsChangeEventListener {
 }

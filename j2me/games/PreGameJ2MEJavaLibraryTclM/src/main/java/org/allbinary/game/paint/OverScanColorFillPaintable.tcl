@@ -23,12 +23,14 @@ oo::class create ::OverScanColorFillPaintable {
 }
 
 oo::define ::OverScanColorFillPaintable {
+    method initDefaults_OverScanColorFillPaintable {} {
+    }
     method initFields_OverScanColorFillPaintable {} {
         return
     }
     
-
     constructor {basicColor} {
+        my initDefaults_OverScanColorFillPaintable
         next $basicColor
         my initFields_OverScanColorFillPaintable
     }
@@ -36,9 +38,10 @@ oo::define ::OverScanColorFillPaintable {
 
     method paint {graphics} {
         $graphics setColor [my jget colorP]
-        $graphics fillRect [expr {-[$graphics getClipX]}] [expr {-[$graphics getClipY]}] [expr {[[my jget displayInfoSingleton] getLastWidth] + ([expr {[$graphics getClipX] * 2}])}] [expr {[[my jget displayInfoSingleton] getLastHeight] + ([expr {[$graphics getClipY] * 2}])}]
+        $graphics fillRect [expr {-[$graphics getClipX]}] [expr {-[$graphics getClipY]}] [jint [expr {[[my jget displayInfoSingleton] getLastWidth] + [jint [expr {[$graphics getClipX] * 2}]]}]] [jint [expr {[[my jget displayInfoSingleton] getLastHeight] + [jint [expr {[$graphics getClipY] * 2}]]}]]
     }
 }
+jregisterclass {org.allbinary.game.paint.OverScanColorFillPaintable} ::OverScanColorFillPaintable
 
 namespace eval ::OverScanColorFillPaintable {
 }

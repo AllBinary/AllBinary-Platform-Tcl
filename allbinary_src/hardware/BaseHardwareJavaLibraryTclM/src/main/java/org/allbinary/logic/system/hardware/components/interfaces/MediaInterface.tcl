@@ -22,10 +22,13 @@ oo::class create ::MediaInterface {
 }
 
 oo::define ::MediaInterface {
+    method initDefaults_MediaInterface {} {
+    }
     method initFields_MediaInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.interfaces.MediaInterface} ::MediaInterface
 
 namespace eval ::MediaInterface {
 }

@@ -23,24 +23,31 @@ oo::class create ::MultipleScrollSelectionFormHorizontalPaintable {
 }
 
 oo::define ::MultipleScrollSelectionFormHorizontalPaintable {
-    method initFields_MultipleScrollSelectionFormHorizontalPaintable {} {
+    method initDefaults_MultipleScrollSelectionFormHorizontalPaintable {} {
         my jset multipleScrollSelectionForm {}
+    }
+    method initFields_MultipleScrollSelectionFormHorizontalPaintable {} {
         
         return
     }
     
-
     constructor {multipleScrollSelectionForm} {
+        my initDefaults_MultipleScrollSelectionFormHorizontalPaintable
         next
         my initFields_MultipleScrollSelectionFormHorizontalPaintable
         my jset multipleScrollSelectionForm $multipleScrollSelectionForm
     }
     
-
-    method paint {graphics index item dx dy} {
+    method paint {args} {
+        if {[llength $args] == 5} {
+            lassign $args graphics index item dx dy
         return [[my jget multipleScrollSelectionForm] paintHorizontal $graphics $index $item $dx $dy]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.form.MultipleScrollSelectionFormHorizontalPaintable} ::MultipleScrollSelectionFormHorizontalPaintable
 
 namespace eval ::MultipleScrollSelectionFormHorizontalPaintable {
 }

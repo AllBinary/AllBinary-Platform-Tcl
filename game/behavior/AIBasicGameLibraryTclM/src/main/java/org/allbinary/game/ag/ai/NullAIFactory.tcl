@@ -22,11 +22,14 @@ oo::class create ::NullAIFactory {
 }
 
 oo::define ::NullAIFactory {
+    method initDefaults_NullAIFactory {} {
+    }
     method initFields_NullAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullAIFactory
         next
         my initFields_NullAIFactory
     }
@@ -37,6 +40,7 @@ oo::define ::NullAIFactory {
     }
     
 }
+jregisterclass {org.allbinary.game.ag.ai.NullAIFactory} ::NullAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::NullAIFactory {
     variable NULL_AIValue {}

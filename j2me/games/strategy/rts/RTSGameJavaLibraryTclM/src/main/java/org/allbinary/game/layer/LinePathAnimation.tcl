@@ -22,11 +22,14 @@ oo::class create ::LinePathAnimation {
 }
 
 oo::define ::LinePathAnimation {
+    method initDefaults_LinePathAnimation {} {
+    }
     method initFields_LinePathAnimation {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LinePathAnimation
         next
         my initFields_LinePathAnimation
     }
@@ -37,6 +40,7 @@ oo::define ::LinePathAnimation {
         $graphics drawLine [$nextPoint getX] [$nextPoint getY] [$point getX] [$point getY]
     }
 }
+jregisterclass {org.allbinary.game.layer.LinePathAnimation} ::LinePathAnimation
 
 namespace eval ::LinePathAnimation {
     variable instanceValue {}

@@ -23,22 +23,28 @@ oo::class create ::FormPaintable {
 }
 
 oo::define ::FormPaintable {
-    method initFields_FormPaintable {} {
+    method initDefaults_FormPaintable {} {
         my jset form {}
+    }
+    method initFields_FormPaintable {} {
         
         return
     }
     
-
     constructor {form} {
+        my initDefaults_FormPaintable
         next
         my initFields_FormPaintable
         my jset form $form
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget form] paint $graphics
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -46,6 +52,7 @@ oo::define ::FormPaintable {
         return [my jget form]
     }
 }
+jregisterclass {org.allbinary.graphics.form.FormPaintable} ::FormPaintable
 
 namespace eval ::FormPaintable {
 }

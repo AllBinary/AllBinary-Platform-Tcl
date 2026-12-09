@@ -22,15 +22,18 @@ oo::class create ::DestroyedEventListenerInterface {
 }
 
 oo::define ::DestroyedEventListenerInterface {
+    method initDefaults_DestroyedEventListenerInterface {} {
+    }
     method initFields_DestroyedEventListenerInterface {} {
         return
     }
     
 
     method onDestroyed {destroyedEvent} {
-        error [jexception AbstractMethodError onDestroyed]
+        ::error [jexception AbstractMethodError onDestroyed]
     }
 }
+jregisterclass {org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface} ::DestroyedEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::DestroyedEventListenerInterface {
 }

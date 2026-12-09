@@ -22,15 +22,18 @@ oo::class create ::LongArrayIdentifierInterface {
 }
 
 oo::define ::LongArrayIdentifierInterface {
+    method initDefaults_LongArrayIdentifierInterface {} {
+    }
     method initFields_LongArrayIdentifierInterface {} {
         return
     }
     
 
     method getLongArrayIdentifier {} {
-        error [jexception AbstractMethodError getLongArrayIdentifier]
+        ::error [jexception AbstractMethodError getLongArrayIdentifier]
     }
 }
+jregisterclass {org.allbinary.thirdparty.store.LongArrayIdentifierInterface} ::LongArrayIdentifierInterface
 
 namespace eval ::LongArrayIdentifierInterface {
 }

@@ -22,11 +22,13 @@ oo::class create ::DemoGameMidletStateFactory {
 }
 
 oo::define ::DemoGameMidletStateFactory {
-    method initFields_DemoGameMidletStateFactory {} {
+    method initDefaults_DemoGameMidletStateFactory {} {
         my jset NONE {}
         my jset START_DEMO {}
         my jset START_GAME {}
         my jset START_INPUT_MAPPING {}
+    }
+    method initFields_DemoGameMidletStateFactory {} {
         my jset NONE [::DemoGameMidletState new]
         my jset START_DEMO [::DemoGameMidletState new]
         my jset START_GAME [::DemoGameMidletState new]
@@ -34,13 +36,14 @@ oo::define ::DemoGameMidletStateFactory {
         return
     }
     
-
     constructor {} {
+        my initDefaults_DemoGameMidletStateFactory
         next
         my initFields_DemoGameMidletStateFactory
     }
     
 }
+jregisterclass {org.allbinary.game.midlet.DemoGameMidletStateFactory} ::DemoGameMidletStateFactory
 
 namespace eval ::DemoGameMidletStateFactory {
     variable STATEValue {}

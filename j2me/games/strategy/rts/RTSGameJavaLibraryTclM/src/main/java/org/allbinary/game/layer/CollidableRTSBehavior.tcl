@@ -23,12 +23,14 @@ oo::class create ::CollidableRTSBehavior {
 }
 
 oo::define ::CollidableRTSBehavior {
+    method initDefaults_CollidableRTSBehavior {} {
+    }
     method initFields_CollidableRTSBehavior {} {
         return
     }
     
-
     constructor {collidable} {
+        my initDefaults_CollidableRTSBehavior
         next $collidable
         my initFields_CollidableRTSBehavior
     }
@@ -39,7 +41,7 @@ oo::define ::CollidableRTSBehavior {
         set collisionType [[$collidableInterfaceCompositeInterface getCollidableInferface] getCollisionTypeWith $ownerLayer]
         if {[expr {$collisionType eq [$collisionTypeFactory jget PICKUP]}]} {
         } elseif {[expr {$collisionType eq [$collisionTypeFactory jget COLLISION]}]} {
-            return [next $ownerLayer $collidableInterfaceCompositeInterface]
+            return [my [jsupermethod [self class] isCollision] $ownerLayer $collidableInterfaceCompositeInterface]
         } else {
             if {[expr {[expr {[expr {[expr {[$collidableInterfaceCompositeInterface getX2] <= [$ownerLayer getXP]}] || [expr {[$collidableInterfaceCompositeInterface getY2] <= [$ownerLayer getYP]}]}] || [expr {[$collidableInterfaceCompositeInterface getYP] >= [$ownerLayer getY2]}]}] || [expr {[$collidableInterfaceCompositeInterface getXP] >= [$ownerLayer getX2]}]}]} {
                 return false
@@ -56,7 +58,7 @@ oo::define ::CollidableRTSBehavior {
         set collisionType [[$collidableInterfaceCompositeInterface getCollidableInferface] getCollisionTypeWith $ownerLayer]
         if {[expr {$collisionType eq [$collisionTypeFactory jget PICKUP]}]} {
         } elseif {[expr {$collisionType eq [$collisionTypeFactory jget COLLISION]}]} {
-            next $ownerLayer $collidableInterfaceCompositeInterface
+            my [jsupermethod [self class] collide] $ownerLayer $collidableInterfaceCompositeInterface
         } else {
             my collideNone $ownerLayer $collidableInterfaceCompositeInterface
         }
@@ -66,6 +68,7 @@ oo::define ::CollidableRTSBehavior {
     method collideNone {ownerLayer collidableInterface} {
     }
 }
+jregisterclass {org.allbinary.game.layer.CollidableRTSBehavior} ::CollidableRTSBehavior
 
 namespace eval ::CollidableRTSBehavior {
 }

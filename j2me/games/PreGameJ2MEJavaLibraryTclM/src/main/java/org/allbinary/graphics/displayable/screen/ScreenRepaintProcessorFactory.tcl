@@ -22,13 +22,15 @@ oo::class create ::ScreenRepaintProcessorFactory {
 }
 
 oo::define ::ScreenRepaintProcessorFactory {
+    method initDefaults_ScreenRepaintProcessorFactory {} {
+    }
     method initFields_ScreenRepaintProcessorFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ScreenRepaintProcessorFactory
         next
         my initFields_ScreenRepaintProcessorFactory
     }
@@ -42,6 +44,7 @@ oo::define ::ScreenRepaintProcessorFactory {
         }
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.screen.ScreenRepaintProcessorFactory} ::ScreenRepaintProcessorFactory
 
 namespace eval ::ScreenRepaintProcessorFactory {
     variable instanceValue {}

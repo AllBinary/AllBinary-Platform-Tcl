@@ -23,7 +23,7 @@ oo::class create ::Waypoint2SelectedLogHelper {
 }
 
 oo::define ::Waypoint2SelectedLogHelper {
-    method initFields_Waypoint2SelectedLogHelper {} {
+    method initDefaults_Waypoint2SelectedLogHelper {} {
         my jset logUtil {}
         my jset commonSeps {}
         my jset positionStrings {}
@@ -36,6 +36,8 @@ oo::define ::Waypoint2SelectedLogHelper {
         my jset CURRENT_TARGET_DESTROYED {}
         my jset CURRENT_TARGET_NOT_AVAILABLE {}
         my jset PROCESS_POSSIBLE_TARGET {}
+    }
+    method initFields_Waypoint2SelectedLogHelper {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonSeps [::CommonSeps::getInstance]
         my jset positionStrings [::PositionStrings::getInstance]
@@ -52,6 +54,7 @@ oo::define ::Waypoint2SelectedLogHelper {
     }
 
     constructor {} {
+        my initDefaults_Waypoint2SelectedLogHelper
         next
         my initFields_Waypoint2SelectedLogHelper
     }
@@ -65,7 +68,7 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer appendint $closeRange
         $stringBuffer append [my jget SENSOR_RANGE]
         $stringBuffer appendint $sensorRange
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: initRange"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: initRange"
     }
     
 
@@ -80,8 +83,8 @@ oo::define ::Waypoint2SelectedLogHelper {
             $stringBuffer append [my jget CURRENT_TARGET_DESTROYED]
             $stringBuffer appendboolean $isCurrentTargetDestroyed
             $stringBuffer append [my jget CURRENT_TARGET_NOT_AVAILABLE]
-            $stringBuffer appendboolean ([expr {[$waypointBehaviorBase getCurrentTargetLayerInterface] eq {}}])
-            [my jget logUtil] putF [$stringBuffer toString] [self] [my jget PROCESS_POSSIBLE_TARGET]
+            $stringBuffer appendboolean [expr {[$waypointBehaviorBase getCurrentTargetLayerInterface] eq {}}]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] [my jget PROCESS_POSSIBLE_TARGET]
         }
     }
     
@@ -95,7 +98,7 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer append [$layerInterface getName]
         $stringBuffer append " anotherTargetDistance: "
         $stringBuffer appendint $anotherTargetDistance
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processPossibleTarget2"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: processPossibleTarget2"
     }
     
 
@@ -108,11 +111,12 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer append [$layerInterface getName]
         $stringBuffer append " anotherTargetDistance: "
         $stringBuffer appendint $anotherTargetDistance
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processPossibleTarget3"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: processPossibleTarget3"
     }
     
-
-    method setTarget {associatedAdvancedRTSGameLayer waypointBehaviorBase layerInterface anotherTargetDistance} {
+    method setTarget {args} {
+        if {[llength $args] == 4} {
+            lassign $args associatedAdvancedRTSGameLayer waypointBehaviorBase layerInterface anotherTargetDistance
         set stringBuffer [::StringMaker new]
         $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
         $stringBuffer append [[my jget commonSeps] jget SPACE]
@@ -123,7 +127,10 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer appendint $anotherTargetDistance
         $stringBuffer append " instead of: "
         $stringBuffer append [$waypointBehaviorBase getCurrentTargetingStateString]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: setTarget"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: setTarget"
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -139,7 +146,7 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer append [[$waypointBehaviorBase getCurrentTargetLayerInterface] getName]
         $stringBuffer append [[my jget commonSeps] jget SPACE]
         $stringBuffer append [[my jget stringUtil] toString1 [$waypointBehaviorBase getCurrentTargetLayerInterface]]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: setTargetPath"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: setTargetPath"
     }
     
 
@@ -156,7 +163,7 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer appendboolean [$waypointBehaviorBase isTrackingWaypoint]
         $stringBuffer append " WaypointOverridesAttacking: "
         $stringBuffer appendboolean [$waypointBehaviorBase isWaypointOverridesAttacking]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processWaypoint"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: processWaypoint"
     }
     
 
@@ -169,7 +176,7 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer append [[my jget stringUtil] toString1 [$waypointBehaviorBase getNextUnvisitedPathGeographicMapCellPosition]]
         $stringBuffer append " Tracked: "
         $stringBuffer append [[my jget stringUtil] toString1 [[$waypointBehaviorBase getCurrentGeographicMapCellHistory] getTracked]]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processWaypoint"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: processWaypoint"
     }
     
 
@@ -178,12 +185,12 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer append [$associatedAdvancedRTSGameLayer getName]
         $stringBuffer append " Visited: "
         $stringBuffer append [[my jget stringUtil] toString1 $geographicMapCellPosition]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processWaypoint"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: processWaypoint"
     }
     
 
     method processWaypointTrackedWithoutProgress {associatedAdvancedRTSGameLayer reason} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append $reason] toString] [self] "turnTo"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append $reason]] [self] "turnTo"
     }
     
 
@@ -193,7 +200,7 @@ oo::define ::Waypoint2SelectedLogHelper {
     
 
     method targetDestroyed {associatedAdvancedRTSGameLayer} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Target Destroyed"] toString] [self] "selected: processTargeting"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Target Destroyed"]] [self] "selected: processTargeting"
     }
     
 
@@ -206,7 +213,7 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer append [[my jget commonSeps] jget SPACE]
         $stringBuffer append [[my jget positionStrings] jget DY_LABEL]
         $stringBuffer appendint $dy
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processTargeting"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: processTargeting"
     }
     
 
@@ -219,7 +226,7 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer append [[my jget commonSeps] jget SPACE]
         $stringBuffer append [[my jget positionStrings] jget DY_LABEL]
         $stringBuffer appendint $dy
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: processTargeting"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: processTargeting"
     }
     
 
@@ -232,7 +239,7 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer append [$waypointLayer getName]
         $stringBuffer append " because: "
         $stringBuffer append $reason
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: removeWaypoint"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: removeWaypoint"
     }
     
 
@@ -243,17 +250,21 @@ oo::define ::Waypoint2SelectedLogHelper {
         $stringBuffer append [$unitWaypointBehavior2 getName]
         $stringBuffer append " Waypoints: "
         $stringBuffer append [[my jget stringUtil] toString1 $list]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: removeWaypoint"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: removeWaypoint"
     }
     
 
     method removeWaypointClear {associatedAdvancedRTSGameLayer} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Clearing removed waypoint"] toString] [self] "selected: removeWaypoint"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Clearing removed waypoint"]] [self] "selected: removeWaypoint"
     }
     
-
-    method clearTarget {associatedAdvancedRTSGameLayer} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Cleared Target"] toString] [self] "selected: clearTarget"
+    method clearTarget {args} {
+        if {[llength $args] == 1} {
+            lassign $args associatedAdvancedRTSGameLayer
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " Cleared Target"]] [self] "selected: clearTarget"
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -266,14 +277,15 @@ oo::define ::Waypoint2SelectedLogHelper {
             $stringBuffer append " With Parent: "
             $stringBuffer append [[$advancedRTSGameLayer getParentLayer] getName]
         }
-        [my jget logUtil] putF [$stringBuffer toString] [self] "selected: onWaypointEvent"
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "selected: onWaypointEvent"
     }
     
 
     method targetMovedSoRetarget {associatedAdvancedRTSGameLayer} {
-        [my jget logUtil] putF [[[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " - target moved so retargeting"] toString] [self] "turnTo"
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append [$associatedAdvancedRTSGameLayer getName]] append " - target moved so retargeting"]] [self] "turnTo"
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.Waypoint2SelectedLogHelper} ::Waypoint2SelectedLogHelper
 
 namespace eval ::Waypoint2SelectedLogHelper {
     variable instanceCValue {}

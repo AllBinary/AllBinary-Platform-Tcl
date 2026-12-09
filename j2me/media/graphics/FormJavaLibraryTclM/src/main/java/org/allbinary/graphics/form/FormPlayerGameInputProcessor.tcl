@@ -23,14 +23,16 @@ oo::class create ::FormPlayerGameInputProcessor {
 }
 
 oo::define ::FormPlayerGameInputProcessor {
-    method initFields_FormPlayerGameInputProcessor {} {
+    method initDefaults_FormPlayerGameInputProcessor {} {
         my jset playerGameInputCompositeInterface {}
+    }
+    method initFields_FormPlayerGameInputProcessor {} {
         
         return
     }
     
-
     constructor {playerGameInputCompositeInterface} {
+        my initDefaults_FormPlayerGameInputProcessor
         next
         my initFields_FormPlayerGameInputProcessor
         my jset playerGameInputCompositeInterface $playerGameInputCompositeInterface
@@ -41,6 +43,7 @@ oo::define ::FormPlayerGameInputProcessor {
         [[my jget playerGameInputCompositeInterface] getPlayerGameInput] update
     }
 }
+jregisterclass {org.allbinary.graphics.form.FormPlayerGameInputProcessor} ::FormPlayerGameInputProcessor
 
 namespace eval ::FormPlayerGameInputProcessor {
 }

@@ -23,7 +23,7 @@ oo::class create ::TextAnimation {
 }
 
 oo::define ::TextAnimation {
-    method initFields_TextAnimation {} {
+    method initDefaults_TextAnimation {} {
         my jset updateMyFontProcessor {}
         my jset myFontProcessor {}
         my jset textArrayP {}
@@ -31,6 +31,8 @@ oo::define ::TextAnimation {
         my jset fontHeight 0
         my jset offsetY 0
         my jset textChangeListener {}
+    }
+    method initFields_TextAnimation {} {
         my jset updateMyFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset myFontProcessor [my jget updateMyFontProcessor]
         my jset textArrayP [[::StringUtil::getInstance] jget ONE_EMPTY_STRING_ARRAY]
@@ -41,8 +43,8 @@ oo::define ::TextAnimation {
         return
     }
     
-
     constructor {text animationBehavior} {
+        my initDefaults_TextAnimation
         next $animationBehavior
         my initFields_TextAnimation
         my setText $text
@@ -52,7 +54,7 @@ oo::define ::TextAnimation {
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
         my jset fontHeight [$font getHeight]
-        set adjustedFontHeight [jint [jd2i [expr {-([expr {[expr {double([my jget fontHeight])}] * 2.00}])}]]]
+        set adjustedFontHeight [jint [jd2i [expr {-[expr {[expr {double([my jget fontHeight])}] * 2.00}]}]]]
         my jset offsetY [expr {[[::SWTJOGLProcessor::getInstance] isJOGL] ? $adjustedFontHeight : 0}]
         [my jget textChangeListener] onMeasure
         my jset textChangeListener [::TextChangeListener::getInstance]
@@ -74,7 +76,7 @@ oo::define ::TextAnimation {
         [my jget basicSetColorUtil] setBasicColorP3 $graphics [my getBasicColorP] [my getColor]
         set size [[my jget textArrayP] length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            $graphics drawString [[my jget textArrayP] get $index] $x [jint [expr {[jint [expr {$y + [my jget offsetY]}]] + ([jint [expr {$index * [my jget fontHeight]}]])}]] [my jget anchor]
+            $graphics drawString [[my jget textArrayP] get $index] $x [jint [expr {[jint [expr {$y + [my jget offsetY]}]] + [jint [expr {$index * [my jget fontHeight]}]]}]] [my jget anchor]
         }
     }
     
@@ -93,7 +95,7 @@ oo::define ::TextAnimation {
             set endIndex 0
             while {[expr {$index >= 0}]} {
                 set startIndex $index
-                set index [string first [scan "\n" %c] $text]
+                set index [jstringfind $text [jchar [scan "\n" %c]] first $startIndex]
                 set endIndex $index
                 if {[expr {$index < 0}]} {
                     set endIndex [string length $text]
@@ -106,7 +108,7 @@ oo::define ::TextAnimation {
             }
         }
         if {[expr {[$list size] > 0}]} {
-            set textArray [jarray [$list size] {}]
+            set textArray [jarray [$list size] {} {ClassOrInterfaceType}]
             set size [$list size]
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
                 $textArray set $index [$list get $index]
@@ -128,6 +130,7 @@ oo::define ::TextAnimation {
         return [my jget fontHeight]
     }
 }
+jregisterclass {org.allbinary.animation.text.TextAnimation} ::TextAnimation {::UpdateMyFontInterface}
 
 namespace eval ::TextAnimation {
 }

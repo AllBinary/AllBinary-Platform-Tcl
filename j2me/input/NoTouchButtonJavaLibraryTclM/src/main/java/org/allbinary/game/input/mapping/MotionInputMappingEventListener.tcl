@@ -22,11 +22,14 @@ oo::class create ::MotionInputMappingEventListener {
 }
 
 oo::define ::MotionInputMappingEventListener {
+    method initDefaults_MotionInputMappingEventListener {} {
+    }
     method initFields_MotionInputMappingEventListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_MotionInputMappingEventListener
         next
         my initFields_MotionInputMappingEventListener
     }
@@ -40,6 +43,7 @@ oo::define ::MotionInputMappingEventListener {
     method onInputMappingEvent {inputMappingEvent} {
     }
 }
+jregisterclass {org.allbinary.game.input.mapping.MotionInputMappingEventListener} ::MotionInputMappingEventListener {::InputMappingEventListenerInterface}
 
 namespace eval ::MotionInputMappingEventListener {
 }

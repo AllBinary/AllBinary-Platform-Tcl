@@ -23,16 +23,18 @@ oo::class create ::SaveGameForm {
 }
 
 oo::define ::SaveGameForm {
-    method initFields_SaveGameForm {} {
+    method initDefaults_SaveGameForm {} {
         my jset meUtil {}
+    }
+    method initFields_SaveGameForm {} {
         my jset meUtil [::MIDPUtil::getInstance]
         return
     }
     
     
     
-
     constructor {commandListener title backgrounBasicColor foregroundBasicColor} {
+        my initDefaults_SaveGameForm
         next $commandListener $title $backgrounBasicColor $foregroundBasicColor
         my initFields_SaveGameForm
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -50,6 +52,7 @@ oo::define ::SaveGameForm {
         my setCommandListener $cmdListener
     }
 }
+jregisterclass {org.allbinary.game.configuration.SaveGameForm} ::SaveGameForm
 
 namespace eval ::SaveGameForm {
     variable FORMValue {}

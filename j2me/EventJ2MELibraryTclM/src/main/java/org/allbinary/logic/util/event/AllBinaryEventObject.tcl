@@ -22,14 +22,16 @@ oo::class create ::AllBinaryEventObject {
 }
 
 oo::define ::AllBinaryEventObject {
-    method initFields_AllBinaryEventObject {} {
+    method initDefaults_AllBinaryEventObject {} {
         my jset source {}
+    }
+    method initFields_AllBinaryEventObject {} {
         
         return
     }
     
-
     constructor {anyType} {
+        my initDefaults_AllBinaryEventObject
         next
         my initFields_AllBinaryEventObject
         my jset source $anyType
@@ -45,6 +47,7 @@ oo::define ::AllBinaryEventObject {
         my jset source $source
     }
 }
+jregisterclass {org.allbinary.logic.util.event.AllBinaryEventObject} ::AllBinaryEventObject
 
 namespace eval ::AllBinaryEventObject {
     variable NULL_EVENTValue {}

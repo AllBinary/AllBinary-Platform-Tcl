@@ -22,20 +22,23 @@ oo::class create ::GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFact
 }
 
 oo::define ::GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory {
+    method initDefaults_GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory {} {
+    }
     method initFields_GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory {} {
         return
     }
     
 
     method getInstance {level} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
     
 
     method size {} {
-        error [jexception AbstractMethodError size]
+        ::error [jexception AbstractMethodError size]
     }
 }
+jregisterclass {org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory} ::GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory
 
 namespace eval ::GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory {
 }

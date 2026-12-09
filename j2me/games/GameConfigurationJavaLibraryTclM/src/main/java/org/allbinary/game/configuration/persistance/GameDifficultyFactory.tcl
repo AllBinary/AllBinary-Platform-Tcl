@@ -22,13 +22,16 @@ oo::class create ::GameDifficultyFactory {
 }
 
 oo::define ::GameDifficultyFactory {
-    method initFields_GameDifficultyFactory {} {
+    method initDefaults_GameDifficultyFactory {} {
         my jset level 0
+    }
+    method initFields_GameDifficultyFactory {} {
         my jset level 0
         return
     }
 
     constructor {} {
+        my initDefaults_GameDifficultyFactory
         next
         my initFields_GameDifficultyFactory
     }
@@ -44,6 +47,7 @@ oo::define ::GameDifficultyFactory {
         return [my jget level]
     }
 }
+jregisterclass {org.allbinary.game.configuration.persistance.GameDifficultyFactory} ::GameDifficultyFactory
 
 namespace eval ::GameDifficultyFactory {
     variable instanceValue {}

@@ -23,17 +23,20 @@ oo::class create ::GamePersistanceSingleton {
 }
 
 oo::define ::GamePersistanceSingleton {
+    method initDefaults_GamePersistanceSingleton {} {
+    }
     method initFields_GamePersistanceSingleton {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_GamePersistanceSingleton
         next [[::GamePersistanceStrings::getInstance] jget SAVED_GAME_RECORD_ID]
         my initFields_GamePersistanceSingleton
     }
 }
+jregisterclass {org.allbinary.game.configuration.persistance.GamePersistanceSingleton} ::GamePersistanceSingleton
 
 namespace eval ::GamePersistanceSingleton {
     variable GAME_PERSISTANCEValue {}

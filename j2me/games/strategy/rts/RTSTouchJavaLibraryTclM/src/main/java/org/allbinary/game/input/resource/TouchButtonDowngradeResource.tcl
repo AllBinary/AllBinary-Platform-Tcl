@@ -23,17 +23,20 @@ oo::class create ::TouchButtonDowngradeResource {
 }
 
 oo::define ::TouchButtonDowngradeResource {
+    method initDefaults_TouchButtonDowngradeResource {} {
+    }
     method initFields_TouchButtonDowngradeResource {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchButtonDowngradeResource
         next "/touch_button_downgrade_64_by_64.png" "/touch_button_downgrade_hint_64_by_64.png"
         my initFields_TouchButtonDowngradeResource
     }
 }
+jregisterclass {org.allbinary.game.input.resource.TouchButtonDowngradeResource} ::TouchButtonDowngradeResource
 
 namespace eval ::TouchButtonDowngradeResource {
     variable instanceValue {}

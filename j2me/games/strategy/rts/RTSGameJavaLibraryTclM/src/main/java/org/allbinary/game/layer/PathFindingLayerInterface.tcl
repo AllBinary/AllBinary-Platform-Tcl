@@ -22,50 +22,57 @@ oo::class create ::PathFindingLayerInterface {
 }
 
 oo::define ::PathFindingLayerInterface {
+    method initDefaults_PathFindingLayerInterface {} {
+    }
     method initFields_PathFindingLayerInterface {} {
         return
     }
     
 
     method getEndGeographicMapCellPositionList {} {
-        error [jexception AbstractMethodError getEndGeographicMapCellPositionList]
+        ::error [jexception AbstractMethodError getEndGeographicMapCellPositionList]
     }
     
 
     method shouldHandleStartSameAsEnd {} {
-        error [jexception AbstractMethodError shouldHandleStartSameAsEnd]
+        ::error [jexception AbstractMethodError shouldHandleStartSameAsEnd]
     }
     
 
     method getGeographicMapCellPositionArea {} {
-        error [jexception AbstractMethodError getGeographicMapCellPositionArea]
+        ::error [jexception AbstractMethodError getGeographicMapCellPositionArea]
     }
     
 
     method getHudPaintable {} {
-        error [jexception AbstractMethodError getHudPaintable]
+        ::error [jexception AbstractMethodError getHudPaintable]
     }
     
 
     method handleCost {ownerLayer} {
-        error [jexception AbstractMethodError handleCost]
+        ::error [jexception AbstractMethodError handleCost]
     }
     
 
     method getParentLayer {} {
-        error [jexception AbstractMethodError getParentLayer]
+        ::error [jexception AbstractMethodError getParentLayer]
     }
     
 
     method getRTSLayer2LogHelper {} {
-        error [jexception AbstractMethodError getRTSLayer2LogHelper]
+        ::error [jexception AbstractMethodError getRTSLayer2LogHelper]
     }
     
-
-    method setTarget {targetGameLayer} {
-        error [jexception AbstractMethodError setTarget]
+    method setTarget {args} {
+        if {[llength $args] == 1} {
+            lassign $args targetGameLayer
+        ::error [jexception AbstractMethodError setTarget]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.PathFindingLayerInterface} ::PathFindingLayerInterface {::WaypointLayerInterface ::GameKeyEventSourceInterface ::GroupInterfaceCompositeInterface ::DestroyableInterface}
 
 namespace eval ::PathFindingLayerInterface {
 }

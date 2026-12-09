@@ -22,15 +22,18 @@ oo::class create ::PickupProcessorInterface {
 }
 
 oo::define ::PickupProcessorInterface {
+    method initDefaults_PickupProcessorInterface {} {
+    }
     method initFields_PickupProcessorInterface {} {
         return
     }
     
 
     method process {sourceLayerInterface} {
-        error [jexception AbstractMethodError process]
+        ::error [jexception AbstractMethodError process]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.PickupProcessorInterface} ::PickupProcessorInterface
 
 namespace eval ::PickupProcessorInterface {
 }

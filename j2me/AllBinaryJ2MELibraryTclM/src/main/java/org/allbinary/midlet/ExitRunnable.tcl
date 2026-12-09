@@ -68,7 +68,7 @@ oo::define ::ExitRunnable {
         }
     }
 }
-jregisterclass {org.allbinary.midlet.ExitRunnable} ::ExitRunnable
+jregisterclass {org.allbinary.midlet.ExitRunnable} ::ExitRunnable {::Runnable}
 
 namespace eval ::ExitRunnable {
 }

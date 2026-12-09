@@ -23,16 +23,18 @@ oo::class create ::UpDownVectorAI {
 }
 
 oo::define ::UpDownVectorAI {
-    method initFields_UpDownVectorAI {} {
+    method initDefaults_UpDownVectorAI {} {
         my jset velocityInterface {}
         my jset index 0
+    }
+    method initFields_UpDownVectorAI {} {
         
         my jset index 0
         return
     }
     
-
     constructor {ownerLayerInterface gameInput} {
+        my initDefaults_UpDownVectorAI
         next $ownerLayerInterface $gameInput
         my initFields_UpDownVectorAI
         set velocityInterfaceCompositeInterface [my getOwnerLayerInterface]
@@ -42,7 +44,7 @@ oo::define ::UpDownVectorAI {
     
 
     method processAI {allBinaryLayerManager} {
-        set y [expr {[[my getOwnerLayerInterface] getHeight] * 270}]
+        set y [jint [expr {[[my getOwnerLayerInterface] getHeight] * 270}]]
         if {[expr {[my jget index] < 5}]} {
             set basicDecimal [[my jget velocityInterface] getVelocityYBasicDecimalP]
             $basicDecimal setint 0
@@ -59,6 +61,7 @@ oo::define ::UpDownVectorAI {
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.UpDownVectorAI} ::UpDownVectorAI
 
 namespace eval ::UpDownVectorAI {
 }

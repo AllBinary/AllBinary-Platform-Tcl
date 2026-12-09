@@ -22,15 +22,18 @@ oo::class create ::AssignWaypointsUtil {
 }
 
 oo::define ::AssignWaypointsUtil {
-    method initFields_AssignWaypointsUtil {} {
+    method initDefaults_AssignWaypointsUtil {} {
         my jset logUtil {}
         my jset WAYPOINT_EVENT {}
+    }
+    method initFields_AssignWaypointsUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset WAYPOINT_EVENT [::RTSLayerEvent new [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]]
         return
     }
 
     constructor {} {
+        my initDefaults_AssignWaypointsUtil
         next
         my initFields_AssignWaypointsUtil
     }
@@ -51,12 +54,14 @@ oo::define ::AssignWaypointsUtil {
                 [my jget WAYPOINT_EVENT] setRtsLayer $waypointLayer
                 $unitWaypointBehavior onWaypointEvent [my jget WAYPOINT_EVENT]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "set" $e
         }
     }
 }
+jregisterclass {org.allbinary.game.input.form.AssignWaypointsUtil} ::AssignWaypointsUtil
 
 namespace eval ::AssignWaypointsUtil {
     variable instanceValue {}

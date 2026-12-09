@@ -22,12 +22,14 @@ oo::class create ::TechEventHandler {
 }
 
 oo::define ::TechEventHandler {
+    method initDefaults_TechEventHandler {} {
+    }
     method initFields_TechEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_TechEventHandler
         next
         my initFields_TechEventHandler
     }
@@ -35,10 +37,11 @@ oo::define ::TechEventHandler {
     
 
     method process {eventObject eventListenerInterface} {
-        set techEventListenerInterface ($eventListenerInterface)
+        set techEventListenerInterface $eventListenerInterface
         $techEventListenerInterface onTechEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.game.rts.technology.event.TechEventHandler} ::TechEventHandler
 
 namespace eval ::TechEventHandler {
     variable eventHandlerValue {}

@@ -23,18 +23,20 @@ oo::class create ::CircleAnimation {
 }
 
 oo::define ::CircleAnimation {
-    method initFields_CircleAnimation {} {
+    method initDefaults_CircleAnimation {} {
         my jset TOTAL_ANGLE 0
         my jset width 0
         my jset height 0
+    }
+    method initFields_CircleAnimation {} {
         my jset TOTAL_ANGLE [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]]
         
         
         return
     }
     
-
     constructor {width height basicColor} {
+        my initDefaults_CircleAnimation
         next
         my initFields_CircleAnimation
         my jset width $width
@@ -54,14 +56,19 @@ oo::define ::CircleAnimation {
     
 
     method getBasicColorP {} {
-        return [next]
+        return [my [jsupermethod [self class] getBasicColorP]]
     }
     
-
-    method setBasicColorP {basicColor} {
-        next $basicColor
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
+        my [jsupermethod [self class] setBasicColorP] $basicColor
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.animation.vector.CircleAnimation} ::CircleAnimation {::ColorCompositeInterface}
 
 namespace eval ::CircleAnimation {
 }

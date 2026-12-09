@@ -22,16 +22,18 @@ oo::class create ::ThirdPartyStore {
 }
 
 oo::define ::ThirdPartyStore {
-    method initFields_ThirdPartyStore {} {
+    method initDefaults_ThirdPartyStore {} {
         my jset authorized false
         my jset name {}
-        my jset authorized false
+    }
+    method initFields_ThirdPartyStore {} {
+        
         
         return
     }
     
-
     constructor {name} {
+        my initDefaults_ThirdPartyStore
         next
         my initFields_ThirdPartyStore
         my jset name $name
@@ -56,6 +58,7 @@ oo::define ::ThirdPartyStore {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.thirdparty.store.ThirdPartyStore} ::ThirdPartyStore
 
 namespace eval ::ThirdPartyStore {
 }

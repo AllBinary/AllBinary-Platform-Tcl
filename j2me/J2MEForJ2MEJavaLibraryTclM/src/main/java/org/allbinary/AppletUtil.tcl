@@ -22,17 +22,20 @@ oo::class create ::AppletUtil {
 }
 
 oo::define ::AppletUtil {
+    method initDefaults_AppletUtil {} {
+    }
     method initFields_AppletUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_AppletUtil
         next
         my initFields_AppletUtil
     }
     
 }
+jregisterclass {org.allbinary.AppletUtil} ::AppletUtil
 
 namespace eval ::AppletUtil {
     proc isAppletLoader {anyType} {

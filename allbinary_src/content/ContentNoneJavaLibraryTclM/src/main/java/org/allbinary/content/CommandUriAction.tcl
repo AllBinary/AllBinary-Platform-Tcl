@@ -22,13 +22,16 @@ oo::class create ::CommandUriAction {
 }
 
 oo::define ::CommandUriAction {
-    method initFields_CommandUriAction {} {
+    method initDefaults_CommandUriAction {} {
         my jset logUtil {}
+    }
+    method initFields_CommandUriAction {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_CommandUriAction
         next
         my initFields_CommandUriAction
     }
@@ -42,6 +45,7 @@ oo::define ::CommandUriAction {
     method process {command} {
     }
 }
+jregisterclass {org.allbinary.content.CommandUriAction} ::CommandUriAction
 
 namespace eval ::CommandUriAction {
     variable instanceValue {}

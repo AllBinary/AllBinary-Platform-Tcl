@@ -22,11 +22,14 @@ oo::class create ::ItemIndexDx {
 }
 
 oo::define ::ItemIndexDx {
+    method initDefaults_ItemIndexDx {} {
+    }
     method initFields_ItemIndexDx {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ItemIndexDx
         next
         my initFields_ItemIndexDx
     }
@@ -37,6 +40,7 @@ oo::define ::ItemIndexDx {
         return 0
     }
 }
+jregisterclass {org.allbinary.graphics.form.ItemIndexDx} ::ItemIndexDx
 
 namespace eval ::ItemIndexDx {
     variable instanceValue {}

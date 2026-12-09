@@ -22,7 +22,7 @@ oo::class create ::VisibleCellPositionsSingleton {
 }
 
 oo::define ::VisibleCellPositionsSingleton {
-    method initFields_VisibleCellPositionsSingleton {} {
+    method initDefaults_VisibleCellPositionsSingleton {} {
         my jset stationaryVisibleCellPositions {}
         my jset visibleCellPositions {}
         my jset currentlyVisibleCellPositions {}
@@ -30,19 +30,21 @@ oo::define ::VisibleCellPositionsSingleton {
         my jset simpleTiledLayer {}
         my jset paintSimpleTiledLayer {}
         my jset currentIndex 0
+    }
+    method initFields_VisibleCellPositionsSingleton {} {
         my jset stationaryVisibleCellPositions [[::NullUtil::getInstance] jget NULL_SHORT_ARRAY_ARRAY]
         my jset visibleCellPositions [[::NullUtil::getInstance] jget NULL_SHORT_ARRAY_ARRAY]
         my jset currentlyVisibleCellPositions [[::NullUtil::getInstance] jget NULL_SHORT_ARRAY_ARRAY]
         my jset ALL_VISIBLE_TILEDLAYER [::SimpleTiledLayer new 0 0 0 0]
         my jset simpleTiledLayer [my jget ALL_VISIBLE_TILEDLAYER]
         my jset paintSimpleTiledLayer [my jget ALL_VISIBLE_TILEDLAYER]
-        my jset currentIndex 0
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_VisibleCellPositionsSingleton
         next
         my initFields_VisibleCellPositionsSingleton
         [::LocalPlayerBuildingEventHandler::getInstance] addListenerInterface [self]
@@ -156,6 +158,7 @@ oo::define ::VisibleCellPositionsSingleton {
         return [my jget simpleTiledLayer]
     }
 }
+jregisterclass {org.allbinary.game.input.form.VisibleCellPositionsSingleton} ::VisibleCellPositionsSingleton {::BuildingEventListenerInterface ::ScrollMapEventListenerInterface}
 
 namespace eval ::VisibleCellPositionsSingleton {
     variable instanceValue {}

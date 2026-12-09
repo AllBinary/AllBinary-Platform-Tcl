@@ -22,15 +22,18 @@ oo::class create ::DemoLockedWithCostLayerInterfaceFactoryInterface {
 }
 
 oo::define ::DemoLockedWithCostLayerInterfaceFactoryInterface {
+    method initDefaults_DemoLockedWithCostLayerInterfaceFactoryInterface {} {
+    }
     method initFields_DemoLockedWithCostLayerInterfaceFactoryInterface {} {
         return
     }
     
 
     method isDemoLocked {} {
-        error [jexception AbstractMethodError isDemoLocked]
+        ::error [jexception AbstractMethodError isDemoLocked]
     }
 }
+jregisterclass {org.allbinary.game.layer.DemoLockedWithCostLayerInterfaceFactoryInterface} ::DemoLockedWithCostLayerInterfaceFactoryInterface {::CostLayerInterfaceFactoryInterface}
 
 namespace eval ::DemoLockedWithCostLayerInterfaceFactoryInterface {
 }

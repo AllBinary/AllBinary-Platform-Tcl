@@ -22,15 +22,19 @@ oo::class create ::GameLayerBehavior {
 }
 
 oo::define ::GameLayerBehavior {
+    method initDefaults_GameLayerBehavior {} {
+    }
     method initFields_GameLayerBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GameLayerBehavior
         next
         my initFields_GameLayerBehavior
     }
 }
+jregisterclass {org.allbinary.game.layer.behavior.GameLayerBehavior} ::GameLayerBehavior
 
 namespace eval ::GameLayerBehavior {
 }

@@ -22,10 +22,12 @@ oo::class create ::ItemColorFactory {
 }
 
 oo::define ::ItemColorFactory {
-    method initFields_ItemColorFactory {} {
+    method initDefaults_ItemColorFactory {} {
         my jset INVERT_PAINT 0
         my jset PAINT 0
         my jset TEXT_FIELD_NO_FOCUS 0
+    }
+    method initFields_ItemColorFactory {} {
         my jset INVERT_PAINT 0xFF000000
         my jset PAINT 0xFFe07718
         my jset TEXT_FIELD_NO_FOCUS 0x7F7F7F
@@ -33,11 +35,13 @@ oo::define ::ItemColorFactory {
     }
 
     constructor {} {
+        my initDefaults_ItemColorFactory
         next
         my initFields_ItemColorFactory
     }
     
 }
+jregisterclass {org.allbinary.graphics.ItemColorFactory} ::ItemColorFactory
 
 namespace eval ::ItemColorFactory {
     variable instanceValue {}

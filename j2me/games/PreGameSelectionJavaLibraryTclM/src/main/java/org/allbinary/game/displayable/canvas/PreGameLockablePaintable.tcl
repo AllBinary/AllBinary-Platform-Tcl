@@ -23,27 +23,33 @@ oo::class create ::PreGameLockablePaintable {
 }
 
 oo::define ::PreGameLockablePaintable {
-    method initFields_PreGameLockablePaintable {} {
+    method initDefaults_PreGameLockablePaintable {} {
         my jset halfWidth 0
         my jset paintableForm {}
+    }
+    method initFields_PreGameLockablePaintable {} {
         
         
         return
     }
     
-
     constructor {paintableForm lockedIndex} {
+        my initDefaults_PreGameLockablePaintable
         next $lockedIndex
         my initFields_PreGameLockablePaintable
         my jset paintableForm $paintableForm
-        my jset halfWidth [expr {[[[::GameFeatureImageCacheFactory::getInstance] getWithKey [[::LockedResources::getInstance] jget LOCKED_DEMO_GAME_FEATURE_RESOURCE]] getWidth] / 2}]
+        my jset halfWidth [jdiv [[[::GameFeatureImageCacheFactory::getInstance] getWithKey [[::LockedResources::getInstance] jget LOCKED_DEMO_GAME_FEATURE_RESOURCE]] getWidth] 2]
     }
     
-
-    method paint {graphics currentIndex x y} {
+    method paint {args} {
+        if {[llength $args] == 4} {
+            lassign $args graphics currentIndex x y
         if {[expr {[[::LockedUtil::getInstance] isLocked] && [expr {[[my getPaintableForm] getSelectedIndex] >= [my getLockedIndex]}]}]} {
-            [my getAnimation] paintXY $graphics [expr {[[my getPaintableForm] getDx] - [my jget halfWidth]}] [expr {[[my getPaintableForm] getDy] + 34}]
+            [my getAnimation] paintXY $graphics [jint [expr {[[my getPaintableForm] getDx] - [my jget halfWidth]}]] [jint [expr {[[my getPaintableForm] getDy] + 34}]]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -51,6 +57,7 @@ oo::define ::PreGameLockablePaintable {
         return [my jget paintableForm]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.PreGameLockablePaintable} ::PreGameLockablePaintable
 
 namespace eval ::PreGameLockablePaintable {
 }

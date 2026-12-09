@@ -22,11 +22,14 @@ oo::class create ::ProgressEndListener {
 }
 
 oo::define ::ProgressEndListener {
+    method initDefaults_ProgressEndListener {} {
+    }
     method initFields_ProgressEndListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ProgressEndListener
         next
         my initFields_ProgressEndListener
     }
@@ -35,6 +38,7 @@ oo::define ::ProgressEndListener {
     method onEndEvent {} {
     }
 }
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.ProgressEndListener} ::ProgressEndListener
 
 namespace eval ::ProgressEndListener {
     variable instanceValue {}

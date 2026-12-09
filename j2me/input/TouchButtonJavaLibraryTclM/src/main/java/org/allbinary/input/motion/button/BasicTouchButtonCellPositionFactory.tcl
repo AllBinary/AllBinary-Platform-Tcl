@@ -22,7 +22,7 @@ oo::class create ::BasicTouchButtonCellPositionFactory {
 }
 
 oo::define ::BasicTouchButtonCellPositionFactory {
-    method initFields_BasicTouchButtonCellPositionFactory {} {
+    method initDefaults_BasicTouchButtonCellPositionFactory {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset TOP_RIGHT {}
@@ -46,34 +46,36 @@ oo::define ::BasicTouchButtonCellPositionFactory {
         my jset THIRD_FROM_BOTTOM_LEFT {}
         my jset BOTTOM_LEFT {}
         my jset SECOND_FROM_BOTTOM_SECOND_FROM_LEFT {}
+    }
+    method initFields_BasicTouchButtonCellPositionFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
         
-        my jset SECOND_FROM_TOP_LEFT {}
-        my jset SECOND_FROM_TOP_RIGHT {}
-        my jset TOP_SECOND_FROM_LEFT {}
-        my jset TOP_SECOND_FROM_RIGHT {}
         
         
         
-        my jset THIRD_FROM_BOTTOM_RIGHT {}
-        my jset FOURTH_FROM_BOTTOM_RIGHT {}
-        
-        my jset SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT {}
-        my jset SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT {}
-        my jset BOTTOM_THIRD_FROM_RIGHT {}
-        my jset BOTTOM_FOURTH_FROM_RIGHT {}
         
         
-        my jset THIRD_FROM_BOTTOM_LEFT {}
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         return
     }
     
-
     constructor {} {
+        my initDefaults_BasicTouchButtonCellPositionFactory
         next
         my initFields_BasicTouchButtonCellPositionFactory
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -81,38 +83,38 @@ oo::define ::BasicTouchButtonCellPositionFactory {
         set cellPositionFactory [::CellPositionFactory::getInstance]
         $cellPositionFactory init [$touchButtonLocationHelper getTotalColumns] [$touchButtonLocationHelper getTotalRows]
         my jset TOP_LEFT [$cellPositionFactory getInstanceColRow 0 0]
-        my jset TOP_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 1}] 0]
-        my jset BOTTOM_LEFT [$cellPositionFactory getInstanceColRow 0 [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]
-        my jset BOTTOM_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 1}] [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]
-        my jset BOTTOM_SECOND_FROM_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 2}] [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]
-        my jset SECOND_FROM_BOTTOM_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 1}] [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]
-        my jset SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 2}] [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]
-        my jset BOTTOM_SECOND_FROM_LEFT [$cellPositionFactory getInstanceColRow 1 [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]
-        my jset SECOND_FROM_BOTTOM_LEFT [$cellPositionFactory getInstanceColRow 0 [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]
-        my jset SECOND_FROM_BOTTOM_SECOND_FROM_LEFT [$cellPositionFactory getInstanceColRow 1 [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]
+        my jset TOP_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 1}]] 0]
+        my jset BOTTOM_LEFT [$cellPositionFactory getInstanceColRow 0 [jint [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]]
+        my jset BOTTOM_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 1}]] [jint [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]]
+        my jset BOTTOM_SECOND_FROM_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 2}]] [jint [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]]
+        my jset SECOND_FROM_BOTTOM_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 1}]] [jint [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]]
+        my jset SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 2}]] [jint [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]]
+        my jset BOTTOM_SECOND_FROM_LEFT [$cellPositionFactory getInstanceColRow 1 [jint [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]]
+        my jset SECOND_FROM_BOTTOM_LEFT [$cellPositionFactory getInstanceColRow 0 [jint [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]]
+        my jset SECOND_FROM_BOTTOM_SECOND_FROM_LEFT [$cellPositionFactory getInstanceColRow 1 [jint [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]]
         if {[expr {[$touchButtonLocationHelper getTotalRows] > 2}]} {
             my jset SECOND_FROM_TOP_LEFT [$cellPositionFactory getInstanceColRow 0 1]
-            my jset SECOND_FROM_TOP_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 1}] 1]
+            my jset SECOND_FROM_TOP_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 1}]] 1]
         } else {
             my jset SECOND_FROM_TOP_LEFT [$cellPositionFactory jget NONE]
             my jset SECOND_FROM_TOP_RIGHT [$cellPositionFactory jget NONE]
         }
         if {[expr {[$touchButtonLocationHelper getTotalRows] >= 4}]} {
-            my jset THIRD_FROM_BOTTOM_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 1}] [expr {[$touchButtonLocationHelper getTotalRows] - 3}]]
-            my jset FOURTH_FROM_BOTTOM_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 1}] [expr {[$touchButtonLocationHelper getTotalRows] - 4}]]
-            my jset THIRD_FROM_BOTTOM_LEFT [$cellPositionFactory getInstanceColRow 0 [expr {[$touchButtonLocationHelper getTotalRows] - 3}]]
+            my jset THIRD_FROM_BOTTOM_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 1}]] [jint [expr {[$touchButtonLocationHelper getTotalRows] - 3}]]]
+            my jset FOURTH_FROM_BOTTOM_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 1}]] [jint [expr {[$touchButtonLocationHelper getTotalRows] - 4}]]]
+            my jset THIRD_FROM_BOTTOM_LEFT [$cellPositionFactory getInstanceColRow 0 [jint [expr {[$touchButtonLocationHelper getTotalRows] - 3}]]]
         } else {
             my jset THIRD_FROM_BOTTOM_RIGHT [$cellPositionFactory jget NONE]
             my jset FOURTH_FROM_BOTTOM_RIGHT [$cellPositionFactory jget NONE]
             my jset THIRD_FROM_BOTTOM_LEFT [$cellPositionFactory jget NONE]
         }
         if {[expr {[$touchButtonLocationHelper getTotalColumns] >= 4}]} {
-            my jset SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 3}] [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]
-            my jset SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 4}] [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]
-            my jset BOTTOM_THIRD_FROM_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 3}] [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]
-            my jset BOTTOM_FOURTH_FROM_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 4}] [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]
+            my jset SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 3}]] [jint [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]]
+            my jset SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 4}]] [jint [expr {[$touchButtonLocationHelper getTotalRows] - 2}]]]
+            my jset BOTTOM_THIRD_FROM_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 3}]] [jint [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]]
+            my jset BOTTOM_FOURTH_FROM_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 4}]] [jint [expr {[$touchButtonLocationHelper getTotalRows] - 1}]]]
             my jset TOP_SECOND_FROM_LEFT [$cellPositionFactory getInstanceColRow 1 0]
-            my jset TOP_SECOND_FROM_RIGHT [$cellPositionFactory getInstanceColRow [expr {[$touchButtonLocationHelper getTotalColumns] - 2}] 0]
+            my jset TOP_SECOND_FROM_RIGHT [$cellPositionFactory getInstanceColRow [jint [expr {[$touchButtonLocationHelper getTotalColumns] - 2}]] 0]
         } else {
             my jset SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT [$cellPositionFactory jget NONE]
             my jset SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT [$cellPositionFactory jget NONE]
@@ -123,6 +125,7 @@ oo::define ::BasicTouchButtonCellPositionFactory {
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.BasicTouchButtonCellPositionFactory} ::BasicTouchButtonCellPositionFactory
 
 namespace eval ::BasicTouchButtonCellPositionFactory {
 }

@@ -22,11 +22,14 @@ oo::class create ::OpenGLESImageTranslate {
 }
 
 oo::define ::OpenGLESImageTranslate {
+    method initDefaults_OpenGLESImageTranslate {} {
+    }
     method initFields_OpenGLESImageTranslate {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESImageTranslate
         next
         my initFields_OpenGLESImageTranslate
     }
@@ -41,6 +44,7 @@ oo::define ::OpenGLESImageTranslate {
     method translate2 {gl openGLESImage} {
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLESImageTranslate} ::OpenGLESImageTranslate
 
 namespace eval ::OpenGLESImageTranslate {
     variable instanceValue {}

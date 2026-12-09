@@ -23,7 +23,7 @@ oo::class create ::ScrollMapPlayerGameInput {
 }
 
 oo::define ::ScrollMapPlayerGameInput {
-    method initFields_ScrollMapPlayerGameInput {} {
+    method initDefaults_ScrollMapPlayerGameInput {} {
         my jset inputProcessorArray {}
         my jset border 0
         my jset inputList {}
@@ -32,19 +32,21 @@ oo::define ::ScrollMapPlayerGameInput {
         my jset maxBottom 0
         my jset maxRight 0
         my jset scrollMapEvent {}
-        my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {}]
+    }
+    method initFields_ScrollMapPlayerGameInput {} {
+        my jset inputProcessorArray [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]
         my jset border 150
         
         my jset isSingleKeyProcessing [expr {[[::Features::getInstance] isFeature [[::InputFeatureFactory::getInstance] jget SINGLE_KEY_REPEAT_PRESS]] || [[::Features::getInstance] isFeature [[::InputFeatureFactory::getInstance] jget SINGLE_KEY_PRESS]]}]
         
-        my jset maxBottom 0
-        my jset maxRight 0
+        
+        
         my jset scrollMapEvent [::ScrollMapEvent new [self]]
         return
     }
     
-
     constructor {geographicMapInterface list playerInputId} {
+        my initDefaults_ScrollMapPlayerGameInput
         next $list [::BasicArrayListD new] $playerInputId
         my initFields_ScrollMapPlayerGameInput
         my initInputProcessors
@@ -53,18 +55,25 @@ oo::define ::ScrollMapPlayerGameInput {
         my init
     }
     
-
-    method move {dx dy} {
+    method move {args} {
+        if {[llength $args] == 2} {
+            lassign $args dx dy
         set terrainTiledLayer [[my jget geographicMapInterface] getAllBinaryTiledLayer]
         $terrainTiledLayer moveDXY [expr {-$dx}] [expr {-$dy}]
         [my jget scrollMapEvent] setDxDy [expr {-$dx}] [expr {-$dy}]
         [::ScrollMapEventHandler::getInstance] fireEvent [my jget scrollMapEvent]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method init {} {
+    method init {args} {
+        if {[llength $args] == 0} {
         my jset maxBottom [my getSpecialHeight]
         my jset maxRight [my getSpecialWidth]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -73,10 +82,10 @@ oo::define ::ScrollMapPlayerGameInput {
         set displayInfo [::DisplayInfoSingleton::getInstance]
         my move [expr {-[$terrainTiledLayer getXP]}] 0
         if {[expr {[$terrainTiledLayer getWidth] < [$displayInfo getLastWidth]}]} {
-            set diffX ([expr {([expr {[$displayInfo getLastWidth] - [$terrainTiledLayer getWidth]}]) >> 1}])
+            set diffX [expr {[jint [expr {[$displayInfo getLastWidth] - [$terrainTiledLayer getWidth]}]] >> 1}]
             my move [expr {-$diffX}] 0
         } else {
-            set diffX ([expr {([expr {[$terrainTiledLayer getWidth] - [$displayInfo getLastWidth]}]) >> 1}])
+            set diffX [expr {[jint [expr {[$terrainTiledLayer getWidth] - [$displayInfo getLastWidth]}]] >> 1}]
             my move $diffX 0
         }
     }
@@ -89,20 +98,20 @@ oo::define ::ScrollMapPlayerGameInput {
             [my jget logUtil] putF "Top" [self] "scrollY"
         } elseif {[expr {$anchor == [::Graphics::staticGet_BOTTOM]}]} {
             [my jget logUtil] putF "Bottom" [self] "scrollY"
-            set diffY ([expr {[$terrainTiledLayer getHeight] - [$displayInfo getLastHeight]}])
+            set diffY [jint [expr {[$terrainTiledLayer getHeight] - [$displayInfo getLastHeight]}]]
             my move 0 $diffY
         } elseif {[expr {$anchor == [::Graphics::staticGet_VCENTER]}]} {
             [my jget logUtil] putF "Center" [self] "scrollY"
-            set diffY [expr {([expr {[$terrainTiledLayer getHeight] - [$displayInfo getLastHeight]}]) / 2}]
+            set diffY [jdiv [jint [expr {[$terrainTiledLayer getHeight] - [$displayInfo getLastHeight]}]] 2]
             my move 0 $diffY
         } else {
-            error [jexception Exception "No Such Anchor Supported"]
+            ::error [jexception Exception "No Such Anchor Supported"]
         }
     }
     
 
     method up {} {
-        set y [expr {[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP] - 10}]
+        set y [jint [expr {[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP] - 10}]]
         if {[my keepOnMapMinY $y]} {
             my move 0 [expr {-10}]
         }
@@ -110,7 +119,7 @@ oo::define ::ScrollMapPlayerGameInput {
     
 
     method down {} {
-        set y [expr {[expr {-[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP]}] + 10}]
+        set y [jint [expr {[expr {-[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP]}] + 10}]]
         if {[my keepOnMapMaxY $y]} {
             my move 0 10
         }
@@ -118,7 +127,7 @@ oo::define ::ScrollMapPlayerGameInput {
     
 
     method right {} {
-        set x [expr {[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP] + 10}]
+        set x [jint [expr {[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP] + 10}]]
         if {[my keepOnMapMinX $x]} {
             my move 10 0
         }
@@ -126,7 +135,7 @@ oo::define ::ScrollMapPlayerGameInput {
     
 
     method left {} {
-        set x [expr {[expr {-[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP]}] - 10}]
+        set x [jint [expr {[expr {-[[[my jget geographicMapInterface] getAllBinaryTiledLayer] getYP]}] - 10}]]
         if {[my keepOnMapMaxX $x]} {
             my move [expr {-10}] 0
         }
@@ -161,7 +170,8 @@ oo::define ::ScrollMapPlayerGameInput {
             } else {
                 my update
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget gameInputStrings] jget PROCESS_INPUT] $e
         }
     }
@@ -171,9 +181,9 @@ oo::define ::ScrollMapPlayerGameInput {
         set terrainTiledLayer [[my jget geographicMapInterface] getAllBinaryTiledLayer]
         set displayInfo [::DisplayInfoSingleton::getInstance]
         if {[expr {[$terrainTiledLayer getHeight] > [$displayInfo getLastHeight]}]} {
-            return [expr {[$terrainTiledLayer getHeight] - [$displayInfo getLastHeight]}]
+            return [jint [expr {[$terrainTiledLayer getHeight] - [$displayInfo getLastHeight]}]]
         } else {
-            return [expr {[expr {[$displayInfo getLastHeight] - [$terrainTiledLayer getHeight]}] + [$terrainTiledLayer getCellHeight]}]
+            return [jint [expr {[jint [expr {[$displayInfo getLastHeight] - [$terrainTiledLayer getHeight]}]] + [$terrainTiledLayer getCellHeight]}]]
         }
     }
     
@@ -182,9 +192,9 @@ oo::define ::ScrollMapPlayerGameInput {
         set terrainTiledLayer [[my jget geographicMapInterface] getAllBinaryTiledLayer]
         set displayInfo [::DisplayInfoSingleton::getInstance]
         if {[expr {[$terrainTiledLayer getWidth] > [$displayInfo getLastWidth]}]} {
-            return [expr {[$terrainTiledLayer getWidth] - [$displayInfo getLastWidth]}]
+            return [jint [expr {[$terrainTiledLayer getWidth] - [$displayInfo getLastWidth]}]]
         } else {
-            return [expr {[expr {[$displayInfo getLastWidth] - [$terrainTiledLayer getWidth]}] + [$terrainTiledLayer getCellWidth]}]
+            return [jint [expr {[jint [expr {[$displayInfo getLastWidth] - [$terrainTiledLayer getWidth]}]] + [$terrainTiledLayer getCellWidth]}]]
         }
     }
     
@@ -228,6 +238,7 @@ oo::define ::ScrollMapPlayerGameInput {
         }
     }
 }
+jregisterclass {org.allbinary.game.input.ScrollMapPlayerGameInput} ::ScrollMapPlayerGameInput
 
 namespace eval ::ScrollMapPlayerGameInput {
 }

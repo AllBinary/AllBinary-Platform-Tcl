@@ -22,16 +22,20 @@ oo::class create ::ThrustAIVisitorFactory {
 }
 
 oo::define ::ThrustAIVisitorFactory {
+    method initDefaults_ThrustAIVisitorFactory {} {
+    }
     method initFields_ThrustAIVisitorFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ThrustAIVisitorFactory
         next
         my initFields_ThrustAIVisitorFactory
     }
     
 }
+jregisterclass {org.allbinary.game.ag.ai.ThrustAIVisitorFactory} ::ThrustAIVisitorFactory
 
 namespace eval ::ThrustAIVisitorFactory {
     variable instanceValue {}

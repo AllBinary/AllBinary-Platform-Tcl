@@ -23,14 +23,16 @@ oo::class create ::MidletExitProcessor {
 }
 
 oo::define ::MidletExitProcessor {
-    method initFields_MidletExitProcessor {} {
+    method initDefaults_MidletExitProcessor {} {
         my jset midlet {}
+    }
+    method initFields_MidletExitProcessor {} {
         
         return
     }
     
-
     constructor {midlet} {
+        my initDefaults_MidletExitProcessor
         next
         my initFields_MidletExitProcessor
         my jset midlet $midlet
@@ -41,6 +43,7 @@ oo::define ::MidletExitProcessor {
         ::System::exit 0
     }
 }
+jregisterclass {org.allbinary.midlet.MidletExitProcessor} ::MidletExitProcessor
 
 namespace eval ::MidletExitProcessor {
 }

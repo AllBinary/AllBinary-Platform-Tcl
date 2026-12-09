@@ -22,13 +22,16 @@ oo::class create ::CharArrayFactory {
 }
 
 oo::define ::CharArrayFactory {
-    method initFields_CharArrayFactory {} {
+    method initDefaults_CharArrayFactory {} {
         my jset zeroCharArray {}
-        my jset zeroCharArray [jarray 0 0]
+    }
+    method initFields_CharArrayFactory {} {
+        my jset zeroCharArray [jarray 0 0 {CHAR}]
         return
     }
 
     constructor {} {
+        my initDefaults_CharArrayFactory
         next
         my initFields_CharArrayFactory
     }
@@ -39,6 +42,7 @@ oo::define ::CharArrayFactory {
         return [my jget zeroCharArray]
     }
 }
+jregisterclass {org.allbinary.logic.java.character.CharArrayFactory} ::CharArrayFactory
 
 namespace eval ::CharArrayFactory {
     variable instanceValue {}

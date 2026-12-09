@@ -22,7 +22,7 @@ oo::class create ::OperatingSystems {
 }
 
 oo::define ::OperatingSystems {
-    method initFields_OperatingSystems {} {
+    method initDefaults_OperatingSystems {} {
         my jset LINUX {}
         my jset WINDOWS {}
         my jset SOLARIS {}
@@ -35,6 +35,8 @@ oo::define ::OperatingSystems {
         my jset ANDROID {}
         my jset HARMONY {}
         my jset unknownSpecificOSAllowed false
+    }
+    method initFields_OperatingSystems {} {
         my jset LINUX "Linux"
         my jset WINDOWS "Windows"
         my jset SOLARIS "Solaris"
@@ -50,8 +52,8 @@ oo::define ::OperatingSystems {
         return
     }
     
-
     constructor {} {
+        my initDefaults_OperatingSystems
         next
         my initFields_OperatingSystems
     }
@@ -67,6 +69,7 @@ oo::define ::OperatingSystems {
     }
     
 }
+jregisterclass {org.allbinary.logic.system.os.OperatingSystems} ::OperatingSystems
 
 namespace eval ::OperatingSystems {
     variable instanceValue {}

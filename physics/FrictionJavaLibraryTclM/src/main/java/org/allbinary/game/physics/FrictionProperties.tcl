@@ -22,12 +22,14 @@ oo::class create ::FrictionProperties {
 }
 
 oo::define ::FrictionProperties {
+    method initDefaults_FrictionProperties {} {
+    }
     method initFields_FrictionProperties {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_FrictionProperties
         next
         my initFields_FrictionProperties
     }
@@ -37,6 +39,7 @@ oo::define ::FrictionProperties {
         [::DragVelocityBehavior::staticGet_instance] reduce $velocityProperties $nominator [::FrictionData::getFrictionDenominator]
     }
 }
+jregisterclass {org.allbinary.game.physics.FrictionProperties} ::FrictionProperties
 
 namespace eval ::FrictionProperties {
 }

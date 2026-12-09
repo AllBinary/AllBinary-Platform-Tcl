@@ -22,30 +22,33 @@ oo::class create ::AdvancedRTSPlayerLayerInterface {
 }
 
 oo::define ::AdvancedRTSPlayerLayerInterface {
+    method initDefaults_AdvancedRTSPlayerLayerInterface {} {
+    }
     method initFields_AdvancedRTSPlayerLayerInterface {} {
         return
     }
     
 
     method getAdvancedPlayerOwnedRTSLayers {} {
-        error [jexception AbstractMethodError getAdvancedPlayerOwnedRTSLayers]
+        ::error [jexception AbstractMethodError getAdvancedPlayerOwnedRTSLayers]
     }
     
 
     method isLocalPlayer {} {
-        error [jexception AbstractMethodError isLocalPlayer]
+        ::error [jexception AbstractMethodError isLocalPlayer]
     }
     
 
     method getGameType {} {
-        error [jexception AbstractMethodError getGameType]
+        ::error [jexception AbstractMethodError getGameType]
     }
     
 
     method getDecalBasicColor {} {
-        error [jexception AbstractMethodError getDecalBasicColor]
+        ::error [jexception AbstractMethodError getDecalBasicColor]
     }
 }
+jregisterclass {org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface} ::AdvancedRTSPlayerLayerInterface {::RTSPlayerLayerInterface}
 
 namespace eval ::AdvancedRTSPlayerLayerInterface {
 }

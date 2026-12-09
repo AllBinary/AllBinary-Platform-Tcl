@@ -23,17 +23,19 @@ oo::class create ::NoHighScoresFactory {
 }
 
 oo::define ::NoHighScoresFactory {
-    method initFields_NoHighScoresFactory {} {
+    method initDefaults_NoHighScoresFactory {} {
         my jset logUtil {}
         my jset NO_HIGH_SCORES {}
+    }
+    method initFields_NoHighScoresFactory {} {
         my jset logUtil [::LogUtil::getInstance]
-        my jset NO_HIGH_SCORES [jarray 0 {}]
+        my jset NO_HIGH_SCORES [jarray 0 {} {ClassOrInterfaceType}]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NoHighScoresFactory
         next
         my initFields_NoHighScoresFactory
     }
@@ -49,6 +51,7 @@ oo::define ::NoHighScoresFactory {
         return [::HighScoresHelperBase new]
     }
 }
+jregisterclass {org.allbinary.game.score.NoHighScoresFactory} ::NoHighScoresFactory
 
 namespace eval ::NoHighScoresFactory {
     variable instanceValue {}

@@ -23,7 +23,7 @@ oo::class create ::NumberStringHud {
 }
 
 oo::define ::NumberStringHud {
-    method initFields_NumberStringHud {} {
+    method initDefaults_NumberStringHud {} {
         my jset primitiveLongUtil {}
         my jset prependString {}
         my jset PREPEND_STRING {}
@@ -32,19 +32,21 @@ oo::define ::NumberStringHud {
         my jset offset 0
         my jset valueString {}
         my jset valueTotalDigits 0
+    }
+    method initFields_NumberStringHud {} {
         
         
         
         
         
-        my jset offset 0
         
-        my jset valueTotalDigits 0
+        
+        
         return
     }
     
-
     constructor {prependString max location direction bufferZone basicColor} {
+        my initDefaults_NumberStringHud
         next $location $direction $bufferZone $basicColor
         my initFields_NumberStringHud
         my jset prependString $prependString
@@ -54,20 +56,23 @@ oo::define ::NumberStringHud {
         my jset max $max
         my jset value 0
         if {[expr {$direction == 0}]} {
-            error [jexception RuntimeException [[::BasicHudFactory::getInstance] jget DIRECTION_EXCEPTION]]
+            ::error [jexception RuntimeException [[::BasicHudFactory::getInstance] jget DIRECTION_EXCEPTION]]
         }
     }
     
 
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
-        my jset offset [expr {[$font stringWidth [my jget prependString]] + [::MyFontProcessor::defaultCharWidth $font]}]
-        next $graphics
+        my jset offset [jint [expr {[$font stringWidth [my jget prependString]] + [::MyFontProcessor::defaultCharWidth $font]}]]
+        my [jsupermethod [self class] updateMeasurement] $graphics
     }
     
-
-    method get {} {
+    method get {args} {
+        if {[llength $args] == 0} {
         return [my jget value]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -92,7 +97,7 @@ oo::define ::NumberStringHud {
     
 
     method paint {graphics} {
-        next $graphics [my jget PREPEND_STRING] 0 [[my jget PREPEND_STRING] length] [my jget valueString] 0 [my jget valueTotalDigits] [my jget offset]
+        my [jsupermethod [self class] paintDX] $graphics [my jget PREPEND_STRING] 0 [[my jget PREPEND_STRING] length] [my jget valueString] 0 [my jget valueTotalDigits] [my jget offset]
     }
     
 
@@ -111,6 +116,7 @@ oo::define ::NumberStringHud {
     method paintThreed {graphics} {
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.hud.basic.NumberStringHud} ::NumberStringHud {::PaintableInterface}
 
 namespace eval ::NumberStringHud {
 }

@@ -22,16 +22,20 @@ oo::class create ::NullRTSFormInputFactory {
 }
 
 oo::define ::NullRTSFormInputFactory {
+    method initDefaults_NullRTSFormInputFactory {} {
+    }
     method initFields_NullRTSFormInputFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullRTSFormInputFactory
         next
         my initFields_NullRTSFormInputFactory
     }
     
 }
+jregisterclass {org.allbinary.game.input.form.NullRTSFormInputFactory} ::NullRTSFormInputFactory
 
 namespace eval ::NullRTSFormInputFactory {
     variable SINGLETONValue {}

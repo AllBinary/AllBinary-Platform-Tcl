@@ -22,16 +22,18 @@ oo::class create ::FakeLayerManager {
 }
 
 oo::define ::FakeLayerManager {
-    method initFields_FakeLayerManager {} {
+    method initDefaults_FakeLayerManager {} {
         my jset geographicMapInterfaceArray {}
         my jset cachedGeographicMapCellTypes {}
+    }
+    method initFields_FakeLayerManager {} {
         my jset geographicMapInterfaceArray [::BasicGeographicMap::staticGet_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY]
         my jset cachedGeographicMapCellTypes [::GeographicMapCellType::staticGet_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY]
         return
     }
     
-
     constructor {gameInfo} {
+        my initDefaults_FakeLayerManager
         next [[::BasicColorFactory::getInstance] jget BLACK] [[::BasicColorFactory::getInstance] jget WHITE] $gameInfo
         my initFields_FakeLayerManager
     }
@@ -44,7 +46,7 @@ oo::define ::FakeLayerManager {
 
     method setGeographicMapInterface {geographicMapInterfaceArray} {
         my jset geographicMapInterfaceArray $geographicMapInterfaceArray
-        my jset cachedGeographicMapCellTypes [jarray [[my jget geographicMapInterfaceArray] length] {}]
+        my jset cachedGeographicMapCellTypes [jarray [[my jget geographicMapInterfaceArray] length] {} {ClassOrInterfaceType}]
     }
     
 
@@ -52,6 +54,7 @@ oo::define ::FakeLayerManager {
         return [my jget cachedGeographicMapCellTypes]
     }
 }
+jregisterclass {org.allbinary.game.layer.FakeLayerManager} ::FakeLayerManager {::GeographicMapCompositeInterface}
 
 namespace eval ::FakeLayerManager {
 }

@@ -22,15 +22,18 @@ oo::class create ::MultiPlayerGameLayerInterface {
 }
 
 oo::define ::MultiPlayerGameLayerInterface {
+    method initDefaults_MultiPlayerGameLayerInterface {} {
+    }
     method initFields_MultiPlayerGameLayerInterface {} {
         return
     }
     
 
     method getMultiplayerBehavior {} {
-        error [jexception AbstractMethodError getMultiplayerBehavior]
+        ::error [jexception AbstractMethodError getMultiplayerBehavior]
     }
 }
+jregisterclass {org.allbinary.game.multiplayer.layer.MultiPlayerGameLayerInterface} ::MultiPlayerGameLayerInterface
 
 namespace eval ::MultiPlayerGameLayerInterface {
 }

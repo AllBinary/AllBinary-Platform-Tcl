@@ -22,18 +22,20 @@ oo::class create ::GameTickTimeDelayHelper {
 }
 
 oo::define ::GameTickTimeDelayHelper {
-    method initFields_GameTickTimeDelayHelper {} {
+    method initDefaults_GameTickTimeDelayHelper {} {
         my jset timeDelta 0
         my jset startTime 0
         my jset lastStartTime 0
-        my jset timeDelta 0
+    }
+    method initFields_GameTickTimeDelayHelper {} {
+        
         
         
         return
     }
     
-
     constructor {startTime} {
+        my initDefaults_GameTickTimeDelayHelper
         next
         my initFields_GameTickTimeDelayHelper
         my jset startTime $startTime
@@ -60,6 +62,7 @@ oo::define ::GameTickTimeDelayHelper {
         return [jlong [expr {[my jget startTime] - [my jget lastStartTime]}]]
     }
 }
+jregisterclass {org.allbinary.time.GameTickTimeDelayHelper} ::GameTickTimeDelayHelper
 
 namespace eval ::GameTickTimeDelayHelper {
 }

@@ -22,40 +22,43 @@ oo::class create ::BoundsVisitorInterface {
 }
 
 oo::define ::BoundsVisitorInterface {
+    method initDefaults_BoundsVisitorInterface {} {
+    }
     method initFields_BoundsVisitorInterface {} {
         return
     }
     
 
     method getX {} {
-        error [jexception AbstractMethodError getX]
+        ::error [jexception AbstractMethodError getX]
     }
     
 
     method getY {} {
-        error [jexception AbstractMethodError getY]
+        ::error [jexception AbstractMethodError getY]
     }
     
 
     method maxX {} {
-        error [jexception AbstractMethodError maxX]
+        ::error [jexception AbstractMethodError maxX]
     }
     
 
     method maxY {} {
-        error [jexception AbstractMethodError maxY]
+        ::error [jexception AbstractMethodError maxY]
     }
     
 
     method minX {} {
-        error [jexception AbstractMethodError minX]
+        ::error [jexception AbstractMethodError minX]
     }
     
 
     method minY {} {
-        error [jexception AbstractMethodError minY]
+        ::error [jexception AbstractMethodError minY]
     }
 }
+jregisterclass {org.allbinary.bounds.BoundsVisitorInterface} ::BoundsVisitorInterface
 
 namespace eval ::BoundsVisitorInterface {
 }

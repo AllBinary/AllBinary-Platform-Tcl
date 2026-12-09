@@ -23,18 +23,20 @@ oo::class create ::PacePatrolAI {
 }
 
 oo::define ::PacePatrolAI {
-    method initFields_PacePatrolAI {} {
+    method initDefaults_PacePatrolAI {} {
         my jset trackingList {}
         my jset firingDistance 0
         my jset isFollowLimitedByTerrain false
+    }
+    method initFields_PacePatrolAI {} {
         
-        my jset firingDistance 0
+        
         my jset isFollowLimitedByTerrain false
         return
     }
     
-
     constructor {hashtable ownerLayerInterface gameInput} {
+        my initDefaults_PacePatrolAI
         next $hashtable $ownerLayerInterface $gameInput
         my initFields_PacePatrolAI
         [::TrackingEventHandler::getInstance] addListenerInterface [self]
@@ -48,22 +50,22 @@ oo::define ::PacePatrolAI {
         set directionFactory [::DirectionFactory::getInstance]
         if {[expr {$direction eq [$directionFactory jget LEFT]}]} {
             if {[expr {[expr {[my jget lastKeyDirection] != [my jget keyDirection]}] || [expr {![my jget isFollowLimitedByTerrain]}]}]} {
-                next [::Canvas::staticGet_LEFT]
+                my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_LEFT]
             }
             my jset keyDirection [::Canvas::staticGet_LEFT]
             my jset lastKeyDirection [my jget keyDirection]
             my jset xTotalDistance 0
-            next [::Canvas::staticGet_KEY_NUM1]
+            my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM1]
         } elseif {[expr {$direction eq [$directionFactory jget RIGHT]}]} {
             if {[expr {[expr {[my jget lastKeyDirection] != [my jget keyDirection]}] || [expr {![my jget isFollowLimitedByTerrain]}]}]} {
-                next [::Canvas::staticGet_RIGHT]
+                my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_RIGHT]
             }
             my jset keyDirection [::Canvas::staticGet_RIGHT]
             my jset lastKeyDirection [my jget keyDirection]
             my jset xTotalDistance 0
-            next [::Canvas::staticGet_KEY_NUM1]
+            my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM1]
         } else {
-            next [my jget keyDirection]
+            my [jsupermethod [self class] processKeyAI] [my jget keyDirection]
         }
     }
     
@@ -81,8 +83,8 @@ oo::define ::PacePatrolAI {
             set lastTrackingLayerInterface [$lastTrackingEvent getLayerInterface]
             set x [$lastTrackingLayerInterface getXP]
             set y [$lastTrackingLayerInterface getYP]
-            set yDistance [expr {[expr {[$ownerLayerInterface getYP] - $y}] - [$ownerLayerInterface getHeight]}]
-            set xDistance [expr {[expr {[$ownerLayerInterface getXP] - $x}] - [$ownerLayerInterface getWidth]}]
+            set yDistance [jint [expr {[jint [expr {[$ownerLayerInterface getYP] - $y}]] - [$ownerLayerInterface getHeight]}]]
+            set xDistance [jint [expr {[jint [expr {[$ownerLayerInterface getXP] - $x}]] - [$ownerLayerInterface getWidth]}]]
             set absXDistance [expr {abs($xDistance)}]
             set absYDistance [expr {abs($yDistance)}]
             if {[expr {$absYDistance <= 100}]} {
@@ -124,6 +126,7 @@ oo::define ::PacePatrolAI {
         my jset firingDistance $firingDistance
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.PacePatrolAI} ::PacePatrolAI {::TrackingEventListenerInterface}
 
 namespace eval ::PacePatrolAI {
 }

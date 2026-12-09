@@ -23,16 +23,19 @@ oo::class create ::SensorFeature {
 }
 
 oo::define ::SensorFeature {
+    method initDefaults_SensorFeature {} {
+    }
     method initFields_SensorFeature {} {
         return
     }
     
-
     constructor {name} {
+        my initDefaults_SensorFeature
         next $name
         my initFields_SensorFeature
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.SensorFeature} ::SensorFeature
 
 namespace eval ::SensorFeature {
 }

@@ -12,7 +12,7 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.media.audio
-apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicPlayer}
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::BasicPlayer ::ARunnable ::ARunnable ::ARunnable}
 
 if {[info object isa class ::PCClipWavPlayer]} {
     oo::define ::PCClipWavPlayer superclass ::BasicPlayer
@@ -58,18 +58,7 @@ oo::define ::PCClipWavPlayer {
     
 
     method close {} {
-        [::MusicThreadPool::getInstance] runTask [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
-            
-
-            method run {} {
-                try {
-                    my close2
-                } on error {e jcatchOptions} {
-            set e [jcaughtThrowable $e $jcatchOptions]
-                    ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
-                }
-            }
-        }; return $jo}} ::ARunnable]
+        [::MusicThreadPool::getInstance] runTask [::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 new [self]]
     }
     
 
@@ -86,18 +75,7 @@ oo::define ::PCClipWavPlayer {
     
 
     method start {} {
-        [::MusicThreadPool::getInstance] runTask [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
-            
-
-            method run {} {
-                try {
-                    my start2
-                } on error {e jcatchOptions} {
-            set e [jcaughtThrowable $e $jcatchOptions]
-                    ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
-                }
-            }
-        }; return $jo}} ::ARunnable]
+        [::MusicThreadPool::getInstance] runTask [::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 new [self]]
     }
     
 
@@ -105,7 +83,7 @@ oo::define ::PCClipWavPlayer {
         [my jget clip] setFramePosition 0
         [my jget clip] loop [my getLoopCount]
         [my jget clip] start
-        next
+        my [jsupermethod [self class] start]
     }
     
 
@@ -118,24 +96,13 @@ oo::define ::PCClipWavPlayer {
     
 
     method stop {} {
-        [::MusicThreadPool::getInstance] runTask [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
-            
-
-            method run {} {
-                try {
-                    my stop2
-                } on error {e jcatchOptions} {
-            set e [jcaughtThrowable $e $jcatchOptions]
-                    ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
-                }
-            }
-        }; return $jo}} ::ARunnable]
+        [::MusicThreadPool::getInstance] runTask [::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 new [self]]
     }
     
 
     method stop2 {} {
         [my jget clip] stop
-        next
+        my [jsupermethod [self class] stop]
     }
     
     method getControl {args} {
@@ -180,7 +147,7 @@ oo::define ::PCClipWavPlayer {
     method update {args} {
         if {[llength $args] == 1} {
             lassign $args event
-        if {[[$event getType] equals [[::LineEvent::staticGet_Type] jget STOP]]} {
+        if {[jequals [$event getType] [[::LineEvent::staticGet_Type] jget STOP]]} {
             set size [[my jget listenersList] size]
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
                 set listener [[my jget listenersList] get $size]
@@ -192,9 +159,126 @@ oo::define ::PCClipWavPlayer {
         return [next {*}$args]
     }
 }
-jregisterclass {org.allbinary.media.audio.PCClipWavPlayer} ::PCClipWavPlayer
+jregisterclass {org.allbinary.media.audio.PCClipWavPlayer} ::PCClipWavPlayer {::LineListener}
 
 namespace eval ::PCClipWavPlayer {
+}
+
+if {[info object isa class ::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1]} {
+    oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 superclass ::ARunnable
+} else {
+oo::class create ::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 {
+    superclass ::ARunnable
+}
+}
+
+oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 {
+    method initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 {} {
+        my jset jouter {}
+    }
+    method initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1
+            next
+            my initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_close_1
+            my jset jouter $jouter
+        }
+        
+
+        method run {} {
+            try {
+                [my jget jouter] close2
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
+            }
+        }
+}
+jregisterclass {org.allbinary.media.audio.PCClipWavPlayer_PCClipWavPlayer_Anon_close_1} ::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1
+
+namespace eval ::PCClipWavPlayer_PCClipWavPlayer_Anon_close_1 {
+}
+
+if {[info object isa class ::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1]} {
+    oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 superclass ::ARunnable
+} else {
+oo::class create ::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 {
+    superclass ::ARunnable
+}
+}
+
+oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 {
+    method initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 {} {
+        my jset jouter {}
+    }
+    method initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1
+            next
+            my initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_start_1
+            my jset jouter $jouter
+        }
+        
+
+        method run {} {
+            try {
+                [my jget jouter] start2
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
+            }
+        }
+}
+jregisterclass {org.allbinary.media.audio.PCClipWavPlayer_PCClipWavPlayer_Anon_start_1} ::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1
+
+namespace eval ::PCClipWavPlayer_PCClipWavPlayer_Anon_start_1 {
+}
+
+if {[info object isa class ::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1]} {
+    oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 superclass ::ARunnable
+} else {
+oo::class create ::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 {
+    superclass ::ARunnable
+}
+}
+
+oo::define ::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 {
+    method initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 {} {
+        my jset jouter {}
+    }
+    method initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 {} {
+            
+        return
+    }
+        
+    constructor {jouter} {
+        my initDefaults_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1
+            next
+            my initFields_PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1
+            my jset jouter $jouter
+        }
+        
+
+        method run {} {
+            try {
+                [my jget jouter] stop2
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+                ::PreLogUtil::putOE [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget PROCESS] $e
+            }
+        }
+}
+jregisterclass {org.allbinary.media.audio.PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1} ::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1
+
+namespace eval ::PCClipWavPlayer_PCClipWavPlayer_Anon_stop_1 {
 }
 
 

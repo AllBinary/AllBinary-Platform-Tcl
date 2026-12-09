@@ -10,11 +10,14 @@ oo::class create ::V {
 }
 
 oo::define ::V {
+    method initDefaults_V {} {
+    }
     method initFields_V {} {
         return
     }
 
     constructor {} {
+        my initDefaults_V
         next
         my initFields_V
     }
@@ -24,6 +27,7 @@ oo::define ::V {
         return 0
     }
 }
+jregisterclass {org.allbinary.graph.V} ::V
 
 namespace eval ::V {
 }

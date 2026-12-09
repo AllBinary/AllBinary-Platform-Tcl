@@ -22,20 +22,23 @@ oo::class create ::MyCommandInterface {
 }
 
 oo::define ::MyCommandInterface {
+    method initDefaults_MyCommandInterface {} {
+    }
     method initFields_MyCommandInterface {} {
         return
     }
     
 
     method addCommand {command} {
-        error [jexception AbstractMethodError addCommand]
+        ::error [jexception AbstractMethodError addCommand]
     }
     
 
     method removeAllCommands {} {
-        error [jexception AbstractMethodError removeAllCommands]
+        ::error [jexception AbstractMethodError removeAllCommands]
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.command.MyCommandInterface} ::MyCommandInterface
 
 namespace eval ::MyCommandInterface {
 }

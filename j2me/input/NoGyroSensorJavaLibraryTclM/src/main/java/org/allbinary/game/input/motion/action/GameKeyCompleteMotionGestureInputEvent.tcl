@@ -23,16 +23,18 @@ oo::class create ::GameKeyCompleteMotionGestureInputEvent {
 }
 
 oo::define ::GameKeyCompleteMotionGestureInputEvent {
-    method initFields_GameKeyCompleteMotionGestureInputEvent {} {
+    method initDefaults_GameKeyCompleteMotionGestureInputEvent {} {
         my jset gameKey {}
         my jset gameKeyEvent {}
+    }
+    method initFields_GameKeyCompleteMotionGestureInputEvent {} {
         my jset gameKey [::GameKey::staticGet_NULL_GAME_KEY]
         my jset gameKeyEvent [::GameKeyEvent::staticGet_NONE]
         return
     }
     
-
     constructor {name motionGestureInput inputToGameKeyMapping} {
+        my initDefaults_GameKeyCompleteMotionGestureInputEvent
         next $name $motionGestureInput
         my initFields_GameKeyCompleteMotionGestureInputEvent
     }
@@ -66,6 +68,7 @@ oo::define ::GameKeyCompleteMotionGestureInputEvent {
         return [my jget gameKey]
     }
 }
+jregisterclass {org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent} ::GameKeyCompleteMotionGestureInputEvent {::GameKeyEventSourceInterface}
 
 namespace eval ::GameKeyCompleteMotionGestureInputEvent {
 }

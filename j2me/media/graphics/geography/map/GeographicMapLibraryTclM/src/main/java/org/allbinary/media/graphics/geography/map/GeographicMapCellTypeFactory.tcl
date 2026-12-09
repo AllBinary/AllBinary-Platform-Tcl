@@ -22,15 +22,18 @@ oo::class create ::GeographicMapCellTypeFactory {
 }
 
 oo::define ::GeographicMapCellTypeFactory {
-    method initFields_GeographicMapCellTypeFactory {} {
+    method initDefaults_GeographicMapCellTypeFactory {} {
         my jset logUtil {}
         my jset geographicMapCellTypeArray {}
+    }
+    method initFields_GeographicMapCellTypeFactory {} {
         my jset logUtil [::LogUtil::getInstance]
-        my jset geographicMapCellTypeArray [jarray 512 {}]
+        my jset geographicMapCellTypeArray [jarray 512 {} {ClassOrInterfaceType}]
         return
     }
 
     constructor {} {
+        my initDefaults_GeographicMapCellTypeFactory
         next
         my initFields_GeographicMapCellTypeFactory
     }
@@ -48,24 +51,25 @@ oo::define ::GeographicMapCellTypeFactory {
     
 
     method getStartType {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getEndType {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getEmptyType {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method isPath {cellType} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory} ::GeographicMapCellTypeFactory
 
 namespace eval ::GeographicMapCellTypeFactory {
     variable instanceValue {}

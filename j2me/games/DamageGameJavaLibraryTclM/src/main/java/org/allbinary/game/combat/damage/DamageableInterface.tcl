@@ -22,20 +22,23 @@ oo::class create ::DamageableInterface {
 }
 
 oo::define ::DamageableInterface {
+    method initDefaults_DamageableInterface {} {
+    }
     method initFields_DamageableInterface {} {
         return
     }
     
 
     method damage {damage damageType} {
-        error [jexception AbstractMethodError damage]
+        ::error [jexception AbstractMethodError damage]
     }
     
 
     method getDamage {damageType} {
-        error [jexception AbstractMethodError getDamage]
+        ::error [jexception AbstractMethodError getDamage]
     }
 }
+jregisterclass {org.allbinary.game.combat.damage.DamageableInterface} ::DamageableInterface {::NamedInterface}
 
 namespace eval ::DamageableInterface {
 }

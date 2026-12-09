@@ -22,21 +22,25 @@ oo::class create ::GeologicalGeographicMapCellPositionFactoryInitVisitor {
 }
 
 oo::define ::GeologicalGeographicMapCellPositionFactoryInitVisitor {
+    method initDefaults_GeologicalGeographicMapCellPositionFactoryInitVisitor {} {
+    }
     method initFields_GeologicalGeographicMapCellPositionFactoryInitVisitor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GeologicalGeographicMapCellPositionFactoryInitVisitor
         next
         my initFields_GeologicalGeographicMapCellPositionFactoryInitVisitor
     }
     
 
     method visit {tiledLayer cellPosition} {
-        set geologicalGeographicMapCellPosition ($cellPosition)
+        set geologicalGeographicMapCellPosition $cellPosition
         [$geologicalGeographicMapCellPosition getGeologicalResource] init
     }
 }
+jregisterclass {org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPositionFactoryInitVisitor} ::GeologicalGeographicMapCellPositionFactoryInitVisitor {::GeographicMapCellPositionFactoryInitVisitorInterface}
 
 namespace eval ::GeologicalGeographicMapCellPositionFactoryInitVisitor {
 }

@@ -22,15 +22,18 @@ oo::class create ::VisitorInterface {
 }
 
 oo::define ::VisitorInterface {
+    method initDefaults_VisitorInterface {} {
+    }
     method initFields_VisitorInterface {} {
         return
     }
     
 
     method visit {anyType} {
-        error [jexception AbstractMethodError visit]
+        ::error [jexception AbstractMethodError visit]
     }
 }
+jregisterclass {org.allbinary.logic.util.visitor.VisitorInterface} ::VisitorInterface
 
 namespace eval ::VisitorInterface {
 }

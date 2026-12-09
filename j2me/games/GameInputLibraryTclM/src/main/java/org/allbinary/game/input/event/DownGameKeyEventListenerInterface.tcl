@@ -22,15 +22,18 @@ oo::class create ::DownGameKeyEventListenerInterface {
 }
 
 oo::define ::DownGameKeyEventListenerInterface {
+    method initDefaults_DownGameKeyEventListenerInterface {} {
+    }
     method initFields_DownGameKeyEventListenerInterface {} {
         return
     }
     
 
     method onDownGameKeyEvent {gameKeyEvent} {
-        error [jexception AbstractMethodError onDownGameKeyEvent]
+        ::error [jexception AbstractMethodError onDownGameKeyEvent]
     }
 }
+jregisterclass {org.allbinary.game.input.event.DownGameKeyEventListenerInterface} ::DownGameKeyEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::DownGameKeyEventListenerInterface {
 }

@@ -22,17 +22,19 @@ oo::class create ::DirectionUtil {
 }
 
 oo::define ::DirectionUtil {
-    method initFields_DirectionUtil {} {
+    method initDefaults_DirectionUtil {} {
         my jset directionArray {}
         my jset directionArray2 {}
-        my jset directionArray [jarray 10 {}]
-        my jset directionArray2 [jarray 10 {}]
+    }
+    method initFields_DirectionUtil {} {
+        my jset directionArray [jarray 10 {} {ClassOrInterfaceType}]
+        my jset directionArray2 [jarray 10 {} {ClassOrInterfaceType}]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_DirectionUtil
         next
         my initFields_DirectionUtil
         set angleFactory [::AngleFactory::getInstance]
@@ -57,6 +59,7 @@ oo::define ::DirectionUtil {
         return [[my jget directionArray] get [$direction getValue]]
     }
 }
+jregisterclass {org.allbinary.direction.DirectionUtil} ::DirectionUtil
 
 namespace eval ::DirectionUtil {
     variable instanceValue {}

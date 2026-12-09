@@ -22,18 +22,20 @@ oo::class create ::Driver {
 }
 
 oo::define ::Driver {
-    method initFields_Driver {} {
+    method initDefaults_Driver {} {
         my jset turnSpeed {}
         my jset trackPathSelectionSkill {}
         my jset aggression {}
+    }
+    method initFields_Driver {} {
         my jset turnSpeed [[::SmallIntegerSingletonFactory::getInstance] getAt 0]
         my jset trackPathSelectionSkill [[::SmallIntegerSingletonFactory::getInstance] getAt 0]
         
         return
     }
     
-
     constructor {turnSpeed trackPathSelectionSkill aggression} {
+        my initDefaults_Driver
         next
         my initFields_Driver
         my setTurnSpeed $turnSpeed
@@ -71,6 +73,7 @@ oo::define ::Driver {
         my jset aggression $aggression
     }
 }
+jregisterclass {org.allbinary.game.layer.Driver} ::Driver
 
 namespace eval ::Driver {
     variable NULL_DRIVERValue {}

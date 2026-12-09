@@ -23,7 +23,7 @@ oo::class create ::WaypointRTSFormInput {
 }
 
 oo::define ::WaypointRTSFormInput {
-    method initFields_WaypointRTSFormInput {} {
+    method initDefaults_WaypointRTSFormInput {} {
         my jset WAYPOINT_EVENT {}
         my jset dragToSpotGameNotificationEvent {}
         my jset spotTakenGameNotificationEvent {}
@@ -33,6 +33,8 @@ oo::define ::WaypointRTSFormInput {
         my jset noMoneyGameNotificationEvent {}
         my jset isPrimaryWaypointCreator false
         my jset stickyAssociatedRtsLayer {}
+    }
+    method initFields_WaypointRTSFormInput {} {
         my jset WAYPOINT_EVENT [::RTSLayerEvent new [::NullRTSLayer::staticGet_NULL_RTS_LAYER]]
         
         
@@ -45,8 +47,8 @@ oo::define ::WaypointRTSFormInput {
         return
     }
     
-
     constructor {groupInterface isPrimaryWaypointCreator} {
+        my initDefaults_WaypointRTSFormInput
         next $groupInterface
         my initFields_WaypointRTSFormInput
         my jset isPrimaryWaypointCreator $isPrimaryWaypointCreator
@@ -62,7 +64,7 @@ oo::define ::WaypointRTSFormInput {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
-        next $allBinaryGameLayerManager
+        my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
         set geographicMapCompositeInterface $allBinaryGameLayerManager
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
         [my jget dragToSpotGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
@@ -75,14 +77,14 @@ oo::define ::WaypointRTSFormInput {
     
 
     method processAtPoint {associatedRtsLayer rtsPlayerLayerInterface layerManager point} {
-        next $layerManager
+        my [jsupermethod [self class] process] $layerManager
         if {[expr {[my isStickyItemSelected] || [expr {$associatedRtsLayer eq [::CollidableDestroyableDamageableLayer::getNullInstance]}]}]} {
             if {[expr {[my isStickyItemSelected] && [expr {$associatedRtsLayer eq [::CollidableDestroyableDamageableLayer::getNullInstance]}]}]} {
                 set geographicMapCompositeInterface $layerManager
                 set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
                 set allBinaryTiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
-                set x [expr {[$point getX] + [$allBinaryTiledLayer getXP]}]
-                set y [expr {[$point getY] + [$allBinaryTiledLayer getYP]}]
+                set x [jint [expr {[$point getX] + [$allBinaryTiledLayer getXP]}]]
+                set y [jint [expr {[$point getY] + [$allBinaryTiledLayer getYP]}]]
                 set geographicMapCellPosition [$geographicMapInterface getCellPositionAtXY $x $y]
                 my processCellPosition $rtsPlayerLayerInterface $layerManager $geographicMapCellPosition
             } else {
@@ -161,8 +163,8 @@ oo::define ::WaypointRTSFormInput {
         $stringBuffer append " for: \$"
         $stringBuffer appendint $cost
         $stringBuffer append " with "
-        $stringBuffer appendint [jint [$capital getTotalMoney]]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "attemptBuild"
+        $stringBuffer appendint [$capital getTotalMoney]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "attemptBuild"
         if {[expr {$cost <= [$capital getTotalMoney]}]} {
             $layerInterface construct $rtsPlayerLayerInterface
             [my jget newUnconstructedRTSLayerInterfaceArray] set $itemIndex [::CollidableDestroyableDamageableLayer::getNullInstance]
@@ -204,6 +206,7 @@ oo::define ::WaypointRTSFormInput {
         [::WaypointEventHandlerFactory::getInstance [[$layerInterface getGroupInterface] get 0]] fireEvent [my jget WAYPOINT_EVENT]
     }
 }
+jregisterclass {org.allbinary.game.input.form.WaypointRTSFormInput} ::WaypointRTSFormInput
 
 namespace eval ::WaypointRTSFormInput {
 }

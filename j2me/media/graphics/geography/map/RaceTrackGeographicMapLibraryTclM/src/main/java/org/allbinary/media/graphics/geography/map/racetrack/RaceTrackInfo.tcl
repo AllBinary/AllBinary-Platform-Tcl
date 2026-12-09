@@ -22,7 +22,7 @@ oo::class create ::RaceTrackInfo {
 }
 
 oo::define ::RaceTrackInfo {
-    method initFields_RaceTrackInfo {} {
+    method initDefaults_RaceTrackInfo {} {
         my jset id {}
         my jset name {}
         my jset raceTrackFrictionProperties {}
@@ -31,6 +31,8 @@ oo::define ::RaceTrackInfo {
         my jset qualifyTime 0
         my jset worstContinuePosition 0
         my jset totalLaps 0
+    }
+    method initFields_RaceTrackInfo {} {
         
         
         
@@ -42,8 +44,8 @@ oo::define ::RaceTrackInfo {
         return
     }
     
-
     constructor {id name raceTrackFrictionProperties foregroundBasicColor backgroundBasicColor qualifyTime worstContinuePosition totalLaps} {
+        my initDefaults_RaceTrackInfo
         next
         my initFields_RaceTrackInfo
         my jset id $id
@@ -136,6 +138,7 @@ oo::define ::RaceTrackInfo {
         my jset raceTrackFrictionProperties $raceTrackFrictionProperties
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackInfo} ::RaceTrackInfo
 
 namespace eval ::RaceTrackInfo {
 }

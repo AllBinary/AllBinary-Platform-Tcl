@@ -23,16 +23,19 @@ oo::class create ::OpenGLFeature {
 }
 
 oo::define ::OpenGLFeature {
+    method initDefaults_OpenGLFeature {} {
+    }
     method initFields_OpenGLFeature {} {
         return
     }
     
-
     constructor {name} {
+        my initDefaults_OpenGLFeature
         next $name
         my initFields_OpenGLFeature
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLFeature} ::OpenGLFeature
 
 namespace eval ::OpenGLFeature {
 }

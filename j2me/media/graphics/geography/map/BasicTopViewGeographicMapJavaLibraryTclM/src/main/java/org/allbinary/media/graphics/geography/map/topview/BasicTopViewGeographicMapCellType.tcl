@@ -22,11 +22,13 @@ oo::class create ::BasicTopViewGeographicMapCellType {
 }
 
 oo::define ::BasicTopViewGeographicMapCellType {
-    method initFields_BasicTopViewGeographicMapCellType {} {
+    method initDefaults_BasicTopViewGeographicMapCellType {} {
         my jset logUtil {}
         my jset name {}
         my jset cost 0
         my jset types {}
+    }
+    method initFields_BasicTopViewGeographicMapCellType {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -35,17 +37,17 @@ oo::define ::BasicTopViewGeographicMapCellType {
     }
     
     
-
     constructor {name types cost} {
+        my initDefaults_BasicTopViewGeographicMapCellType
         next
         my initFields_BasicTopViewGeographicMapCellType
         set size [$types size]
-        set typeArray [jarray $size 0]
+        set typeArray [jarray $size 0 {INT}]
         set typeAsInteger {}
         set type 0
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set typeAsInteger ([$types get $index])
-            set type [$typeAsInteger intValue]
+            set typeAsInteger [$types get $index]
+            set type [junbox $typeAsInteger intValue]
             if {[expr {[[[::GeographicMapCellTypeFactory::getInstance] getGeographicMapCellTypeArray] get $type] eq {}}]} {
                 ::RaceTrackGeographicMapCellType new $name $type $cost 0
             } else {
@@ -85,9 +87,10 @@ oo::define ::BasicTopViewGeographicMapCellType {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             [$stringMaker appendint [[my jget types] get $index]] append [[::CommonSeps::getInstance] jget COMMA]
         }
-        return [$stringMaker toString]
+        return [jstr $stringMaker]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellType} ::BasicTopViewGeographicMapCellType
 
 namespace eval ::BasicTopViewGeographicMapCellType {
     proc createType {name type cost} {

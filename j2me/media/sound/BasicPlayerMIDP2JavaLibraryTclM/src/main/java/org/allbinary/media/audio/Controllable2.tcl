@@ -22,15 +22,18 @@ oo::class create ::Controllable2 {
 }
 
 oo::define ::Controllable2 {
+    method initDefaults_Controllable2 {} {
+    }
     method initFields_Controllable2 {} {
         return
     }
     
 
     method setVolume {leftVolume rightVolume} {
-        error [jexception AbstractMethodError setVolume]
+        ::error [jexception AbstractMethodError setVolume]
     }
 }
+jregisterclass {org.allbinary.media.audio.Controllable2} ::Controllable2
 
 namespace eval ::Controllable2 {
 }

@@ -22,17 +22,20 @@ oo::class create ::MotionGestureConfigurationFactory {
 }
 
 oo::define ::MotionGestureConfigurationFactory {
+    method initDefaults_MotionGestureConfigurationFactory {} {
+    }
     method initFields_MotionGestureConfigurationFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_MotionGestureConfigurationFactory
         next
         my initFields_MotionGestureConfigurationFactory
     }
     
 }
+jregisterclass {org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory} ::MotionGestureConfigurationFactory
 
 namespace eval ::MotionGestureConfigurationFactory {
     variable configValue {}

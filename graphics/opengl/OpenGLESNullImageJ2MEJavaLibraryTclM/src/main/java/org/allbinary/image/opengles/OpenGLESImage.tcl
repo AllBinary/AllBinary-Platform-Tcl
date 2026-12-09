@@ -23,11 +23,13 @@ oo::class create ::OpenGLESImage {
 }
 
 oo::define ::OpenGLESImage {
-    method initFields_OpenGLESImage {} {
+    method initDefaults_OpenGLESImage {} {
         my jset commonStrings {}
         my jset textureFactory {}
         my jset openGLBitmap {}
         my jset openGLESImageProperties {}
+    }
+    method initFields_OpenGLESImage {} {
         my jset commonStrings [::CommonStrings::getInstance]
         
         
@@ -35,8 +37,8 @@ oo::define ::OpenGLESImage {
         return
     }
     
-
     constructor {image bitmapFactory textureFactory} {
+        my initDefaults_OpenGLESImage
         next
         my initFields_OpenGLESImage
         my jset openGLBitmap [$bitmapFactory createBitmap $image]
@@ -45,7 +47,7 @@ oo::define ::OpenGLESImage {
     
 
     method set {gl} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -66,6 +68,7 @@ oo::define ::OpenGLESImage {
         return [::OpenGLESImage::staticGet_TYPE]
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLESImage} ::OpenGLESImage {::OpenGLSurfaceChangedInterface}
 
 namespace eval ::OpenGLESImage {
     variable NULL_OPENGL_IMAGEValue {}

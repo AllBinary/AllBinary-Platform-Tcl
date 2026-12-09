@@ -23,12 +23,14 @@ oo::class create ::SpecialDemoGameMidlet {
 }
 
 oo::define ::SpecialDemoGameMidlet {
+    method initDefaults_SpecialDemoGameMidlet {} {
+    }
     method initFields_SpecialDemoGameMidlet {} {
         return
     }
     
-
     constructor {clientInformationFactory licenseLoadingType demoSetupFactory licenseCheckRunnableFactory} {
+        my initDefaults_SpecialDemoGameMidlet
         next $clientInformationFactory
         my initFields_SpecialDemoGameMidlet
     }
@@ -42,6 +44,7 @@ oo::define ::SpecialDemoGameMidlet {
         [::LicenseServerInitFileUtil new] init
     }
 }
+jregisterclass {org.allbinary.game.midlet.SpecialDemoGameMidlet} ::SpecialDemoGameMidlet
 
 namespace eval ::SpecialDemoGameMidlet {
 }

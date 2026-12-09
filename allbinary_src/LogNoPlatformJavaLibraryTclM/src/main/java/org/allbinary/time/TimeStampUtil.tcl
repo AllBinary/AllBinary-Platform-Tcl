@@ -23,22 +23,25 @@ oo::class create ::TimeStampUtil {
 }
 
 oo::define ::TimeStampUtil {
+    method initDefaults_TimeStampUtil {} {
+    }
     method initFields_TimeStampUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TimeStampUtil
         next
         my initFields_TimeStampUtil
     }
     
 
     method getAsString {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.time.TimeStampUtil} ::TimeStampUtil
 
 namespace eval ::TimeStampUtil {
     variable instanceValue {}

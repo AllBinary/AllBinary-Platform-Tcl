@@ -22,16 +22,18 @@ oo::class create ::BasicColorArrayIndexer {
 }
 
 oo::define ::BasicColorArrayIndexer {
-    method initFields_BasicColorArrayIndexer {} {
+    method initDefaults_BasicColorArrayIndexer {} {
         my jset basicColorArray {}
         my jset circularIndexUtil {}
+    }
+    method initFields_BasicColorArrayIndexer {} {
         
         
         return
     }
     
-
     constructor {basicColorArray} {
+        my initDefaults_BasicColorArrayIndexer
         next
         my initFields_BasicColorArrayIndexer
         my jset basicColorArray $basicColorArray
@@ -53,6 +55,7 @@ oo::define ::BasicColorArrayIndexer {
         return [my jget basicColorArray]
     }
 }
+jregisterclass {org.allbinary.graphics.color.BasicColorArrayIndexer} ::BasicColorArrayIndexer
 
 namespace eval ::BasicColorArrayIndexer {
 }

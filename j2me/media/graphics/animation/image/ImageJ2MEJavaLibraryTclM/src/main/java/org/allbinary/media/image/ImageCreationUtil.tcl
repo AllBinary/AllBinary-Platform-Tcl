@@ -22,13 +22,15 @@ oo::class create ::ImageCreationUtil {
 }
 
 oo::define ::ImageCreationUtil {
+    method initDefaults_ImageCreationUtil {} {
+    }
     method initFields_ImageCreationUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ImageCreationUtil
         next
         my initFields_ImageCreationUtil
     }
@@ -41,10 +43,11 @@ oo::define ::ImageCreationUtil {
     
 
     method createImage {width height maxScaleX maxScaleY} {
-        set image [[::GameFeatureImageCacheFactory::getInstance] get [jclassname [self]] [jint [expr {[jint [jd2i ([expr {[expr {double($width)}] * $maxScaleX}])]] + 1}]] [jint [expr {[jint [jd2i ([expr {[expr {double($height)}] * $maxScaleY}])]] + 1}]]]
+        set image [[::GameFeatureImageCacheFactory::getInstance] get [jclassname [self]] [jint [expr {[jint [jd2i [expr {[expr {double($width)}] * $maxScaleX}]]] + 1}]] [jint [expr {[jint [jd2i [expr {[expr {double($height)}] * $maxScaleY}]]] + 1}]]]
         return $image
     }
 }
+jregisterclass {org.allbinary.media.image.ImageCreationUtil} ::ImageCreationUtil
 
 namespace eval ::ImageCreationUtil {
     variable instanceValue {}

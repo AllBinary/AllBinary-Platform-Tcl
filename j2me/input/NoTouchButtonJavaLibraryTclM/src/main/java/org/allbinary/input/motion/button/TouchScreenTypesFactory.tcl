@@ -22,11 +22,13 @@ oo::class create ::TouchScreenTypesFactory {
 }
 
 oo::define ::TouchScreenTypesFactory {
-    method initFields_TouchScreenTypesFactory {} {
+    method initDefaults_TouchScreenTypesFactory {} {
         my jset FINGER {}
         my jset NOTOUCH {}
         my jset STYLUS {}
         my jset UNDEFINED {}
+    }
+    method initFields_TouchScreenTypesFactory {} {
         my jset FINGER [::TouchScreenType new "Finger"]
         my jset NOTOUCH [::TouchScreenType new "No Touch"]
         my jset STYLUS [::TouchScreenType new "Stylus"]
@@ -35,11 +37,13 @@ oo::define ::TouchScreenTypesFactory {
     }
 
     constructor {} {
+        my initDefaults_TouchScreenTypesFactory
         next
         my initFields_TouchScreenTypesFactory
     }
     
 }
+jregisterclass {org.allbinary.input.motion.button.TouchScreenTypesFactory} ::TouchScreenTypesFactory
 
 namespace eval ::TouchScreenTypesFactory {
     variable instanceValue {}

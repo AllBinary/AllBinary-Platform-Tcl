@@ -22,13 +22,16 @@ oo::class create ::AnimationFactoryImageScaleUtil {
 }
 
 oo::define ::AnimationFactoryImageScaleUtil {
-    method initFields_AnimationFactoryImageScaleUtil {} {
+    method initDefaults_AnimationFactoryImageScaleUtil {} {
         my jset imageScaleUtil {}
+    }
+    method initFields_AnimationFactoryImageScaleUtil {} {
         my jset imageScaleUtil [::ImageJ2MEScaleUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_AnimationFactoryImageScaleUtil
         next
         my initFields_AnimationFactoryImageScaleUtil
     }
@@ -38,13 +41,13 @@ oo::define ::AnimationFactoryImageScaleUtil {
     method createImage {image width height scaleWidth scaleHeight} {
         set scaledImage {}
         if {[expr {[expr {$scaleWidth != 0}] && [expr {$scaleHeight != 0}]}]} {
-            set scaleX [expr {([expr {double($scaleWidth)}]) / ([expr {double($width)}])}]
-            set scaleY [expr {([expr {double($scaleHeight)}]) / ([expr {double($height)}])}]
-            if {[expr {([expr {[expr {$scaleX == 1.0}] && [expr {$scaleY == 1.0}]}]) || ([expr {[expr {$scaleX == 0.0}] || [expr {$scaleY == 0.0}]}])}]} {
+            set scaleX [expr {[expr {double($scaleWidth)}] / [expr {double($width)}]}]
+            set scaleY [expr {[expr {double($scaleHeight)}] / [expr {double($height)}]}]
+            if {[expr {[expr {[expr {$scaleX == 1.0}] && [expr {$scaleY == 1.0}]}] || [expr {[expr {$scaleX == 0.0}] || [expr {$scaleY == 0.0}]}]}]} {
                 set scaledImage $image
             } else {
-                set scaledWidth [jint [jd2i ([expr {$scaleX * [expr {double($width)}]}])]]
-                set scaledHeight [jint [jd2i ([expr {$scaleY * [expr {double($height)}]}])]]
+                set scaledWidth [jint [jd2i [expr {$scaleX * [expr {double($width)}]}]]]
+                set scaledHeight [jint [jd2i [expr {$scaleY * [expr {double($height)}]}]]]
                 set scaledImage [[my jget imageScaleUtil] scale $image $scaledWidth $scaledHeight]
             }
         } else {
@@ -58,17 +61,18 @@ oo::define ::AnimationFactoryImageScaleUtil {
         set scaleProperties [$baseImageAnimationFactory getScalePropertiesP]
         if {[expr {[expr {[$scaleProperties jget scaleWidth] != 0}] && [expr {[$scaleProperties jget scaleHeight] != 0}]}]} {
             set animationFactoryInitializationVisitor [$baseImageAnimationFactory getAnimationFactoryInitializationVisitorP]
-            set scaleX [expr {([expr {double([$scaleProperties jget scaleWidth])}]) / ([expr {double([$animationFactoryInitializationVisitor jget width])}])}]
-            set scaleY [expr {([expr {double([$scaleProperties jget scaleHeight])}]) / ([expr {double([$animationFactoryInitializationVisitor jget height])}])}]
-            if {[expr {([expr {[expr {$scaleX == 1.0}] && [expr {$scaleY == 1.0}]}]) || ([expr {[expr {$scaleX == 0.0}] || [expr {$scaleY == 0.0}]}])}]} {
+            set scaleX [expr {[expr {double([$scaleProperties jget scaleWidth])}] / [expr {double([$animationFactoryInitializationVisitor jget width])}]}]
+            set scaleY [expr {[expr {double([$scaleProperties jget scaleHeight])}] / [expr {double([$animationFactoryInitializationVisitor jget height])}]}]
+            if {[expr {[expr {[expr {$scaleX == 1.0}] && [expr {$scaleY == 1.0}]}] || [expr {[expr {$scaleX == 0.0}] || [expr {$scaleY == 0.0}]}]}]} {
             } else {
-                $animationFactoryInitializationVisitor jset dx [jint ([expr {[$animationFactoryInitializationVisitor jget originalDx] * $scaleX}])]
-                $animationFactoryInitializationVisitor jset dy [jint ([expr {[$animationFactoryInitializationVisitor jget originalDy] * $scaleY}])]
+                $animationFactoryInitializationVisitor jset dx [jint [jd2i [expr {[expr {double([$animationFactoryInitializationVisitor jget originalDx])}] * $scaleX}]]]
+                $animationFactoryInitializationVisitor jset dy [jint [jd2i [expr {[expr {double([$animationFactoryInitializationVisitor jget originalDy])}] * $scaleY}]]]
             }
         } else {
         }
     }
 }
+jregisterclass {org.allbinary.image.AnimationFactoryImageScaleUtil} ::AnimationFactoryImageScaleUtil
 
 namespace eval ::AnimationFactoryImageScaleUtil {
     variable instanceValue {}

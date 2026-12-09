@@ -23,12 +23,14 @@ oo::class create ::LifeLayer {
 }
 
 oo::define ::LifeLayer {
+    method initDefaults_LifeLayer {} {
+    }
     method initFields_LifeLayer {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_LifeLayer
         next [[::StringUtil::getInstance] jget EMPTY_STRING] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] 0 0] [::ViewPosition::getInstanceD]
         my initFields_LifeLayer
     }
@@ -42,6 +44,7 @@ oo::define ::LifeLayer {
         $lifeInterface add [jshort 1]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.life.LifeLayer} ::LifeLayer {::LifeVisitorInterface}
 
 namespace eval ::LifeLayer {
 }

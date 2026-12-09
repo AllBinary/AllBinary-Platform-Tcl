@@ -23,23 +23,43 @@ oo::class create ::ABHashtable {
 }
 
 oo::define ::ABHashtable {
+    method initDefaults_ABHashtable {} {
+    }
     method initFields_ABHashtable {} {
         return
     }
     
-
-    constructor {initialCapacity} {
-        next $initialCapacity
-        my initFields_ABHashtable
+    constructor {args} {
+        my initDefaults_ABHashtable
+        set jctorCalls {}
+        set jctorArgs $args
+        while {1} {
+            if {[llength $jctorArgs] == 1} {
+                lassign $jctorArgs initialCapacity
+                lappend jctorCalls [list jctor_ABHashtable_1 {*}$jctorArgs]
+                next $initialCapacity
+                my initFields_ABHashtable
+                break
+            }
+            if {[llength $jctorArgs] == 0} {
+                lappend jctorCalls [list jctor_ABHashtable_2 {*}$jctorArgs]
+                next 
+                my initFields_ABHashtable
+                break
+            }
+            ::error "No matching ABHashtable constructor for [llength $jctorArgs] arguments"
+        }
+        foreach jctor [lreverse $jctorCalls] { my {*}$jctor }
+    }
+    method jctor_ABHashtable_1 {initialCapacity} {
+        
     }
     
-
-    # Java constructor: TclOO classes have one constructor
-    method constructor0 {} {
-        next
-        my initFields_ABHashtable
+    method jctor_ABHashtable_2 {} {
+        
     }
 }
+jregisterclass {org.allbinary.util.ABHashtable} ::ABHashtable
 
 namespace eval ::ABHashtable {
 }

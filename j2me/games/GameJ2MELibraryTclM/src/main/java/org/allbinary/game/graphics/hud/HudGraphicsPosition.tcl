@@ -22,16 +22,18 @@ oo::class create ::HudGraphicsPosition {
 }
 
 oo::define ::HudGraphicsPosition {
-    method initFields_HudGraphicsPosition {} {
+    method initDefaults_HudGraphicsPosition {} {
         my jset anchor 0
         my jset point {}
-        my jset anchor 0
+    }
+    method initFields_HudGraphicsPosition {} {
+        
         my jset point [[::PointFactory::getInstance] jget ZERO_ZERO]
         return
     }
     
-
     constructor {point anchor} {
+        my initDefaults_HudGraphicsPosition
         next
         my initFields_HudGraphicsPosition
         my setAnchor $anchor
@@ -58,6 +60,7 @@ oo::define ::HudGraphicsPosition {
         my jset point $point
     }
 }
+jregisterclass {org.allbinary.game.graphics.hud.HudGraphicsPosition} ::HudGraphicsPosition
 
 namespace eval ::HudGraphicsPosition {
     variable NULL_HUD_GRAPHICS_POSITIONValue {}

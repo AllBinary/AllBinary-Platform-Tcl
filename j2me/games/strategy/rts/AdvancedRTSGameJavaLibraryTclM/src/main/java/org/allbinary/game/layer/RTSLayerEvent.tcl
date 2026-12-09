@@ -22,14 +22,16 @@ oo::class create ::RTSLayerEvent {
 }
 
 oo::define ::RTSLayerEvent {
-    method initFields_RTSLayerEvent {} {
+    method initDefaults_RTSLayerEvent {} {
         my jset rtsLayer {}
+    }
+    method initFields_RTSLayerEvent {} {
         my jset rtsLayer [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]
         return
     }
     
-
     constructor {rtsLayer} {
+        my initDefaults_RTSLayerEvent
         next $rtsLayer
         my initFields_RTSLayerEvent
     }
@@ -39,8 +41,8 @@ oo::define ::RTSLayerEvent {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "RTSLayerEvent: \n"
         $stringBuffer append "RTSLayer: "
-        $stringBuffer append [[my getRtsLayer] toString]
-        return [$stringBuffer toString]
+        $stringBuffer append [jstr [my getRtsLayer]]
+        return [jstr $stringBuffer]
     }
     
 
@@ -53,6 +55,7 @@ oo::define ::RTSLayerEvent {
         my jset rtsLayer $rtsLayer
     }
 }
+jregisterclass {org.allbinary.game.layer.RTSLayerEvent} ::RTSLayerEvent
 
 namespace eval ::RTSLayerEvent {
 }

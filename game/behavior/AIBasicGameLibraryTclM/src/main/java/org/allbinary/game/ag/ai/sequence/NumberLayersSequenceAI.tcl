@@ -23,14 +23,16 @@ oo::class create ::NumberLayersSequenceAI {
 }
 
 oo::define ::NumberLayersSequenceAI {
-    method initFields_NumberLayersSequenceAI {} {
+    method initDefaults_NumberLayersSequenceAI {} {
         my jset numberOfLayersLeft 0
+    }
+    method initFields_NumberLayersSequenceAI {} {
         
         return
     }
     
-
     constructor {numberOfEnemiesLeft artificialIntelligenceInterface ownerLayerInterface gameInput} {
+        my initDefaults_NumberLayersSequenceAI
         next $artificialIntelligenceInterface $ownerLayerInterface $gameInput
         my initFields_NumberLayersSequenceAI
         my jset numberOfLayersLeft $numberOfEnemiesLeft
@@ -43,9 +45,10 @@ oo::define ::NumberLayersSequenceAI {
                 my setIndex 1
             }
         }
-        next $allBinaryLayerManager
+        my [jsupermethod [self class] processAI] $allBinaryLayerManager
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.sequence.NumberLayersSequenceAI} ::NumberLayersSequenceAI
 
 namespace eval ::NumberLayersSequenceAI {
 }

@@ -23,15 +23,19 @@ oo::class create ::ABHashMap {
 }
 
 oo::define ::ABHashMap {
+    method initDefaults_ABHashMap {} {
+    }
     method initFields_ABHashMap {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ABHashMap
         next
         my initFields_ABHashMap
     }
 }
+jregisterclass {org.allbinary.util.ABHashMap} ::ABHashMap
 
 namespace eval ::ABHashMap {
 }

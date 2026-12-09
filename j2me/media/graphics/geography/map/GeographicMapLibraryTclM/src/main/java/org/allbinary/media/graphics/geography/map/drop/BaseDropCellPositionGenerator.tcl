@@ -22,11 +22,14 @@ oo::class create ::BaseDropCellPositionGenerator {
 }
 
 oo::define ::BaseDropCellPositionGenerator {
+    method initDefaults_BaseDropCellPositionGenerator {} {
+    }
     method initFields_BaseDropCellPositionGenerator {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BaseDropCellPositionGenerator
         next
         my initFields_BaseDropCellPositionGenerator
     }
@@ -49,6 +52,7 @@ oo::define ::BaseDropCellPositionGenerator {
     method processTick {allBinaryLayerManager} {
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator} ::BaseDropCellPositionGenerator {::DropCellPositionGeneratorInterface}
 
 namespace eval ::BaseDropCellPositionGenerator {
 }

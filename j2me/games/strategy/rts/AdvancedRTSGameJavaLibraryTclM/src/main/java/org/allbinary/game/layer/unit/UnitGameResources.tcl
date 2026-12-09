@@ -23,12 +23,14 @@ oo::class create ::UnitGameResources {
 }
 
 oo::define ::UnitGameResources {
-    method initFields_UnitGameResources {} {
+    method initDefaults_UnitGameResources {} {
         my jset NAME {}
         my jset RESOURCE_ICON_ANIMATION {}
         my jset RESOURCE_ICON_BUILD {}
         my jset RESOURCE_ICON {}
         my jset ICON_SIZE {}
+    }
+    method initFields_UnitGameResources {} {
         my jset NAME [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset RESOURCE_ICON_ANIMATION [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset RESOURCE_ICON_BUILD [[::StringUtil::getInstance] jget EMPTY_STRING]
@@ -37,38 +39,42 @@ oo::define ::UnitGameResources {
         return
     }
     
-
     constructor {} {
+        my initDefaults_UnitGameResources
         next
         my initFields_UnitGameResources
     }
     
-
-    method append {ROOT sizeString} {
-        next $ROOT $sizeString
+    method append {args} {
+        if {[llength $args] == 2} {
+            lassign $args ROOT sizeString
+        my [jsupermethod [self class] append] $ROOT $sizeString
         set string [[::GameGraphicsResourceUtil::getInstance] getName]
         [::BasicGameResources::staticGet_stringBuffer] delete 0 [[::BasicGameResources::staticGet_stringBuffer] length]
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
         [::BasicGameResources::staticGet_stringBuffer] append [::UnitGameResources::staticGet_DESTROY]
         [::BasicGameResources::staticGet_stringBuffer] append $string
         [::BasicGameResources::staticGet_stringBuffer] append $sizeString
-        my jset RESOURCE_DESTROY [[::BasicGameResources::staticGet_stringBuffer] toString]
+        my jset RESOURCE_DESTROY [jstr [::BasicGameResources::staticGet_stringBuffer]]
         [::BasicGameResources::staticGet_stringBuffer] delete 0 [[::BasicGameResources::staticGet_stringBuffer] length]
         [::BasicGameResources::staticGet_stringBuffer] append [::UnitGameResources::staticGet_ICON]
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
-        my jset RESOURCE_ICON_ANIMATION [[::BasicGameResources::staticGet_stringBuffer] toString]
+        my jset RESOURCE_ICON_ANIMATION [jstr [::BasicGameResources::staticGet_stringBuffer]]
         [::BasicGameResources::staticGet_stringBuffer] delete 0 [[::BasicGameResources::staticGet_stringBuffer] length]
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
         [::BasicGameResources::staticGet_stringBuffer] append [::UnitGameResources::staticGet_ICON]
         [::BasicGameResources::staticGet_stringBuffer] append $string
         [::BasicGameResources::staticGet_stringBuffer] append [my jget ICON_SIZE]
-        my jset RESOURCE_ICON [[::BasicGameResources::staticGet_stringBuffer] toString]
+        my jset RESOURCE_ICON [jstr [::BasicGameResources::staticGet_stringBuffer]]
         [::BasicGameResources::staticGet_stringBuffer] delete 0 [[::BasicGameResources::staticGet_stringBuffer] length]
         [::BasicGameResources::staticGet_stringBuffer] append $ROOT
         [::BasicGameResources::staticGet_stringBuffer] append [::UnitGameResources::staticGet_ICON_BUILD]
         [::BasicGameResources::staticGet_stringBuffer] append $string
         [::BasicGameResources::staticGet_stringBuffer] append [my jget ICON_SIZE]
-        my jset RESOURCE_ICON_BUILD [[::BasicGameResources::staticGet_stringBuffer] toString]
+        my jset RESOURCE_ICON_BUILD [jstr [::BasicGameResources::staticGet_stringBuffer]]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -76,10 +82,11 @@ oo::define ::UnitGameResources {
         if {[::AndroidUtil::isAndroid]} {
             return [[::GameGraphicsResourceUtil::getInstance] getStringForFeature [[::GraphicsFeatureFactory::getInstance] jget SPRITE_QUARTER_ROTATION_GRAPHICS]]
         } else {
-            return [next]
+            return [my [jsupermethod [self class] getString]]
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.unit.UnitGameResources} ::UnitGameResources
 
 namespace eval ::UnitGameResources {
     variable ICONValue {}
@@ -140,7 +147,7 @@ namespace eval ::UnitGameResources {
         variable ICON_BUILDSet
         if {!$ICON_BUILDSet} {
             set ICON_BUILDSet 1
-            set ICON_BUILDValue [string cat "_icon" [jstr [::UnitGameResources::staticGet_BUILD]]]
+            set ICON_BUILDValue [string cat "_icon" [::UnitGameResources::staticGet_BUILD]]
         }
         return $ICON_BUILDValue
     }

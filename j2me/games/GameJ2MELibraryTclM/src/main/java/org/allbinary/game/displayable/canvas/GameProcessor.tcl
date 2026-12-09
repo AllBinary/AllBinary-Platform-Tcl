@@ -23,24 +23,30 @@ oo::class create ::GameProcessor {
 }
 
 oo::define ::GameProcessor {
-    method initFields_GameProcessor {} {
+    method initDefaults_GameProcessor {} {
         my jset gameCanvas {}
+    }
+    method initFields_GameProcessor {} {
         
         return
     }
     
-
     constructor {gameCanvas} {
+        my initDefaults_GameProcessor
         next
         my initFields_GameProcessor
         my jset gameCanvas $gameCanvas
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         [my jget gameCanvas] processPlayingGame
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameProcessor} ::GameProcessor
 
 namespace eval ::GameProcessor {
 }

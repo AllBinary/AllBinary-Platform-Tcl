@@ -23,18 +23,20 @@ oo::class create ::IndexedAnimation {
 }
 
 oo::define ::IndexedAnimation {
-    method initFields_IndexedAnimation {} {
+    method initDefaults_IndexedAnimation {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset animationBehaviorP {}
+    }
+    method initFields_IndexedAnimation {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
         return
     }
     
-
     constructor {animationBehavior} {
+        my initDefaults_IndexedAnimation
         next
         my initFields_IndexedAnimation
         my jset animationBehaviorP $animationBehavior
@@ -62,7 +64,7 @@ oo::define ::IndexedAnimation {
     
 
     method getAnimationSize {} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -109,6 +111,7 @@ oo::define ::IndexedAnimation {
         return 0
     }
 }
+jregisterclass {org.allbinary.animation.IndexedAnimation} ::IndexedAnimation {::IndexedAnimationInterface}
 
 namespace eval ::IndexedAnimation {
 }

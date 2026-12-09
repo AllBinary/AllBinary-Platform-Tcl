@@ -22,74 +22,76 @@ oo::class create ::WindowsHardware {
 }
 
 oo::define ::WindowsHardware {
+    method initDefaults_WindowsHardware {} {
+    }
     method initFields_WindowsHardware {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_WindowsHardware
         next
         my initFields_WindowsHardware
     }
     
 
     method getMultimedia {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getBridge {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCpu {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getEthernet {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getFireWire {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getHardDriveController {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getHardDrive {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getMachineAccessControlAddress {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getMonitor {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getUsb {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getVideo {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getComponent {index} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -107,6 +109,7 @@ oo::define ::WindowsHardware {
         return [[::StdUtil::getInstance] jget NULL_TABLE]
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.windows.WindowsHardware} ::WindowsHardware {::HardwareInterface}
 
 namespace eval ::WindowsHardware {
 }

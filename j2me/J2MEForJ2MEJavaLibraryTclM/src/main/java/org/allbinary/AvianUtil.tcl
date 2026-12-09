@@ -22,16 +22,20 @@ oo::class create ::AvianUtil {
 }
 
 oo::define ::AvianUtil {
+    method initDefaults_AvianUtil {} {
+    }
     method initFields_AvianUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AvianUtil
         next
         my initFields_AvianUtil
     }
     
 }
+jregisterclass {org.allbinary.AvianUtil} ::AvianUtil
 
 namespace eval ::AvianUtil {
     proc isAvian {} {

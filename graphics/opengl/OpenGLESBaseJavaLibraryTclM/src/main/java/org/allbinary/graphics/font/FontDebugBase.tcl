@@ -11,13 +11,16 @@ oo::class create ::FontDebugBase {
 }
 
 oo::define ::FontDebugBase {
-    method initFields_FontDebugBase {} {
+    method initDefaults_FontDebugBase {} {
         my jset SET_FONT {}
+    }
+    method initFields_FontDebugBase {} {
         my jset SET_FONT "setFont"
         return
     }
 
     constructor {} {
+        my initDefaults_FontDebugBase
         next
         my initFields_FontDebugBase
     }
@@ -35,6 +38,7 @@ oo::define ::FontDebugBase {
     method debugDimension {currentFont convertedTextSize longestDimensionTotalPixels stringBuffer} {
     }
 }
+jregisterclass {org.allbinary.graphics.font.FontDebugBase} ::FontDebugBase
 
 namespace eval ::FontDebugBase {
     variable instanceBaseValue {}

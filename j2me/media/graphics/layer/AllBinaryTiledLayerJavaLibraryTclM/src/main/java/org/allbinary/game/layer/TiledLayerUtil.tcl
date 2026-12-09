@@ -22,11 +22,14 @@ oo::class create ::TiledLayerUtil {
 }
 
 oo::define ::TiledLayerUtil {
+    method initDefaults_TiledLayerUtil {} {
+    }
     method initFields_TiledLayerUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TiledLayerUtil
         next
         my initFields_TiledLayerUtil
     }
@@ -35,7 +38,7 @@ oo::define ::TiledLayerUtil {
 
     method keepOnBorderdMapX {terrainTiledLayer x width mapBorderBufferWidth} {
         set newX $x
-        set maxRight [expr {[expr {[$terrainTiledLayer getWidth] - $width}] - $mapBorderBufferWidth}]
+        set maxRight [jint [expr {[jint [expr {[$terrainTiledLayer getWidth] - $width}]] - $mapBorderBufferWidth}]]
         if {[expr {[jint [expr {$x + $width}]] > $maxRight}]} {
             set newX $maxRight
         }
@@ -48,7 +51,7 @@ oo::define ::TiledLayerUtil {
 
     method keepOnBorderdMapY {terrainTiledLayer y height mapBorderBufferHeight} {
         set newY $y
-        set maxBottom [expr {[expr {[$terrainTiledLayer getHeight] - $height}] - $mapBorderBufferHeight}]
+        set maxBottom [jint [expr {[jint [expr {[$terrainTiledLayer getHeight] - $height}]] - $mapBorderBufferHeight}]]
         if {[expr {[jint [expr {$y + $height}]] > $maxBottom}]} {
             set newY $maxBottom
         }
@@ -61,7 +64,7 @@ oo::define ::TiledLayerUtil {
 
     method keepOnMapX {terrainTiledLayer x width} {
         set newX $x
-        set maxRight [expr {[$terrainTiledLayer getWidth] - $width}]
+        set maxRight [jint [expr {[$terrainTiledLayer getWidth] - $width}]]
         if {[expr {$x >= $maxRight}]} {
             set newX $maxRight
         }
@@ -74,7 +77,7 @@ oo::define ::TiledLayerUtil {
 
     method keepOnMapY {terrainTiledLayer y height} {
         set newY $y
-        set maxBottom [expr {[$terrainTiledLayer getHeight] - $height}]
+        set maxBottom [jint [expr {[$terrainTiledLayer getHeight] - $height}]]
         if {[expr {$y >= $maxBottom}]} {
             set newY $maxBottom
         }
@@ -84,6 +87,7 @@ oo::define ::TiledLayerUtil {
         return $newY
     }
 }
+jregisterclass {org.allbinary.game.layer.TiledLayerUtil} ::TiledLayerUtil
 
 namespace eval ::TiledLayerUtil {
     variable instanceValue {}

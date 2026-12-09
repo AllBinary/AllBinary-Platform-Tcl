@@ -23,30 +23,32 @@ oo::class create ::CompositeRTSFormInput {
 }
 
 oo::define ::CompositeRTSFormInput {
-    method initFields_CompositeRTSFormInput {} {
+    method initDefaults_CompositeRTSFormInput {} {
         my jset rtsFormInputArray {}
         my jset itemIndex {}
         my jset isPrimaryWaypointCreator false
+    }
+    method initFields_CompositeRTSFormInput {} {
         
         
         
         return
     }
     
-
     constructor {groupInterface isPrimaryWaypointCreator itemIndex} {
+        my initDefaults_CompositeRTSFormInput
         next $groupInterface
         my initFields_CompositeRTSFormInput
         my jset itemIndex $itemIndex
         my jset isPrimaryWaypointCreator $isPrimaryWaypointCreator
-        my jset rtsFormInputArray [jarray 2 {}]
+        my jset rtsFormInputArray [jarray 2 {} {ClassOrInterfaceType}]
         [my jget rtsFormInputArray] set 0 [::WaypointRTSFormInput new [my jget groupInterfaceArray] $isPrimaryWaypointCreator]
         [my jget rtsFormInputArray] set 1 [::UnitRTSFormInput new [my jget groupInterfaceArray]]
     }
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
-        next $allBinaryGameLayerManager
+        my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
         set geographicMapCompositeInterface $allBinaryGameLayerManager
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
         set size [[my jget rtsFormInputArray] length]
@@ -71,7 +73,7 @@ oo::define ::CompositeRTSFormInput {
 
     method processGameSpecific {associatedRtsLayer rtsPlayerLayerInterface layerManager item index} {
         set commonStrings [::CommonStrings::getInstance]
-        [my jget logUtil] putF [string cat [string cat [jstr [expr {[[::CommonLabels::getInstance] jget INDEX_LABEL] + $index}]] " > "] [jstr [[my jget itemIndex] get 0]]] [self] [$commonStrings jget PROCESS]
+        [my jget logUtil] putF [string cat [string cat [string cat [[::CommonLabels::getInstance] jget INDEX_LABEL] [jstr $index]] " > "] [jstr [[my jget itemIndex] get 0]]] [self] [$commonStrings jget PROCESS]
         if {[expr {[my isStickyItemSelected] && [expr {$associatedRtsLayer eq [::CollidableDestroyableDamageableLayer::getNullInstance]}]}]} {
             if {[expr {[my getSelectedStickyItemIndex] <= [[my jget itemIndex] get 0]}]} {
                 [[my jget rtsFormInputArray] get 0] processGameSpecific $associatedRtsLayer $rtsPlayerLayerInterface $layerManager $item $index
@@ -116,6 +118,7 @@ oo::define ::CompositeRTSFormInput {
         [[my jget rtsFormInputArray] get 0] setSelectedStickyItem $selectedStickyItem
     }
 }
+jregisterclass {org.allbinary.game.input.form.CompositeRTSFormInput} ::CompositeRTSFormInput
 
 namespace eval ::CompositeRTSFormInput {
 }

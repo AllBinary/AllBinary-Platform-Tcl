@@ -10,13 +10,16 @@ oo::class create ::MathUtil {
 }
 
 oo::define ::MathUtil {
-    method initFields_MathUtil {} {
+    method initDefaults_MathUtil {} {
         my jset ACCURACY 0
+    }
+    method initFields_MathUtil {} {
         my jset ACCURACY 100
         return
     }
 
     constructor {} {
+        my initDefaults_MathUtil
         next
         my initFields_MathUtil
     }
@@ -38,10 +41,10 @@ oo::define ::MathUtil {
             return $value
         }
         set accumulated [expr {$value >> 1}]
-        set result [expr {([jint [expr {$accumulated + ([jdiv $value $accumulated])}]]) >> 1}]
+        set result [expr {[jint [expr {$accumulated + [jdiv $value $accumulated]}]] >> 1}]
         while 1 {
             set accumulated $result
-            set result [expr {([jint [expr {$accumulated + ([jdiv $value $accumulated])}]]) >> 1}]
+            set result [expr {[jint [expr {$accumulated + [jdiv $value $accumulated]}]] >> 1}]
             if {!([expr {$accumulated > $result}])} break
         }
         return $accumulated
@@ -57,31 +60,32 @@ oo::define ::MathUtil {
         }
         set result [expr {double($x)}]
         for {set index 0} {[expr {$index < [my jget ACCURACY]}]} {jpostincr index 1} {
-            set result [expr {([expr {$result + ([expr {[expr {double($x)}] / $result}])}]) / 2.0}]
+            set result [expr {[expr {$result + [expr {[expr {double($x)}] / $result}]}] / 2.0}]
         }
         return $result
     }
     
 
     method abs {value} {
-        return [expr {([expr {$value < 0}]) ? [expr {-$value}] : $value}]
+        return [expr {[expr {$value < 0}] ? [expr {-$value}] : $value}]
     }
     
 
     method abslong {value} {
-        return [expr {([expr {$value < 0}]) ? [expr {-$value}] : $value}]
+        return [expr {[expr {$value < 0}] ? [expr {-$value}] : $value}]
     }
     
 
     method min {value value2} {
-        return [expr {([expr {$value <= $value2}]) ? $value : $value2}]
+        return [expr {[expr {$value <= $value2}] ? $value : $value2}]
     }
     
 
     method max {value value2} {
-        return [expr {([expr {$value >= $value2}]) ? $value : $value2}]
+        return [expr {[expr {$value >= $value2}] ? $value : $value2}]
     }
 }
+jregisterclass {org.allbinary.logic.math.MathUtil} ::MathUtil
 
 namespace eval ::MathUtil {
     variable instanceValue {}

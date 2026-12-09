@@ -23,14 +23,16 @@ oo::class create ::GameNotificationEventHandler {
 }
 
 oo::define ::GameNotificationEventHandler {
-    method initFields_GameNotificationEventHandler {} {
+    method initDefaults_GameNotificationEventHandler {} {
         my jset enabled false
+    }
+    method initFields_GameNotificationEventHandler {} {
         my jset enabled true
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameNotificationEventHandler
         next
         my initFields_GameNotificationEventHandler
     }
@@ -42,7 +44,7 @@ oo::define ::GameNotificationEventHandler {
         if {[expr {[$list size] > 0}]} {
             set eventListenerInterface [[$list jget objectArray] get 0]
         }
-        next
+        my [jsupermethod [self class] removeAllListeners]
         if {[expr {$eventListenerInterface ne [::NullEventListener::staticGet_NULL_EVENT_LISTENER]}]} {
             my addListenerInterface $eventListenerInterface
         }
@@ -58,6 +60,7 @@ oo::define ::GameNotificationEventHandler {
         $gameNotificationListenerInterface onGameNotificationEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.game.layer.hud.event.GameNotificationEventHandler} ::GameNotificationEventHandler
 
 namespace eval ::GameNotificationEventHandler {
     variable instanceValue {}

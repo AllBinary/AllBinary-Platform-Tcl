@@ -70,7 +70,7 @@ oo::define ::DefaultGameInitializationListener {
         }
     }
 }
-jregisterclass {org.allbinary.game.init.DefaultGameInitializationListener} ::DefaultGameInitializationListener
+jregisterclass {org.allbinary.game.init.DefaultGameInitializationListener} ::DefaultGameInitializationListener {::GameInitializedListenerInterface}
 
 namespace eval ::DefaultGameInitializationListener {
 }

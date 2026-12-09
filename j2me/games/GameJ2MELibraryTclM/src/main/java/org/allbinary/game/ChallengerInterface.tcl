@@ -14,15 +14,18 @@ oo::class create ::ChallengerInterface {
 }
 
 oo::define ::ChallengerInterface {
+    method initDefaults_ChallengerInterface {} {
+    }
     method initFields_ChallengerInterface {} {
         return
     }
     
 
     method setWinner {isWinner} {
-        error [jexception AbstractMethodError setWinner]
+        ::error [jexception AbstractMethodError setWinner]
     }
 }
+jregisterclass {org.allbinary.game.ChallengerInterface} ::ChallengerInterface
 
 namespace eval ::ChallengerInterface {
 }

@@ -22,17 +22,20 @@ oo::class create ::BuildingSound {
 }
 
 oo::define ::BuildingSound {
+    method initDefaults_BuildingSound {} {
+    }
     method initFields_BuildingSound {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_BuildingSound
         next "resource:/wav/building.wav"
         my initFields_BuildingSound
     }
     
 }
+jregisterclass {org.allbinary.media.audio.BuildingSound} ::BuildingSound
 
 namespace eval ::BuildingSound {
     variable soundInterfaceValue {}

@@ -22,21 +22,24 @@ oo::class create ::AutomaticCacheInterfaceFactory {
 }
 
 oo::define ::AutomaticCacheInterfaceFactory {
+    method initDefaults_AutomaticCacheInterfaceFactory {} {
+    }
     method initFields_AutomaticCacheInterfaceFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_AutomaticCacheInterfaceFactory
         next
         my initFields_AutomaticCacheInterfaceFactory
     }
     
 }
+jregisterclass {org.allbinary.logic.util.cache.AutomaticCacheInterfaceFactory} ::AutomaticCacheInterfaceFactory
 
 namespace eval ::AutomaticCacheInterfaceFactory {
     proc getInstance {cacheableInterfaceFactoryInterface cacheType cachePolicy} {
-        error [jexception Exception [string cat "No such " [$cacheType toString]]]
+        ::error [jexception Exception [string cat "No such " [jstr $cacheType]]]
     }
 }
 

@@ -23,30 +23,32 @@ oo::class create ::LeftToRightImageAnimation {
 }
 
 oo::define ::LeftToRightImageAnimation {
-    method initFields_LeftToRightImageAnimation {} {
+    method initDefaults_LeftToRightImageAnimation {} {
         my jset currentWidth 0
         my jset anchor 0
+    }
+    method initFields_LeftToRightImageAnimation {} {
         
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
     
-
     constructor {image sequenceArray animationBehavior} {
+        my initDefaults_LeftToRightImageAnimation
         next $image $sequenceArray $animationBehavior
         my initFields_LeftToRightImageAnimation
         my jset currentWidth 0
         if {[expr {[[my getSequence] get 0] == [expr {-1}]}]} {
-            my setFrame [expr {[my getSize] - 1}]
+            my setFrame [jint [expr {[my getSize] - 1}]]
         }
     }
     
 
     method nextFrame {} {
         if {[expr {[[my getSequence] get 0] == [expr {-1}]}]} {
-            next
+            my [jsupermethod [self class] previousFrame]
         } else {
-            next
+            my [jsupermethod [self class] nextFrame]
         }
         my update
     }
@@ -54,22 +56,22 @@ oo::define ::LeftToRightImageAnimation {
 
     method previousFrame {} {
         if {[expr {[[my getSequence] get 0] == [expr {-1}]}]} {
-            next
+            my [jsupermethod [self class] nextFrame]
         } else {
-            next
+            my [jsupermethod [self class] previousFrame]
         }
         my update
     }
     
 
     method setFrame {index} {
-        next $index
+        my [jsupermethod [self class] setFrame] $index
         my update
     }
     
 
     method update {} {
-        my jset currentWidth [expr {[expr {[my getDrawWidth] * [my getFrame]}] / [my getSize]}]
+        my jset currentWidth [jdiv [jint [expr {[my getDrawWidth] * [my getFrame]}]] [my getSize]]
     }
     
 
@@ -77,6 +79,7 @@ oo::define ::LeftToRightImageAnimation {
         $graphics drawRegion [my getImage] [my getStartX] [my getStartY] [my jget currentWidth] [my getDrawHeight] [::Sprite::staticGet_TRANS_NONE] $x $y [my jget anchor]
     }
 }
+jregisterclass {org.allbinary.animation.image.LeftToRightImageAnimation} ::LeftToRightImageAnimation
 
 namespace eval ::LeftToRightImageAnimation {
 }

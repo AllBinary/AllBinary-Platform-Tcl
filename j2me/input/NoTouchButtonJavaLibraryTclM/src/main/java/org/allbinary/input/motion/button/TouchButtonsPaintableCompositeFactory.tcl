@@ -22,16 +22,20 @@ oo::class create ::TouchButtonsPaintableCompositeFactory {
 }
 
 oo::define ::TouchButtonsPaintableCompositeFactory {
+    method initDefaults_TouchButtonsPaintableCompositeFactory {} {
+    }
     method initFields_TouchButtonsPaintableCompositeFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TouchButtonsPaintableCompositeFactory
         next
         my initFields_TouchButtonsPaintableCompositeFactory
     }
     
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonsPaintableCompositeFactory} ::TouchButtonsPaintableCompositeFactory
 
 namespace eval ::TouchButtonsPaintableCompositeFactory {
     proc getInstance {inputMappingInterface basicColor} {

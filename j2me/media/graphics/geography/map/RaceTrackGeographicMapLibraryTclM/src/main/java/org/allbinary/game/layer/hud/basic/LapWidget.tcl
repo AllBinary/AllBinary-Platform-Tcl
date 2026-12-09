@@ -23,40 +23,47 @@ oo::class create ::LapWidget {
 }
 
 oo::define ::LapWidget {
-    method initFields_LapWidget {} {
+    method initDefaults_LapWidget {} {
         my jset LAP_STR {}
         my jset OF_STR {}
         my jset string {}
+    }
+    method initFields_LapWidget {} {
         my jset LAP_STR "Lap "
         my jset OF_STR " of "
         my jset string [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
     
-
     constructor {location direction basicColor} {
+        my initDefaults_LapWidget
         next $location $direction 2 $basicColor
         my initFields_LapWidget
         my jset updateMaxHeight 15
         my jset updateMaxWidth 40
     }
     
-
-    method update {lapInfo} {
+    method update {args} {
+        if {[llength $args] == 1} {
+            lassign $args lapInfo
         set stringBuffer [::StringMaker new]
         $stringBuffer delete 0 [$stringBuffer length]
         $stringBuffer append [my jget LAP_STR]
-        $stringBuffer appendint [jint [$lapInfo getCurrentLap]]
+        $stringBuffer appendint [$lapInfo getCurrentLap]
         $stringBuffer append [my jget OF_STR]
-        $stringBuffer appendint [jint [$lapInfo getTotalLaps]]
-        my jset string [$stringBuffer toString]
+        $stringBuffer appendint [$lapInfo getTotalLaps]
+        my jset string [jstr $stringBuffer]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method paint {graphics} {
-        next $graphics [my jget string]
+        my [jsupermethod [self class] paintString] $graphics [my jget string]
     }
 }
+jregisterclass {org.allbinary.game.layer.hud.basic.LapWidget} ::LapWidget
 
 namespace eval ::LapWidget {
 }

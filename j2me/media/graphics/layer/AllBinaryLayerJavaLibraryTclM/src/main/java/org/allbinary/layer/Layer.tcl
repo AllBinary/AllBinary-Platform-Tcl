@@ -22,7 +22,7 @@ oo::class create ::Layer {
 }
 
 oo::define ::Layer {
-    method initFields_Layer {} {
+    method initDefaults_Layer {} {
         my jset logUtil {}
         my jset x 0
         my jset y 0
@@ -30,18 +30,20 @@ oo::define ::Layer {
         my jset width 0
         my jset height 0
         my jset visible false
+    }
+    method initFields_Layer {} {
         my jset logUtil [::LogUtil::getInstance]
-        my jset x 0
-        my jset y 0
+        
+        
         my jset z 3
-        my jset width 0
-        my jset height 0
+        
+        
         my jset visible true
         return
     }
     
-
     constructor {width height} {
+        my initDefaults_Layer
         next
         my initFields_Layer
         my setLayerWidth $width
@@ -118,7 +120,7 @@ oo::define ::Layer {
 
     method setLayerWidth {width} {
         if {[expr {$width < 0}]} {
-            error [jexception IllegalArgumentException {}]
+            ::error [jexception IllegalArgumentException {}]
         }
         my jset width $width
     }
@@ -126,7 +128,7 @@ oo::define ::Layer {
 
     method setLayerHeight {height} {
         if {[expr {$height < 0}]} {
-            error [jexception IllegalArgumentException {}]
+            ::error [jexception IllegalArgumentException {}]
         }
         my jset height $height
     }
@@ -135,6 +137,7 @@ oo::define ::Layer {
     method toStringAppend {stringBuffer} {
     }
 }
+jregisterclass {org.allbinary.layer.Layer} ::Layer
 
 namespace eval ::Layer {
     variable IDValue {}

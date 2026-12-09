@@ -22,20 +22,22 @@ oo::class create ::Tokenizer {
 }
 
 oo::define ::Tokenizer {
-    method initFields_Tokenizer {} {
+    method initDefaults_Tokenizer {} {
         my jset sep {}
         my jset endSep {}
+    }
+    method initFields_Tokenizer {} {
         
         my jset endSep [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
     
-
     constructor {sep} {
+        my initDefaults_Tokenizer
         next
         my initFields_Tokenizer
         if {[expr {[[::TsUtil::getInstance] compareTo $sep [[::StringUtil::getInstance] jget EMPTY_STRING]] == 0}]} {
-            error [jexception Exception "Sep provided is not valid"]
+            ::error [jexception Exception "Sep provided is not valid"]
         }
         my jset sep $sep
     }
@@ -56,11 +58,11 @@ oo::define ::Tokenizer {
         set index 0
         set size [string length $string]
         while {[expr {$index < $size}]} {
-            set index [string first [my jget sep] $string]
+            set index [jstringfind $string [my jget sep] first $index]
             if {[expr {$index != [expr {-1}]}]} {
-                set end [string first [my jget endSep] $string]
+                set end [jstringfind $string [my jget endSep] first [jint [expr {$index + [string length [my jget sep]]}]]]
                 if {[expr {$end != [expr {-1}]}]} {
-                    $tokenList add [jsubstring $string [jint [expr {$index + [string length [my jget sep]]}]] [jint [expr {$end - ([jint [expr {[string length [my jget endSep]] - 1}]])}]]]
+                    $tokenList add [jsubstring $string [jint [expr {$index + [string length [my jget sep]]}]] [jint [expr {$end - [jint [expr {[string length [my jget endSep]] - 1}]]}]]]
                     set index [jint [expr {$end + [string length [my jget endSep]]}]]
                 } else {
                 }
@@ -76,7 +78,7 @@ oo::define ::Tokenizer {
         set index 0
         set end 0
         while {[expr {$index < [string length $string]}]} {
-            set end [string first [my jget sep] $string]
+            set end [jstringfind $string [my jget sep] first $index]
             if {[expr {$end != [expr {-1}]}]} {
                 $tokenVector add [jsubstring $string $index $end]
                 set index [jint [expr {$end + [string length [my jget sep]]}]]
@@ -96,7 +98,7 @@ oo::define ::Tokenizer {
         set size [$stringVector size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set string [[$stringVector jget objectArray] get $index]
-            set end [string first [my jget sep] $string]
+            set end [jstringfind $string [my jget sep] first]
             if {[expr {$end >= 0}]} {
                 $tokenHashtable put [jsubstring $string 0 $end] [jsubstring $string [jint [expr {$end + 1}]] [string length $string]]
             }
@@ -104,6 +106,7 @@ oo::define ::Tokenizer {
         return $tokenHashtable
     }
 }
+jregisterclass {org.allbinary.logic.string.tokens.Tokenizer} ::Tokenizer
 
 namespace eval ::Tokenizer {
 }

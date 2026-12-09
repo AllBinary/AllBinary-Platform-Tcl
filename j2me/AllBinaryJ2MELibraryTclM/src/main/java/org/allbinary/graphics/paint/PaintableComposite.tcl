@@ -23,14 +23,16 @@ oo::class create ::PaintableComposite {
 }
 
 oo::define ::PaintableComposite {
-    method initFields_PaintableComposite {} {
+    method initDefaults_PaintableComposite {} {
         my jset paintableArray {}
+    }
+    method initFields_PaintableComposite {} {
         
         return
     }
     
-
     constructor {paintableArray} {
+        my initDefaults_PaintableComposite
         next
         my initFields_PaintableComposite
         my jset paintableArray $paintableArray
@@ -50,6 +52,7 @@ oo::define ::PaintableComposite {
         }
     }
 }
+jregisterclass {org.allbinary.graphics.paint.PaintableComposite} ::PaintableComposite
 
 namespace eval ::PaintableComposite {
 }

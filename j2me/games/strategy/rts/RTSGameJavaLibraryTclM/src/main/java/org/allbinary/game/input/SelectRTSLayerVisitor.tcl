@@ -23,16 +23,19 @@ oo::class create ::SelectRTSLayerVisitor {
 }
 
 oo::define ::SelectRTSLayerVisitor {
+    method initDefaults_SelectRTSLayerVisitor {} {
+    }
     method initFields_SelectRTSLayerVisitor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_SelectRTSLayerVisitor
         next
         my initFields_SelectRTSLayerVisitor
     }
 }
+jregisterclass {org.allbinary.game.input.SelectRTSLayerVisitor} ::SelectRTSLayerVisitor
 
 namespace eval ::SelectRTSLayerVisitor {
 }

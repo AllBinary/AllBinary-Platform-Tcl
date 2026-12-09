@@ -22,15 +22,18 @@ oo::class create ::VectorAnimationFactoryInterface {
 }
 
 oo::define ::VectorAnimationFactoryInterface {
+    method initDefaults_VectorAnimationFactoryInterface {} {
+    }
     method initFields_VectorAnimationFactoryInterface {} {
         return
     }
     
 
     method getInstance {points basicColor} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.animation.VectorAnimationFactoryInterface} ::VectorAnimationFactoryInterface
 
 namespace eval ::VectorAnimationFactoryInterface {
 }

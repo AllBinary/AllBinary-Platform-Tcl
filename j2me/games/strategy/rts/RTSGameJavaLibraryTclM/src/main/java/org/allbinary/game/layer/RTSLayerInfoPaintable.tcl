@@ -23,14 +23,16 @@ oo::class create ::RTSLayerInfoPaintable {
 }
 
 oo::define ::RTSLayerInfoPaintable {
-    method initFields_RTSLayerInfoPaintable {} {
+    method initDefaults_RTSLayerInfoPaintable {} {
         my jset initUpdatePaintable {}
+    }
+    method initFields_RTSLayerInfoPaintable {} {
         my jset initUpdatePaintable [::NullInitUpdatePaintable::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_RTSLayerInfoPaintable
         next
         my initFields_RTSLayerInfoPaintable
     }
@@ -56,6 +58,7 @@ oo::define ::RTSLayerInfoPaintable {
         my jset initUpdatePaintable $hudPaintable
     }
 }
+jregisterclass {org.allbinary.game.layer.RTSLayerInfoPaintable} ::RTSLayerInfoPaintable
 
 namespace eval ::RTSLayerInfoPaintable {
 }

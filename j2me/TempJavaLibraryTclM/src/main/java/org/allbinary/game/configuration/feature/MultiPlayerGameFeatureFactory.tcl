@@ -10,13 +10,15 @@ oo::class create ::MultiPlayerGameFeatureFactory {
 }
 
 oo::define ::MultiPlayerGameFeatureFactory {
+    method initDefaults_MultiPlayerGameFeatureFactory {} {
+    }
     method initFields_MultiPlayerGameFeatureFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_MultiPlayerGameFeatureFactory
         next
         my initFields_MultiPlayerGameFeatureFactory
     }
@@ -25,6 +27,7 @@ oo::define ::MultiPlayerGameFeatureFactory {
     method addCommands {anyType} {
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory} ::MultiPlayerGameFeatureFactory
 
 namespace eval ::MultiPlayerGameFeatureFactory {
     variable instanceValue {}

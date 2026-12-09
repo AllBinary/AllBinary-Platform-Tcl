@@ -22,16 +22,18 @@ oo::class create ::GeographicMapCellPositionEventUtil {
 }
 
 oo::define ::GeographicMapCellPositionEventUtil {
-    method initFields_GeographicMapCellPositionEventUtil {} {
+    method initDefaults_GeographicMapCellPositionEventUtil {} {
         my jset geographicMapCellPositionEvent {}
         my jset geographicMapCellPositionEventHandler {}
+    }
+    method initFields_GeographicMapCellPositionEventUtil {} {
         
         my jset geographicMapCellPositionEventHandler [::GeographicMapCellPositionEventHandler::getInstance]
         return
     }
     
-
     constructor {anyType} {
+        my initDefaults_GeographicMapCellPositionEventUtil
         next
         my initFields_GeographicMapCellPositionEventUtil
         my jset geographicMapCellPositionEvent [::GeographicMapCellPositionEvent new $anyType [[::CellPositionFactory::getInstance] jget NONE]]
@@ -49,6 +51,7 @@ oo::define ::GeographicMapCellPositionEventUtil {
         [my jget geographicMapCellPositionEventHandler] fireRemoveEvent [my jget geographicMapCellPositionEvent]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventUtil} ::GeographicMapCellPositionEventUtil
 
 namespace eval ::GeographicMapCellPositionEventUtil {
 }

@@ -22,10 +22,12 @@ oo::class create ::LicenseServerInitFileUtil {
 }
 
 oo::define ::LicenseServerInitFileUtil {
-    method initFields_LicenseServerInitFileUtil {} {
+    method initDefaults_LicenseServerInitFileUtil {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset NULL_OUTPUT_STREAM {}
+    }
+    method initFields_LicenseServerInitFileUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset NULL_OUTPUT_STREAM [::SimpleFileUtil::nullOutputStream]
@@ -33,6 +35,7 @@ oo::define ::LicenseServerInitFileUtil {
     }
 
     constructor {} {
+        my initDefaults_LicenseServerInitFileUtil
         next
         my initFields_LicenseServerInitFileUtil
     }
@@ -47,7 +50,8 @@ oo::define ::LicenseServerInitFileUtil {
             } else {
                 my write
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget INIT] $e
         }
     }
@@ -74,13 +78,15 @@ oo::define ::LicenseServerInitFileUtil {
             }
             [my jget logUtil] putF [string cat "Wrote Bytes: " [jstr $index]] [self] [[my jget commonStrings] jget INIT]
             $fileOutputStream flush
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget INIT] $e
         } finally {
             [::StreamUtil::getInstance] close $fileOutputStream
         }
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LicenseServerInitFileUtil} ::LicenseServerInitFileUtil
 
 namespace eval ::LicenseServerInitFileUtil {
 }

@@ -23,15 +23,17 @@ oo::class create ::TimeStampUtil {
 }
 
 oo::define ::TimeStampUtil {
-    method initFields_TimeStampUtil {} {
+    method initDefaults_TimeStampUtil {} {
         my jset simpleDataFormat {}
+    }
+    method initFields_TimeStampUtil {} {
         my jset simpleDataFormat [::SimpleDateFormat new "yyyy-MM-dd HH:mm:ss.SSS"]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TimeStampUtil
         next
         my initFields_TimeStampUtil
     }
@@ -43,6 +45,7 @@ oo::define ::TimeStampUtil {
         return [[my jget simpleDataFormat] format $date]
     }
 }
+jregisterclass {org.allbinary.time.TimeStampUtil} ::TimeStampUtil
 
 namespace eval ::TimeStampUtil {
     variable instanceValue {}

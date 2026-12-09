@@ -23,17 +23,20 @@ oo::class create ::DownOrientationInputToGameKeyEventAction {
 }
 
 oo::define ::DownOrientationInputToGameKeyEventAction {
+    method initDefaults_DownOrientationInputToGameKeyEventAction {} {
+    }
     method initFields_DownOrientationInputToGameKeyEventAction {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_DownOrientationInputToGameKeyEventAction
         next "Down Action" [[::OrientationMotionGestureFactory::getInstance] jget DOWN] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
         my initFields_DownOrientationInputToGameKeyEventAction
     }
 }
+jregisterclass {org.allbinary.input.motion.gyro.action.DownOrientationInputToGameKeyEventAction} ::DownOrientationInputToGameKeyEventAction
 
 namespace eval ::DownOrientationInputToGameKeyEventAction {
     variable instanceValue {}

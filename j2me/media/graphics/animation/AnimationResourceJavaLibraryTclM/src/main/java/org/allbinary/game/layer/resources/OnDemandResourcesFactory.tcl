@@ -22,11 +22,14 @@ oo::class create ::OnDemandResourcesFactory {
 }
 
 oo::define ::OnDemandResourcesFactory {
+    method initDefaults_OnDemandResourcesFactory {} {
+    }
     method initFields_OnDemandResourcesFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OnDemandResourcesFactory
         next
         my initFields_OnDemandResourcesFactory
     }
@@ -41,6 +44,7 @@ oo::define ::OnDemandResourcesFactory {
         return [::OnDemandResources::staticGet_NULL_ON_DEMAND_RESOURCES]
     }
 }
+jregisterclass {org.allbinary.game.layer.resources.OnDemandResourcesFactory} ::OnDemandResourcesFactory
 
 namespace eval ::OnDemandResourcesFactory {
 }

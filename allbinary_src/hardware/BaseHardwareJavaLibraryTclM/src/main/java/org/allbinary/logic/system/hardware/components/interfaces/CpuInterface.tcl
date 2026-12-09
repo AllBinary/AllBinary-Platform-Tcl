@@ -22,55 +22,58 @@ oo::class create ::CpuInterface {
 }
 
 oo::define ::CpuInterface {
+    method initDefaults_CpuInterface {} {
+    }
     method initFields_CpuInterface {} {
         return
     }
     
 
     method getProcessor {} {
-        error [jexception AbstractMethodError getProcessor]
+        ::error [jexception AbstractMethodError getProcessor]
     }
     
 
     method getVendorId {} {
-        error [jexception AbstractMethodError getVendorId]
+        ::error [jexception AbstractMethodError getVendorId]
     }
     
 
     method getCpuFamily {} {
-        error [jexception AbstractMethodError getCpuFamily]
+        ::error [jexception AbstractMethodError getCpuFamily]
     }
     
 
     method getModel {} {
-        error [jexception AbstractMethodError getModel]
+        ::error [jexception AbstractMethodError getModel]
     }
     
 
     method getModelName {} {
-        error [jexception AbstractMethodError getModelName]
+        ::error [jexception AbstractMethodError getModelName]
     }
     
 
     method getStepping {} {
-        error [jexception AbstractMethodError getStepping]
+        ::error [jexception AbstractMethodError getStepping]
     }
     
 
     method getCpuSpeed {} {
-        error [jexception AbstractMethodError getCpuSpeed]
+        ::error [jexception AbstractMethodError getCpuSpeed]
     }
     
 
     method getCacheSize {} {
-        error [jexception AbstractMethodError getCacheSize]
+        ::error [jexception AbstractMethodError getCacheSize]
     }
     
 
     method compareTo {cpuInterface} {
-        error [jexception AbstractMethodError compareTo]
+        ::error [jexception AbstractMethodError compareTo]
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.interfaces.CpuInterface} ::CpuInterface
 
 namespace eval ::CpuInterface {
 }

@@ -22,16 +22,18 @@ oo::class create ::HighScoreCommandsBaseFactory {
 }
 
 oo::define ::HighScoreCommandsBaseFactory {
-    method initFields_HighScoreCommandsBaseFactory {} {
+    method initDefaults_HighScoreCommandsBaseFactory {} {
         my jset logUtil {}
         my jset HIGH_SCORE_COMMANDS {}
+    }
+    method initFields_HighScoreCommandsBaseFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {HIGH_SCORE_COMMANDS} {
+        my initDefaults_HighScoreCommandsBaseFactory
         next
         my initFields_HighScoreCommandsBaseFactory
         my jset HIGH_SCORE_COMMANDS $HIGH_SCORE_COMMANDS
@@ -54,9 +56,10 @@ oo::define ::HighScoreCommandsBaseFactory {
                 return $index
             }
         }
-        error [jexception Exception "No Such Command"]
+        ::error [jexception Exception "No Such Command"]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoreCommandsBaseFactory} ::HighScoreCommandsBaseFactory
 
 namespace eval ::HighScoreCommandsBaseFactory {
 }

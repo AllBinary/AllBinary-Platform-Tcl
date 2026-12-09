@@ -23,12 +23,14 @@ oo::class create ::NoBasicConstantVelocityMovement {
 }
 
 oo::define ::NoBasicConstantVelocityMovement {
+    method initDefaults_NoBasicConstantVelocityMovement {} {
+    }
     method initFields_NoBasicConstantVelocityMovement {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NoBasicConstantVelocityMovement
         next [::BasicDecimal::staticGet_ZERO_BIGDECIMAL] [::BasicVelocityProperties new]
         my initFields_NoBasicConstantVelocityMovement
     }
@@ -37,6 +39,7 @@ oo::define ::NoBasicConstantVelocityMovement {
     method process {layer} {
     }
 }
+jregisterclass {org.allbinary.physics.movement.NoBasicConstantVelocityMovement} ::NoBasicConstantVelocityMovement
 
 namespace eval ::NoBasicConstantVelocityMovement {
 }

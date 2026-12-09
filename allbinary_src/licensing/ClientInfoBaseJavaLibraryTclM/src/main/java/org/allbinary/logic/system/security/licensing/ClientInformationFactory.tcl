@@ -22,11 +22,14 @@ oo::class create ::ClientInformationFactory {
 }
 
 oo::define ::ClientInformationFactory {
+    method initDefaults_ClientInformationFactory {} {
+    }
     method initFields_ClientInformationFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ClientInformationFactory
         next
         my initFields_ClientInformationFactory
     }
@@ -40,6 +43,7 @@ oo::define ::ClientInformationFactory {
         return [::ClientInformation new [$stringUtil jget NULL_STRING] [$stringUtil jget NULL_STRING] [$stringUtil jget NULL_STRING] [$stringUtil jget NULL_STRING]]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.ClientInformationFactory} ::ClientInformationFactory
 
 namespace eval ::ClientInformationFactory {
 }

@@ -22,13 +22,16 @@ oo::class create ::OpenGLESGraphicsCompositeFactory {
 }
 
 oo::define ::OpenGLESGraphicsCompositeFactory {
-    method initFields_OpenGLESGraphicsCompositeFactory {} {
+    method initDefaults_OpenGLESGraphicsCompositeFactory {} {
         my jset openGLESGraphicsFactory {}
+    }
+    method initFields_OpenGLESGraphicsCompositeFactory {} {
         my jset openGLESGraphicsFactory [::OpenGLESGraphicsFactory new]
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLESGraphicsCompositeFactory
         next
         my initFields_OpenGLESGraphicsCompositeFactory
     }
@@ -44,6 +47,7 @@ oo::define ::OpenGLESGraphicsCompositeFactory {
         return [my jget openGLESGraphicsFactory]
     }
 }
+jregisterclass {org.allbinary.device.OpenGLESGraphicsCompositeFactory} ::OpenGLESGraphicsCompositeFactory
 
 namespace eval ::OpenGLESGraphicsCompositeFactory {
     variable instanceValue {}

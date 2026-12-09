@@ -23,12 +23,14 @@ oo::class create ::ComboSequenceAI {
 }
 
 oo::define ::ComboSequenceAI {
+    method initDefaults_ComboSequenceAI {} {
+    }
     method initFields_ComboSequenceAI {} {
         return
     }
     
-
     constructor {artificialIntelligenceInterface ownerLayerInterface gameInput} {
+        my initDefaults_ComboSequenceAI
         next $artificialIntelligenceInterface $ownerLayerInterface $gameInput
         my initFields_ComboSequenceAI
     }
@@ -39,10 +41,11 @@ oo::define ::ComboSequenceAI {
         set size [$artificialIntelligenceInterfaceArray length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             my setIndex $index
-            next $allBinaryLayerManager
+            my [jsupermethod [self class] processAI] $allBinaryLayerManager
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.sequence.ComboSequenceAI} ::ComboSequenceAI
 
 namespace eval ::ComboSequenceAI {
 }

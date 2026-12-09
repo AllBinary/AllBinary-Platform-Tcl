@@ -22,11 +22,14 @@ oo::class create ::MotionRecognizer {
 }
 
 oo::define ::MotionRecognizer {
+    method initDefaults_MotionRecognizer {} {
+    }
     method initFields_MotionRecognizer {} {
         return
     }
 
     constructor {} {
+        my initDefaults_MotionRecognizer
         next
         my initFields_MotionRecognizer
     }
@@ -43,6 +46,7 @@ oo::define ::MotionRecognizer {
     method processDraggedMotionEvent {x y deviceId modifiers} {
     }
 }
+jregisterclass {org.allbinary.input.motion.MotionRecognizer} ::MotionRecognizer
 
 namespace eval ::MotionRecognizer {
 }

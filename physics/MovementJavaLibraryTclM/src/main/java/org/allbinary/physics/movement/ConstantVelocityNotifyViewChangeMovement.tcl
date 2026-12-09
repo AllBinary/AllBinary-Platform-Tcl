@@ -23,37 +23,43 @@ oo::class create ::ConstantVelocityNotifyViewChangeMovement {
 }
 
 oo::define ::ConstantVelocityNotifyViewChangeMovement {
-    method initFields_ConstantVelocityNotifyViewChangeMovement {} {
+    method initDefaults_ConstantVelocityNotifyViewChangeMovement {} {
         my jset basicVelocityProperties {}
         my jset speedBasicDecimal {}
         my jset axisMathVectorUtil {}
+    }
+    method initFields_ConstantVelocityNotifyViewChangeMovement {} {
         
         
         my jset axisMathVectorUtil [::AxisMathVectorUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_ConstantVelocityNotifyViewChangeMovement
         next
         my initFields_ConstantVelocityNotifyViewChangeMovement
         my jset speedBasicDecimal [::BasicDecimal::staticGet_ZERO_BIGDECIMAL]
         my jset basicVelocityProperties [::BasicVelocityProperties new]
     }
     
-
-    method init {speedBasicDecimal angle otherAngle} {
+    method init {args} {
+        if {[llength $args] == 3} {
+            lassign $args speedBasicDecimal angle otherAngle
         my jset speedBasicDecimal $speedBasicDecimal
         set angleFactory [::AngleFactory::getInstance]
         [my jget basicVelocityProperties] setVelocityWithBigDecimal $speedBasicDecimal [$angleFactory getAt $angle] [$angleFactory getAt $otherAngle]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method moveOutsideRadius {layer radius angle otherAngle} {
         set scaleFactorValue [[my jget speedBasicDecimal] getScaledFactorValue]
-        set xVector [jint ([expr {[[my jget axisMathVectorUtil] calculateX $radius $angle] / $scaleFactorValue}])]
-        set yVector [jint ([expr {[[my jget axisMathVectorUtil] calculateY $radius $angle] / $scaleFactorValue}])]
-        set zVector [jint ([expr {[[my jget axisMathVectorUtil] calculateZ $radius $otherAngle] / $scaleFactorValue}])]
+        set xVector [jint [jdiv [[my jget axisMathVectorUtil] calculateX $radius $angle] $scaleFactorValue]]
+        set yVector [jint [jdiv [[my jget axisMathVectorUtil] calculateY $radius $angle] $scaleFactorValue]]
+        set zVector [jint [jdiv [[my jget axisMathVectorUtil] calculateZ $radius $otherAngle] $scaleFactorValue]]
         $layer moveDXYZ $xVector $yVector $zVector
     }
     
@@ -73,6 +79,7 @@ oo::define ::ConstantVelocityNotifyViewChangeMovement {
         [my jget basicVelocityProperties] zero
     }
 }
+jregisterclass {org.allbinary.physics.movement.ConstantVelocityNotifyViewChangeMovement} ::ConstantVelocityNotifyViewChangeMovement
 
 namespace eval ::ConstantVelocityNotifyViewChangeMovement {
 }

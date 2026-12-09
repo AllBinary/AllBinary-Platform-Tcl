@@ -23,11 +23,14 @@ oo::class create ::DesktopGameInputMapping {
 }
 
 oo::define ::DesktopGameInputMapping {
+    method initDefaults_DesktopGameInputMapping {} {
+    }
     method initFields_DesktopGameInputMapping {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DesktopGameInputMapping
         next
         my initFields_DesktopGameInputMapping
     }
@@ -37,6 +40,7 @@ oo::define ::DesktopGameInputMapping {
         return [[::DesktopDefaultGameInputMapping new] getInputMapping]
     }
 }
+jregisterclass {org.allbinary.game.input.DesktopGameInputMapping} ::DesktopGameInputMapping
 
 namespace eval ::DesktopGameInputMapping {
 }

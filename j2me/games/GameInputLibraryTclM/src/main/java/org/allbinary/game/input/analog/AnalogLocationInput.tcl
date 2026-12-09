@@ -10,22 +10,24 @@ oo::class create ::AnalogLocationInput {
 }
 
 oo::define ::AnalogLocationInput {
-    method initFields_AnalogLocationInput {} {
+    method initDefaults_AnalogLocationInput {} {
         my jset playerId 0
         my jset customGPoint {}
         my jset rz 0
         my jset rightTrigger 0
         my jset leftTrigger 0
+    }
+    method initFields_AnalogLocationInput {} {
         
         
-        my jset rz 0
-        my jset rightTrigger 0
-        my jset leftTrigger 0
+        
+        
+        
         return
     }
     
-
     constructor {playerId} {
+        my initDefaults_AnalogLocationInput
         next
         my initFields_AnalogLocationInput
         my jset playerId $playerId
@@ -72,6 +74,7 @@ oo::define ::AnalogLocationInput {
         my jset leftTrigger $leftTrigger
     }
 }
+jregisterclass {org.allbinary.game.input.analog.AnalogLocationInput} ::AnalogLocationInput
 
 namespace eval ::AnalogLocationInput {
     variable NULL_ANALOG_LOCATION_INPUTValue {}

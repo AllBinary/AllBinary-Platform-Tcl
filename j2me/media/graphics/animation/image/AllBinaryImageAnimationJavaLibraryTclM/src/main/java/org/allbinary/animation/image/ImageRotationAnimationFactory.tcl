@@ -23,14 +23,16 @@ oo::class create ::ImageRotationAnimationFactory {
 }
 
 oo::define ::ImageRotationAnimationFactory {
-    method initFields_ImageRotationAnimationFactory {} {
+    method initDefaults_ImageRotationAnimationFactory {} {
         my jset angleIncrement 0
+    }
+    method initFields_ImageRotationAnimationFactory {} {
         
         return
     }
     
-
     constructor {image width height dx dy angleIncrement animationBehaviorFactory} {
+        my initDefaults_ImageRotationAnimationFactory
         next $image [::PrimitiveIntUtil::getArrayInstance] $width $height 0 0 $animationBehaviorFactory
         my initFields_ImageRotationAnimationFactory
         my jset angleIncrement $angleIncrement
@@ -53,6 +55,7 @@ oo::define ::ImageRotationAnimationFactory {
         return [my jget angleIncrement]
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageRotationAnimationFactory} ::ImageRotationAnimationFactory
 
 namespace eval ::ImageRotationAnimationFactory {
 }

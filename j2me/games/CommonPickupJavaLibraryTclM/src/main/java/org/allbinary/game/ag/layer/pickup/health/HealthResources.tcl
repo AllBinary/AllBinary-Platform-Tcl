@@ -22,19 +22,22 @@ oo::class create ::HealthResources {
 }
 
 oo::define ::HealthResources {
-    method initFields_HealthResources {} {
+    method initDefaults_HealthResources {} {
         my jset RESOURCE {}
+    }
+    method initFields_HealthResources {} {
         my jset RESOURCE "health_drop_20_by_20.png"
         return
     }
     
-
     constructor {} {
+        my initDefaults_HealthResources
         next
         my initFields_HealthResources
     }
     
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.health.HealthResources} ::HealthResources
 
 namespace eval ::HealthResources {
     variable SINGLETONValue {}

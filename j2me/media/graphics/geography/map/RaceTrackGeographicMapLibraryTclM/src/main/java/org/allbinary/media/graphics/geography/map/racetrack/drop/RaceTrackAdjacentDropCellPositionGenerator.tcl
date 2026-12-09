@@ -23,23 +23,25 @@ oo::class create ::RaceTrackAdjacentDropCellPositionGenerator {
 }
 
 oo::define ::RaceTrackAdjacentDropCellPositionGenerator {
-    method initFields_RaceTrackAdjacentDropCellPositionGenerator {} {
+    method initDefaults_RaceTrackAdjacentDropCellPositionGenerator {} {
         my jset layerCoveringCellPositionsUtil {}
         my jset groupCommonFactory {}
         my jset surroundingCellPositions {}
         my jset hashtable {}
         my jset geographicMapDirectionUtil {}
+    }
+    method initFields_RaceTrackAdjacentDropCellPositionGenerator {} {
         my jset layerCoveringCellPositionsUtil [::LayerCoveringCellPositionsUtil::getInstance]
         my jset groupCommonFactory [::GroupCommonFactory::getInstance]
-        my jset surroundingCellPositions [jarray 4 {}]
+        my jset surroundingCellPositions [jarray 4 {} {ClassOrInterfaceType}]
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
         my jset geographicMapDirectionUtil [::GeographicMapDirectionUtil::getInstance]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_RaceTrackAdjacentDropCellPositionGenerator
         next
         my initFields_RaceTrackAdjacentDropCellPositionGenerator
     }
@@ -67,10 +69,14 @@ oo::define ::RaceTrackAdjacentDropCellPositionGenerator {
         return $nonRoadGeographicMapCellPosition
     }
     
-
-    method update {allBinaryGameLayerManager geographicMapInterface} {
+    method update {args} {
+        if {[llength $args] == 2} {
+            lassign $args allBinaryGameLayerManager geographicMapInterface
         [my jget hashtable] put [::AllBinaryGameLayerManager::staticGet_ID] $allBinaryGameLayerManager
-        next $allBinaryGameLayerManager $geographicMapInterface
+        my [jsupermethod [self class] update] $allBinaryGameLayerManager $geographicMapInterface
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -111,6 +117,7 @@ oo::define ::RaceTrackAdjacentDropCellPositionGenerator {
         }
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackAdjacentDropCellPositionGenerator} ::RaceTrackAdjacentDropCellPositionGenerator
 
 namespace eval ::RaceTrackAdjacentDropCellPositionGenerator {
     variable SINGLETONValue {}

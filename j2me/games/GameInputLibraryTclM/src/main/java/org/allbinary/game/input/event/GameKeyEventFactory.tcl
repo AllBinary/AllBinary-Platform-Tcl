@@ -22,12 +22,14 @@ oo::class create ::GameKeyEventFactory {
 }
 
 oo::define ::GameKeyEventFactory {
-    method initFields_GameKeyEventFactory {} {
+    method initDefaults_GameKeyEventFactory {} {
         my jset logUtil {}
         my jset TOUCH_BUTTON_SOURCE_ID 0
         my jset MOTION_GESTURE_SOURCE_ID 0
         my jset MAX_SOURCES 0
         my jset ARRAY {}
+    }
+    method initFields_GameKeyEventFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset TOUCH_BUTTON_SOURCE_ID 2
         my jset MOTION_GESTURE_SOURCE_ID 3
@@ -37,8 +39,8 @@ oo::define ::GameKeyEventFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_GameKeyEventFactory
         next
         my initFields_GameKeyEventFactory
     }
@@ -66,6 +68,7 @@ oo::define ::GameKeyEventFactory {
         return $gameKeyEvent
     }
 }
+jregisterclass {org.allbinary.game.input.event.GameKeyEventFactory} ::GameKeyEventFactory
 
 namespace eval ::GameKeyEventFactory {
     variable instanceValue {}

@@ -10,11 +10,14 @@ oo::class create ::CompleteMotionGestureInputEventListener {
 }
 
 oo::define ::CompleteMotionGestureInputEventListener {
+    method initDefaults_CompleteMotionGestureInputEventListener {} {
+    }
     method initFields_CompleteMotionGestureInputEventListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_CompleteMotionGestureInputEventListener
         next
         my initFields_CompleteMotionGestureInputEventListener
     }
@@ -27,6 +30,7 @@ oo::define ::CompleteMotionGestureInputEventListener {
     method onCompleteMotionGestureInputEvent {completeMotionGestureInputEvent} {
     }
 }
+jregisterclass {org.allbinary.game.input.CompleteMotionGestureInputEventListener} ::CompleteMotionGestureInputEventListener {::CompleteMotionGestureInputEventListenerInterface}
 
 namespace eval ::CompleteMotionGestureInputEventListener {
 }

@@ -23,16 +23,20 @@ oo::class create ::LayerManagerNoDebug {
 }
 
 oo::define ::LayerManagerNoDebug {
+    method initDefaults_LayerManagerNoDebug {} {
+    }
     method initFields_LayerManagerNoDebug {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LayerManagerNoDebug
         next
         my initFields_LayerManagerNoDebug
     }
     
 }
+jregisterclass {org.allbinary.layer.LayerManagerNoDebug} ::LayerManagerNoDebug
 
 namespace eval ::LayerManagerNoDebug {
     variable instanceValue {}

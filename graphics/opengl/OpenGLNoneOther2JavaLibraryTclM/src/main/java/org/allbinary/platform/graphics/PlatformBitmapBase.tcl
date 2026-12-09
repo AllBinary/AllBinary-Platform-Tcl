@@ -22,15 +22,18 @@ oo::class create ::PlatformBitmapBase {
 }
 
 oo::define ::PlatformBitmapBase {
-    method initFields_PlatformBitmapBase {} {
+    method initDefaults_PlatformBitmapBase {} {
         my jset alpha 0
         my jset basicColor {}
+    }
+    method initFields_PlatformBitmapBase {} {
         my jset alpha 255
         my jset basicColor [[::BasicColorFactory::getInstance] jget NULL_COLOR]
         return
     }
 
     constructor {} {
+        my initDefaults_PlatformBitmapBase
         next
         my initFields_PlatformBitmapBase
     }
@@ -50,6 +53,7 @@ oo::define ::PlatformBitmapBase {
         return [::NullImage::staticGet_NULL_IMAGE]
     }
 }
+jregisterclass {org.allbinary.platform.graphics.PlatformBitmapBase} ::PlatformBitmapBase
 
 namespace eval ::PlatformBitmapBase {
     variable NULL_PLATFORM_BITMAP_BASEValue {}

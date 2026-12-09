@@ -23,16 +23,18 @@ oo::class create ::LurchAI {
 }
 
 oo::define ::LurchAI {
+    method initDefaults_LurchAI {} {
+        my jset currentRelativeAngle 0
+        my jset currentSpeed 0
+    }
     method initFields_LurchAI {} {
         my jset currentRelativeAngle 0
-        my jset currentSpeed 0
-        my jset currentRelativeAngle 0
-        my jset currentSpeed 0
+        
         return
     }
     
-
     constructor {ownerLayerInterface gameInput} {
+        my initDefaults_LurchAI
         next $ownerLayerInterface $gameInput
         my initFields_LurchAI
     }
@@ -46,11 +48,11 @@ oo::define ::LurchAI {
         }
         set ownerLayerInterface [my getOwnerLayerInterface]
         set x [$ownerLayerInterface getXP]
-        if {[expr {[expr {[$ownerLayerInterface getXP] - [my jget currentSpeed]}] <= 0}]} {
+        if {[expr {[jint [expr {[$ownerLayerInterface getXP] - [my jget currentSpeed]}]] <= 0}]} {
             my reverse
             my drop
         }
-        if {[expr {[expr {[$ownerLayerInterface getX2] + [my jget currentSpeed]}] > [[::DisplayInfoSingleton::getInstance] getLastWidth]}]} {
+        if {[expr {[jint [expr {[$ownerLayerInterface getX2] + [my jget currentSpeed]}]] > [[::DisplayInfoSingleton::getInstance] getLastWidth]}]} {
             my reverse
             my accelerate
             my drop
@@ -62,9 +64,9 @@ oo::define ::LurchAI {
         }
         $ownerLayerInterface setPosition $x [$ownerLayerInterface getYP] [$ownerLayerInterface getZP]
         if {[expr {[my jget currentRelativeAngle] == 0}]} {
-            next [::Canvas::staticGet_KEY_NUM0]
+            my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_NUM0]
         } elseif {[expr {[my jget currentRelativeAngle] == 180}]} {
-            next [::Canvas::staticGet_KEY_POUND]
+            my [jsupermethod [self class] processKeyAI] [::Canvas::staticGet_KEY_POUND]
         }
     }
     
@@ -88,14 +90,15 @@ oo::define ::LurchAI {
     method drop {} {
         set ownerLayerInterface [my getOwnerLayerInterface]
         set y [$ownerLayerInterface getYP]
-        if {[expr {[expr {[$ownerLayerInterface getY2] + [$ownerLayerInterface getHeight]}] > [[::DisplayInfoSingleton::getInstance] getLastHeight]}]} {
+        if {[expr {[jint [expr {[$ownerLayerInterface getY2] + [$ownerLayerInterface getHeight]}]] > [[::DisplayInfoSingleton::getInstance] getLastHeight]}]} {
             set y 0
         } else {
-            set y [jint [expr {$y + [expr {[$ownerLayerInterface getHeight] + 1}]}]]
+            set y [jint [expr {$y + [jint [expr {[$ownerLayerInterface getHeight] + 1}]]}]]
         }
         $ownerLayerInterface setPosition [$ownerLayerInterface getXP] $y [$ownerLayerInterface getZP]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.tactical.LurchAI} ::LurchAI
 
 namespace eval ::LurchAI {
 }

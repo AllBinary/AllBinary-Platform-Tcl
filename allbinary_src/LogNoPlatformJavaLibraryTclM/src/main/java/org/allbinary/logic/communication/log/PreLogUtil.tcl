@@ -23,12 +23,14 @@ oo::class create ::PreLogUtil {
 }
 
 oo::define ::PreLogUtil {
+    method initDefaults_PreLogUtil {} {
+    }
     method initFields_PreLogUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_PreLogUtil
         next
         my initFields_PreLogUtil
     }
@@ -36,16 +38,17 @@ oo::define ::PreLogUtil {
     
     
 }
+jregisterclass {org.allbinary.logic.communication.log.PreLogUtil} ::PreLogUtil
 
 namespace eval ::PreLogUtil {
     proc put {specialMessage anyType functionName} {
         ::PreLogUtil::putOE $specialMessage $anyType $functionName [[::NullUtil::getInstance] jget NULL_OBJECT]
     }
     proc putOE {specialMessage anyType functionName exception} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     proc putSE {specialMessage className functionName exception} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
 

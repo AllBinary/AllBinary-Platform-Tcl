@@ -23,15 +23,17 @@ oo::class create ::BasicProjectileWeaponPart {
 }
 
 oo::define ::BasicProjectileWeaponPart {
-    method initFields_BasicProjectileWeaponPart {} {
+    method initDefaults_BasicProjectileWeaponPart {} {
         my jset weaponLayerCircularStaticPool {}
+    }
+    method initFields_BasicProjectileWeaponPart {} {
         
         return
     }
     
     
-
     constructor {animationInterface sourceLayerInterface weaponLayerCircularStaticPool weaponProperties scoreableInterface relativeRelationship} {
+        my initDefaults_BasicProjectileWeaponPart
         next $animationInterface $sourceLayerInterface $weaponProperties $scoreableInterface $relativeRelationship
         my initFields_BasicProjectileWeaponPart
         my jset weaponLayerCircularStaticPool $weaponLayerCircularStaticPool
@@ -43,6 +45,7 @@ oo::define ::BasicProjectileWeaponPart {
         $allbinaryLayerManager append $weaponLayer
     }
 }
+jregisterclass {org.allbinary.game.part.weapon.BasicProjectileWeaponPart} ::BasicProjectileWeaponPart
 
 namespace eval ::BasicProjectileWeaponPart {
     proc createBasicProjectileWeaponPart {animationInterface weaponLayerCircularStaticPool} {

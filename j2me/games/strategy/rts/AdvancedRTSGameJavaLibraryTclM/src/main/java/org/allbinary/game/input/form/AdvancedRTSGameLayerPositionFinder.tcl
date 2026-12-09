@@ -22,13 +22,15 @@ oo::class create ::AdvancedRTSGameLayerPositionFinder {
 }
 
 oo::define ::AdvancedRTSGameLayerPositionFinder {
+    method initDefaults_AdvancedRTSGameLayerPositionFinder {} {
+    }
     method initFields_AdvancedRTSGameLayerPositionFinder {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_AdvancedRTSGameLayerPositionFinder
         next
         my initFields_AdvancedRTSGameLayerPositionFinder
     }
@@ -42,6 +44,7 @@ oo::define ::AdvancedRTSGameLayerPositionFinder {
         return $layerInterface
     }
 }
+jregisterclass {org.allbinary.game.input.form.AdvancedRTSGameLayerPositionFinder} ::AdvancedRTSGameLayerPositionFinder {::LayerPositionFinderInterface}
 
 namespace eval ::AdvancedRTSGameLayerPositionFinder {
     variable instanceValue {}

@@ -23,14 +23,16 @@ oo::class create ::DemoGameMidletEvent {
 }
 
 oo::define ::DemoGameMidletEvent {
-    method initFields_DemoGameMidletEvent {} {
+    method initDefaults_DemoGameMidletEvent {} {
         my jset demoGameMidletState {}
+    }
+    method initFields_DemoGameMidletEvent {} {
         
         return
     }
     
-
     constructor {anyType demoGameMidletState} {
+        my initDefaults_DemoGameMidletEvent
         next $anyType
         my initFields_DemoGameMidletEvent
         my jset demoGameMidletState $demoGameMidletState
@@ -51,6 +53,7 @@ oo::define ::DemoGameMidletEvent {
         return [my jget demoGameMidletState]
     }
 }
+jregisterclass {org.allbinary.game.midlet.DemoGameMidletEvent} ::DemoGameMidletEvent
 
 namespace eval ::DemoGameMidletEvent {
 }

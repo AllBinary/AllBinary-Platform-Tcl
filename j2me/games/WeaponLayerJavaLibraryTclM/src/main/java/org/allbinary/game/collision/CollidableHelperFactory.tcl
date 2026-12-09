@@ -22,16 +22,20 @@ oo::class create ::CollidableHelperFactory {
 }
 
 oo::define ::CollidableHelperFactory {
+    method initDefaults_CollidableHelperFactory {} {
+    }
     method initFields_CollidableHelperFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_CollidableHelperFactory
         next
         my initFields_CollidableHelperFactory
     }
     
 }
+jregisterclass {org.allbinary.game.collision.CollidableHelperFactory} ::CollidableHelperFactory
 
 namespace eval ::CollidableHelperFactory {
     proc getInstance {} {

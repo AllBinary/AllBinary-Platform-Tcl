@@ -22,15 +22,18 @@ oo::class create ::PartFactoryInterface {
 }
 
 oo::define ::PartFactoryInterface {
+    method initDefaults_PartFactoryInterface {} {
+    }
     method initFields_PartFactoryInterface {} {
         return
     }
     
 
     method getInstance {sourceLayerInterface relativeRelationship} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.game.part.PartFactoryInterface} ::PartFactoryInterface
 
 namespace eval ::PartFactoryInterface {
 }

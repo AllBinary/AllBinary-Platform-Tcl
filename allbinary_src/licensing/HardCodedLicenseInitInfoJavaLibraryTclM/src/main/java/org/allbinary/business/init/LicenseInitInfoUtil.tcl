@@ -22,11 +22,13 @@ oo::class create ::LicenseInitInfoUtil {
 }
 
 oo::define ::LicenseInitInfoUtil {
-    method initFields_LicenseInitInfoUtil {} {
+    method initDefaults_LicenseInitInfoUtil {} {
         my jset INITFILENAME {}
         my jset ABOUT {}
         my jset PRIVACY_POLICY {}
         my jset OFFICIAL_ALLBINARY_SERVICES_SERVER {}
+    }
+    method initFields_LicenseInitInfoUtil {} {
         my jset INITFILENAME "licenseinitdata.dat"
         my jset ABOUT "about"
         my jset PRIVACY_POLICY "privacy_policy"
@@ -39,8 +41,8 @@ oo::define ::LicenseInitInfoUtil {
     method setFilePath {filePath} {
     }
     
-
     constructor {} {
+        my initDefaults_LicenseInitInfoUtil
         next
         my initFields_LicenseInitInfoUtil
     }
@@ -62,6 +64,7 @@ oo::define ::LicenseInitInfoUtil {
         return $licenseInitInfo
     }
 }
+jregisterclass {org.allbinary.business.init.LicenseInitInfoUtil} ::LicenseInitInfoUtil
 
 namespace eval ::LicenseInitInfoUtil {
     variable instanceValue {}

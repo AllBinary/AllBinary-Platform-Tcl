@@ -23,20 +23,22 @@ oo::class create ::BasicPlayer {
 }
 
 oo::define ::BasicPlayer {
-    method initFields_BasicPlayer {} {
+    method initDefaults_BasicPlayer {} {
         my jset listenersList {}
         my jset timeBase {}
         my jset stateP 0
         my jset loopCountP 0
+    }
+    method initFields_BasicPlayer {} {
         my jset listenersList [::BasicArrayListD new]
-        my jset timeBase {}
-        my jset stateP 0
-        my jset loopCountP 0
+        
+        
+        
         return
     }
     
-
     constructor {} {
+        my initDefaults_BasicPlayer
         next
         my initFields_BasicPlayer
         my setLoopCount 0
@@ -55,7 +57,7 @@ oo::define ::BasicPlayer {
     
 
     method getControls {} {
-        return [jarray 0 {}]
+        return [jarray 0 {} {ClassOrInterfaceType}]
     }
     
 
@@ -145,6 +147,7 @@ oo::define ::BasicPlayer {
     method setVolume {leftVolume rightVolume} {
     }
 }
+jregisterclass {org.allbinary.media.audio.BasicPlayer} ::BasicPlayer {::Player ::TimeBaseInterface ::Controllable2}
 
 namespace eval ::BasicPlayer {
     variable CONTROL_TYPEValue {}
@@ -164,6 +167,12 @@ namespace eval ::BasicPlayer {
         set CONTROL_TYPESet 1
         set CONTROL_TYPEValue $value
     }
+    proc staticGet_UNREALIZED {} {::Player::staticGet_UNREALIZED}
+    proc staticGet_REALIZED {} {::Player::staticGet_REALIZED}
+    proc staticGet_PREFETCHED {} {::Player::staticGet_PREFETCHED}
+    proc staticGet_STARTED {} {::Player::staticGet_STARTED}
+    proc staticGet_CLOSED {} {::Player::staticGet_CLOSED}
+    proc staticGet_TIME_UNKNOWN {} {::Player::staticGet_TIME_UNKNOWN}
 }
 
 

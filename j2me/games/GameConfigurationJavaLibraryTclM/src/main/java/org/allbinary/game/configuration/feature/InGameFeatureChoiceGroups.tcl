@@ -22,14 +22,16 @@ oo::class create ::InGameFeatureChoiceGroups {
 }
 
 oo::define ::InGameFeatureChoiceGroups {
-    method initFields_InGameFeatureChoiceGroups {} {
+    method initDefaults_InGameFeatureChoiceGroups {} {
         my jset hashtable {}
+    }
+    method initFields_InGameFeatureChoiceGroups {} {
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
         return
     }
     
-
     constructor {} {
+        my initDefaults_InGameFeatureChoiceGroups
         next
         my initFields_InGameFeatureChoiceGroups
     }
@@ -46,6 +48,7 @@ oo::define ::InGameFeatureChoiceGroups {
         [my jget hashtable] put $name $list
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups} ::InGameFeatureChoiceGroups
 
 namespace eval ::InGameFeatureChoiceGroups {
     variable gameFeatureChoiceGroupsExclusiveValue {}

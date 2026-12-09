@@ -22,13 +22,16 @@ oo::class create ::NullTickable {
 }
 
 oo::define ::NullTickable {
-    method initFields_NullTickable {} {
+    method initDefaults_NullTickable {} {
         my jset NAME {}
+    }
+    method initFields_NullTickable {} {
         my jset NAME "NulLTickable"
         return
     }
 
     constructor {} {
+        my initDefaults_NullTickable
         next
         my initFields_NullTickable
     }
@@ -43,6 +46,7 @@ oo::define ::NullTickable {
         return [my jget NAME]
     }
 }
+jregisterclass {org.allbinary.game.tick.NullTickable} ::NullTickable {::TickableInterface}
 
 namespace eval ::NullTickable {
     variable SINGLETONValue {}

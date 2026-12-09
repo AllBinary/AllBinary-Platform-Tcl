@@ -23,13 +23,15 @@ oo::class create ::TrackingEventHandler {
 }
 
 oo::define ::TrackingEventHandler {
+    method initDefaults_TrackingEventHandler {} {
+    }
     method initFields_TrackingEventHandler {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TrackingEventHandler
         next
         my initFields_TrackingEventHandler
     }
@@ -40,6 +42,7 @@ oo::define ::TrackingEventHandler {
         $trackingEventListenerInterface onMovement $eventObject
     }
 }
+jregisterclass {org.allbinary.game.tracking.TrackingEventHandler} ::TrackingEventHandler
 
 namespace eval ::TrackingEventHandler {
     variable instanceValue {}

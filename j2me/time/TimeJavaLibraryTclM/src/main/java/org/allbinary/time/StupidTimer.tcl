@@ -48,11 +48,11 @@ oo::define ::StupidTimer {
                 ::PreLogUtil::put [jstr [[[::StringMaker new] append $WAITING_FOR] appendint $index]] [self] [[my jget commonStrings] jget VISIT]
             }
             jpostincr index 1
-            set jmonitorN67675 [self]
-            ::JThreads::enter $jmonitorN67675
+            set jmonitorN68720 [self]
+            ::JThreads::enter $jmonitorN68720
             try {
                 [my jget threadObjectUtil] waitObjectFor [self] 1800
-            } finally {::JThreads::leave $jmonitorN67675}
+            } finally {::JThreads::leave $jmonitorN68720}
             if {[$timeDelayHelper isTimeTNT]} {
                 set tookTooLong true
                 break
@@ -67,11 +67,11 @@ oo::define ::StupidTimer {
     
 
     method stopWaiting {} {
-        set jmonitorN68139 [self]
-        ::JThreads::enter $jmonitorN68139
+        set jmonitorN69184 [self]
+        ::JThreads::enter $jmonitorN69184
         try {
             [my jget threadObjectUtil] notifyObject [self]
-        } finally {::JThreads::leave $jmonitorN68139}
+        } finally {::JThreads::leave $jmonitorN69184}
     }
 }
 jregisterclass {org.allbinary.time.StupidTimer} ::StupidTimer

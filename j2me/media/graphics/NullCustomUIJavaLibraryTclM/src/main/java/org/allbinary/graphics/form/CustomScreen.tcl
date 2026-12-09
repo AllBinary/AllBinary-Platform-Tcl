@@ -11,15 +11,19 @@ oo::class create ::CustomScreen {
 }
 
 oo::define ::CustomScreen {
+    method initDefaults_CustomScreen {} {
+    }
     method initFields_CustomScreen {} {
         return
     }
 
     constructor {} {
+        my initDefaults_CustomScreen
         next
         my initFields_CustomScreen
     }
 }
+jregisterclass {org.allbinary.graphics.form.CustomScreen} ::CustomScreen
 
 namespace eval ::CustomScreen {
 }

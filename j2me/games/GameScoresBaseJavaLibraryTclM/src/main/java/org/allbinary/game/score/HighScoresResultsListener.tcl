@@ -22,15 +22,18 @@ oo::class create ::HighScoresResultsListener {
 }
 
 oo::define ::HighScoresResultsListener {
+    method initDefaults_HighScoresResultsListener {} {
+    }
     method initFields_HighScoresResultsListener {} {
         return
     }
     
 
     method setHighScoresArray {highScoresArrayP} {
-        error [jexception AbstractMethodError setHighScoresArray]
+        ::error [jexception AbstractMethodError setHighScoresArray]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresResultsListener} ::HighScoresResultsListener
 
 namespace eval ::HighScoresResultsListener {
 }

@@ -22,16 +22,18 @@ oo::class create ::ResourceLoadingLevel {
 }
 
 oo::define ::ResourceLoadingLevel {
-    method initFields_ResourceLoadingLevel {} {
+    method initDefaults_ResourceLoadingLevel {} {
         my jset name {}
         my jset level 0
+    }
+    method initFields_ResourceLoadingLevel {} {
         
         
         return
     }
     
-
     constructor {name level} {
+        my initDefaults_ResourceLoadingLevel
         next
         my initFields_ResourceLoadingLevel
         my jset name $name
@@ -48,6 +50,7 @@ oo::define ::ResourceLoadingLevel {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.game.resource.ResourceLoadingLevel} ::ResourceLoadingLevel
 
 namespace eval ::ResourceLoadingLevel {
 }

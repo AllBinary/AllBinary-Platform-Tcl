@@ -22,18 +22,20 @@ oo::class create ::BasicLayerPlacement {
 }
 
 oo::define ::BasicLayerPlacement {
-    method initFields_BasicLayerPlacement {} {
+    method initDefaults_BasicLayerPlacement {} {
         my jset layerType {}
         my jset width 0
         my jset height 0
+    }
+    method initFields_BasicLayerPlacement {} {
         
         
         
         return
     }
     
-
     constructor {layerType width height} {
+        my initDefaults_BasicLayerPlacement
         next
         my initFields_BasicLayerPlacement
         my jset layerType $layerType
@@ -61,6 +63,7 @@ oo::define ::BasicLayerPlacement {
         my jset layerType $layerType
     }
 }
+jregisterclass {org.allbinary.game.layer.BasicLayerPlacement} ::BasicLayerPlacement
 
 namespace eval ::BasicLayerPlacement {
 }

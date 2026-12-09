@@ -23,30 +23,32 @@ oo::class create ::TopToBottomImageAnimation {
 }
 
 oo::define ::TopToBottomImageAnimation {
-    method initFields_TopToBottomImageAnimation {} {
+    method initDefaults_TopToBottomImageAnimation {} {
         my jset currentHeight 0
         my jset anchor 0
+    }
+    method initFields_TopToBottomImageAnimation {} {
         
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
         return
     }
     
-
     constructor {image sequenceArray animationBehavior} {
+        my initDefaults_TopToBottomImageAnimation
         next $image $sequenceArray $animationBehavior
         my initFields_TopToBottomImageAnimation
         my jset currentHeight 0
         if {[expr {[[my getSequence] get 0] == [expr {-1}]}]} {
-            my setFrame [expr {[my getSize] - 1}]
+            my setFrame [jint [expr {[my getSize] - 1}]]
         }
     }
     
 
     method nextFrame {} {
         if {[expr {[[my getSequence] get 0] == [expr {-1}]}]} {
-            next
+            my [jsupermethod [self class] previousFrame]
         } else {
-            next
+            my [jsupermethod [self class] nextFrame]
         }
         my update
     }
@@ -54,22 +56,22 @@ oo::define ::TopToBottomImageAnimation {
 
     method previousFrame {} {
         if {[expr {[[my getSequence] get 0] == [expr {-1}]}]} {
-            next
+            my [jsupermethod [self class] nextFrame]
         } else {
-            next
+            my [jsupermethod [self class] previousFrame]
         }
         my update
     }
     
 
     method setFrame {index} {
-        next $index
+        my [jsupermethod [self class] setFrame] $index
         my update
     }
     
 
     method update {} {
-        my jset currentHeight [expr {[expr {[my getDrawHeight] * [my getFrame]}] / [my getSize]}]
+        my jset currentHeight [jdiv [jint [expr {[my getDrawHeight] * [my getFrame]}]] [my getSize]]
     }
     
 
@@ -77,6 +79,7 @@ oo::define ::TopToBottomImageAnimation {
         $graphics drawRegion [my getImage] [my getStartX] [my getStartY] [my getDrawWidth] [my jget currentHeight] [::Sprite::staticGet_TRANS_NONE] $x $y [my jget anchor]
     }
 }
+jregisterclass {org.allbinary.animation.image.TopToBottomImageAnimation} ::TopToBottomImageAnimation
 
 namespace eval ::TopToBottomImageAnimation {
 }

@@ -22,7 +22,7 @@ oo::class create ::SVGAsJSONSimpleLoader {
 }
 
 oo::define ::SVGAsJSONSimpleLoader {
-    method initFields_SVGAsJSONSimpleLoader {} {
+    method initDefaults_SVGAsJSONSimpleLoader {} {
         my jset graphicsStrings {}
         my jset shapeTypeFactory {}
         my jset KEY_SVG {}
@@ -42,6 +42,8 @@ oo::define ::SVGAsJSONSimpleLoader {
         my jset EMPTY_POINTS {}
         my jset SHAPE_SEPARATOR {}
         my jset CIRCLE_SEGMENTS 0
+    }
+    method initFields_SVGAsJSONSimpleLoader {} {
         my jset graphicsStrings [::GraphicsStrings::getInstance]
         my jset shapeTypeFactory [::ShapeTypeFactory::getInstance]
         my jset KEY_SVG "svg"
@@ -59,12 +61,13 @@ oo::define ::SVGAsJSONSimpleLoader {
         my jset ERROR_INVALID_NUMBER_PREFIX "Invalid number for key: "
         my jset ERROR_EXPECTED_OBJECT_PREFIX "Expected object for: "
         my jset EMPTY_POINTS [::PrimitiveIntUtil::getTwoDimensionalArrayInstance]
-        my jset SHAPE_SEPARATOR [jarrayfrom [list 1000 1000]]
+        my jset SHAPE_SEPARATOR [jarrayfrom [list 1000 1000] {INT}]
         my jset CIRCLE_SEGMENTS 16
         return
     }
 
     constructor {} {
+        my initDefaults_SVGAsJSONSimpleLoader
         next
         my initFields_SVGAsJSONSimpleLoader
     }
@@ -85,17 +88,18 @@ oo::define ::SVGAsJSONSimpleLoader {
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
                 set key [$objectArray get $index]
                 set value [$svg opt $key]
-                if {[[[my jget shapeTypeFactory] jget KEY_LINE] equals $key]} {
+                if {[jequals [[my jget shapeTypeFactory] jget KEY_LINE] $key]} {
                     my addShapes $pointVector $value [[my jget shapeTypeFactory] jget LINE]
-                } elseif {[[my jget shapeTypeFactory] equals $key]} {
+                } elseif {[jequals [my jget shapeTypeFactory] $key]} {
                     my addShapes $pointVector $value [[my jget shapeTypeFactory] jget CIRCLE]
-                } elseif {[expr {[[[my jget shapeTypeFactory] jget KEY_RECT] equals $key] || [[[my jget shapeTypeFactory] jget KEY_RECTANGLE] equals $key]}]} {
+                } elseif {[expr {[jequals [[my jget shapeTypeFactory] jget KEY_RECT] $key] || [jequals [[my jget shapeTypeFactory] jget KEY_RECTANGLE] $key]}]} {
                     my addShapes $pointVector $value [[my jget shapeTypeFactory] jget RECTANGLE]
                 }
             }
             return [my toPoints $pointVector]
-        } on error {e} {
-            error [jexception IllegalArgumentException [my jget ERROR_PARSE_SVG_JSON] $e]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
+            ::error [jexception IllegalArgumentException [my jget ERROR_PARSE_SVG_JSON] $e]
         }
     }
     
@@ -137,9 +141,9 @@ oo::define ::SVGAsJSONSimpleLoader {
         set cy [my readInt $circle [my jget KEY_CY]]
         set radius [my readInt $circle [my jget KEY_R]]
         for {set index 0} {[expr {$index <= [my jget CIRCLE_SEGMENTS]}]} {jpostincr index 1} {
-            set angle [expr {([expr {[expr {[::Math::staticGet_PI] * 2.0}] * $index}]) / [my jget CIRCLE_SEGMENTS]}]
-            set x [jint [expr {round([expr {[expr {double($cx)}] + ([expr {[expr {cos($angle)}] * [expr {double($radius)}]}])}])}]]
-            set y [jint [expr {round([expr {[expr {double($cy)}] + ([expr {[expr {sin($angle)}] * [expr {double($radius)}]}])}])}]]
+            set angle [expr {[expr {[expr {[::Math::staticGet_PI] * 2.0}] * [expr {double($index)}]}] / [expr {double([my jget CIRCLE_SEGMENTS])}]}]
+            set x [jint [expr {round([expr {[expr {double($cx)}] + [expr {[expr {cos($angle)}] * [expr {double($radius)}]}]}])}]]
+            set y [jint [expr {round([expr {[expr {double($cy)}] + [expr {[expr {sin($angle)}] * [expr {double($radius)}]}]}])}]]
             my addPoint $pointVector $x $y
         }
         my addSeparator $pointVector
@@ -161,45 +165,51 @@ oo::define ::SVGAsJSONSimpleLoader {
     
 
     method addPoint {pointVector x y} {
-        $pointVector add [jarrayfrom [list $x $y]]
+        $pointVector add [jarrayfrom [list $x $y] {INT}]
     }
     
 
     method addSeparator {pointVector} {
-        $pointVector add [jarrayfrom [list [[my jget SHAPE_SEPARATOR] get 0] [[my jget SHAPE_SEPARATOR] get 1]]]
+        $pointVector add [jarrayfrom [list [[my jget SHAPE_SEPARATOR] get 0] [[my jget SHAPE_SEPARATOR] get 1]] {INT}]
     }
     
-
-    method readInt {anyType key} {
+    method readInt {args} {
+        if {[llength $args] == 2} {
+            lassign $args anyType key
         set value [$anyType get $key]
         if {[expr {$value eq {}}]} {
-            error [jexception IllegalArgumentException [string cat [my jget ERROR_MISSING_KEY_PREFIX] $key]]
+            ::error [jexception IllegalArgumentException [string cat [my jget ERROR_MISSING_KEY_PREFIX] $key]]
         }
         return [my toInt $value $key]
-    }
-    
-
-    method readInt {anyType key defaultValue} {
+            return
+        }
+        if {[llength $args] == 3} {
+            lassign $args anyType key defaultValue
         try {
             if {[$anyType has $key]} {
                 set value [$anyType get $key]
                 return [my toInt $value $key]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             $e printStackTrace
         }
         return $defaultValue
+            return
+        }
+        return [next {*}$args]
     }
+    
     
 
     method toInt {value key} {
         if {[jinstanceof $value ::Number]} {
-            return [jint [expr {round([($value) doubleValue])}]]
+            return [jint [expr {round([junbox $value doubleValue])}]]
         }
         if {[jinstanceof $value ::String]} {
             return [jint [expr {round([string trim $value])}]]
         }
-        error [jexception IllegalArgumentException [string cat [my jget ERROR_INVALID_NUMBER_PREFIX] $key]]
+        ::error [jexception IllegalArgumentException [string cat [my jget ERROR_INVALID_NUMBER_PREFIX] $key]]
     }
     
 
@@ -207,7 +217,7 @@ oo::define ::SVGAsJSONSimpleLoader {
         if {[jinstanceof $value ::JSONObject]} {
             return $value
         }
-        error [jexception IllegalArgumentException [string cat [my jget ERROR_EXPECTED_OBJECT_PREFIX] $name]]
+        ::error [jexception IllegalArgumentException [string cat [my jget ERROR_EXPECTED_OBJECT_PREFIX] $name]]
     }
     
 
@@ -224,6 +234,7 @@ oo::define ::SVGAsJSONSimpleLoader {
     }
     
 }
+jregisterclass {org.allbinary.animation.SVGAsJSONSimpleLoader} ::SVGAsJSONSimpleLoader
 
 namespace eval ::SVGAsJSONSimpleLoader {
     variable instanceValue {}
@@ -258,7 +269,7 @@ namespace eval ::SVGAsJSONSimpleLoader {
                 $stringBuilder append [[::CommonSeps::getInstance] jget COMMA]
             }
         }
-        puts [jstr [$stringBuilder toString]]
+        puts [jstr [jstr $stringBuilder]]
     }
 }
 

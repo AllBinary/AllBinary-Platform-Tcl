@@ -22,21 +22,24 @@ oo::class create ::PathFindingNodeCostInfoData {
 }
 
 oo::define ::PathFindingNodeCostInfoData {
-    method initFields_PathFindingNodeCostInfoData {} {
+    method initDefaults_PathFindingNodeCostInfoData {} {
         my jset MAX_TOTAL_COST 0
         my jset MAX_NODE_COST 0
+    }
+    method initFields_PathFindingNodeCostInfoData {} {
         my jset MAX_TOTAL_COST [::Integer::staticGet_MAX_VALUE]
         my jset MAX_NODE_COST [jdiv [::Integer::staticGet_MAX_VALUE] 10000]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_PathFindingNodeCostInfoData
         next
         my initFields_PathFindingNodeCostInfoData
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData} ::PathFindingNodeCostInfoData
 
 namespace eval ::PathFindingNodeCostInfoData {
     variable instanceValue {}

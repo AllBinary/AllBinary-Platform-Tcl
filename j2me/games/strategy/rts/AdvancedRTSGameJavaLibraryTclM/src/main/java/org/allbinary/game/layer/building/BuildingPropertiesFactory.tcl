@@ -22,13 +22,16 @@ oo::class create ::BuildingPropertiesFactory {
 }
 
 oo::define ::BuildingPropertiesFactory {
-    method initFields_BuildingPropertiesFactory {} {
+    method initDefaults_BuildingPropertiesFactory {} {
         my jset damageFloatersPaintableInterface {}
+    }
+    method initFields_BuildingPropertiesFactory {} {
         my jset damageFloatersPaintableInterface [::NullPaintable::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_BuildingPropertiesFactory
         next
         my initFields_BuildingPropertiesFactory
     }
@@ -36,7 +39,7 @@ oo::define ::BuildingPropertiesFactory {
     
 
     method getEfficiencyPerLevel {buildingLayer} {
-        return [expr {[expr {10000 / [$buildingLayer getMaxLevel]}] + [expr {10000 % [$buildingLayer getMaxLevel]}]}]
+        return [jint [expr {[jdiv 10000 [$buildingLayer getMaxLevel]] + [jrem 10000 [$buildingLayer getMaxLevel]]}]]
     }
     
 
@@ -70,6 +73,7 @@ oo::define ::BuildingPropertiesFactory {
         return [::TrackingEvent new $buildingLayer]
     }
 }
+jregisterclass {org.allbinary.game.layer.building.BuildingPropertiesFactory} ::BuildingPropertiesFactory
 
 namespace eval ::BuildingPropertiesFactory {
     variable instanceValue {}

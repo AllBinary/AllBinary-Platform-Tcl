@@ -22,12 +22,14 @@ oo::class create ::NoCompleteMotionGestureInputEventListener {
 }
 
 oo::define ::NoCompleteMotionGestureInputEventListener {
+    method initDefaults_NoCompleteMotionGestureInputEventListener {} {
+    }
     method initFields_NoCompleteMotionGestureInputEventListener {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NoCompleteMotionGestureInputEventListener
         next
         my initFields_NoCompleteMotionGestureInputEventListener
     }
@@ -42,6 +44,7 @@ oo::define ::NoCompleteMotionGestureInputEventListener {
     }
     
 }
+jregisterclass {org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener} ::NoCompleteMotionGestureInputEventListener {::CompleteMotionGestureInputEventListenerInterface}
 
 namespace eval ::NoCompleteMotionGestureInputEventListener {
     variable instanceValue {}

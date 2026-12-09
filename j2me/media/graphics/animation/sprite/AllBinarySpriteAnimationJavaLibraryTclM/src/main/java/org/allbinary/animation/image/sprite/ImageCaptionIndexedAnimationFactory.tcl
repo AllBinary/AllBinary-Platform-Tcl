@@ -22,7 +22,7 @@ oo::class create ::ImageCaptionIndexedAnimationFactory {
 }
 
 oo::define ::ImageCaptionIndexedAnimationFactory {
-    method initFields_ImageCaptionIndexedAnimationFactory {} {
+    method initDefaults_ImageCaptionIndexedAnimationFactory {} {
         my jset animationFactoryImageScaleUtil {}
         my jset animationFactorySpriteScaleUtil {}
         my jset captionImage {}
@@ -37,6 +37,8 @@ oo::define ::ImageCaptionIndexedAnimationFactory {
         my jset soundInterface {}
         my jset scaleProperties {}
         my jset animationBehaviorFactory {}
+    }
+    method initFields_ImageCaptionIndexedAnimationFactory {} {
         my jset animationFactoryImageScaleUtil [::AnimationFactoryImageScaleUtil::getInstance]
         my jset animationFactorySpriteScaleUtil [::AnimationFactorySpriteScaleUtil::getInstance]
         
@@ -54,8 +56,8 @@ oo::define ::ImageCaptionIndexedAnimationFactory {
         return
     }
     
-
     constructor {captionImage spriteMovieImage soundInterface frameWidth frameHeight captionDx captionDy dx dy time animationBehaviorFactory} {
+        my initDefaults_ImageCaptionIndexedAnimationFactory
         next
         my initFields_ImageCaptionIndexedAnimationFactory
         if {[expr {$animationBehaviorFactory eq [::AnimationBehaviorFactory::getInstance]}]} {
@@ -82,7 +84,7 @@ oo::define ::ImageCaptionIndexedAnimationFactory {
         set movieIndexedAnimationInterface [::SpriteIndexedAnimation new $sprite [my jget spriteMovieImage] [[::BasicColorUtil::getInstance] jget ZERO_ARRAY] [[my jget animationBehaviorFactory] getOrCreateInstance]]
         set player [[my jget soundInterface] getPlayerP]
         if {[expr {$player eq {}}]} {
-            error [jexception Exception "Sound Was not Initialized"]
+            ::error [jexception Exception "Sound Was not Initialized"]
         }
         return [::CaptionIndexedAnimation new $animationInterface $movieIndexedAnimationInterface $player [my jget captionDx] [my jget captionDy] [my jget dx] [my jget dy] [my jget time] [[my jget animationBehaviorFactory] getOrCreateInstance]]
     }
@@ -92,6 +94,7 @@ oo::define ::ImageCaptionIndexedAnimationFactory {
         my jset scaleProperties $scaleProperties
     }
 }
+jregisterclass {org.allbinary.animation.image.sprite.ImageCaptionIndexedAnimationFactory} ::ImageCaptionIndexedAnimationFactory {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::ImageCaptionIndexedAnimationFactory {
 }

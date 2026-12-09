@@ -22,18 +22,20 @@ oo::class create ::Aggression {
 }
 
 oo::define ::Aggression {
-    method initFields_Aggression {} {
+    method initDefaults_Aggression {} {
         my jset ram {}
         my jset projectile {}
         my jset drops {}
+    }
+    method initFields_Aggression {} {
         my jset ram [[::SmallIntegerSingletonFactory::getInstance] getAt 0]
         my jset projectile [[::SmallIntegerSingletonFactory::getInstance] getAt 0]
         my jset drops [[::SmallIntegerSingletonFactory::getInstance] getAt 0]
         return
     }
     
-
     constructor {ram projectile drops} {
+        my initDefaults_Aggression
         next
         my initFields_Aggression
         my setRam $ram
@@ -71,6 +73,7 @@ oo::define ::Aggression {
         my jset drops $drops
     }
 }
+jregisterclass {org.allbinary.game.layer.Aggression} ::Aggression
 
 namespace eval ::Aggression {
 }

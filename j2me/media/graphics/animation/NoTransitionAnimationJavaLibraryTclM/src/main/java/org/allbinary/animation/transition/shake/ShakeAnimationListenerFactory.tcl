@@ -22,16 +22,20 @@ oo::class create ::ShakeAnimationListenerFactory {
 }
 
 oo::define ::ShakeAnimationListenerFactory {
+    method initDefaults_ShakeAnimationListenerFactory {} {
+    }
     method initFields_ShakeAnimationListenerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ShakeAnimationListenerFactory
         next
         my initFields_ShakeAnimationListenerFactory
     }
     
 }
+jregisterclass {org.allbinary.animation.transition.shake.ShakeAnimationListenerFactory} ::ShakeAnimationListenerFactory
 
 namespace eval ::ShakeAnimationListenerFactory {
     proc getInstance {} {

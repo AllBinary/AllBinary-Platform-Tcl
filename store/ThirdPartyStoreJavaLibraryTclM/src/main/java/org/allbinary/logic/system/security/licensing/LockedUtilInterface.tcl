@@ -22,20 +22,23 @@ oo::class create ::LockedUtilInterface {
 }
 
 oo::define ::LockedUtilInterface {
+    method initDefaults_LockedUtilInterface {} {
+    }
     method initFields_LockedUtilInterface {} {
         return
     }
     
 
     method isLocked {} {
-        error [jexception AbstractMethodError isLocked]
+        ::error [jexception AbstractMethodError isLocked]
     }
     
 
     method isLockedFeature {lockableFeatrue} {
-        error [jexception AbstractMethodError isLockedFeature]
+        ::error [jexception AbstractMethodError isLockedFeature]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.LockedUtilInterface} ::LockedUtilInterface
 
 namespace eval ::LockedUtilInterface {
 }

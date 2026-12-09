@@ -23,17 +23,20 @@ oo::class create ::UpTrackballInputToGameKeyEventAction {
 }
 
 oo::define ::UpTrackballInputToGameKeyEventAction {
+    method initDefaults_UpTrackballInputToGameKeyEventAction {} {
+    }
     method initFields_UpTrackballInputToGameKeyEventAction {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_UpTrackballInputToGameKeyEventAction
         next "Up Action" [[::TrackballMotionGestureFactory::getInstance] jget UP] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
         my initFields_UpTrackballInputToGameKeyEventAction
     }
 }
+jregisterclass {org.allbinary.input.motion.trackball.action.UpTrackballInputToGameKeyEventAction} ::UpTrackballInputToGameKeyEventAction
 
 namespace eval ::UpTrackballInputToGameKeyEventAction {
     variable instanceValue {}

@@ -22,10 +22,13 @@ oo::class create ::BridgeInterface {
 }
 
 oo::define ::BridgeInterface {
+    method initDefaults_BridgeInterface {} {
+    }
     method initFields_BridgeInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.interfaces.BridgeInterface} ::BridgeInterface
 
 namespace eval ::BridgeInterface {
 }

@@ -117,7 +117,7 @@ oo::define ::Life {
         my jset startLives $startLives
     }
 }
-jregisterclass {org.allbinary.game.ag.life.Life} ::Life
+jregisterclass {org.allbinary.game.ag.life.Life} ::Life {::LifeInterface}
 
 namespace eval ::Life {
     variable NO_LIFEValue {}

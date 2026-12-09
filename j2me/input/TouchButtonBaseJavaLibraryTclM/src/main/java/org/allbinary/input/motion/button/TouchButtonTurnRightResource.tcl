@@ -23,17 +23,20 @@ oo::class create ::TouchButtonTurnRightResource {
 }
 
 oo::define ::TouchButtonTurnRightResource {
+    method initDefaults_TouchButtonTurnRightResource {} {
+    }
     method initFields_TouchButtonTurnRightResource {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchButtonTurnRightResource
         next "/touch_button_turn_right_arrow_64_by_64.png" "/touch_button_turn_right_arrow_hint_64_by_64.png"
         my initFields_TouchButtonTurnRightResource
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonTurnRightResource} ::TouchButtonTurnRightResource
 
 namespace eval ::TouchButtonTurnRightResource {
     variable instanceValue {}

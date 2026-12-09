@@ -23,29 +23,36 @@ oo::class create ::CustomGravityConstantVelocityMovement {
 }
 
 oo::define ::CustomGravityConstantVelocityMovement {
-    method initFields_CustomGravityConstantVelocityMovement {} {
+    method initDefaults_CustomGravityConstantVelocityMovement {} {
         my jset customGravity 0
         my jset gravityUtil {}
+    }
+    method initFields_CustomGravityConstantVelocityMovement {} {
         
         my jset gravityUtil [::GravityUtil::getInstance]
         return
     }
     
-
     constructor {speedBasicDecimal customGravity} {
+        my initDefaults_CustomGravityConstantVelocityMovement
         next $speedBasicDecimal [::VelocityProperties new [jint [$speedBasicDecimal getUnscaled]] [jint [$speedBasicDecimal getUnscaled]]]
         my initFields_CustomGravityConstantVelocityMovement
         my jset customGravity $customGravity
     }
     
-
-    method process {layer} {
-        next $layer
+    method process {args} {
+        if {[llength $args] == 1} {
+            lassign $args layer
+        my [jsupermethod [self class] process] $layer
         [my jget gravityUtil] process [my getVelocityProperties] [my jget customGravity]
         set velocityProperties [my getVelocityProperties]
         $velocityProperties limitMaxYForwardVelocity
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.physics.movement.CustomGravityConstantVelocityMovement} ::CustomGravityConstantVelocityMovement
 
 namespace eval ::CustomGravityConstantVelocityMovement {
 }

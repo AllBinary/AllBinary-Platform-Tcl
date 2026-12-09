@@ -23,11 +23,14 @@ oo::class create ::MotionLaptopGameInputMapping {
 }
 
 oo::define ::MotionLaptopGameInputMapping {
+    method initDefaults_MotionLaptopGameInputMapping {} {
+    }
     method initFields_MotionLaptopGameInputMapping {} {
         return
     }
 
     constructor {} {
+        my initDefaults_MotionLaptopGameInputMapping
         next
         my initFields_MotionLaptopGameInputMapping
     }
@@ -37,6 +40,7 @@ oo::define ::MotionLaptopGameInputMapping {
         return [[::MotionLaptopDefaultGameInputMapping new] getInputMapping]
     }
 }
+jregisterclass {org.allbinary.game.input.MotionLaptopGameInputMapping} ::MotionLaptopGameInputMapping
 
 namespace eval ::MotionLaptopGameInputMapping {
 }

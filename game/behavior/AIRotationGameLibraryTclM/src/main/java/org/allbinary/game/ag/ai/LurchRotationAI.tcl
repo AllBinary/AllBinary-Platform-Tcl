@@ -46,8 +46,8 @@ oo::define ::LurchRotationAI {
         my update
     }
     
-    method update {args} {
-        if {[llength $args] == 0} {
+
+    method update {} {
         if {[expr {[my jget currentRelativeAngle] == 0}]} {
             set rotationAnimationInterface [my jget rotationAnimationInterface]
             set angleIncrementInfo [[$rotationAnimationInterface getAngleInfoP] getAngleIncrementInfo]
@@ -59,9 +59,6 @@ oo::define ::LurchRotationAI {
             set rotationAnimationInterfaceCompositeInterface [my getOwnerLayerInterface]
             $rotationAnimationInterfaceCompositeInterface setFrame [junbox [$angleIncrementInfo jget LEFT_FRAME] intValue]
         }
-            return
-        }
-        return [next {*}$args]
     }
 }
 jregisterclass {org.allbinary.game.ag.ai.LurchRotationAI} ::LurchRotationAI

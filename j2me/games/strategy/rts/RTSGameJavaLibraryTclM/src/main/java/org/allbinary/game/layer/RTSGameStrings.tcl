@@ -22,7 +22,7 @@ oo::class create ::RTSGameStrings {
 }
 
 oo::define ::RTSGameStrings {
-    method initFields_RTSGameStrings {} {
+    method initDefaults_RTSGameStrings {} {
         my jset DRAG_TO_SPOT {}
         my jset NOT_YOURS {}
         my jset NEW_UNIT {}
@@ -39,6 +39,8 @@ oo::define ::RTSGameStrings {
         my jset SELECT_BUILD_SPOT {}
         my jset BUILD_ON_PATH {}
         my jset DRAGGABLE {}
+    }
+    method initFields_RTSGameStrings {} {
         my jset DRAG_TO_SPOT "Please Drag"
         my jset NOT_YOURS "Not Yours"
         my jset NEW_UNIT "New Unit"
@@ -59,11 +61,13 @@ oo::define ::RTSGameStrings {
     }
 
     constructor {} {
+        my initDefaults_RTSGameStrings
         next
         my initFields_RTSGameStrings
     }
     
 }
+jregisterclass {org.allbinary.game.layer.RTSGameStrings} ::RTSGameStrings
 
 namespace eval ::RTSGameStrings {
     variable instanceValue {}

@@ -23,12 +23,14 @@ oo::class create ::SourceCollisionHelper {
 }
 
 oo::define ::SourceCollisionHelper {
+    method initDefaults_SourceCollisionHelper {} {
+    }
     method initFields_SourceCollisionHelper {} {
         return
     }
     
-
     constructor {layerInterface} {
+        my initDefaults_SourceCollisionHelper
         next $layerInterface
         my initFields_SourceCollisionHelper
     }
@@ -41,6 +43,7 @@ oo::define ::SourceCollisionHelper {
         return false
     }
 }
+jregisterclass {org.allbinary.game.collision.SourceCollisionHelper} ::SourceCollisionHelper
 
 namespace eval ::SourceCollisionHelper {
 }

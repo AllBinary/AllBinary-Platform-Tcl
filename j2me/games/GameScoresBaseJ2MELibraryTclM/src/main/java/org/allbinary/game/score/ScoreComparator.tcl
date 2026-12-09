@@ -91,9 +91,12 @@ oo::define ::ScoreComparator {
         }
     }
 }
-jregisterclass {org.allbinary.game.score.ScoreComparator} ::ScoreComparator
+jregisterclass {org.allbinary.game.score.ScoreComparator} ::ScoreComparator {::RecordComparator}
 
 namespace eval ::ScoreComparator {
+    proc staticGet_EQUIVALENT {} {::RecordComparator::staticGet_EQUIVALENT}
+    proc staticGet_FOLLOWS {} {::RecordComparator::staticGet_FOLLOWS}
+    proc staticGet_PRECEDES {} {::RecordComparator::staticGet_PRECEDES}
 }
 
 

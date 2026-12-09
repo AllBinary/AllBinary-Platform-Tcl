@@ -23,11 +23,13 @@ oo::class create ::VehicleFrictionProperties {
 }
 
 oo::define ::VehicleFrictionProperties {
-    method initFields_VehicleFrictionProperties {} {
+    method initDefaults_VehicleFrictionProperties {} {
         my jset TIRE_FRICTION_NOMINATOR 0
         my jset BRAKE_FRICTION_NOMINATOR 0
         my jset AIR_FRICTION_NOMINATOR 0
         my jset CRASH_FRICTION_NOMINATOR 0
+    }
+    method initFields_VehicleFrictionProperties {} {
         
         
         
@@ -35,14 +37,14 @@ oo::define ::VehicleFrictionProperties {
         return
     }
     
-
     constructor {tireFriction brakeFriction airFriction crashFriction} {
+        my initDefaults_VehicleFrictionProperties
         next
         my initFields_VehicleFrictionProperties
-        my jset TIRE_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $tireFriction}]
-        my jset BRAKE_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $brakeFriction}]
-        my jset AIR_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $airFriction}]
-        my jset CRASH_FRICTION_NOMINATOR [expr {[::FrictionData::getFrictionDenominator] - $crashFriction}]
+        my jset TIRE_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $tireFriction}]]
+        my jset BRAKE_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $brakeFriction}]]
+        my jset AIR_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $airFriction}]]
+        my jset CRASH_FRICTION_NOMINATOR [jint [expr {[::FrictionData::getFrictionDenominator] - $crashFriction}]]
     }
     
 
@@ -65,6 +67,7 @@ oo::define ::VehicleFrictionProperties {
         return [my jget CRASH_FRICTION_NOMINATOR]
     }
 }
+jregisterclass {org.allbinary.game.layer.VehicleFrictionProperties} ::VehicleFrictionProperties
 
 namespace eval ::VehicleFrictionProperties {
 }

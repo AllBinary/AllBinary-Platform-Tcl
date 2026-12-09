@@ -23,11 +23,14 @@ oo::class create ::ItemPaintableFactory {
 }
 
 oo::define ::ItemPaintableFactory {
+    method initDefaults_ItemPaintableFactory {} {
+    }
     method initFields_ItemPaintableFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ItemPaintableFactory
         next
         my initFields_ItemPaintableFactory
     }
@@ -38,6 +41,7 @@ oo::define ::ItemPaintableFactory {
         return [::ItemPaintableFactory::staticGet_instance]
     }
 }
+jregisterclass {org.allbinary.graphics.form.ItemPaintableFactory} ::ItemPaintableFactory
 
 namespace eval ::ItemPaintableFactory {
     variable instanceValue {}

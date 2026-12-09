@@ -22,20 +22,24 @@ oo::class create ::ABToGBUtil {
 }
 
 oo::define ::ABToGBUtil {
-    method initFields_ABToGBUtil {} {
+    method initDefaults_ABToGBUtil {} {
         my jset abCanvas {}
         my jset allBinaryGameLayerManager {}
+    }
+    method initFields_ABToGBUtil {} {
         my jset abCanvas [::NullCanvas::staticGet_NULL_CANVAS]
         my jset allBinaryGameLayerManager [::AllBinaryGameLayerManager::getNullInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_ABToGBUtil
         next
         my initFields_ABToGBUtil
     }
     
 }
+jregisterclass {org.allbinary.game.canvas.ABToGBUtil} ::ABToGBUtil
 
 namespace eval ::ABToGBUtil {
     variable instanceValue {}

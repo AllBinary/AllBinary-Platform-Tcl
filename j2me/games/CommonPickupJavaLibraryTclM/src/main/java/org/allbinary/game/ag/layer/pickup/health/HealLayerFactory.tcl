@@ -22,11 +22,14 @@ oo::class create ::HealLayerFactory {
 }
 
 oo::define ::HealLayerFactory {
+    method initDefaults_HealLayerFactory {} {
+    }
     method initFields_HealLayerFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_HealLayerFactory
         next
         my initFields_HealLayerFactory
     }
@@ -36,6 +39,7 @@ oo::define ::HealLayerFactory {
         return [::HealLayer new]
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.health.HealLayerFactory} ::HealLayerFactory {::AllBinaryLayerFactoryInterface}
 
 namespace eval ::HealLayerFactory {
 }

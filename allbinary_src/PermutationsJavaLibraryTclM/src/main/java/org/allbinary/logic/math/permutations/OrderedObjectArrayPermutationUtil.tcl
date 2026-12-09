@@ -22,17 +22,19 @@ oo::class create ::OrderedObjectArrayPermutationUtil {
 }
 
 oo::define ::OrderedObjectArrayPermutationUtil {
-    method initFields_OrderedObjectArrayPermutationUtil {} {
+    method initDefaults_OrderedObjectArrayPermutationUtil {} {
         my jset TOTAL_ITERATIONS_TABLE {}
         my jset FINISHED {}
+    }
+    method initFields_OrderedObjectArrayPermutationUtil {} {
         my jset TOTAL_ITERATIONS_TABLE "Total Iterations: "
         my jset FINISHED "\nFINISHED"
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_OrderedObjectArrayPermutationUtil
         next
         my initFields_OrderedObjectArrayPermutationUtil
     }
@@ -90,6 +92,7 @@ oo::define ::OrderedObjectArrayPermutationUtil {
     }
     
 }
+jregisterclass {org.allbinary.logic.math.permutations.OrderedObjectArrayPermutationUtil} ::OrderedObjectArrayPermutationUtil
 
 namespace eval ::OrderedObjectArrayPermutationUtil {
     variable instanceValue {}
@@ -114,7 +117,7 @@ namespace eval ::OrderedObjectArrayPermutationUtil {
     }
     proc main {args} {
         set TOTAL 7
-        set data [jarray $TOTAL {}]
+        set data [jarray $TOTAL {} {ClassOrInterfaceType}]
         for {set i 0} {[expr {$i < $TOTAL}]} {jpostincr i 1} {
             $data set $i [::ComparableObject new]
         }

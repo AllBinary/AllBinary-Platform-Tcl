@@ -60,7 +60,7 @@ oo::define ::OpenGLESGL11ExtImage {
             lassign $args gl
         my onDisplayChangeEvent [[::DisplayInfoSingleton::getInstance] jget displayChangeEvent]
         set gl11 $gl
-        if {[next $gl11]} {
+        if {[my [jsupermethod [self class] initTexture] $gl11]} {
             [my jget textureFactory] load $gl11 [::GL10::staticGet_GL_TEXTURE_2D] 0 [self] 0 true
             $gl11 glTexParameteriv [::GL10::staticGet_GL_TEXTURE_2D] [::GL11Ext::staticGet_GL_TEXTURE_CROP_RECT_OES] [my jget rectangle] 0
             $gl11 glDisable [::GL10::staticGet_GL_TEXTURE_2D]
@@ -71,13 +71,17 @@ oo::define ::OpenGLESGL11ExtImage {
         return [next {*}$args]
     }
     
-
-    method draw {gl x y z} {
+    method draw {args} {
+        if {[llength $args] == 4} {
+            lassign $args gl x y z
         $gl glEnable [::GL10::staticGet_GL_TEXTURE_2D]
         $gl glBindTexture [::GL10::staticGet_GL_TEXTURE_2D] [[my jget openGLESImageProperties] jget textureID]
         set gl11Ext $gl
         $gl11Ext glDrawTexfOES [expr {double($x)}] [expr {double([jint [expr {[my jget a] - $y}]])}] [expr {double($z)}] [expr {double([my getWidth])}] [expr {double([my getHeight])}]
         $gl glDisable [::GL10::staticGet_GL_TEXTURE_2D]
+            return
+        }
+        return [next {*}$args]
     }
 }
 jregisterclass {org.allbinary.image.opengles.OpenGLESGL11ExtImage} ::OpenGLESGL11ExtImage

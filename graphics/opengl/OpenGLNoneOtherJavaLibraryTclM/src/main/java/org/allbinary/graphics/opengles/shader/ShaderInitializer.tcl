@@ -22,13 +22,16 @@ oo::class create ::ShaderInitializer {
 }
 
 oo::define ::ShaderInitializer {
-    method initFields_ShaderInitializer {} {
+    method initDefaults_ShaderInitializer {} {
         my jset commonStrings {}
+    }
+    method initFields_ShaderInitializer {} {
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_ShaderInitializer
         next
         my initFields_ShaderInitializer
     }
@@ -39,6 +42,7 @@ oo::define ::ShaderInitializer {
         return [expr {-1}]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.ShaderInitializer} ::ShaderInitializer
 
 namespace eval ::ShaderInitializer {
     variable instanceValue {}

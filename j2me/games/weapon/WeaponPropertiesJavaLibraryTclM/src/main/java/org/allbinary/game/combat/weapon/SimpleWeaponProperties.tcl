@@ -22,17 +22,20 @@ oo::class create ::SimpleWeaponProperties {
 }
 
 oo::define ::SimpleWeaponProperties {
+    method initDefaults_SimpleWeaponProperties {} {
+        my jset damage 0
+        my jset dissipation 0
+        my jset range 0
+    }
     method initFields_SimpleWeaponProperties {} {
-        my jset damage 0
-        my jset dissipation 0
-        my jset range 0
-        my jset damage 0
-        my jset dissipation 0
-        my jset range 0
+        
+        
+        
         return
     }
 
     constructor {} {
+        my initDefaults_SimpleWeaponProperties
         next
         my initFields_SimpleWeaponProperties
     }
@@ -74,6 +77,7 @@ oo::define ::SimpleWeaponProperties {
         my jset range $range
     }
 }
+jregisterclass {org.allbinary.game.combat.weapon.SimpleWeaponProperties} ::SimpleWeaponProperties
 
 namespace eval ::SimpleWeaponProperties {
 }

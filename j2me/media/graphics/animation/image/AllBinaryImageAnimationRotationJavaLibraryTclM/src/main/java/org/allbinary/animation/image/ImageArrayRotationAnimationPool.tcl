@@ -23,12 +23,14 @@ oo::class create ::ImageArrayRotationAnimationPool {
 }
 
 oo::define ::ImageArrayRotationAnimationPool {
+    method initDefaults_ImageArrayRotationAnimationPool {} {
+    }
     method initFields_ImageArrayRotationAnimationPool {} {
         return
     }
     
-
     constructor {cacheableInterfaceFactoryInterface} {
+        my initDefaults_ImageArrayRotationAnimationPool
         next $cacheableInterfaceFactoryInterface
         my initFields_ImageArrayRotationAnimationPool
     }
@@ -36,13 +38,14 @@ oo::define ::ImageArrayRotationAnimationPool {
     
 
     method remove {key} {
-        set cacheableInterface [next $key]
+        set cacheableInterface [my [jsupermethod [self class] remove] $key]
         set allBinaryImageRotationAnimationInfo $key
-        set imageArrayRotationAnimationCacheable ($cacheableInterface)
+        set imageArrayRotationAnimationCacheable $cacheableInterface
         $imageArrayRotationAnimationCacheable setImageArray [$allBinaryImageRotationAnimationInfo getImageArray]
         return $cacheableInterface
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageArrayRotationAnimationPool} ::ImageArrayRotationAnimationPool
 
 namespace eval ::ImageArrayRotationAnimationPool {
     variable IMAGE_ROTATION_ANIMATION_POOLValue {}

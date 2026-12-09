@@ -22,11 +22,14 @@ oo::class create ::BaseSecretComposite {
 }
 
 oo::define ::BaseSecretComposite {
+    method initDefaults_BaseSecretComposite {} {
+    }
     method initFields_BaseSecretComposite {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BaseSecretComposite
         next
         my initFields_BaseSecretComposite
     }
@@ -41,6 +44,7 @@ oo::define ::BaseSecretComposite {
         return [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite} ::BaseSecretComposite
 
 namespace eval ::BaseSecretComposite {
     variable NULL_SECRET_COMPOSITEValue {}

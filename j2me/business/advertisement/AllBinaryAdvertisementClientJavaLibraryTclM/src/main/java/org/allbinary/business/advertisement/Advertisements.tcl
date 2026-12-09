@@ -22,10 +22,12 @@ oo::class create ::Advertisements {
 }
 
 oo::define ::Advertisements {
-    method initFields_Advertisements {} {
+    method initDefaults_Advertisements {} {
         my jset bannerList {}
         my jset pageList {}
         my jset myRandomFactory {}
+    }
+    method initFields_Advertisements {} {
         my jset bannerList [::BasicArrayListD new]
         my jset pageList [::BasicArrayListD new]
         my jset myRandomFactory [::MyRandomFactory::getInstance]
@@ -33,6 +35,7 @@ oo::define ::Advertisements {
     }
 
     constructor {} {
+        my initDefaults_Advertisements
         next
         my initFields_Advertisements
     }
@@ -109,6 +112,7 @@ oo::define ::Advertisements {
         my stopAllPage
     }
 }
+jregisterclass {org.allbinary.business.advertisement.Advertisements} ::Advertisements
 
 namespace eval ::Advertisements {
 }

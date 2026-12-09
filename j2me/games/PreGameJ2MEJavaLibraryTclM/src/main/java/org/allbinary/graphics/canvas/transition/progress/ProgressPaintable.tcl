@@ -23,24 +23,31 @@ oo::class create ::ProgressPaintable {
 }
 
 oo::define ::ProgressPaintable {
-    method initFields_ProgressPaintable {} {
+    method initDefaults_ProgressPaintable {} {
         my jset progressCanvas {}
+    }
+    method initFields_ProgressPaintable {} {
         
         return
     }
     
-
     constructor {progressCanvas} {
+        my initDefaults_ProgressPaintable
         next
         my initFields_ProgressPaintable
         my jset progressCanvas $progressCanvas
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget progressCanvas] paint2 $graphics
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.ProgressPaintable} ::ProgressPaintable
 
 namespace eval ::ProgressPaintable {
 }

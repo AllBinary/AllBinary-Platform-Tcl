@@ -22,7 +22,7 @@ oo::class create ::BasicTopViewGeographicMapStrings {
 }
 
 oo::define ::BasicTopViewGeographicMapStrings {
-    method initFields_BasicTopViewGeographicMapStrings {} {
+    method initDefaults_BasicTopViewGeographicMapStrings {} {
         my jset DEFAULT {}
         my jset OTHER {}
         my jset WALL {}
@@ -31,6 +31,8 @@ oo::define ::BasicTopViewGeographicMapStrings {
         my jset DOOR {}
         my jset STAIRS_UP {}
         my jset STAIRS_DOWN {}
+    }
+    method initFields_BasicTopViewGeographicMapStrings {} {
         my jset DEFAULT "Default"
         my jset OTHER "Other"
         my jset WALL "Wall"
@@ -43,11 +45,13 @@ oo::define ::BasicTopViewGeographicMapStrings {
     }
 
     constructor {} {
+        my initDefaults_BasicTopViewGeographicMapStrings
         next
         my initFields_BasicTopViewGeographicMapStrings
     }
     
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapStrings} ::BasicTopViewGeographicMapStrings
 
 namespace eval ::BasicTopViewGeographicMapStrings {
     variable instanceValue {}

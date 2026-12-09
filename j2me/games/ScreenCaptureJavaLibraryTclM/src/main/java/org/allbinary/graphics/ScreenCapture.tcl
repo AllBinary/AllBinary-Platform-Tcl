@@ -22,11 +22,14 @@ oo::class create ::ScreenCapture {
 }
 
 oo::define ::ScreenCapture {
+    method initDefaults_ScreenCapture {} {
+    }
     method initFields_ScreenCapture {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ScreenCapture
         next
         my initFields_ScreenCapture
     }
@@ -43,6 +46,7 @@ oo::define ::ScreenCapture {
     method endRecording {} {
     }
 }
+jregisterclass {org.allbinary.graphics.ScreenCapture} ::ScreenCapture
 
 namespace eval ::ScreenCapture {
 }

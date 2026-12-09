@@ -22,30 +22,33 @@ oo::class create ::RaceTrackGeographicMapInterface {
 }
 
 oo::define ::RaceTrackGeographicMapInterface {
+    method initDefaults_RaceTrackGeographicMapInterface {} {
+    }
     method initFields_RaceTrackGeographicMapInterface {} {
         return
     }
     
 
     method getRaceTrackInfo {} {
-        error [jexception AbstractMethodError getRaceTrackInfo]
+        ::error [jexception AbstractMethodError getRaceTrackInfo]
     }
     
 
     method setRaceTrackInfo {aRaceTrackInfo} {
-        error [jexception AbstractMethodError setRaceTrackInfo]
+        ::error [jexception AbstractMethodError setRaceTrackInfo]
     }
     
 
     method getRaceTrackData {} {
-        error [jexception AbstractMethodError getRaceTrackData]
+        ::error [jexception AbstractMethodError getRaceTrackData]
     }
     
 
     method setRaceTrackData {raceTrackData} {
-        error [jexception AbstractMethodError setRaceTrackData]
+        ::error [jexception AbstractMethodError setRaceTrackData]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface} ::RaceTrackGeographicMapInterface {::GeographicMapInterface}
 
 namespace eval ::RaceTrackGeographicMapInterface {
 }

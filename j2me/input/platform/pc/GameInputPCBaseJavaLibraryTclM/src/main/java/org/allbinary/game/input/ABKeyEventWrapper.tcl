@@ -22,7 +22,7 @@ oo::class create ::ABKeyEventWrapper {
 }
 
 oo::define ::ABKeyEventWrapper {
-    method initFields_ABKeyEventWrapper {} {
+    method initDefaults_ABKeyEventWrapper {} {
         my jset VK_ENTER 0
         my jset VK_BACK_SPACE 0
         my jset VK_TAB 0
@@ -212,6 +212,8 @@ oo::define ::ABKeyEventWrapper {
         my jset VK_ALT_GRAPH 0
         my jset VK_BEGIN 0
         my jset VK_UNDEFINED 0
+    }
+    method initFields_ABKeyEventWrapper {} {
         my jset VK_ENTER [::KeyEvent::staticGet_VK_ENTER]
         my jset VK_BACK_SPACE [::KeyEvent::staticGet_VK_BACK_SPACE]
         my jset VK_TAB [::KeyEvent::staticGet_VK_TAB]
@@ -405,11 +407,13 @@ oo::define ::ABKeyEventWrapper {
     }
 
     constructor {} {
+        my initDefaults_ABKeyEventWrapper
         next
         my initFields_ABKeyEventWrapper
     }
     
 }
+jregisterclass {org.allbinary.game.input.ABKeyEventWrapper} ::ABKeyEventWrapper
 
 namespace eval ::ABKeyEventWrapper {
     variable instanceValue {}

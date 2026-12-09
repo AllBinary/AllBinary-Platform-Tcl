@@ -23,18 +23,20 @@ oo::class create ::PickupLayer {
 }
 
 oo::define ::PickupLayer {
-    method initFields_PickupLayer {} {
+    method initDefaults_PickupLayer {} {
         my jset pickedUpLayerInterfaceFactoryInterface {}
         my jset destroyed false
         my jset animationInterface {}
+    }
+    method initFields_PickupLayer {} {
         my jset pickedUpLayerInterfaceFactoryInterface [::CountedPickedUpLayerInterfaceFactory::staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY]
-        my jset destroyed false
+        
         my jset animationInterface [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
         return
     }
     
-
     constructor {name remoteInfo total pickedUpLayerInterfaceFactoryInterface animationInterface rectangle viewPosition} {
+        my initDefaults_PickupLayer
         next $remoteInfo [[::BasicGroupFactory::getInstance] jget NONE_ARRAY] $name $rectangle $viewPosition
         my initFields_PickupLayer
         my setCollidableInferface [[::CollidableAlwaysPickupNeverCollideBehaviorFactory::getInstance] createBehavior]
@@ -43,11 +45,15 @@ oo::define ::PickupLayer {
         my init $pickedUpLayerInterfaceFactoryInterface $animationInterface
     }
     
-
-    method init {pickedUpLayerInterfaceFactoryInterface animationInterface} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args pickedUpLayerInterfaceFactoryInterface animationInterface
         my jset pickedUpLayerInterfaceFactoryInterface $pickedUpLayerInterfaceFactoryInterface
         my jset animationInterface $animationInterface
         my setDestroyed false
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -55,12 +61,16 @@ oo::define ::PickupLayer {
         my setPosition $x $y $z
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         set viewPosition [my getViewPosition]
         set viewX [$viewPosition getX]
         set viewY [$viewPosition getY]
         [my jget animationInterface] paintXY $graphics $viewX $viewY
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -103,12 +113,17 @@ oo::define ::PickupLayer {
         return 0
     }
     
-
-    method set {gl} {
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
         set openGLSurfaceChangedInterface [my jget animationInterface]
         $openGLSurfaceChangedInterface set $gl
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.pickup.PickupLayer} ::PickupLayer {::PickedUpLayerInterface ::PickupableInterface}
 
 namespace eval ::PickupLayer {
 }

@@ -22,15 +22,18 @@ oo::class create ::PoolInterface {
 }
 
 oo::define ::PoolInterface {
+    method initDefaults_PoolInterface {} {
+    }
     method initFields_PoolInterface {} {
         return
     }
     
 
     method remove {key} {
-        error [jexception AbstractMethodError remove]
+        ::error [jexception AbstractMethodError remove]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.PoolInterface} ::PoolInterface {::CacheInterface}
 
 namespace eval ::PoolInterface {
 }

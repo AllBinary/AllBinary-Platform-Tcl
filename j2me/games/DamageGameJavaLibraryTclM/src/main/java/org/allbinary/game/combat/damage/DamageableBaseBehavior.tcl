@@ -22,11 +22,14 @@ oo::class create ::DamageableBaseBehavior {
 }
 
 oo::define ::DamageableBaseBehavior {
+    method initDefaults_DamageableBaseBehavior {} {
+    }
     method initFields_DamageableBaseBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DamageableBaseBehavior
         next
         my initFields_DamageableBaseBehavior
     }
@@ -46,6 +49,7 @@ oo::define ::DamageableBaseBehavior {
         return 6000
     }
 }
+jregisterclass {org.allbinary.game.combat.damage.DamageableBaseBehavior} ::DamageableBaseBehavior {::DamageableInterface}
 
 namespace eval ::DamageableBaseBehavior {
     variable instanceValue {}

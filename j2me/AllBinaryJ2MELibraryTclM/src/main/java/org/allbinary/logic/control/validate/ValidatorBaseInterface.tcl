@@ -22,30 +22,33 @@ oo::class create ::ValidatorBaseInterface {
 }
 
 oo::define ::ValidatorBaseInterface {
+    method initDefaults_ValidatorBaseInterface {} {
+    }
     method initFields_ValidatorBaseInterface {} {
         return
     }
     
 
     method isValid {} {
-        error [jexception AbstractMethodError isValid]
+        ::error [jexception AbstractMethodError isValid]
     }
     
 
     method validationInfo {} {
-        error [jexception AbstractMethodError validationInfo]
+        ::error [jexception AbstractMethodError validationInfo]
     }
     
 
     method toHashtable {} {
-        error [jexception AbstractMethodError toHashtable]
+        ::error [jexception AbstractMethodError toHashtable]
     }
     
 
     method toList {} {
-        error [jexception AbstractMethodError toList]
+        ::error [jexception AbstractMethodError toList]
     }
 }
+jregisterclass {org.allbinary.logic.control.validate.ValidatorBaseInterface} ::ValidatorBaseInterface
 
 namespace eval ::ValidatorBaseInterface {
 }

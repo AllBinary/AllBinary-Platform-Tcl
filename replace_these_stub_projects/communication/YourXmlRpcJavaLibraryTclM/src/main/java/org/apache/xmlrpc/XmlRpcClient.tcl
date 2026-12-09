@@ -10,14 +10,16 @@ oo::class create ::XmlRpcClient {
 }
 
 oo::define ::XmlRpcClient {
-    method initFields_XmlRpcClient {} {
+    method initDefaults_XmlRpcClient {} {
         my jset url {}
+    }
+    method initFields_XmlRpcClient {} {
         
         return
     }
     
-
     constructor {url} {
+        my initDefaults_XmlRpcClient
         next
         my initFields_XmlRpcClient
         my jset url [::URL new $url]
@@ -42,6 +44,7 @@ oo::define ::XmlRpcClient {
         return [[::NullUtil::getInstance] jget NULL_OBJECT]
     }
 }
+jregisterclass {org.apache.xmlrpc.XmlRpcClient} ::XmlRpcClient {::XmlRpcHandler}
 
 namespace eval ::XmlRpcClient {
 }

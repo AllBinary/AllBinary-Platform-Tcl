@@ -23,30 +23,36 @@ oo::class create ::AdjustedImageAnimation {
 }
 
 oo::define ::AdjustedImageAnimation {
+    method initDefaults_AdjustedImageAnimation {} {
+        my jset dx 0
+        my jset dy 0
+    }
     method initFields_AdjustedImageAnimation {} {
-        my jset dx 0
-        my jset dy 0
-        my jset dx 0
-        my jset dy 0
+        
+        
         return
     }
     
-
     constructor {image dx dy animationBehavior} {
+        my initDefaults_AdjustedImageAnimation
         next $image $animationBehavior
         my initFields_AdjustedImageAnimation
         my init $dx $dy
     }
     
-
-    method init {dx dy} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args dx dy
         my setDx $dx
         my setDy $dy
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method paintXY {graphics x y} {
-        next $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
+        my [jsupermethod [self class] paintXY] $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
     }
     
 
@@ -69,6 +75,7 @@ oo::define ::AdjustedImageAnimation {
         return [my jget dy]
     }
 }
+jregisterclass {org.allbinary.animation.image.AdjustedImageAnimation} ::AdjustedImageAnimation
 
 namespace eval ::AdjustedImageAnimation {
 }

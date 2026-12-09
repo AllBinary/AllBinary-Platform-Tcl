@@ -22,7 +22,7 @@ oo::class create ::GraphicsStrings {
 }
 
 oo::define ::GraphicsStrings {
-    method initFields_GraphicsStrings {} {
+    method initDefaults_GraphicsStrings {} {
         my jset ANIMATION {}
         my jset ANGLE {}
         my jset MOVEMENT_ANGLE {}
@@ -31,6 +31,8 @@ oo::define ::GraphicsStrings {
         my jset HTML {}
         my jset WIDTH {}
         my jset HEIGHT {}
+    }
+    method initFields_GraphicsStrings {} {
         my jset ANIMATION "animation"
         my jset ANGLE "angle"
         my jset MOVEMENT_ANGLE "movement_angle"
@@ -43,11 +45,13 @@ oo::define ::GraphicsStrings {
     }
 
     constructor {} {
+        my initDefaults_GraphicsStrings
         next
         my initFields_GraphicsStrings
     }
     
 }
+jregisterclass {org.allbinary.graphics.GraphicsStrings} ::GraphicsStrings
 
 namespace eval ::GraphicsStrings {
     variable instanceValue {}

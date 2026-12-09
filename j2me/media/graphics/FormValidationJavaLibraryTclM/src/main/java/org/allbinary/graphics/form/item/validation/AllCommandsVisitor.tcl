@@ -23,12 +23,14 @@ oo::class create ::AllCommandsVisitor {
 }
 
 oo::define ::AllCommandsVisitor {
+    method initDefaults_AllCommandsVisitor {} {
+    }
     method initFields_AllCommandsVisitor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_AllCommandsVisitor
         next
         my initFields_AllCommandsVisitor
     }
@@ -38,6 +40,7 @@ oo::define ::AllCommandsVisitor {
         return [[::BooleanFactory::getInstance] jget TRUE]
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.validation.AllCommandsVisitor} ::AllCommandsVisitor
 
 namespace eval ::AllCommandsVisitor {
 }

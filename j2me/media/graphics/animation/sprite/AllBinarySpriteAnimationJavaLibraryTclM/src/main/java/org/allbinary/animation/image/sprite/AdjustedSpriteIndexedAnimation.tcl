@@ -23,16 +23,18 @@ oo::class create ::AdjustedSpriteIndexedAnimation {
 }
 
 oo::define ::AdjustedSpriteIndexedAnimation {
-    method initFields_AdjustedSpriteIndexedAnimation {} {
+    method initDefaults_AdjustedSpriteIndexedAnimation {} {
         my jset dx 0
         my jset dy 0
+    }
+    method initFields_AdjustedSpriteIndexedAnimation {} {
         
         
         return
     }
     
-
     constructor {sprite image basicColorArray dx dy animationBehavior} {
+        my initDefaults_AdjustedSpriteIndexedAnimation
         next $sprite $image $basicColorArray $animationBehavior
         my initFields_AdjustedSpriteIndexedAnimation
         my jset dx $dx
@@ -43,21 +45,22 @@ oo::define ::AdjustedSpriteIndexedAnimation {
     method paintFrame {graphics frame x y} {
         my setFrame $frame
         [my jget sprite] setPosition [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
-        next $graphics
+        my [jsupermethod [self class] paint] $graphics
     }
     
 
     method paintXY {g x y} {
         [my jget sprite] setPosition [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
-        next $g
+        my [jsupermethod [self class] paint] $g
     }
     
 
     method paint {g} {
         [my jget sprite] setPosition [my jget dx] [my jget dy]
-        next $g
+        my [jsupermethod [self class] paint] $g
     }
 }
+jregisterclass {org.allbinary.animation.image.sprite.AdjustedSpriteIndexedAnimation} ::AdjustedSpriteIndexedAnimation
 
 namespace eval ::AdjustedSpriteIndexedAnimation {
 }

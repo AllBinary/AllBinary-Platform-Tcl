@@ -22,17 +22,20 @@ oo::class create ::GameTickTimeDelayHelperFactory {
 }
 
 oo::define ::GameTickTimeDelayHelperFactory {
+    method initDefaults_GameTickTimeDelayHelperFactory {} {
+    }
     method initFields_GameTickTimeDelayHelperFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_GameTickTimeDelayHelperFactory
         next
         my initFields_GameTickTimeDelayHelperFactory
     }
 }
+jregisterclass {org.allbinary.time.GameTickTimeDelayHelperFactory} ::GameTickTimeDelayHelperFactory
 
 namespace eval ::GameTickTimeDelayHelperFactory {
     variable instanceValue {}

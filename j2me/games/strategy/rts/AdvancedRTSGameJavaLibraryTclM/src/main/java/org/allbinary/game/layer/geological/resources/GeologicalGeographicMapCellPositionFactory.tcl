@@ -22,14 +22,16 @@ oo::class create ::GeologicalGeographicMapCellPositionFactory {
 }
 
 oo::define ::GeologicalGeographicMapCellPositionFactory {
-    method initFields_GeologicalGeographicMapCellPositionFactory {} {
+    method initDefaults_GeologicalGeographicMapCellPositionFactory {} {
         my jset resourcePerMapCellType {}
+    }
+    method initFields_GeologicalGeographicMapCellPositionFactory {} {
         
         return
     }
     
-
     constructor {resourcePerMapCellType} {
+        my initDefaults_GeologicalGeographicMapCellPositionFactory
         next
         my initFields_GeologicalGeographicMapCellPositionFactory
         my jset resourcePerMapCellType $resourcePerMapCellType
@@ -38,10 +40,11 @@ oo::define ::GeologicalGeographicMapCellPositionFactory {
 
     method getInstance {geographicMapInterface i_column i_row columns rows width height} {
         set tiledLayer [$geographicMapInterface getAllBinaryTiledLayer]
-        set resources [expr {[[my jget resourcePerMapCellType] get [$tiledLayer getCell $i_column $i_row]] + [[::MyRandomFactory::getInstance] getAbsoluteNextInt 1000]}]
+        set resources [jint [expr {[[my jget resourcePerMapCellType] get [$tiledLayer getCell $i_column $i_row]] + [[::MyRandomFactory::getInstance] getAbsoluteNextInt 1000]}]]
         return [::GeologicalGeographicMapCellPosition new $i_column $i_row $columns $rows $width $height [::GeologicalResource new $resources]]
     }
 }
+jregisterclass {org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPositionFactory} ::GeologicalGeographicMapCellPositionFactory {::GeographicMapCellPositionFactoryInterface}
 
 namespace eval ::GeologicalGeographicMapCellPositionFactory {
 }

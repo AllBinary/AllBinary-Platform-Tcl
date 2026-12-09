@@ -22,20 +22,22 @@ oo::class create ::PathFindingNodeCostInfo {
 }
 
 oo::define ::PathFindingNodeCostInfo {
-    method initFields_PathFindingNodeCostInfo {} {
+    method initDefaults_PathFindingNodeCostInfo {} {
         my jset pathFindingNodeCostInfoData {}
         my jset costFromStartP 0
         my jset costToEndP 0
         my jset totalCostP 0
+    }
+    method initFields_PathFindingNodeCostInfo {} {
         my jset pathFindingNodeCostInfoData [::PathFindingNodeCostInfoData::getInstance]
         
         
-        my jset totalCostP 0
+        
         return
     }
     
-
     constructor {costFromStart costToGoal} {
+        my initDefaults_PathFindingNodeCostInfo
         next
         my initFields_PathFindingNodeCostInfo
         my jset costFromStartP $costFromStart
@@ -57,7 +59,7 @@ oo::define ::PathFindingNodeCostInfo {
     method setCalculatedTotalCost {} {
         my jset totalCostP [jlong [expr {[my jget costFromStartP] + [my jget costToEndP]}]]
         if {[expr {[my jget totalCostP] > [[my jget pathFindingNodeCostInfoData] jget MAX_NODE_COST]}]} {
-            error [jexception Exception "Max Cost Exceeded"]
+            ::error [jexception Exception "Max Cost Exceeded"]
         }
     }
     
@@ -92,9 +94,10 @@ oo::define ::PathFindingNodeCostInfo {
         $stringBuffer appendlong [my jget costToEndP]
         $stringBuffer append " TotalCost: "
         $stringBuffer appendlong [my jget totalCostP]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfo} ::PathFindingNodeCostInfo {::Comparable}
 
 namespace eval ::PathFindingNodeCostInfo {
 }

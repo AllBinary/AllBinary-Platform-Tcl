@@ -11,16 +11,19 @@ oo::class create ::ABCustomGaugeItem {
 }
 
 oo::define ::ABCustomGaugeItem {
+    method initDefaults_ABCustomGaugeItem {} {
+    }
     method initFields_ABCustomGaugeItem {} {
         return
     }
     
-
     constructor {label maxValue initialValue backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_ABCustomGaugeItem
         next $label $backgroundBasicColor $foregroundBasicColor
         my initFields_ABCustomGaugeItem
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ABCustomGaugeItem} ::ABCustomGaugeItem
 
 namespace eval ::ABCustomGaugeItem {
     variable NULL_GAUGE_ITEMValue {}

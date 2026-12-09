@@ -23,16 +23,18 @@ oo::class create ::RectangleFilledAdjustedAnimation {
 }
 
 oo::define ::RectangleFilledAdjustedAnimation {
-    method initFields_RectangleFilledAdjustedAnimation {} {
+    method initDefaults_RectangleFilledAdjustedAnimation {} {
         my jset offsetX 0
         my jset offsetY 0
+    }
+    method initFields_RectangleFilledAdjustedAnimation {} {
         
         
         return
     }
     
-
     constructor {width height offsetX offsetY basicColor} {
+        my initDefaults_RectangleFilledAdjustedAnimation
         next $width $height $basicColor
         my initFields_RectangleFilledAdjustedAnimation
         my jset offsetX $offsetX
@@ -47,7 +49,7 @@ oo::define ::RectangleFilledAdjustedAnimation {
 
     method paintXY {graphics x y} {
         [my jget basicSetColorUtil] setBasicColorP3 $graphics [my getBasicColorP] [my getColor]
-        next $graphics [jint [expr {$x + [my jget offsetX]}]] [jint [expr {$y + [my jget offsetY]}]]
+        my [jsupermethod [self class] paintXY] $graphics [jint [expr {$x + [my jget offsetX]}]] [jint [expr {$y + [my jget offsetY]}]]
     }
     
 
@@ -62,14 +64,19 @@ oo::define ::RectangleFilledAdjustedAnimation {
     
 
     method getBasicColorP {} {
-        return [next]
+        return [my [jsupermethod [self class] getBasicColorP]]
     }
     
-
-    method setBasicColorP {basicColor} {
-        next $basicColor
+    method setBasicColorP {args} {
+        if {[llength $args] == 1} {
+            lassign $args basicColor
+        my [jsupermethod [self class] setBasicColorP] $basicColor
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.animation.vector.RectangleFilledAdjustedAnimation} ::RectangleFilledAdjustedAnimation {::ColorCompositeInterface}
 
 namespace eval ::RectangleFilledAdjustedAnimation {
 }

@@ -23,18 +23,21 @@ oo::class create ::MotionGestureInput {
 }
 
 oo::define ::MotionGestureInput {
+    method initDefaults_MotionGestureInput {} {
+    }
     method initFields_MotionGestureInput {} {
         return
     }
     
-
     constructor {id name} {
+        my initDefaults_MotionGestureInput
         next $id $name
         my initFields_MotionGestureInput
         set inputFactory [::InputFactory::getInstance]
         $inputFactory add [my getId] [self]
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.MotionGestureInput} ::MotionGestureInput
 
 namespace eval ::MotionGestureInput {
 }

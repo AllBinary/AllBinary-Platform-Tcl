@@ -23,12 +23,14 @@ oo::class create ::BoundsChangeEvent {
 }
 
 oo::define ::BoundsChangeEvent {
+    method initDefaults_BoundsChangeEvent {} {
+    }
     method initFields_BoundsChangeEvent {} {
         return
     }
     
-
     constructor {rectangle} {
+        my initDefaults_BoundsChangeEvent
         next $rectangle
         my initFields_BoundsChangeEvent
     }
@@ -38,6 +40,7 @@ oo::define ::BoundsChangeEvent {
         return [my getSource]
     }
 }
+jregisterclass {org.allbinary.bounds.event.BoundsChangeEvent} ::BoundsChangeEvent
 
 namespace eval ::BoundsChangeEvent {
 }

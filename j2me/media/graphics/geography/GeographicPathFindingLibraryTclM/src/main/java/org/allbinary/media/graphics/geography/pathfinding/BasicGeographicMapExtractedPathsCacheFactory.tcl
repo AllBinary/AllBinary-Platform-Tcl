@@ -11,17 +11,19 @@ oo::class create ::BasicGeographicMapExtractedPathsCacheFactory {
 }
 
 oo::define ::BasicGeographicMapExtractedPathsCacheFactory {
+    method initDefaults_BasicGeographicMapExtractedPathsCacheFactory {} {
+        my jset maxConcurrentPaths 0
+        my jset maxPaths 0
+    }
     method initFields_BasicGeographicMapExtractedPathsCacheFactory {} {
-        my jset maxConcurrentPaths 0
-        my jset maxPaths 0
-        my jset maxConcurrentPaths 0
-        my jset maxPaths 0
+        
+        
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_BasicGeographicMapExtractedPathsCacheFactory
         next
         my initFields_BasicGeographicMapExtractedPathsCacheFactory
     }
@@ -55,6 +57,7 @@ oo::define ::BasicGeographicMapExtractedPathsCacheFactory {
         [my jget list] add $list
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.BasicGeographicMapExtractedPathsCacheFactory} ::BasicGeographicMapExtractedPathsCacheFactory
 
 namespace eval ::BasicGeographicMapExtractedPathsCacheFactory {
     variable instanceValue {}

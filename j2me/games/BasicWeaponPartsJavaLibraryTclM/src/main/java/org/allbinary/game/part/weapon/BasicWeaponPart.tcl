@@ -22,12 +22,14 @@ oo::class create ::BasicWeaponPart {
 }
 
 oo::define ::BasicWeaponPart {
-    method initFields_BasicWeaponPart {} {
+    method initDefaults_BasicWeaponPart {} {
         my jset animationInterface {}
         my jset ownerLayerInterface {}
         my jset weaponProperties {}
         my jset scoreableInterface {}
         my jset relativeRelationship {}
+    }
+    method initFields_BasicWeaponPart {} {
         my jset animationInterface [[::NullAnimationFactory::getFactoryInstance] getInstance 0]
         my jset ownerLayerInterface [::AllBinaryLayer::staticGet_NULL_ALLBINARY_LAYER]
         my jset weaponProperties [::WeaponProperties::staticGet_NULL_WEAPON_PROPERTIES]
@@ -37,8 +39,8 @@ oo::define ::BasicWeaponPart {
     }
     
     
-
     constructor {animationInterface sourceLayerInterface weaponProperties scoreableInterface relativeRelationship} {
+        my initDefaults_BasicWeaponPart
         next
         my initFields_BasicWeaponPart
         my init $sourceLayerInterface $weaponProperties $scoreableInterface $relativeRelationship
@@ -60,7 +62,7 @@ oo::define ::BasicWeaponPart {
     
 
     method processScore {allbinaryLayerManager angle otherAngle weaponProperties scoreableInterface} {
-        error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[::CommonStrings::getInstance] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -105,6 +107,7 @@ oo::define ::BasicWeaponPart {
         my jset weaponProperties $weaponProperties
     }
 }
+jregisterclass {org.allbinary.game.part.weapon.BasicWeaponPart} ::BasicWeaponPart {::PartInterface ::SalvoInterface}
 
 namespace eval ::BasicWeaponPart {
     variable NULL_BASIC_WEAPON_PARTValue {}

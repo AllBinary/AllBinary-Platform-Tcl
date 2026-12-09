@@ -23,13 +23,16 @@ oo::class create ::TouchButtonsListBuilder {
 }
 
 oo::define ::TouchButtonsListBuilder {
-    method initFields_TouchButtonsListBuilder {} {
+    method initDefaults_TouchButtonsListBuilder {} {
         my jset baseTouchInputList {}
+    }
+    method initFields_TouchButtonsListBuilder {} {
         my jset baseTouchInputList [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_TouchButtonsListBuilder
         next
         my initFields_TouchButtonsListBuilder
     }
@@ -49,6 +52,7 @@ oo::define ::TouchButtonsListBuilder {
         [my jget baseTouchInputList] add $baseTouchInput
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonsListBuilder} ::TouchButtonsListBuilder
 
 namespace eval ::TouchButtonsListBuilder {
 }

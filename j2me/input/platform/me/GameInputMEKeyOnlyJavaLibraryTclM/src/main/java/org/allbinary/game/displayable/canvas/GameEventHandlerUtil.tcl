@@ -22,16 +22,20 @@ oo::class create ::GameEventHandlerUtil {
 }
 
 oo::define ::GameEventHandlerUtil {
+    method initDefaults_GameEventHandlerUtil {} {
+    }
     method initFields_GameEventHandlerUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GameEventHandlerUtil
         next
         my initFields_GameEventHandlerUtil
     }
     
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameEventHandlerUtil} ::GameEventHandlerUtil
 
 namespace eval ::GameEventHandlerUtil {
     proc removeAllListeners {} {

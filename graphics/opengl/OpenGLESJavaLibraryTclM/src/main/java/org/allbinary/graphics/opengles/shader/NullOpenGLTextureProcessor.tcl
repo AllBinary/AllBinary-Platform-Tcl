@@ -22,16 +22,20 @@ oo::class create ::NullOpenGLTextureProcessor {
 }
 
 oo::define ::NullOpenGLTextureProcessor {
+    method initDefaults_NullOpenGLTextureProcessor {} {
+    }
     method initFields_NullOpenGLTextureProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullOpenGLTextureProcessor
         next
         my initFields_NullOpenGLTextureProcessor
     }
     
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.NullOpenGLTextureProcessor} ::NullOpenGLTextureProcessor
 
 namespace eval ::NullOpenGLTextureProcessor {
     variable instanceValue {}

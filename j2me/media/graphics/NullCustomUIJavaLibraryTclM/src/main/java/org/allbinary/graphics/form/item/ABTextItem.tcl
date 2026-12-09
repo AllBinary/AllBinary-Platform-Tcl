@@ -11,12 +11,14 @@ oo::class create ::ABTextItem {
 }
 
 oo::define ::ABTextItem {
+    method initDefaults_ABTextItem {} {
+    }
     method initFields_ABTextItem {} {
         return
     }
     
-
     constructor {label layout altText backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_ABTextItem
         next $label $backgroundBasicColor $foregroundBasicColor
         my initFields_ABTextItem
     }
@@ -36,24 +38,25 @@ oo::define ::ABTextItem {
     
 
     method getMinimumWidth {} {
-        return [next]
+        return [my [jsupermethod [self class] getMinimumWidth]]
     }
     
 
     method getMinimumHeight {} {
-        return [next]
+        return [my [jsupermethod [self class] getMinimumHeight]]
     }
     
 
     method getLabel {} {
-        return [next]
+        return [my [jsupermethod [self class] getLabel]]
     }
     
 
     method paintXY {graphics x y} {
-        next $graphics $x $y
+        my [jsupermethod [self class] paintXY] $graphics $x $y
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ABTextItem} ::ABTextItem {::ABCustomItemInterface}
 
 namespace eval ::ABTextItem {
 }

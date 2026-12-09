@@ -23,16 +23,19 @@ oo::class create ::AbFileLocalInputStream {
 }
 
 oo::define ::AbFileLocalInputStream {
+    method initDefaults_AbFileLocalInputStream {} {
+    }
     method initFields_AbFileLocalInputStream {} {
         return
     }
     
-
     constructor {file} {
+        my initDefaults_AbFileLocalInputStream
         next [[::AbFileNativeUtil::get $file] getPath]
         my initFields_AbFileLocalInputStream
     }
 }
+jregisterclass {org.allbinary.logic.io.AbFileLocalInputStream} ::AbFileLocalInputStream
 
 namespace eval ::AbFileLocalInputStream {
 }

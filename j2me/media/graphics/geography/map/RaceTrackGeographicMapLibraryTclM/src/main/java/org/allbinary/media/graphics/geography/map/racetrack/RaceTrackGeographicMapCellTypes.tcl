@@ -22,7 +22,7 @@ oo::class create ::RaceTrackGeographicMapCellTypes {
 }
 
 oo::define ::RaceTrackGeographicMapCellTypes {
-    method initFields_RaceTrackGeographicMapCellTypes {} {
+    method initDefaults_RaceTrackGeographicMapCellTypes {} {
         my jset BOTTOM_LEFT_TURN_ROAD_CELL_TYPE {}
         my jset BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE {}
         my jset TOP_LEFT_TURN_ROAD_CELL_TYPE {}
@@ -31,6 +31,8 @@ oo::define ::RaceTrackGeographicMapCellTypes {
         my jset VERTICAL_STRAIGHT_ROAD_CELL_TYPE {}
         my jset START_LINE_ROAD_CELL_TYPE {}
         my jset DEFAULT_FINISH_LINE_ROAD_CELL_TYPE {}
+    }
+    method initFields_RaceTrackGeographicMapCellTypes {} {
         
         
         
@@ -43,8 +45,8 @@ oo::define ::RaceTrackGeographicMapCellTypes {
     }
     
     
-
     constructor {} {
+        my initDefaults_RaceTrackGeographicMapCellTypes
         next
         my initFields_RaceTrackGeographicMapCellTypes
         my jset BOTTOM_LEFT_TURN_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Bottom Left Turn" 1 1 0]
@@ -57,6 +59,7 @@ oo::define ::RaceTrackGeographicMapCellTypes {
         my jset DEFAULT_FINISH_LINE_ROAD_CELL_TYPE [::RaceTrackGeographicMapCellType new "Finish Line" 8 1 0]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypes} ::RaceTrackGeographicMapCellTypes
 
 namespace eval ::RaceTrackGeographicMapCellTypes {
     variable instanceValue {}

@@ -22,15 +22,18 @@ oo::class create ::ViewPositionEventListenerInterface {
 }
 
 oo::define ::ViewPositionEventListenerInterface {
+    method initDefaults_ViewPositionEventListenerInterface {} {
+    }
     method initFields_ViewPositionEventListenerInterface {} {
         return
     }
     
 
     method onChangeEvent {layerManagerEvent} {
-        error [jexception AbstractMethodError onChangeEvent]
+        ::error [jexception AbstractMethodError onChangeEvent]
     }
 }
+jregisterclass {org.allbinary.view.event.ViewPositionEventListenerInterface} ::ViewPositionEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::ViewPositionEventListenerInterface {
 }

@@ -22,11 +22,14 @@ oo::class create ::ABSystemWrapper {
 }
 
 oo::define ::ABSystemWrapper {
+    method initDefaults_ABSystemWrapper {} {
+    }
     method initFields_ABSystemWrapper {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ABSystemWrapper
         next
         my initFields_ABSystemWrapper
     }
@@ -42,6 +45,7 @@ oo::define ::ABSystemWrapper {
         return [clock milliseconds]
     }
 }
+jregisterclass {org.allbinary.logic.ABSystemWrapper} ::ABSystemWrapper
 
 namespace eval ::ABSystemWrapper {
     variable instanceValue {}

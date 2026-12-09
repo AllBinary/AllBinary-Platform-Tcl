@@ -22,11 +22,14 @@ oo::class create ::AnalogControllerVisitor {
 }
 
 oo::define ::AnalogControllerVisitor {
+    method initDefaults_AnalogControllerVisitor {} {
+    }
     method initFields_AnalogControllerVisitor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AnalogControllerVisitor
         next
         my initFields_AnalogControllerVisitor
     }
@@ -35,6 +38,7 @@ oo::define ::AnalogControllerVisitor {
     method process {allbinaryLayerManager analogLocationInputProcessor} {
     }
 }
+jregisterclass {org.allbinary.android.input.motion.AnalogControllerVisitor} ::AnalogControllerVisitor
 
 namespace eval ::AnalogControllerVisitor {
 }

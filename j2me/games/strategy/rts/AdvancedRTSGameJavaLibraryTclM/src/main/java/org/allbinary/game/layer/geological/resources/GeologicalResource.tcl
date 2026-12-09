@@ -22,16 +22,18 @@ oo::class create ::GeologicalResource {
 }
 
 oo::define ::GeologicalResource {
-    method initFields_GeologicalResource {} {
+    method initDefaults_GeologicalResource {} {
         my jset total 0
         my jset initTotal 0
-        my jset total 0
+    }
+    method initFields_GeologicalResource {} {
+        
         
         return
     }
     
-
     constructor {initTotal} {
+        my initDefaults_GeologicalResource
         next
         my initFields_GeologicalResource
         my jset initTotal $initTotal
@@ -72,6 +74,7 @@ oo::define ::GeologicalResource {
         my jset total $total
     }
 }
+jregisterclass {org.allbinary.game.layer.geological.resources.GeologicalResource} ::GeologicalResource
 
 namespace eval ::GeologicalResource {
 }

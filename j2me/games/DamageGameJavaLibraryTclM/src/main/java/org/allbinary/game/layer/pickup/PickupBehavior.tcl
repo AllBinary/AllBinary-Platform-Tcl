@@ -140,7 +140,7 @@ oo::define ::PickupBehavior {
         return [my jget countedIndex]
     }
 }
-jregisterclass {org.allbinary.game.layer.pickup.PickupBehavior} ::PickupBehavior
+jregisterclass {org.allbinary.game.layer.pickup.PickupBehavior} ::PickupBehavior {::PickupBehaviorInterface}
 
 namespace eval ::PickupBehavior {
     variable NULL_PICKUP_BEHAVIORValue {}

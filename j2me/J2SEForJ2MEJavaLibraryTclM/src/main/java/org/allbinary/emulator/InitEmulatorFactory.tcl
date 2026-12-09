@@ -22,13 +22,16 @@ oo::class create ::InitEmulatorFactory {
 }
 
 oo::define ::InitEmulatorFactory {
-    method initFields_InitEmulatorFactory {} {
+    method initDefaults_InitEmulatorFactory {} {
         my jset initEmulator false
+    }
+    method initFields_InitEmulatorFactory {} {
         my jset initEmulator false
         return
     }
 
     constructor {} {
+        my initDefaults_InitEmulatorFactory
         next
         my initFields_InitEmulatorFactory
     }
@@ -44,6 +47,7 @@ oo::define ::InitEmulatorFactory {
         return [my jget initEmulator]
     }
 }
+jregisterclass {org.allbinary.emulator.InitEmulatorFactory} ::InitEmulatorFactory
 
 namespace eval ::InitEmulatorFactory {
     variable instanceValue {}

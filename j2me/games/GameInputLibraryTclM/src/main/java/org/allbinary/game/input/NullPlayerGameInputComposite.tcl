@@ -22,11 +22,14 @@ oo::class create ::NullPlayerGameInputComposite {
 }
 
 oo::define ::NullPlayerGameInputComposite {
+    method initDefaults_NullPlayerGameInputComposite {} {
+    }
     method initFields_NullPlayerGameInputComposite {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullPlayerGameInputComposite
         next
         my initFields_NullPlayerGameInputComposite
     }
@@ -49,6 +52,7 @@ oo::define ::NullPlayerGameInputComposite {
         return [::NoPlayerGameInput::getInstance]
     }
 }
+jregisterclass {org.allbinary.game.input.NullPlayerGameInputComposite} ::NullPlayerGameInputComposite {::PlayerGameInputCompositeInterface}
 
 namespace eval ::NullPlayerGameInputComposite {
     variable NULL_PLAYER_GAME_INPUT_COMPOSITEValue {}

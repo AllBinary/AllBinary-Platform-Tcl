@@ -22,17 +22,21 @@ oo::class create ::ProgressCanvasFactory {
 }
 
 oo::define ::ProgressCanvasFactory {
+    method initDefaults_ProgressCanvasFactory {} {
+    }
     method initFields_ProgressCanvasFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ProgressCanvasFactory
         next
         my initFields_ProgressCanvasFactory
     }
     
     
 }
+jregisterclass {org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory} ::ProgressCanvasFactory
 
 namespace eval ::ProgressCanvasFactory {
     variable PROGRESS_FORM_SCREENValue {}

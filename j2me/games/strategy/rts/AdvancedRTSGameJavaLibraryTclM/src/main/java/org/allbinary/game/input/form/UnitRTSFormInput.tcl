@@ -22,16 +22,18 @@ oo::class create ::UnitRTSFormInput {
 }
 
 oo::define ::UnitRTSFormInput {
-    method initFields_UnitRTSFormInput {} {
+    method initDefaults_UnitRTSFormInput {} {
         my jset noMoneyGameNotificationEvent {}
         my jset newUnitGameNotificationEvent {}
+    }
+    method initFields_UnitRTSFormInput {} {
         
         
         return
     }
     
-
     constructor {groupInterface} {
+        my initDefaults_UnitRTSFormInput
         next $groupInterface
         my initFields_UnitRTSFormInput
         set smallIntegerSingletonFactory [::SmallIntegerSingletonFactory::getInstance]
@@ -43,7 +45,7 @@ oo::define ::UnitRTSFormInput {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
-        next $allBinaryGameLayerManager
+        my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
         set geographicMapCompositeInterface $allBinaryGameLayerManager
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
         [my jget noMoneyGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
@@ -52,12 +54,12 @@ oo::define ::UnitRTSFormInput {
     
 
     method processGameSpecific {associatedRtsLayer rtsPlayerLayerInterface layerManager item itemIndex} {
-        next $layerManager
+        my [jsupermethod [self class] process] $layerManager
         set associatedRtsLayer2 $associatedRtsLayer
         set geographicMapCellPositionArea [$associatedRtsLayer2 jget geographicMapCellPositionAreaBase]
         set geographicMapCellPosition [$geographicMapCellPositionArea getNextSurroundingGeographicMapCellPosition]
         [my getHashtable] put [::Layer::staticGet_ID] $associatedRtsLayer
-        [my getHashtable] put [::UnitRTSFormInput::staticGet_DECAL_ID] [($rtsPlayerLayerInterface) getDecalBasicColor]
+        [my getHashtable] put [::UnitRTSFormInput::staticGet_DECAL_ID] [$rtsPlayerLayerInterface getDecalBasicColor]
         if {[expr {[[my jget newUnconstructedRTSLayerInterfaceArray] get $itemIndex] == [::CollidableDestroyableDamageableLayer::getNullInstance]}]} {
             [my jget newUnconstructedRTSLayerInterfaceArray] set $itemIndex [my getInstance $layerManager $item $geographicMapCellPosition]
         } else {
@@ -70,7 +72,7 @@ oo::define ::UnitRTSFormInput {
         }
         set cellPoint [$geographicMapCellPosition getMidPoint]
         set rtsLayer [[my jget newUnconstructedRTSLayerInterfaceArray] get $itemIndex]
-        $rtsLayer setPosition [expr {[$cellPoint getX] - [$rtsLayer getHalfWidth]}] [expr {[$cellPoint getY] - [$rtsLayer getHalfHeight]}] [$rtsLayer getZP]
+        $rtsLayer setPosition [jint [expr {[$cellPoint getX] - [$rtsLayer getHalfWidth]}]] [jint [expr {[$cellPoint getY] - [$rtsLayer getHalfHeight]}]] [$rtsLayer getZP]
         my attemptBuild $associatedRtsLayer2 $rtsPlayerLayerInterface $layerManager $rtsLayer $itemIndex
     }
     
@@ -84,8 +86,8 @@ oo::define ::UnitRTSFormInput {
         $stringBuffer append " for: \$"
         $stringBuffer appendint $cost
         $stringBuffer append " with "
-        $stringBuffer appendint [jint [$capital getTotalMoney]]
-        [my jget logUtil] putF [$stringBuffer toString] [self] "attemptBuild"
+        $stringBuffer appendint [$capital getTotalMoney]
+        [my jget logUtil] putF [jstr $stringBuffer] [self] "attemptBuild"
         if {[expr {$cost <= [$capital getTotalMoney]}]} {
             $layerInterface construct $rtsPlayerLayerInterface
             [my jget newUnconstructedRTSLayerInterfaceArray] set $itemIndex [::CollidableDestroyableDamageableLayer::getNullInstance]
@@ -107,6 +109,7 @@ oo::define ::UnitRTSFormInput {
         }
     }
 }
+jregisterclass {org.allbinary.game.input.form.UnitRTSFormInput} ::UnitRTSFormInput
 
 namespace eval ::UnitRTSFormInput {
     variable DECAL_IDValue {}

@@ -22,14 +22,16 @@ oo::class create ::Feature {
 }
 
 oo::define ::Feature {
-    method initFields_Feature {} {
+    method initDefaults_Feature {} {
         my jset name {}
+    }
+    method initFields_Feature {} {
         
         return
     }
     
-
     constructor {name} {
+        my initDefaults_Feature
         next
         my initFields_Feature
         my jset name $name
@@ -49,6 +51,7 @@ oo::define ::Feature {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.Feature} ::Feature
 
 namespace eval ::Feature {
     variable hashtableValue {}

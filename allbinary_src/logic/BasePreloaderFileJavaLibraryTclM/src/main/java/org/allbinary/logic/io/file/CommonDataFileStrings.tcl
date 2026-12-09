@@ -22,7 +22,7 @@ oo::class create ::CommonDataFileStrings {
 }
 
 oo::define ::CommonDataFileStrings {
-    method initFields_CommonDataFileStrings {} {
+    method initDefaults_CommonDataFileStrings {} {
         my jset XML {}
         my jset _XML {}
         my jset JSON {}
@@ -212,6 +212,8 @@ oo::define ::CommonDataFileStrings {
         my jset ELM_SHORT_NAME {}
         my jset UNCRYPTED_EXTENSION {}
         my jset ENCRYPTED_EXTENSION {}
+    }
+    method initFields_CommonDataFileStrings {} {
         my jset XML "xml"
         my jset _XML ".xml"
         my jset JSON "json"
@@ -405,11 +407,13 @@ oo::define ::CommonDataFileStrings {
     }
 
     constructor {} {
+        my initDefaults_CommonDataFileStrings
         next
         my initFields_CommonDataFileStrings
     }
     
 }
+jregisterclass {org.allbinary.logic.io.file.CommonDataFileStrings} ::CommonDataFileStrings
 
 namespace eval ::CommonDataFileStrings {
     variable instanceValue {}

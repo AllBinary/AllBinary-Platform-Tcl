@@ -22,15 +22,17 @@ oo::class create ::CurrentlyPressedTouchButtonSingleton {
 }
 
 oo::define ::CurrentlyPressedTouchButtonSingleton {
-    method initFields_CurrentlyPressedTouchButtonSingleton {} {
+    method initDefaults_CurrentlyPressedTouchButtonSingleton {} {
         my jset list {}
+    }
+    method initFields_CurrentlyPressedTouchButtonSingleton {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_CurrentlyPressedTouchButtonSingleton
         next
         my initFields_CurrentlyPressedTouchButtonSingleton
     }
@@ -65,6 +67,7 @@ oo::define ::CurrentlyPressedTouchButtonSingleton {
         [my jget list] add $touchButtonInput
     }
 }
+jregisterclass {org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingleton} ::CurrentlyPressedTouchButtonSingleton
 
 namespace eval ::CurrentlyPressedTouchButtonSingleton {
     variable instanceValue {}

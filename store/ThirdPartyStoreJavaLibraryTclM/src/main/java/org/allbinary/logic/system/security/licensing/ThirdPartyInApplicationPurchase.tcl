@@ -22,11 +22,14 @@ oo::class create ::ThirdPartyInApplicationPurchase {
 }
 
 oo::define ::ThirdPartyInApplicationPurchase {
+    method initDefaults_ThirdPartyInApplicationPurchase {} {
+    }
     method initFields_ThirdPartyInApplicationPurchase {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ThirdPartyInApplicationPurchase
         next
         my initFields_ThirdPartyInApplicationPurchase
     }
@@ -86,6 +89,7 @@ oo::define ::ThirdPartyInApplicationPurchase {
     method requestProducts {} {
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.ThirdPartyInApplicationPurchase} ::ThirdPartyInApplicationPurchase {::ThirdPartyInApplicationPurchaseInterface}
 
 namespace eval ::ThirdPartyInApplicationPurchase {
 }

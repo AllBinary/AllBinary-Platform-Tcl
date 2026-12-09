@@ -22,17 +22,20 @@ oo::class create ::FrictionData {
 }
 
 oo::define ::FrictionData {
+    method initDefaults_FrictionData {} {
+    }
     method initFields_FrictionData {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_FrictionData
         next
         my initFields_FrictionData
     }
     
 }
+jregisterclass {org.allbinary.game.physics.friction.FrictionData} ::FrictionData
 
 namespace eval ::FrictionData {
     variable FRICTION_DENOMINATORValue {}

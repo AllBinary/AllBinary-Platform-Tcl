@@ -22,11 +22,14 @@ oo::class create ::FullScreenUtil {
 }
 
 oo::define ::FullScreenUtil {
+    method initDefaults_FullScreenUtil {} {
+    }
     method initFields_FullScreenUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_FullScreenUtil
         next
         my initFields_FullScreenUtil
     }
@@ -34,7 +37,7 @@ oo::define ::FullScreenUtil {
     
 
     method initOnRun {fullScreenInterface commandListener} {
-        ($fullScreenInterface) waitOnNotify 0
+        $fullScreenInterface waitOnNotify 0
         if {[expr {$commandListener ne {}}]} {
             my init $fullScreenInterface
         }
@@ -66,6 +69,7 @@ oo::define ::FullScreenUtil {
         return [my isScreenChange [$fullScreenInterface isFullScreenMode]]
     }
 }
+jregisterclass {org.allbinary.canvas.FullScreenUtil} ::FullScreenUtil
 
 namespace eval ::FullScreenUtil {
     variable instanceValue {}

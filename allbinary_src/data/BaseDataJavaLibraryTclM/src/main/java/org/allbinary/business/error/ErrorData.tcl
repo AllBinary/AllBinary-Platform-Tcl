@@ -22,21 +22,24 @@ oo::class create ::ErrorData {
 }
 
 oo::define ::ErrorData {
-    method initFields_ErrorData {} {
+    method initDefaults_ErrorData {} {
         my jset NAME {}
         my jset TEXT {}
+    }
+    method initFields_ErrorData {} {
         my jset NAME "ERROR_NAME"
         my jset TEXT "ERROR_TEXT"
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ErrorData
         next
         my initFields_ErrorData
     }
 }
+jregisterclass {org.allbinary.business.error.ErrorData} ::ErrorData
 
 namespace eval ::ErrorData {
     variable instanceValue {}

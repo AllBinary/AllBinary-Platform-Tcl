@@ -23,16 +23,18 @@ oo::class create ::GeologicalResourceInfoHudPaintable {
 }
 
 oo::define ::GeologicalResourceInfoHudPaintable {
-    method initFields_GeologicalResourceInfoHudPaintable {} {
+    method initDefaults_GeologicalResourceInfoHudPaintable {} {
         my jset keyvalueDrawString {}
         my jset fontHeight 0
+    }
+    method initFields_GeologicalResourceInfoHudPaintable {} {
         
         my jset fontHeight 0
         return
     }
     
-
     constructor {} {
+        my initDefaults_GeologicalResourceInfoHudPaintable
         next
         my initFields_GeologicalResourceInfoHudPaintable
         my jset keyvalueDrawString [::KeyValueDrawCharArray new [::GeologicalResourceInfoHudPaintable::staticGet_RESOURCES] [my jget textX]]
@@ -40,14 +42,14 @@ oo::define ::GeologicalResourceInfoHudPaintable {
     
 
     method updateMeasurement {graphics} {
-        next $graphics
+        my [jsupermethod [self class] updateMeasurement] $graphics
         set font [$graphics getFont]
-        my jset fontHeight ([expr {2 * [$font getHeight]}])
+        my jset fontHeight [jint [expr {2 * [$font getHeight]}]]
     }
     
 
     method updateSelectionInfo {} {
-        next
+        my [jsupermethod [self class] updateSelectionInfo]
         set rtsLayer [my jget rtsLayerP]
         set list [[$rtsLayer jget geographicMapCellPositionAreaBase] getOccupyingGeographicMapCellPositionList]
         set total 0
@@ -58,12 +60,17 @@ oo::define ::GeologicalResourceInfoHudPaintable {
         [my jget keyvalueDrawString] update [[my getPrimitiveLongUtil] getCharArray $total] [[my getPrimitiveLongUtil] getCurrentTotalDigits]
     }
     
-
-    method paint {graphics} {
-        next $graphics
-        [my jget keyvalueDrawString] paint $graphics ([expr {[my jget y] + [my jget fontHeight]}])
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
+        my [jsupermethod [self class] paint] $graphics
+        [my jget keyvalueDrawString] paint $graphics [expr {[my jget y] + [my jget fontHeight]}]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.geological.resources.GeologicalResourceInfoHudPaintable} ::GeologicalResourceInfoHudPaintable
 
 namespace eval ::GeologicalResourceInfoHudPaintable {
     variable RESOURCESValue {}

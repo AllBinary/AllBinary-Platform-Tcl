@@ -23,11 +23,14 @@ oo::class create ::TsUtil {
 }
 
 oo::define ::TsUtil {
+    method initDefaults_TsUtil {} {
+    }
     method initFields_TsUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TsUtil
         next
         my initFields_TsUtil
     }
@@ -35,7 +38,7 @@ oo::define ::TsUtil {
     
 
     method hashCode1 {anyType} {
-        return [$anyType hashCode]
+        return [jobjecthash $anyType]
     }
     
 
@@ -48,10 +51,12 @@ oo::define ::TsUtil {
     method getRecord {anyType recordId} {
         set recordStore $anyType
         set data {}
-        if {1} {
-            set data [jarray [$recordStore getRecordSize $recordId] 0]
+        set jmonitorN74161 [self]
+        ::JThreads::enter $jmonitorN74161
+        try {
+            set data [jarray [$recordStore getRecordSize $recordId] 0 {BYTE}]
             $recordStore getRecord $recordId $data 0
-        }
+        } finally {::JThreads::leave $jmonitorN74161}
         return [expr {[expr {[$data length] < 1}] ? [[::NullUtil::getInstance] jget NULL_BYTE_ARRAY] : $data}]
     }
     
@@ -67,7 +72,7 @@ oo::define ::TsUtil {
     
 
     method equalsNotstring {anyType object2} {
-        return [$anyType equals $object2]
+        return [jequals $anyType $object2]
     }
     
 
@@ -103,6 +108,7 @@ oo::define ::TsUtil {
         ::System::gc
     }
 }
+jregisterclass {org.allbinary.TsUtil} ::TsUtil
 
 namespace eval ::TsUtil {
     variable instanceValue {}

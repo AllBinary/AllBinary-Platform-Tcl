@@ -22,17 +22,21 @@ oo::class create ::GyroSensorFactory {
 }
 
 oo::define ::GyroSensorFactory {
+    method initDefaults_GyroSensorFactory {} {
+    }
     method initFields_GyroSensorFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GyroSensorFactory
         next
         my initFields_GyroSensorFactory
     }
     
     
 }
+jregisterclass {org.allbinary.input.gyro.GyroSensorFactory} ::GyroSensorFactory
 
 namespace eval ::GyroSensorFactory {
     variable allBinaryGyroSensorValue {}

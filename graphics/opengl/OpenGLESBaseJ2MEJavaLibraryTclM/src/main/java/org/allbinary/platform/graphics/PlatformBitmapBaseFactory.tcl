@@ -22,20 +22,24 @@ oo::class create ::PlatformBitmapBaseFactory {
 }
 
 oo::define ::PlatformBitmapBaseFactory {
+    method initDefaults_PlatformBitmapBaseFactory {} {
+    }
     method initFields_PlatformBitmapBaseFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PlatformBitmapBaseFactory
         next
         my initFields_PlatformBitmapBaseFactory
     }
     
 
     method createBitmap {image} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.platform.graphics.PlatformBitmapBaseFactory} ::PlatformBitmapBaseFactory
 
 namespace eval ::PlatformBitmapBaseFactory {
     variable NULL_PLATFORM_BITMAP_BASE_FACTORYValue {}

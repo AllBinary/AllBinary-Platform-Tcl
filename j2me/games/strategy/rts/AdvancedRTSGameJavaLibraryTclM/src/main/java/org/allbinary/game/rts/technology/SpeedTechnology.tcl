@@ -22,16 +22,18 @@ oo::class create ::SpeedTechnology {
 }
 
 oo::define ::SpeedTechnology {
-    method initFields_SpeedTechnology {} {
+    method initDefaults_SpeedTechnology {} {
         my jset level 0
         my jset maxLevel 0
-        my jset level 0
+    }
+    method initFields_SpeedTechnology {} {
+        
         
         return
     }
     
-
     constructor {maxLevel} {
+        my initDefaults_SpeedTechnology
         next
         my initFields_SpeedTechnology
         my jset maxLevel $maxLevel
@@ -78,7 +80,7 @@ oo::define ::SpeedTechnology {
     
 
     method getUpgradeCost {} {
-        return [jint [expr {([jint [expr {[my getLevel] * [my getLevel]}]]) * 1000}]]
+        return [jint [expr {[jint [expr {[my getLevel] * [my getLevel]}]] * 1000}]]
     }
     
 
@@ -94,7 +96,7 @@ oo::define ::SpeedTechnology {
     method upgrade {} {
         my jpostinc level 1
         set unitTechnologySingletonFactory [::UnitTechnologySingletonFactory::getInstance]
-        $unitTechnologySingletonFactory setSpeed [expr {[$unitTechnologySingletonFactory getSpeed] + ([jint [expr {[my getLevel] * 100}]])}]
+        $unitTechnologySingletonFactory setSpeed [jint [expr {[$unitTechnologySingletonFactory getSpeed] + [jint [expr {[my getLevel] * 100}]]}]]
     }
     
 
@@ -102,6 +104,7 @@ oo::define ::SpeedTechnology {
         return false
     }
 }
+jregisterclass {org.allbinary.game.rts.technology.SpeedTechnology} ::SpeedTechnology {::RTSInterface}
 
 namespace eval ::SpeedTechnology {
 }

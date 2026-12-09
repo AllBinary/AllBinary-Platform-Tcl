@@ -23,12 +23,14 @@ oo::class create ::MotionLaptopDefaultGameInputMapping {
 }
 
 oo::define ::MotionLaptopDefaultGameInputMapping {
+    method initDefaults_MotionLaptopDefaultGameInputMapping {} {
+    }
     method initFields_MotionLaptopDefaultGameInputMapping {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_MotionLaptopDefaultGameInputMapping
         next [[::GamePersistanceStrings::getInstance] jget DEFAULT_INPUT_MAPPING_RECORD_ID]
         my initFields_MotionLaptopDefaultGameInputMapping
         set pcKeyFactory [::PCKeyFactory::getInstance]
@@ -98,6 +100,7 @@ oo::define ::MotionLaptopDefaultGameInputMapping {
         $inputToGameKeyMapping add [$gameKeyFactory jget LEVEL_UP] [$pcKeyFactory jget PERIOD]
     }
 }
+jregisterclass {org.allbinary.game.input.MotionLaptopDefaultGameInputMapping} ::MotionLaptopDefaultGameInputMapping
 
 namespace eval ::MotionLaptopDefaultGameInputMapping {
 }

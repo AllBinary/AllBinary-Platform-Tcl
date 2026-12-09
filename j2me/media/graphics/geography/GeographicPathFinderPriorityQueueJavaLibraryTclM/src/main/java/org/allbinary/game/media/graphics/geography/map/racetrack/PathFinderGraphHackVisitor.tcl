@@ -24,21 +24,27 @@ oo::class create ::PathFinderGraphHackVisitor {
 }
 
 oo::define ::PathFinderGraphHackVisitor {
+    method initDefaults_PathFinderGraphHackVisitor {} {
+    }
     method initFields_PathFinderGraphHackVisitor {} {
         return
     }
     
-
     constructor {geographicMapInterface edgeMinimum minPathWeight maxPathWeight} {
+        my initDefaults_PathFinderGraphHackVisitor
         next $geographicMapInterface $edgeMinimum $minPathWeight $maxPathWeight
         my initFields_PathFinderGraphHackVisitor
     }
     
-
-    method visit {graph startPathFindingNodeList endPathFindingNodeList} {
+    method visit {args} {
+        if {[llength $args] == 3} {
+            lassign $args graph startPathFindingNodeList endPathFindingNodeList
         my fixStart $graph $startPathFindingNodeList
         my fixEnd $graph $endPathFindingNodeList
         my fixOverPassEdges $graph
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -66,6 +72,7 @@ oo::define ::PathFinderGraphHackVisitor {
         return false
     }
 }
+jregisterclass {org.allbinary.game.media.graphics.geography.map.racetrack.PathFinderGraphHackVisitor} ::PathFinderGraphHackVisitor
 
 namespace eval ::PathFinderGraphHackVisitor {
 }

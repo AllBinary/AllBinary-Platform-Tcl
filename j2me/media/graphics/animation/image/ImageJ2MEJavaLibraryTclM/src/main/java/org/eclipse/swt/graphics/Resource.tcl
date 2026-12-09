@@ -10,11 +10,14 @@ oo::class create ::Resource {
 }
 
 oo::define ::Resource {
+    method initDefaults_Resource {} {
+    }
     method initFields_Resource {} {
         return
     }
 
     constructor {} {
+        my initDefaults_Resource
         next
         my initFields_Resource
     }
@@ -28,6 +31,7 @@ oo::define ::Resource {
         return false
     }
 }
+jregisterclass {org.eclipse.swt.graphics.Resource} ::Resource
 
 namespace eval ::Resource {
 }

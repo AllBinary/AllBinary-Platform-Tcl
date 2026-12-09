@@ -22,14 +22,16 @@ oo::class create ::GameMode {
 }
 
 oo::define ::GameMode {
-    method initFields_GameMode {} {
+    method initDefaults_GameMode {} {
         my jset name {}
+    }
+    method initFields_GameMode {} {
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
     
-
     constructor {name} {
+        my initDefaults_GameMode
         next
         my initFields_GameMode
         my setName $name
@@ -50,6 +52,7 @@ oo::define ::GameMode {
         return [my getName]
     }
 }
+jregisterclass {org.allbinary.game.GameMode} ::GameMode
 
 namespace eval ::GameMode {
     variable NONEValue {}

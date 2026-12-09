@@ -23,16 +23,18 @@ oo::class create ::CompoundIndexedAnimation {
 }
 
 oo::define ::CompoundIndexedAnimation {
-    method initFields_CompoundIndexedAnimation {} {
+    method initDefaults_CompoundIndexedAnimation {} {
         my jset circularIndexUtil {}
         my jset animationInterfaceArray {}
+    }
+    method initFields_CompoundIndexedAnimation {} {
         
         
         return
     }
     
-
     constructor {animationInterfaceArray animationBehavior} {
+        my initDefaults_CompoundIndexedAnimation
         next $animationBehavior
         my initFields_CompoundIndexedAnimation
         my jset animationInterfaceArray $animationInterfaceArray
@@ -123,13 +125,18 @@ oo::define ::CompoundIndexedAnimation {
         my jset animationInterfaceArray $animationInterfaceArray
     }
     
-
-    method set {gl} {
+    method set {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
         for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
             [[my jget animationInterfaceArray] get $index] set $gl
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.animation.compound.CompoundIndexedAnimation} ::CompoundIndexedAnimation {::CompoundAnimationInterface}
 
 namespace eval ::CompoundIndexedAnimation {
 }

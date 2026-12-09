@@ -10,11 +10,13 @@ oo::class create ::ApplicationConfiguration {
 }
 
 oo::define ::ApplicationConfiguration {
-    method initFields_ApplicationConfiguration {} {
+    method initDefaults_ApplicationConfiguration {} {
         my jset logUtil {}
         my jset fullscreen false
         my jset showTitleBar false
         my jset progressBarView false
+    }
+    method initFields_ApplicationConfiguration {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset fullscreen true
         my jset showTitleBar false
@@ -23,13 +25,14 @@ oo::define ::ApplicationConfiguration {
     }
     
     
-
     constructor {} {
+        my initDefaults_ApplicationConfiguration
         next
         my initFields_ApplicationConfiguration
         try {
             my read
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR] $e
         }
@@ -40,7 +43,7 @@ oo::define ::ApplicationConfiguration {
         my setFullscreen true
         my setProgressBarView false
         my setShowTitleBar false
-        [my jget logUtil] putF [string cat "Read Configuration: " [my toString]] [self] "read"
+        [my jget logUtil] putF [string cat "Read Configuration: " [jstr [self]]] [self] "read"
     }
     
 
@@ -104,9 +107,10 @@ oo::define ::ApplicationConfiguration {
         $stringBuffer appendboolean [my isProgressBarView]
         $stringBuffer append " isShowTitleBar: "
         $stringBuffer appendboolean [my isShowTitleBar]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.configuration.ApplicationConfiguration} ::ApplicationConfiguration
 
 namespace eval ::ApplicationConfiguration {
     variable instanceValue {}

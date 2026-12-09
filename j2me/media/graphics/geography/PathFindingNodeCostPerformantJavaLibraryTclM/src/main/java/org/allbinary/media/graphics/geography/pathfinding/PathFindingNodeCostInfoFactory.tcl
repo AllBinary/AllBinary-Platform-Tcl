@@ -23,12 +23,14 @@ oo::class create ::PathFindingNodeCostInfoFactory {
 }
 
 oo::define ::PathFindingNodeCostInfoFactory {
+    method initDefaults_PathFindingNodeCostInfoFactory {} {
+    }
     method initFields_PathFindingNodeCostInfoFactory {} {
         return
     }
     
-
     constructor {max} {
+        my initDefaults_PathFindingNodeCostInfoFactory
         next
         my initFields_PathFindingNodeCostInfoFactory
     }
@@ -43,9 +45,10 @@ oo::define ::PathFindingNodeCostInfoFactory {
         set geographicMapCellType2 [$geographicMapInterface getCellTypeAt $geographicMapCellPosition]
         set raceTrackGeographicMapCellType $geographicMapCellType
         set raceTrackGeographicMapCellType2 $geographicMapCellType2
-        return [expr {[$raceTrackGeographicMapCellType getTravelCost] + [$raceTrackGeographicMapCellType2 getTravelCost]}]
+        return [jlong [expr {[$raceTrackGeographicMapCellType getTravelCost] + [$raceTrackGeographicMapCellType2 getTravelCost]}]]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory} ::PathFindingNodeCostInfoFactory
 
 namespace eval ::PathFindingNodeCostInfoFactory {
 }

@@ -22,11 +22,14 @@ oo::class create ::NullPriorityRunnable {
 }
 
 oo::define ::NullPriorityRunnable {
+    method initDefaults_NullPriorityRunnable {} {
+    }
     method initFields_NullPriorityRunnable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullPriorityRunnable
         next
         my initFields_NullPriorityRunnable
     }
@@ -49,6 +52,7 @@ oo::define ::NullPriorityRunnable {
     method run {} {
     }
 }
+jregisterclass {org.allbinary.thread.NullPriorityRunnable} ::NullPriorityRunnable {::PriorityRunnable}
 
 namespace eval ::NullPriorityRunnable {
 }

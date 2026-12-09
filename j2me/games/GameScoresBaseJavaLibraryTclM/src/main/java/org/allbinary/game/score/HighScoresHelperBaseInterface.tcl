@@ -22,25 +22,28 @@ oo::class create ::HighScoresHelperBaseInterface {
 }
 
 oo::define ::HighScoresHelperBaseInterface {
+    method initDefaults_HighScoresHelperBaseInterface {} {
+    }
     method initFields_HighScoresHelperBaseInterface {} {
         return
     }
     
 
     method setSelectedHighScores {selectedHighScores} {
-        error [jexception AbstractMethodError setSelectedHighScores]
+        ::error [jexception AbstractMethodError setSelectedHighScores]
     }
     
 
     method getHighScoresArray {} {
-        error [jexception AbstractMethodError getHighScoresArray]
+        ::error [jexception AbstractMethodError getHighScoresArray]
     }
     
 
     method getSelectedHighScores {} {
-        error [jexception AbstractMethodError getSelectedHighScores]
+        ::error [jexception AbstractMethodError getSelectedHighScores]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresHelperBaseInterface} ::HighScoresHelperBaseInterface {::HighScoresResultsListener}
 
 namespace eval ::HighScoresHelperBaseInterface {
 }

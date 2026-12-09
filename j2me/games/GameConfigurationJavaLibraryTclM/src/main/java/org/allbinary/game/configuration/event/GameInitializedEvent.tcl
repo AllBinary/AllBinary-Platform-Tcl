@@ -23,16 +23,18 @@ oo::class create ::GameInitializedEvent {
 }
 
 oo::define ::GameInitializedEvent {
-    method initFields_GameInitializedEvent {} {
+    method initDefaults_GameInitializedEvent {} {
         my jset resourceLoadingLevel {}
         my jset level 0
+    }
+    method initFields_GameInitializedEvent {} {
         my jset resourceLoadingLevel [[::ResourceLoadingLevelFactory::getInstance] jget LEVEL]
-        my jset level 0
+        
         return
     }
     
-
     constructor {anyType} {
+        my initDefaults_GameInitializedEvent
         next $anyType
         my initFields_GameInitializedEvent
     }
@@ -59,6 +61,7 @@ oo::define ::GameInitializedEvent {
         return [my jget resourceLoadingLevel]
     }
 }
+jregisterclass {org.allbinary.game.configuration.event.GameInitializedEvent} ::GameInitializedEvent
 
 namespace eval ::GameInitializedEvent {
 }

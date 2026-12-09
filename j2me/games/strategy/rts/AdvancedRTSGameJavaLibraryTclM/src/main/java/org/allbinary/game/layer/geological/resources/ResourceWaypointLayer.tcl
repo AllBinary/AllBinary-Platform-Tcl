@@ -23,12 +23,14 @@ oo::class create ::ResourceWaypointLayer {
 }
 
 oo::define ::ResourceWaypointLayer {
+    method initDefaults_ResourceWaypointLayer {} {
+    }
     method initFields_ResourceWaypointLayer {} {
         return
     }
     
-
     constructor {remoteInfo parentLayer groupInterface rootName name animationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y} {
+        my initDefaults_ResourceWaypointLayer
         next $remoteInfo $parentLayer $groupInterface $rootName $name $animationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y
         my initFields_ResourceWaypointLayer
     }
@@ -47,6 +49,7 @@ oo::define ::ResourceWaypointLayer {
         return $rtsLayerHudPaintable
     }
 }
+jregisterclass {org.allbinary.game.layer.geological.resources.ResourceWaypointLayer} ::ResourceWaypointLayer
 
 namespace eval ::ResourceWaypointLayer {
 }

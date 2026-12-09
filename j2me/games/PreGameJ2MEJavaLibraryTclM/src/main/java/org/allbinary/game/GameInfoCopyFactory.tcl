@@ -22,17 +22,21 @@ oo::class create ::GameInfoCopyFactory {
 }
 
 oo::define ::GameInfoCopyFactory {
+    method initDefaults_GameInfoCopyFactory {} {
+    }
     method initFields_GameInfoCopyFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GameInfoCopyFactory
         next
         my initFields_GameInfoCopyFactory
     }
     
     
 }
+jregisterclass {org.allbinary.game.GameInfoCopyFactory} ::GameInfoCopyFactory
 
 namespace eval ::GameInfoCopyFactory {
     proc getInstanceMaxLevel {gameInfo maxLevel} {

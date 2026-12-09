@@ -23,14 +23,16 @@ oo::class create ::TerrainEvent {
 }
 
 oo::define ::TerrainEvent {
-    method initFields_TerrainEvent {} {
+    method initDefaults_TerrainEvent {} {
         my jset basicTerrainInfo {}
+    }
+    method initFields_TerrainEvent {} {
         my jset basicTerrainInfo [::BasicTerrainInfo::staticGet_NULL_BASIC_TERRAIN_INFO]
         return
     }
     
-
     constructor {basicTerrainInfo} {
+        my initDefaults_TerrainEvent
         next $basicTerrainInfo
         my initFields_TerrainEvent
         my setBasicTerrainInfo [my jget basicTerrainInfo]
@@ -41,8 +43,8 @@ oo::define ::TerrainEvent {
         set stringBuffer [::StringMaker new]
         $stringBuffer append "TerrainEvent: \n"
         $stringBuffer append "LayerInterface: "
-        $stringBuffer append [[my jget basicTerrainInfo] toString]
-        return [$stringBuffer toString]
+        $stringBuffer append [jstr [my jget basicTerrainInfo]]
+        return [jstr $stringBuffer]
     }
     
 
@@ -60,6 +62,7 @@ oo::define ::TerrainEvent {
         my jset basicTerrainInfo $basicTerrainInfo
     }
 }
+jregisterclass {org.allbinary.game.terrain.TerrainEvent} ::TerrainEvent
 
 namespace eval ::TerrainEvent {
 }

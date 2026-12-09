@@ -22,16 +22,18 @@ oo::class create ::LapInfo {
 }
 
 oo::define ::LapInfo {
-    method initFields_LapInfo {} {
+    method initDefaults_LapInfo {} {
         my jset numberOfLaps 0
         my jset totalLaps 0
+    }
+    method initFields_LapInfo {} {
         
         
         return
     }
     
-
     constructor {totalLaps} {
+        my initDefaults_LapInfo
         next
         my initFields_LapInfo
         my jset totalLaps $totalLaps
@@ -70,9 +72,10 @@ oo::define ::LapInfo {
         $stringBuffer appendint [my getCurrentLap]
         $stringBuffer append " Total Laps: "
         $stringBuffer appendint [my getTotalLaps]
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
+jregisterclass {org.allbinary.game.layer.hud.LapInfo} ::LapInfo
 
 namespace eval ::LapInfo {
     variable NULL_LAP_INFOValue {}

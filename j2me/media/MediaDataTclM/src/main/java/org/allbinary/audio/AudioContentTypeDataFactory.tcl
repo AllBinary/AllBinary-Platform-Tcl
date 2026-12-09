@@ -22,13 +22,15 @@ oo::class create ::AudioContentTypeDataFactory {
 }
 
 oo::define ::AudioContentTypeDataFactory {
-    method initFields_AudioContentTypeDataFactory {} {
+    method initDefaults_AudioContentTypeDataFactory {} {
         my jset MIME_AUDIO_TONE {}
         my jset MIME_AUDIO_AMR {}
         my jset MIME_AUDIO_AMR_WB {}
         my jset MIME_AUDIO_WAV {}
         my jset MIME_AUDIO_MIDI {}
         my jset MIME_AUDIO_SP_MIDI {}
+    }
+    method initFields_AudioContentTypeDataFactory {} {
         my jset MIME_AUDIO_TONE [::AudioContentTypeData new "audio/x-tone-seq"]
         my jset MIME_AUDIO_AMR [::AudioContentTypeData new "audio/amr"]
         my jset MIME_AUDIO_AMR_WB [::AudioContentTypeData new "audio/amr-wb"]
@@ -39,12 +41,13 @@ oo::define ::AudioContentTypeDataFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_AudioContentTypeDataFactory
         next
         my initFields_AudioContentTypeDataFactory
     }
 }
+jregisterclass {org.allbinary.audio.AudioContentTypeDataFactory} ::AudioContentTypeDataFactory
 
 namespace eval ::AudioContentTypeDataFactory {
     variable instanceValue {}

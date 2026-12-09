@@ -22,7 +22,7 @@ oo::class create ::PositionStrings {
 }
 
 oo::define ::PositionStrings {
-    method initFields_PositionStrings {} {
+    method initDefaults_PositionStrings {} {
         my jset X {}
         my jset Y {}
         my jset X_LABEL {}
@@ -31,6 +31,8 @@ oo::define ::PositionStrings {
         my jset DX_LABEL {}
         my jset DY_LABEL {}
         my jset DZ_LABEL {}
+    }
+    method initFields_PositionStrings {} {
         my jset X "x"
         my jset Y "y"
         my jset X_LABEL "x: "
@@ -43,11 +45,13 @@ oo::define ::PositionStrings {
     }
 
     constructor {} {
+        my initDefaults_PositionStrings
         next
         my initFields_PositionStrings
     }
     
 }
+jregisterclass {org.allbinary.math.PositionStrings} ::PositionStrings
 
 namespace eval ::PositionStrings {
     variable instanceValue {}

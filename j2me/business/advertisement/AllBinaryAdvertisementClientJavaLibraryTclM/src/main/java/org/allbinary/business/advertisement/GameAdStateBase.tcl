@@ -22,18 +22,20 @@ oo::class create ::GameAdStateBase {
 }
 
 oo::define ::GameAdStateBase {
-    method initFields_GameAdStateBase {} {
+    method initDefaults_GameAdStateBase {} {
         my jset adConfigurationP {}
         my jset advertisementsP {}
         my jset okayToShowAdsP false
+    }
+    method initFields_GameAdStateBase {} {
         
         my jset advertisementsP [::Advertisements new]
-        my jset okayToShowAdsP false
+        
         return
     }
     
-
     constructor {adConfiguration} {
+        my initDefaults_GameAdStateBase
         next
         my initFields_GameAdStateBase
         my jset adConfigurationP $adConfiguration
@@ -134,6 +136,7 @@ oo::define ::GameAdStateBase {
         return false
     }
 }
+jregisterclass {org.allbinary.business.advertisement.GameAdStateBase} ::GameAdStateBase
 
 namespace eval ::GameAdStateBase {
 }

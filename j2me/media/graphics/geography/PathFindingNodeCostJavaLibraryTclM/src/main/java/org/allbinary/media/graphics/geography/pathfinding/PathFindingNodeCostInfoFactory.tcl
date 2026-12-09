@@ -23,14 +23,16 @@ oo::class create ::PathFindingNodeCostInfoFactory {
 }
 
 oo::define ::PathFindingNodeCostInfoFactory {
-    method initFields_PathFindingNodeCostInfoFactory {} {
+    method initDefaults_PathFindingNodeCostInfoFactory {} {
         my jset pathFindingNodeCostInfoAdjacencyList {}
+    }
+    method initFields_PathFindingNodeCostInfoFactory {} {
         
         return
     }
     
-
     constructor {max} {
+        my initDefaults_PathFindingNodeCostInfoFactory
         next
         my initFields_PathFindingNodeCostInfoFactory
         my jset pathFindingNodeCostInfoAdjacencyList [jarrayof $max {jarray $max {}}]
@@ -41,8 +43,9 @@ oo::define ::PathFindingNodeCostInfoFactory {
         my getInstance $goingToGeographicMapCellPosition $geographicMapCellPosition $costFromStart $costToEnd
     }
     
-
-    method getInstance {goingToGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd} {
+    method getInstance {args} {
+        if {[llength $args] == 4} {
+            lassign $args goingToGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd
         set pathFindingNodeCostInfo [my getInstance $goingToGeographicMapCellPosition $geographicMapCellPosition]
         if {[expr {$pathFindingNodeCostInfo eq {}}]} {
             set pathFindingNodeCostInfo [::PathFindingNodeCostInfo new $costFromStart $costToEnd]
@@ -54,18 +57,23 @@ oo::define ::PathFindingNodeCostInfoFactory {
             $pathFindingNodeCostInfo setCalculatedTotalCost
         }
         return $pathFindingNodeCostInfo
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args goingToFromGeographicMapCellPosition geographicMapCellPosition
+        return [[[my jget pathFindingNodeCostInfoAdjacencyList] get [$geographicMapCellPosition getId]] get [$goingToFromGeographicMapCellPosition getId]]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method getInstance {goingToFromGeographicMapCellPosition geographicMapCellPosition} {
-        return [[[my jget pathFindingNodeCostInfoAdjacencyList] get [$geographicMapCellPosition getId]] get [$goingToFromGeographicMapCellPosition getId]]
-    }
     
 
     method getTotalCost {geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition} {
         return [[my getInstance $comingFromGeographicMapCellPosition $geographicMapCellPosition] jget totalCostP]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory} ::PathFindingNodeCostInfoFactory
 
 namespace eval ::PathFindingNodeCostInfoFactory {
 }

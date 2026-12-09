@@ -24,16 +24,18 @@ oo::class create ::PositionWidget {
 }
 
 oo::define ::PositionWidget {
-    method initFields_PositionWidget {} {
+    method initDefaults_PositionWidget {} {
         my jset position 0
         my jset positionString {}
-        my jset position 0
+    }
+    method initFields_PositionWidget {} {
+        
         my jset positionString [[::StringUtil::getInstance] jget EMPTY_STRING]
         return
     }
     
-
     constructor {position location direction basicColor} {
+        my initDefaults_PositionWidget
         next $location $direction 2 $basicColor
         my initFields_PositionWidget
         my jset updateMaxHeight 10
@@ -53,13 +55,14 @@ oo::define ::PositionWidget {
     
 
     method paint {graphics} {
-        next $graphics [my jget positionString]
+        my [jsupermethod [self class] paintString] $graphics [my jget positionString]
     }
     
 }
+jregisterclass {org.allbinary.game.layer.hud.basic.PositionWidget} ::PositionWidget
 
 namespace eval ::PositionWidget {
-    proc toString {position} {
+    proc toString1 {position} {
         set stringBuffer [::StringMaker new]
         $stringBuffer append [jstr $position]
         if {[expr {$position == 1}]} {
@@ -71,7 +74,7 @@ namespace eval ::PositionWidget {
         } else {
             $stringBuffer append "th"
         }
-        return [$stringBuffer toString]
+        return [jstr $stringBuffer]
     }
 }
 

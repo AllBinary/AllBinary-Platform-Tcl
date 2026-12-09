@@ -22,7 +22,7 @@ oo::class create ::BasicHudFactory {
 }
 
 oo::define ::BasicHudFactory {
-    method initFields_BasicHudFactory {} {
+    method initDefaults_BasicHudFactory {} {
         my jset DIRECTION_EXCEPTION {}
         my jset VERTICAL 0
         my jset HORIZONTAL 0
@@ -33,6 +33,8 @@ oo::define ::BasicHudFactory {
         my jset BOTTOMCENTER 0
         my jset TOPCENTER 0
         my jset ABSOLUTE 0
+    }
+    method initFields_BasicHudFactory {} {
         my jset DIRECTION_EXCEPTION "Only Horizontal Direction is Allowed Currently"
         my jset VERTICAL 0
         my jset HORIZONTAL 1
@@ -47,12 +49,13 @@ oo::define ::BasicHudFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_BasicHudFactory
         next
         my initFields_BasicHudFactory
     }
 }
+jregisterclass {org.allbinary.game.graphics.hud.BasicHudFactory} ::BasicHudFactory
 
 namespace eval ::BasicHudFactory {
     variable instanceValue {}

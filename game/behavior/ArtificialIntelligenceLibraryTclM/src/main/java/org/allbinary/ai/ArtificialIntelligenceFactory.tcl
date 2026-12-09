@@ -22,20 +22,24 @@ oo::class create ::ArtificialIntelligenceFactory {
 }
 
 oo::define ::ArtificialIntelligenceFactory {
+    method initDefaults_ArtificialIntelligenceFactory {} {
+    }
     method initFields_ArtificialIntelligenceFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ArtificialIntelligenceFactory
         next
         my initFields_ArtificialIntelligenceFactory
     }
     
 
     method getInstance {anyType} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.ai.ArtificialIntelligenceFactory} ::ArtificialIntelligenceFactory {::ArtificialIntelligenceFactoryInterface}
 
 namespace eval ::ArtificialIntelligenceFactory {
 }

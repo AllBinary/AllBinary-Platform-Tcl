@@ -22,13 +22,16 @@ oo::class create ::Visitor {
 }
 
 oo::define ::Visitor {
-    method initFields_Visitor {} {
+    method initDefaults_Visitor {} {
         my jset nullUtil {}
+    }
+    method initFields_Visitor {} {
         my jset nullUtil [::NullUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_Visitor
         next
         my initFields_Visitor
     }
@@ -39,6 +42,7 @@ oo::define ::Visitor {
     }
     
 }
+jregisterclass {org.allbinary.logic.util.visitor.Visitor} ::Visitor {::VisitorInterface}
 
 namespace eval ::Visitor {
     variable instanceValue {}

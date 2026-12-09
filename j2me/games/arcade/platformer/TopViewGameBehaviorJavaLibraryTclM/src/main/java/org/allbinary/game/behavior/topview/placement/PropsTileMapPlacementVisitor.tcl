@@ -23,15 +23,18 @@ oo::class create ::PropsTileMapPlacementVisitor {
 }
 
 oo::define ::PropsTileMapPlacementVisitor {
-    method initFields_PropsTileMapPlacementVisitor {} {
+    method initDefaults_PropsTileMapPlacementVisitor {} {
         my jset logUtil {}
         my jset randomFactory {}
+    }
+    method initFields_PropsTileMapPlacementVisitor {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset randomFactory [::MyRandomFactory::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_PropsTileMapPlacementVisitor
         next
         my initFields_PropsTileMapPlacementVisitor
     }
@@ -39,7 +42,7 @@ oo::define ::PropsTileMapPlacementVisitor {
 
     method visit {lastMap mapData} {
         set layerIndex 0
-        set tileLayer ([$lastMap getLayer $layerIndex])
+        set tileLayer [$lastMap getLayer $layerIndex]
         set mapArray [$tileLayer getMapArray]
         set size [$mapData length]
         set size2 [[$mapData get 0] length]
@@ -108,8 +111,8 @@ oo::define ::PropsTileMapPlacementVisitor {
                             }
                         }
                     }
-                    set x [jint [expr {$index - ([jdiv $countX 2])}]]
-                    set y [jint [expr {$index2 - ([jdiv $countY 2])}]]
+                    set x [jint [expr {$index - [jdiv $countX 2]}]]
+                    set y [jint [expr {$index2 - [jdiv $countY 2]}]]
                     if {[expr {[expr {[expr {[expr {$x >= 0}] && [expr {$y >= 0}]}] && [expr {$x < [$mapData length]}]}] && [expr {$y < [[$mapData get 0] length]}]}]} {
                     }
                 }
@@ -120,6 +123,7 @@ oo::define ::PropsTileMapPlacementVisitor {
         }
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.placement.PropsTileMapPlacementVisitor} ::PropsTileMapPlacementVisitor
 
 namespace eval ::PropsTileMapPlacementVisitor {
 }

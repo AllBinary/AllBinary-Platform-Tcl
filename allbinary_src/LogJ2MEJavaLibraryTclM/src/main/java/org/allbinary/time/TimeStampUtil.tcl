@@ -23,13 +23,15 @@ oo::class create ::TimeStampUtil {
 }
 
 oo::define ::TimeStampUtil {
+    method initDefaults_TimeStampUtil {} {
+    }
     method initFields_TimeStampUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TimeStampUtil
         next
         my initFields_TimeStampUtil
     }
@@ -38,9 +40,10 @@ oo::define ::TimeStampUtil {
     method getAsString {} {
         set calendar [::Calendar::getInstance]
         set date [$calendar getTime]
-        return [$date toString]
+        return [jstr $date]
     }
 }
+jregisterclass {org.allbinary.time.TimeStampUtil} ::TimeStampUtil
 
 namespace eval ::TimeStampUtil {
     variable instanceValue {}

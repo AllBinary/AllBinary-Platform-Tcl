@@ -22,45 +22,48 @@ oo::class create ::TopViewCharacterInterface {
 }
 
 oo::define ::TopViewCharacterInterface {
+    method initDefaults_TopViewCharacterInterface {} {
+    }
     method initFields_TopViewCharacterInterface {} {
         return
     }
     
 
     method terrainMove {geographicMapInterfaceArray geographicMapCellTypeArray x y} {
-        error [jexception AbstractMethodError terrainMove]
+        ::error [jexception AbstractMethodError terrainMove]
     }
     
 
     method terrainEvent {x y geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition} {
-        error [jexception AbstractMethodError terrainEvent]
+        ::error [jexception AbstractMethodError terrainEvent]
     }
     
 
     method move {} {
-        error [jexception AbstractMethodError move]
+        ::error [jexception AbstractMethodError move]
     }
     
 
     method upp {} {
-        error [jexception AbstractMethodError upp]
+        ::error [jexception AbstractMethodError upp]
     }
     
 
     method leftp {} {
-        error [jexception AbstractMethodError leftp]
+        ::error [jexception AbstractMethodError leftp]
     }
     
 
     method rightp {} {
-        error [jexception AbstractMethodError rightp]
+        ::error [jexception AbstractMethodError rightp]
     }
     
 
     method reset {} {
-        error [jexception AbstractMethodError reset]
+        ::error [jexception AbstractMethodError reset]
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.TopViewCharacterInterface} ::TopViewCharacterInterface
 
 namespace eval ::TopViewCharacterInterface {
 }

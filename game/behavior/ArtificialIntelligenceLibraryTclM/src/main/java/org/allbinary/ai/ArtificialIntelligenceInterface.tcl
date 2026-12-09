@@ -22,15 +22,18 @@ oo::class create ::ArtificialIntelligenceInterface {
 }
 
 oo::define ::ArtificialIntelligenceInterface {
+    method initDefaults_ArtificialIntelligenceInterface {} {
+    }
     method initFields_ArtificialIntelligenceInterface {} {
         return
     }
     
 
     method processAI {layerManager} {
-        error [jexception AbstractMethodError processAI]
+        ::error [jexception AbstractMethodError processAI]
     }
 }
+jregisterclass {org.allbinary.ai.ArtificialIntelligenceInterface} ::ArtificialIntelligenceInterface {::IdentifierInterface}
 
 namespace eval ::ArtificialIntelligenceInterface {
 }

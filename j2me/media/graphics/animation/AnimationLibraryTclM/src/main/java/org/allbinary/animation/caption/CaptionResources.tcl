@@ -22,15 +22,19 @@ oo::class create ::CaptionResources {
 }
 
 oo::define ::CaptionResources {
+    method initDefaults_CaptionResources {} {
+    }
     method initFields_CaptionResources {} {
         return
     }
 
     constructor {} {
+        my initDefaults_CaptionResources
         next
         my initFields_CaptionResources
     }
 }
+jregisterclass {org.allbinary.animation.caption.CaptionResources} ::CaptionResources
 
 namespace eval ::CaptionResources {
     variable RESOURCEValue {}

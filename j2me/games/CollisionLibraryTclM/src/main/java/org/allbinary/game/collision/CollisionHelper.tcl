@@ -22,14 +22,16 @@ oo::class create ::CollisionHelper {
 }
 
 oo::define ::CollisionHelper {
-    method initFields_CollisionHelper {} {
+    method initDefaults_CollisionHelper {} {
         my jset sourceLayerInterface {}
+    }
+    method initFields_CollisionHelper {} {
         
         return
     }
     
-
     constructor {sourceLayerInterface} {
+        my initDefaults_CollisionHelper
         next
         my initFields_CollisionHelper
         my jset sourceLayerInterface $sourceLayerInterface
@@ -50,6 +52,7 @@ oo::define ::CollisionHelper {
         my jset sourceLayerInterface $sourceLayerInterface
     }
 }
+jregisterclass {org.allbinary.game.collision.CollisionHelper} ::CollisionHelper
 
 namespace eval ::CollisionHelper {
 }

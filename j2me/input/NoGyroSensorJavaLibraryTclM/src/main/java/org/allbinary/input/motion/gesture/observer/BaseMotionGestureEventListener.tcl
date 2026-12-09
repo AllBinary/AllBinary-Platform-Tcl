@@ -22,20 +22,23 @@ oo::class create ::BaseMotionGestureEventListener {
 }
 
 oo::define ::BaseMotionGestureEventListener {
+    method initDefaults_BaseMotionGestureEventListener {} {
+    }
     method initFields_BaseMotionGestureEventListener {} {
         return
     }
     
 
     method onMotionGestureEvent {motionGestureEvent} {
-        error [jexception AbstractMethodError onMotionGestureEvent]
+        ::error [jexception AbstractMethodError onMotionGestureEvent]
     }
     
 
     method onScrolledMotionGestureEvent {motionGestureEvent} {
-        error [jexception AbstractMethodError onScrolledMotionGestureEvent]
+        ::error [jexception AbstractMethodError onScrolledMotionGestureEvent]
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.observer.BaseMotionGestureEventListener} ::BaseMotionGestureEventListener {::EventListenerInterface}
 
 namespace eval ::BaseMotionGestureEventListener {
 }

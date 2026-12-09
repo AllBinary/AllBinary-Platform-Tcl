@@ -23,11 +23,14 @@ oo::class create ::AllBinaryNoVibration {
 }
 
 oo::define ::AllBinaryNoVibration {
+    method initDefaults_AllBinaryNoVibration {} {
+    }
     method initFields_AllBinaryNoVibration {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AllBinaryNoVibration
         next
         my initFields_AllBinaryNoVibration
     }
@@ -36,6 +39,7 @@ oo::define ::AllBinaryNoVibration {
     method vibrate {duration type volume} {
     }
 }
+jregisterclass {org.allbinary.media.AllBinaryNoVibration} ::AllBinaryNoVibration
 
 namespace eval ::AllBinaryNoVibration {
     variable NO_VIBRATIONValue {}

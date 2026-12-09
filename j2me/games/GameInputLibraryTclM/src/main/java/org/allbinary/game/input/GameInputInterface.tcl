@@ -22,20 +22,23 @@ oo::class create ::GameInputInterface {
 }
 
 oo::define ::GameInputInterface {
+    method initDefaults_GameInputInterface {} {
+    }
     method initFields_GameInputInterface {} {
         return
     }
     
 
     method processInput {layerManager} {
-        error [jexception AbstractMethodError processInput]
+        ::error [jexception AbstractMethodError processInput]
     }
     
 
     method initInputProcessors {} {
-        error [jexception AbstractMethodError initInputProcessors]
+        ::error [jexception AbstractMethodError initInputProcessors]
     }
 }
+jregisterclass {org.allbinary.game.input.GameInputInterface} ::GameInputInterface {::NamedInterface}
 
 namespace eval ::GameInputInterface {
 }

@@ -23,17 +23,20 @@ oo::class create ::ColorChangeEventHandler {
 }
 
 oo::define ::ColorChangeEventHandler {
+    method initDefaults_ColorChangeEventHandler {} {
+    }
     method initFields_ColorChangeEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_ColorChangeEventHandler
         next
         my initFields_ColorChangeEventHandler
     }
     
 }
+jregisterclass {org.allbinary.graphics.color.ColorChangeEventHandler} ::ColorChangeEventHandler
 
 namespace eval ::ColorChangeEventHandler {
     variable eventHandlerValue {}

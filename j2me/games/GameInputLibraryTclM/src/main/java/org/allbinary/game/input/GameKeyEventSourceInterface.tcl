@@ -22,15 +22,18 @@ oo::class create ::GameKeyEventSourceInterface {
 }
 
 oo::define ::GameKeyEventSourceInterface {
+    method initDefaults_GameKeyEventSourceInterface {} {
+    }
     method initFields_GameKeyEventSourceInterface {} {
         return
     }
     
 
     method getSourceId {} {
-        error [jexception AbstractMethodError getSourceId]
+        ::error [jexception AbstractMethodError getSourceId]
     }
 }
+jregisterclass {org.allbinary.game.input.GameKeyEventSourceInterface} ::GameKeyEventSourceInterface
 
 namespace eval ::GameKeyEventSourceInterface {
 }

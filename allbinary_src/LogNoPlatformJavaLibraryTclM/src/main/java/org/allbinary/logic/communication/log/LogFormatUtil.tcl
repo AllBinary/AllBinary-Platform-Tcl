@@ -23,32 +23,35 @@ oo::class create ::LogFormatUtil {
 }
 
 oo::define ::LogFormatUtil {
+    method initDefaults_LogFormatUtil {} {
+    }
     method initFields_LogFormatUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_LogFormatUtil
         next
         my initFields_LogFormatUtil
     }
     
 
     method get {className functionName specialMessage exception} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getS {className functionName specialMessage} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getO {exception} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.logic.communication.log.LogFormatUtil} ::LogFormatUtil
 
 namespace eval ::LogFormatUtil {
     variable instanceValue {}

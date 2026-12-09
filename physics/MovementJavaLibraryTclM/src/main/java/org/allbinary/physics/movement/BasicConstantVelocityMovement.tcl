@@ -43,11 +43,15 @@ oo::define ::BasicConstantVelocityMovement {
         my jset velocityProperties $velocityProperties
     }
     
-
-    method init {speedBasicDecimal angle otherAngle} {
+    method init {args} {
+        if {[llength $args] == 3} {
+            lassign $args speedBasicDecimal angle otherAngle
         my jset speedBasicDecimal $speedBasicDecimal
         set angleFactory [::AngleFactory::getInstance]
         [my jget velocityProperties] setVelocityWithBigDecimal $speedBasicDecimal [$angleFactory getAt $angle] [$angleFactory getAt $otherAngle]
+            return
+        }
+        return [next {*}$args]
     }
     
 

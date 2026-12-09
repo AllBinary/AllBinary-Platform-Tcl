@@ -23,12 +23,14 @@ oo::class create ::TextItemVisitor {
 }
 
 oo::define ::TextItemVisitor {
+    method initDefaults_TextItemVisitor {} {
+    }
     method initFields_TextItemVisitor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_TextItemVisitor
         next
         my initFields_TextItemVisitor
     }
@@ -43,6 +45,7 @@ oo::define ::TextItemVisitor {
         }
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.validation.TextItemVisitor} ::TextItemVisitor
 
 namespace eval ::TextItemVisitor {
 }

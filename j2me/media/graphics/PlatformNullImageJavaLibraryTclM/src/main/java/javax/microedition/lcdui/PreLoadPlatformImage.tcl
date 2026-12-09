@@ -24,16 +24,20 @@ oo::class create ::PreLoadPlatformImage {
 }
 
 oo::define ::PreLoadPlatformImage {
+    method initDefaults_PreLoadPlatformImage {} {
+    }
     method initFields_PreLoadPlatformImage {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PreLoadPlatformImage
         next
         my initFields_PreLoadPlatformImage
     }
     
 }
+jregisterclass {javax.microedition.lcdui.PreLoadPlatformImage} ::PreLoadPlatformImage
 
 namespace eval ::PreLoadPlatformImage {
     variable instanceValue {}

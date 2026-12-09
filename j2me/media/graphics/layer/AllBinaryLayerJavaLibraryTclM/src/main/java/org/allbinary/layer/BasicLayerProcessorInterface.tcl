@@ -22,15 +22,18 @@ oo::class create ::BasicLayerProcessorInterface {
 }
 
 oo::define ::BasicLayerProcessorInterface {
+    method initDefaults_BasicLayerProcessorInterface {} {
+    }
     method initFields_BasicLayerProcessorInterface {} {
         return
     }
     
 
     method process {allBinaryLayerManager} {
-        error [jexception AbstractMethodError process]
+        ::error [jexception AbstractMethodError process]
     }
 }
+jregisterclass {org.allbinary.layer.BasicLayerProcessorInterface} ::BasicLayerProcessorInterface
 
 namespace eval ::BasicLayerProcessorInterface {
 }

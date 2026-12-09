@@ -22,18 +22,21 @@ oo::class create ::PrimitiveIntUtil {
 }
 
 oo::define ::PrimitiveIntUtil {
+    method initDefaults_PrimitiveIntUtil {} {
+    }
     method initFields_PrimitiveIntUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_PrimitiveIntUtil
         next
         my initFields_PrimitiveIntUtil
     }
     
     
 }
+jregisterclass {org.allbinary.logic.math.PrimitiveIntUtil} ::PrimitiveIntUtil
 
 namespace eval ::PrimitiveIntUtil {
     proc getArrayInstance {} {

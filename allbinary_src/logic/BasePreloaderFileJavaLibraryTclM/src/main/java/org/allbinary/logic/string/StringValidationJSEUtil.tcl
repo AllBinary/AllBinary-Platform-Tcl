@@ -22,17 +22,20 @@ oo::class create ::StringValidationJSEUtil {
 }
 
 oo::define ::StringValidationJSEUtil {
+    method initDefaults_StringValidationJSEUtil {} {
+    }
     method initFields_StringValidationJSEUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_StringValidationJSEUtil
         next
         my initFields_StringValidationJSEUtil
     }
     
 }
+jregisterclass {org.allbinary.logic.string.StringValidationJSEUtil} ::StringValidationJSEUtil
 
 namespace eval ::StringValidationJSEUtil {
     proc isBlank {string} {

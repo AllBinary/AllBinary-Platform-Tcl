@@ -22,15 +22,18 @@ oo::class create ::ArtificialIntelligenceFactoryInterface {
 }
 
 oo::define ::ArtificialIntelligenceFactoryInterface {
+    method initDefaults_ArtificialIntelligenceFactoryInterface {} {
+    }
     method initFields_ArtificialIntelligenceFactoryInterface {} {
         return
     }
     
 
     method getInstance {anyType} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.ai.ArtificialIntelligenceFactoryInterface} ::ArtificialIntelligenceFactoryInterface
 
 namespace eval ::ArtificialIntelligenceFactoryInterface {
 }

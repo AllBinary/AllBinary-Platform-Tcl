@@ -23,14 +23,16 @@ oo::class create ::AnimationCompositePaintable {
 }
 
 oo::define ::AnimationCompositePaintable {
-    method initFields_AnimationCompositePaintable {} {
+    method initDefaults_AnimationCompositePaintable {} {
         my jset animationInterface {}
+    }
+    method initFields_AnimationCompositePaintable {} {
         
         return
     }
     
-
     constructor {animationInterface} {
+        my initDefaults_AnimationCompositePaintable
         next
         my initFields_AnimationCompositePaintable
         my jset animationInterface $animationInterface
@@ -46,6 +48,7 @@ oo::define ::AnimationCompositePaintable {
         [my jget animationInterface] paintThreedXYZ $graphics 0 0 0
     }
 }
+jregisterclass {org.allbinary.graphics.paint.AnimationCompositePaintable} ::AnimationCompositePaintable
 
 namespace eval ::AnimationCompositePaintable {
 }

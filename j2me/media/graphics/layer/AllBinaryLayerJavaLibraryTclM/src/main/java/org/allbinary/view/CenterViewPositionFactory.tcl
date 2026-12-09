@@ -23,15 +23,19 @@ oo::class create ::CenterViewPositionFactory {
 }
 
 oo::define ::CenterViewPositionFactory {
+    method initDefaults_CenterViewPositionFactory {} {
+    }
     method initFields_CenterViewPositionFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_CenterViewPositionFactory
         next
         my initFields_CenterViewPositionFactory
     }
 }
+jregisterclass {org.allbinary.view.CenterViewPositionFactory} ::CenterViewPositionFactory
 
 namespace eval ::CenterViewPositionFactory {
 }

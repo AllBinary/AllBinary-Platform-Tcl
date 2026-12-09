@@ -22,17 +22,20 @@ oo::class create ::GameKeyEventUtil {
 }
 
 oo::define ::GameKeyEventUtil {
+    method initDefaults_GameKeyEventUtil {} {
+    }
     method initFields_GameKeyEventUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameKeyEventUtil
         next
         my initFields_GameKeyEventUtil
     }
     
 }
+jregisterclass {org.allbinary.game.input.event.GameKeyEventUtil} ::GameKeyEventUtil
 
 namespace eval ::GameKeyEventUtil {
     proc getKey {anyType} {

@@ -22,20 +22,23 @@ oo::class create ::LayerManagerEventListenerInterface {
 }
 
 oo::define ::LayerManagerEventListenerInterface {
+    method initDefaults_LayerManagerEventListenerInterface {} {
+    }
     method initFields_LayerManagerEventListenerInterface {} {
         return
     }
     
 
     method onCreateLayerManagerEvent {layerManagerEvent} {
-        error [jexception AbstractMethodError onCreateLayerManagerEvent]
+        ::error [jexception AbstractMethodError onCreateLayerManagerEvent]
     }
     
 
     method onDeleteLayerManagerEvent {layerManagerEvent} {
-        error [jexception AbstractMethodError onDeleteLayerManagerEvent]
+        ::error [jexception AbstractMethodError onDeleteLayerManagerEvent]
     }
 }
+jregisterclass {org.allbinary.layer.event.LayerManagerEventListenerInterface} ::LayerManagerEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::LayerManagerEventListenerInterface {
 }

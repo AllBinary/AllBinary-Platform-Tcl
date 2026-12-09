@@ -10,7 +10,7 @@ oo::class create ::OpenGLUtil {
 }
 
 oo::define ::OpenGLUtil {
-    method initFields_OpenGLUtil {} {
+    method initDefaults_OpenGLUtil {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset renderStrings {}
@@ -23,6 +23,8 @@ oo::define ::OpenGLUtil {
         my jset runnableList {}
         my jset created false
         my jset surfaceCreatedAndInitialized false
+    }
+    method initFields_OpenGLUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset renderStrings [::RendererStrings::getInstance]
@@ -39,32 +41,40 @@ oo::define ::OpenGLUtil {
     }
 
     constructor {} {
+        my initDefaults_OpenGLUtil
         next
         my initFields_OpenGLUtil
     }
     
     
-
-    method onSurfaceCreated {gl} {
+    method onSurfaceCreated {args} {
+        if {[llength $args] == 1} {
+            lassign $args gl
         try {
             if {[expr {![my jget created]}]} {
                 my jset created true
-                ::PreLogUtil::put [string cat [jstr [[::CommonLabels::getInstance] jget START_LABEL]] [[::OpenGLCapabilities::getInstance] toString]] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED]
+                ::PreLogUtil::put [string cat [[::CommonLabels::getInstance] jget START_LABEL] [jstr [::OpenGLCapabilities::getInstance]]] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED] $e
         }
-    }
-    
-
-    method onSurfaceCreated {gl loadTextures} {
+            return
+        }
+        if {[llength $args] == 2} {
+            lassign $args gl loadTextures
         try {
             $loadTextures load $gl
             [::OpenGLLogUtil::getInstance] logError $gl
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget renderStrings] jget ON_SURFACE_CREATED] $e
         }
+            return
+        }
+        return [next {*}$args]
     }
+    
     
 
     method onSurfaceChanged {gl graphics} {
@@ -75,7 +85,7 @@ oo::define ::OpenGLUtil {
         $graphics update
         set progressCanvas [::ProgressCanvasFactory::getInstance]
         $progressCanvas update $graphics
-        ([::OpenGLImageCacheFactory::getInstance]) update $gl
+        [::OpenGLImageCacheFactory::getInstance] update $gl
         my processRunnables
         my set $gl
     }
@@ -84,9 +94,11 @@ oo::define ::OpenGLUtil {
     method addImage {image} {
         set encapsulateImage [[my jget preResourceImageUtil] encapsulate $image]
         if {[expr {$encapsulateImage ne $image}]} {
-            if {1} {
+            set jmonitorN88305 [my jget anyType]
+            ::JThreads::enter $jmonitorN88305
+            try {
                 [my jget list] add $encapsulateImage
-            }
+            } finally {::JThreads::leave $jmonitorN88305}
             return $encapsulateImage
         }
         return $image
@@ -94,24 +106,30 @@ oo::define ::OpenGLUtil {
     
 
     method clear {} {
-        if {1} {
+        set jmonitorN88453 [my jget anyType]
+        ::JThreads::enter $jmonitorN88453
+        try {
             [my jget list] clear
-        }
+        } finally {::JThreads::leave $jmonitorN88453}
     }
     
 
     method addRunnable {runnable} {
-        if {1} {
+        set jmonitorN88527 [my jget lockObject]
+        ::JThreads::enter $jmonitorN88527
+        try {
             if {[expr {![[my jget runnableList] contains $runnable]}]} {
                 [my jget runnableList] add $runnable
                 [my jget displayInfoSingleton] add [[my jget canvasStrings] jget SCALED_IMAGES]
             }
-        }
+        } finally {::JThreads::leave $jmonitorN88527}
     }
     
 
     method processRunnables {} {
-        if {1} {
+        set jmonitorN88734 [my jget lockObject]
+        ::JThreads::enter $jmonitorN88734
+        try {
             set runnable {}
             set size [[my jget runnableList] size]
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
@@ -119,7 +137,7 @@ oo::define ::OpenGLUtil {
                 $runnable run
             }
             [my jget runnableList] clear
-        }
+        } finally {::JThreads::leave $jmonitorN88734}
     }
     
 
@@ -132,6 +150,7 @@ oo::define ::OpenGLUtil {
         }
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLUtil} ::OpenGLUtil
 
 namespace eval ::OpenGLUtil {
     variable instanceValue {}

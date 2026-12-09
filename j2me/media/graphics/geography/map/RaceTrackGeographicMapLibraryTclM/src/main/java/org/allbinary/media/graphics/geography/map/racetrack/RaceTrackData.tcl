@@ -22,7 +22,7 @@ oo::class create ::RaceTrackData {
 }
 
 oo::define ::RaceTrackData {
-    method initFields_RaceTrackData {} {
+    method initDefaults_RaceTrackData {} {
         my jset tileSetImage {}
         my jset miniTileSetImage {}
         my jset cellWidth 0
@@ -34,6 +34,8 @@ oo::define ::RaceTrackData {
         my jset NO_OVER_PASSES_ARRAY {}
         my jset overPassGeographicMapCellPositionArray {}
         my jset id {}
+    }
+    method initFields_RaceTrackData {} {
         my jset tileSetImage [::NullImage::staticGet_NULL_IMAGE]
         my jset miniTileSetImage [::NullImage::staticGet_NULL_IMAGE]
         my jset cellWidth 0
@@ -42,14 +44,14 @@ oo::define ::RaceTrackData {
         my jset miniCellHeight 0
         my jset mapArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY]
         my jset cellTypeIdToGeographicMapCellTypeArray [[::NullUtil::getInstance] jget NULL_INT_ARRAY]
-        my jset NO_OVER_PASSES_ARRAY [jarray 0 {}]
+        my jset NO_OVER_PASSES_ARRAY [jarray 0 {} {ClassOrInterfaceType}]
         my jset overPassGeographicMapCellPositionArray [my jget NO_OVER_PASSES_ARRAY]
         
         return
     }
     
-
     constructor {id cellWidth cellHeight miniCellWidth miniCellHeight cellTypeIdToGeographicMapCellTypeArray mapArray} {
+        my initDefaults_RaceTrackData
         next
         my initFields_RaceTrackData
         my jset id $id
@@ -161,6 +163,7 @@ oo::define ::RaceTrackData {
         return [my jget id]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackData} ::RaceTrackData
 
 namespace eval ::RaceTrackData {
 }

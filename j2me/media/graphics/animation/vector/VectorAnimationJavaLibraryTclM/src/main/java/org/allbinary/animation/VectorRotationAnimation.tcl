@@ -23,13 +23,15 @@ oo::class create ::VectorRotationAnimation {
 }
 
 oo::define ::VectorRotationAnimation {
+    method initDefaults_VectorRotationAnimation {} {
+    }
     method initFields_VectorRotationAnimation {} {
         return
     }
     
-
     constructor {currentPoints basicColor animationBehavior} {
-        next [::AngleInfo::getInstance [jshort ([expr {[[::AngleFactory::getInstance] jget TOTAL_ANGLE] / [$currentPoints length]}])]] $currentPoints $basicColor $animationBehavior
+        my initDefaults_VectorRotationAnimation
+        next [::AngleInfo::getInstance [jshort [jdiv [jint [[::AngleFactory::getInstance] jget TOTAL_ANGLE]] [$currentPoints length]]]] $currentPoints $basicColor $animationBehavior
         my initFields_VectorRotationAnimation
         [my jget angleInfo] adjustAngle [my getFrame]
     }
@@ -47,7 +49,7 @@ oo::define ::VectorRotationAnimation {
     
 
     method setFrame {index} {
-        next $index
+        my [jsupermethod [self class] setFrame] $index
         [my jget angleInfo] adjustAngle [my getFrame]
     }
     
@@ -61,6 +63,7 @@ oo::define ::VectorRotationAnimation {
         my adjustFrame [$newAngle getValue]
     }
 }
+jregisterclass {org.allbinary.animation.VectorRotationAnimation} ::VectorRotationAnimation
 
 namespace eval ::VectorRotationAnimation {
 }

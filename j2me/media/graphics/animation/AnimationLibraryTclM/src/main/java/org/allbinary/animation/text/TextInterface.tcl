@@ -22,35 +22,38 @@ oo::class create ::TextInterface {
 }
 
 oo::define ::TextInterface {
+    method initDefaults_TextInterface {} {
+    }
     method initFields_TextInterface {} {
         return
     }
     
 
     method setTextWithOnMeasure {text textChangeListener} {
-        error [jexception AbstractMethodError setTextWithOnMeasure]
+        ::error [jexception AbstractMethodError setTextWithOnMeasure]
     }
     
 
     method getText {} {
-        error [jexception AbstractMethodError getText]
+        ::error [jexception AbstractMethodError getText]
     }
     
 
     method setText {text} {
-        error [jexception AbstractMethodError setText]
+        ::error [jexception AbstractMethodError setText]
     }
     
 
     method getFontHeight {} {
-        error [jexception AbstractMethodError getFontHeight]
+        ::error [jexception AbstractMethodError getFontHeight]
     }
     
 
     method getWidth {} {
-        error [jexception AbstractMethodError getWidth]
+        ::error [jexception AbstractMethodError getWidth]
     }
 }
+jregisterclass {org.allbinary.animation.text.TextInterface} ::TextInterface
 
 namespace eval ::TextInterface {
 }

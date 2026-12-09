@@ -22,23 +22,27 @@ oo::class create ::Shader {
 }
 
 oo::define ::Shader {
-    method initFields_Shader {} {
+    method initDefaults_Shader {} {
         my jset shaderName {}
         my jset shaderStringList {}
         my jset shaderAsString {}
         my jset shaderHandle 0
+    }
+    method initFields_Shader {} {
         my jset shaderName [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset shaderStringList [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         my jset shaderAsString [[::StringUtil::getInstance] jget EMPTY_STRING]
-        my jset shaderHandle 0
+        
         return
     }
 
     constructor {} {
+        my initDefaults_Shader
         next
         my initFields_Shader
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.Shader} ::Shader
 
 namespace eval ::Shader {
 }

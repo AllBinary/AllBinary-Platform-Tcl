@@ -21,15 +21,18 @@ oo::class create ::CapitalEventListenerInterface {
 }
 
 oo::define ::CapitalEventListenerInterface {
+    method initDefaults_CapitalEventListenerInterface {} {
+    }
     method initFields_CapitalEventListenerInterface {} {
         return
     }
     
 
     method onCapitalChangeEvent {event} {
-        error [jexception AbstractMethodError onCapitalChangeEvent]
+        ::error [jexception AbstractMethodError onCapitalChangeEvent]
     }
 }
+jregisterclass {org.allbinary.game.layer.capital.event.CapitalEventListenerInterface} ::CapitalEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::CapitalEventListenerInterface {
 }

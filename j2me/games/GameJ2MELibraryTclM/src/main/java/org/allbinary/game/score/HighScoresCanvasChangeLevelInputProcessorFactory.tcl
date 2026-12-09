@@ -22,11 +22,14 @@ oo::class create ::HighScoresCanvasChangeLevelInputProcessorFactory {
 }
 
 oo::define ::HighScoresCanvasChangeLevelInputProcessorFactory {
+    method initDefaults_HighScoresCanvasChangeLevelInputProcessorFactory {} {
+    }
     method initFields_HighScoresCanvasChangeLevelInputProcessorFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_HighScoresCanvasChangeLevelInputProcessorFactory
         next
         my initFields_HighScoresCanvasChangeLevelInputProcessorFactory
     }
@@ -36,6 +39,7 @@ oo::define ::HighScoresCanvasChangeLevelInputProcessorFactory {
         return [::HighScoresCanvasLevelChangeInputProcessor new $highScoresCanvas]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresCanvasChangeLevelInputProcessorFactory} ::HighScoresCanvasChangeLevelInputProcessorFactory {::HighScoresCanvasInputProcessorFactoryInterface}
 
 namespace eval ::HighScoresCanvasChangeLevelInputProcessorFactory {
 }

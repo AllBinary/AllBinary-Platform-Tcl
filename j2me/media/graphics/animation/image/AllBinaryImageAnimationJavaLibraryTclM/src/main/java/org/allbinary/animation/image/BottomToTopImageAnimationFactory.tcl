@@ -23,12 +23,14 @@ oo::class create ::BottomToTopImageAnimationFactory {
 }
 
 oo::define ::BottomToTopImageAnimationFactory {
+    method initDefaults_BottomToTopImageAnimationFactory {} {
+    }
     method initFields_BottomToTopImageAnimationFactory {} {
         return
     }
     
-
     constructor {image animationBehaviorFactory} {
+        my initDefaults_BottomToTopImageAnimationFactory
         next $image [::PrimitiveIntUtil::getArrayInstance] [$image getWidth] [$image getHeight] 0 0 $animationBehaviorFactory
         my initFields_BottomToTopImageAnimationFactory
     }
@@ -39,6 +41,7 @@ oo::define ::BottomToTopImageAnimationFactory {
         return [::BottomToTopImageAnimation new $scaledImage [[my jget animationBehaviorFactory] getOrCreateInstance]]
     }
 }
+jregisterclass {org.allbinary.animation.image.BottomToTopImageAnimationFactory} ::BottomToTopImageAnimationFactory
 
 namespace eval ::BottomToTopImageAnimationFactory {
 }

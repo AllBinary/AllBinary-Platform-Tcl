@@ -22,20 +22,23 @@ oo::class create ::SalvoInterface {
 }
 
 oo::define ::SalvoInterface {
+    method initDefaults_SalvoInterface {} {
+    }
     method initFields_SalvoInterface {} {
         return
     }
     
 
     method process {allbinaryLayerManager angle otherAngle} {
-        error [jexception AbstractMethodError process]
+        ::error [jexception AbstractMethodError process]
     }
     
 
     method processScore {allbinaryLayerManager angle otherAngle weaponProperties scoreableInterface} {
-        error [jexception AbstractMethodError processScore]
+        ::error [jexception AbstractMethodError processScore]
     }
 }
+jregisterclass {org.allbinary.game.part.weapon.SalvoInterface} ::SalvoInterface
 
 namespace eval ::SalvoInterface {
 }

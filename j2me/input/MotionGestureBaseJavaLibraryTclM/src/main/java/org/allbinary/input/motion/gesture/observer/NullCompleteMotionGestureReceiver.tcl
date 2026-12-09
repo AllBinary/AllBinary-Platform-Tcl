@@ -22,14 +22,16 @@ oo::class create ::NullCompleteMotionGestureReceiver {
 }
 
 oo::define ::NullCompleteMotionGestureReceiver {
-    method initFields_NullCompleteMotionGestureReceiver {} {
+    method initDefaults_NullCompleteMotionGestureReceiver {} {
         my jset logUtil {}
+    }
+    method initFields_NullCompleteMotionGestureReceiver {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_NullCompleteMotionGestureReceiver
         next
         my initFields_NullCompleteMotionGestureReceiver
         set commonStrings [::CommonStrings::getInstance]
@@ -40,6 +42,7 @@ oo::define ::NullCompleteMotionGestureReceiver {
     method onMotionGestureCompleted {list} {
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.observer.NullCompleteMotionGestureReceiver} ::NullCompleteMotionGestureReceiver {::CompleteMotionGestureListenerInterface}
 
 namespace eval ::NullCompleteMotionGestureReceiver {
 }

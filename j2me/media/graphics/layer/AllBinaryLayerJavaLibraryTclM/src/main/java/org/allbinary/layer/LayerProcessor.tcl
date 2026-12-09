@@ -22,16 +22,18 @@ oo::class create ::LayerProcessor {
 }
 
 oo::define ::LayerProcessor {
-    method initFields_LayerProcessor {} {
+    method initDefaults_LayerProcessor {} {
         my jset commonStrings {}
         my jset layerManager {}
+    }
+    method initFields_LayerProcessor {} {
         my jset commonStrings [::CommonStrings::getInstance]
         
         return
     }
     
-
     constructor {layerManager} {
+        my initDefaults_LayerProcessor
         next
         my initFields_LayerProcessor
         my jset layerManager $layerManager
@@ -39,12 +41,12 @@ oo::define ::LayerProcessor {
     
 
     method processAt {allBinaryLayerManager layerInterface index} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
     method isProcessorLayer {layerInterface} {
-        error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
+        ::error [jexception Exception [[my jget commonStrings] jget NOT_IMPLEMENTED]]
     }
     
 
@@ -61,6 +63,7 @@ oo::define ::LayerProcessor {
         }
     }
 }
+jregisterclass {org.allbinary.layer.LayerProcessor} ::LayerProcessor {::LayerProcessorInterface}
 
 namespace eval ::LayerProcessor {
 }

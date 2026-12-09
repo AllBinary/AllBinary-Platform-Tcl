@@ -22,7 +22,7 @@ oo::class create ::GraphicsFeatureFactory {
 }
 
 oo::define ::GraphicsFeatureFactory {
-    method initFields_GraphicsFeatureFactory {} {
+    method initDefaults_GraphicsFeatureFactory {} {
         my jset NONE {}
         my jset TRANSPARENT_IMAGE_CREATION {}
         my jset IMAGE_GRAPHICS {}
@@ -32,6 +32,8 @@ oo::define ::GraphicsFeatureFactory {
         my jset SPRITE_FULL_GRAPHICS {}
         my jset VECTOR_GRAPHICS {}
         my jset VECTOR_TO_IMAGE_GRAPHICS {}
+    }
+    method initFields_GraphicsFeatureFactory {} {
         my jset NONE [::GraphicsFeature new [[::StringUtil::getInstance] jget NULL_STRING]]
         my jset TRANSPARENT_IMAGE_CREATION [::GraphicsFeature new "Transparent Image Creation"]
         my jset IMAGE_GRAPHICS [::GraphicsFeature new "Image Graphics"]
@@ -45,12 +47,13 @@ oo::define ::GraphicsFeatureFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_GraphicsFeatureFactory
         next
         my initFields_GraphicsFeatureFactory
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.GraphicsFeatureFactory} ::GraphicsFeatureFactory
 
 namespace eval ::GraphicsFeatureFactory {
     variable instanceValue {}

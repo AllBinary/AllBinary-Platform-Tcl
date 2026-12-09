@@ -23,16 +23,19 @@ oo::class create ::AnalogControllerConfigurationEvent {
 }
 
 oo::define ::AnalogControllerConfigurationEvent {
+    method initDefaults_AnalogControllerConfigurationEvent {} {
+    }
     method initFields_AnalogControllerConfigurationEvent {} {
         return
     }
     
-
     constructor {anyType} {
+        my initDefaults_AnalogControllerConfigurationEvent
         next $anyType
         my initFields_AnalogControllerConfigurationEvent
     }
 }
+jregisterclass {org.allbinary.android.input.motion.event.AnalogControllerConfigurationEvent} ::AnalogControllerConfigurationEvent
 
 namespace eval ::AnalogControllerConfigurationEvent {
 }

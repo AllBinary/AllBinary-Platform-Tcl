@@ -22,16 +22,19 @@ oo::class create ::MineVectorData {
 }
 
 oo::define ::MineVectorData {
+    method initDefaults_MineVectorData {} {
+    }
     method initFields_MineVectorData {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_MineVectorData
         next
         my initFields_MineVectorData
     }
 }
+jregisterclass {org.allbinary.game.ag.vector.MineVectorData} ::MineVectorData
 
 namespace eval ::MineVectorData {
     variable pointsValue {}
@@ -41,7 +44,7 @@ namespace eval ::MineVectorData {
         variable pointsSet
         if {!$pointsSet} {
             set pointsSet 1
-            set pointsValue [jarrayfrom [list [jarrayfrom [list [jarrayfrom [list 10 5]] [jarrayfrom [list 2 6]] [jarrayfrom [list 1000 1000]] [jarrayfrom [list 2 2]] [jarrayfrom [list 10 9]] [jarrayfrom [list 1000 1000]] [jarrayfrom [list 10 2]] [jarrayfrom [list 2 9]] [jarrayfrom [list 1000 1000]] [jarrayfrom [list 2 5]] [jarrayfrom [list 10 6]] [jarrayfrom [list 1000 1000]] [jarrayfrom [list 7 9]] [jarrayfrom [list 5 2]] [jarrayfrom [list 1000 1000]] [jarrayfrom [list 7 2]] [jarrayfrom [list 5 9]] [jarrayfrom [list 1000 1000]]]]]]
+            set pointsValue [jarrayfrom [list [jarrayfrom [list [jarrayfrom [list 10 5] {INT}] [jarrayfrom [list 2 6] {INT}] [jarrayfrom [list 1000 1000] {INT}] [jarrayfrom [list 2 2] {INT}] [jarrayfrom [list 10 9] {INT}] [jarrayfrom [list 1000 1000] {INT}] [jarrayfrom [list 10 2] {INT}] [jarrayfrom [list 2 9] {INT}] [jarrayfrom [list 1000 1000] {INT}] [jarrayfrom [list 2 5] {INT}] [jarrayfrom [list 10 6] {INT}] [jarrayfrom [list 1000 1000] {INT}] [jarrayfrom [list 7 9] {INT}] [jarrayfrom [list 5 2] {INT}] [jarrayfrom [list 1000 1000] {INT}] [jarrayfrom [list 7 2] {INT}] [jarrayfrom [list 5 9] {INT}] [jarrayfrom [list 1000 1000] {INT}]] {INT}]] {INT}]
         }
         return $pointsValue
     }

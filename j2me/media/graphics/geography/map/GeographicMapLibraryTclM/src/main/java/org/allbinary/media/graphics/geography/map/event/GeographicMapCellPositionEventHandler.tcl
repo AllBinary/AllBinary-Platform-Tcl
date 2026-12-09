@@ -23,15 +23,17 @@ oo::class create ::GeographicMapCellPositionEventHandler {
 }
 
 oo::define ::GeographicMapCellPositionEventHandler {
-    method initFields_GeographicMapCellPositionEventHandler {} {
+    method initDefaults_GeographicMapCellPositionEventHandler {} {
         my jset list {}
+    }
+    method initFields_GeographicMapCellPositionEventHandler {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_GeographicMapCellPositionEventHandler
         next
         my initFields_GeographicMapCellPositionEventHandler
     }
@@ -46,13 +48,13 @@ oo::define ::GeographicMapCellPositionEventHandler {
 
     method removeAllListeners {} {
         [my jget list] clear
-        next
+        my [jsupermethod [self class] removeAllListeners]
     }
     
 
     method removeListener {eventListenerInterface} {
         [my jget list] remove $eventListenerInterface
-        next $eventListenerInterface
+        my [jsupermethod [self class] removeListener] $eventListenerInterface
     }
     
 
@@ -61,11 +63,12 @@ oo::define ::GeographicMapCellPositionEventHandler {
             try {
                 set miniMapLayer [[my jget list] get $index]
                 $miniMapLayer onGeographicMapCellPositionEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
-        next $eventObject
+        my [jsupermethod [self class] fireEvent] $eventObject
     }
     
 
@@ -75,7 +78,8 @@ oo::define ::GeographicMapCellPositionEventHandler {
             try {
                 set miniMapLayer [[my jget list] get $index]
                 $miniMapLayer onRemoveGeographicMapCellPositionEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
@@ -85,9 +89,10 @@ oo::define ::GeographicMapCellPositionEventHandler {
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             try {
                 set eventListenerInterface [$list get $index]
-                set geographicMapCellPositionEventListenerInterface ($eventListenerInterface)
+                set geographicMapCellPositionEventListenerInterface $eventListenerInterface
                 $geographicMapCellPositionEventListenerInterface onRemoveGeographicMapCellPositionEvent $eventObject
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
@@ -95,10 +100,11 @@ oo::define ::GeographicMapCellPositionEventHandler {
     
 
     method process {eventObject eventListenerInterface} {
-        set geographicMapCellPositionEventListenerInterface ($eventListenerInterface)
+        set geographicMapCellPositionEventListenerInterface $eventListenerInterface
         $geographicMapCellPositionEventListenerInterface onGeographicMapCellPositionEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler} ::GeographicMapCellPositionEventHandler
 
 namespace eval ::GeographicMapCellPositionEventHandler {
     variable instanceValue {}

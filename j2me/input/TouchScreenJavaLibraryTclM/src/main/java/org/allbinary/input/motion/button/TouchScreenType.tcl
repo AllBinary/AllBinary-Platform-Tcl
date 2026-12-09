@@ -22,14 +22,16 @@ oo::class create ::TouchScreenType {
 }
 
 oo::define ::TouchScreenType {
-    method initFields_TouchScreenType {} {
+    method initDefaults_TouchScreenType {} {
         my jset name {}
+    }
+    method initFields_TouchScreenType {} {
         
         return
     }
     
-
     constructor {name} {
+        my initDefaults_TouchScreenType
         next
         my initFields_TouchScreenType
         my jset name $name
@@ -45,6 +47,7 @@ oo::define ::TouchScreenType {
         return [my getName]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchScreenType} ::TouchScreenType
 
 namespace eval ::TouchScreenType {
 }

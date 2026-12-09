@@ -23,11 +23,14 @@ oo::class create ::TouchButtonAndroidResources {
 }
 
 oo::define ::TouchButtonAndroidResources {
+    method initDefaults_TouchButtonAndroidResources {} {
+    }
     method initFields_TouchButtonAndroidResources {} {
         return
     }
 
     constructor {} {
+        my initDefaults_TouchButtonAndroidResources
         next
         my initFields_TouchButtonAndroidResources
     }
@@ -36,6 +39,7 @@ oo::define ::TouchButtonAndroidResources {
     method init {} {
     }
 }
+jregisterclass {org.allbinary.android.input.motion.button.TouchButtonAndroidResources} ::TouchButtonAndroidResources
 
 namespace eval ::TouchButtonAndroidResources {
 }

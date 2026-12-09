@@ -10,10 +10,13 @@ oo::class create ::ABChoiceItemInterface {
 }
 
 oo::define ::ABChoiceItemInterface {
+    method initDefaults_ABChoiceItemInterface {} {
+    }
     method initFields_ABChoiceItemInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ABChoiceItemInterface} ::ABChoiceItemInterface
 
 namespace eval ::ABChoiceItemInterface {
 }

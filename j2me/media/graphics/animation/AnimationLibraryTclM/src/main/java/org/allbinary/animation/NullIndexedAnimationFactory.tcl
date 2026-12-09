@@ -22,14 +22,16 @@ oo::class create ::NullIndexedAnimationFactory {
 }
 
 oo::define ::NullIndexedAnimationFactory {
-    method initFields_NullIndexedAnimationFactory {} {
+    method initDefaults_NullIndexedAnimationFactory {} {
         my jset NULL_ANIMATION {}
+    }
+    method initFields_NullIndexedAnimationFactory {} {
         my jset NULL_ANIMATION [::NullIndexedAnimationInner new]
         return
     }
     
-
     constructor {} {
+        my initDefaults_NullIndexedAnimationFactory
         next
         my initFields_NullIndexedAnimationFactory
     }
@@ -49,6 +51,7 @@ oo::define ::NullIndexedAnimationFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.NullIndexedAnimationFactory} ::NullIndexedAnimationFactory {::AnimationInterfaceFactoryInterface ::ProceduralAnimationInterfaceFactoryInterface}
 
 namespace eval ::NullIndexedAnimationFactory {
     variable NULL_INDEXED_ANIMATION_ARRAYValue {}
@@ -58,7 +61,7 @@ namespace eval ::NullIndexedAnimationFactory {
         variable NULL_INDEXED_ANIMATION_ARRAYSet
         if {!$NULL_INDEXED_ANIMATION_ARRAYSet} {
             set NULL_INDEXED_ANIMATION_ARRAYSet 1
-            set NULL_INDEXED_ANIMATION_ARRAYValue [jarray 0 {}]
+            set NULL_INDEXED_ANIMATION_ARRAYValue [jarray 0 {} {ClassOrInterfaceType}]
         }
         return $NULL_INDEXED_ANIMATION_ARRAYValue
     }

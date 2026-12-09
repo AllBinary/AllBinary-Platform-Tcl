@@ -23,16 +23,19 @@ oo::class create ::TouchFeature {
 }
 
 oo::define ::TouchFeature {
+    method initDefaults_TouchFeature {} {
+    }
     method initFields_TouchFeature {} {
         return
     }
     
-
     constructor {name} {
+        my initDefaults_TouchFeature
         next $name
         my initFields_TouchFeature
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.TouchFeature} ::TouchFeature
 
 namespace eval ::TouchFeature {
 }

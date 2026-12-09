@@ -23,28 +23,38 @@ oo::class create ::GameCanvasPaintHelper {
 }
 
 oo::define ::GameCanvasPaintHelper {
-    method initFields_GameCanvasPaintHelper {} {
+    method initDefaults_GameCanvasPaintHelper {} {
         my jset gameCanvas {}
+    }
+    method initFields_GameCanvasPaintHelper {} {
         
         return
     }
     
-
     constructor {gameCanvas} {
+        my initDefaults_GameCanvasPaintHelper
         next
         my initFields_GameCanvasPaintHelper
         my jset gameCanvas $gameCanvas
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         [my jget gameCanvas] draw $graphics
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.GameCanvasPaintHelper} ::GameCanvasPaintHelper
 
 namespace eval ::GameCanvasPaintHelper {
 }

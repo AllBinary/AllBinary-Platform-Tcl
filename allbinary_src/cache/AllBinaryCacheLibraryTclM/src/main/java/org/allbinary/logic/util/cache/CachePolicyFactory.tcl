@@ -22,7 +22,7 @@ oo::class create ::CachePolicyFactory {
 }
 
 oo::define ::CachePolicyFactory {
-    method initFields_CachePolicyFactory {} {
+    method initDefaults_CachePolicyFactory {} {
         my jset NAME {}
         my jset MAX_TIME_THOUSAND_MAX {}
         my jset THIRTY_MINUTES_TEN_THOUSAND_MAX {}
@@ -30,6 +30,8 @@ oo::define ::CachePolicyFactory {
         my jset ONE_MINUTE_FIVE_MAX {}
         my jset ONE_MINUTE_TEN_MAX {}
         my jset ONE_MINUTE_ONE_HUNDRED_MAX {}
+    }
+    method initFields_CachePolicyFactory {} {
         my jset NAME "lru"
         my jset MAX_TIME_THOUSAND_MAX [::CachePolicy new [my jget NAME] [::Long::staticGet_MAX_VALUE] 1000]
         my jset THIRTY_MINUTES_TEN_THOUSAND_MAX [::CachePolicy new [my jget NAME] [jint [expr {[jint [expr {1000 * 60}]] * 30}]] 10000]
@@ -41,11 +43,13 @@ oo::define ::CachePolicyFactory {
     }
 
     constructor {} {
+        my initDefaults_CachePolicyFactory
         next
         my initFields_CachePolicyFactory
     }
     
 }
+jregisterclass {org.allbinary.logic.util.cache.CachePolicyFactory} ::CachePolicyFactory
 
 namespace eval ::CachePolicyFactory {
     variable instanceValue {}

@@ -22,10 +22,13 @@ oo::class create ::UsbInterface {
 }
 
 oo::define ::UsbInterface {
+    method initDefaults_UsbInterface {} {
+    }
     method initFields_UsbInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.logic.system.hardware.components.interfaces.UsbInterface} ::UsbInterface
 
 namespace eval ::UsbInterface {
 }

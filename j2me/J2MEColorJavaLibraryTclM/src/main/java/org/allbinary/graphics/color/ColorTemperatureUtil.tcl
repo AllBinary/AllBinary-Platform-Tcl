@@ -22,13 +22,16 @@ oo::class create ::ColorTemperatureUtil {
 }
 
 oo::define ::ColorTemperatureUtil {
-    method initFields_ColorTemperatureUtil {} {
+    method initDefaults_ColorTemperatureUtil {} {
         my jset basicColorFactory {}
+    }
+    method initFields_ColorTemperatureUtil {} {
         my jset basicColorFactory [::BasicColorFactory::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_ColorTemperatureUtil
         next
         my initFields_ColorTemperatureUtil
     }
@@ -55,6 +58,7 @@ oo::define ::ColorTemperatureUtil {
         return $basicColor
     }
 }
+jregisterclass {org.allbinary.graphics.color.ColorTemperatureUtil} ::ColorTemperatureUtil
 
 namespace eval ::ColorTemperatureUtil {
     variable instanceValue {}

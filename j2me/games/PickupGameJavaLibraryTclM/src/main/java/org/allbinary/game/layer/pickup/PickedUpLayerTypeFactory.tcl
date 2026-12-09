@@ -22,7 +22,7 @@ oo::class create ::PickedUpLayerTypeFactory {
 }
 
 oo::define ::PickedUpLayerTypeFactory {
-    method initFields_PickedUpLayerTypeFactory {} {
+    method initDefaults_PickedUpLayerTypeFactory {} {
         my jset NONE {}
         my jset BEAM {}
         my jset MINE {}
@@ -33,6 +33,8 @@ oo::define ::PickedUpLayerTypeFactory {
         my jset HEAL {}
         my jset LIFE {}
         my jset POINTS {}
+    }
+    method initFields_PickedUpLayerTypeFactory {} {
         my jset NONE [::PickedUpLayerType new [[::StringUtil::getInstance] jget NULL_STRING]]
         my jset BEAM [::PickedUpLayerType new "BEAM"]
         my jset MINE [::PickedUpLayerType new "MINE"]
@@ -47,11 +49,13 @@ oo::define ::PickedUpLayerTypeFactory {
     }
 
     constructor {} {
+        my initDefaults_PickedUpLayerTypeFactory
         next
         my initFields_PickedUpLayerTypeFactory
     }
     
 }
+jregisterclass {org.allbinary.game.layer.pickup.PickedUpLayerTypeFactory} ::PickedUpLayerTypeFactory
 
 namespace eval ::PickedUpLayerTypeFactory {
     variable instanceValue {}

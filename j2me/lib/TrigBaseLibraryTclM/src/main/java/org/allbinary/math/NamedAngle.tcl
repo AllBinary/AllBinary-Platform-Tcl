@@ -23,19 +23,22 @@ oo::class create ::NamedAngle {
 }
 
 oo::define ::NamedAngle {
-    method initFields_NamedAngle {} {
+    method initDefaults_NamedAngle {} {
         my jset name {}
+    }
+    method initFields_NamedAngle {} {
         
         return
     }
     
-
     constructor {angle name} {
+        my initDefaults_NamedAngle
         next $angle
         my initFields_NamedAngle
         my jset name $name
     }
 }
+jregisterclass {org.allbinary.math.NamedAngle} ::NamedAngle
 
 namespace eval ::NamedAngle {
 }

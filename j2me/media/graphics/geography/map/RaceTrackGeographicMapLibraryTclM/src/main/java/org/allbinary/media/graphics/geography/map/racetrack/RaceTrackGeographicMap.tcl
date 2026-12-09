@@ -23,14 +23,16 @@ oo::class create ::RaceTrackGeographicMap {
 }
 
 oo::define ::RaceTrackGeographicMap {
-    method initFields_RaceTrackGeographicMap {} {
+    method initDefaults_RaceTrackGeographicMap {} {
         my jset customMapGenerator {}
+    }
+    method initFields_RaceTrackGeographicMap {} {
         
         return
     }
     
-
     constructor {raceTrackInfo raceTrackData tiledLayerFactoryInterface geographicMapCellPositionFactoryInterface geographicMapCellPositionBaseFactory geographicMapCellTypeFactory customMapGeneratorBaseFactory} {
+        my initDefaults_RaceTrackGeographicMap
         next $raceTrackInfo $raceTrackData [$tiledLayerFactoryInterface getInstance $raceTrackInfo $raceTrackData] [[::BasicGeographicMapFactory new] getInstance $raceTrackInfo $raceTrackData $tiledLayerFactoryInterface $geographicMapCellPositionFactoryInterface $geographicMapCellTypeFactory] $geographicMapCellPositionFactoryInterface $geographicMapCellPositionBaseFactory $geographicMapCellTypeFactory
         my initFields_RaceTrackGeographicMap
         my jset customMapGenerator [$customMapGeneratorBaseFactory create [self]]
@@ -47,10 +49,10 @@ oo::define ::RaceTrackGeographicMap {
         if {[expr {[$geographicMapCellPosition getColumn] >= [[$customMapArray get 0] length]}]} {
             set stringBuffer [::StringMaker new]
             $stringBuffer append "Column: "
-            $stringBuffer appendint [jint [$geographicMapCellPosition getColumn]]
+            $stringBuffer appendint [$geographicMapCellPosition getColumn]
             $stringBuffer append " not in: "
             $stringBuffer appendint [[$customMapArray get 0] length]
-            [my jget logUtil] putF [$stringBuffer toString] [self] [[my jget commonStrings] jget IS_VALID]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget IS_VALID]
             if {[expr {[$geographicMapCellPosition getColumn] == [[$customMapArray get 0] length]}]} {
                 return true
             } else {
@@ -59,10 +61,10 @@ oo::define ::RaceTrackGeographicMap {
         } elseif {[expr {[$geographicMapCellPosition getRow] > [$customMapArray length]}]} {
             set stringBuffer [::StringMaker new]
             $stringBuffer append "Row: "
-            $stringBuffer appendint [jint [$geographicMapCellPosition getRow]]
+            $stringBuffer appendint [$geographicMapCellPosition getRow]
             $stringBuffer append " not in: "
             $stringBuffer appendint [$customMapArray length]
-            [my jget logUtil] putF [$stringBuffer toString] [self] [[my jget commonStrings] jget IS_VALID]
+            [my jget logUtil] putF [jstr $stringBuffer] [self] [[my jget commonStrings] jget IS_VALID]
             if {[expr {[$geographicMapCellPosition getRow] == [$customMapArray length]}]} {
                 return true
             } else {
@@ -72,6 +74,7 @@ oo::define ::RaceTrackGeographicMap {
         return true
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap} ::RaceTrackGeographicMap
 
 namespace eval ::RaceTrackGeographicMap {
 }

@@ -22,14 +22,16 @@ oo::class create ::Capital {
 }
 
 oo::define ::Capital {
+    method initDefaults_Capital {} {
+        my jset value 0
+    }
     method initFields_Capital {} {
-        my jset value 0
-        my jset value 0
+        
         return
     }
     
-
     constructor {} {
+        my initDefaults_Capital
         next
         my initFields_Capital
     }
@@ -49,6 +51,7 @@ oo::define ::Capital {
         my jset value [jint [expr {[my jget value] + $points}]]
     }
 }
+jregisterclass {org.allbinary.game.layer.capital.Capital} ::Capital
 
 namespace eval ::Capital {
 }

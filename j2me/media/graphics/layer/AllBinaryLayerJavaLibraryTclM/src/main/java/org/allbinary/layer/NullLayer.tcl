@@ -23,13 +23,15 @@ oo::class create ::NullLayer {
 }
 
 oo::define ::NullLayer {
+    method initDefaults_NullLayer {} {
+    }
     method initFields_NullLayer {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NullLayer
         next 0 0
         my initFields_NullLayer
     }
@@ -38,6 +40,7 @@ oo::define ::NullLayer {
     method paint {graphics} {
     }
 }
+jregisterclass {org.allbinary.layer.NullLayer} ::NullLayer
 
 namespace eval ::NullLayer {
     variable instanceValue {}

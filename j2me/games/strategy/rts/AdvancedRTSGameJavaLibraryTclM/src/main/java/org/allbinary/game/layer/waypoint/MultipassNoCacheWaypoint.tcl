@@ -23,16 +23,18 @@ oo::class create ::MultipassNoCacheWaypoint {
 }
 
 oo::define ::MultipassNoCacheWaypoint {
-    method initFields_MultipassNoCacheWaypoint {} {
+    method initDefaults_MultipassNoCacheWaypoint {} {
         my jset logUtil {}
         my jset ownerLayer {}
+    }
+    method initFields_MultipassNoCacheWaypoint {} {
         my jset logUtil [::LogUtil::getInstance]
         
         return
     }
     
-
     constructor {ownerLayer sound} {
+        my initDefaults_MultipassNoCacheWaypoint
         next $sound
         my initFields_MultipassNoCacheWaypoint
         my jset ownerLayer $ownerLayer
@@ -40,7 +42,7 @@ oo::define ::MultipassNoCacheWaypoint {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
-        next $allBinaryGameLayerManager
+        my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
     }
     
 
@@ -58,7 +60,7 @@ oo::define ::MultipassNoCacheWaypoint {
             if {[[my jget ownerLayer] shouldHandleStartSameAsEnd]} {
                 return [::PathFindingInfo::staticGet_NULL_PATH_FINDING_INFO]
             } else {
-                error [jexception Exception [string cat "Start should not be End: " [jstr $endGeographicMapCellPosition]]]
+                ::error [jexception Exception [string cat "Start should not be End: " [jstr $endGeographicMapCellPosition]]]
             }
         }
         set geographicMapCompositeInterface [my jget allBinaryGameLayerManagerP]
@@ -86,12 +88,13 @@ oo::define ::MultipassNoCacheWaypoint {
             set list [[::PathGenerator::getInstance] createN $geographicMapInterface $pathFindingInfo 2 $multipassState]
             if {[expr {[expr {$list ne {}}] && [expr {$list ne [[::BasicArrayListUtil::getInstance] getImmutableInstance]}]}]} {
                 if {[expr {[$list size] < 1}]} {
-                    error [jexception Exception "Path may have been cleared by clearing caching"]
+                    ::error [jexception Exception "Path may have been cleared by clearing caching"]
                 }
                 return $list
             }
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "getPathsList" $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
@@ -148,6 +151,7 @@ oo::define ::MultipassNoCacheWaypoint {
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.MultipassNoCacheWaypoint} ::MultipassNoCacheWaypoint {::BuildingEventListenerInterface}
 
 namespace eval ::MultipassNoCacheWaypoint {
 }

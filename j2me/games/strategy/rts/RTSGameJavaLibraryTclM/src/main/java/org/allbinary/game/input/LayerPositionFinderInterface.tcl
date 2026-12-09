@@ -22,15 +22,18 @@ oo::class create ::LayerPositionFinderInterface {
 }
 
 oo::define ::LayerPositionFinderInterface {
+    method initDefaults_LayerPositionFinderInterface {} {
+    }
     method initFields_LayerPositionFinderInterface {} {
         return
     }
     
 
     method getLayerInterface {geographicMapCellPosition} {
-        error [jexception AbstractMethodError getLayerInterface]
+        ::error [jexception AbstractMethodError getLayerInterface]
     }
 }
+jregisterclass {org.allbinary.game.input.LayerPositionFinderInterface} ::LayerPositionFinderInterface
 
 namespace eval ::LayerPositionFinderInterface {
 }

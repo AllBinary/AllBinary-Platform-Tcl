@@ -10,15 +10,19 @@ oo::class create ::ChoiceGroupItem {
 }
 
 oo::define ::ChoiceGroupItem {
+    method initDefaults_ChoiceGroupItem {} {
+    }
     method initFields_ChoiceGroupItem {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ChoiceGroupItem
         next
         my initFields_ChoiceGroupItem
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ChoiceGroupItem} ::ChoiceGroupItem
 
 namespace eval ::ChoiceGroupItem {
 }

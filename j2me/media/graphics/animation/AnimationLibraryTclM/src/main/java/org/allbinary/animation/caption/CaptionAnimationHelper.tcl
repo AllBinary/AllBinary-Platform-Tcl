@@ -23,11 +23,13 @@ oo::class create ::CaptionAnimationHelper {
 }
 
 oo::define ::CaptionAnimationHelper {
-    method initFields_CaptionAnimationHelper {} {
+    method initDefaults_CaptionAnimationHelper {} {
         my jset timeHelper {}
         my jset textAnimation {}
         my jset captionAnimation {}
         my jset animation {}
+    }
+    method initFields_CaptionAnimationHelper {} {
         my jset timeHelper [::TimeDelayHelper new 620]
         my jset textAnimation [::TextAnimation new [[::StringUtil::getInstance] jget EMPTY_STRING] [::AnimationBehavior::getInstance]]
         
@@ -35,8 +37,8 @@ oo::define ::CaptionAnimationHelper {
         return
     }
     
-
     constructor {captionAnimation captionDx captionDy dx dy} {
+        my initDefaults_CaptionAnimationHelper
         next
         my initFields_CaptionAnimationHelper
         my jset captionAnimation [::CaptionAnimation new $captionAnimation [my jget textAnimation] $captionDx $captionDy $dx $dy]
@@ -71,6 +73,7 @@ oo::define ::CaptionAnimationHelper {
         [my jget animation] paintXY $graphics $x $y
     }
 }
+jregisterclass {org.allbinary.animation.caption.CaptionAnimationHelper} ::CaptionAnimationHelper
 
 namespace eval ::CaptionAnimationHelper {
 }

@@ -23,17 +23,20 @@ oo::class create ::NoAllBinarySensor {
 }
 
 oo::define ::NoAllBinarySensor {
+    method initDefaults_NoAllBinarySensor {} {
+    }
     method initFields_NoAllBinarySensor {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_NoAllBinarySensor
         next
         my initFields_NoAllBinarySensor
     }
 }
+jregisterclass {org.allbinary.input.NoAllBinarySensor} ::NoAllBinarySensor
 
 namespace eval ::NoAllBinarySensor {
     variable instanceValue {}

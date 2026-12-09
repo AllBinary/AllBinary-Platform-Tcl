@@ -22,13 +22,16 @@ oo::class create ::TerrainEventCircularStaticPool {
 }
 
 oo::define ::TerrainEventCircularStaticPool {
-    method initFields_TerrainEventCircularStaticPool {} {
+    method initDefaults_TerrainEventCircularStaticPool {} {
         my jset EVENT_POOL {}
+    }
+    method initFields_TerrainEventCircularStaticPool {} {
         my jset EVENT_POOL [::AllBinaryEventCircularPool new 20]
         return
     }
 
     constructor {} {
+        my initDefaults_TerrainEventCircularStaticPool
         next
         my initFields_TerrainEventCircularStaticPool
     }
@@ -46,6 +49,7 @@ oo::define ::TerrainEventCircularStaticPool {
         return $trackingEvent
     }
 }
+jregisterclass {org.allbinary.game.terrain.TerrainEventCircularStaticPool} ::TerrainEventCircularStaticPool
 
 namespace eval ::TerrainEventCircularStaticPool {
     variable instanceValue {}

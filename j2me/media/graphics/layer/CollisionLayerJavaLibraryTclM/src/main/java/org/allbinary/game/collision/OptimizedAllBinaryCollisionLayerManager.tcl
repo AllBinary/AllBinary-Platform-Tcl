@@ -23,16 +23,19 @@ oo::class create ::OptimizedAllBinaryCollisionLayerManager {
 }
 
 oo::define ::OptimizedAllBinaryCollisionLayerManager {
+    method initDefaults_OptimizedAllBinaryCollisionLayerManager {} {
+    }
     method initFields_OptimizedAllBinaryCollisionLayerManager {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_OptimizedAllBinaryCollisionLayerManager
         next [::LayerManagerNoDebug::getInstance]
         my initFields_OptimizedAllBinaryCollisionLayerManager
     }
 }
+jregisterclass {org.allbinary.game.collision.OptimizedAllBinaryCollisionLayerManager} ::OptimizedAllBinaryCollisionLayerManager
 
 namespace eval ::OptimizedAllBinaryCollisionLayerManager {
 }

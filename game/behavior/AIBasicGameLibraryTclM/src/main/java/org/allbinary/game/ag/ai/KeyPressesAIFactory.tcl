@@ -22,11 +22,14 @@ oo::class create ::KeyPressesAIFactory {
 }
 
 oo::define ::KeyPressesAIFactory {
+    method initDefaults_KeyPressesAIFactory {} {
+    }
     method initFields_KeyPressesAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_KeyPressesAIFactory
         next
         my initFields_KeyPressesAIFactory
     }
@@ -41,6 +44,7 @@ oo::define ::KeyPressesAIFactory {
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.KeyPressesAIFactory} ::KeyPressesAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::KeyPressesAIFactory {
 }

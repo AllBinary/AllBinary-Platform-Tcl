@@ -23,15 +23,17 @@ oo::class create ::GeographicMapEventHandler {
 }
 
 oo::define ::GeographicMapEventHandler {
-    method initFields_GeographicMapEventHandler {} {
+    method initDefaults_GeographicMapEventHandler {} {
         my jset list {}
+    }
+    method initFields_GeographicMapEventHandler {} {
         my jset list [::BasicArrayListD new]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_GeographicMapEventHandler
         next
         my initFields_GeographicMapEventHandler
     }
@@ -46,27 +48,32 @@ oo::define ::GeographicMapEventHandler {
 
     method removeAllListeners {} {
         [my jget list] clear
-        next
+        my [jsupermethod [self class] removeAllListeners]
     }
     
 
     method removeListener {eventListenerInterface} {
         [my jget list] remove $eventListenerInterface
-        next $eventListenerInterface
+        my [jsupermethod [self class] removeListener] $eventListenerInterface
     }
     
-
-    method fireEvent {} {
+    method fireEvent {args} {
+        if {[llength $args] == 0} {
         for {set index [[my jget list] size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             try {
                 set gameLayer [[my jget list] get $index]
                 $gameLayer move
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[::EventStrings::getInstance] jget FIRE_EVENT] $e
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapEventHandler} ::GeographicMapEventHandler
 
 namespace eval ::GeographicMapEventHandler {
     variable instanceValue {}

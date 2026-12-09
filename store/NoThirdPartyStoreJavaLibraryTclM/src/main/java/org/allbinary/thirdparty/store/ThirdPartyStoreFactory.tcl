@@ -22,17 +22,20 @@ oo::class create ::ThirdPartyStoreFactory {
 }
 
 oo::define ::ThirdPartyStoreFactory {
+    method initDefaults_ThirdPartyStoreFactory {} {
+    }
     method initFields_ThirdPartyStoreFactory {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ThirdPartyStoreFactory
         next
         my initFields_ThirdPartyStoreFactory
     }
 }
+jregisterclass {org.allbinary.thirdparty.store.ThirdPartyStoreFactory} ::ThirdPartyStoreFactory
 
 namespace eval ::ThirdPartyStoreFactory {
     variable instanceValue {}

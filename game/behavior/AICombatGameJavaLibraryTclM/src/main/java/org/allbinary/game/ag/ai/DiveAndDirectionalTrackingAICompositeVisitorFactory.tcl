@@ -22,11 +22,14 @@ oo::class create ::DiveAndDirectionalTrackingAICompositeVisitorFactory {
 }
 
 oo::define ::DiveAndDirectionalTrackingAICompositeVisitorFactory {
+    method initDefaults_DiveAndDirectionalTrackingAICompositeVisitorFactory {} {
+    }
     method initFields_DiveAndDirectionalTrackingAICompositeVisitorFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DiveAndDirectionalTrackingAICompositeVisitorFactory
         next
         my initFields_DiveAndDirectionalTrackingAICompositeVisitorFactory
     }
@@ -36,6 +39,7 @@ oo::define ::DiveAndDirectionalTrackingAICompositeVisitorFactory {
         return [::Visitor::getInstance]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAICompositeVisitorFactory} ::DiveAndDirectionalTrackingAICompositeVisitorFactory
 
 namespace eval ::DiveAndDirectionalTrackingAICompositeVisitorFactory {
 }

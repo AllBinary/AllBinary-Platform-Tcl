@@ -23,17 +23,20 @@ oo::class create ::DamageWeaponLayer {
 }
 
 oo::define ::DamageWeaponLayer {
+    method initDefaults_DamageWeaponLayer {} {
+    }
     method initFields_DamageWeaponLayer {} {
         return
     }
     
-
     constructor {name remoteInfo movement animationInterface destroyedAnimationInterface rectangle viewPosition username actorSessionId id multiPlayerType} {
+        my initDefaults_DamageWeaponLayer
         next $name $remoteInfo $multiPlayerType $movement $animationInterface $destroyedAnimationInterface $rectangle $viewPosition
         my initFields_DamageWeaponLayer
         my setCollidableInferface [::CollidableDamageWeaponBehavior new true]
     }
 }
+jregisterclass {org.allbinary.game.layer.weapon.DamageWeaponLayer} ::DamageWeaponLayer
 
 namespace eval ::DamageWeaponLayer {
 }

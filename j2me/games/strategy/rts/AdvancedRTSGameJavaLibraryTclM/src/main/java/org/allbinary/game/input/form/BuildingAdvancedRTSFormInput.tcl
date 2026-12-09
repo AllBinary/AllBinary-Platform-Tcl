@@ -22,16 +22,18 @@ oo::class create ::BuildingAdvancedRTSFormInput {
 }
 
 oo::define ::BuildingAdvancedRTSFormInput {
-    method initFields_BuildingAdvancedRTSFormInput {} {
+    method initDefaults_BuildingAdvancedRTSFormInput {} {
         my jset atLeastOneHouseGameNotificationEvent {}
         my jset BUILD_BUILDING_RTS_LAYER_EVENT {}
+    }
+    method initFields_BuildingAdvancedRTSFormInput {} {
         
         my jset BUILD_BUILDING_RTS_LAYER_EVENT [::RTSLayerEvent new [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]]
         return
     }
     
-
     constructor {groupInterface isUnitProducer} {
+        my initDefaults_BuildingAdvancedRTSFormInput
         next $groupInterface $isUnitProducer
         my initFields_BuildingAdvancedRTSFormInput
         set basicColorFactory [::BasicColorFactory::getInstance]
@@ -40,7 +42,7 @@ oo::define ::BuildingAdvancedRTSFormInput {
     
 
     method setAllBinaryGameLayerManager {allBinaryGameLayerManager} {
-        next $allBinaryGameLayerManager
+        my [jsupermethod [self class] setAllBinaryGameLayerManager] $allBinaryGameLayerManager
         set geographicMapCompositeInterface $allBinaryGameLayerManager
         set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
         [my jget atLeastOneHouseGameNotificationEvent] setBasicColorP [$geographicMapInterface getForegroundBasicColor]
@@ -67,19 +69,24 @@ oo::define ::BuildingAdvancedRTSFormInput {
             }
             return false
         }
-        return [next $rtsPlayerLayerInterface $layerInterface]
+        return [my [jsupermethod [self class] isBuildAttemptValid] $rtsPlayerLayerInterface $layerInterface]
     }
     
-
-    method add {rtsPlayerLayerInterface layerManager layerInterface} {
+    method add {args} {
+        if {[llength $args] == 3} {
+            lassign $args rtsPlayerLayerInterface layerManager layerInterface
         [my jget BUILD_BUILDING_RTS_LAYER_EVENT] setRtsLayer $layerInterface
         [::BuildingEventHandler::getInstance] fireEvent [my jget BUILD_BUILDING_RTS_LAYER_EVENT]
-        if {[($rtsPlayerLayerInterface) isLocalPlayer]} {
+        if {[$rtsPlayerLayerInterface isLocalPlayer]} {
             [::LocalPlayerBuildingEventHandler::getInstance] fireEvent [my jget BUILD_BUILDING_RTS_LAYER_EVENT]
         }
-        next $rtsPlayerLayerInterface $layerManager $layerInterface
+        my [jsupermethod [self class] add] $rtsPlayerLayerInterface $layerManager $layerInterface
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.input.form.BuildingAdvancedRTSFormInput} ::BuildingAdvancedRTSFormInput
 
 namespace eval ::BuildingAdvancedRTSFormInput {
 }

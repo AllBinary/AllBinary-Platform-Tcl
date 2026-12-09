@@ -22,16 +22,18 @@ oo::class create ::HealthTechnology {
 }
 
 oo::define ::HealthTechnology {
-    method initFields_HealthTechnology {} {
+    method initDefaults_HealthTechnology {} {
         my jset level 0
         my jset maxLevel 0
-        my jset level 0
+    }
+    method initFields_HealthTechnology {} {
+        
         
         return
     }
     
-
     constructor {maxLevel} {
+        my initDefaults_HealthTechnology
         next
         my initFields_HealthTechnology
         my jset maxLevel $maxLevel
@@ -78,7 +80,7 @@ oo::define ::HealthTechnology {
     
 
     method getUpgradeCost {} {
-        return [jint [expr {([jint [expr {[my getLevel] * [my getLevel]}]]) * 1000}]]
+        return [jint [expr {[jint [expr {[my getLevel] * [my getLevel]}]] * 1000}]]
     }
     
 
@@ -94,7 +96,7 @@ oo::define ::HealthTechnology {
     method upgrade {} {
         my jpostinc level 1
         set unitTechnologySingletonFactory [::UnitTechnologySingletonFactory::getInstance]
-        $unitTechnologySingletonFactory setHealth [expr {[$unitTechnologySingletonFactory getHealth] + ([jint [expr {[my getLevel] * 100}]])}]
+        $unitTechnologySingletonFactory setHealth [jint [expr {[$unitTechnologySingletonFactory getHealth] + [jint [expr {[my getLevel] * 100}]]}]]
     }
     
 
@@ -102,6 +104,7 @@ oo::define ::HealthTechnology {
         return false
     }
 }
+jregisterclass {org.allbinary.game.rts.technology.HealthTechnology} ::HealthTechnology {::RTSInterface}
 
 namespace eval ::HealthTechnology {
 }

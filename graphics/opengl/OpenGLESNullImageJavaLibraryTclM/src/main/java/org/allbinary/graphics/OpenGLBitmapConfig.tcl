@@ -22,19 +22,22 @@ oo::class create ::OpenGLBitmapConfig {
 }
 
 oo::define ::OpenGLBitmapConfig {
-    method initFields_OpenGLBitmapConfig {} {
+    method initDefaults_OpenGLBitmapConfig {} {
         my jset bitmapConfig {}
+    }
+    method initFields_OpenGLBitmapConfig {} {
         
         return
     }
     
-
     constructor {bitmapConfig} {
+        my initDefaults_OpenGLBitmapConfig
         next
         my initFields_OpenGLBitmapConfig
         my jset bitmapConfig $bitmapConfig
     }
 }
+jregisterclass {org.allbinary.graphics.OpenGLBitmapConfig} ::OpenGLBitmapConfig
 
 namespace eval ::OpenGLBitmapConfig {
 }

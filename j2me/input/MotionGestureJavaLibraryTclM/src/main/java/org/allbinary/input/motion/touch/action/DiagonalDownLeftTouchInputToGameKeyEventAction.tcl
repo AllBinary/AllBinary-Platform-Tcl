@@ -23,17 +23,20 @@ oo::class create ::DiagonalDownLeftTouchInputToGameKeyEventAction {
 }
 
 oo::define ::DiagonalDownLeftTouchInputToGameKeyEventAction {
+    method initDefaults_DiagonalDownLeftTouchInputToGameKeyEventAction {} {
+    }
     method initFields_DiagonalDownLeftTouchInputToGameKeyEventAction {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_DiagonalDownLeftTouchInputToGameKeyEventAction
         next "Diagonal Down Left Action" [[::TouchMotionGestureFactory::getInstance] jget DIAGONAL_DOWN_LEFT] [[[::PlatformInputMappingFactory::getInstance] getPersistentInputMappingInstance] getInputMapping]
         my initFields_DiagonalDownLeftTouchInputToGameKeyEventAction
     }
 }
+jregisterclass {org.allbinary.input.motion.touch.action.DiagonalDownLeftTouchInputToGameKeyEventAction} ::DiagonalDownLeftTouchInputToGameKeyEventAction
 
 namespace eval ::DiagonalDownLeftTouchInputToGameKeyEventAction {
     variable instanceValue {}

@@ -22,15 +22,18 @@ oo::class create ::J2SECacheInterface {
 }
 
 oo::define ::J2SECacheInterface {
+    method initDefaults_J2SECacheInterface {} {
+    }
     method initFields_J2SECacheInterface {} {
         return
     }
     
 
     method keySet {} {
-        error [jexception AbstractMethodError keySet]
+        ::error [jexception AbstractMethodError keySet]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.J2SECacheInterface} ::J2SECacheInterface {::AutomaticCacheInterface}
 
 namespace eval ::J2SECacheInterface {
 }

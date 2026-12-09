@@ -23,16 +23,20 @@ oo::class create ::NullDropCellPositionGenerator {
 }
 
 oo::define ::NullDropCellPositionGenerator {
+    method initDefaults_NullDropCellPositionGenerator {} {
+    }
     method initFields_NullDropCellPositionGenerator {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullDropCellPositionGenerator
         next
         my initFields_NullDropCellPositionGenerator
     }
     
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.drop.NullDropCellPositionGenerator} ::NullDropCellPositionGenerator
 
 namespace eval ::NullDropCellPositionGenerator {
     variable instanceValue {}

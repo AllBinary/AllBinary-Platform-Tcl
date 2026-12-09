@@ -22,45 +22,49 @@ oo::class create ::NullAllBinaryGameCanvas {
 }
 
 oo::define ::NullAllBinaryGameCanvas {
+    method initDefaults_NullAllBinaryGameCanvas {} {
+    }
     method initFields_NullAllBinaryGameCanvas {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullAllBinaryGameCanvas
         next
         my initFields_NullAllBinaryGameCanvas
     }
     
 
     method getLayerManager {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method addCommand {cmd} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getHeight {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getWidth {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method removeCommand {cmd} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method setCommandListener {l} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.NullAllBinaryGameCanvas} ::NullAllBinaryGameCanvas {::AllBinaryGameCanvasInterface}
 
 namespace eval ::NullAllBinaryGameCanvas {
     variable NULL_ALLBINARY_GAME_CANVASValue {}

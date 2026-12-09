@@ -22,25 +22,28 @@ oo::class create ::MidletCompositeInterface {
 }
 
 oo::define ::MidletCompositeInterface {
+    method initDefaults_MidletCompositeInterface {} {
+    }
     method initFields_MidletCompositeInterface {} {
         return
     }
     
 
     method setMidlet {midlet} {
-        error [jexception AbstractMethodError setMidlet]
+        ::error [jexception AbstractMethodError setMidlet]
     }
     
 
     method getMidlet {} {
-        error [jexception AbstractMethodError getMidlet]
+        ::error [jexception AbstractMethodError getMidlet]
     }
     
 
     method getDisplayable {} {
-        error [jexception AbstractMethodError getDisplayable]
+        ::error [jexception AbstractMethodError getDisplayable]
     }
 }
+jregisterclass {org.allbinary.midlet.MidletCompositeInterface} ::MidletCompositeInterface
 
 namespace eval ::MidletCompositeInterface {
 }

@@ -23,24 +23,27 @@ oo::class create ::CompleteMotionGestureInputEvent {
 }
 
 oo::define ::CompleteMotionGestureInputEvent {
-    method initFields_CompleteMotionGestureInputEvent {} {
+    method initDefaults_CompleteMotionGestureInputEvent {} {
         my jset logUtil {}
         my jset name {}
         my jset motionGestureInput {}
+    }
+    method initFields_CompleteMotionGestureInputEvent {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset name [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset motionGestureInput [[::TouchMotionGestureFactory::getInstance] jget NO_MOTION]
         return
     }
     
-
     constructor {name motionGestureInput} {
+        my initDefaults_CompleteMotionGestureInputEvent
         next $motionGestureInput
         my initFields_CompleteMotionGestureInputEvent
         my setName $name
         try {
             my setMotionGestureInput $motionGestureInput
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] "InputToGameKeyEventAction" $e
         }
@@ -66,6 +69,7 @@ oo::define ::CompleteMotionGestureInputEvent {
         return [my jget motionGestureInput]
     }
 }
+jregisterclass {org.allbinary.game.input.CompleteMotionGestureInputEvent} ::CompleteMotionGestureInputEvent {::CompleteMotionGestureInputInterface}
 
 namespace eval ::CompleteMotionGestureInputEvent {
 }

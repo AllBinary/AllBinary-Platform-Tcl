@@ -22,18 +22,20 @@ oo::class create ::LazyImageRotationAnimationFactory {
 }
 
 oo::define ::LazyImageRotationAnimationFactory {
-    method initFields_LazyImageRotationAnimationFactory {} {
+    method initDefaults_LazyImageRotationAnimationFactory {} {
         my jset layoutIndex 0
         my jset animationInterfaceFactoryInterface {}
         my jset scaleProperties {}
+    }
+    method initFields_LazyImageRotationAnimationFactory {} {
         
         
         my jset scaleProperties [::ScaleProperties::staticGet_instance]
         return
     }
     
-
     constructor {layoutIndex associatedLazyAnimationId animationInterfaceFactoryInterface} {
+        my initDefaults_LazyImageRotationAnimationFactory
         next
         my initFields_LazyImageRotationAnimationFactory
         my jset layoutIndex $layoutIndex
@@ -59,6 +61,7 @@ oo::define ::LazyImageRotationAnimationFactory {
         my jset scaleProperties $scaleProperties
     }
 }
+jregisterclass {org.allbinary.animation.image.LazyImageRotationAnimationFactory} ::LazyImageRotationAnimationFactory {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::LazyImageRotationAnimationFactory {
 }

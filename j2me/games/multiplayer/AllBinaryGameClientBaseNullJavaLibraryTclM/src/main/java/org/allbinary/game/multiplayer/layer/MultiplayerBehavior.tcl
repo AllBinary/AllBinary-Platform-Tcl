@@ -22,12 +22,14 @@ oo::class create ::MultiplayerBehavior {
 }
 
 oo::define ::MultiplayerBehavior {
+    method initDefaults_MultiplayerBehavior {} {
+    }
     method initFields_MultiplayerBehavior {} {
         return
     }
     
-
     constructor {username} {
+        my initDefaults_MultiplayerBehavior
         next
         my initFields_MultiplayerBehavior
     }
@@ -45,6 +47,7 @@ oo::define ::MultiplayerBehavior {
         return 0
     }
 }
+jregisterclass {org.allbinary.game.multiplayer.layer.MultiplayerBehavior} ::MultiplayerBehavior
 
 namespace eval ::MultiplayerBehavior {
     variable NULL_MULTIPLAYER_BEHAVIORValue {}

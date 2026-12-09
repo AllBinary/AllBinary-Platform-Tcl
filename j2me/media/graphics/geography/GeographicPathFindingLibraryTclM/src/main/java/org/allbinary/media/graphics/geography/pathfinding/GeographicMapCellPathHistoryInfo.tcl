@@ -22,12 +22,14 @@ oo::class create ::GeographicMapCellPathHistoryInfo {
 }
 
 oo::define ::GeographicMapCellPathHistoryInfo {
-    method initFields_GeographicMapCellPathHistoryInfo {} {
+    method initDefaults_GeographicMapCellPathHistoryInfo {} {
         my jset previousGeographicMapCellPosition {}
         my jset previousOnPathGeographicMapCellPosition {}
         my jset nextUnvisitedOnPathGeographicMapCellPosition {}
         my jset nextOnPathGeographicMapCellPosition {}
         my jset nextChosenOnPathGeographicMapCellPosition {}
+    }
+    method initFields_GeographicMapCellPathHistoryInfo {} {
         my jset previousGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
         my jset previousOnPathGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
         my jset nextUnvisitedOnPathGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
@@ -37,6 +39,7 @@ oo::define ::GeographicMapCellPathHistoryInfo {
     }
 
     constructor {} {
+        my initDefaults_GeographicMapCellPathHistoryInfo
         next
         my initFields_GeographicMapCellPathHistoryInfo
     }
@@ -91,6 +94,7 @@ oo::define ::GeographicMapCellPathHistoryInfo {
         my jset nextChosenOnPathGeographicMapCellPosition $nextChosenOnPathGeographicMapCellPosition
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo} ::GeographicMapCellPathHistoryInfo
 
 namespace eval ::GeographicMapCellPathHistoryInfo {
 }

@@ -22,7 +22,7 @@ oo::class create ::CustomTextAnimationFactory {
 }
 
 oo::define ::CustomTextAnimationFactory {
-    method initFields_CustomTextAnimationFactory {} {
+    method initDefaults_CustomTextAnimationFactory {} {
         my jset logUtil {}
         my jset animationBehaviorFactory {}
         my jset basicColor {}
@@ -32,6 +32,8 @@ oo::define ::CustomTextAnimationFactory {
         my jset dy 0
         my jset font {}
         my jset scaleProperties {}
+    }
+    method initFields_CustomTextAnimationFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         
         my jset basicColor [[::BasicColorFactory::getInstance] jget BLACK]
@@ -45,13 +47,13 @@ oo::define ::CustomTextAnimationFactory {
     }
     
     
-
     constructor {text fontSize animationBehaviorFactory} {
+        my initDefaults_CustomTextAnimationFactory
         next
         my initFields_CustomTextAnimationFactory
         my jset scaleProperties [::ScaleProperties new]
         my jset text $text
-        [my jget scaleProperties] jset scaleHeight [jint [expr {$fontSize - ([jdiv $fontSize 4])}]]
+        [my jget scaleProperties] jset scaleHeight [jint [expr {$fontSize - [jdiv $fontSize 4]}]]
         my jset initScaleHeight [[my jget scaleProperties] jget scaleHeight]
         my jset animationBehaviorFactory $animationBehaviorFactory
         my jset font [::Font::getFont [::Font::staticGet_FACE_SYSTEM] [::Font::staticGet_STYLE_PLAIN] [my jget initScaleHeight]]
@@ -83,6 +85,7 @@ oo::define ::CustomTextAnimationFactory {
         return [[my jget font] getHeight]
     }
 }
+jregisterclass {org.allbinary.animation.text.CustomTextAnimationFactory} ::CustomTextAnimationFactory {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::CustomTextAnimationFactory {
     proc createDXY {text fontSize dx dy animationBehaviorFactory} {

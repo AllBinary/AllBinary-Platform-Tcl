@@ -22,14 +22,16 @@ oo::class create ::GLHolder {
 }
 
 oo::define ::GLHolder {
-    method initFields_GLHolder {} {
+    method initDefaults_GLHolder {} {
         my jset isCreated false
+    }
+    method initFields_GLHolder {} {
         my jset isCreated true
         return
     }
     
-
     constructor {} {
+        my initDefaults_GLHolder
         next
         my initFields_GLHolder
     }
@@ -46,6 +48,7 @@ oo::define ::GLHolder {
     method run {renderer} {
     }
 }
+jregisterclass {org.allbinary.graphics.threed.GLHolder} ::GLHolder
 
 namespace eval ::GLHolder {
 }

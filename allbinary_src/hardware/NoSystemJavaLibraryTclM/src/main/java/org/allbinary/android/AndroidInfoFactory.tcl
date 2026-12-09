@@ -22,13 +22,16 @@ oo::class create ::AndroidInfoFactory {
 }
 
 oo::define ::AndroidInfoFactory {
-    method initFields_AndroidInfoFactory {} {
+    method initDefaults_AndroidInfoFactory {} {
         my jset version 0
+    }
+    method initFields_AndroidInfoFactory {} {
         my jset version 8
         return
     }
 
     constructor {} {
+        my initDefaults_AndroidInfoFactory
         next
         my initFields_AndroidInfoFactory
     }
@@ -39,6 +42,7 @@ oo::define ::AndroidInfoFactory {
         return [my jget version]
     }
 }
+jregisterclass {org.allbinary.android.AndroidInfoFactory} ::AndroidInfoFactory
 
 namespace eval ::AndroidInfoFactory {
     variable instanceValue {}

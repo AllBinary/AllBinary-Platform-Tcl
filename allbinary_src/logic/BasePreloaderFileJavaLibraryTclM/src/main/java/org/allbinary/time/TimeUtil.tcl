@@ -57,12 +57,12 @@ oo::define ::TimeUtil {
     
 
     method setExpirationCalendar {calendar yearsString monthsString daysString hoursString minutesString secondsString} {
-        set year [expr {[$calendar get [::Calendar::staticGet_YEAR]] + [junbox $yearsString intValue]}]
-        set month [expr {[$calendar get [::Calendar::staticGet_MONTH]] + [junbox $monthsString intValue]}]
-        set day [expr {[$calendar get [::Calendar::staticGet_DAY_OF_MONTH]] + [junbox $daysString intValue]}]
-        set hour [expr {[$calendar get [::Calendar::staticGet_HOUR]] + [junbox $hoursString intValue]}]
-        set minute [expr {[$calendar get [::Calendar::staticGet_MINUTE]] + [junbox $minutesString intValue]}]
-        set second [expr {[$calendar get [::Calendar::staticGet_SECOND]] + [junbox $secondsString intValue]}]
+        set year [jint [expr {[$calendar get [::Calendar::staticGet_YEAR]] + [junbox $yearsString intValue]}]]
+        set month [jint [expr {[$calendar get [::Calendar::staticGet_MONTH]] + [junbox $monthsString intValue]}]]
+        set day [jint [expr {[$calendar get [::Calendar::staticGet_DAY_OF_MONTH]] + [junbox $daysString intValue]}]]
+        set hour [jint [expr {[$calendar get [::Calendar::staticGet_HOUR]] + [junbox $hoursString intValue]}]]
+        set minute [jint [expr {[$calendar get [::Calendar::staticGet_MINUTE]] + [junbox $minutesString intValue]}]]
+        set second [jint [expr {[$calendar get [::Calendar::staticGet_SECOND]] + [junbox $secondsString intValue]}]]
         $calendar set $year $month $day $hour $minute $second
     }
     

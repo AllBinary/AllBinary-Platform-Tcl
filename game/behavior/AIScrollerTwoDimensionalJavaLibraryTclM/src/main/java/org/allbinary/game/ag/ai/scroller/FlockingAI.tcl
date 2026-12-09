@@ -23,18 +23,20 @@ oo::class create ::FlockingAI {
 }
 
 oo::define ::FlockingAI {
-    method initFields_FlockingAI {} {
+    method initDefaults_FlockingAI {} {
         my jset allowedDistance 0
+    }
+    method initFields_FlockingAI {} {
         
         return
     }
     
-
     constructor {hashtable ownerLayerInterface gameInput} {
+        my initDefaults_FlockingAI
         next $ownerLayerInterface $gameInput
         my initFields_FlockingAI
         set allowedDistance [$hashtable get [::BasePatrolAI::staticGet_MAX_DISTANCE]]
-        my jset allowedDistance [$allowedDistance intValue]
+        my jset allowedDistance [junbox $allowedDistance intValue]
     }
     
 
@@ -78,13 +80,14 @@ oo::define ::FlockingAI {
 
     method getXYDistance {allBinaryLayer} {
         set ownerLayerInterface [my getOwnerLayerInterface]
-        set xTotalDistance [expr {([expr {[$allBinaryLayer getXP] + [$allBinaryLayer getHalfWidth]}]) - ([expr {[$ownerLayerInterface getXP] + [$ownerLayerInterface getHalfWidth]}])}]
-        set yTotalDistance [expr {([expr {[$allBinaryLayer getYP] + [$allBinaryLayer getHalfHeight]}]) - ([expr {[$ownerLayerInterface getYP] + [$ownerLayerInterface getHalfHeight]}])}]
+        set xTotalDistance [jint [expr {[jint [expr {[$allBinaryLayer getXP] + [$allBinaryLayer getHalfWidth]}]] - [jint [expr {[$ownerLayerInterface getXP] + [$ownerLayerInterface getHalfWidth]}]]}]]
+        set yTotalDistance [jint [expr {[jint [expr {[$allBinaryLayer getYP] + [$allBinaryLayer getHalfHeight]}]] - [jint [expr {[$ownerLayerInterface getYP] + [$ownerLayerInterface getHalfHeight]}]]}]]
         set mathUtil [::MathUtil::getInstance]
-        set totalDistance [expr {[$mathUtil abs $xTotalDistance] + [$mathUtil abs $yTotalDistance]}]
+        set totalDistance [jint [expr {[$mathUtil abs $xTotalDistance] + [$mathUtil abs $yTotalDistance]}]]
         return $totalDistance
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.FlockingAI} ::FlockingAI
 
 namespace eval ::FlockingAI {
 }

@@ -22,18 +22,20 @@ oo::class create ::CustomTextBoxIndexedAnimationFactory {
 }
 
 oo::define ::CustomTextBoxIndexedAnimationFactory {
-    method initFields_CustomTextBoxIndexedAnimationFactory {} {
+    method initDefaults_CustomTextBoxIndexedAnimationFactory {} {
         my jset logUtil {}
         my jset scaleProperties {}
         my jset maxLength 0
+    }
+    method initFields_CustomTextBoxIndexedAnimationFactory {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
         return
     }
     
-
     constructor {fontSize maxLength} {
+        my initDefaults_CustomTextBoxIndexedAnimationFactory
         next
         my initFields_CustomTextBoxIndexedAnimationFactory
         my jset scaleProperties [::ScaleProperties new]
@@ -59,6 +61,7 @@ oo::define ::CustomTextBoxIndexedAnimationFactory {
         }
     }
 }
+jregisterclass {org.allbinary.animation.text.CustomTextBoxIndexedAnimationFactory} ::CustomTextBoxIndexedAnimationFactory {::AnimationInterfaceFactoryInterface}
 
 namespace eval ::CustomTextBoxIndexedAnimationFactory {
 }

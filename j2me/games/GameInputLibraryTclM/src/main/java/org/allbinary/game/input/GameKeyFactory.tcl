@@ -22,7 +22,7 @@ oo::class create ::GameKeyFactory {
 }
 
 oo::define ::GameKeyFactory {
-    method initFields_GameKeyFactory {} {
+    method initDefaults_GameKeyFactory {} {
         my jset NONE {}
         my jset UP {}
         my jset DOWN {}
@@ -47,7 +47,9 @@ oo::define ::GameKeyFactory {
         my jset FIRE {}
         my jset LEVEL_DOWN {}
         my jset LEVEL_UP {}
-        my jset NONE [::GameKey new [expr {[[::InputFactory::getInstance] jget MAX] - 1}] "None"]
+    }
+    method initFields_GameKeyFactory {} {
+        my jset NONE [::GameKey new [jint [expr {[[::InputFactory::getInstance] jget MAX] - 1}]] "None"]
         my jset UP [::GameKey new [::Canvas::staticGet_UP] [[::CommonPhoneStrings::getInstance] jget UP]]
         my jset DOWN [::GameKey new [::Canvas::staticGet_DOWN] [[::CommonPhoneStrings::getInstance] jget DOWN]]
         my jset LEFT [::GameKey new [::Canvas::staticGet_LEFT] [[::CommonPhoneStrings::getInstance] jget LEFT]]
@@ -75,11 +77,13 @@ oo::define ::GameKeyFactory {
     }
 
     constructor {} {
+        my initDefaults_GameKeyFactory
         next
         my initFields_GameKeyFactory
     }
     
 }
+jregisterclass {org.allbinary.game.input.GameKeyFactory} ::GameKeyFactory
 
 namespace eval ::GameKeyFactory {
     variable instanceValue {}

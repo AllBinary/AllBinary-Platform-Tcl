@@ -1073,11 +1073,11 @@ oo::define ::AllBinaryGameCanvas {
     
 
     method notifyDonePainting {} {
-        set jmonitorN128412 [self]
-        ::JThreads::enter $jmonitorN128412
+        set jmonitorN127566 [self]
+        ::JThreads::enter $jmonitorN127566
         try {
             [my jget threadObjectUtil] notifyObject [self]
-        } finally {::JThreads::leave $jmonitorN128412}
+        } finally {::JThreads::leave $jmonitorN127566}
     }
     
 

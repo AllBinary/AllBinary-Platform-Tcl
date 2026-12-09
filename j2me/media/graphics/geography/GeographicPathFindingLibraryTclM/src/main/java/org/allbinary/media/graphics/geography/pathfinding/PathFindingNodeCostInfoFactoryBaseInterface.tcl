@@ -22,20 +22,23 @@ oo::class create ::PathFindingNodeCostInfoFactoryBaseInterface {
 }
 
 oo::define ::PathFindingNodeCostInfoFactoryBaseInterface {
+    method initDefaults_PathFindingNodeCostInfoFactoryBaseInterface {} {
+    }
     method initFields_PathFindingNodeCostInfoFactoryBaseInterface {} {
         return
     }
     
 
     method create {geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition costFromStart costToEnd} {
-        error [jexception AbstractMethodError create]
+        ::error [jexception AbstractMethodError create]
     }
     
 
     method getTotalCost {geographicMapInterface comingFromGeographicMapCellPosition geographicMapCellPosition} {
-        error [jexception AbstractMethodError getTotalCost]
+        ::error [jexception AbstractMethodError getTotalCost]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBaseInterface} ::PathFindingNodeCostInfoFactoryBaseInterface
 
 namespace eval ::PathFindingNodeCostInfoFactoryBaseInterface {
 }

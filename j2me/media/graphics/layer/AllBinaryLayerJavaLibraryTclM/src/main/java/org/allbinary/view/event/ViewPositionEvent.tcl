@@ -23,16 +23,19 @@ oo::class create ::ViewPositionEvent {
 }
 
 oo::define ::ViewPositionEvent {
+    method initDefaults_ViewPositionEvent {} {
+    }
     method initFields_ViewPositionEvent {} {
         return
     }
     
-
     constructor {anyType} {
+        my initDefaults_ViewPositionEvent
         next $anyType
         my initFields_ViewPositionEvent
     }
 }
+jregisterclass {org.allbinary.view.event.ViewPositionEvent} ::ViewPositionEvent
 
 namespace eval ::ViewPositionEvent {
 }

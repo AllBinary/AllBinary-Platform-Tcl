@@ -22,24 +22,26 @@ oo::class create ::BasicPlatormGeographicMapCellType {
 }
 
 oo::define ::BasicPlatormGeographicMapCellType {
-    method initFields_BasicPlatormGeographicMapCellType {} {
+    method initDefaults_BasicPlatormGeographicMapCellType {} {
         my jset types {}
+    }
+    method initFields_BasicPlatormGeographicMapCellType {} {
         
         return
     }
     
     
-
     constructor {types} {
+        my initDefaults_BasicPlatormGeographicMapCellType
         next
         my initFields_BasicPlatormGeographicMapCellType
         set size [$types size]
-        set typeArray [jarray $size 0]
+        set typeArray [jarray $size 0 {INT}]
         set typeAsInteger {}
         set type 0
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            set typeAsInteger ([$types get $index])
-            set type [$typeAsInteger intValue]
+            set typeAsInteger [$types get $index]
+            set type [junbox $typeAsInteger intValue]
             ::GeographicMapCellType new $type 0
             $typeArray set $index $type
         }
@@ -62,6 +64,7 @@ oo::define ::BasicPlatormGeographicMapCellType {
         return false
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellType} ::BasicPlatormGeographicMapCellType
 
 namespace eval ::BasicPlatormGeographicMapCellType {
     proc createType {type} {

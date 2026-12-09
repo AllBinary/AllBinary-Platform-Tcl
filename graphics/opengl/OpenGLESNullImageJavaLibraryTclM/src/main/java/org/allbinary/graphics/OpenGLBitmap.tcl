@@ -11,14 +11,16 @@ oo::class create ::OpenGLBitmap {
 }
 
 oo::define ::OpenGLBitmap {
-    method initFields_OpenGLBitmap {} {
+    method initDefaults_OpenGLBitmap {} {
         my jset bitmap {}
+    }
+    method initFields_OpenGLBitmap {} {
         
         return
     }
     
-
     constructor {bitmap} {
+        my initDefaults_OpenGLBitmap
         next
         my initFields_OpenGLBitmap
         my jset bitmap $bitmap
@@ -36,6 +38,7 @@ oo::define ::OpenGLBitmap {
     method recycle {} {
     }
 }
+jregisterclass {org.allbinary.graphics.OpenGLBitmap} ::OpenGLBitmap
 
 namespace eval ::OpenGLBitmap {
 }

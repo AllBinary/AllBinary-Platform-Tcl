@@ -22,11 +22,13 @@ oo::class create ::WaypointBehaviorBase {
 }
 
 oo::define ::WaypointBehaviorBase {
-    method initFields_WaypointBehaviorBase {} {
+    method initDefaults_WaypointBehaviorBase {} {
         my jset ownedWaypointList {}
         my jset waypointOverridesAttacking false
         my jset waypoint {}
         my jset steeringVisitorList {}
+    }
+    method initFields_WaypointBehaviorBase {} {
         
         my jset waypointOverridesAttacking true
         my jset waypoint [::WaypointBase::staticGet_NULL_WAYPOINT_BASE]
@@ -34,8 +36,8 @@ oo::define ::WaypointBehaviorBase {
         return
     }
     
-
     constructor {} {
+        my initDefaults_WaypointBehaviorBase
         next
         my initFields_WaypointBehaviorBase
         my jset ownedWaypointList [::BasicArrayListS new 1]
@@ -77,42 +79,42 @@ oo::define ::WaypointBehaviorBase {
     
 
     method getMovementLogicAsString {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method isWaypointListEmptyOrOnlyTargets {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method isInSensorRange {layerInterface targetDistance} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCurrentTargetLayerInterface {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCurrentTargetingStateString {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method isTrackingWaypoint {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCurrentPathGeographicMapCellPosition {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCurrentGeographicMapCellHistory {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -122,43 +124,44 @@ oo::define ::WaypointBehaviorBase {
     
 
     method getNextUnvisitedPathGeographicMapCellPosition {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method needToMove {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method setWaypointPathsList {waypointPathsList} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getWaypointPathsList {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method setTarget {layerInterface} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method setTargetWithDistance {layerInterface anotherTargetDistance} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method clearTarget {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method updatePathOnTargetMove {reason} {
     }
 }
+jregisterclass {org.allbinary.game.layer.WaypointBehaviorBase} ::WaypointBehaviorBase {::TickableInterface}
 
 namespace eval ::WaypointBehaviorBase {
 }

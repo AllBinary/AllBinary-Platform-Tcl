@@ -23,11 +23,14 @@ oo::class create ::ChangedGameFeatureListener {
 }
 
 oo::define ::ChangedGameFeatureListener {
+    method initDefaults_ChangedGameFeatureListener {} {
+    }
     method initFields_ChangedGameFeatureListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ChangedGameFeatureListener
         next
         my initFields_ChangedGameFeatureListener
     }
@@ -38,6 +41,7 @@ oo::define ::ChangedGameFeatureListener {
         return [[my jget list] contains $gameConfiguration]
     }
 }
+jregisterclass {org.allbinary.game.configuration.event.ChangedGameFeatureListener} ::ChangedGameFeatureListener
 
 namespace eval ::ChangedGameFeatureListener {
     variable gameFeatureListenerValue {}

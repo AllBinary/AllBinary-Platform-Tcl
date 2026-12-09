@@ -23,12 +23,14 @@ oo::class create ::GameInputLayerProcessor {
 }
 
 oo::define ::GameInputLayerProcessor {
+    method initDefaults_GameInputLayerProcessor {} {
+    }
     method initFields_GameInputLayerProcessor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameInputLayerProcessor
         next [::GameInputLayerManager new]
         my initFields_GameInputLayerProcessor
     }
@@ -48,6 +50,7 @@ oo::define ::GameInputLayerProcessor {
         }
     }
 }
+jregisterclass {org.allbinary.game.input.GameInputLayerProcessor} ::GameInputLayerProcessor
 
 namespace eval ::GameInputLayerProcessor {
 }

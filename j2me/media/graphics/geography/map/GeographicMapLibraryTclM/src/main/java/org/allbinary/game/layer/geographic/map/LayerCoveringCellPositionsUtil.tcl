@@ -22,13 +22,16 @@ oo::class create ::LayerCoveringCellPositionsUtil {
 }
 
 oo::define ::LayerCoveringCellPositionsUtil {
-    method initFields_LayerCoveringCellPositionsUtil {} {
+    method initDefaults_LayerCoveringCellPositionsUtil {} {
         my jset cellPositionsUtil {}
+    }
+    method initFields_LayerCoveringCellPositionsUtil {} {
         my jset cellPositionsUtil [::CellPositionsUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_LayerCoveringCellPositionsUtil
         next
         my initFields_LayerCoveringCellPositionsUtil
     }
@@ -43,8 +46,8 @@ oo::define ::LayerCoveringCellPositionsUtil {
 
     method getAll {geographicMapInterface topLeftGeographicMapCellPosition layerInterface reusableList} {
         $reusableList clear
-        set columns [expr {[$layerInterface getWidth] / [[$geographicMapInterface getAllBinaryTiledLayer] getCellWidth]}]
-        set rows [expr {[$layerInterface getHeight] / [[$geographicMapInterface getAllBinaryTiledLayer] getCellHeight]}]
+        set columns [jdiv [$layerInterface getWidth] [[$geographicMapInterface getAllBinaryTiledLayer] getCellWidth]]
+        set rows [jdiv [$layerInterface getHeight] [[$geographicMapInterface getAllBinaryTiledLayer] getCellHeight]]
         if {[expr {$columns == 0}]} {
             set columns 1
         }
@@ -54,6 +57,7 @@ oo::define ::LayerCoveringCellPositionsUtil {
         return [[my jget cellPositionsUtil] getAll $geographicMapInterface $topLeftGeographicMapCellPosition $columns $rows $reusableList]
     }
 }
+jregisterclass {org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil} ::LayerCoveringCellPositionsUtil
 
 namespace eval ::LayerCoveringCellPositionsUtil {
     variable instanceValue {}

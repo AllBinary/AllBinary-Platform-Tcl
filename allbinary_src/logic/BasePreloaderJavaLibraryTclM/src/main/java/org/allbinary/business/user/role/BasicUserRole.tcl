@@ -106,7 +106,7 @@ oo::define ::BasicUserRole {
         return [my getRole]
     }
 }
-jregisterclass {org.allbinary.business.user.role.BasicUserRole} ::BasicUserRole
+jregisterclass {org.allbinary.business.user.role.BasicUserRole} ::BasicUserRole {::Serializable}
 
 namespace eval ::BasicUserRole {
 }

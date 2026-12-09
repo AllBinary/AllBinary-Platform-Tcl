@@ -23,13 +23,15 @@ oo::class create ::Unit2DecalGameResources {
 }
 
 oo::define ::Unit2DecalGameResources {
+    method initDefaults_Unit2DecalGameResources {} {
+    }
     method initFields_Unit2DecalGameResources {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_Unit2DecalGameResources
         next
         my initFields_Unit2DecalGameResources
         set ROOT "/unit_decal"
@@ -38,13 +40,17 @@ oo::define ::Unit2DecalGameResources {
         set SIZE_FOUR $SMALL
         set SIZE_FIVE $SMALL
         set SIZE_SIX $SMALL
-        set SIZE [jarrayfrom [list $SMALL $MEDIUM $SIZE_FOUR $SIZE_FIVE $SIZE_SIX]]
-        next $ROOT $SIZE
+        set SIZE [jarrayfrom [list $SMALL $MEDIUM $SIZE_FOUR $SIZE_FIVE $SIZE_SIX] {ClassOrInterfaceType}]
+        my [jsupermethod [self class] init] $ROOT $SIZE
     }
     
-
-    method append {ROOT sizeString} {
-        next $ROOT $sizeString
+    method append {args} {
+        if {[llength $args] == 2} {
+            lassign $args ROOT sizeString
+        my [jsupermethod [self class] append] $ROOT $sizeString
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -52,10 +58,11 @@ oo::define ::Unit2DecalGameResources {
         if {[::AndroidUtil::isAndroid]} {
             return [[::GameGraphicsResourceUtil::getInstance] getStringForFeature [[::GraphicsFeatureFactory::getInstance] jget SPRITE_QUARTER_ROTATION_GRAPHICS]]
         } else {
-            return [next]
+            return [my [jsupermethod [self class] getString]]
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.unit.Unit2DecalGameResources} ::Unit2DecalGameResources
 
 namespace eval ::Unit2DecalGameResources {
     variable instanceValue {}

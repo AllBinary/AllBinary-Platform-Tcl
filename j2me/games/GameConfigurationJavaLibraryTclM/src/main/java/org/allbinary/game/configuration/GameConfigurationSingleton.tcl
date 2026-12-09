@@ -22,17 +22,19 @@ oo::class create ::GameConfigurationSingleton {
 }
 
 oo::define ::GameConfigurationSingleton {
-    method initFields_GameConfigurationSingleton {} {
+    method initDefaults_GameConfigurationSingleton {} {
         my jset list {}
         my jset hashtable {}
+    }
+    method initFields_GameConfigurationSingleton {} {
         
         
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_GameConfigurationSingleton
         next
         my initFields_GameConfigurationSingleton
         my jset list [::BasicArrayListD new]
@@ -59,6 +61,7 @@ oo::define ::GameConfigurationSingleton {
         return [my jget hashtable]
     }
 }
+jregisterclass {org.allbinary.game.configuration.GameConfigurationSingleton} ::GameConfigurationSingleton
 
 namespace eval ::GameConfigurationSingleton {
     variable SINGLETONValue {}

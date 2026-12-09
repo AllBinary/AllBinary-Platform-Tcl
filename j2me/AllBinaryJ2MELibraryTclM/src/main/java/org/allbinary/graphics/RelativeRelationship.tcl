@@ -22,11 +22,13 @@ oo::class create ::RelativeRelationship {
 }
 
 oo::define ::RelativeRelationship {
-    method initFields_RelativeRelationship {} {
+    method initDefaults_RelativeRelationship {} {
         my jset typesAllowedList {}
         my jset x 0
         my jset y 0
         my jset z 0
+    }
+    method initFields_RelativeRelationship {} {
         
         
         
@@ -34,8 +36,8 @@ oo::define ::RelativeRelationship {
         return
     }
     
-
     constructor {point typesAllowedList} {
+        my initDefaults_RelativeRelationship
         next
         my initFields_RelativeRelationship
         my jset x [$point getX]
@@ -69,6 +71,7 @@ oo::define ::RelativeRelationship {
         my jset typesAllowedList $typesAllowedList
     }
 }
+jregisterclass {org.allbinary.graphics.RelativeRelationship} ::RelativeRelationship
 
 namespace eval ::RelativeRelationship {
     variable NULL_RELATIVE_RELATIONSHIPValue {}

@@ -37,9 +37,13 @@ oo::define ::KeyValuePersistance {
         my initFields_KeyValuePersistance
     }
     
-
-    method loadAll {abeClientInformation} {
+    method loadAll {args} {
+        if {[llength $args] == 1} {
+            lassign $args abeClientInformation
         my loadAllSize $abeClientInformation 1
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -86,8 +90,9 @@ oo::define ::KeyValuePersistance {
         }
     }
     
-
-    method save {abeClientInformation hashtable} {
+    method save {args} {
+        if {[llength $args] == 2} {
+            lassign $args abeClientInformation hashtable
         set recordStore [::NullRecordStore::staticGet_NULL_RECORD_STORE]
         try {
             [my jget logUtil] putF [jstr [[[::StringMaker new] append [[my jget persistanceStrings] jget SAVING]] append [[::StringUtil::getInstance] toString1 $hashtable]]] [self] [[my jget commonStrings] jget SAVE]
@@ -118,6 +123,9 @@ oo::define ::KeyValuePersistance {
                 $recordStore closeRecordStore
             }
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 

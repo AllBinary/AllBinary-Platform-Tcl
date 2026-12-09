@@ -24,13 +24,16 @@ oo::class create ::GameStatisticsFactory {
 }
 
 oo::define ::GameStatisticsFactory {
-    method initFields_GameStatisticsFactory {} {
+    method initDefaults_GameStatisticsFactory {} {
         my jset stringBuffer {}
+    }
+    method initFields_GameStatisticsFactory {} {
         my jset stringBuffer [::StringMaker new]
         return
     }
 
     constructor {} {
+        my initDefaults_GameStatisticsFactory
         next
         my initFields_GameStatisticsFactory
     }
@@ -47,9 +50,10 @@ oo::define ::GameStatisticsFactory {
     
 
     method toString {} {
-        return [[[[::StringMaker new] append [next]] append [[my jget stringBuffer] toString]] toString]
+        return [jstr [[[::StringMaker new] append [my [jsupermethod [self class] toString]]] append [jstr [my jget stringBuffer]]]]
     }
 }
+jregisterclass {org.allbinary.canvas.GameStatisticsFactory} ::GameStatisticsFactory
 
 namespace eval ::GameStatisticsFactory {
     variable instanceValue {}

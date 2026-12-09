@@ -22,11 +22,14 @@ oo::class create ::BasicArrayListCacheableInterfaceFactory {
 }
 
 oo::define ::BasicArrayListCacheableInterfaceFactory {
+    method initDefaults_BasicArrayListCacheableInterfaceFactory {} {
+    }
     method initFields_BasicArrayListCacheableInterfaceFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_BasicArrayListCacheableInterfaceFactory
         next
         my initFields_BasicArrayListCacheableInterfaceFactory
     }
@@ -36,6 +39,7 @@ oo::define ::BasicArrayListCacheableInterfaceFactory {
         return [::BasicArrayListCacheable new]
     }
 }
+jregisterclass {org.allbinary.logic.util.cache.BasicArrayListCacheableInterfaceFactory} ::BasicArrayListCacheableInterfaceFactory {::CacheableInterfaceFactoryInterface}
 
 namespace eval ::BasicArrayListCacheableInterfaceFactory {
 }

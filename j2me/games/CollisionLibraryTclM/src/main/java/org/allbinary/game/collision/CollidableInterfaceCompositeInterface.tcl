@@ -22,15 +22,18 @@ oo::class create ::CollidableInterfaceCompositeInterface {
 }
 
 oo::define ::CollidableInterfaceCompositeInterface {
+    method initDefaults_CollidableInterfaceCompositeInterface {} {
+    }
     method initFields_CollidableInterfaceCompositeInterface {} {
         return
     }
     
 
     method getCollidableInferface {} {
-        error [jexception AbstractMethodError getCollidableInferface]
+        ::error [jexception AbstractMethodError getCollidableInferface]
     }
 }
+jregisterclass {org.allbinary.game.collision.CollidableInterfaceCompositeInterface} ::CollidableInterfaceCompositeInterface
 
 namespace eval ::CollidableInterfaceCompositeInterface {
 }

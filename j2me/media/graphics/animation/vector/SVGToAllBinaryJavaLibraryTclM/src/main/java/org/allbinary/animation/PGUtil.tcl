@@ -10,11 +10,14 @@ oo::class create ::PGUtil {
 }
 
 oo::define ::PGUtil {
+    method initDefaults_PGUtil {} {
+    }
     method initFields_PGUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PGUtil
         next
         my initFields_PGUtil
     }
@@ -26,13 +29,13 @@ oo::define ::PGUtil {
         set steps 10
         for {set i 1} {[expr {$i <= $steps}]} {jpostincr i 1} {
             set t [$fixedPoint div [$fixedPoint toFixed [expr {double($i)}]] [$fixedPoint toFixed $steps]]
-            set mt [expr {[$fixedPoint jget ONE] - $t}]
+            set mt [jint [expr {[$fixedPoint jget ONE] - $t}]]
             set mt3 [$fixedPoint mul [$fixedPoint mul $mt $mt] $mt]
-            set mt2t3 [expr {3 * [$fixedPoint mul [$fixedPoint mul $mt $mt] $t]}]
-            set mtt23 [expr {3 * [$fixedPoint mul [$fixedPoint mul $mt $t] $t]}]
+            set mt2t3 [jint [expr {3 * [$fixedPoint mul [$fixedPoint mul $mt $mt] $t]}]]
+            set mtt23 [jint [expr {3 * [$fixedPoint mul [$fixedPoint mul $mt $t] $t]}]]
             set t3 [$fixedPoint mul [$fixedPoint mul $t $t] $t]
-            set x [expr {[expr {[expr {[$fixedPoint mul $mt3 $x0] + [$fixedPoint mul $mt2t3 $x1]}] + [$fixedPoint mul $mtt23 $x2]}] + [$fixedPoint mul $t3 $x3]}]
-            set y [expr {[expr {[expr {[$fixedPoint mul $mt3 $y0] + [$fixedPoint mul $mt2t3 $y1]}] + [$fixedPoint mul $mtt23 $y2]}] + [$fixedPoint mul $t3 $y3]}]
+            set x [jint [expr {[jint [expr {[jint [expr {[$fixedPoint mul $mt3 $x0] + [$fixedPoint mul $mt2t3 $x1]}]] + [$fixedPoint mul $mtt23 $x2]}]] + [$fixedPoint mul $t3 $x3]}]]
+            set y [jint [expr {[jint [expr {[jint [expr {[$fixedPoint mul $mt3 $y0] + [$fixedPoint mul $mt2t3 $y1]}]] + [$fixedPoint mul $mtt23 $y2]}]] + [$fixedPoint mul $t3 $y3]}]]
             if {[expr {[$count get 0] < $maxPoints}]} {
                 $outX set [$count get 0] $x
                 $outY set [$count get 0] $y
@@ -41,6 +44,7 @@ oo::define ::PGUtil {
         }
     }
 }
+jregisterclass {org.allbinary.animation.PGUtil} ::PGUtil
 
 namespace eval ::PGUtil {
     variable instanceValue {}

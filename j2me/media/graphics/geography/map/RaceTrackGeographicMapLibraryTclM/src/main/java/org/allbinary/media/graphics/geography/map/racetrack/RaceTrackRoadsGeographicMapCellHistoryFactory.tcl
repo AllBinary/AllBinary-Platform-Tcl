@@ -22,17 +22,20 @@ oo::class create ::RaceTrackRoadsGeographicMapCellHistoryFactory {
 }
 
 oo::define ::RaceTrackRoadsGeographicMapCellHistoryFactory {
+    method initDefaults_RaceTrackRoadsGeographicMapCellHistoryFactory {} {
+    }
     method initFields_RaceTrackRoadsGeographicMapCellHistoryFactory {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_RaceTrackRoadsGeographicMapCellHistoryFactory
         next
         my initFields_RaceTrackRoadsGeographicMapCellHistoryFactory
     }
     
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory} ::RaceTrackRoadsGeographicMapCellHistoryFactory
 
 namespace eval ::RaceTrackRoadsGeographicMapCellHistoryFactory {
     variable geographicMapCellHistoryValue {}

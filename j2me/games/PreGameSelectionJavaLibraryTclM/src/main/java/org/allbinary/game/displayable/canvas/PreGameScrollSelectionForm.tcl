@@ -23,21 +23,28 @@ oo::class create ::PreGameScrollSelectionForm {
 }
 
 oo::define ::PreGameScrollSelectionForm {
+    method initDefaults_PreGameScrollSelectionForm {} {
+    }
     method initFields_PreGameScrollSelectionForm {} {
         return
     }
     
-
     constructor {title items formPaintableFactory backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_PreGameScrollSelectionForm
         next $title $items $formPaintableFactory 0 3 false $backgroundBasicColor $foregroundBasicColor
         my initFields_PreGameScrollSelectionForm
     }
     
-
-    method init {rectangle} {
-        next $rectangle [[::FormTypeFactory::getInstance] jget TEMP_HORIZONTAL_FORM]
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args rectangle
+        my [jsupermethod [self class] init] $rectangle [[::FormTypeFactory::getInstance] jget TEMP_HORIZONTAL_FORM]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.PreGameScrollSelectionForm} ::PreGameScrollSelectionForm
 
 namespace eval ::PreGameScrollSelectionForm {
 }

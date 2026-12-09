@@ -23,12 +23,14 @@ oo::class create ::NullRotationAnimation2 {
 }
 
 oo::define ::NullRotationAnimation2 {
+    method initDefaults_NullRotationAnimation2 {} {
+    }
     method initFields_NullRotationAnimation2 {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NullRotationAnimation2
         next [::AngleInfo::getInstance [[::AngleFactory::getInstance] jget QUARTER_TOTAL_ANGLE]] [::CircularIndexUtil::createInstance 4] [::IndexedAnimationBehavior new 1 250]
         my initFields_NullRotationAnimation2
     }
@@ -37,6 +39,7 @@ oo::define ::NullRotationAnimation2 {
     method paintXY {graphics x y} {
     }
 }
+jregisterclass {org.allbinary.animation.NullRotationAnimation2} ::NullRotationAnimation2
 
 namespace eval ::NullRotationAnimation2 {
 }

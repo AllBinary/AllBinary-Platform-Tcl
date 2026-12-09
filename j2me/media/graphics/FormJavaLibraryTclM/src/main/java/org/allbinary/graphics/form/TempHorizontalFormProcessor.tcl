@@ -23,25 +23,31 @@ oo::class create ::TempHorizontalFormProcessor {
 }
 
 oo::define ::TempHorizontalFormProcessor {
-    method initFields_TempHorizontalFormProcessor {} {
+    method initDefaults_TempHorizontalFormProcessor {} {
         my jset scrollCurrentSelectionForm {}
+    }
+    method initFields_TempHorizontalFormProcessor {} {
         
         return
     }
     
-
     constructor {scrollCurrentSelectionForm} {
+        my initDefaults_TempHorizontalFormProcessor
         next
         my initFields_TempHorizontalFormProcessor
         my jset scrollCurrentSelectionForm $scrollCurrentSelectionForm
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         [my jget scrollCurrentSelectionForm] processTempHorizontalForm
         [my jget scrollCurrentSelectionForm] jset processor [::Processor::getInstance]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.form.TempHorizontalFormProcessor} ::TempHorizontalFormProcessor
 
 namespace eval ::TempHorizontalFormProcessor {
 }

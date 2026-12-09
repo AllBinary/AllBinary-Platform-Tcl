@@ -22,18 +22,22 @@ oo::class create ::PathData {
 }
 
 oo::define ::PathData {
-    method initFields_PathData {} {
+    method initDefaults_PathData {} {
         my jset OFFSET 0
+    }
+    method initFields_PathData {} {
         my jset OFFSET 400
         return
     }
 
     constructor {} {
+        my initDefaults_PathData
         next
         my initFields_PathData
     }
     
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.PathData} ::PathData
 
 namespace eval ::PathData {
     variable instanceValue {}

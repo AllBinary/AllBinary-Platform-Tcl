@@ -22,12 +22,14 @@ oo::class create ::TrueTypeFontUtilBase {
 }
 
 oo::define ::TrueTypeFontUtilBase {
+    method initDefaults_TrueTypeFontUtilBase {} {
+    }
     method initFields_TrueTypeFontUtilBase {} {
         return
     }
     
-
     constructor {scale} {
+        my initDefaults_TrueTypeFontUtilBase
         next
         my initFields_TrueTypeFontUtilBase
     }
@@ -42,6 +44,7 @@ oo::define ::TrueTypeFontUtilBase {
         return [expr {-1}]
     }
 }
+jregisterclass {org.allbinary.emulator.device.TrueTypeFontUtilBase} ::TrueTypeFontUtilBase
 
 namespace eval ::TrueTypeFontUtilBase {
 }

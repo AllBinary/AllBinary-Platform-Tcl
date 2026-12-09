@@ -22,21 +22,24 @@ oo::class create ::WaypointPathRunnableBase {
 }
 
 oo::define ::WaypointPathRunnableBase {
-    method initFields_WaypointPathRunnableBase {} {
+    method initDefaults_WaypointPathRunnableBase {} {
         my jset layerDistanceUtil {}
         my jset pathFindingLayer {}
         my jset targetPathFindingLayer {}
         my jset priorityP 0
         my jset runningP false
+    }
+    method initFields_WaypointPathRunnableBase {} {
         my jset layerDistanceUtil [::LayerDistanceUtil::getInstance]
         my jset pathFindingLayer [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]
         my jset targetPathFindingLayer [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER]
         my jset priorityP [::Integer::staticGet_MAX_VALUE]
-        my jset runningP false
+        
         return
     }
 
     constructor {} {
+        my initDefaults_WaypointPathRunnableBase
         next
         my initFields_WaypointPathRunnableBase
     }
@@ -100,6 +103,7 @@ oo::define ::WaypointPathRunnableBase {
     method reset {} {
     }
 }
+jregisterclass {org.allbinary.game.layer.WaypointPathRunnableBase} ::WaypointPathRunnableBase {::RunnableInterface ::PriorityRunnable}
 
 namespace eval ::WaypointPathRunnableBase {
 }

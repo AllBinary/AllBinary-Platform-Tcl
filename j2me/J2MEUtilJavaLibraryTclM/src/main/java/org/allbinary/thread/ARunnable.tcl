@@ -22,11 +22,14 @@ oo::class create ::ARunnable {
 }
 
 oo::define ::ARunnable {
+    method initDefaults_ARunnable {} {
+    }
     method initFields_ARunnable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ARunnable
         next
         my initFields_ARunnable
     }
@@ -35,6 +38,7 @@ oo::define ::ARunnable {
     method run {} {
     }
 }
+jregisterclass {org.allbinary.thread.ARunnable} ::ARunnable {::Runnable}
 
 namespace eval ::ARunnable {
 }

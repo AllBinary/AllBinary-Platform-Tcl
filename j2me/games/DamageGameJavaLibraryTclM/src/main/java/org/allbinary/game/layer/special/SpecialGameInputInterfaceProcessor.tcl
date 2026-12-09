@@ -23,19 +23,22 @@ oo::class create ::SpecialGameInputInterfaceProcessor {
 }
 
 oo::define ::SpecialGameInputInterfaceProcessor {
-    method initFields_SpecialGameInputInterfaceProcessor {} {
+    method initDefaults_SpecialGameInputInterfaceProcessor {} {
         my jset specialGameInputInterface {}
+    }
+    method initFields_SpecialGameInputInterfaceProcessor {} {
         
         return
     }
     
-
     constructor {collidableDestroyableDamageableLayer} {
+        my initDefaults_SpecialGameInputInterfaceProcessor
         next
         my initFields_SpecialGameInputInterfaceProcessor
         my jset specialGameInputInterface $collidableDestroyableDamageableLayer
     }
 }
+jregisterclass {org.allbinary.game.layer.special.SpecialGameInputInterfaceProcessor} ::SpecialGameInputInterfaceProcessor
 
 namespace eval ::SpecialGameInputInterfaceProcessor {
 }

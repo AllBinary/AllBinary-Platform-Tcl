@@ -22,11 +22,14 @@ oo::class create ::PacePatrolAIFactory {
 }
 
 oo::define ::PacePatrolAIFactory {
+    method initDefaults_PacePatrolAIFactory {} {
+    }
     method initFields_PacePatrolAIFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PacePatrolAIFactory
         next
         my initFields_PacePatrolAIFactory
     }
@@ -37,6 +40,7 @@ oo::define ::PacePatrolAIFactory {
         return [::PacePatrolAI new $hashtable $ownerLayerInterface $gameInput]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.PacePatrolAIFactory} ::PacePatrolAIFactory {::ArtificialIntelligenceInterfaceFactoryInterface}
 
 namespace eval ::PacePatrolAIFactory {
 }

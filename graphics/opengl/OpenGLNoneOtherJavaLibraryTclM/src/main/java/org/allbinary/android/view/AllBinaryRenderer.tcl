@@ -22,11 +22,14 @@ oo::class create ::AllBinaryRenderer {
 }
 
 oo::define ::AllBinaryRenderer {
+    method initDefaults_AllBinaryRenderer {} {
+    }
     method initFields_AllBinaryRenderer {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AllBinaryRenderer
         next
         my initFields_AllBinaryRenderer
     }
@@ -40,6 +43,7 @@ oo::define ::AllBinaryRenderer {
     method clearRunnable {} {
     }
 }
+jregisterclass {org.allbinary.android.view.AllBinaryRenderer} ::AllBinaryRenderer
 
 namespace eval ::AllBinaryRenderer {
     variable instanceValue {}

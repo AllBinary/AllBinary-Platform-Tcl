@@ -23,17 +23,21 @@ oo::class create ::OpenGLImageCacheFactory {
 }
 
 oo::define ::OpenGLImageCacheFactory {
+    method initDefaults_OpenGLImageCacheFactory {} {
+    }
     method initFields_OpenGLImageCacheFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLImageCacheFactory
         next
         my initFields_OpenGLImageCacheFactory
     }
     
     
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLImageCacheFactory} ::OpenGLImageCacheFactory
 
 namespace eval ::OpenGLImageCacheFactory {
     variable IMAGE_CACHEValue {}

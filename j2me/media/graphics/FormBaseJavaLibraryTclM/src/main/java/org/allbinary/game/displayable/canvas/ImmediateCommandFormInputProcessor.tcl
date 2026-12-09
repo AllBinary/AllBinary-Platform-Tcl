@@ -43,7 +43,7 @@ oo::define ::ImmediateCommandFormInputProcessor {
 
     method onPressGameKeyEvent {gameKeyEvent} {
         try {
-            next $gameKeyEvent
+            my [jsupermethod [self class] onPressGameKeyEvent] $gameKeyEvent
             if {[[my jget timeHelper] isTimeTNT]} {
                 my processInputList
                 [[my jget gameCommandCanvas] jget repaintBehavior] onChangeRepaint [my getCanvas]
@@ -57,7 +57,7 @@ oo::define ::ImmediateCommandFormInputProcessor {
 
     method onDownGameKeyEvent {gameKeyEvent} {
         try {
-            next $gameKeyEvent
+            my [jsupermethod [self class] onDownGameKeyEvent] $gameKeyEvent
             if {[[my jget timeHelper] isTimeTNT]} {
                 my processInputList
                 [[my jget gameCommandCanvas] jget repaintBehavior] onChangeRepaint [my getCanvas]
@@ -71,7 +71,7 @@ oo::define ::ImmediateCommandFormInputProcessor {
 
     method onUpGameKeyEvent {gameKeyEvent} {
         try {
-            next $gameKeyEvent
+            my [jsupermethod [self class] onUpGameKeyEvent] $gameKeyEvent
             if {[[my jget timeHelper] isTimeTNT]} {
                 my processInputList
                 [[my jget gameCommandCanvas] jget repaintBehavior] onChangeRepaint [my getCanvas]
@@ -85,7 +85,7 @@ oo::define ::ImmediateCommandFormInputProcessor {
 
     method onMotionGestureEvent {motionGestureEvent} {
         try {
-            next $motionGestureEvent
+            my [jsupermethod [self class] onMotionGestureEvent] $motionGestureEvent
             if {[[my jget timeHelper] isTimeTNT]} {
                 my processInputList
                 [[my jget gameCommandCanvas] jget repaintBehavior] onChangeRepaint [my getCanvas]

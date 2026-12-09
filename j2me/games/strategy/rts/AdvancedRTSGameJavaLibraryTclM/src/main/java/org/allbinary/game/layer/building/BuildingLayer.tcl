@@ -23,7 +23,7 @@ oo::class create ::BuildingLayer {
 }
 
 oo::define ::BuildingLayer {
-    method initFields_BuildingLayer {} {
+    method initDefaults_BuildingLayer {} {
         my jset buildingLevelCost 0
         my jset productivity 0
         my jset efficiency 0
@@ -35,8 +35,8 @@ oo::define ::BuildingLayer {
         my jset pathsHashtable {}
         my jset local false
         my jset timeDelayHelper {}
-        my jset buildingLevelCost 0
-        my jset productivity 0
+    }
+    method initFields_BuildingLayer {} {
         
         
         
@@ -44,14 +44,16 @@ oo::define ::BuildingLayer {
         
         
         
-        my jset local false
+        
+        
+        
         my jset timeDelayHelper [::TimeDelayHelper new 3000]
         return
     }
     
     
-
     constructor {remoteInfo buildingPropertiesFactory advancedRTSProperties groupInterface rootName name healthInterface rtsFormInput animationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y} {
+        my initDefaults_BuildingLayer
         next $remoteInfo [::NullPathFindingLayer::staticGet_NULL_PATH_FINDING_LAYER] $advancedRTSProperties $groupInterface $rootName $name $healthInterface $rtsFormInput $animationInterfaceFactoryInterface $emptyAnimationInterfaceFactoryInterface $baseAnimationInterfaceFactoryInterface $buildAnimationInterfaceFactoryInterface $verticleBuildAnimationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y [::TileLayerPositionIntoViewPosition new]
         my initFields_BuildingLayer
         my setCollidableInferface [::CollidableRTSBehavior new true]
@@ -78,12 +80,12 @@ oo::define ::BuildingLayer {
         } else {
             my jset local false
         }
-        next $rtsPlayerLayerInterface
+        my [jsupermethod [self class] initVisibility] $rtsPlayerLayerInterface
     }
     
 
     method construct {rtsPlayerLayerInterface} {
-        next $rtsPlayerLayerInterface
+        my [jsupermethod [self class] construct] $rtsPlayerLayerInterface
         [::TrackingEventHandler::getInstance] addListenerInterface [self]
     }
     
@@ -94,7 +96,8 @@ oo::define ::BuildingLayer {
             if {[expr {[[$layerInterface getGroupInterface] get 0] != [[my getGroupInterface] get 0]}]} {
                 $layerInterface onMovementFound [my jget trackingEvent]
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "onMovement" $e
         }
     }
@@ -107,7 +110,7 @@ oo::define ::BuildingLayer {
         if {[expr {![[my getHealthInterface] isAlive]}]} {
             if {[my isReadyForExplosion]} {
                 set currentFrame [[my jget destroyAnimationInterface] getFrame]
-                set size [expr {[[my jget destroyAnimationInterface] getSize] - 1}]
+                set size [jint [expr {[[my jget destroyAnimationInterface] getSize] - 1}]]
                 if {[expr {[expr {$currentFrame == $size}] && [expr {![[my jget timeDelayHelper] isTimeTNT]}]}]} {
                     if {[expr {![[my getHealthInterface] isAlive]}]} {
                         my setDestroyed true
@@ -124,7 +127,7 @@ oo::define ::BuildingLayer {
                 my setReadyForExplosion true
             }
         } else {
-            next $allBinaryLayerManager
+            my [jsupermethod [self class] processBuiltTick] $allBinaryLayerManager
         }
         [my jget indexedButShouldBeRotationAnimationInterface] nextFrame
     }
@@ -134,39 +137,54 @@ oo::define ::BuildingLayer {
         return [my jget efficiencyPerLevel]
     }
     
-
-    method getCost {} {
-        set total [[::RTSLayerUtil::getInstance] getCostExponential ([expr {[my getLevel] * [my getBuildingLevelCost]}])]
+    method getCost {args} {
+        if {[llength $args] == 0} {
+        set total [[::RTSLayerUtil::getInstance] getCostExponential [jint [expr {[my getLevel] * [my getBuildingLevelCost]}]]]
         return [jint $total]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method getDowngradeCost {} {
-        set downgradeCost [[::RTSLayerUtil::getInstance] getCostExponential ([expr {([expr {[my getLevel] - 1}]) * [my getBuildingLevelCost]}])]
+    method getDowngradeCost {args} {
+        if {[llength $args] == 0} {
+        set downgradeCost [[::RTSLayerUtil::getInstance] getCostExponential [jint [expr {[jint [expr {[my getLevel] - 1}]] * [my getBuildingLevelCost]}]]]
         [my jget logUtil] putF [string cat "Cost: " [jstr $downgradeCost]] [self] "getDowngradeCost"
         return [jdiv [jint [expr {[jint $downgradeCost] * 9}]] 10]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method getUpgradeCost {} {
-        set upgradeCost [[::RTSLayerUtil::getInstance] getCostExponential ([expr {([expr {[my getLevel] + 1}]) * [my getBuildingLevelCost]}])]
+    method getUpgradeCost {args} {
+        if {[llength $args] == 0} {
+        set upgradeCost [[::RTSLayerUtil::getInstance] getCostExponential [jint [expr {[jint [expr {[my getLevel] + 1}]] * [my getBuildingLevelCost]}]]]
         return [jint $upgradeCost]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method downgrade {} {
-        next
+    method downgrade {args} {
+        if {[llength $args] == 0} {
+        my [jsupermethod [self class] downgrade]
         my setProductivity [jint [expr {[my getProductivity] - 1}]]
         my setEfficiency [jint [expr {[my getEfficiency] - [my calculateEfficiency]}]]
-        [my getHealthInterface] setMaxHealth [expr {[[my getHealthInterface] getMaxHealth] - ([expr {([expr {[my getLevel] + 1}]) * 100}])}]
+        [my getHealthInterface] setMaxHealth [jint [expr {[[my getHealthInterface] getMaxHealth] - [jint [expr {[jint [expr {[my getLevel] + 1}]] * 100}]]}]]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method upgrade {} {
-        next
+    method upgrade {args} {
+        if {[llength $args] == 0} {
+        my [jsupermethod [self class] upgrade]
         my setProductivity [jint [expr {[my getProductivity] + 1}]]
         my setEfficiency [jint [expr {[my getEfficiency] + [my calculateEfficiency]}]]
-        [my getHealthInterface] setMaxHealth [expr {[[my getHealthInterface] getMaxHealth] + ([expr {[my getLevel] * 100}])}]
+        [my getHealthInterface] setMaxHealth [jint [expr {[[my getHealthInterface] getMaxHealth] + [jint [expr {[my getLevel] * 100}]]}]]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -240,27 +258,39 @@ oo::define ::BuildingLayer {
         return false
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
         if {[my isVisible]} {
-            next $graphics
+            my [jsupermethod [self class] paint] $graphics
             [my jget damageFloatersPaintableInterface] paint $graphics
             [my jget healthBar] paint $graphics
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method damage {damage damageType} {
-        next $damage $damageType
+    method damage {args} {
+        if {[llength $args] == 2} {
+            lassign $args damage damageType
+        my [jsupermethod [self class] damage] $damage $damageType
         [my jget damageFloaters] add $damage
         if {[expr {$damage > 0}]} {
             [my getHealthInterface] damage $damage
         }
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method getDamage {damageType} {
+    method getDamage {args} {
+        if {[llength $args] == 1} {
+            lassign $args damageType
         return 0
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -282,7 +312,7 @@ oo::define ::BuildingLayer {
     
 
     method setDestroyed {destroyed} {
-        next $destroyed
+        my [jsupermethod [self class] setDestroyed] $destroyed
         if {[my isDestroyed]} {
             [::DropCellPositionHistory::getInstance] removeAll [self]
             [::TrackingEventHandler::getInstance] removeListener [self]
@@ -330,14 +360,15 @@ oo::define ::BuildingLayer {
     
 
     method getRotationAnimationInterface {} {
-        return [next]
+        return [my [jsupermethod [self class] getRotationAnimationInterface]]
     }
     
 
     method setFrame {index} {
-        next $index
+        my [jsupermethod [self class] setFrame] $index
     }
 }
+jregisterclass {org.allbinary.game.layer.building.BuildingLayer} ::BuildingLayer {::RotationAnimationInterfaceCompositeInterface ::TrackingEventListenerInterface}
 
 namespace eval ::BuildingLayer {
     proc createSimulated {} {

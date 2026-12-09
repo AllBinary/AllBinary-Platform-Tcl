@@ -14,16 +14,19 @@ oo::class create ::RemoteInfo {
 }
 
 oo::define ::RemoteInfo {
+    method initDefaults_RemoteInfo {} {
+    }
     method initFields_RemoteInfo {} {
         return
     }
     
-
     constructor {username actorSessionId playerInputId id} {
+        my initDefaults_RemoteInfo
         next
         my initFields_RemoteInfo
     }
 }
+jregisterclass {org.allbinary.game.multiplayer.layer.RemoteInfo} ::RemoteInfo
 
 namespace eval ::RemoteInfo {
     variable NEW_PLAYER_IDValue {}

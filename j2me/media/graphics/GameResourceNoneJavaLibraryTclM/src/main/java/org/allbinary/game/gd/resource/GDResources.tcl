@@ -22,20 +22,24 @@ oo::class create ::GDResources {
 }
 
 oo::define ::GDResources {
-    method initFields_GDResources {} {
+    method initDefaults_GDResources {} {
         my jset resourceStringArray {}
         my jset currentLayoutRequiredTotal 0
-        my jset resourceStringArray [jarrayfrom [list ]]
-        my jset currentLayoutRequiredTotal 0
+    }
+    method initFields_GDResources {} {
+        my jset resourceStringArray [jarrayfrom [list ] {ClassOrInterfaceType}]
+        
         return
     }
 
     constructor {} {
+        my initDefaults_GDResources
         next
         my initFields_GDResources
     }
     
 }
+jregisterclass {org.allbinary.game.gd.resource.GDResources} ::GDResources
 
 namespace eval ::GDResources {
     variable instanceValue {}

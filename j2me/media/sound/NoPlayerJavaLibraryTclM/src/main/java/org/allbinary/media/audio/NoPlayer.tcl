@@ -23,12 +23,14 @@ oo::class create ::NoPlayer {
 }
 
 oo::define ::NoPlayer {
+    method initDefaults_NoPlayer {} {
+    }
     method initFields_NoPlayer {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NoPlayer
         next
         my initFields_NoPlayer
     }
@@ -42,16 +44,21 @@ oo::define ::NoPlayer {
         return [[::StringUtil::getInstance] jget NULL_STRING]
     }
     
-
-    method getControl {controlType} {
+    method getControl {args} {
+        if {[llength $args] == 1} {
+            lassign $args controlType
         return [::NullControl new]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method getControls {} {
-        return [jarray 0 {}]
+        return [jarray 0 {} {ClassOrInterfaceType}]
     }
 }
+jregisterclass {org.allbinary.media.audio.NoPlayer} ::NoPlayer
 
 namespace eval ::NoPlayer {
     variable NO_PLAYERValue {}

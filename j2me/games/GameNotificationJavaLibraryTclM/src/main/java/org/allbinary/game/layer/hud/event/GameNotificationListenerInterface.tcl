@@ -22,15 +22,18 @@ oo::class create ::GameNotificationListenerInterface {
 }
 
 oo::define ::GameNotificationListenerInterface {
+    method initDefaults_GameNotificationListenerInterface {} {
+    }
     method initFields_GameNotificationListenerInterface {} {
         return
     }
     
 
     method onGameNotificationEvent {gameNotificationEvent} {
-        error [jexception AbstractMethodError onGameNotificationEvent]
+        ::error [jexception AbstractMethodError onGameNotificationEvent]
     }
 }
+jregisterclass {org.allbinary.game.layer.hud.event.GameNotificationListenerInterface} ::GameNotificationListenerInterface {::EventListenerInterface}
 
 namespace eval ::GameNotificationListenerInterface {
 }

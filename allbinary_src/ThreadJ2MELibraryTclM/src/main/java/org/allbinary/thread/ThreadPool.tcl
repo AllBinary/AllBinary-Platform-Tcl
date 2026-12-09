@@ -82,8 +82,8 @@ oo::define ::ThreadPool {
     
 
     method runTaskWithPriority {task} {
-        set jmonitorN68249 [self]
-        ::JThreads::enter $jmonitorN68249
+        set jmonitorN70967 [self]
+        ::JThreads::enter $jmonitorN70967
         try {
             if {[expr {![my jget isAlive]}]} {
                 my init
@@ -107,13 +107,13 @@ oo::define ::ThreadPool {
                 }
                 my notify
             }
-        } finally {::JThreads::leave $jmonitorN68249}
+        } finally {::JThreads::leave $jmonitorN70967}
     }
     
 
     method runTask {task} {
-        set jmonitorN68936 [self]
-        ::JThreads::enter $jmonitorN68936
+        set jmonitorN71654 [self]
+        ::JThreads::enter $jmonitorN71654
         try {
             if {[expr {![my jget isAlive]}]} {
                 my init
@@ -122,13 +122,13 @@ oo::define ::ThreadPool {
                 [my jget taskQueue] add $task
                 my notify
             }
-        } finally {::JThreads::leave $jmonitorN68936}
+        } finally {::JThreads::leave $jmonitorN71654}
     }
     
 
     method getTask {} {
-        set jmonitorN69124 [self]
-        ::JThreads::enter $jmonitorN69124
+        set jmonitorN71842 [self]
+        ::JThreads::enter $jmonitorN71842
         try {
             while {[expr {[[my jget taskQueue] size] == 0}]} {
                 if {[expr {![my jget isAlive]}]} {
@@ -138,41 +138,41 @@ oo::define ::ThreadPool {
             }
             set runnable [[my jget taskQueue] removeAt 0]
             return $runnable
-        } finally {::JThreads::leave $jmonitorN69124}
+        } finally {::JThreads::leave $jmonitorN71842}
     }
     
 
     method clear {} {
-        set jmonitorN69359 [self]
-        ::JThreads::enter $jmonitorN69359
+        set jmonitorN72077 [self]
+        ::JThreads::enter $jmonitorN72077
         try {
             if {[my jget isAlive]} {
                 [my jget taskQueue] clear
             }
-        } finally {::JThreads::leave $jmonitorN69359}
+        } finally {::JThreads::leave $jmonitorN72077}
     }
     
 
     method close {} {
-        set jmonitorN69447 [self]
-        ::JThreads::enter $jmonitorN69447
+        set jmonitorN72165 [self]
+        ::JThreads::enter $jmonitorN72165
         try {
             if {[my jget isAlive]} {
                 my jset isAlive false
                 [my jget taskQueue] clear
             }
-        } finally {::JThreads::leave $jmonitorN69447}
+        } finally {::JThreads::leave $jmonitorN72165}
     }
     
 
     method join {} {
-        set jmonitorN69559 [self]
-        ::JThreads::enter $jmonitorN69559
+        set jmonitorN72277 [self]
+        ::JThreads::enter $jmonitorN72277
         try {
             my jset isAlive false
             [my jget taskQueue] clear
             my notifyAll
-        } finally {::JThreads::leave $jmonitorN69559}
+        } finally {::JThreads::leave $jmonitorN72277}
     }
     
 

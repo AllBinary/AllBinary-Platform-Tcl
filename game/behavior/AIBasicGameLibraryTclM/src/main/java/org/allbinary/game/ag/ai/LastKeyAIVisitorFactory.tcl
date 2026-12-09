@@ -22,16 +22,20 @@ oo::class create ::LastKeyAIVisitorFactory {
 }
 
 oo::define ::LastKeyAIVisitorFactory {
+    method initDefaults_LastKeyAIVisitorFactory {} {
+    }
     method initFields_LastKeyAIVisitorFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LastKeyAIVisitorFactory
         next
         my initFields_LastKeyAIVisitorFactory
     }
     
 }
+jregisterclass {org.allbinary.game.ag.ai.LastKeyAIVisitorFactory} ::LastKeyAIVisitorFactory
 
 namespace eval ::LastKeyAIVisitorFactory {
     variable instanceValue {}

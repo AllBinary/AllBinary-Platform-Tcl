@@ -22,14 +22,16 @@ oo::class create ::AudioContentTypeData {
 }
 
 oo::define ::AudioContentTypeData {
-    method initFields_AudioContentTypeData {} {
+    method initDefaults_AudioContentTypeData {} {
         my jset name {}
+    }
+    method initFields_AudioContentTypeData {} {
         
         return
     }
     
-
     constructor {name} {
+        my initDefaults_AudioContentTypeData
         next
         my initFields_AudioContentTypeData
         my jset name $name
@@ -40,6 +42,7 @@ oo::define ::AudioContentTypeData {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.audio.AudioContentTypeData} ::AudioContentTypeData
 
 namespace eval ::AudioContentTypeData {
 }

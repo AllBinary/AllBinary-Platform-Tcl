@@ -24,16 +24,20 @@ oo::class create ::PostLoadPlatformImage {
 }
 
 oo::define ::PostLoadPlatformImage {
+    method initDefaults_PostLoadPlatformImage {} {
+    }
     method initFields_PostLoadPlatformImage {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PostLoadPlatformImage
         next
         my initFields_PostLoadPlatformImage
     }
     
 }
+jregisterclass {javax.microedition.lcdui.PostLoadPlatformImage} ::PostLoadPlatformImage
 
 namespace eval ::PostLoadPlatformImage {
     variable instanceValue {}

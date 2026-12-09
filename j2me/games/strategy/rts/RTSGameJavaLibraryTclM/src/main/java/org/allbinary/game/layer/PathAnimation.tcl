@@ -23,7 +23,7 @@ oo::class create ::PathAnimation {
 }
 
 oo::define ::PathAnimation {
-    method initFields_PathAnimation {} {
+    method initDefaults_PathAnimation {} {
         my jset logUtil {}
         my jset linePathAnimation {}
         my jset pathFindingLayer {}
@@ -31,6 +31,8 @@ oo::define ::PathAnimation {
         my jset startColor {}
         my jset middleColor {}
         my jset endColor {}
+    }
+    method initFields_PathAnimation {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -41,8 +43,8 @@ oo::define ::PathAnimation {
         return
     }
     
-
     constructor {pathFindingLayer linePathAnimation} {
+        my initDefaults_PathAnimation
         next
         my initFields_PathAnimation
         my jset pathFindingLayer $pathFindingLayer
@@ -93,11 +95,13 @@ oo::define ::PathAnimation {
                     }
                 }
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] putF "Cleared Target" [self] [[::CanvasStrings::getInstance] jget PAINT]
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.PathAnimation} ::PathAnimation
 
 namespace eval ::PathAnimation {
 }

@@ -22,11 +22,14 @@ oo::class create ::DisposalUtil {
 }
 
 oo::define ::DisposalUtil {
+    method initDefaults_DisposalUtil {} {
+    }
     method initFields_DisposalUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DisposalUtil
         next
         my initFields_DisposalUtil
     }
@@ -43,6 +46,7 @@ oo::define ::DisposalUtil {
         }
     }
 }
+jregisterclass {org.allbinary.DisposalUtil} ::DisposalUtil
 
 namespace eval ::DisposalUtil {
     variable instanceValue {}

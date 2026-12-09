@@ -22,10 +22,13 @@ oo::class create ::GameKeyEventListenerInterface {
 }
 
 oo::define ::GameKeyEventListenerInterface {
+    method initDefaults_GameKeyEventListenerInterface {} {
+    }
     method initFields_GameKeyEventListenerInterface {} {
         return
     }
 }
+jregisterclass {org.allbinary.game.input.event.GameKeyEventListenerInterface} ::GameKeyEventListenerInterface {::DownGameKeyEventListenerInterface ::UpGameKeyEventListenerInterface ::PressGameKeyEventListenerInterface}
 
 namespace eval ::GameKeyEventListenerInterface {
 }

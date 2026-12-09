@@ -22,7 +22,7 @@ oo::class create ::GameFeatureFactory {
 }
 
 oo::define ::GameFeatureFactory {
-    method initFields_GameFeatureFactory {} {
+    method initDefaults_GameFeatureFactory {} {
         my jset SOUND {}
         my jset MUSIC {}
         my jset SCREEN_SHAKE {}
@@ -39,6 +39,8 @@ oo::define ::GameFeatureFactory {
         my jset TEST_DESTROYED_LAYER_PROCESSOR {}
         my jset COLLISIONS_WITH_SOURCE {}
         my jset COLLISIONS_FORCED_TWO_DIMENSIONAL {}
+    }
+    method initFields_GameFeatureFactory {} {
         my jset SOUND [::GameFeature new "Sound"]
         my jset MUSIC [::GameFeature new "Music"]
         my jset SCREEN_SHAKE [::Feature new "Screen Shake"]
@@ -59,12 +61,13 @@ oo::define ::GameFeatureFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_GameFeatureFactory
         next
         my initFields_GameFeatureFactory
     }
 }
+jregisterclass {org.allbinary.game.configuration.feature.GameFeatureFactory} ::GameFeatureFactory
 
 namespace eval ::GameFeatureFactory {
     variable instanceValue {}

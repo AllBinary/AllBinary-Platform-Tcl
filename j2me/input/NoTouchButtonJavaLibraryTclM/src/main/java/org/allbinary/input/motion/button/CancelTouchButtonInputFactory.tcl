@@ -22,15 +22,17 @@ oo::class create ::CancelTouchButtonInputFactory {
 }
 
 oo::define ::CancelTouchButtonInputFactory {
-    method initFields_CancelTouchButtonInputFactory {} {
+    method initDefaults_CancelTouchButtonInputFactory {} {
         my jset cancelInputArray {}
-        my jset cancelInputArray [jarray [[::InputFactory::getInstance] jget MAX] {}]
+    }
+    method initFields_CancelTouchButtonInputFactory {} {
+        my jset cancelInputArray [jarray [[::InputFactory::getInstance] jget MAX] {} {ClassOrInterfaceType}]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_CancelTouchButtonInputFactory
         next
         my initFields_CancelTouchButtonInputFactory
         set basicTouchInputFactory [::BasicTouchInputFactory::getInstance]
@@ -48,6 +50,7 @@ oo::define ::CancelTouchButtonInputFactory {
         return [[my jget cancelInputArray] get [$touchButtonInput getId]]
     }
 }
+jregisterclass {org.allbinary.input.motion.button.CancelTouchButtonInputFactory} ::CancelTouchButtonInputFactory
 
 namespace eval ::CancelTouchButtonInputFactory {
     variable instanceValue {}

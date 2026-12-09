@@ -22,30 +22,33 @@ oo::class create ::HighScoresInterface {
 }
 
 oo::define ::HighScoresInterface {
+    method initDefaults_HighScoresInterface {} {
+    }
     method initFields_HighScoresInterface {} {
         return
     }
     
 
     method getList {} {
-        error [jexception AbstractMethodError getList]
+        ::error [jexception AbstractMethodError getList]
     }
     
 
     method addHighScore {newHighScore} {
-        error [jexception AbstractMethodError addHighScore]
+        ::error [jexception AbstractMethodError addHighScore]
     }
     
 
     method getTotal {} {
-        error [jexception AbstractMethodError getTotal]
+        ::error [jexception AbstractMethodError getTotal]
     }
     
 
     method isBestScore {newHighScore} {
-        error [jexception AbstractMethodError isBestScore]
+        ::error [jexception AbstractMethodError isBestScore]
     }
 }
+jregisterclass {org.allbinary.game.score.HighScoresInterface} ::HighScoresInterface
 
 namespace eval ::HighScoresInterface {
 }

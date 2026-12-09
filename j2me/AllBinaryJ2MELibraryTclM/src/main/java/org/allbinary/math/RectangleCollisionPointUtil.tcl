@@ -22,18 +22,21 @@ oo::class create ::RectangleCollisionPointUtil {
 }
 
 oo::define ::RectangleCollisionPointUtil {
+    method initDefaults_RectangleCollisionPointUtil {} {
+    }
     method initFields_RectangleCollisionPointUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_RectangleCollisionPointUtil
         next
         my initFields_RectangleCollisionPointUtil
     }
     
     
 }
+jregisterclass {org.allbinary.math.RectangleCollisionPointUtil} ::RectangleCollisionPointUtil
 
 namespace eval ::RectangleCollisionPointUtil {
     proc allPointsInside {rectX1 rectY1 rectX2 rectY2 list} {
@@ -52,7 +55,7 @@ namespace eval ::RectangleCollisionPointUtil {
         set point {}
         for {set index [$list size]} {[expr {[jpreincr index -1] >= 0}]} {} {
             set point [[$list jget objectArray] get $index]
-            if {[expr {![$rectangleCollisionUtil isInside $rectX1 $rectY1 $rectX2 $rectY2 [expr {[$point getX] * $xCellSize}] [expr {[$point getY] * $yCellSize}]]}]} {
+            if {[expr {![$rectangleCollisionUtil isInside $rectX1 $rectY1 $rectX2 $rectY2 [jint [expr {[$point getX] * $xCellSize}]] [jint [expr {[$point getY] * $yCellSize}]]]}]} {
                 return false
             }
         }

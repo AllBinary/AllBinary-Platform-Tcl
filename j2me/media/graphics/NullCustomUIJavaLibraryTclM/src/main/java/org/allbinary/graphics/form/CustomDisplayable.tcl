@@ -10,11 +10,14 @@ oo::class create ::CustomDisplayable {
 }
 
 oo::define ::CustomDisplayable {
+    method initDefaults_CustomDisplayable {} {
+    }
     method initFields_CustomDisplayable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_CustomDisplayable
         next
         my initFields_CustomDisplayable
     }
@@ -23,6 +26,7 @@ oo::define ::CustomDisplayable {
     method setTitle {title} {
     }
 }
+jregisterclass {org.allbinary.graphics.form.CustomDisplayable} ::CustomDisplayable
 
 namespace eval ::CustomDisplayable {
 }

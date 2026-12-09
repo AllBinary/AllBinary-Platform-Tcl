@@ -22,17 +22,21 @@ oo::class create ::ImageCacheFactory {
 }
 
 oo::define ::ImageCacheFactory {
+    method initDefaults_ImageCacheFactory {} {
+    }
     method initFields_ImageCacheFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ImageCacheFactory
         next
         my initFields_ImageCacheFactory
     }
     
     
 }
+jregisterclass {org.allbinary.image.ImageCacheFactory} ::ImageCacheFactory
 
 namespace eval ::ImageCacheFactory {
     variable IMAGE_CACHEValue {}

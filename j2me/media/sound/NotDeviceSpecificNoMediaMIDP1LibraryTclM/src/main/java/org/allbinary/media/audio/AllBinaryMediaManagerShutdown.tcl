@@ -22,16 +22,20 @@ oo::class create ::AllBinaryMediaManagerShutdown {
 }
 
 oo::define ::AllBinaryMediaManagerShutdown {
+    method initDefaults_AllBinaryMediaManagerShutdown {} {
+    }
     method initFields_AllBinaryMediaManagerShutdown {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AllBinaryMediaManagerShutdown
         next
         my initFields_AllBinaryMediaManagerShutdown
     }
     
 }
+jregisterclass {org.allbinary.media.audio.AllBinaryMediaManagerShutdown} ::AllBinaryMediaManagerShutdown
 
 namespace eval ::AllBinaryMediaManagerShutdown {
     variable instanceValue {}

@@ -22,7 +22,7 @@ oo::class create ::ImageCopyUtil {
 }
 
 oo::define ::ImageCopyUtil {
-    method initFields_ImageCopyUtil {} {
+    method initDefaults_ImageCopyUtil {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset gameFeatureFactory {}
@@ -34,6 +34,8 @@ oo::define ::ImageCopyUtil {
         my jset UNABLE {}
         my jset INFORMATION {}
         my jset LEADERBOARD {}
+    }
+    method initFields_ImageCopyUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset gameFeatureFactory [::GameFeatureFactory::getInstance]
@@ -50,6 +52,7 @@ oo::define ::ImageCopyUtil {
     
     
     constructor {} {
+        my initDefaults_ImageCopyUtil
         next
         my initFields_ImageCopyUtil
     }
@@ -150,13 +153,13 @@ oo::define ::ImageCopyUtil {
                 set openGLESImageProperties [$openGLESImage jget openGLESImageProperties]
                 set openGLWidth [[$openGLESImage jget openGLBitmap] getWidth]
                 set openGLHeight [[$openGLESImage jget openGLBitmap] getHeight]
-                $openGLESImageProperties jset scaleX2 ([expr {([expr {double($width)}]) / [expr {double($openGLWidth)}]}])
+                $openGLESImageProperties jset scaleX2 [expr {[expr {double($width)}] / [expr {double($openGLWidth)}]}]
                 $openGLESImageProperties jset scaleX [$openGLESImageProperties jget scaleX2]
-                $openGLESImageProperties jset scaleY2 ([expr {([expr {double($height)}]) / [expr {double($openGLHeight)}]}])
+                $openGLESImageProperties jset scaleY2 [expr {[expr {double($height)}] / [expr {double($openGLHeight)}]}]
                 $openGLESImageProperties jset scaleY [$openGLESImageProperties jget scaleY2]
                 $openGLESImageProperties jset scaleX [expr {[$openGLESImageProperties jget scaleX] * 0.75}]
                 $openGLESImageProperties jset scaleY [expr {[$openGLESImageProperties jget scaleY] * 0.75}]
-                if {[expr {[expr {[$originalImage getHeight] % 2}] != 0}]} {
+                if {[expr {[jrem [$originalImage getHeight] 2] != 0}]} {
                     $openGLESImageProperties jset scaleX2 [expr {[$openGLESImageProperties jget scaleX2] + [expr {1.0 / [expr {double($openGLWidth)}]}]}]
                     $openGLESImageProperties jset scaleY2 [expr {[$openGLESImageProperties jget scaleY2] + [expr {1.0 / [expr {double($openGLHeight)}]}]}]
                 }
@@ -165,15 +168,15 @@ oo::define ::ImageCopyUtil {
                 set image $originalImage
                 set openGLESImage [::SwtOpenGLESImageBridge::getOpenGLESImage [::SwtOpenGLESImageBridge::addImage [my jget openGLUtil] $image]]
                 set openGLESImageProperties [$openGLESImage jget openGLESImageProperties]
-                $openGLESImageProperties jset scaleX2 [expr {double(([expr {([expr {double($width)}]) / [$openGLESImage getWidth]}]))}]
+                $openGLESImageProperties jset scaleX2 [expr {[expr {double($width)}] / [expr {double([$openGLESImage getWidth])}]}]
                 $openGLESImageProperties jset scaleX [$openGLESImageProperties jget scaleX2]
-                $openGLESImageProperties jset scaleY2 [expr {double(([expr {([expr {double($height)}]) / [$openGLESImage getHeight]}]))}]
+                $openGLESImageProperties jset scaleY2 [expr {[expr {double($height)}] / [expr {double([$openGLESImage getHeight])}]}]
                 $openGLESImageProperties jset scaleY [$openGLESImageProperties jget scaleY2]
                 if {[[$image getName] startsWith [my jget INFORMATION]]} {
                     $openGLESImage jset openGLESImageTranslate [::OpenGLESDeviceImageTranslate new]
                     set openGLESDeviceImageTranslate [$openGLESImage jget openGLESImageTranslate]
-                    $openGLESDeviceImageTranslate jset translateX [expr {[expr {[$displayInfoSingleton getLastWidth] / 1.4}] / [$openGLESImageProperties jget scaleX]}]
-                    $openGLESDeviceImageTranslate jset translateY [expr {[expr {[$displayInfoSingleton getLastHeight] / 4}] / [$openGLESImageProperties jget scaleY]}]
+                    $openGLESDeviceImageTranslate jset translateX [expr {[expr {[expr {double([$displayInfoSingleton getLastWidth])}] / 1.4}] / [$openGLESImageProperties jget scaleX]}]
+                    $openGLESDeviceImageTranslate jset translateY [expr {[expr {double([jdiv [$displayInfoSingleton getLastHeight] 4])}] / [$openGLESImageProperties jget scaleY]}]
                     $openGLESImageProperties jset scaleX [expr {[$openGLESImageProperties jget scaleX] * 0.25}]
                     $openGLESImageProperties jset scaleY [expr {[$openGLESImageProperties jget scaleY] * 0.25}]
                 } else {
@@ -182,7 +185,7 @@ oo::define ::ImageCopyUtil {
                     if {[[$image getName] startsWith [my jget LEADERBOARD]]} {
                         $openGLESImage jset openGLESImageTranslate [::OpenGLESDeviceImageTranslate new]
                         set openGLESDeviceImageTranslate [$openGLESImage jget openGLESImageTranslate]
-                        $openGLESDeviceImageTranslate jset translateX [expr {[expr {[expr {-[$displayInfoSingleton getLastWidth]}] / 40}] / [$openGLESImageProperties jget scaleX]}]
+                        $openGLESDeviceImageTranslate jset translateX [expr {[expr {double([jdiv [expr {-[$displayInfoSingleton getLastWidth]}] 40])}] / [$openGLESImageProperties jget scaleX]}]
                     }
                     if {[[$image getName] startsWith [my jget LEADERBOARD]]} {
                     } else {
@@ -223,8 +226,8 @@ oo::define ::ImageCopyUtil {
             [my jget logUtil] putF [my jget NO_COPY] [self] [[my jget commonStrings] jget CONSTRUCTOR]
             return $originalImage
         }
-        set newWidth [jint ([expr {[$originalImage getWidth] * $canvasScale}])]
-        set newHeight [jint ([expr {[$originalImage getHeight] * $canvasScale}])]
+        set newWidth [jint [jd2i [expr {[expr {double([$originalImage getWidth])}] * $canvasScale}]]]
+        set newHeight [jint [jd2i [expr {[expr {double([$originalImage getHeight])}] * $canvasScale}]]]
         if {$resize} {
             if {[expr {$newWidth < $newHeight}]} {
                 set newWidth $newHeight
@@ -235,46 +238,47 @@ oo::define ::ImageCopyUtil {
         }
         set image [my createImageWH $originalImage $newWidth $newHeight true]
         if {[$image isMutable]} {
-            set originalImageData [([$originalImage getImage]) getImageData]
+            set originalImageData [[$originalImage getImage] getImageData]
             set mutableImage2 $image
-            set halfWidthDelta [expr {([expr {$newWidth - [$originalImage getWidth]}]) / 2}]
-            set halfHeightDelta [expr {([expr {$newHeight - [$originalImage getHeight]}]) / 2}]
-            set originalPixelArray [jarray [expr {[$originalImage getWidth] * [$originalImage getHeight]}] 0]
-            set newPixelArray [jarray [expr {[$image getWidth] * [$image getHeight]}] 0]
+            set halfWidthDelta [jdiv [jint [expr {$newWidth - [$originalImage getWidth]}]] 2]
+            set halfHeightDelta [jdiv [jint [expr {$newHeight - [$originalImage getHeight]}]] 2]
+            set originalPixelArray [jarray [jint [expr {[$originalImage getWidth] * [$originalImage getHeight]}]] 0 {INT}]
+            set newPixelArray [jarray [jint [expr {[$image getWidth] * [$image getHeight]}]] 0 {INT}]
             set width [$originalImage getWidth]
             set height [$originalImage getHeight]
             for {set i 0} {[expr {$i < $height}]} {jpostincr i 1} {
-                $originalImageData getPixels 0 $i $width $originalPixelArray ([jint [expr {$i * $width}]])
+                $originalImageData getPixels 0 $i $width $originalPixelArray [jint [expr {$i * $width}]]
             }
             for {set index $halfWidthDelta} {[expr {$index < $width}]} {jpostincr index 1} {
                 for {set index2 $halfHeightDelta} {[expr {$index2 < $height}]} {jpostincr index2 1} {
-                    $newPixelArray set [jint [expr {$index + ([jint [expr {$index2 * $width}]])}]] [$originalPixelArray get [jint [expr {([jint [expr {$index - $halfWidthDelta}]]) + ([jint [expr {([jint [expr {$index2 - $halfHeightDelta}]]) * $width}]])}]]]
+                    $newPixelArray set [jint [expr {$index + [jint [expr {$index2 * $width}]]}]] [$originalPixelArray get [jint [expr {[jint [expr {$index - $halfWidthDelta}]] + [jint [expr {[jint [expr {$index2 - $halfHeightDelta}]] * $width}]]}]]]
                 }
             }
-            [([$mutableImage2 getImage]) getImageData] setPixels 0 0 [$image getWidth] $newPixelArray 0
+            [[$mutableImage2 getImage] getImageData] setPixels 0 0 [$image getWidth] $newPixelArray 0
             return $image
         } else {
             set originalImmutableImage $image
-            set originalImageData [([$originalImage getImage]) getImageData]
-            set halfWidthDelta [expr {([expr {$newWidth - [$originalImage getWidth]}]) / 2}]
-            set halfHeightDelta [expr {([expr {$newHeight - [$originalImage getHeight]}]) / 2}]
-            set originalPixelArray [jarray [expr {[$originalImage getWidth] * [$originalImage getHeight]}] 0]
-            set newPixelArray [jarray [expr {[$image getWidth] * [$image getHeight]}] 0]
+            set originalImageData [[$originalImage getImage] getImageData]
+            set halfWidthDelta [jdiv [jint [expr {$newWidth - [$originalImage getWidth]}]] 2]
+            set halfHeightDelta [jdiv [jint [expr {$newHeight - [$originalImage getHeight]}]] 2]
+            set originalPixelArray [jarray [jint [expr {[$originalImage getWidth] * [$originalImage getHeight]}]] 0 {INT}]
+            set newPixelArray [jarray [jint [expr {[$image getWidth] * [$image getHeight]}]] 0 {INT}]
             set width [$originalImage getWidth]
             set height [$originalImage getHeight]
             for {set i 0} {[expr {$i < $height}]} {jpostincr i 1} {
-                $originalImageData getPixels 0 $i $width $originalPixelArray ([jint [expr {$i * $width}]])
+                $originalImageData getPixels 0 $i $width $originalPixelArray [jint [expr {$i * $width}]]
             }
             for {set index $halfWidthDelta} {[expr {$index < $width}]} {jpostincr index 1} {
                 for {set index2 $halfHeightDelta} {[expr {$index2 < $height}]} {jpostincr index2 1} {
-                    $newPixelArray set [jint [expr {$index + ([jint [expr {$index2 * $width}]])}]] [$originalPixelArray get [jint [expr {([jint [expr {$index - $halfWidthDelta}]]) + ([jint [expr {([jint [expr {$index2 - $halfHeightDelta}]]) * $width}]])}]]]
+                    $newPixelArray set [jint [expr {$index + [jint [expr {$index2 * $width}]]}]] [$originalPixelArray get [jint [expr {[jint [expr {$index - $halfWidthDelta}]] + [jint [expr {[jint [expr {$index2 - $halfHeightDelta}]] * $width}]]}]]]
                 }
             }
-            [([$originalImmutableImage getImage]) getImageData] setPixels 0 0 [$image getWidth] $newPixelArray 0
+            [[$originalImmutableImage getImage] getImageData] setPixels 0 0 [$image getWidth] $newPixelArray 0
             return $image
         }
     }
 }
+jregisterclass {org.allbinary.media.image.ImageCopyUtil} ::ImageCopyUtil
 
 namespace eval ::ImageCopyUtil {
     variable instanceValue {}

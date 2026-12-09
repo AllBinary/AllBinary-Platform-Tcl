@@ -22,22 +22,25 @@ oo::class create ::AboutPaintableFactory {
 }
 
 oo::define ::AboutPaintableFactory {
-    method initFields_AboutPaintableFactory {} {
+    method initDefaults_AboutPaintableFactory {} {
         my jset paintableArray {}
-        my jset paintableArray [jarrayfrom [list [::NullPaintable::getInstance]]]
+    }
+    method initFields_AboutPaintableFactory {} {
+        my jset paintableArray [jarrayfrom [list [::NullPaintable::getInstance]] {ClassOrInterfaceType}]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_AboutPaintableFactory
         next
         my initFields_AboutPaintableFactory
-        set INFO [jarrayfrom [list "Built with the" "AllBinary Platform" [[::StringUtil::getInstance] jget EMPTY_STRING] "Comments or Questions:" "support@allbinary.com"]]
-        set DEVELOPERS [jarrayfrom [list "Developed By:" "Travis Berthelot"]]
+        set INFO [jarrayfrom [list "Built with the" "AllBinary Platform" [[::StringUtil::getInstance] jget EMPTY_STRING] "Comments or Questions:" "support@allbinary.com"] {ClassOrInterfaceType}]
+        set DEVELOPERS [jarrayfrom [list "Developed By:" "Travis Berthelot"] {ClassOrInterfaceType}]
         my jset paintableArray [[::AboutPaintable::getInstance $INFO $DEVELOPERS] getPaintableArrayInstance]
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.screen.AboutPaintableFactory} ::AboutPaintableFactory
 
 namespace eval ::AboutPaintableFactory {
     variable instanceValue {}

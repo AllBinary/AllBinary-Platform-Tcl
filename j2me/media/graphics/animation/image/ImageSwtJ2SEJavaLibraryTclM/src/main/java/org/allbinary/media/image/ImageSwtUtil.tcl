@@ -22,16 +22,20 @@ oo::class create ::ImageSwtUtil {
 }
 
 oo::define ::ImageSwtUtil {
+    method initDefaults_ImageSwtUtil {} {
+    }
     method initFields_ImageSwtUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ImageSwtUtil
         next
         my initFields_ImageSwtUtil
     }
     
 }
+jregisterclass {org.allbinary.media.image.ImageSwtUtil} ::ImageSwtUtil
 
 namespace eval ::ImageSwtUtil {
     variable instanceValue {}

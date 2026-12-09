@@ -23,16 +23,19 @@ oo::class create ::GameInputLayerManager {
 }
 
 oo::define ::GameInputLayerManager {
+    method initDefaults_GameInputLayerManager {} {
+    }
     method initFields_GameInputLayerManager {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameInputLayerManager
         next [::LayerManagerNoDebug::getInstance]
         my initFields_GameInputLayerManager
     }
 }
+jregisterclass {org.allbinary.game.input.GameInputLayerManager} ::GameInputLayerManager
 
 namespace eval ::GameInputLayerManager {
 }

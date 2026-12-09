@@ -23,12 +23,14 @@ oo::class create ::AdvancedRTSGameLayer {
 }
 
 oo::define ::AdvancedRTSGameLayer {
-    method initFields_AdvancedRTSGameLayer {} {
+    method initDefaults_AdvancedRTSGameLayer {} {
         my jset shakeListener {}
         my jset vibration {}
         my jset duration 0
         my jset parentLayer {}
         my jset waypointBehaviorBase {}
+    }
+    method initFields_AdvancedRTSGameLayer {} {
         
         
         
@@ -38,8 +40,8 @@ oo::define ::AdvancedRTSGameLayer {
     }
     
     
-
     constructor {remoteInfo parentLayer advancedRTSProperties groupInterface rootName name healthInterface rtsFormInput animationInterfaceFactoryInterface emptyAnimationInterfaceFactoryInterface baseAnimationInterfaceFactoryInterface buildAnimationInterfaceFactoryInterface verticleBuildAnimationInterfaceFactoryInterface proceduralAnimationInterfaceFactoryInterface rectangle x y viewPosition} {
+        my initDefaults_AdvancedRTSGameLayer
         next $remoteInfo $groupInterface $rootName $name $healthInterface $rtsFormInput $animationInterfaceFactoryInterface $emptyAnimationInterfaceFactoryInterface $baseAnimationInterfaceFactoryInterface $buildAnimationInterfaceFactoryInterface $verticleBuildAnimationInterfaceFactoryInterface $proceduralAnimationInterfaceFactoryInterface $rectangle $x $y $viewPosition
         my initFields_AdvancedRTSGameLayer
         my setVisible false
@@ -52,7 +54,7 @@ oo::define ::AdvancedRTSGameLayer {
     
 
     method updateWaypointBehavior {geographicMapInterface} {
-        next $geographicMapInterface
+        my [jsupermethod [self class] updateWaypointBehavior] $geographicMapInterface
         [[my getWaypointBehavior] getWaypoint] setAllBinaryGameLayerManager [my jget allBinaryGameLayerManagerP]
     }
     
@@ -68,14 +70,14 @@ oo::define ::AdvancedRTSGameLayer {
     
 
     method construct {rtsPlayerLayerInterface} {
-        next $rtsPlayerLayerInterface
+        my [jsupermethod [self class] construct] $rtsPlayerLayerInterface
         my initVisibility $rtsPlayerLayerInterface
         [::BuildingEventHandler::getInstance] addListenerInterface [[my getWaypointBehavior] getWaypoint]
     }
     
 
     method setDestroyed {destroyed} {
-        next $destroyed
+        my [jsupermethod [self class] setDestroyed] $destroyed
         if {[my isDestroyed]} {
             [::BuildingEventHandler::getInstance] removeListener [[my getWaypointBehavior] getWaypoint]
             [::BuildingEventHandler::getInstance] removeListener [self]
@@ -143,7 +145,7 @@ oo::define ::AdvancedRTSGameLayer {
         set geographicMapCellPosition [my getCurrentGeographicMapCellPosition]
         set buildingDirection [[::GeographicMapDirectionUtil::getInstance] getDirectionFromCellPositionToAdjacentCellPosition $geographicMapCellPosition $cellPosition]
         set angleInfo [[my getRotationAnimationInterface] getAngleInfoP]
-        set angle [[::FrameUtil::getInstance] adjustAngleToFrameAngle [expr {[$angleInfo getAngle] + 90}]]
+        set angle [[::FrameUtil::getInstance] adjustAngleToFrameAngle [jint [expr {[jint [$angleInfo getAngle]] + 90}]]]
         set gameKeyEventFactory [::GameKeyEventFactory::getInstance]
         if {[expr {$buildingDirection eq [[::DirectionFactory::getInstance] jget UP]}]} {
             [my jget rtsLayer2LogHelper] buildingAbove [self]
@@ -221,7 +223,7 @@ oo::define ::AdvancedRTSGameLayer {
     
 
     method setSelected {selected} {
-        next $selected
+        my [jsupermethod [self class] setSelected] $selected
         if {[my jget debug]} {
             if {$selected} {
                 my jset waypointLogHelperP [::WaypointSelectedLogHelper::getInstance]
@@ -244,11 +246,13 @@ oo::define ::AdvancedRTSGameLayer {
                 set waypoint [[my getWaypointBehavior] getWaypoint]
                 $waypoint reset
             }
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] "onDestroyed" $e
         }
     }
 }
+jregisterclass {org.allbinary.game.layer.AdvancedRTSGameLayer} ::AdvancedRTSGameLayer {::DestroyedEventListenerInterface}
 
 namespace eval ::AdvancedRTSGameLayer {
     proc createSimulated {} {

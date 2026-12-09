@@ -22,15 +22,18 @@ oo::class create ::ScoreableInterfaceCompositeInterface {
 }
 
 oo::define ::ScoreableInterfaceCompositeInterface {
+    method initDefaults_ScoreableInterfaceCompositeInterface {} {
+    }
     method initFields_ScoreableInterfaceCompositeInterface {} {
         return
     }
     
 
     method getScoreableInterface {} {
-        error [jexception AbstractMethodError getScoreableInterface]
+        ::error [jexception AbstractMethodError getScoreableInterface]
     }
 }
+jregisterclass {org.allbinary.game.score.ScoreableInterfaceCompositeInterface} ::ScoreableInterfaceCompositeInterface
 
 namespace eval ::ScoreableInterfaceCompositeInterface {
 }

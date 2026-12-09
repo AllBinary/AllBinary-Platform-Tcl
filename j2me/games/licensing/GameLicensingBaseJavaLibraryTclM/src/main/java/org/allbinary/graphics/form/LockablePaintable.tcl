@@ -23,16 +23,18 @@ oo::class create ::LockablePaintable {
 }
 
 oo::define ::LockablePaintable {
-    method initFields_LockablePaintable {} {
+    method initDefaults_LockablePaintable {} {
         my jset animation {}
         my jset lockedIndex 0
+    }
+    method initFields_LockablePaintable {} {
         my jset animation [[[::FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance] get [[::LockedResources::getInstance] jget LOCKED_DEMO_GAME_FEATURE_RESOURCE]] getInstance 0]
         
         return
     }
     
-
     constructor {lockedIndex} {
+        my initDefaults_LockablePaintable
         next
         my initFields_LockablePaintable
         my jset lockedIndex $lockedIndex
@@ -55,6 +57,7 @@ oo::define ::LockablePaintable {
         return [my jget animation]
     }
 }
+jregisterclass {org.allbinary.graphics.form.LockablePaintable} ::LockablePaintable
 
 namespace eval ::LockablePaintable {
 }

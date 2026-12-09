@@ -23,11 +23,14 @@ oo::class create ::AllAnimationsEverywhereTileMapPlacementVisitor {
 }
 
 oo::define ::AllAnimationsEverywhereTileMapPlacementVisitor {
+    method initDefaults_AllAnimationsEverywhereTileMapPlacementVisitor {} {
+    }
     method initFields_AllAnimationsEverywhereTileMapPlacementVisitor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_AllAnimationsEverywhereTileMapPlacementVisitor
         next
         my initFields_AllAnimationsEverywhereTileMapPlacementVisitor
     }
@@ -49,6 +52,7 @@ oo::define ::AllAnimationsEverywhereTileMapPlacementVisitor {
         }
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.placement.AllAnimationsEverywhereTileMapPlacementVisitor} ::AllAnimationsEverywhereTileMapPlacementVisitor
 
 namespace eval ::AllAnimationsEverywhereTileMapPlacementVisitor {
 }

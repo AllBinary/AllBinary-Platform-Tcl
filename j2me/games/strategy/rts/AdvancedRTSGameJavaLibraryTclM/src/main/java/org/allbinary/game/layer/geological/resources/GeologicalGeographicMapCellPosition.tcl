@@ -23,14 +23,16 @@ oo::class create ::GeologicalGeographicMapCellPosition {
 }
 
 oo::define ::GeologicalGeographicMapCellPosition {
-    method initFields_GeologicalGeographicMapCellPosition {} {
+    method initDefaults_GeologicalGeographicMapCellPosition {} {
         my jset geologicalResource {}
+    }
+    method initFields_GeologicalGeographicMapCellPosition {} {
         
         return
     }
     
-
     constructor {column row columns rows width height geologicalResource} {
+        my initDefaults_GeologicalGeographicMapCellPosition
         next $column $row $columns $rows $width $height
         my initFields_GeologicalGeographicMapCellPosition
         my jset geologicalResource $geologicalResource
@@ -41,6 +43,7 @@ oo::define ::GeologicalGeographicMapCellPosition {
         return [my jget geologicalResource]
     }
 }
+jregisterclass {org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPosition} ::GeologicalGeographicMapCellPosition
 
 namespace eval ::GeologicalGeographicMapCellPosition {
 }

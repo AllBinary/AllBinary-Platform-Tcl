@@ -22,15 +22,18 @@ oo::class create ::GameInitializationInterfaceFactoryInterface {
 }
 
 oo::define ::GameInitializationInterfaceFactoryInterface {
+    method initDefaults_GameInitializationInterfaceFactoryInterface {} {
+    }
     method initFields_GameInitializationInterfaceFactoryInterface {} {
         return
     }
     
 
     method getInstance {} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.game.init.GameInitializationInterfaceFactoryInterface} ::GameInitializationInterfaceFactoryInterface
 
 namespace eval ::GameInitializationInterfaceFactoryInterface {
 }

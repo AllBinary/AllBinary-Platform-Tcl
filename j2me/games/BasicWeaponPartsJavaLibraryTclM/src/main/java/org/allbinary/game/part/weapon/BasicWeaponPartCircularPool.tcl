@@ -22,13 +22,16 @@ oo::class create ::BasicWeaponPartCircularPool {
 }
 
 oo::define ::BasicWeaponPartCircularPool {
-    method initFields_BasicWeaponPartCircularPool {} {
+    method initDefaults_BasicWeaponPartCircularPool {} {
         my jset basicWeaponPart {}
+    }
+    method initFields_BasicWeaponPartCircularPool {} {
         my jset basicWeaponPart [::BasicWeaponPart::staticGet_NULL_BASIC_WEAPON_PART]
         return
     }
 
     constructor {} {
+        my initDefaults_BasicWeaponPartCircularPool
         next
         my initFields_BasicWeaponPartCircularPool
     }
@@ -44,6 +47,7 @@ oo::define ::BasicWeaponPartCircularPool {
         return [my jget basicWeaponPart]
     }
 }
+jregisterclass {org.allbinary.game.part.weapon.BasicWeaponPartCircularPool} ::BasicWeaponPartCircularPool
 
 namespace eval ::BasicWeaponPartCircularPool {
     variable NULL_BASIC_WEAPON_PART_CIRCULAR_POOLValue {}

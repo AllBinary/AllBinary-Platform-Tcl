@@ -23,16 +23,18 @@ oo::class create ::BasicMenuInputProcessor {
 }
 
 oo::define ::BasicMenuInputProcessor {
-    method initFields_BasicMenuInputProcessor {} {
+    method initDefaults_BasicMenuInputProcessor {} {
         my jset motionGestureEventList {}
         my jset canvas {}
+    }
+    method initFields_BasicMenuInputProcessor {} {
         my jset motionGestureEventList [::BasicArrayListD new]
         my jset canvas [::NullCanvas::staticGet_NULL_CANVAS]
         return
     }
     
-
     constructor {gameKeyEventList playerInputId gameCanvas} {
+        my initDefaults_BasicMenuInputProcessor
         next $gameKeyEventList [::BasicArrayListD new] $playerInputId
         my initFields_BasicMenuInputProcessor
         my jset canvas $gameCanvas
@@ -62,6 +64,7 @@ oo::define ::BasicMenuInputProcessor {
         return [expr {-1}]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.BasicMenuInputProcessor} ::BasicMenuInputProcessor {::BaseMotionGestureEventListener}
 
 namespace eval ::BasicMenuInputProcessor {
 }

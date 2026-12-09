@@ -23,13 +23,16 @@ oo::class create ::BuildingScrollTouchButtonsBuilder {
 }
 
 oo::define ::BuildingScrollTouchButtonsBuilder {
-    method initFields_BuildingScrollTouchButtonsBuilder {} {
+    method initDefaults_BuildingScrollTouchButtonsBuilder {} {
         my jset logUtil {}
+    }
+    method initFields_BuildingScrollTouchButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_BuildingScrollTouchButtonsBuilder
         next
         my initFields_BuildingScrollTouchButtonsBuilder
     }
@@ -47,12 +50,14 @@ oo::define ::BuildingScrollTouchButtonsBuilder {
             $list add $LEFT
             $list add $RIGHT
             return $list
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.BuildingScrollTouchButtonsBuilder} ::BuildingScrollTouchButtonsBuilder
 
 namespace eval ::BuildingScrollTouchButtonsBuilder {
 }

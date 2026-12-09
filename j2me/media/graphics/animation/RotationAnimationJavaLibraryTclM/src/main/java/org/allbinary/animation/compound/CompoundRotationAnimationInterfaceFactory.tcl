@@ -23,12 +23,14 @@ oo::class create ::CompoundRotationAnimationInterfaceFactory {
 }
 
 oo::define ::CompoundRotationAnimationInterfaceFactory {
+    method initDefaults_CompoundRotationAnimationInterfaceFactory {} {
+    }
     method initFields_CompoundRotationAnimationInterfaceFactory {} {
         return
     }
     
-
     constructor {basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory} {
+        my initDefaults_CompoundRotationAnimationInterfaceFactory
         next $basicAnimationInterfaceFactoryInterfaceArray $animationBehaviorFactory
         my initFields_CompoundRotationAnimationInterfaceFactory
         if {[expr {$animationBehaviorFactory eq [::AnimationBehaviorFactory::getInstance]}]} {
@@ -38,7 +40,7 @@ oo::define ::CompoundRotationAnimationInterfaceFactory {
     
 
     method createArray {size} {
-        return [jarray $size {}]
+        return [jarray $size {} {ClassOrInterfaceType}]
     }
     
 
@@ -46,6 +48,7 @@ oo::define ::CompoundRotationAnimationInterfaceFactory {
         return [::CompoundRotationAnimation new $animationInterfaceArray [[my jget animationBehaviorFactory] getOrCreateInstance]]
     }
 }
+jregisterclass {org.allbinary.animation.compound.CompoundRotationAnimationInterfaceFactory} ::CompoundRotationAnimationInterfaceFactory
 
 namespace eval ::CompoundRotationAnimationInterfaceFactory {
 }

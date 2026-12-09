@@ -22,18 +22,20 @@ oo::class create ::AdConfiguration {
 }
 
 oo::define ::AdConfiguration {
-    method initFields_AdConfiguration {} {
+    method initDefaults_AdConfiguration {} {
         my jset INNERACTIVE {}
         my jset LEADBOLT {}
         my jset ADMOB {}
+    }
+    method initFields_AdConfiguration {} {
         
         
         
         return
     }
     
-
     constructor {advertIdArray} {
+        my initDefaults_AdConfiguration
         next
         my initFields_AdConfiguration
         my jset INNERACTIVE [$advertIdArray get 0]
@@ -43,7 +45,7 @@ oo::define ::AdConfiguration {
     
 
     method getValidAdSpots {} {
-        return [jarray 0 {}]
+        return [jarray 0 {} {ClassOrInterfaceType}]
     }
     
 
@@ -67,6 +69,7 @@ oo::define ::AdConfiguration {
         return true
     }
 }
+jregisterclass {org.allbinary.business.advertisement.AdConfiguration} ::AdConfiguration
 
 namespace eval ::AdConfiguration {
 }

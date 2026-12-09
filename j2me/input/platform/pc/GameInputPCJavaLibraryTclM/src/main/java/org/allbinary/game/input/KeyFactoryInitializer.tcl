@@ -23,13 +23,16 @@ oo::class create ::KeyFactoryInitializer {
 }
 
 oo::define ::KeyFactoryInitializer {
-    method initFields_KeyFactoryInitializer {} {
+    method initDefaults_KeyFactoryInitializer {} {
         my jset logUtil {}
+    }
+    method initFields_KeyFactoryInitializer {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_KeyFactoryInitializer
         next
         my initFields_KeyFactoryInitializer
     }
@@ -40,6 +43,7 @@ oo::define ::KeyFactoryInitializer {
         [::SmallIntegerSingletonFactory::getInstance] initWithRange 0x2D0 6
     }
 }
+jregisterclass {org.allbinary.game.input.KeyFactoryInitializer} ::KeyFactoryInitializer
 
 namespace eval ::KeyFactoryInitializer {
 }

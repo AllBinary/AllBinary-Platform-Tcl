@@ -22,18 +22,21 @@ oo::class create ::WebappClassLoaderInfo {
 }
 
 oo::define ::WebappClassLoaderInfo {
+    method initDefaults_WebappClassLoaderInfo {} {
+    }
     method initFields_WebappClassLoaderInfo {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_WebappClassLoaderInfo
         next
         my initFields_WebappClassLoaderInfo
     }
     
     
 }
+jregisterclass {org.allbinary.logic.system.loader.WebappClassLoaderInfo} ::WebappClassLoaderInfo
 
 namespace eval ::WebappClassLoaderInfo {
     variable classLoaderValue {}

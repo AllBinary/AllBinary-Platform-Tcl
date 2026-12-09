@@ -23,24 +23,31 @@ oo::class create ::ScrollSelectionFormVericalDx {
 }
 
 oo::define ::ScrollSelectionFormVericalDx {
-    method initFields_ScrollSelectionFormVericalDx {} {
+    method initDefaults_ScrollSelectionFormVericalDx {} {
         my jset scrollSelectionForm {}
+    }
+    method initFields_ScrollSelectionFormVericalDx {} {
         
         return
     }
     
-
     constructor {scrollSelectionForm} {
+        my initDefaults_ScrollSelectionFormVericalDx
         next
         my initFields_ScrollSelectionFormVericalDx
         my jset scrollSelectionForm $scrollSelectionForm
     }
     
-
-    method getDx {index item dx dy} {
+    method getDx {args} {
+        if {[llength $args] == 4} {
+            lassign $args index item dx dy
         return [[my jget scrollSelectionForm] getSelectedIndexForPointVerticalDx $index $item $dx $dy]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.form.ScrollSelectionFormVericalDx} ::ScrollSelectionFormVericalDx
 
 namespace eval ::ScrollSelectionFormVericalDx {
 }

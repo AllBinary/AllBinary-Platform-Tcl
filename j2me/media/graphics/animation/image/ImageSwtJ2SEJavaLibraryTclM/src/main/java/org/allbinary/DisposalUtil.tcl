@@ -22,13 +22,16 @@ oo::class create ::DisposalUtil {
 }
 
 oo::define ::DisposalUtil {
-    method initFields_DisposalUtil {} {
+    method initDefaults_DisposalUtil {} {
         my jset commonStrings {}
+    }
+    method initFields_DisposalUtil {} {
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_DisposalUtil
         next
         my initFields_DisposalUtil
     }
@@ -54,6 +57,7 @@ oo::define ::DisposalUtil {
         }
     }
 }
+jregisterclass {org.allbinary.DisposalUtil} ::DisposalUtil
 
 namespace eval ::DisposalUtil {
     variable instanceValue {}

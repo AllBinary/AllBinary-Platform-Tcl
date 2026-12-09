@@ -22,10 +22,12 @@ oo::class create ::BasicCryptUtil {
 }
 
 oo::define ::BasicCryptUtil {
-    method initFields_BasicCryptUtil {} {
+    method initDefaults_BasicCryptUtil {} {
         my jset logUtil {}
         my jset tsUtil {}
         my jset XML_START {}
+    }
+    method initFields_BasicCryptUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset tsUtil [::TsUtil::getInstance]
         my jset XML_START "<?xml"
@@ -33,6 +35,7 @@ oo::define ::BasicCryptUtil {
     }
 
     constructor {} {
+        my initDefaults_BasicCryptUtil
         next
         my initFields_BasicCryptUtil
     }
@@ -51,13 +54,14 @@ oo::define ::BasicCryptUtil {
         }
         set decrypted [$cryptInterface decrypt [$buffer toByteArray]]
         set decryptedString $decrypted
-        set index [string first [my jget XML_START] $decryptedString]
+        set index [jstringfind $decryptedString [my jget XML_START] first]
         if {[expr {$index > 0}]} {
             set decryptedString [jsubstring $decryptedString $index]
         }
         return [::ByteArrayInputStream new [[my jget tsUtil] getByteArray $decryptedString]]
     }
 }
+jregisterclass {org.allbinary.init.crypt.jcehelper.BasicCryptUtil} ::BasicCryptUtil
 
 namespace eval ::BasicCryptUtil {
     variable instanceValue {}

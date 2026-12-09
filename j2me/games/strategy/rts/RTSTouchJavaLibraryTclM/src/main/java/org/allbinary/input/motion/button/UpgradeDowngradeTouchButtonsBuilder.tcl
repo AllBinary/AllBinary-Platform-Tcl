@@ -23,13 +23,16 @@ oo::class create ::UpgradeDowngradeTouchButtonsBuilder {
 }
 
 oo::define ::UpgradeDowngradeTouchButtonsBuilder {
-    method initFields_UpgradeDowngradeTouchButtonsBuilder {} {
+    method initDefaults_UpgradeDowngradeTouchButtonsBuilder {} {
         my jset logUtil {}
+    }
+    method initFields_UpgradeDowngradeTouchButtonsBuilder {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_UpgradeDowngradeTouchButtonsBuilder
         next
         my initFields_UpgradeDowngradeTouchButtonsBuilder
     }
@@ -50,12 +53,14 @@ oo::define ::UpgradeDowngradeTouchButtonsBuilder {
                 $list add $DOWN
             }
             return $list
-        } on error {e} {
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             [my jget logUtil] put [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget CONSTRUCTOR] $e
             return [[::BasicArrayListUtil::getInstance] getImmutableInstance]
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.button.UpgradeDowngradeTouchButtonsBuilder} ::UpgradeDowngradeTouchButtonsBuilder
 
 namespace eval ::UpgradeDowngradeTouchButtonsBuilder {
 }

@@ -10,10 +10,13 @@ oo::class create ::ABCustomItemStateListener {
 }
 
 oo::define ::ABCustomItemStateListener {
+    method initDefaults_ABCustomItemStateListener {} {
+    }
     method initFields_ABCustomItemStateListener {} {
         return
     }
 }
+jregisterclass {org.allbinary.graphics.form.item.ABCustomItemStateListener} ::ABCustomItemStateListener
 
 namespace eval ::ABCustomItemStateListener {
 }

@@ -22,14 +22,16 @@ oo::class create ::CountedPickedUpLayerInterfaceFactoryPool {
 }
 
 oo::define ::CountedPickedUpLayerInterfaceFactoryPool {
-    method initFields_CountedPickedUpLayerInterfaceFactoryPool {} {
+    method initDefaults_CountedPickedUpLayerInterfaceFactoryPool {} {
         my jset list {}
+    }
+    method initFields_CountedPickedUpLayerInterfaceFactoryPool {} {
         
         return
     }
     
-
     constructor {} {
+        my initDefaults_CountedPickedUpLayerInterfaceFactoryPool
         next
         my initFields_CountedPickedUpLayerInterfaceFactoryPool
         my jset list [::BasicArrayListD new]
@@ -42,6 +44,7 @@ oo::define ::CountedPickedUpLayerInterfaceFactoryPool {
     
     
 }
+jregisterclass {org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool} ::CountedPickedUpLayerInterfaceFactoryPool
 
 namespace eval ::CountedPickedUpLayerInterfaceFactoryPool {
     variable SINGLETONValue {}

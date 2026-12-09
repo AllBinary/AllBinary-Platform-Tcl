@@ -22,17 +22,19 @@ oo::class create ::MotionEventCircularPool {
 }
 
 oo::define ::MotionEventCircularPool {
-    method initFields_MotionEventCircularPool {} {
+    method initDefaults_MotionEventCircularPool {} {
         my jset MIN 0
         my jset eventPool {}
+    }
+    method initFields_MotionEventCircularPool {} {
         my jset MIN [[[::TouchMotionGestureFactory::getInstance] jget LAST_MOTION] getId]
-        my jset eventPool [::AllBinaryEventCircularPool new [expr {([expr {[[::InputFactory::getInstance] jget MAX] - 1}]) - [my jget MIN]}]]
+        my jset eventPool [::AllBinaryEventCircularPool new [jint [expr {[jint [expr {[[::InputFactory::getInstance] jget MAX] - 1}]] - [my jget MIN]}]]]
         return
     }
     
     
-
     constructor {id} {
+        my initDefaults_MotionEventCircularPool
         next
         my initFields_MotionEventCircularPool
         [my jget eventPool] initAllBinaryEventCircularPool [::MotionEventFactory new [my jget eventPool] $id]
@@ -40,9 +42,10 @@ oo::define ::MotionEventCircularPool {
     
 
     method getInstance {motionGestureInput} {
-        return [[my jget eventPool] getInstance [expr {[$motionGestureInput getId] - [my jget MIN]}]]
+        return [[my jget eventPool] getInstance [jint [expr {[$motionGestureInput getId] - [my jget MIN]}]]]
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.observer.MotionEventCircularPool} ::MotionEventCircularPool
 
 namespace eval ::MotionEventCircularPool {
     proc createPool {id} {

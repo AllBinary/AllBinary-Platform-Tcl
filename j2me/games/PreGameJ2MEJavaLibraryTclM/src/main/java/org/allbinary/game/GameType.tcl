@@ -22,14 +22,16 @@ oo::class create ::GameType {
 }
 
 oo::define ::GameType {
-    method initFields_GameType {} {
+    method initDefaults_GameType {} {
         my jset name {}
+    }
+    method initFields_GameType {} {
         
         return
     }
     
-
     constructor {name} {
+        my initDefaults_GameType
         next
         my initFields_GameType
         my jset name $name
@@ -40,6 +42,7 @@ oo::define ::GameType {
         return [my jget name]
     }
 }
+jregisterclass {org.allbinary.game.GameType} ::GameType
 
 namespace eval ::GameType {
 }

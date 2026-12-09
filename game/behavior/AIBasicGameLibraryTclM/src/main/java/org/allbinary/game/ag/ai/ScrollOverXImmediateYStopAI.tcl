@@ -23,12 +23,14 @@ oo::class create ::ScrollOverXImmediateYStopAI {
 }
 
 oo::define ::ScrollOverXImmediateYStopAI {
+    method initDefaults_ScrollOverXImmediateYStopAI {} {
+    }
     method initFields_ScrollOverXImmediateYStopAI {} {
         return
     }
     
-
     constructor {ownerLayerInterface gameInput} {
+        my initDefaults_ScrollOverXImmediateYStopAI
         next $ownerLayerInterface $gameInput
         my initFields_ScrollOverXImmediateYStopAI
     }
@@ -47,16 +49,17 @@ oo::define ::ScrollOverXImmediateYStopAI {
             $ownerLayerInterface setPosition 0 $y [$ownerLayerInterface getZP]
         }
         if {[expr {$y2 > [$displayInfo getLastHeight]}]} {
-            $ownerLayerInterface setPosition $x [expr {[$displayInfo getLastHeight] - $height}] [$ownerLayerInterface getZP]
+            $ownerLayerInterface setPosition $x [jint [expr {[$displayInfo getLastHeight] - $height}]] [$ownerLayerInterface getZP]
         }
         if {[expr {$x < 0}]} {
-            $ownerLayerInterface setPosition [expr {[$displayInfo getLastWidth] - $width}] $y [$ownerLayerInterface getZP]
+            $ownerLayerInterface setPosition [jint [expr {[$displayInfo getLastWidth] - $width}]] $y [$ownerLayerInterface getZP]
         }
         if {[expr {$y < 0}]} {
             $ownerLayerInterface setPosition $x 0 [$ownerLayerInterface getZP]
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.ScrollOverXImmediateYStopAI} ::ScrollOverXImmediateYStopAI
 
 namespace eval ::ScrollOverXImmediateYStopAI {
 }

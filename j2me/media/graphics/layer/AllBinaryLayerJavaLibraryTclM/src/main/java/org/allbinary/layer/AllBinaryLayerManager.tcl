@@ -23,20 +23,22 @@ oo::class create ::AllBinaryLayerManager {
 }
 
 oo::define ::AllBinaryLayerManager {
-    method initFields_AllBinaryLayerManager {} {
+    method initDefaults_AllBinaryLayerManager {} {
         my jset layerManagerEventHandler {}
         my jset createLayerManagerEvent {}
         my jset deleteLayerManagerEvent {}
         my jset basicLayerProcessorArray {}
+    }
+    method initFields_AllBinaryLayerManager {} {
         my jset layerManagerEventHandler [::LayerManagerEventHandler::getInstance]
         my jset createLayerManagerEvent [::LayerManagerEvent new [self] [[my jget layerManagerEventHandler] jget CREATE]]
         my jset deleteLayerManagerEvent [::LayerManagerEvent new [self] [[my jget layerManagerEventHandler] jget DELETE]]
-        my jset basicLayerProcessorArray [jarray 0 {}]
+        my jset basicLayerProcessorArray [jarray 0 {} {ClassOrInterfaceType}]
         return
     }
     
-
     constructor {} {
+        my initDefaults_AllBinaryLayerManager
         next [::LayerManagerNoDebug::getInstance]
         my initFields_AllBinaryLayerManager
     }
@@ -63,7 +65,7 @@ oo::define ::AllBinaryLayerManager {
     method append {layerInterface} {
         if {[expr {![my contains $layerInterface]}]} {
             my appendProcessors $layerInterface
-            next $layerInterface
+            my [jsupermethod [self class] append] $layerInterface
         }
     }
     
@@ -71,7 +73,7 @@ oo::define ::AllBinaryLayerManager {
     method appendAt {layerInterface index} {
         if {[expr {![my contains $layerInterface]}]} {
             my appendProcessors $layerInterface
-            next $layerInterface $index
+            my [jsupermethod [self class] appendAt] $layerInterface $index
         }
     }
     
@@ -97,17 +99,20 @@ oo::define ::AllBinaryLayerManager {
             set layerProcessorInterface [[my jget basicLayerProcessorArray] get $index]
             [$layerProcessorInterface getLayerManager] remove $layerInterface
         }
-        next $layerInterface
+        my [jsupermethod [self class] remove] $layerInterface
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         set layerProcessorInterface {}
         set size [[my jget basicLayerProcessorArray] length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set layerProcessorInterface [[my jget basicLayerProcessorArray] get $index]
             $layerProcessorInterface process [self]
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -118,9 +123,10 @@ oo::define ::AllBinaryLayerManager {
             set layerProcessorInterface [[my jget basicLayerProcessorArray] get $index]
             [$layerProcessorInterface getLayerManager] cleanup
         }
-        next
+        my [jsupermethod [self class] cleanup]
     }
 }
+jregisterclass {org.allbinary.layer.AllBinaryLayerManager} ::AllBinaryLayerManager
 
 namespace eval ::AllBinaryLayerManager {
 }

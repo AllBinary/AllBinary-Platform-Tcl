@@ -22,15 +22,18 @@ oo::class create ::ScrollMapEventListenerInterface {
 }
 
 oo::define ::ScrollMapEventListenerInterface {
+    method initDefaults_ScrollMapEventListenerInterface {} {
+    }
     method initFields_ScrollMapEventListenerInterface {} {
         return
     }
     
 
     method onMoveEvent {layerManagerEvent} {
-        error [jexception AbstractMethodError onMoveEvent]
+        ::error [jexception AbstractMethodError onMoveEvent]
     }
 }
+jregisterclass {org.allbinary.layer.event.ScrollMapEventListenerInterface} ::ScrollMapEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::ScrollMapEventListenerInterface {
 }

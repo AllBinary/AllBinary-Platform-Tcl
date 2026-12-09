@@ -23,7 +23,7 @@ oo::class create ::ImageCache {
 }
 
 oo::define ::ImageCache {
-    method initFields_ImageCache {} {
+    method initDefaults_ImageCache {} {
         my jset tsUtil {}
         my jset concurrentImageLoadingProcessor {}
         my jset commonStrings {}
@@ -43,6 +43,8 @@ oo::define ::ImageCache {
         my jset processor {}
         my jset endProcessor {}
         my jset LOAD_IMAGE_FOR_ANIMATION {}
+    }
+    method initFields_ImageCache {} {
         my jset tsUtil [::TsUtil::getInstance]
         my jset concurrentImageLoadingProcessor [::ConcurrentImageLoadingProcessor new [self]]
         my jset commonStrings [::CommonStrings::getInstance]
@@ -59,14 +61,14 @@ oo::define ::ImageCache {
         my jset totalLoaded 0
         my jset progressEnded false
         my jset hasAnyLazyAnimationFactories false
-        my jset processor [::ImageCache_FirstProcessor new]
+        my jset processor [::ImageCache_FirstProcessor new [self]]
         my jset endProcessor [::Processor::getInstance]
         my jset LOAD_IMAGE_FOR_ANIMATION "Load Image Animation"
         return
     }
     
-
     constructor {} {
+        my initDefaults_ImageCache
         next
         my initFields_ImageCache
     }
@@ -77,20 +79,25 @@ oo::define ::ImageCache {
         set isHTML [::J2MEUtil::isHTML]
         if {$isHTML} {
             my jset processor [::Processor::getInstance]
-            my jset endProcessor [::ImageCache_HTMLEndProcessor new]
+            my jset endProcessor [::ImageCache_HTMLEndProcessor new [self]]
         } else {
-            my jset processor [::ImageCache_NotHTMLProcessor new]
-            my jset endProcessor [::ImageCache_NotHTMLEndProcessor new]
+            my jset processor [::ImageCache_NotHTMLProcessor new [self]]
+            my jset endProcessor [::ImageCache_NotHTMLEndProcessor new [self]]
             try {
                 my runTask
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 $logUtil putF [[my jget commonStrings] jget EXCEPTION] [self] [[my jget commonStrings] jget END_METHOD_NAME]
             }
         }
     }
     
-
-    method addListener {renderer} {
+    method addListener {args} {
+        if {[llength $args] == 1} {
+            lassign $args renderer
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -98,7 +105,7 @@ oo::define ::ImageCache {
         if {[my jget firstTime]} {
             set abToGBUtil [::ABToGBUtil::getInstance]
             set abCanvas [$abToGBUtil jget abCanvas]
-            while {[expr {[expr {[[my jget loadNowList] isEmpty] && ([expr {[expr {![$abCanvas isInitialized]}] || ([expr {[$abCanvas isInitialized] && [my jget hasAnyLazyAnimationFactories]}])}])}] && [expr {![my jget progressEnded]}]}]} {
+            while {[expr {[expr {[[my jget loadNowList] isEmpty] && [expr {[expr {![$abCanvas isInitialized]}] || [expr {[$abCanvas isInitialized] && [my jget hasAnyLazyAnimationFactories]}]}]}] && [expr {![my jget progressEnded]}]}]} {
                 ::Thread::sleep 120
             }
             my jset firstTime false
@@ -108,7 +115,9 @@ oo::define ::ImageCache {
 
     method loadImageForAnimation {} {
         set lazyImageRotationAnimation {}
-        if {1} {
+        set jmonitorN94898 [my jget lock]
+        ::JThreads::enter $jmonitorN94898
+        try {
             if {[[my jget loadNowList] isEmpty]} {
                 [my jget endProcessor] process
                 if {[[my jget loadSoonList] isEmpty]} {
@@ -134,23 +143,27 @@ oo::define ::ImageCache {
                 return
             }
             set lazyImageRotationAnimation [[my jget loadNowList] get 0]
-        }
+        } finally {::JThreads::leave $jmonitorN94898}
         if {[my loadImageForLazyAnimation $lazyImageRotationAnimation]} {
-            if {1} {
+            set jmonitorN95468 [my jget lock]
+            ::JThreads::enter $jmonitorN95468
+            try {
                 [my jget loadNowList] remove $lazyImageRotationAnimation
-            }
+            } finally {::JThreads::leave $jmonitorN95468}
             if {[expr {[$lazyImageRotationAnimation jget layoutIndex] != 0}]} {
                 set list [my getAssociated $lazyImageRotationAnimation]
-                if {1} {
+                set jmonitorN95617 [my jget lock]
+                ::JThreads::enter $jmonitorN95617
+                try {
                     set size [$list size]
                     if {[expr {$size > 0}]} {
                         [my jget loadSoonList] addAllList $list
                     }
-                }
+                } finally {::JThreads::leave $jmonitorN95617}
             }
             set progressCanvas [::ProgressCanvasFactory::getInstance]
             set isHTML [::J2MEUtil::isHTML]
-            if {[expr {[[my jget loadNowList] isEmpty] && ([expr {[expr {!$isHTML}] || [my jget firstTime]}])}]} {
+            if {[expr {[[my jget loadNowList] isEmpty] && [expr {[expr {!$isHTML}] || [my jget firstTime]}]}]} {
                 $progressCanvas endFromInitialLazyLoadingComplete
             } else {
                 if {[expr {[jrem [my jget totalLoaded] 10] == 0}]} {
@@ -182,11 +195,13 @@ oo::define ::ImageCache {
                 my loadImageForAnimation
             }
             set lazyImageRotationAnimation {}
-            if {1} {
+            set jmonitorN96394 [my jget lock]
+            ::JThreads::enter $jmonitorN96394
+            try {
                 if {[expr {![[my jget loadAfterList] isEmpty]}]} {
                     set lazyImageRotationAnimation [[my jget loadAfterList] removeAt 0]
                 }
-            }
+            } finally {::JThreads::leave $jmonitorN96394}
             if {[expr {$lazyImageRotationAnimation ne {}}]} {
                 my loadImageForLazyAnimation $lazyImageRotationAnimation
             }
@@ -206,12 +221,14 @@ oo::define ::ImageCache {
 
     method loadNextImage {} {
         set image {}
-        if {1} {
+        set jmonitorN96877 [my jget lock]
+        ::JThreads::enter $jmonitorN96877
+        try {
             if {[expr {[[my jget loadList] size] == 0}]} {
                 return
             }
             set image [[my jget loadList] removeAt 0]
-        }
+        } finally {::JThreads::leave $jmonitorN96877}
         my loadImage $image
     }
     
@@ -241,9 +258,13 @@ oo::define ::ImageCache {
         return false
     }
     
-
-    method init {image image2} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args image image2
         $image init [$image2 getImage]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -254,8 +275,9 @@ oo::define ::ImageCache {
         return $image
     }
     
-
-    method get {caller width height} {
+    method get {args} {
+        if {[llength $args] == 3} {
+            lassign $args caller width height
         set foundIndex [my getIndexWH $width $height]
         set image [my getFromAvailable $foundIndex $width $height]
         if {[expr {$image eq [::NullImage::staticGet_NULL_IMAGE]}]} {
@@ -276,6 +298,9 @@ oo::define ::ImageCache {
             }
         }
         return $image
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -285,9 +310,10 @@ oo::define ::ImageCache {
             set inputStream {}
             try {
                 set image [my createImageFromInputStream $key $inputStream]
-            } on error {e} {
+            } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
                 [my jget logUtil] put "Exception: Trying Again After GC" [self] [[my jget commonStrings] jget GET] $e
-                [my jget logUtil] putF [[[[::StringMaker new] append "InputStream: "] append [[::StringUtil::getInstance] toString1 $inputStream]] toString] [self] [[my jget commonStrings] jget GET]
+                [my jget logUtil] putF [jstr [[[::StringMaker new] append "InputStream: "] append [[::StringUtil::getInstance] toString1 $inputStream]]] [self] [[my jget commonStrings] jget GET]
                 [my jget tsUtil] gc
                 [my jget tsUtil] gc
                 [my jget logUtil] putF [::Memory::getInfo] [self] [[my jget commonStrings] jget GET]
@@ -299,8 +325,9 @@ oo::define ::ImageCache {
         return $image
     }
     
-
-    method getIndex {key} {
+    method getIndex {args} {
+        if {[llength $args] == 1} {
+            lassign $args key
         set gdResources [::GDResources::getInstance]
         set resourceStringArray [$gdResources jget resourceStringArray]
         set size [$resourceStringArray length]
@@ -309,12 +336,16 @@ oo::define ::ImageCache {
                 return $index
             }
         }
-        [my jget logUtil] putF [[[[::StringMaker new] append "unable to find key: "] append [[::StringUtil::getInstance] toString1 $key]] toString] [self] [[my jget commonStrings] jget RUN]
-        error [jexception RuntimeException {}]
+        [my jget logUtil] putF [jstr [[[::StringMaker new] append "unable to find key: "] append [[::StringUtil::getInstance] toString1 $key]]] [self] [[my jget commonStrings] jget RUN]
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method createImageFromInputStream {key inputStream} {
+    method createImageFromInputStream {args} {
+        if {[llength $args] == 2} {
+            lassign $args key inputStream
         set gdLazyResources [::GDLazyResources::getInstance]
         set resourceStringArray [$gdLazyResources jget requiredResourcesBeforeLoadingArray]
         set size [$resourceStringArray length]
@@ -328,10 +359,15 @@ oo::define ::ImageCache {
         set width [[$gdLazyResources jget imageResourceWidthArray] get $index]
         set height [[$gdLazyResources jget imageResourceHeightArray] get $index]
         set image [my createImageLater $key $width $height]
-        if {1} {
+        set jmonitorN100453 [my jget lock]
+        ::JThreads::enter $jmonitorN100453
+        try {
             [my jget loadList] add $image
-        }
+        } finally {::JThreads::leave $jmonitorN100453}
         return $image
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -342,7 +378,9 @@ oo::define ::ImageCache {
 
     method getAssociated {lazyImageRotationAnimation} {
         set list [::BasicArrayListD new]
-        if {1} {
+        set jmonitorN100829 [my jget lock]
+        ::JThreads::enter $jmonitorN100829
+        try {
             set lazyImageRotationAnimation2 {}
             set size [[my jget loadAfterList] size]
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
@@ -355,25 +393,33 @@ oo::define ::ImageCache {
             for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
                 [my jget loadAfterList] remove [$list get $index]
             }
-        }
+        } finally {::JThreads::leave $jmonitorN100829}
         return $list
     }
     
-
-    method add {lazyImageRotationAnimation} {
-        if {1} {
+    method add {args} {
+        if {[llength $args] == 1} {
+            lassign $args lazyImageRotationAnimation
+        set jmonitorN101384 [my jget lock]
+        ::JThreads::enter $jmonitorN101384
+        try {
             [my jget loadAfterList] add $lazyImageRotationAnimation
+        } finally {::JThreads::leave $jmonitorN101384}
+            return
         }
+        return [next {*}$args]
     }
     
 
     method insertFirst {lazyImageRotationAnimation} {
         if {[[my jget loadNowList] contains $lazyImageRotationAnimation]} {
         } else {
-            if {1} {
+            set jmonitorN101534 [my jget lock]
+            ::JThreads::enter $jmonitorN101534
+            try {
                 [my jget loadNowList] add $lazyImageRotationAnimation
                 [my jget loadAfterList] remove $lazyImageRotationAnimation
-            }
+            } finally {::JThreads::leave $jmonitorN101534}
         }
         my runTask
     }
@@ -400,6 +446,7 @@ oo::define ::ImageCache {
         return true
     }
 }
+jregisterclass {org.allbinary.image.ImageCache} ::ImageCache
 
 namespace eval ::ImageCache {
     variable NULL_IMAGE_CACHEValue {}
@@ -430,20 +477,30 @@ oo::class create ::ImageCache_NotHTMLProcessor {
 }
 
 oo::define ::ImageCache_NotHTMLProcessor {
+    method initDefaults_ImageCache_NotHTMLProcessor {} {
+        my jset jouter {}
+    }
     method initFields_ImageCache_NotHTMLProcessor {} {
+            
         return
     }
-
-    constructor {} {
-        next
-        my initFields_ImageCache_NotHTMLProcessor
+        
+        method process {args} {
+        if {[llength $args] == 0} {
+            [[my jget jouter] jget concurrentImageLoadingProcessor] runTask
+            return
+        }
+        return [next {*}$args]
     }
         
-
-        method process {} {
-            [my jget concurrentImageLoadingProcessor] runTask
+    constructor {jouter} {
+        my initDefaults_ImageCache_NotHTMLProcessor
+        next
+        my initFields_ImageCache_NotHTMLProcessor
+            my jset jouter $jouter
         }
 }
+jregisterclass {org.allbinary.image.ImageCache_NotHTMLProcessor} ::ImageCache_NotHTMLProcessor
 
 namespace eval ::ImageCache_NotHTMLProcessor {
 }
@@ -457,21 +514,31 @@ oo::class create ::ImageCache_NotHTMLEndProcessor {
 }
 
 oo::define ::ImageCache_NotHTMLEndProcessor {
+    method initDefaults_ImageCache_NotHTMLEndProcessor {} {
+        my jset jouter {}
+    }
     method initFields_ImageCache_NotHTMLEndProcessor {} {
+            
         return
     }
-
-    constructor {} {
-        next
-        my initFields_ImageCache_NotHTMLEndProcessor
-    }
         
-
-        method process {} {
+        method process {args} {
+        if {[llength $args] == 0} {
             set progressCanvas [::ProgressCanvasFactory::getInstance]
             $progressCanvas endIfPaintedSinceStart
+            return
+        }
+        return [next {*}$args]
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageCache_NotHTMLEndProcessor
+        next
+        my initFields_ImageCache_NotHTMLEndProcessor
+            my jset jouter $jouter
         }
 }
+jregisterclass {org.allbinary.image.ImageCache_NotHTMLEndProcessor} ::ImageCache_NotHTMLEndProcessor
 
 namespace eval ::ImageCache_NotHTMLEndProcessor {
 }
@@ -485,28 +552,38 @@ oo::class create ::ImageCache_HTMLEndProcessor {
 }
 
 oo::define ::ImageCache_HTMLEndProcessor {
+    method initDefaults_ImageCache_HTMLEndProcessor {} {
+        my jset jouter {}
+    }
     method initFields_ImageCache_HTMLEndProcessor {} {
+            
         return
     }
-
-    constructor {} {
-        next
-        my initFields_ImageCache_HTMLEndProcessor
-    }
         
-
-        method process {} {
-            set size [[my jget gdResources] jget currentLayoutRequiredTotal]
+        method process {args} {
+        if {[llength $args] == 0} {
+            set size [[[my jget jouter] jget gdResources] jget currentLayoutRequiredTotal]
             if {[expr {$size == 0}]} {
                 set progressCanvas [::ProgressCanvasFactory::getInstance]
                 $progressCanvas endIfPaintedSinceStart
-            } elseif {[expr {[my jget totalLoaded] > [jdiv $size 12]}]} {
+            } elseif {[expr {[[my jget jouter] jget totalLoaded] > [jdiv $size 12]}]} {
                 set progressCanvas [::ProgressCanvasFactory::getInstance]
                 $progressCanvas endIfPaintedSinceStart
-                my jset endProcessor [::ImageCache_NotHTMLEndProcessor new]
+                [my jget jouter] jset endProcessor [::ImageCache_NotHTMLEndProcessor new [my jget jouter]]
             }
+            return
+        }
+        return [next {*}$args]
+    }
+        
+    constructor {jouter} {
+        my initDefaults_ImageCache_HTMLEndProcessor
+        next
+        my initFields_ImageCache_HTMLEndProcessor
+            my jset jouter $jouter
         }
 }
+jregisterclass {org.allbinary.image.ImageCache_HTMLEndProcessor} ::ImageCache_HTMLEndProcessor
 
 namespace eval ::ImageCache_HTMLEndProcessor {
 }
@@ -520,20 +597,30 @@ oo::class create ::ImageCache_FirstProcessor {
 }
 
 oo::define ::ImageCache_FirstProcessor {
+    method initDefaults_ImageCache_FirstProcessor {} {
+        my jset jouter {}
+    }
     method initFields_ImageCache_FirstProcessor {} {
+            
         return
     }
-
-    constructor {} {
-        next
-        my initFields_ImageCache_FirstProcessor
+        
+        method process {args} {
+        if {[llength $args] == 0} {
+            [my jget jouter] firstProcess
+            return
+        }
+        return [next {*}$args]
     }
         
-
-        method process {} {
-            my firstProcess
+    constructor {jouter} {
+        my initDefaults_ImageCache_FirstProcessor
+        next
+        my initFields_ImageCache_FirstProcessor
+            my jset jouter $jouter
         }
 }
+jregisterclass {org.allbinary.image.ImageCache_FirstProcessor} ::ImageCache_FirstProcessor
 
 namespace eval ::ImageCache_FirstProcessor {
 }

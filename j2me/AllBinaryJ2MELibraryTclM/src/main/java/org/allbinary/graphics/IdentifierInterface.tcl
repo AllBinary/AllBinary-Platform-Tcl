@@ -22,15 +22,18 @@ oo::class create ::IdentifierInterface {
 }
 
 oo::define ::IdentifierInterface {
+    method initDefaults_IdentifierInterface {} {
+    }
     method initFields_IdentifierInterface {} {
         return
     }
     
 
     method getId {} {
-        error [jexception AbstractMethodError getId]
+        ::error [jexception AbstractMethodError getId]
     }
 }
+jregisterclass {org.allbinary.graphics.IdentifierInterface} ::IdentifierInterface
 
 namespace eval ::IdentifierInterface {
 }

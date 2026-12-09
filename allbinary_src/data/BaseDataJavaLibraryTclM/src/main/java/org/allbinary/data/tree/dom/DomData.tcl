@@ -22,16 +22,19 @@ oo::class create ::DomData {
 }
 
 oo::define ::DomData {
+    method initDefaults_DomData {} {
+    }
     method initFields_DomData {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_DomData
         next
         my initFields_DomData
     }
 }
+jregisterclass {org.allbinary.data.tree.dom.DomData} ::DomData
 
 namespace eval ::DomData {
     variable IDValue {}

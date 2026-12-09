@@ -22,11 +22,13 @@ oo::class create ::LicenseLoadingTypeFactory {
 }
 
 oo::define ::LicenseLoadingTypeFactory {
-    method initFields_LicenseLoadingTypeFactory {} {
+    method initDefaults_LicenseLoadingTypeFactory {} {
         my jset INITIAL_LOADING {}
         my jset GAME_START {}
         my jset LOGIN {}
         my jset OTHER {}
+    }
+    method initFields_LicenseLoadingTypeFactory {} {
         my jset INITIAL_LOADING [::LicenseLoadingType new "Initial Loading"]
         my jset GAME_START [::LicenseLoadingType new "Game Start"]
         my jset LOGIN [::LicenseLoadingType new "Login"]
@@ -35,11 +37,13 @@ oo::define ::LicenseLoadingTypeFactory {
     }
 
     constructor {} {
+        my initDefaults_LicenseLoadingTypeFactory
         next
         my initFields_LicenseLoadingTypeFactory
     }
     
 }
+jregisterclass {org.allbinary.game.midlet.LicenseLoadingTypeFactory} ::LicenseLoadingTypeFactory
 
 namespace eval ::LicenseLoadingTypeFactory {
     variable instanceValue {}

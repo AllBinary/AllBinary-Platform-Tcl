@@ -22,11 +22,14 @@ oo::class create ::SimpleGeographicMapCellPositionFactory {
 }
 
 oo::define ::SimpleGeographicMapCellPositionFactory {
+    method initDefaults_SimpleGeographicMapCellPositionFactory {} {
+    }
     method initFields_SimpleGeographicMapCellPositionFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_SimpleGeographicMapCellPositionFactory
         next
         my initFields_SimpleGeographicMapCellPositionFactory
     }
@@ -36,6 +39,7 @@ oo::define ::SimpleGeographicMapCellPositionFactory {
         return [::GeographicMapCellPosition new $i_column $i_row $columns $rows $width $height]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory} ::SimpleGeographicMapCellPositionFactory {::GeographicMapCellPositionFactoryInterface}
 
 namespace eval ::SimpleGeographicMapCellPositionFactory {
     variable NULL_GEOGRAPHIC_MAP_CELL_POSITIONValue {}

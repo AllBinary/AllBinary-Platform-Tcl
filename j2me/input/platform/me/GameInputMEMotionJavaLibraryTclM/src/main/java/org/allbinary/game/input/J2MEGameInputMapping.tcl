@@ -23,25 +23,31 @@ oo::class create ::J2MEGameInputMapping {
 }
 
 oo::define ::J2MEGameInputMapping {
+    method initDefaults_J2MEGameInputMapping {} {
+    }
     method initFields_J2MEGameInputMapping {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_J2MEGameInputMapping
         next [[::GamePersistanceStrings::getInstance] jget SAVED_INPUT_CONFIGURATION_RECORD_ID]
         my initFields_J2MEGameInputMapping
     }
     
-
-    method init {abeClientInformation} {
+    method init {args} {
+        if {[llength $args] == 1} {
+            lassign $args abeClientInformation
         [my jget logUtil] putF [[my jget commonStrings] jget START] [self] [[my jget commonStrings] jget INIT]
         [::J2MEKeyFactory::getInstance] init
-        next $abeClientInformation
+        my [jsupermethod [self class] init] $abeClientInformation
         if {[expr {[expr {[my getTotalMapped] == 0}] || [my isDefaultNew]}]} {
             [my getInputMapping] addMapping [my getDefault]
             my save $abeClientInformation
         }
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -58,6 +64,7 @@ oo::define ::J2MEGameInputMapping {
         return false
     }
 }
+jregisterclass {org.allbinary.game.input.J2MEGameInputMapping} ::J2MEGameInputMapping
 
 namespace eval ::J2MEGameInputMapping {
 }

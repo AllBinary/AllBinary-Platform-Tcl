@@ -12,6 +12,7 @@
 #  
 # Generated Code Do Not Modify
 # package org.allbinary.animation
+apply {{names} {foreach name $names {if {![info object isa class $name]} {error "superclass $name is not defined yet"}}}} {::Animation}
 
 if {[info object isa class ::NullAnimationFactory]} {
     oo::define ::NullAnimationFactory superclass ::JObject
@@ -22,21 +23,18 @@ oo::class create ::NullAnimationFactory {
 }
 
 oo::define ::NullAnimationFactory {
-    method initFields_NullAnimationFactory {} {
+    method initDefaults_NullAnimationFactory {} {
         my jset NULL_ANIMATION {}
         my jset EMPTY_ARRAY {}
-        my jset NULL_ANIMATION [apply {{jbase args} {set jo [$jbase new {*}$args]; oo::objdefine $jo {
-        
-
-        method paintXY {graphics x y} {
-        }
-    }; return $jo}} ::Animation]
-        my jset EMPTY_ARRAY [jarray 0 {}]
+    }
+    method initFields_NullAnimationFactory {} {
+        my jset NULL_ANIMATION [::NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1 new]
+        my jset EMPTY_ARRAY [jarray 0 {} {ClassOrInterfaceType}]
         return
     }
     
-
     constructor {} {
+        my initDefaults_NullAnimationFactory
         next
         my initFields_NullAnimationFactory
     }
@@ -56,6 +54,7 @@ oo::define ::NullAnimationFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.NullAnimationFactory} ::NullAnimationFactory {::AnimationInterfaceFactoryInterface ::ProceduralAnimationInterfaceFactoryInterface}
 
 namespace eval ::NullAnimationFactory {
     variable NULL_NOT_FOR_USE_ANIMATION_FACTORYValue {}
@@ -95,6 +94,36 @@ namespace eval ::NullAnimationFactory {
     proc getFactoryInstance {} {
         return [::NullAnimationFactory::staticGet_NULL_ANIMATION_FACTORY]
     }
+}
+
+if {[info object isa class ::NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1]} {
+    oo::define ::NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1 superclass ::Animation
+} else {
+oo::class create ::NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1 {
+    superclass ::Animation
+}
+}
+
+oo::define ::NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1 {
+    method initDefaults_NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1 {} {
+    }
+    method initFields_NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1 {} {
+        return
+    }
+        
+    constructor {} {
+        my initDefaults_NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1
+            next
+            my initFields_NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1
+        }
+        
+
+        method paintXY {graphics x y} {
+        }
+}
+jregisterclass {org.allbinary.animation.NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1} ::NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1
+
+namespace eval ::NullAnimationFactory_NullAnimationFactory_Anon_NULL_ANIMATION_1 {
 }
 
 

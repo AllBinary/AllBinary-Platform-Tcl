@@ -22,14 +22,16 @@ oo::class create ::ResolveCompleteMotionGestureListener {
 }
 
 oo::define ::ResolveCompleteMotionGestureListener {
-    method initFields_ResolveCompleteMotionGestureListener {} {
+    method initDefaults_ResolveCompleteMotionGestureListener {} {
         my jset logUtil {}
+    }
+    method initFields_ResolveCompleteMotionGestureListener {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_ResolveCompleteMotionGestureListener
         next
         my initFields_ResolveCompleteMotionGestureListener
         set commonStrings [::CommonStrings::getInstance]
@@ -52,6 +54,7 @@ oo::define ::ResolveCompleteMotionGestureListener {
         }
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.observer.ResolveCompleteMotionGestureListener} ::ResolveCompleteMotionGestureListener {::CompleteMotionGestureListenerInterface}
 
 namespace eval ::ResolveCompleteMotionGestureListener {
 }

@@ -22,16 +22,20 @@ oo::class create ::CustomGameMenuUtil {
 }
 
 oo::define ::CustomGameMenuUtil {
+    method initDefaults_CustomGameMenuUtil {} {
+    }
     method initFields_CustomGameMenuUtil {} {
         return
     }
 
     constructor {} {
+        my initDefaults_CustomGameMenuUtil
         next
         my initFields_CustomGameMenuUtil
     }
     
 }
+jregisterclass {org.allbinary.canvas.CustomGameMenuUtil} ::CustomGameMenuUtil
 
 namespace eval ::CustomGameMenuUtil {
     proc add {canvas} {

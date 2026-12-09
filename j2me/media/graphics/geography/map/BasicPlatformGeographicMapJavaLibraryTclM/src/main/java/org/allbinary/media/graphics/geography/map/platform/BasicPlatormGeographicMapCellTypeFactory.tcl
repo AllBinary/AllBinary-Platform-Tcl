@@ -23,12 +23,14 @@ oo::class create ::BasicPlatormGeographicMapCellTypeFactory {
 }
 
 oo::define ::BasicPlatormGeographicMapCellTypeFactory {
-    method initFields_BasicPlatormGeographicMapCellTypeFactory {} {
+    method initDefaults_BasicPlatormGeographicMapCellTypeFactory {} {
         my jset enumerationUtil {}
         my jset BLOCK_CELL_TYPE {}
         my jset JUMP_THRU_CELL_TYPE {}
         my jset LADDER_CELL_TYPE {}
         my jset maxTileId 0
+    }
+    method initFields_BasicPlatormGeographicMapCellTypeFactory {} {
         my jset enumerationUtil [::EnumerationUtil::getInstance]
         
         
@@ -37,8 +39,8 @@ oo::define ::BasicPlatormGeographicMapCellTypeFactory {
         return
     }
     
-
     constructor {tileTypeToTileIdsMap maxTileId} {
+        my initDefaults_BasicPlatormGeographicMapCellTypeFactory
         next
         my initFields_BasicPlatormGeographicMapCellTypeFactory
         set commonStrings [::CommonStrings::getInstance]
@@ -60,13 +62,13 @@ oo::define ::BasicPlatormGeographicMapCellTypeFactory {
             [my jget logUtil] putF $key [self] [$commonStrings jget INIT]
             set idsWithTypeList [$tileTypeToTileIdsMap get $key]
             set basicPlatormGeographicMapCellType [::BasicPlatormGeographicMapCellType new $idsWithTypeList]
-            if {[expr {$key eq $PLATFORM}]} {
+            if {[jequals $key $PLATFORM]} {
                 set BLOCK_CELL_TYPE $basicPlatormGeographicMapCellType
             }
-            if {[expr {$key eq $JUMP_TRHU}]} {
+            if {[jequals $key $JUMP_TRHU]} {
                 set JUMP_THRU_CELL_TYPE $basicPlatormGeographicMapCellType
             }
-            if {[expr {$key eq $LADDER}]} {
+            if {[jequals $key $LADDER]} {
                 set LADDER_CELL_TYPE $basicPlatormGeographicMapCellType
             }
         }
@@ -100,6 +102,7 @@ oo::define ::BasicPlatormGeographicMapCellTypeFactory {
         return false
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.platform.BasicPlatormGeographicMapCellTypeFactory} ::BasicPlatormGeographicMapCellTypeFactory
 
 namespace eval ::BasicPlatormGeographicMapCellTypeFactory {
 }

@@ -22,16 +22,20 @@ oo::class create ::GeologicalResourceInfoHudPaintableSingleton {
 }
 
 oo::define ::GeologicalResourceInfoHudPaintableSingleton {
+    method initDefaults_GeologicalResourceInfoHudPaintableSingleton {} {
+    }
     method initFields_GeologicalResourceInfoHudPaintableSingleton {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GeologicalResourceInfoHudPaintableSingleton
         next
         my initFields_GeologicalResourceInfoHudPaintableSingleton
     }
     
 }
+jregisterclass {org.allbinary.game.layer.geological.resources.GeologicalResourceInfoHudPaintableSingleton} ::GeologicalResourceInfoHudPaintableSingleton
 
 namespace eval ::GeologicalResourceInfoHudPaintableSingleton {
     variable instanceValue {}

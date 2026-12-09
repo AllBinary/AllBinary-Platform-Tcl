@@ -22,21 +22,24 @@ oo::class create ::FileExtensionData {
 }
 
 oo::define ::FileExtensionData {
-    method initFields_FileExtensionData {} {
+    method initDefaults_FileExtensionData {} {
         my jset DOT_JAVA_SOURCE {}
         my jset JAVA_SOURCE {}
+    }
+    method initFields_FileExtensionData {} {
         my jset DOT_JAVA_SOURCE ".java"
         my jset JAVA_SOURCE "java"
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_FileExtensionData
         next
         my initFields_FileExtensionData
     }
 }
+jregisterclass {org.allbinary.logic.java.FileExtensionData} ::FileExtensionData
 
 namespace eval ::FileExtensionData {
     variable instanceValue {}

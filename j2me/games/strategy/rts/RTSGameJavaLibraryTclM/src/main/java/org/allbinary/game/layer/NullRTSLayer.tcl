@@ -23,73 +23,80 @@ oo::class create ::NullRTSLayer {
 }
 
 oo::define ::NullRTSLayer {
+    method initDefaults_NullRTSLayer {} {
+    }
     method initFields_NullRTSLayer {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullRTSLayer
         next
         my initFields_NullRTSLayer
     }
     
 
     method getName {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method processInput {layerManager} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method initInputProcessors {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getGameNotificationHud {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getCurrentScrollSelectionForm {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method setCurrentScrollSelectionForm {currentScrollSelectionForm} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getBuildingScrollSelectionForm {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method getPlayerGameInput {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method onEvent {eventObject} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method onDestroyed {destroyedEvent} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
-
-    method processTick {allBinaryLayerManager} {
-        error [jexception RuntimeException {}]
+    method processTick {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryLayerManager
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method getCapital {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
@@ -97,21 +104,26 @@ oo::define ::NullRTSLayer {
         return [::NullRTSFormInputFactory::getInstance]
     }
     
-
-    method add {sound} {
-        error [jexception RuntimeException {}]
+    method add {args} {
+        if {[llength $args] == 1} {
+            lassign $args sound
+        ::error [jexception RuntimeException {}]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method getPlayerOwnedRTSLayers {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
 
     method implmentsArtificialIntelligenceCompositeInterface {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
 }
+jregisterclass {org.allbinary.game.layer.NullRTSLayer} ::NullRTSLayer {::RTSPlayerLayerInterface}
 
 namespace eval ::NullRTSLayer {
     variable NULL_RTS_LAYERValue {}

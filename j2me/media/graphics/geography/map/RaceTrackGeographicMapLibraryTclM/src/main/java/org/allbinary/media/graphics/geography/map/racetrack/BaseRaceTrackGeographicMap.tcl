@@ -23,11 +23,13 @@ oo::class create ::BaseRaceTrackGeographicMap {
 }
 
 oo::define ::BaseRaceTrackGeographicMap {
-    method initFields_BaseRaceTrackGeographicMap {} {
+    method initDefaults_BaseRaceTrackGeographicMap {} {
         my jset logUtil {}
         my jset raceTrackInfo {}
         my jset raceTrackData {}
         my jset miniGeographicMap {}
+    }
+    method initFields_BaseRaceTrackGeographicMap {} {
         my jset logUtil [::LogUtil::getInstance]
         
         
@@ -35,8 +37,8 @@ oo::define ::BaseRaceTrackGeographicMap {
         return
     }
     
-
     constructor {raceTrackInfo raceTrackData tiledLayer miniGeographicMap geographicMapCellPositionFactoryInterface geographicMapCellPositionBaseFactory geographicMapCellTypeFactory} {
+        my initDefaults_BaseRaceTrackGeographicMap
         next [$raceTrackInfo getId] [$raceTrackInfo getName] [$raceTrackData getCellTypeIdToGeographicMapCellTypeArray] $tiledLayer [$raceTrackInfo getForegroundBasicColor] [$raceTrackInfo getBackgroundBasicColor] $geographicMapCellPositionFactoryInterface $geographicMapCellPositionBaseFactory $geographicMapCellTypeFactory
         my initFields_BaseRaceTrackGeographicMap
         my jset raceTrackInfo $raceTrackInfo
@@ -44,16 +46,16 @@ oo::define ::BaseRaceTrackGeographicMap {
         my jset miniGeographicMap $miniGeographicMap
         set miniTiledLayer [[my jget miniGeographicMap] getAllBinaryTiledLayer]
         if {[expr {[$miniTiledLayer getColumns] != [[my getGeographicMapCellPositionFactory] getColumns]}]} {
-            set error [[[[[[::StringMaker new] append "RaceTrackMap has incorrect Mini Map columns: "] appendint [jint [$miniTiledLayer getColumns]]] append " != "] appendint [jint [[my getGeographicMapCellPositionFactory] getColumns]]] toString]
+            set error [jstr [[[[[::StringMaker new] append "RaceTrackMap has incorrect Mini Map columns: "] appendint [$miniTiledLayer getColumns]] append " != "] appendint [[my getGeographicMapCellPositionFactory] getColumns]]]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] putF [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR]
-            error [jexception Exception $error]
+            ::error [jexception Exception $error]
         }
         if {[expr {[$miniTiledLayer getRows] != [[my getGeographicMapCellPositionFactory] getRows]}]} {
             set error "RaceTrackMap has incorrect Mini Map rows"
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] putF [$commonStrings jget EXCEPTION] [self] [$commonStrings jget CONSTRUCTOR]
-            error [jexception Exception $error]
+            ::error [jexception Exception $error]
         }
     }
     
@@ -89,44 +91,45 @@ oo::define ::BaseRaceTrackGeographicMap {
     
 
     method getId {} {
-        return [next]
+        return [my [jsupermethod [self class] getId]]
     }
     
 
     method getName {} {
-        return [next]
+        return [my [jsupermethod [self class] getName]]
     }
     
 
     method reset {} {
-        next
+        my [jsupermethod [self class] reset]
     }
     
 
     method getAllBinaryTiledLayer {} {
-        return [next]
+        return [my [jsupermethod [self class] getAllBinaryTiledLayer]]
     }
     
 
     method getCellTypeFromMapCellTypeInt {cellTypeId} {
-        return [next $cellTypeId]
+        return [my [jsupermethod [self class] getCellTypeFromMapCellTypeInt] $cellTypeId]
     }
     
 
     method getCellTypeAt {cellPosition} {
-        return [next $cellPosition]
+        return [my [jsupermethod [self class] getCellTypeAt] $cellPosition]
     }
     
 
     method getForegroundBasicColor {} {
-        return [next]
+        return [my [jsupermethod [self class] getForegroundBasicColor]]
     }
     
 
     method getBackgroundBasicColor {} {
-        return [next]
+        return [my [jsupermethod [self class] getBackgroundBasicColor]]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap} ::BaseRaceTrackGeographicMap {::RaceTrackGeographicMapInterface}
 
 namespace eval ::BaseRaceTrackGeographicMap {
 }

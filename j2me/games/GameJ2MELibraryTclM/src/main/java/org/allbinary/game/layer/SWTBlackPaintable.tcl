@@ -23,15 +23,18 @@ oo::class create ::SWTBlackPaintable {
 }
 
 oo::define ::SWTBlackPaintable {
-    method initFields_SWTBlackPaintable {} {
+    method initDefaults_SWTBlackPaintable {} {
         my jset basicSetColorUtil {}
         my jset BLACK {}
+    }
+    method initFields_SWTBlackPaintable {} {
         my jset basicSetColorUtil [::BasicColorSetUtil::getInstance]
         my jset BLACK [[::BasicColorFactory::getInstance] jget BLACK]
         return
     }
 
     constructor {} {
+        my initDefaults_SWTBlackPaintable
         next
         my initFields_SWTBlackPaintable
     }
@@ -41,6 +44,7 @@ oo::define ::SWTBlackPaintable {
         [my jget basicSetColorUtil] setBasicColorP $graphics [my jget BLACK]
     }
 }
+jregisterclass {org.allbinary.game.layer.SWTBlackPaintable} ::SWTBlackPaintable
 
 namespace eval ::SWTBlackPaintable {
 }

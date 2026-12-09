@@ -23,7 +23,7 @@ oo::class create ::MyCanvas {
 }
 
 oo::define ::MyCanvas {
-    method initFields_MyCanvas {} {
+    method initDefaults_MyCanvas {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset canvasStrings {}
@@ -35,6 +35,8 @@ oo::define ::MyCanvas {
         my jset commandListener {}
         my jset paused false
         my jset touchME {}
+    }
+    method initFields_MyCanvas {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset canvasStrings [::CanvasStrings::getInstance]
@@ -44,13 +46,13 @@ oo::define ::MyCanvas {
         
         
         my jset commandListener [::NullCommandListener::staticGet_NULL_COMMAND_LISTENER]
-        my jset paused false
+        
         my jset touchME [::TouchJ2ME new]
         return
     }
     
-
     constructor {name childNameList} {
+        my initDefaults_MyCanvas
         next
         my initFields_MyCanvas
         [my jget logUtil] putF [[my jget commonStrings] jget CONSTRUCTOR] [self] [[my jget commonStrings] jget CONSTRUCTOR]
@@ -62,23 +64,27 @@ oo::define ::MyCanvas {
     
 
     method getWidth {} {
-        return [next]
+        return [my [jsupermethod [self class] getWidth]]
     }
     
 
     method getHeight {} {
-        return [next]
+        return [my [jsupermethod [self class] getHeight]]
     }
     
 
     method setFullScreenMode {mode} {
-        next $mode
+        my [jsupermethod [self class] setFullScreenMode] $mode
         [my jget displayInfo] update [self] [[my jget canvasStrings] jget SET_FULL_SCREEN_MODE]
     }
     
-
-    method sizeChanged {w h} {
+    method sizeChanged {args} {
+        if {[llength $args] == 2} {
+            lassign $args w h
         [my jget displayInfo] update [self] [[my jget canvasStrings] jget SIZE_CHANGED]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -95,27 +101,27 @@ oo::define ::MyCanvas {
     method addCommand {command} {
         if {[expr {![[my jget commandStack] contains $command]}]} {
             [my jget commandStack] push $command
-            next $command
+            my [jsupermethod [self class] addCommand] $command
         }
     }
     
 
     method removeCommand {command} {
         [my jget commandStack] removeElement $command
-        next $command
+        my [jsupermethod [self class] removeCommand] $command
     }
     
 
     method removeAllCommands {} {
         set size [[my jget commandStack] size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            next [[my jget commandStack] pop]
+            my [jsupermethod [self class] removeCommand] [[my jget commandStack] pop]
         }
     }
     
 
     method setCommandListener {l} {
-        next $l
+        my [jsupermethod [self class] setCommandListener] $l
         my jset commandListener $l
     }
     
@@ -159,8 +165,12 @@ oo::define ::MyCanvas {
     method paint {graphics} {
     }
     
-
-    method draw {graphics} {
+    method draw {args} {
+        if {[llength $args] == 1 && [joverload $args {Graphics}]} {
+            lassign $args graphics
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -209,6 +219,7 @@ oo::define ::MyCanvas {
     method nextSong {nextSongSound leftVolume rightVolume} {
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.MyCanvas} ::MyCanvas {::DisplayableInterface ::MyCommandInterface}
 
 namespace eval ::MyCanvas {
 }

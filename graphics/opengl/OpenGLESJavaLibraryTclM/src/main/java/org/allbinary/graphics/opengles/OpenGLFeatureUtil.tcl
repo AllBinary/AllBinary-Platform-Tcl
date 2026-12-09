@@ -22,21 +22,23 @@ oo::class create ::OpenGLFeatureUtil {
 }
 
 oo::define ::OpenGLFeatureUtil {
-    method initFields_OpenGLFeatureUtil {} {
+    method initDefaults_OpenGLFeatureUtil {} {
         my jset anyThreed false
+    }
+    method initFields_OpenGLFeatureUtil {} {
         
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_OpenGLFeatureUtil
         next
         my initFields_OpenGLFeatureUtil
         set openGLConfiguration [::OpenGLConfiguration::getInstance]
         set features [::Features::getInstance]
         set openGLFeatureFactory [::OpenGLFeatureFactory::getInstance]
-        my jset anyThreed [expr {[$openGLConfiguration isOpenGL] && ([expr {[$features isFeature [$openGLFeatureFactory jget OPENGL_2D_AND_3D]] || [$features isFeature [$openGLFeatureFactory jget OPENGL_3D]]}])}]
+        my jset anyThreed [expr {[$openGLConfiguration isOpenGL] && [expr {[$features isFeature [$openGLFeatureFactory jget OPENGL_2D_AND_3D]] || [$features isFeature [$openGLFeatureFactory jget OPENGL_3D]]}]}]
     }
     
 
@@ -44,6 +46,7 @@ oo::define ::OpenGLFeatureUtil {
         return [my jget anyThreed]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLFeatureUtil} ::OpenGLFeatureUtil
 
 namespace eval ::OpenGLFeatureUtil {
     variable instanceValue {}

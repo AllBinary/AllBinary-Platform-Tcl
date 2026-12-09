@@ -10,13 +10,16 @@ oo::class create ::TerrainEventListener {
 }
 
 oo::define ::TerrainEventListener {
-    method initFields_TerrainEventListener {} {
+    method initDefaults_TerrainEventListener {} {
         my jset list {}
+    }
+    method initFields_TerrainEventListener {} {
         my jset list [::BasicArrayListD new]
         return
     }
 
     constructor {} {
+        my initDefaults_TerrainEventListener
         next
         my initFields_TerrainEventListener
     }
@@ -37,6 +40,7 @@ oo::define ::TerrainEventListener {
         return [my jget list]
     }
 }
+jregisterclass {org.allbinary.game.terrain.TerrainEventListener} ::TerrainEventListener {::TerrainEventListenerInterface}
 
 namespace eval ::TerrainEventListener {
 }

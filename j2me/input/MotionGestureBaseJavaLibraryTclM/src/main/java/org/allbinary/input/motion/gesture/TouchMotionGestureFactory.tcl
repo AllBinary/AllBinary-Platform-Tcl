@@ -22,7 +22,7 @@ oo::class create ::TouchMotionGestureFactory {
 }
 
 oo::define ::TouchMotionGestureFactory {
-    method initFields_TouchMotionGestureFactory {} {
+    method initDefaults_TouchMotionGestureFactory {} {
         my jset LEFT {}
         my jset RIGHT {}
         my jset UP {}
@@ -37,6 +37,8 @@ oo::define ::TouchMotionGestureFactory {
         my jset SCROLL_DOWN {}
         my jset NO_MOTION {}
         my jset LAST_MOTION {}
+    }
+    method initFields_TouchMotionGestureFactory {} {
         
         
         
@@ -55,8 +57,8 @@ oo::define ::TouchMotionGestureFactory {
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchMotionGestureFactory
         next
         my initFields_TouchMotionGestureFactory
         set MAX [[::InputFactory::getInstance] jget MAX]
@@ -76,6 +78,7 @@ oo::define ::TouchMotionGestureFactory {
         my jset LAST_MOTION [::MotionGestureInput new [jint [expr {$MAX - 19}]] "Last Motion"]
     }
 }
+jregisterclass {org.allbinary.input.motion.gesture.TouchMotionGestureFactory} ::TouchMotionGestureFactory
 
 namespace eval ::TouchMotionGestureFactory {
     variable instanceValue {}

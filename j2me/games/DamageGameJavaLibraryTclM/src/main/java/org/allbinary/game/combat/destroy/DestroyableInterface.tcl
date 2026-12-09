@@ -22,15 +22,18 @@ oo::class create ::DestroyableInterface {
 }
 
 oo::define ::DestroyableInterface {
+    method initDefaults_DestroyableInterface {} {
+    }
     method initFields_DestroyableInterface {} {
         return
     }
     
 
     method isDestroyed {} {
-        error [jexception AbstractMethodError isDestroyed]
+        ::error [jexception AbstractMethodError isDestroyed]
     }
 }
+jregisterclass {org.allbinary.game.combat.destroy.DestroyableInterface} ::DestroyableInterface {::NamedInterface}
 
 namespace eval ::DestroyableInterface {
 }

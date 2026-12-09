@@ -23,14 +23,16 @@ oo::class create ::PlayerGameInputGameLayer {
 }
 
 oo::define ::PlayerGameInputGameLayer {
-    method initFields_PlayerGameInputGameLayer {} {
+    method initDefaults_PlayerGameInputGameLayer {} {
         my jset playerGameInput {}
+    }
+    method initFields_PlayerGameInputGameLayer {} {
         
         return
     }
     
-
     constructor {playerInputId} {
+        my initDefaults_PlayerGameInputGameLayer
         next [[::StringUtil::getInstance] jget EMPTY_STRING] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] 0 0] [::StaticViewPosition new 0 0 0]
         my initFields_PlayerGameInputGameLayer
         my jset playerGameInput [::PlayerGameInput new [my getGameKeyEventList] [::BasicArrayListD new] $playerInputId]
@@ -51,10 +53,15 @@ oo::define ::PlayerGameInputGameLayer {
     method processInput {myManager} {
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.layer.PlayerGameInputGameLayer} ::PlayerGameInputGameLayer {::PlayerGameInputCompositeInterface}
 
 namespace eval ::PlayerGameInputGameLayer {
 }

@@ -22,7 +22,7 @@ oo::class create ::BasicGroupFactory {
 }
 
 oo::define ::BasicGroupFactory {
-    method initFields_BasicGroupFactory {} {
+    method initDefaults_BasicGroupFactory {} {
         my jset NAME {}
         my jset NO_SUCH_GROUP {}
         my jset GOOD {}
@@ -33,25 +33,29 @@ oo::define ::BasicGroupFactory {
         my jset ENEMY_ARRAY {}
         my jset ENEMY_ON_LEVEL_ARRAY {}
         my jset NONE_ARRAY {}
+    }
+    method initFields_BasicGroupFactory {} {
         my jset NAME "GROUP_NAME"
         my jset NO_SUCH_GROUP "No Such Group: "
         my jset GOOD [::Group new "Good Guys" [jshort 0]]
         my jset ENEMY [::Group new "Bad Guys" [jshort 1]]
         my jset ENEMY_ON_LEVEL [::Group new "Bad Guys on Level" [jshort 2]]
         my jset NONE [::Group new "Not On A Team" [jshort 3]]
-        my jset GOOD_ARRAY [jarrayfrom [list [my jget GOOD]]]
-        my jset ENEMY_ARRAY [jarrayfrom [list [my jget ENEMY]]]
-        my jset ENEMY_ON_LEVEL_ARRAY [jarrayfrom [list [my jget ENEMY] [my jget ENEMY_ON_LEVEL]]]
-        my jset NONE_ARRAY [jarrayfrom [list [my jget NONE]]]
+        my jset GOOD_ARRAY [jarrayfrom [list [my jget GOOD]] {ClassOrInterfaceType}]
+        my jset ENEMY_ARRAY [jarrayfrom [list [my jget ENEMY]] {ClassOrInterfaceType}]
+        my jset ENEMY_ON_LEVEL_ARRAY [jarrayfrom [list [my jget ENEMY] [my jget ENEMY_ON_LEVEL]] {ClassOrInterfaceType}]
+        my jset NONE_ARRAY [jarrayfrom [list [my jget NONE]] {ClassOrInterfaceType}]
         return
     }
 
     constructor {} {
+        my initDefaults_BasicGroupFactory
         next
         my initFields_BasicGroupFactory
     }
     
 }
+jregisterclass {org.allbinary.game.identification.BasicGroupFactory} ::BasicGroupFactory
 
 namespace eval ::BasicGroupFactory {
     variable instanceValue {}

@@ -23,17 +23,20 @@ oo::class create ::ExplosionBasicSound {
 }
 
 oo::define ::ExplosionBasicSound {
+    method initDefaults_ExplosionBasicSound {} {
+    }
     method initFields_ExplosionBasicSound {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_ExplosionBasicSound
         next "resource:/wav/explosion.wav"
         my initFields_ExplosionBasicSound
     }
     
 }
+jregisterclass {org.allbinary.ag.weapon.media.audio.ExplosionBasicSound} ::ExplosionBasicSound
 
 namespace eval ::ExplosionBasicSound {
     variable soundInterfaceValue {}

@@ -22,16 +22,18 @@ oo::class create ::DropLayerFactory {
 }
 
 oo::define ::DropLayerFactory {
-    method initFields_DropLayerFactory {} {
+    method initDefaults_DropLayerFactory {} {
         my jset list {}
         my jset basicArrayListUtil {}
+    }
+    method initFields_DropLayerFactory {} {
         my jset list [::BasicArrayListD new]
         my jset basicArrayListUtil [::BasicArrayListUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_DropLayerFactory
         next
         my initFields_DropLayerFactory
     }
@@ -62,6 +64,7 @@ oo::define ::DropLayerFactory {
         return [my jget list]
     }
 }
+jregisterclass {org.allbinary.game.layer.drop.DropLayerFactory} ::DropLayerFactory
 
 namespace eval ::DropLayerFactory {
     variable DROP_LAYER_FACTORYValue {}

@@ -23,13 +23,15 @@ oo::class create ::ImageAnimationFactory {
 }
 
 oo::define ::ImageAnimationFactory {
+    method initDefaults_ImageAnimationFactory {} {
+    }
     method initFields_ImageAnimationFactory {} {
         return
     }
     
     
-
     constructor {image width height dx dy animationBehaviorFactory} {
+        my initDefaults_ImageAnimationFactory
         next $image [::PrimitiveIntUtil::getArrayInstance] $width $height $dx $dy $animationBehaviorFactory
         my initFields_ImageAnimationFactory
     }
@@ -47,6 +49,7 @@ oo::define ::ImageAnimationFactory {
         }
     }
 }
+jregisterclass {org.allbinary.animation.image.ImageAnimationFactory} ::ImageAnimationFactory
 
 namespace eval ::ImageAnimationFactory {
     proc createFactory {image} {

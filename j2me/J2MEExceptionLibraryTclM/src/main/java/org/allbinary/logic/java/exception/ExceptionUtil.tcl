@@ -23,17 +23,19 @@ oo::class create ::ExceptionUtil {
 }
 
 oo::define ::ExceptionUtil {
-    method initFields_ExceptionUtil {} {
+    method initDefaults_ExceptionUtil {} {
         my jset PRETEND_EXCEPTION {}
         my jset NONE {}
+    }
+    method initFields_ExceptionUtil {} {
         my jset PRETEND_EXCEPTION [jexception Exception "Not Really An Exception"]
         my jset NONE "No Stack Trace"
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_ExceptionUtil
         next
         my initFields_ExceptionUtil
     }
@@ -42,10 +44,11 @@ oo::define ::ExceptionUtil {
     method getStackTrace {e} {
         set bs [::ByteArrayOutputStream new]
         $e printStackTrace
-        set output [$bs toString]
+        set output [jstr $bs]
         return $output
     }
 }
+jregisterclass {org.allbinary.logic.java.exception.ExceptionUtil} ::ExceptionUtil
 
 namespace eval ::ExceptionUtil {
     variable instanceValue {}

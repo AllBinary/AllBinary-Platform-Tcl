@@ -23,12 +23,14 @@ oo::class create ::FallingPickupLayer {
 }
 
 oo::define ::FallingPickupLayer {
+    method initDefaults_FallingPickupLayer {} {
+    }
     method initFields_FallingPickupLayer {} {
         return
     }
     
-
     constructor {remoteInfo} {
+        my initDefaults_FallingPickupLayer
         next [::FallingPickupLayer::staticGet_NAME] $remoteInfo 0 [::CountedPickedUpLayerInterfaceFactory::staticGet_NULL_COUNTED_PICKUP_LAYER_FACTORY] [[::NullAnimationFactory::getFactoryInstance] getInstance 0] [::Rectangle new [[::PointFactory::getInstance] jget ZERO_ZERO] 0 0] [::ViewPosition::getInstanceD]
         my initFields_FallingPickupLayer
     }
@@ -43,6 +45,7 @@ oo::define ::FallingPickupLayer {
         return true
     }
 }
+jregisterclass {org.allbinary.game.ag.layer.pickup.FallingPickupLayer} ::FallingPickupLayer {::TickableInterface}
 
 namespace eval ::FallingPickupLayer {
     variable NAMEValue {}

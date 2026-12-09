@@ -22,15 +22,18 @@ oo::class create ::PressGameKeyEventListenerInterface {
 }
 
 oo::define ::PressGameKeyEventListenerInterface {
+    method initDefaults_PressGameKeyEventListenerInterface {} {
+    }
     method initFields_PressGameKeyEventListenerInterface {} {
         return
     }
     
 
     method onPressGameKeyEvent {gameKeyEvent} {
-        error [jexception AbstractMethodError onPressGameKeyEvent]
+        ::error [jexception AbstractMethodError onPressGameKeyEvent]
     }
 }
+jregisterclass {org.allbinary.game.input.event.PressGameKeyEventListenerInterface} ::PressGameKeyEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::PressGameKeyEventListenerInterface {
 }

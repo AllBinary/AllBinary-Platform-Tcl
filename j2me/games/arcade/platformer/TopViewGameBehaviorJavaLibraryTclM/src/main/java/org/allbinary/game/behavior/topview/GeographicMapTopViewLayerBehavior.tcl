@@ -23,12 +23,14 @@ oo::class create ::GeographicMapTopViewLayerBehavior {
 }
 
 oo::define ::GeographicMapTopViewLayerBehavior {
+    method initDefaults_GeographicMapTopViewLayerBehavior {} {
+    }
     method initFields_GeographicMapTopViewLayerBehavior {} {
         return
     }
     
-
     constructor {maxGravityActionIndex} {
+        my initDefaults_GeographicMapTopViewLayerBehavior
         next $maxGravityActionIndex
         my initFields_GeographicMapTopViewLayerBehavior
     }
@@ -48,17 +50,25 @@ oo::define ::GeographicMapTopViewLayerBehavior {
         return [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
     }
     
-
-    method gravity {velocityProperties geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition} {
+    method gravity {args} {
+        if {[llength $args] == 4} {
+            lassign $args velocityProperties geographicMapInterfaceArray geographicMapCellTypeArray geographicMapCellPosition
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method left {geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer} {
     }
     
-
-    method move {geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer x y} {
+    method move {args} {
+        if {[llength $args] == 6} {
+            lassign $args geographicMapInterfaceArray geographicMapCellTypeArray velocityProperties layer x y
         return false
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -95,6 +105,7 @@ oo::define ::GeographicMapTopViewLayerBehavior {
         return false
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.GeographicMapTopViewLayerBehavior} ::GeographicMapTopViewLayerBehavior
 
 namespace eval ::GeographicMapTopViewLayerBehavior {
 }

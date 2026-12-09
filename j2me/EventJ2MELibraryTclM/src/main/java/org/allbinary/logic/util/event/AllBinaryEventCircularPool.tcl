@@ -23,15 +23,17 @@ oo::class create ::AllBinaryEventCircularPool {
 }
 
 oo::define ::AllBinaryEventCircularPool {
+    method initDefaults_AllBinaryEventCircularPool {} {
+    }
     method initFields_AllBinaryEventCircularPool {} {
         return
     }
     
-
     constructor {max} {
+        my initDefaults_AllBinaryEventCircularPool
         next
         my initFields_AllBinaryEventCircularPool
-        my jset OBJECT_ARRAY [jarray $max {}]
+        my jset OBJECT_ARRAY [jarray $max {} {ClassOrInterfaceType}]
         my jset circularIndexUtil [::CircularIndexUtil::createInstance $max]
     }
     
@@ -44,6 +46,7 @@ oo::define ::AllBinaryEventCircularPool {
         }
     }
 }
+jregisterclass {org.allbinary.logic.util.event.AllBinaryEventCircularPool} ::AllBinaryEventCircularPool
 
 namespace eval ::AllBinaryEventCircularPool {
 }

@@ -22,11 +22,14 @@ oo::class create ::DemoSetup {
 }
 
 oo::define ::DemoSetup {
+    method initDefaults_DemoSetup {} {
+    }
     method initFields_DemoSetup {} {
         return
     }
 
     constructor {} {
+        my initDefaults_DemoSetup
         next
         my initFields_DemoSetup
     }
@@ -35,6 +38,7 @@ oo::define ::DemoSetup {
     method init {gameMidlet} {
     }
 }
+jregisterclass {org.allbinary.game.midlet.DemoSetup} ::DemoSetup
 
 namespace eval ::DemoSetup {
 }

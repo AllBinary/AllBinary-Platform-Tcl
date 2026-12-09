@@ -22,7 +22,7 @@ oo::class create ::TouchButtonRecognizer {
 }
 
 oo::define ::TouchButtonRecognizer {
-    method initFields_TouchButtonRecognizer {} {
+    method initDefaults_TouchButtonRecognizer {} {
         my jset logUtil {}
         my jset rectangleCollisionUtil {}
         my jset upGameKeyEventHandler {}
@@ -30,18 +30,20 @@ oo::define ::TouchButtonRecognizer {
         my jset lastPressedTouchButtonInput {}
         my jset currentlyPressedTouchButtonSingleton {}
         my jset releaseHelper {}
+    }
+    method initFields_TouchButtonRecognizer {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset rectangleCollisionUtil [::RectangleCollisionUtil::getInstance]
         my jset upGameKeyEventHandler [::UpGameKeyEventHandler::getInstance]
         my jset downGameKeyEventHandler [::DownGameKeyEventHandler::getInstance]
         my jset lastPressedTouchButtonInput [[::BasicTouchInputFactory::getInstance] jget NONE]
         my jset currentlyPressedTouchButtonSingleton [::CurrentlyPressedTouchButtonSingleton::getInstance]
-        my jset releaseHelper {}
+        
         return
     }
     
-
     constructor {} {
+        my initDefaults_TouchButtonRecognizer
         next
         my initFields_TouchButtonRecognizer
         if {[[::TouchScreenFactory::getInstance] isMultiTouch]} {
@@ -114,6 +116,7 @@ oo::define ::TouchButtonRecognizer {
         return false
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonRecognizer} ::TouchButtonRecognizer
 
 namespace eval ::TouchButtonRecognizer {
 }

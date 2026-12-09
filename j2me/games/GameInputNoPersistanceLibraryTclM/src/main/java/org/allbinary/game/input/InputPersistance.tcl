@@ -24,14 +24,16 @@ oo::class create ::InputPersistance {
 }
 
 oo::define ::InputPersistance {
-    method initFields_InputPersistance {} {
+    method initDefaults_InputPersistance {} {
         my jset hashtableUtil {}
+    }
+    method initFields_InputPersistance {} {
         my jset hashtableUtil [::HashtableUtil::getInstance]
         return
     }
     
-
     constructor {name} {
+        my initDefaults_InputPersistance
         next $name
         my initFields_InputPersistance
     }
@@ -47,7 +49,7 @@ oo::define ::InputPersistance {
         while {[$recordEnum hasNextElement]} {
             set id [$recordEnum nextRecordId]
             $stringBuffer delete 0 [$stringBuffer length]
-            [my jget logUtil] putF [[[$stringBuffer append [[my jget persistanceStrings] jget LOADING_ID]] appendint $id] toString] [self] [[my jget persistanceStrings] jget LOAD_ALL]
+            [my jget logUtil] putF [jstr [[$stringBuffer append [[my jget persistanceStrings] jget LOADING_ID]] appendint $id]] [self] [[my jget persistanceStrings] jget LOAD_ALL]
             set hashtable [[::StdUtil::getInstance] createHashtable]
             [my jget valueList] add $hashtable
             [my jget idList] add [$smallIntegerSingletonFactory getAt $id]
@@ -57,7 +59,7 @@ oo::define ::InputPersistance {
     
 
     method save {abeClientInformation hashtable} {
-        ::PreLogUtil::put [[[[::StringMaker new] append [[my jget persistanceStrings] jget NOT_SAVING]] append [[::StringUtil::getInstance] toString1 $hashtable]] toString] [self] [[my jget commonStrings] jget SAVE]
+        ::PreLogUtil::put [jstr [[[::StringMaker new] append [[my jget persistanceStrings] jget NOT_SAVING]] append [[::StringUtil::getInstance] toString1 $hashtable]]] [self] [[my jget commonStrings] jget SAVE]
         set recordStore [::RecordStore::openRecordStore [my getRecordId $abeClientInformation] true]
         set gameActionInput {}
         set list {}
@@ -74,6 +76,7 @@ oo::define ::InputPersistance {
         $recordStore closeRecordStore
     }
 }
+jregisterclass {org.allbinary.game.input.InputPersistance} ::InputPersistance
 
 namespace eval ::InputPersistance {
 }

@@ -22,30 +22,33 @@ oo::class create ::ScalableListener {
 }
 
 oo::define ::ScalableListener {
+    method initDefaults_ScalableListener {} {
+    }
     method initFields_ScalableListener {} {
         return
     }
     
 
     method getRatio {ratio} {
-        error [jexception AbstractMethodError getRatio]
+        ::error [jexception AbstractMethodError getRatio]
     }
     
 
     method getLeft {xOffset} {
-        error [jexception AbstractMethodError getLeft]
+        ::error [jexception AbstractMethodError getLeft]
     }
     
 
     method getTop {yOffset} {
-        error [jexception AbstractMethodError getTop]
+        ::error [jexception AbstractMethodError getTop]
     }
     
 
     method scale {ratio} {
-        error [jexception AbstractMethodError scale]
+        ::error [jexception AbstractMethodError scale]
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.ScalableListener} ::ScalableListener
 
 namespace eval ::ScalableListener {
 }

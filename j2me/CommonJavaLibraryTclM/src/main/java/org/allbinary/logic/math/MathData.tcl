@@ -22,13 +22,15 @@ oo::class create ::MathData {
 }
 
 oo::define ::MathData {
-    method initFields_MathData {} {
+    method initDefaults_MathData {} {
         my jset EQUALS {}
         my jset PLUS {}
         my jset GREATER_THAN {}
         my jset MINUS {}
         my jset DIVIDE {}
         my jset MULTIPLY {}
+    }
+    method initFields_MathData {} {
         
         my jset PLUS "+"
         my jset GREATER_THAN ">"
@@ -39,8 +41,8 @@ oo::define ::MathData {
     }
     
     
-
     constructor {} {
+        my initDefaults_MathData
         next
         my initFields_MathData
         set commonSeps [::CommonSeps::getInstance]
@@ -50,6 +52,7 @@ oo::define ::MathData {
         my jset MULTIPLY [[::CommonPhoneStrings::getInstance] jget STAR]
     }
 }
+jregisterclass {org.allbinary.logic.math.MathData} ::MathData
 
 namespace eval ::MathData {
     variable instanceValue {}

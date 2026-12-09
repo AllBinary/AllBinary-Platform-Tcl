@@ -23,14 +23,16 @@ oo::class create ::ArrayAI {
 }
 
 oo::define ::ArrayAI {
-    method initFields_ArrayAI {} {
+    method initDefaults_ArrayAI {} {
         my jset artificialIntelligenceInterfaceArray {}
+    }
+    method initFields_ArrayAI {} {
         
         return
     }
     
-
     constructor {artificialIntelligenceInterface ownerLayerInterface gameInput} {
+        my initDefaults_ArrayAI
         next $ownerLayerInterface $gameInput
         my initFields_ArrayAI
         my jset artificialIntelligenceInterfaceArray $artificialIntelligenceInterface
@@ -49,6 +51,7 @@ oo::define ::ArrayAI {
         return [my jget artificialIntelligenceInterfaceArray]
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.ArrayAI} ::ArrayAI
 
 namespace eval ::ArrayAI {
 }

@@ -22,18 +22,22 @@ oo::class create ::LastFetchHighScoresFactory {
 }
 
 oo::define ::LastFetchHighScoresFactory {
-    method initFields_LastFetchHighScoresFactory {} {
+    method initDefaults_LastFetchHighScoresFactory {} {
         my jset highScoresArray {}
+    }
+    method initFields_LastFetchHighScoresFactory {} {
         my jset highScoresArray [[::NoHighScoresFactory::getInstance] jget NO_HIGH_SCORES]
         return
     }
 
     constructor {} {
+        my initDefaults_LastFetchHighScoresFactory
         next
         my initFields_LastFetchHighScoresFactory
     }
     
 }
+jregisterclass {org.allbinary.game.score.LastFetchHighScoresFactory} ::LastFetchHighScoresFactory
 
 namespace eval ::LastFetchHighScoresFactory {
     variable instanceValue {}

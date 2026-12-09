@@ -22,10 +22,12 @@ oo::class create ::MyFormUtil {
 }
 
 oo::define ::MyFormUtil {
-    method initFields_MyFormUtil {} {
+    method initDefaults_MyFormUtil {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset popupMenuRectangle {}
+    }
+    method initFields_MyFormUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset popupMenuRectangle [::RectangleFactory::staticGet_SINGLETON]
@@ -33,6 +35,7 @@ oo::define ::MyFormUtil {
     }
 
     constructor {} {
+        my initDefaults_MyFormUtil
         next
         my initFields_MyFormUtil
     }
@@ -48,9 +51,9 @@ oo::define ::MyFormUtil {
         set width [::MyFontProcessor::defaultStringWidth $font $TOTAL_CHAR_WIDTH]
         set pointFactory [::PointFactory::getInstance]
         if {[expr {[$displayInfo getLastHeight] < 320}]} {
-            my jset popupMenuRectangle [::Rectangle new [$pointFactory createXY 0 25] $width [expr {([expr {[$font getHeight] * 4}]) + 2}]]
+            my jset popupMenuRectangle [::Rectangle new [$pointFactory createXY 0 25] $width [jint [expr {[jint [expr {[$font getHeight] * 4}]] + 2}]]]
         } else {
-            my jset popupMenuRectangle [::Rectangle new [$pointFactory createXY 0 [expr {[$displayInfo getLastHalfHeight] - 70}]] $width ([expr {[$font getHeight] * 5}])]
+            my jset popupMenuRectangle [::Rectangle new [$pointFactory createXY 0 [jint [expr {[$displayInfo getLastHalfHeight] - 70}]]] $width [jint [expr {[$font getHeight] * 5}]]]
         }
     }
     
@@ -59,6 +62,7 @@ oo::define ::MyFormUtil {
         return [my jget popupMenuRectangle]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.MyFormUtil} ::MyFormUtil
 
 namespace eval ::MyFormUtil {
     variable instanceValue {}

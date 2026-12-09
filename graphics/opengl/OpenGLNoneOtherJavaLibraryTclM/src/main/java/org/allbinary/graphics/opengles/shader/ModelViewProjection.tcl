@@ -22,11 +22,14 @@ oo::class create ::ModelViewProjection {
 }
 
 oo::define ::ModelViewProjection {
+    method initDefaults_ModelViewProjection {} {
+    }
     method initFields_ModelViewProjection {} {
         return
     }
 
     constructor {} {
+        my initDefaults_ModelViewProjection
         next
         my initFields_ModelViewProjection
     }
@@ -37,6 +40,7 @@ oo::define ::ModelViewProjection {
         return [[::NullUtil::getInstance] jget NULL_FLOAT_ARRAY]
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.shader.ModelViewProjection} ::ModelViewProjection
 
 namespace eval ::ModelViewProjection {
     variable instanceValue {}

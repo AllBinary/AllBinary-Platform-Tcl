@@ -23,12 +23,14 @@ oo::class create ::GameMidletEventHandler {
 }
 
 oo::define ::GameMidletEventHandler {
+    method initDefaults_GameMidletEventHandler {} {
+    }
     method initFields_GameMidletEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameMidletEventHandler
         next
         my initFields_GameMidletEventHandler
     }
@@ -40,6 +42,7 @@ oo::define ::GameMidletEventHandler {
         $gameMidletEventListener onGameEnd $eventObject
     }
 }
+jregisterclass {org.allbinary.game.midlet.GameMidletEventHandler} ::GameMidletEventHandler
 
 namespace eval ::GameMidletEventHandler {
     variable gameKeyEventHandlerValue {}

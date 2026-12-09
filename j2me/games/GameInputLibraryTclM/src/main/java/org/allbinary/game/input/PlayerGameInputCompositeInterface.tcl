@@ -22,15 +22,18 @@ oo::class create ::PlayerGameInputCompositeInterface {
 }
 
 oo::define ::PlayerGameInputCompositeInterface {
+    method initDefaults_PlayerGameInputCompositeInterface {} {
+    }
     method initFields_PlayerGameInputCompositeInterface {} {
         return
     }
     
 
     method getPlayerGameInput {} {
-        error [jexception AbstractMethodError getPlayerGameInput]
+        ::error [jexception AbstractMethodError getPlayerGameInput]
     }
 }
+jregisterclass {org.allbinary.game.input.PlayerGameInputCompositeInterface} ::PlayerGameInputCompositeInterface {::GameInputInterface}
 
 namespace eval ::PlayerGameInputCompositeInterface {
 }

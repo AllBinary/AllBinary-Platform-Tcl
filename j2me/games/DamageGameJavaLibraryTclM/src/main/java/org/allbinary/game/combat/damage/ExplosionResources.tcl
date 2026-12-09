@@ -22,11 +22,13 @@ oo::class create ::ExplosionResources {
 }
 
 oo::define ::ExplosionResources {
-    method initFields_ExplosionResources {} {
+    method initDefaults_ExplosionResources {} {
         my jset EXPLOSION_90_RESOURCE {}
         my jset EXPLOSION_60_RESOURCE {}
         my jset HALF_EXPLOSION_RESOURCE {}
         my jset THIRD_EXPLOSION_RESOURCE {}
+    }
+    method initFields_ExplosionResources {} {
         my jset EXPLOSION_90_RESOURCE "/explosion_sprite_90_by_90.png"
         my jset EXPLOSION_60_RESOURCE "/explosion_sprite_60_by_60.png"
         my jset HALF_EXPLOSION_RESOURCE "/explosion_sprite_30_by_30.png"
@@ -35,12 +37,13 @@ oo::define ::ExplosionResources {
     }
     
     
-
     constructor {} {
+        my initDefaults_ExplosionResources
         next
         my initFields_ExplosionResources
     }
 }
+jregisterclass {org.allbinary.game.combat.damage.ExplosionResources} ::ExplosionResources
 
 namespace eval ::ExplosionResources {
     variable instanceValue {}

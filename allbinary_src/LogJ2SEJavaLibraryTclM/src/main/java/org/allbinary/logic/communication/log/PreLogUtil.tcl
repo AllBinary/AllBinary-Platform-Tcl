@@ -23,12 +23,14 @@ oo::class create ::PreLogUtil {
 }
 
 oo::define ::PreLogUtil {
+    method initDefaults_PreLogUtil {} {
+    }
     method initFields_PreLogUtil {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_PreLogUtil
         next
         my initFields_PreLogUtil
     }
@@ -37,6 +39,7 @@ oo::define ::PreLogUtil {
     
     
 }
+jregisterclass {org.allbinary.logic.communication.log.PreLogUtil} ::PreLogUtil
 
 namespace eval ::PreLogUtil {
     variable LOG_SUCCESSValue {}

@@ -23,18 +23,20 @@ oo::class create ::TerrainPatrolAI {
 }
 
 oo::define ::TerrainPatrolAI {
-    method initFields_TerrainPatrolAI {} {
+    method initDefaults_TerrainPatrolAI {} {
         my jset terrainEventListener {}
         my jset DOWN {}
         my jset CLIFF {}
+    }
+    method initFields_TerrainPatrolAI {} {
         my jset terrainEventListener [::TerrainEventListener new]
         my jset DOWN [[::AngleFactory::getInstance] jget DOWN]
         my jset CLIFF [::BasicTerrainInfo new [my jget DOWN]]
         return
     }
     
-
     constructor {hashtable ownerLayerInterface gameInput} {
+        my initDefaults_TerrainPatrolAI
         next $hashtable $ownerLayerInterface $gameInput
         my initFields_TerrainPatrolAI
         [::TerrainEventHandler::getInstance $ownerLayerInterface] addListener [my jget terrainEventListener]
@@ -43,7 +45,7 @@ oo::define ::TerrainPatrolAI {
     
 
     method update {} {
-        next
+        my [jsupermethod [self class] update]
         my changeDirectionIfCliffReached
     }
     
@@ -65,6 +67,7 @@ oo::define ::TerrainPatrolAI {
         }
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.scroller.TerrainPatrolAI} ::TerrainPatrolAI
 
 namespace eval ::TerrainPatrolAI {
 }

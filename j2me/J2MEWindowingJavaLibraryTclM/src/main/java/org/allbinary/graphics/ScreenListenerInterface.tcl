@@ -22,20 +22,23 @@ oo::class create ::ScreenListenerInterface {
 }
 
 oo::define ::ScreenListenerInterface {
+    method initDefaults_ScreenListenerInterface {} {
+    }
     method initFields_ScreenListenerInterface {} {
         return
     }
     
 
     method onFullScreen {isFullScreen} {
-        error [jexception AbstractMethodError onFullScreen]
+        ::error [jexception AbstractMethodError onFullScreen]
     }
     
 
     method onFullScreenDisplay {} {
-        error [jexception AbstractMethodError onFullScreenDisplay]
+        ::error [jexception AbstractMethodError onFullScreenDisplay]
     }
 }
+jregisterclass {org.allbinary.graphics.ScreenListenerInterface} ::ScreenListenerInterface
 
 namespace eval ::ScreenListenerInterface {
 }

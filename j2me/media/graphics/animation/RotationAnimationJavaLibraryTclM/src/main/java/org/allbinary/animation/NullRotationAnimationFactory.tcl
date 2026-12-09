@@ -22,16 +22,18 @@ oo::class create ::NullRotationAnimationFactory {
 }
 
 oo::define ::NullRotationAnimationFactory {
-    method initFields_NullRotationAnimationFactory {} {
+    method initDefaults_NullRotationAnimationFactory {} {
         my jset NULL_ROTATION_ANIMATION_ARRAY {}
         my jset NULL_ANIMATION {}
-        my jset NULL_ROTATION_ANIMATION_ARRAY [jarray 0 {}]
+    }
+    method initFields_NullRotationAnimationFactory {} {
+        my jset NULL_ROTATION_ANIMATION_ARRAY [jarray 0 {} {ClassOrInterfaceType}]
         my jset NULL_ANIMATION [::NullRotationAnimation2 new]
         return
     }
     
-
     constructor {} {
+        my initDefaults_NullRotationAnimationFactory
         next
         my initFields_NullRotationAnimationFactory
     }
@@ -51,6 +53,7 @@ oo::define ::NullRotationAnimationFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.NullRotationAnimationFactory} ::NullRotationAnimationFactory {::AnimationInterfaceFactoryInterface ::ProceduralAnimationInterfaceFactoryInterface}
 
 namespace eval ::NullRotationAnimationFactory {
     variable NULL_ROTATION_ANIMATION_FACTORYValue {}

@@ -22,15 +22,18 @@ oo::class create ::VehiclePropertiesCompositeInterface {
 }
 
 oo::define ::VehiclePropertiesCompositeInterface {
+    method initDefaults_VehiclePropertiesCompositeInterface {} {
+    }
     method initFields_VehiclePropertiesCompositeInterface {} {
         return
     }
     
 
     method getVehicleProperties {} {
-        error [jexception AbstractMethodError getVehicleProperties]
+        ::error [jexception AbstractMethodError getVehicleProperties]
     }
 }
+jregisterclass {org.allbinary.game.layer.VehiclePropertiesCompositeInterface} ::VehiclePropertiesCompositeInterface
 
 namespace eval ::VehiclePropertiesCompositeInterface {
 }

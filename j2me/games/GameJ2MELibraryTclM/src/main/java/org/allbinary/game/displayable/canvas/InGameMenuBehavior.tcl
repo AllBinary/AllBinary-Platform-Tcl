@@ -23,46 +23,74 @@ oo::class create ::InGameMenuBehavior {
 }
 
 oo::define ::InGameMenuBehavior {
+    method initDefaults_InGameMenuBehavior {} {
+    }
     method initFields_InGameMenuBehavior {} {
         return
     }
 
     constructor {} {
+        my initDefaults_InGameMenuBehavior
         next
         my initFields_InGameMenuBehavior
     }
     
     
-
-    method onDisplayChangeEvent {allBinaryGameCanvas displayChangeEvent} {
+    method onDisplayChangeEvent {args} {
+        if {[llength $args] == 2} {
+            lassign $args allBinaryGameCanvas displayChangeEvent
         $allBinaryGameCanvas updateMenuFromEvent $displayChangeEvent
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method initSpecialPaint {allBinaryGameCanvas} {
+    method initSpecialPaint {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         $allBinaryGameCanvas setNonBotPaintableP [::GameCanvasNonBotPaintable new $allBinaryGameCanvas]
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method initMenu {allBinaryGameCanvas} {
+    method initMenu {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         $allBinaryGameCanvas initMenu2
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method updateMenu {allBinaryGameCanvas} {
+    method updateMenu {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         $allBinaryGameCanvas initMenu2
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method popupMenu {allBinaryGameCanvas} {
+    method popupMenu {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         $allBinaryGameCanvas popupMenu2
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method closeMenu {allBinaryGameCanvas} {
+    method closeMenu {args} {
+        if {[llength $args] == 1} {
+            lassign $args allBinaryGameCanvas
         $allBinaryGameCanvas closeMenu2
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.InGameMenuBehavior} ::InGameMenuBehavior
 
 namespace eval ::InGameMenuBehavior {
     variable instanceCValue {}

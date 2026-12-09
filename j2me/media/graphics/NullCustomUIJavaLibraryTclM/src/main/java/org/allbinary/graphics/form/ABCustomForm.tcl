@@ -11,23 +11,25 @@ oo::class create ::ABCustomForm {
 }
 
 oo::define ::ABCustomForm {
-    method initFields_ABCustomForm {} {
+    method initDefaults_ABCustomForm {} {
         my jset logUtil {}
         my jset commonStrings {}
+    }
+    method initFields_ABCustomForm {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
     
-
     constructor {title items backgroundBasicColor foregroundBasicColor} {
+        my initDefaults_ABCustomForm
         next
         my initFields_ABCustomForm
     }
     
 
     method getAllitems {} {
-        return [jarray 0 {}]
+        return [jarray 0 {} {ClassOrInterfaceType}]
     }
     
 
@@ -48,8 +50,12 @@ oo::define ::ABCustomForm {
     method deleteAll {} {
     }
     
-
-    method delete {itemNum} {
+    method delete {args} {
+        if {[llength $args] == 1} {
+            lassign $args itemNum
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -61,22 +67,34 @@ oo::define ::ABCustomForm {
     method insert {itemNum item} {
     }
     
-
-    method set {itemNum item} {
+    method set {args} {
+        if {[llength $args] == 2} {
+            lassign $args itemNum item
+            return
+        }
+        return [next {*}$args]
     }
     
-
-    method get {itemNum} {
+    method get {args} {
+        if {[llength $args] == 1} {
+            lassign $args itemNum
         return [::ABCustomItem::getNullInstance]
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method getWidth {} {
-        error [jexception RuntimeException {}]
+        ::error [jexception RuntimeException {}]
     }
     
-
-    method paint {graphics} {
+    method paint {args} {
+        if {[llength $args] == 1} {
+            lassign $args graphics
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -84,6 +102,7 @@ oo::define ::ABCustomForm {
         return [[::StringUtil::getInstance] jget EMPTY_STRING]
     }
 }
+jregisterclass {org.allbinary.graphics.form.ABCustomForm} ::ABCustomForm
 
 namespace eval ::ABCustomForm {
 }

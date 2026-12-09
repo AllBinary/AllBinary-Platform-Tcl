@@ -22,11 +22,14 @@ oo::class create ::OpenGLOptions {
 }
 
 oo::define ::OpenGLOptions {
+    method initDefaults_OpenGLOptions {} {
+    }
     method initFields_OpenGLOptions {} {
         return
     }
 
     constructor {} {
+        my initDefaults_OpenGLOptions
         next
         my initFields_OpenGLOptions
     }
@@ -49,6 +52,7 @@ oo::define ::OpenGLOptions {
         }
     }
 }
+jregisterclass {org.allbinary.graphics.opengles.OpenGLOptions} ::OpenGLOptions
 
 namespace eval ::OpenGLOptions {
 }

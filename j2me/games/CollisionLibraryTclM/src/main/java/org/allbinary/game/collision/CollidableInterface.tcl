@@ -22,30 +22,33 @@ oo::class create ::CollidableInterface {
 }
 
 oo::define ::CollidableInterface {
+    method initDefaults_CollidableInterface {} {
+    }
     method initFields_CollidableInterface {} {
         return
     }
     
 
     method isCollidable {ownerLayer} {
-        error [jexception AbstractMethodError isCollidable]
+        ::error [jexception AbstractMethodError isCollidable]
     }
     
 
     method isCollision {ownerLayer collidableInterfaceCompositeInterface} {
-        error [jexception AbstractMethodError isCollision]
+        ::error [jexception AbstractMethodError isCollision]
     }
     
 
     method collide {ownerLayer collidableInterfaceCompositeInterface} {
-        error [jexception AbstractMethodError collide]
+        ::error [jexception AbstractMethodError collide]
     }
     
 
     method getCollisionTypeWith {layerInterface} {
-        error [jexception AbstractMethodError getCollisionTypeWith]
+        ::error [jexception AbstractMethodError getCollisionTypeWith]
     }
 }
+jregisterclass {org.allbinary.game.collision.CollidableInterface} ::CollidableInterface {::NamedInterface}
 
 namespace eval ::CollidableInterface {
 }

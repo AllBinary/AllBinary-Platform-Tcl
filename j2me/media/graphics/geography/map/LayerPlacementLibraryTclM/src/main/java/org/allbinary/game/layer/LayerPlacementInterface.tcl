@@ -22,30 +22,33 @@ oo::class create ::LayerPlacementInterface {
 }
 
 oo::define ::LayerPlacementInterface {
+    method initDefaults_LayerPlacementInterface {} {
+    }
     method initFields_LayerPlacementInterface {} {
         return
     }
     
 
     method getWidth {} {
-        error [jexception AbstractMethodError getWidth]
+        ::error [jexception AbstractMethodError getWidth]
     }
     
 
     method getHeight {} {
-        error [jexception AbstractMethodError getHeight]
+        ::error [jexception AbstractMethodError getHeight]
     }
     
 
     method getLayerType {} {
-        error [jexception AbstractMethodError getLayerType]
+        ::error [jexception AbstractMethodError getLayerType]
     }
     
 
     method getInstance {} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.game.layer.LayerPlacementInterface} ::LayerPlacementInterface
 
 namespace eval ::LayerPlacementInterface {
 }

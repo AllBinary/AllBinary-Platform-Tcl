@@ -22,16 +22,18 @@ oo::class create ::AllBinarySensor {
 }
 
 oo::define ::AllBinarySensor {
-    method initFields_AllBinarySensor {} {
+    method initDefaults_AllBinarySensor {} {
         my jset logUtil {}
         my jset commonStrings {}
+    }
+    method initFields_AllBinarySensor {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_AllBinarySensor
         next
         my initFields_AllBinarySensor
     }
@@ -61,6 +63,7 @@ oo::define ::AllBinarySensor {
         ::ForcedLogUtil::log [[my jget commonStrings] jget NOT_IMPLEMENTED] [self]
     }
 }
+jregisterclass {org.allbinary.input.AllBinarySensor} ::AllBinarySensor {::AllBinarySensorListener}
 
 namespace eval ::AllBinarySensor {
     variable NULL_ALLBINARY_SENSORValue {}

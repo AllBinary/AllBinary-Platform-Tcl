@@ -22,11 +22,14 @@ oo::class create ::J2SEMath {
 }
 
 oo::define ::J2SEMath {
+    method initDefaults_J2SEMath {} {
+    }
     method initFields_J2SEMath {} {
         return
     }
 
     constructor {} {
+        my initDefaults_J2SEMath
         next
         my initFields_J2SEMath
     }
@@ -39,14 +42,15 @@ oo::define ::J2SEMath {
     
 
     method abs {value} {
-        return [expr {([expr {$value < 0.0}]) ? [expr {-$value}] : $value}]
+        return [expr {[expr {$value < 0.0}] ? [expr {-$value}] : $value}]
     }
     
 
     method absdouble {value} {
-        return [expr {([expr {$value < 0.0}]) ? [expr {-$value}] : $value}]
+        return [expr {[expr {$value < 0.0}] ? [expr {-$value}] : $value}]
     }
 }
+jregisterclass {org.allbinary.logic.math.J2SEMath} ::J2SEMath
 
 namespace eval ::J2SEMath {
     variable instanceValue {}

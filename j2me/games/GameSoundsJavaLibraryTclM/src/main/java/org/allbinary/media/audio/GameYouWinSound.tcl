@@ -24,17 +24,20 @@ oo::class create ::GameYouWinSound {
 }
 
 oo::define ::GameYouWinSound {
+    method initDefaults_GameYouWinSound {} {
+    }
     method initFields_GameYouWinSound {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GameYouWinSound
         next "resource:/wav/youwin.wav"
         my initFields_GameYouWinSound
     }
     
 }
+jregisterclass {org.allbinary.media.audio.GameYouWinSound} ::GameYouWinSound
 
 namespace eval ::GameYouWinSound {
     variable soundInterfaceValue {}

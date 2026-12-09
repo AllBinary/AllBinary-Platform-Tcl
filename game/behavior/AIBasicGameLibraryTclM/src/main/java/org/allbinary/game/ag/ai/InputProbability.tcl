@@ -22,11 +22,13 @@ oo::class create ::InputProbability {
 }
 
 oo::define ::InputProbability {
-    method initFields_InputProbability {} {
+    method initDefaults_InputProbability {} {
         my jset likelyhoodIntegerArray {}
         my jset repeatLikelyhoodIntegerArray {}
         my jset max 0
         my jset timeDelayHelper {}
+    }
+    method initFields_InputProbability {} {
         
         
         
@@ -34,8 +36,8 @@ oo::define ::InputProbability {
         return
     }
     
-
     constructor {likelyhoodIntegerArray repeatLikelyhoodIntegerArray max timeDelayHelper} {
+        my initDefaults_InputProbability
         next
         my initFields_InputProbability
         my jset likelyhoodIntegerArray $likelyhoodIntegerArray
@@ -71,6 +73,7 @@ oo::define ::InputProbability {
         return $hashtable
     }
 }
+jregisterclass {org.allbinary.game.ag.ai.InputProbability} ::InputProbability
 
 namespace eval ::InputProbability {
     variable INPUT_PROBABILITYValue {}

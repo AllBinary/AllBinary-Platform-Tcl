@@ -70,14 +70,11 @@ oo::define ::GameDifficultyOptions {
         my setCommandListener $cmdListener
     }
     
-    method update {args} {
-        if {[llength $args] == 0} {
+
+    method update {} {
         my deleteAll
         my add [my jget list] "Difficulty" [::Choice::staticGet_EXCLUSIVE]
         my [jsupermethod [self class] update]
-            return
-        }
-        return [next {*}$args]
     }
     
     method add {args} {

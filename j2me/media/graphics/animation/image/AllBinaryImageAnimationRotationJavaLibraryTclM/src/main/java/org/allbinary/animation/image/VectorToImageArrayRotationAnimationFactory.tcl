@@ -23,26 +23,31 @@ oo::class create ::VectorToImageArrayRotationAnimationFactory {
 }
 
 oo::define ::VectorToImageArrayRotationAnimationFactory {
-    method initFields_VectorToImageArrayRotationAnimationFactory {} {
+    method initDefaults_VectorToImageArrayRotationAnimationFactory {} {
         my jset imageArray {}
         my jset angleIncrement 0
+    }
+    method initFields_VectorToImageArrayRotationAnimationFactory {} {
         my jset imageArray [::NullImage::staticGet_NULL_IMAGE_ARRAY]
-        my jset angleIncrement 0
+        
         return
     }
     
-
     constructor {vectorInfo basicColor animationBehaviorFactory} {
+        my initDefaults_VectorToImageArrayRotationAnimationFactory
         next [[::AnimationFrameToImageUtil::getInstance] getInstanceTranslate [$vectorInfo getWidth] [$vectorInfo getHeight] [::VectorAnimation::createVectorAnimation [$vectorInfo getPoints] $basicColor [$animationBehaviorFactory getOrCreateInstance]]] [::PrimitiveIntUtil::getArrayInstance] 0 0 0 0 $animationBehaviorFactory
         my initFields_VectorToImageArrayRotationAnimationFactory
         my init
     }
     
-
-    method init {} {
+    method init {args} {
+        if {[llength $args] == 0} {
         set angleFactory [::AngleFactory::getInstance]
-        my jset angleIncrement [expr {[$angleFactory jget TOTAL_ANGLE] / [[::GameConfigurationCentral::getInstance] getGameControlFidelity]}]
+        my jset angleIncrement [jdiv [jint [$angleFactory jget TOTAL_ANGLE]] [[::GameConfigurationCentral::getInstance] getGameControlFidelity]]
         my jset imageArray [[::ImageToRotationImageArrayUtil::getInstance] generate [my getImage] [my getAngleIncrement] [jint [$angleFactory jget TOTAL_ANGLE]]]
+            return
+        }
+        return [next {*}$args]
     }
     
 
@@ -63,6 +68,7 @@ oo::define ::VectorToImageArrayRotationAnimationFactory {
     method setInitialScale {scaleProperties} {
     }
 }
+jregisterclass {org.allbinary.animation.image.VectorToImageArrayRotationAnimationFactory} ::VectorToImageArrayRotationAnimationFactory
 
 namespace eval ::VectorToImageArrayRotationAnimationFactory {
 }

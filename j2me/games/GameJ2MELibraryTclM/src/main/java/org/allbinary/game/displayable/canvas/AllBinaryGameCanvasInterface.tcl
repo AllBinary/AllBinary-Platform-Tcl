@@ -22,15 +22,18 @@ oo::class create ::AllBinaryGameCanvasInterface {
 }
 
 oo::define ::AllBinaryGameCanvasInterface {
+    method initDefaults_AllBinaryGameCanvasInterface {} {
+    }
     method initFields_AllBinaryGameCanvasInterface {} {
         return
     }
     
 
     method getLayerManager {} {
-        error [jexception AbstractMethodError getLayerManager]
+        ::error [jexception AbstractMethodError getLayerManager]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.AllBinaryGameCanvasInterface} ::AllBinaryGameCanvasInterface {::DisplayableInterface}
 
 namespace eval ::AllBinaryGameCanvasInterface {
 }

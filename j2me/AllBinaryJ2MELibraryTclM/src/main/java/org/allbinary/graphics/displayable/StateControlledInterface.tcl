@@ -22,15 +22,18 @@ oo::class create ::StateControlledInterface {
 }
 
 oo::define ::StateControlledInterface {
+    method initDefaults_StateControlledInterface {} {
+    }
     method initFields_StateControlledInterface {} {
         return
     }
     
 
     method setState {state} {
-        error [jexception AbstractMethodError setState]
+        ::error [jexception AbstractMethodError setState]
     }
 }
+jregisterclass {org.allbinary.graphics.displayable.StateControlledInterface} ::StateControlledInterface
 
 namespace eval ::StateControlledInterface {
 }

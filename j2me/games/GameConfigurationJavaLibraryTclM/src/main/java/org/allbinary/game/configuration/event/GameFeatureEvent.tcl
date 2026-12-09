@@ -23,14 +23,16 @@ oo::class create ::GameFeatureEvent {
 }
 
 oo::define ::GameFeatureEvent {
-    method initFields_GameFeatureEvent {} {
+    method initDefaults_GameFeatureEvent {} {
         my jset whatChanged {}
+    }
+    method initFields_GameFeatureEvent {} {
         
         return
     }
     
-
     constructor {anyType whatChanged} {
+        my initDefaults_GameFeatureEvent
         next $anyType
         my initFields_GameFeatureEvent
         my jset whatChanged $whatChanged
@@ -46,6 +48,7 @@ oo::define ::GameFeatureEvent {
         return [my getSource]
     }
 }
+jregisterclass {org.allbinary.game.configuration.event.GameFeatureEvent} ::GameFeatureEvent
 
 namespace eval ::GameFeatureEvent {
 }

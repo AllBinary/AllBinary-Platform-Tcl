@@ -23,25 +23,31 @@ oo::class create ::VerticalFormProcessor {
 }
 
 oo::define ::VerticalFormProcessor {
-    method initFields_VerticalFormProcessor {} {
+    method initDefaults_VerticalFormProcessor {} {
         my jset scrollCurrentSelectionForm {}
+    }
+    method initFields_VerticalFormProcessor {} {
         
         return
     }
     
-
     constructor {scrollCurrentSelectionForm} {
+        my initDefaults_VerticalFormProcessor
         next
         my initFields_VerticalFormProcessor
         my jset scrollCurrentSelectionForm $scrollCurrentSelectionForm
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         [my jget scrollCurrentSelectionForm] processVerticalForm
         [my jget scrollCurrentSelectionForm] jset processor [::Processor::getInstance]
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.graphics.form.VerticalFormProcessor} ::VerticalFormProcessor
 
 namespace eval ::VerticalFormProcessor {
 }

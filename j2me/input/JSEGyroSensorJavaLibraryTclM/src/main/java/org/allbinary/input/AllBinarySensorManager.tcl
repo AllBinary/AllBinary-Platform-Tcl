@@ -22,10 +22,12 @@ oo::class create ::AllBinarySensorManager {
 }
 
 oo::define ::AllBinarySensorManager {
-    method initFields_AllBinarySensorManager {} {
+    method initDefaults_AllBinarySensorManager {} {
         my jset ORIENTATION_SENSOR_INPUT {}
         my jset ORIENTATION_TYPE {}
         my jset list {}
+    }
+    method initFields_AllBinarySensorManager {} {
         my jset ORIENTATION_SENSOR_INPUT "Orientation Sensor Input"
         my jset ORIENTATION_TYPE "Orientation Type"
         my jset list [::BasicArrayListD new]
@@ -33,8 +35,8 @@ oo::define ::AllBinarySensorManager {
     }
     
     
-
     constructor {} {
+        my initDefaults_AllBinarySensorManager
         next
         my initFields_AllBinarySensorManager
     }
@@ -52,6 +54,7 @@ oo::define ::AllBinarySensorManager {
     method shutdown {} {
     }
 }
+jregisterclass {org.allbinary.input.AllBinarySensorManager} ::AllBinarySensorManager
 
 namespace eval ::AllBinarySensorManager {
     variable instanceValue {}

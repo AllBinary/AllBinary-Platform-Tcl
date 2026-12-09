@@ -22,13 +22,15 @@ oo::class create ::RTSGameLayerPositionFinder {
 }
 
 oo::define ::RTSGameLayerPositionFinder {
+    method initDefaults_RTSGameLayerPositionFinder {} {
+    }
     method initFields_RTSGameLayerPositionFinder {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_RTSGameLayerPositionFinder
         next
         my initFields_RTSGameLayerPositionFinder
     }
@@ -38,6 +40,7 @@ oo::define ::RTSGameLayerPositionFinder {
         return [[::DropCellPositionHistory::getInstance] getLayerInterface $geographicMapCellPosition]
     }
 }
+jregisterclass {org.allbinary.game.input.RTSGameLayerPositionFinder} ::RTSGameLayerPositionFinder {::LayerPositionFinderInterface}
 
 namespace eval ::RTSGameLayerPositionFinder {
     variable instanceValue {}

@@ -23,12 +23,14 @@ oo::class create ::AllBinaryLayerCircularPool {
 }
 
 oo::define ::AllBinaryLayerCircularPool {
+    method initDefaults_AllBinaryLayerCircularPool {} {
+    }
     method initFields_AllBinaryLayerCircularPool {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_AllBinaryLayerCircularPool
         next
         my initFields_AllBinaryLayerCircularPool
     }
@@ -36,12 +38,13 @@ oo::define ::AllBinaryLayerCircularPool {
 
     method initAllBinaryLayerCircularPool {allbinaryLayerFactoryInterface total} {
         my jset circularIndexUtil [::CircularIndexUtil::createInstance $total]
-        my jset OBJECT_ARRAY [jarray $total {}]
+        my jset OBJECT_ARRAY [jarray $total {} {ClassOrInterfaceType}]
         for {set localIndex 0} {[expr {$localIndex < $total}]} {jpostincr localIndex 1} {
             [my jget OBJECT_ARRAY] set $localIndex [$allbinaryLayerFactoryInterface getInstance]
         }
     }
 }
+jregisterclass {org.allbinary.layer.AllBinaryLayerCircularPool} ::AllBinaryLayerCircularPool
 
 namespace eval ::AllBinaryLayerCircularPool {
 }

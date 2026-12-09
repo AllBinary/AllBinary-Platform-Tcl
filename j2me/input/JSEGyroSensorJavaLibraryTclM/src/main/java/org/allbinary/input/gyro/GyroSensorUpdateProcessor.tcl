@@ -23,11 +23,14 @@ oo::class create ::GyroSensorUpdateProcessor {
 }
 
 oo::define ::GyroSensorUpdateProcessor {
+    method initDefaults_GyroSensorUpdateProcessor {} {
+    }
     method initFields_GyroSensorUpdateProcessor {} {
         return
     }
 
     constructor {} {
+        my initDefaults_GyroSensorUpdateProcessor
         next
         my initFields_GyroSensorUpdateProcessor
     }
@@ -36,6 +39,7 @@ oo::define ::GyroSensorUpdateProcessor {
     method process {} {
     }
 }
+jregisterclass {org.allbinary.input.gyro.GyroSensorUpdateProcessor} ::GyroSensorUpdateProcessor
 
 namespace eval ::GyroSensorUpdateProcessor {
 }

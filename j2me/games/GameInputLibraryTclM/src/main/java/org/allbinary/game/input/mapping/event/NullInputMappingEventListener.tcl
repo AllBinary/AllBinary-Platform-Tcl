@@ -22,11 +22,14 @@ oo::class create ::NullInputMappingEventListener {
 }
 
 oo::define ::NullInputMappingEventListener {
+    method initDefaults_NullInputMappingEventListener {} {
+    }
     method initFields_NullInputMappingEventListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullInputMappingEventListener
         next
         my initFields_NullInputMappingEventListener
     }
@@ -39,6 +42,7 @@ oo::define ::NullInputMappingEventListener {
     method onEvent {eventObject} {
     }
 }
+jregisterclass {org.allbinary.game.input.mapping.event.NullInputMappingEventListener} ::NullInputMappingEventListener {::InputMappingEventListenerInterface}
 
 namespace eval ::NullInputMappingEventListener {
     variable NULL_INPUT_MAPPING_EVENT_LISTENERValue {}

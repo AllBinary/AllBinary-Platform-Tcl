@@ -22,20 +22,22 @@ oo::class create ::Line {
 }
 
 oo::define ::Line {
-    method initFields_Line {} {
+    method initDefaults_Line {} {
         my jset p1 {}
         my jset p2 {}
         my jset deltaX 0.0
         my jset deltaY 0.0
+    }
+    method initFields_Line {} {
         
         
-        my jset deltaX 0.0
-        my jset deltaY 0.0
+        
+        
         return
     }
     
-
     constructor {p1 p2} {
+        my initDefaults_Line
         next
         my initFields_Line
         my jset p1 [[::PointFactory::getInstance] jget ZERO_ZERO]
@@ -51,8 +53,8 @@ oo::define ::Line {
     
 
     method update {} {
-        my jset deltaX [expr {[expr {double([[my getP1] getX])}] - [[my getP2] getX]}]
-        my jset deltaY [expr {[expr {double([[my getP1] getY])}] - [[my getP2] getY]}]
+        my jset deltaX [expr {[expr {double([[my getP1] getX])}] - [expr {double([[my getP2] getX])}]}]
+        my jset deltaY [expr {[expr {double([[my getP1] getY])}] - [expr {double([[my getP2] getY])}]}]
     }
     
 
@@ -87,6 +89,7 @@ oo::define ::Line {
         my update
     }
 }
+jregisterclass {org.allbinary.graphics.Line} ::Line
 
 namespace eval ::Line {
 }

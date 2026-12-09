@@ -22,15 +22,18 @@ oo::class create ::ViewPositionFactoryInterface {
 }
 
 oo::define ::ViewPositionFactoryInterface {
+    method initDefaults_ViewPositionFactoryInterface {} {
+    }
     method initFields_ViewPositionFactoryInterface {} {
         return
     }
     
 
     method getInstance {} {
-        error [jexception AbstractMethodError getInstance]
+        ::error [jexception AbstractMethodError getInstance]
     }
 }
+jregisterclass {org.allbinary.view.ViewPositionFactoryInterface} ::ViewPositionFactoryInterface
 
 namespace eval ::ViewPositionFactoryInterface {
 }

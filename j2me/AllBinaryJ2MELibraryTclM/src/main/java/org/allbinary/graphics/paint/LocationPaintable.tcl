@@ -22,11 +22,14 @@ oo::class create ::LocationPaintable {
 }
 
 oo::define ::LocationPaintable {
+    method initDefaults_LocationPaintable {} {
+    }
     method initFields_LocationPaintable {} {
         return
     }
 
     constructor {} {
+        my initDefaults_LocationPaintable
         next
         my initFields_LocationPaintable
     }
@@ -36,6 +39,7 @@ oo::define ::LocationPaintable {
     method paintXY {graphics x y} {
     }
 }
+jregisterclass {org.allbinary.graphics.paint.LocationPaintable} ::LocationPaintable {::LocationPaintableInterface}
 
 namespace eval ::LocationPaintable {
     variable instanceValue {}

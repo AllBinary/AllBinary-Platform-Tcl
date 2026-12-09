@@ -22,7 +22,7 @@ oo::class create ::SimpleGeographicMap {
 }
 
 oo::define ::SimpleGeographicMap {
-    method initFields_SimpleGeographicMap {} {
+    method initDefaults_SimpleGeographicMap {} {
         my jset commonStrings {}
         my jset id {}
         my jset name {}
@@ -31,6 +31,8 @@ oo::define ::SimpleGeographicMap {
         my jset foregroundBasicColor {}
         my jset backgroundBasicColor {}
         my jset geographicMapCellTypeFactory {}
+    }
+    method initFields_SimpleGeographicMap {} {
         my jset commonStrings [::CommonStrings::getInstance]
         
         
@@ -42,8 +44,8 @@ oo::define ::SimpleGeographicMap {
         return
     }
     
-
     constructor {id name cellTypeIdToGeographicMapCellType tiledLayer foregroundBasicColor backgroundBasicColor} {
+        my initDefaults_SimpleGeographicMap
         next
         my initFields_SimpleGeographicMap
         my jset id $id
@@ -109,6 +111,7 @@ oo::define ::SimpleGeographicMap {
         my jset backgroundBasicColor $backgroundBasicColor
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.SimpleGeographicMap} ::SimpleGeographicMap
 
 namespace eval ::SimpleGeographicMap {
 }

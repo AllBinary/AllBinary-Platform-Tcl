@@ -22,13 +22,16 @@ oo::class create ::ThreedObjResources {
 }
 
 oo::define ::ThreedObjResources {
-    method initFields_ThreedObjResources {} {
+    method initDefaults_ThreedObjResources {} {
         my jset hashtable {}
+    }
+    method initFields_ThreedObjResources {} {
         my jset hashtable [[::StdUtil::getInstance] createHashtable]
         return
     }
 
     constructor {} {
+        my initDefaults_ThreedObjResources
         next
         my initFields_ThreedObjResources
     }
@@ -43,6 +46,7 @@ oo::define ::ThreedObjResources {
         return $resourceName
     }
 }
+jregisterclass {org.platform.ThreedObjResources} ::ThreedObjResources
 
 namespace eval ::ThreedObjResources {
     variable instanceValue {}

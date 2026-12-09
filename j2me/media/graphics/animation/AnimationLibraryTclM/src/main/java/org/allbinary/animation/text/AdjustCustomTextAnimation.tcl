@@ -23,16 +23,18 @@ oo::class create ::AdjustCustomTextAnimation {
 }
 
 oo::define ::AdjustCustomTextAnimation {
-    method initFields_AdjustCustomTextAnimation {} {
+    method initDefaults_AdjustCustomTextAnimation {} {
         my jset dx 0
         my jset dy 0
+    }
+    method initFields_AdjustCustomTextAnimation {} {
         
         
         return
     }
     
-
     constructor {text fontSize dx dy animationBehavior} {
+        my initDefaults_AdjustCustomTextAnimation
         next $text $fontSize $animationBehavior
         my initFields_AdjustCustomTextAnimation
         my jset dx $dx
@@ -61,9 +63,10 @@ oo::define ::AdjustCustomTextAnimation {
     
 
     method paintXY {graphics x y} {
-        next $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
+        my [jsupermethod [self class] paintXY] $graphics [jint [expr {$x + [my jget dx]}]] [jint [expr {$y + [my jget dy]}]]
     }
 }
+jregisterclass {org.allbinary.animation.text.AdjustCustomTextAnimation} ::AdjustCustomTextAnimation
 
 namespace eval ::AdjustCustomTextAnimation {
 }

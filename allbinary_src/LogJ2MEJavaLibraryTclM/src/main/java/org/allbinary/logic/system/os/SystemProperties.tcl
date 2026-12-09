@@ -23,11 +23,13 @@ oo::class create ::SystemProperties {
 }
 
 oo::define ::SystemProperties {
-    method initFields_SystemProperties {} {
+    method initDefaults_SystemProperties {} {
         my jset OS_NAME {}
         my jset OS_ARCH {}
         my jset OS_VERSION {}
         my jset USER_HOME {}
+    }
+    method initFields_SystemProperties {} {
         my jset OS_NAME "os.name"
         my jset OS_ARCH "os.arch"
         my jset OS_VERSION "os.version"
@@ -36,8 +38,8 @@ oo::define ::SystemProperties {
     }
     
     
-
     constructor {} {
+        my initDefaults_SystemProperties
         next
         my initFields_SystemProperties
     }
@@ -62,6 +64,7 @@ oo::define ::SystemProperties {
         return [::System::getProperty [my jget USER_HOME]]
     }
 }
+jregisterclass {org.allbinary.logic.system.os.SystemProperties} ::SystemProperties
 
 namespace eval ::SystemProperties {
     variable instanceValue {}

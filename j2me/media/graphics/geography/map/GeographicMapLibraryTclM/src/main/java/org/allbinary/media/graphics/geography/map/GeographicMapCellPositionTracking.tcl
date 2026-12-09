@@ -22,11 +22,13 @@ oo::class create ::GeographicMapCellPositionTracking {
 }
 
 oo::define ::GeographicMapCellPositionTracking {
-    method initFields_GeographicMapCellPositionTracking {} {
+    method initDefaults_GeographicMapCellPositionTracking {} {
         my jset currentGeographicMapCellPosition {}
         my jset previousGeographicMapCellPosition {}
         my jset newGeographicMapCellPosition {}
         my jset currentCellType {}
+    }
+    method initFields_GeographicMapCellPositionTracking {} {
         my jset currentGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
         my jset previousGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
         my jset newGeographicMapCellPosition [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]
@@ -34,8 +36,8 @@ oo::define ::GeographicMapCellPositionTracking {
         return
     }
     
-
     constructor {} {
+        my initDefaults_GeographicMapCellPositionTracking
         next
         my initFields_GeographicMapCellPositionTracking
     }
@@ -54,7 +56,7 @@ oo::define ::GeographicMapCellPositionTracking {
         if {[expr {$gameCanvasInterface ne [::SimpleGeographicMapCellPositionFactory::staticGet_NULL_GEOGRAPHIC_MAP_CELL_POSITION]}]} {
             set geographicMapCompositeInterface [$gameCanvasInterface getLayerManager]
             set geographicMapInterface [[$geographicMapCompositeInterface getGeographicMapInterface] get 0]
-            my jset newGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXY [expr {[$layer getXP] + [$layer getHalfWidth]}] [expr {[$layer getYP] + [$layer getHalfHeight]}]]
+            my jset newGeographicMapCellPosition [$geographicMapInterface getCellPositionAtXY [jint [expr {[$layer getXP] + [$layer getHalfWidth]}]] [jint [expr {[$layer getYP] + [$layer getHalfHeight]}]]]
             if {[expr {[my jget newGeographicMapCellPosition] ne [my jget currentGeographicMapCellPosition]}]} {
                 my jset currentGeographicMapCellPosition [my jget newGeographicMapCellPosition]
                 return true
@@ -82,6 +84,7 @@ oo::define ::GeographicMapCellPositionTracking {
         return [my jget currentGeographicMapCellPosition]
     }
 }
+jregisterclass {org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking} ::GeographicMapCellPositionTracking
 
 namespace eval ::GeographicMapCellPositionTracking {
 }

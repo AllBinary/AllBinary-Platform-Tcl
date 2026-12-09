@@ -23,8 +23,10 @@ oo::class create ::DownKeyEventHandler {
 }
 
 oo::define ::DownKeyEventHandler {
-    method initFields_DownKeyEventHandler {} {
+    method initDefaults_DownKeyEventHandler {} {
         my jset playerInputIdFactory {}
+    }
+    method initFields_DownKeyEventHandler {} {
         my jset playerInputIdFactory [::LocalPlayerInputIdFactory::getInstance]
         return
     }
@@ -41,15 +43,15 @@ oo::define ::DownKeyEventHandler {
         return [[::DownKeyEventHandler::staticGet_instanceArray] get $playerInputId]
     }
     
-
     constructor {} {
+        my initDefaults_DownKeyEventHandler
         next
         my initFields_DownKeyEventHandler
     }
     
 
     method removeAllListeners {} {
-        next
+        my [jsupermethod [self class] removeAllListeners]
         for {set index [jint [expr {[[::DownKeyEventHandler::staticGet_instanceArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             [[::DownKeyEventHandler::staticGet_instanceArray] get $index] removeAllListeners
         }
@@ -57,7 +59,7 @@ oo::define ::DownKeyEventHandler {
     
 
     method removeListenerSingleThreaded {eventListenerInterface} {
-        next $eventListenerInterface
+        my [jsupermethod [self class] removeListenerSingleThreaded] $eventListenerInterface
         for {set index [jint [expr {[[::DownKeyEventHandler::staticGet_instanceArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             [[::DownKeyEventHandler::staticGet_instanceArray] get $index] removeListenerSingleThreaded $eventListenerInterface
         }
@@ -65,12 +67,13 @@ oo::define ::DownKeyEventHandler {
     
 
     method removeListener {eventListenerInterface} {
-        next $eventListenerInterface
+        my [jsupermethod [self class] removeListener] $eventListenerInterface
         for {set index [jint [expr {[[::DownKeyEventHandler::staticGet_instanceArray] length] - 1}]]} {[expr {$index >= 0}]} {jpostincr index -1} {
             [[::DownKeyEventHandler::staticGet_instanceArray] get $index] removeListener $eventListenerInterface
         }
     }
 }
+jregisterclass {org.allbinary.game.input.event.DownKeyEventHandler} ::DownKeyEventHandler
 
 namespace eval ::DownKeyEventHandler {
     variable instanceValue {}
@@ -97,7 +100,7 @@ namespace eval ::DownKeyEventHandler {
         variable instanceArraySet
         if {!$instanceArraySet} {
             set instanceArraySet 1
-            set instanceArrayValue [jarrayfrom [list [::DownKeyEventHandlerBase new] [::DownKeyEventHandlerBase new] [::DownKeyEventHandlerBase new] [::DownKeyEventHandlerBase new] [::DownKeyEventHandlerBase new] [::DownKeyEventHandlerBase new]]]
+            set instanceArrayValue [jarrayfrom [list [::DownKeyEventHandlerBase new] [::DownKeyEventHandlerBase new] [::DownKeyEventHandlerBase new] [::DownKeyEventHandlerBase new] [::DownKeyEventHandlerBase new] [::DownKeyEventHandlerBase new]] {ClassOrInterfaceType}]
         }
         return $instanceArrayValue
     }

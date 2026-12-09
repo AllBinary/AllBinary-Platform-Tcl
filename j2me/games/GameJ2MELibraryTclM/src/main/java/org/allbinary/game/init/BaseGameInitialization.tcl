@@ -22,7 +22,7 @@ oo::class create ::BaseGameInitialization {
 }
 
 oo::define ::BaseGameInitialization {
-    method initFields_BaseGameInitialization {} {
+    method initDefaults_BaseGameInitialization {} {
         my jset resourceInitializationArray {}
         my jset portion 0
         my jset initialized false
@@ -32,20 +32,22 @@ oo::define ::BaseGameInitialization {
         my jset GAME_CHANGABLE_RESOURCES 0
         my jset gameInitialized false
         my jset allLoaded false
+    }
+    method initFields_BaseGameInitialization {} {
         
         
-        my jset initialized false
+        
         my jset EARLY_RESOURCES 0
         my jset GAME_RESOURCES 1
         my jset EARLY_CHANGABLE_RESOURCES 2
         my jset GAME_CHANGABLE_RESOURCES 3
-        my jset gameInitialized false
-        my jset allLoaded false
+        
+        
         return
     }
     
-
     constructor {resourceInitializationArray portion} {
+        my initDefaults_BaseGameInitialization
         next
         my initFields_BaseGameInitialization
         my jset resourceInitializationArray $resourceInitializationArray
@@ -68,7 +70,7 @@ oo::define ::BaseGameInitialization {
 
     method init {abeClientInformation commandListener level} {
         set resourceLoadingLevelFactory [::ResourceLoadingLevelFactory::getInstance]
-        if {[expr {[expr {![my isInitialized]}] && ([expr {[expr {$level == [[$resourceLoadingLevelFactory jget LOAD_ALL] getLevel]}] || [expr {$level == [[$resourceLoadingLevelFactory jget LOAD_EARLY] getLevel]}]}])}]} {
+        if {[expr {[expr {![my isInitialized]}] && [expr {[expr {$level == [[$resourceLoadingLevelFactory jget LOAD_ALL] getLevel]}] || [expr {$level == [[$resourceLoadingLevelFactory jget LOAD_EARLY] getLevel]}]}]}]} {
             set localPortion 40
             if {[expr {$level == [[$resourceLoadingLevelFactory jget LOAD_EARLY] getLevel]}]} {
                 set localPortion 8
@@ -156,6 +158,7 @@ oo::define ::BaseGameInitialization {
         return [my jget initialized]
     }
 }
+jregisterclass {org.allbinary.game.init.BaseGameInitialization} ::BaseGameInitialization {::GameInitializationInterface}
 
 namespace eval ::BaseGameInitialization {
     variable NULL_BASE_GAME_INITIALIZATIONValue {}
@@ -165,7 +168,7 @@ namespace eval ::BaseGameInitialization {
         variable NULL_BASE_GAME_INITIALIZATIONSet
         if {!$NULL_BASE_GAME_INITIALIZATIONSet} {
             set NULL_BASE_GAME_INITIALIZATIONSet 1
-            set NULL_BASE_GAME_INITIALIZATIONValue [::BaseGameInitialization new [jarray 0 {}] 0]
+            set NULL_BASE_GAME_INITIALIZATIONValue [::BaseGameInitialization new [jarray 0 {} {ClassOrInterfaceType}] 0]
         }
         return $NULL_BASE_GAME_INITIALIZATIONValue
     }

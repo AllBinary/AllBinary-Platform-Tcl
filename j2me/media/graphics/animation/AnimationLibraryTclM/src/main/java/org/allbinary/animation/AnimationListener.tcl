@@ -22,15 +22,18 @@ oo::class create ::AnimationListener {
 }
 
 oo::define ::AnimationListener {
+    method initDefaults_AnimationListener {} {
+    }
     method initFields_AnimationListener {} {
         return
     }
     
 
     method onEnd {} {
-        error [jexception AbstractMethodError onEnd]
+        ::error [jexception AbstractMethodError onEnd]
     }
 }
+jregisterclass {org.allbinary.animation.AnimationListener} ::AnimationListener {::EventListenerInterface}
 
 namespace eval ::AnimationListener {
 }

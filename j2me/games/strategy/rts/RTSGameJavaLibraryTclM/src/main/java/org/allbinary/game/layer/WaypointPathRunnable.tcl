@@ -23,14 +23,16 @@ oo::class create ::WaypointPathRunnable {
 }
 
 oo::define ::WaypointPathRunnable {
-    method initFields_WaypointPathRunnable {} {
+    method initDefaults_WaypointPathRunnable {} {
         my jset logUtil {}
+    }
+    method initFields_WaypointPathRunnable {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
     
-
     constructor {} {
+        my initDefaults_WaypointPathRunnable
         next
         my initFields_WaypointPathRunnable
     }
@@ -42,12 +44,13 @@ oo::define ::WaypointPathRunnable {
             set waypointBehavior [[my jget pathFindingLayer] getWaypointBehavior]
             set geographicMapCellPosition [[my jget pathFindingLayer] getCurrentGeographicMapCellPosition]
             if {[expr {$geographicMapCellPosition eq {}}]} {
-                error [jexception Exception "Should never be running here"]
+                ::error [jexception Exception "Should never be running here"]
             }
             $waypointBehavior setWaypointPathsList [[[[my jget targetPathFindingLayer] getWaypointBehavior] getWaypoint] getPathsListRunnable $geographicMapCellPosition]
             [[my jget pathFindingLayer] getWaypointRunnableLogHelper] end [my jget pathFindingLayer]
-            ::Thread::sleep [expr {15 + ([expr {[my jget priorityP] * 2}])}]
-        } on error {e} {
+            ::Thread::sleep [expr {15 + [expr {[my jget priorityP] * 2}]}]
+        } on error {e jcatchOptions} {
+            set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
             [my jget logUtil] put [$commonStrings jget EXCEPTION] [self] [$commonStrings jget RUN] $e
             my setRunning false
@@ -59,6 +62,7 @@ oo::define ::WaypointPathRunnable {
         return true
     }
 }
+jregisterclass {org.allbinary.game.layer.WaypointPathRunnable} ::WaypointPathRunnable
 
 namespace eval ::WaypointPathRunnable {
 }

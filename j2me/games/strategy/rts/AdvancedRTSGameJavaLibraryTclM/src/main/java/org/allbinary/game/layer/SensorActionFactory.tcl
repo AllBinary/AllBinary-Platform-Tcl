@@ -22,21 +22,24 @@ oo::class create ::SensorActionFactory {
 }
 
 oo::define ::SensorActionFactory {
-    method initFields_SensorActionFactory {} {
+    method initDefaults_SensorActionFactory {} {
         my jset ATTACK {}
         my jset EVADE {}
+    }
+    method initFields_SensorActionFactory {} {
         my jset ATTACK [::SensorAction new "Attack"]
         my jset EVADE [::SensorAction new "Evade"]
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_SensorActionFactory
         next
         my initFields_SensorActionFactory
     }
 }
+jregisterclass {org.allbinary.game.layer.SensorActionFactory} ::SensorActionFactory
 
 namespace eval ::SensorActionFactory {
     variable instanceValue {}

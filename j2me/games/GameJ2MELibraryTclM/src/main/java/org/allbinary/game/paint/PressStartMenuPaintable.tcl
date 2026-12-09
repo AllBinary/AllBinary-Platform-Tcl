@@ -23,7 +23,7 @@ oo::class create ::PressStartMenuPaintable {
 }
 
 oo::define ::PressStartMenuPaintable {
-    method initFields_PressStartMenuPaintable {} {
+    method initDefaults_PressStartMenuPaintable {} {
         my jset displayInfo {}
         my jset PRESS_START {}
         my jset KEY_START {}
@@ -35,6 +35,8 @@ oo::define ::PressStartMenuPaintable {
         my jset anchor 0
         my jset beginWidth 0
         my jset line 0
+    }
+    method initFields_PressStartMenuPaintable {} {
         my jset displayInfo [::DisplayInfoSingleton::getInstance]
         my jset PRESS_START "Press Screen To Start"
         my jset KEY_START "Press or Click F2 To Begin"
@@ -42,15 +44,15 @@ oo::define ::PressStartMenuPaintable {
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
         my jset startString [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset timeDelayHelper [::TimeDelayHelper new 1100]
-        my jset flash false
+        
         my jset anchor [::Anchor::staticGet_TOP_LEFT]
-        my jset beginWidth 0
-        my jset line 0
+        
+        
         return
     }
     
-
     constructor {} {
+        my initDefaults_PressStartMenuPaintable
         next
         my initFields_PressStartMenuPaintable
         if {[[::TouchScreenFactory::getInstance] isTouch]} {
@@ -65,8 +67,8 @@ oo::define ::PressStartMenuPaintable {
 
     method updateMeasurement {graphics} {
         set font [$graphics getFont]
-        my jset beginWidth ([expr {[[$graphics getFont] stringWidth [my jget startString]] >> 1}])
-        my jset line [expr {([expr {4 * [::MyFontProcessor::defaultCharWidth $font]}]) + ([expr {[$font getHeight] >> 1}])}]
+        my jset beginWidth [expr {[[$graphics getFont] stringWidth [my jget startString]] >> 1}]
+        my jset line [jint [expr {[jint [expr {4 * [::MyFontProcessor::defaultCharWidth $font]}]] + [expr {[$font getHeight] >> 1}]}]]
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
     
@@ -81,7 +83,7 @@ oo::define ::PressStartMenuPaintable {
         }
         if {[my isFlash]} {
             [my jget myFontProcessor] process $graphics
-            $graphics drawString [my jget startString] [expr {[[my jget displayInfo] getLastHalfWidth] - [my jget beginWidth]}] [expr {[[my jget displayInfo] getLastHeight] - [my jget line]}] [my jget anchor]
+            $graphics drawString [my jget startString] [jint [expr {[[my jget displayInfo] getLastHalfWidth] - [my jget beginWidth]}]] [jint [expr {[[my jget displayInfo] getLastHeight] - [my jget line]}]] [my jget anchor]
         }
     }
     
@@ -95,6 +97,7 @@ oo::define ::PressStartMenuPaintable {
         return [my jget flash]
     }
 }
+jregisterclass {org.allbinary.game.paint.PressStartMenuPaintable} ::PressStartMenuPaintable {::UpdateMyFontInterface}
 
 namespace eval ::PressStartMenuPaintable {
 }

@@ -23,14 +23,16 @@ oo::class create ::RunnableCanvasRefreshHelper {
 }
 
 oo::define ::RunnableCanvasRefreshHelper {
-    method initFields_RunnableCanvasRefreshHelper {} {
+    method initDefaults_RunnableCanvasRefreshHelper {} {
         my jset runnableCanvas {}
+    }
+    method initFields_RunnableCanvasRefreshHelper {} {
         
         return
     }
     
-
     constructor {runnableCanvas} {
+        my initDefaults_RunnableCanvasRefreshHelper
         next
         my initFields_RunnableCanvasRefreshHelper
         my jset runnableCanvas $runnableCanvas
@@ -41,6 +43,7 @@ oo::define ::RunnableCanvasRefreshHelper {
         [my jget runnableCanvas] repaint
     }
 }
+jregisterclass {org.allbinary.canvas.RunnableCanvasRefreshHelper} ::RunnableCanvasRefreshHelper
 
 namespace eval ::RunnableCanvasRefreshHelper {
 }

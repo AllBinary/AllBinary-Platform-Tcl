@@ -23,13 +23,15 @@ oo::class create ::LogUtil {
 }
 
 oo::define ::LogUtil {
+    method initDefaults_LogUtil {} {
+    }
     method initFields_LogUtil {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_LogUtil
         next
         my initFields_LogUtil
     }
@@ -50,6 +52,7 @@ oo::define ::LogUtil {
     method put {specialMessage anyType functionName exception} {
     }
 }
+jregisterclass {org.allbinary.logic.communication.log.LogUtil} ::LogUtil
 
 namespace eval ::LogUtil {
     variable instanceValue {}

@@ -22,21 +22,24 @@ oo::class create ::FilePathData {
 }
 
 oo::define ::FilePathData {
-    method initFields_FilePathData {} {
+    method initDefaults_FilePathData {} {
         my jset SEPARATORCHAR 0
         my jset PATH_START {}
+    }
+    method initFields_FilePathData {} {
         my jset SEPARATORCHAR [scan "\\" %c]
         my jset PATH_START "\\\\"
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_FilePathData
         next
         my initFields_FilePathData
     }
 }
+jregisterclass {org.allbinary.logic.io.file.FilePathData} ::FilePathData
 
 namespace eval ::FilePathData {
     variable instanceValue {}

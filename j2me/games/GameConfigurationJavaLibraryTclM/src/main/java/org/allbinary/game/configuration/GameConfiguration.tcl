@@ -57,7 +57,7 @@ oo::define ::GameConfiguration {
         if {[expr {[my jget value] ne $value}]} {
             set oldValue [my jget value]
             my jset value $value
-            [::GameFeatureEventHandler::getInstance] fireEvent [::GameFeatureEvent new [self] [jstr [[[[[[::StringMaker new] append [my jget name]] append " value: from: "] appendint [jint [junbox $oldValue intValue]]] append " to "] appendint [jint [junbox [my jget value] intValue]]]]]
+            [::GameFeatureEventHandler::getInstance] fireEvent [::GameFeatureEvent new [self] [jstr [[[[[[::StringMaker new] append [my jget name]] append " value: from: "] appendint [junbox $oldValue intValue]] append " to "] appendint [junbox [my jget value] intValue]]]]
         }
     }
     
@@ -117,13 +117,13 @@ oo::define ::GameConfiguration {
         $stringBuffer append "Name: "
         $stringBuffer append [my jget name]
         $stringBuffer append " Min: "
-        $stringBuffer appendint [jint [junbox [my getMinValue] intValue]]
+        $stringBuffer appendint [junbox [my getMinValue] intValue]
         $stringBuffer append " Max: "
-        $stringBuffer appendint [jint [junbox [my getMaxValue] intValue]]
+        $stringBuffer appendint [junbox [my getMaxValue] intValue]
         $stringBuffer append " Value: "
-        $stringBuffer appendint [jint [junbox [my getValue] intValue]]
+        $stringBuffer appendint [junbox [my getValue] intValue]
         $stringBuffer append " Default: "
-        $stringBuffer appendint [jint [junbox [my getDefaultValue] intValue]]
+        $stringBuffer appendint [junbox [my getDefaultValue] intValue]
         $stringBuffer append " Modifiable: "
         $stringBuffer appendboolean [junbox [my isModifiable] booleanValue]
         return [jstr $stringBuffer]

@@ -23,11 +23,13 @@ oo::class create ::StartIntermissionProcessor {
 }
 
 oo::define ::StartIntermissionProcessor {
-    method initFields_StartIntermissionProcessor {} {
+    method initDefaults_StartIntermissionProcessor {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset gameCanvas {}
         my jset WAIT 0
+    }
+    method initFields_StartIntermissionProcessor {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         
@@ -35,21 +37,25 @@ oo::define ::StartIntermissionProcessor {
         return
     }
     
-
     constructor {gameCanvas} {
+        my initDefaults_StartIntermissionProcessor
         next
         my initFields_StartIntermissionProcessor
         my jset gameCanvas $gameCanvas
     }
     
-
-    method process {} {
+    method process {args} {
+        if {[llength $args] == 0} {
         if {[[[[my jget gameCanvas] getStartIntermissionInterface] getTimeDelayHelper] isElapsedTNT [my jget WAIT]]} {
             [my jget logUtil] putF "Intermission End" [self] [[my jget commonStrings] jget PROCESS]
             [[my jget gameCanvas] getStartIntermissionInterface] setEnabled false
         }
+            return
+        }
+        return [next {*}$args]
     }
 }
+jregisterclass {org.allbinary.game.displayable.canvas.StartIntermissionProcessor} ::StartIntermissionProcessor
 
 namespace eval ::StartIntermissionProcessor {
 }

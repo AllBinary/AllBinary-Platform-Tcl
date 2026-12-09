@@ -38,7 +38,7 @@ oo::define ::NullGameCanvas {
         my initDefaults_NullGameCanvas
         next [::NullCommandListener::staticGet_NULL_COMMAND_LISTENER] $gameLayerManager [::NoHighScoresFactory::getInstance] [::BasicBuildGameInitializerFactory::staticGet_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY] false
         my initFields_NullGameCanvas
-        next 1200
+        my [jsupermethod [self class] setWait] 1200
     }
     
 

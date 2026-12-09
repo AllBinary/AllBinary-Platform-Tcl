@@ -22,12 +22,14 @@ oo::class create ::AllBinaryCollisionManager {
 }
 
 oo::define ::AllBinaryCollisionManager {
+    method initDefaults_AllBinaryCollisionManager {} {
+    }
     method initFields_AllBinaryCollisionManager {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_AllBinaryCollisionManager
         next
         my initFields_AllBinaryCollisionManager
     }
@@ -54,6 +56,7 @@ oo::define ::AllBinaryCollisionManager {
         }
     }
 }
+jregisterclass {org.allbinary.game.collision.layer.AllBinaryCollisionManager} ::AllBinaryCollisionManager
 
 namespace eval ::AllBinaryCollisionManager {
     variable allBinaryCollisionManagerValue {}

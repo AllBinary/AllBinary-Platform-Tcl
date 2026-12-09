@@ -22,13 +22,16 @@ oo::class create ::AxisMathVectorUtil {
 }
 
 oo::define ::AxisMathVectorUtil {
-    method initFields_AxisMathVectorUtil {} {
+    method initDefaults_AxisMathVectorUtil {} {
         my jset noDecimalTrigTable {}
+    }
+    method initFields_AxisMathVectorUtil {} {
         my jset noDecimalTrigTable [::NoDecimalTrigTable::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_AxisMathVectorUtil
         next
         my initFields_AxisMathVectorUtil
     }
@@ -36,19 +39,20 @@ oo::define ::AxisMathVectorUtil {
     
 
     method calculateX {magnitude angle} {
-        return [expr {[expr {$magnitude * [[my jget noDecimalTrigTable] cos $angle]}] / 10}]
+        return [jdiv [jlong [expr {$magnitude * [[my jget noDecimalTrigTable] cos $angle]}]] 10]
     }
     
 
     method calculateY {magnitude angle} {
-        return [expr {[expr {$magnitude * [[my jget noDecimalTrigTable] sin $angle]}] / 10}]
+        return [jdiv [jlong [expr {$magnitude * [[my jget noDecimalTrigTable] sin $angle]}]] 10]
     }
     
 
     method calculateZ {magnitude otherAngle} {
-        return [expr {[expr {$magnitude * [[my jget noDecimalTrigTable] sin $otherAngle]}] / 10}]
+        return [jdiv [jlong [expr {$magnitude * [[my jget noDecimalTrigTable] sin $otherAngle]}]] 10]
     }
 }
+jregisterclass {org.allbinary.logic.math.vector.AxisMathVectorUtil} ::AxisMathVectorUtil
 
 namespace eval ::AxisMathVectorUtil {
     variable instanceValue {}

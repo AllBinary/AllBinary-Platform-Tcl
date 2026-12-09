@@ -22,13 +22,16 @@ oo::class create ::SensorGameUpdateProcessor {
 }
 
 oo::define ::SensorGameUpdateProcessor {
-    method initFields_SensorGameUpdateProcessor {} {
+    method initDefaults_SensorGameUpdateProcessor {} {
         my jset inputSensor {}
+    }
+    method initFields_SensorGameUpdateProcessor {} {
         my jset inputSensor [::NoAllBinarySensor::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_SensorGameUpdateProcessor
         next
         my initFields_SensorGameUpdateProcessor
     }
@@ -65,6 +68,7 @@ oo::define ::SensorGameUpdateProcessor {
         my setInputSensor [::NoAllBinarySensor::getInstance]
     }
 }
+jregisterclass {org.allbinary.input.gyro.SensorGameUpdateProcessor} ::SensorGameUpdateProcessor
 
 namespace eval ::SensorGameUpdateProcessor {
 }

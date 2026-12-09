@@ -23,13 +23,16 @@ oo::class create ::PlayerTopViewCharacterBehavior {
 }
 
 oo::define ::PlayerTopViewCharacterBehavior {
-    method initFields_PlayerTopViewCharacterBehavior {} {
+    method initDefaults_PlayerTopViewCharacterBehavior {} {
         my jset logUtil {}
+    }
+    method initFields_PlayerTopViewCharacterBehavior {} {
         my jset logUtil [::LogUtil::getInstance]
         return
     }
 
     constructor {} {
+        my initDefaults_PlayerTopViewCharacterBehavior
         next
         my initFields_PlayerTopViewCharacterBehavior
     }
@@ -51,9 +54,10 @@ oo::define ::PlayerTopViewCharacterBehavior {
     
 
     method isTiledLayerMoveable {terrainTiledLayer x y} {
-        return [expr {([expr {[expr {[expr {[$terrainTiledLayer getXP] + [[::DisplayInfoSingleton::getInstance] getLastWidth]}] < [$terrainTiledLayer getWidth]}] || [expr {$x < 0}]}]) && ([expr {[expr {[$terrainTiledLayer getXP] > 0}] || [expr {$x > 0}]}])}]
+        return [expr {[expr {[expr {[jint [expr {[$terrainTiledLayer getXP] + [[::DisplayInfoSingleton::getInstance] getLastWidth]}]] < [$terrainTiledLayer getWidth]}] || [expr {$x < 0}]}] && [expr {[expr {[$terrainTiledLayer getXP] > 0}] || [expr {$x > 0}]}]}]
     }
 }
+jregisterclass {org.allbinary.game.behavior.topview.PlayerTopViewCharacterBehavior} ::PlayerTopViewCharacterBehavior
 
 namespace eval ::PlayerTopViewCharacterBehavior {
 }

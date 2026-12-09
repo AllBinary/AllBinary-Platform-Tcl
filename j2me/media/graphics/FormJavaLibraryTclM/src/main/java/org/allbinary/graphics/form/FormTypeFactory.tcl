@@ -22,12 +22,14 @@ oo::class create ::FormTypeFactory {
 }
 
 oo::define ::FormTypeFactory {
-    method initFields_FormTypeFactory {} {
+    method initDefaults_FormTypeFactory {} {
         my jset UNK {}
         my jset NULL_FORM_TYPE {}
         my jset TEMP_HORIZONTAL_FORM {}
         my jset HORIZONTAL_FORM {}
         my jset VERTICAL_CENTER_FORM {}
+    }
+    method initFields_FormTypeFactory {} {
         my jset UNK "Unknown FormType"
         my jset NULL_FORM_TYPE [::FormType new [[::StringUtil::getInstance] jget NULL_STRING]]
         my jset TEMP_HORIZONTAL_FORM [::FormType new "TempHorizontal"]
@@ -37,6 +39,7 @@ oo::define ::FormTypeFactory {
     }
 
     constructor {} {
+        my initDefaults_FormTypeFactory
         next
         my initFields_FormTypeFactory
     }
@@ -54,6 +57,7 @@ oo::define ::FormTypeFactory {
         return $formType
     }
 }
+jregisterclass {org.allbinary.graphics.form.FormTypeFactory} ::FormTypeFactory
 
 namespace eval ::FormTypeFactory {
     variable instanceValue {}

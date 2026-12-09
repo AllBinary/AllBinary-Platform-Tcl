@@ -23,17 +23,20 @@ oo::class create ::NullInitUpdatePaintable {
 }
 
 oo::define ::NullInitUpdatePaintable {
+    method initDefaults_NullInitUpdatePaintable {} {
+    }
     method initFields_NullInitUpdatePaintable {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NullInitUpdatePaintable
         next
         my initFields_NullInitUpdatePaintable
     }
     
 }
+jregisterclass {org.allbinary.graphics.paint.NullInitUpdatePaintable} ::NullInitUpdatePaintable
 
 namespace eval ::NullInitUpdatePaintable {
     variable SINGLETONValue {}

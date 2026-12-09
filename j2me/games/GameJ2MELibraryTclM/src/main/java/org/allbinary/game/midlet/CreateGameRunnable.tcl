@@ -65,7 +65,7 @@ oo::define ::CreateGameRunnable {
         }
     }
 }
-jregisterclass {org.allbinary.game.midlet.CreateGameRunnable} ::CreateGameRunnable
+jregisterclass {org.allbinary.game.midlet.CreateGameRunnable} ::CreateGameRunnable {::Runnable}
 
 namespace eval ::CreateGameRunnable {
 }

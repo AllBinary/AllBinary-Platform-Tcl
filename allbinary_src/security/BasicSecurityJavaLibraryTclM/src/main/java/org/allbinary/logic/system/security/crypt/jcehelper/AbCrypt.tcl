@@ -85,7 +85,7 @@ oo::define ::AbCrypt {
         }
     }
 }
-jregisterclass {org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt} ::AbCrypt
+jregisterclass {org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt} ::AbCrypt {::CryptInterface}
 
 namespace eval ::AbCrypt {
 }

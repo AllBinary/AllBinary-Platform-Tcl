@@ -10,15 +10,18 @@ oo::class create ::OpenGLSurfaceChangedInterface {
 }
 
 oo::define ::OpenGLSurfaceChangedInterface {
+    method initDefaults_OpenGLSurfaceChangedInterface {} {
+    }
     method initFields_OpenGLSurfaceChangedInterface {} {
         return
     }
     
 
     method set {gl} {
-        error [jexception AbstractMethodError set]
+        ::error [jexception AbstractMethodError set]
     }
 }
+jregisterclass {org.allbinary.image.opengles.OpenGLSurfaceChangedInterface} ::OpenGLSurfaceChangedInterface
 
 namespace eval ::OpenGLSurfaceChangedInterface {
 }

@@ -22,15 +22,18 @@ oo::class create ::AnalogControllerConfigurationEventListenerInterface {
 }
 
 oo::define ::AnalogControllerConfigurationEventListenerInterface {
+    method initDefaults_AnalogControllerConfigurationEventListenerInterface {} {
+    }
     method initFields_AnalogControllerConfigurationEventListenerInterface {} {
         return
     }
     
 
     method onAnalogControllerConfigurationEvent {analogControllerConfigurationEvent} {
-        error [jexception AbstractMethodError onAnalogControllerConfigurationEvent]
+        ::error [jexception AbstractMethodError onAnalogControllerConfigurationEvent]
     }
 }
+jregisterclass {org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventListenerInterface} ::AnalogControllerConfigurationEventListenerInterface {::EventListenerInterface}
 
 namespace eval ::AnalogControllerConfigurationEventListenerInterface {
 }

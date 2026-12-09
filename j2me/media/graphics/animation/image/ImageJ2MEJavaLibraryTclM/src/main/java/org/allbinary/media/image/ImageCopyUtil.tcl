@@ -22,7 +22,7 @@ oo::class create ::ImageCopyUtil {
 }
 
 oo::define ::ImageCopyUtil {
-    method initFields_ImageCopyUtil {} {
+    method initDefaults_ImageCopyUtil {} {
         my jset logUtil {}
         my jset commonStrings {}
         my jset imageCreationUtil {}
@@ -30,6 +30,8 @@ oo::define ::ImageCopyUtil {
         my jset gameFeatureFactory {}
         my jset features {}
         my jset NO_COPY {}
+    }
+    method initFields_ImageCopyUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset commonStrings [::CommonStrings::getInstance]
         my jset imageCreationUtil [::ImageCreationUtil::getInstance]
@@ -41,8 +43,8 @@ oo::define ::ImageCopyUtil {
     }
     
     
-
     constructor {} {
+        my initDefaults_ImageCopyUtil
         next
         my initFields_ImageCopyUtil
     }
@@ -63,7 +65,7 @@ oo::define ::ImageCopyUtil {
             [$image getGraphics] drawImage $originalImage 0 0 [my jget anchor]
             return $image
         } else {
-            error [jexception Exception "Not Mutable"]
+            ::error [jexception Exception "Not Mutable"]
         }
     }
     
@@ -73,8 +75,8 @@ oo::define ::ImageCopyUtil {
             [my jget logUtil] put [my jget NO_COPY] [self] [[my jget commonStrings] jget CONSTRUCTOR] [jexception Exception {}]
             return $originalImage
         }
-        set newWidth [jint ([expr {[$originalImage getWidth] * $canvasScale}])]
-        set newHeight [jint ([expr {[$originalImage getHeight] * $canvasScale}])]
+        set newWidth [jint [jd2i [expr {[expr {double([$originalImage getWidth])}] * $canvasScale}]]]
+        set newHeight [jint [jd2i [expr {[expr {double([$originalImage getHeight])}] * $canvasScale}]]]
         if {$resize} {
             if {[expr {$newWidth < $newHeight}]} {
                 set newWidth $newHeight
@@ -85,16 +87,17 @@ oo::define ::ImageCopyUtil {
         }
         set image [[my jget imageCreationUtil] createImageWH $newWidth $newHeight]
         if {[$image isMutable]} {
-            set halfWidthDelta [expr {([expr {$newWidth - [$originalImage getWidth]}]) / 2}]
-            set halfHeightDelta [expr {([expr {$newHeight - [$originalImage getHeight]}]) / 2}]
+            set halfWidthDelta [jdiv [jint [expr {$newWidth - [$originalImage getWidth]}]] 2]
+            set halfHeightDelta [jdiv [jint [expr {$newHeight - [$originalImage getHeight]}]] 2]
             set graphics [$image getGraphics]
             $graphics drawImage $originalImage $halfWidthDelta $halfHeightDelta [my jget anchor]
             return $image
         } else {
-            error [jexception Exception "Not Mutable"]
+            ::error [jexception Exception "Not Mutable"]
         }
     }
 }
+jregisterclass {org.allbinary.media.image.ImageCopyUtil} ::ImageCopyUtil
 
 namespace eval ::ImageCopyUtil {
     variable instanceValue {}

@@ -23,12 +23,14 @@ oo::class create ::GameScrollMenuPaintable {
 }
 
 oo::define ::GameScrollMenuPaintable {
+    method initDefaults_GameScrollMenuPaintable {} {
+    }
     method initFields_GameScrollMenuPaintable {} {
         return
     }
     
-
     constructor {mainDemoStatePaintable ownershipPaintable helpPaintableInterface basicColor} {
+        my initDefaults_GameScrollMenuPaintable
         next $mainDemoStatePaintable $ownershipPaintable $helpPaintableInterface
         my initFields_GameScrollMenuPaintable
         my setColor $basicColor
@@ -62,6 +64,7 @@ oo::define ::GameScrollMenuPaintable {
         }
     }
 }
+jregisterclass {org.allbinary.game.paint.GameScrollMenuPaintable} ::GameScrollMenuPaintable {::ColorChangeListener}
 
 namespace eval ::GameScrollMenuPaintable {
 }

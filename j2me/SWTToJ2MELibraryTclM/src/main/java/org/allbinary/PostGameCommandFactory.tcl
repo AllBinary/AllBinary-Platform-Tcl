@@ -22,11 +22,14 @@ oo::class create ::PostGameCommandFactory {
 }
 
 oo::define ::PostGameCommandFactory {
+    method initDefaults_PostGameCommandFactory {} {
+    }
     method initFields_PostGameCommandFactory {} {
         return
     }
 
     constructor {} {
+        my initDefaults_PostGameCommandFactory
         next
         my initFields_PostGameCommandFactory
     }
@@ -37,6 +40,7 @@ oo::define ::PostGameCommandFactory {
         [::MultiPlayerGameFeatureFactory::getInstance] addCommands $canvas
     }
 }
+jregisterclass {org.allbinary.PostGameCommandFactory} ::PostGameCommandFactory
 
 namespace eval ::PostGameCommandFactory {
     variable instanceValue {}

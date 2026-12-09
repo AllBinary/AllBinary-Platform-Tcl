@@ -22,22 +22,25 @@ oo::class create ::WaypointEventHandler {
 }
 
 oo::define ::WaypointEventHandler {
+    method initDefaults_WaypointEventHandler {} {
+    }
     method initFields_WaypointEventHandler {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_WaypointEventHandler
         next
         my initFields_WaypointEventHandler
     }
     
 
     method process {eventObject eventListenerInterface} {
-        set waypointEventListenerInterface ($eventListenerInterface)
+        set waypointEventListenerInterface $eventListenerInterface
         $waypointEventListenerInterface onWaypointEvent $eventObject
     }
 }
+jregisterclass {org.allbinary.game.layer.waypoint.event.WaypointEventHandler} ::WaypointEventHandler
 
 namespace eval ::WaypointEventHandler {
 }

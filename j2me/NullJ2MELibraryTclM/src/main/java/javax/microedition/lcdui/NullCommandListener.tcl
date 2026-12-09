@@ -10,11 +10,14 @@ oo::class create ::NullCommandListener {
 }
 
 oo::define ::NullCommandListener {
+    method initDefaults_NullCommandListener {} {
+    }
     method initFields_NullCommandListener {} {
         return
     }
 
     constructor {} {
+        my initDefaults_NullCommandListener
         next
         my initFields_NullCommandListener
     }
@@ -23,6 +26,7 @@ oo::define ::NullCommandListener {
     method commandAction {c d} {
     }
 }
+jregisterclass {javax.microedition.lcdui.NullCommandListener} ::NullCommandListener {::CommandListener}
 
 namespace eval ::NullCommandListener {
     variable NULL_COMMAND_LISTENERValue {}

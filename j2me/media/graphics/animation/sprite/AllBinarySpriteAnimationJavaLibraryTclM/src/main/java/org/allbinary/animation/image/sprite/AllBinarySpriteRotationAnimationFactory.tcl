@@ -23,8 +23,10 @@ oo::class create ::AllBinarySpriteRotationAnimationFactory {
 }
 
 oo::define ::AllBinarySpriteRotationAnimationFactory {
-    method initFields_AllBinarySpriteRotationAnimationFactory {} {
+    method initDefaults_AllBinarySpriteRotationAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil {}
+    }
+    method initFields_AllBinarySpriteRotationAnimationFactory {} {
         my jset animationFactorySpriteScaleUtil [::AnimationFactorySpriteScaleUtil::getInstance]
         return
     }
@@ -35,8 +37,8 @@ oo::define ::AllBinarySpriteRotationAnimationFactory {
     
     
     
-
     constructor {image sequenceArray width height dx dy animationBehaviorFactory} {
+        my initDefaults_AllBinarySpriteRotationAnimationFactory
         next $image $sequenceArray $width $height $dx $dy $animationBehaviorFactory
         my initFields_AllBinarySpriteRotationAnimationFactory
         if {[expr {$animationBehaviorFactory eq [::AnimationBehaviorFactory::getInstance]}]} {
@@ -44,17 +46,21 @@ oo::define ::AllBinarySpriteRotationAnimationFactory {
         }
     }
     
-
-    method init {dx dy} {
+    method init {args} {
+        if {[llength $args] == 2} {
+            lassign $args dx dy
         [my jget animationFactoryInitializationVisitor] jset dx $dx
         [my jget animationFactoryInitializationVisitor] jset dy $dy
+            return
+        }
+        return [next {*}$args]
     }
     
 
     method initWH {dx dy} {
         my init $dx $dy
-        [my jget animationFactoryInitializationVisitor] jset dx [expr {[[my jget animationFactoryInitializationVisitor] jget dx] + [expr {[expr {-[[my jget animationFactoryInitializationVisitor] jget width]}] / 5}]}]
-        [my jget animationFactoryInitializationVisitor] jset dy [expr {[[my jget animationFactoryInitializationVisitor] jget dy] + [expr {[expr {-[[my jget animationFactoryInitializationVisitor] jget height]}] / 5}]}]
+        [my jget animationFactoryInitializationVisitor] jset dx [jint [expr {[[my jget animationFactoryInitializationVisitor] jget dx] + [jdiv [expr {-[[my jget animationFactoryInitializationVisitor] jget width]}] 5]}]]
+        [my jget animationFactoryInitializationVisitor] jset dy [jint [expr {[[my jget animationFactoryInitializationVisitor] jget dy] + [jdiv [expr {-[[my jget animationFactoryInitializationVisitor] jget height]}] 5]}]]
     }
     
 
@@ -72,10 +78,11 @@ oo::define ::AllBinarySpriteRotationAnimationFactory {
         return [my getInstance 0]
     }
 }
+jregisterclass {org.allbinary.animation.image.sprite.AllBinarySpriteRotationAnimationFactory} ::AllBinarySpriteRotationAnimationFactory {::ProceduralAnimationInterfaceFactoryInterface}
 
 namespace eval ::AllBinarySpriteRotationAnimationFactory {
     proc createWHDY {image dx dy animationBehaviorFactory} {
-        set spriteRotationAnimationFactory [::AllBinarySpriteRotationAnimationFactory new $image [::PrimitiveIntUtil::getArrayInstance] ([expr {[$image getHeight] >> 2}]) ([expr {[$image getHeight] >> 2}]) 0 0 $animationBehaviorFactory]
+        set spriteRotationAnimationFactory [::AllBinarySpriteRotationAnimationFactory new $image [::PrimitiveIntUtil::getArrayInstance] [expr {[$image getHeight] >> 2}] [expr {[$image getHeight] >> 2}] 0 0 $animationBehaviorFactory]
         $spriteRotationAnimationFactory initWH $dx $dy
         return $spriteRotationAnimationFactory
     }
@@ -88,12 +95,12 @@ namespace eval ::AllBinarySpriteRotationAnimationFactory {
         return $spriteRotationAnimationFactory
     }
     proc createDXYQ {image dx dy animationBehaviorFactory} {
-        set spriteRotationAnimationFactory [::AllBinarySpriteRotationAnimationFactory new $image [::PrimitiveIntUtil::getArrayInstance] ([expr {[$image getHeight] >> 2}]) ([expr {[$image getHeight] >> 2}]) 0 0 $animationBehaviorFactory]
+        set spriteRotationAnimationFactory [::AllBinarySpriteRotationAnimationFactory new $image [::PrimitiveIntUtil::getArrayInstance] [expr {[$image getHeight] >> 2}] [expr {[$image getHeight] >> 2}] 0 0 $animationBehaviorFactory]
         $spriteRotationAnimationFactory init $dx $dy
         return $spriteRotationAnimationFactory
     }
     proc createQ {image animationBehaviorFactory} {
-        return [::AllBinarySpriteRotationAnimationFactory new $image [::PrimitiveIntUtil::getArrayInstance] ([expr {[$image getHeight] >> 2}]) ([expr {[$image getHeight] >> 2}]) 0 0 $animationBehaviorFactory]
+        return [::AllBinarySpriteRotationAnimationFactory new $image [::PrimitiveIntUtil::getArrayInstance] [expr {[$image getHeight] >> 2}] [expr {[$image getHeight] >> 2}] 0 0 $animationBehaviorFactory]
     }
     proc createWHF {image animationBehaviorFactory} {
         return [::AllBinarySpriteRotationAnimationFactory new $image [::PrimitiveIntUtil::getArrayInstance] [$image getHeight] [$image getHeight] 0 0 $animationBehaviorFactory]

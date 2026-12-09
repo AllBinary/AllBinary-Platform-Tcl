@@ -23,17 +23,20 @@ oo::class create ::TouchButtonGenericActionResource {
 }
 
 oo::define ::TouchButtonGenericActionResource {
+    method initDefaults_TouchButtonGenericActionResource {} {
+    }
     method initFields_TouchButtonGenericActionResource {} {
         return
     }
     
     
-
     constructor {} {
+        my initDefaults_TouchButtonGenericActionResource
         next "/touch_button_generic_action_64_by_64.png" "/touch_button_generic_action_hint_64_by_64.png"
         my initFields_TouchButtonGenericActionResource
     }
 }
+jregisterclass {org.allbinary.input.motion.button.TouchButtonGenericActionResource} ::TouchButtonGenericActionResource
 
 namespace eval ::TouchButtonGenericActionResource {
     variable instanceValue {}

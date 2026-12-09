@@ -23,12 +23,14 @@ oo::class create ::NoAccelerometerSensor {
 }
 
 oo::define ::NoAccelerometerSensor {
+    method initDefaults_NoAccelerometerSensor {} {
+    }
     method initFields_NoAccelerometerSensor {} {
         return
     }
     
-
     constructor {} {
+        my initDefaults_NoAccelerometerSensor
         next
         my initFields_NoAccelerometerSensor
     }
@@ -42,6 +44,7 @@ oo::define ::NoAccelerometerSensor {
     method onSensorChange {} {
     }
 }
+jregisterclass {org.allbinary.input.accelerometer.NoAccelerometerSensor} ::NoAccelerometerSensor
 
 namespace eval ::NoAccelerometerSensor {
 }

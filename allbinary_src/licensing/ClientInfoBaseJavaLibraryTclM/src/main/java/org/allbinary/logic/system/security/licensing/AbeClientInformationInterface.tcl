@@ -22,80 +22,83 @@ oo::class create ::AbeClientInformationInterface {
 }
 
 oo::define ::AbeClientInformationInterface {
+    method initDefaults_AbeClientInformationInterface {} {
+    }
     method initFields_AbeClientInformationInterface {} {
         return
     }
     
 
     method init {} {
-        error [jexception AbstractMethodError init]
+        ::error [jexception AbstractMethodError init]
     }
     
 
     method getOperatingSystemInterface {} {
-        error [jexception AbstractMethodError getOperatingSystemInterface]
+        ::error [jexception AbstractMethodError getOperatingSystemInterface]
     }
     
 
     method getName {} {
-        error [jexception AbstractMethodError getName]
+        ::error [jexception AbstractMethodError getName]
     }
     
 
     method getSpecialName {} {
-        error [jexception AbstractMethodError getSpecialName]
+        ::error [jexception AbstractMethodError getSpecialName]
     }
     
 
     method getVersion {} {
-        error [jexception AbstractMethodError getVersion]
+        ::error [jexception AbstractMethodError getVersion]
     }
     
 
     method getLicenseId {} {
-        error [jexception AbstractMethodError getLicenseId]
+        ::error [jexception AbstractMethodError getLicenseId]
     }
     
 
     method getLicenseServers {} {
-        error [jexception AbstractMethodError getLicenseServers]
+        ::error [jexception AbstractMethodError getLicenseServers]
     }
     
 
     method getLicenseServer {index} {
-        error [jexception AbstractMethodError getLicenseServer]
+        ::error [jexception AbstractMethodError getLicenseServer]
     }
     
 
     method getNumberOfLicenseServers {} {
-        error [jexception AbstractMethodError getNumberOfLicenseServers]
+        ::error [jexception AbstractMethodError getNumberOfLicenseServers]
     }
     
 
     method toHashtable {} {
-        error [jexception AbstractMethodError toHashtable]
+        ::error [jexception AbstractMethodError toHashtable]
     }
     
 
     method isSameId {alicenseId} {
-        error [jexception AbstractMethodError isSameId]
+        ::error [jexception AbstractMethodError isSameId]
     }
     
 
     method isLargerOrDifferentServerList {vector} {
-        error [jexception AbstractMethodError isLargerOrDifferentServerList]
+        ::error [jexception AbstractMethodError isLargerOrDifferentServerList]
     }
     
 
     method isHardSale {} {
-        error [jexception AbstractMethodError isHardSale]
+        ::error [jexception AbstractMethodError isHardSale]
     }
     
 
     method toShortString {} {
-        error [jexception AbstractMethodError toShortString]
+        ::error [jexception AbstractMethodError toShortString]
     }
 }
+jregisterclass {org.allbinary.logic.system.security.licensing.AbeClientInformationInterface} ::AbeClientInformationInterface
 
 namespace eval ::AbeClientInformationInterface {
 }

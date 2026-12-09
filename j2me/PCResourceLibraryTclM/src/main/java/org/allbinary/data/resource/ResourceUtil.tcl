@@ -23,10 +23,12 @@ oo::class create ::ResourceUtil {
 }
 
 oo::define ::ResourceUtil {
-    method initFields_ResourceUtil {} {
+    method initDefaults_ResourceUtil {} {
         my jset logUtil {}
         my jset path {}
         my jset ext {}
+    }
+    method initFields_ResourceUtil {} {
         my jset logUtil [::LogUtil::getInstance]
         my jset path [[::StringUtil::getInstance] jget EMPTY_STRING]
         my jset ext [[::StringUtil::getInstance] jget EMPTY_STRING]
@@ -34,8 +36,8 @@ oo::define ::ResourceUtil {
     }
     
     
-
     constructor {} {
+        my initDefaults_ResourceUtil
         next
         my initFields_ResourceUtil
     }
@@ -56,7 +58,7 @@ oo::define ::ResourceUtil {
         if {[expr {$inputStream eq {}}]} {
             set inputStream [my getResourceAsStreamAtStart $resource 1]
             if {[expr {$inputStream eq {}}]} {
-                error [jexception Exception [[[[::StringMaker new] append "Unable to obtain: "] append $resource] toString]]
+                ::error [jexception Exception [jstr [[[::StringMaker new] append "Unable to obtain: "] append $resource]]]
             }
         }
         return $inputStream
@@ -64,9 +66,9 @@ oo::define ::ResourceUtil {
     
 
     method getResourceAsStreamAtStart {resource startIndex} {
-        set inputStream [::FileInputStream new [[[[[::StringMaker new] append [my jget path]] append $resource] append [my jget ext]] toString]]
+        set inputStream [::FileInputStream new [jstr [[[[::StringMaker new] append [my jget path]] append $resource] append [my jget ext]]]]
         if {[expr {$inputStream ne {}}]} {
-            set byteArray [jarray [$inputStream available] 0]
+            set byteArray [jarray [$inputStream available] 0 {BYTE}]
             [::StreamUtil::getInstance] getByteArray $inputStream [::ByteArrayOutputStream new] $byteArray
             return [::ByteArrayInputStream new $byteArray]
         }
@@ -77,6 +79,7 @@ oo::define ::ResourceUtil {
     method addResource {resource value} {
     }
 }
+jregisterclass {org.allbinary.data.resource.ResourceUtil} ::ResourceUtil
 
 namespace eval ::ResourceUtil {
     variable instanceValue {}
