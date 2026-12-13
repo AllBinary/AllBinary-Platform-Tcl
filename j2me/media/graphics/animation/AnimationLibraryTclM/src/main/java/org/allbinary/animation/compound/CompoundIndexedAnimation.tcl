@@ -125,15 +125,11 @@ oo::define ::CompoundIndexedAnimation {
         my jset animationInterfaceArray $animationInterfaceArray
     }
     
-    method set {args} {
-        if {[llength $args] == 1} {
-            lassign $args gl
+
+    method set {gl} {
         for {set index [[my jget animationInterfaceArray] length]} {[expr {[jpreincr index -1] >= 0}]} {} {
             [[my jget animationInterfaceArray] get $index] set $gl
         }
-            return
-        }
-        return [next {*}$args]
     }
 }
 jregisterclass {org.allbinary.animation.compound.CompoundIndexedAnimation} ::CompoundIndexedAnimation {::CompoundAnimationInterface}

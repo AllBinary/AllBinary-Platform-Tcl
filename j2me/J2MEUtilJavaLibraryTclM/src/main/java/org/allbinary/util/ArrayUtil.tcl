@@ -131,7 +131,7 @@ oo::define ::ArrayUtil {
         for {set index 0} {[expr {$index < $endIndex}]} {jpostincr index 1} {
             $stringBuffer append [$commonSeps jget BRACE_OPEN]
             for {set index2 0} {[expr {$index2 < $endIndex2}]} {jpostincr index2 1} {
-                $stringBuffer appendint [jint [[$twoDimensionalIntArray get $index] get $index2]]
+                $stringBuffer appendint [jint [{*}[$twoDimensionalIntArray rowCommand $index] get $index2]]
                 $stringBuffer append [$commonSeps jget COMMA_SEP]
             }
             $stringBuffer append [$commonSeps jget BRACE_CLOSE]

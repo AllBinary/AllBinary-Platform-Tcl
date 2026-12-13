@@ -47,11 +47,11 @@ oo::define ::VectorExplosionGenerator {
     method createList {list howMuch type} {
         set point {}
         set size [$list size]
-        set points [jarrayof $size {jarray 2 0}]
+        set points [jmatrix 0 {INT} $size 2]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set point [[$list jget objectArray] get $index]
-            [$points get $index] set 0 [$point getX]
-            [$points get $index] set 1 [$point getY]
+            {*}[$points rowCommand $index] set 0 [$point getX]
+            {*}[$points rowCommand $index] set 1 [$point getY]
         }
         return [my createListFromPoints $list $points $howMuch $type]
     }
@@ -95,7 +95,7 @@ oo::define ::VectorExplosionGenerator {
         set sectionBasicArrayList {}
         while {[expr {$index < [$points length]}]} {
             set sectionBasicArrayList [::BasicArrayListD new]
-            while {[expr {[[$points get $index] get 0] != 1000}]} {
+            while {[expr {[{*}[$points rowCommand $index] get 0] != 1000}]} {
                 $sectionBasicArrayList add [[$tempBasicArrayList jget objectArray] get $index]
                 jpostincr index 1
                 if {[expr {$index >= [$points length]}]} {
@@ -112,7 +112,7 @@ oo::define ::VectorExplosionGenerator {
             }
             if {[expr {$index >= [$points length]}]} {
                 break
-            } elseif {[expr {[[$points get $index] get 0] == 1000}]} {
+            } elseif {[expr {[{*}[$points rowCommand $index] get 0] == 1000}]} {
                 $pointBasicArrayList add [[$tempBasicArrayList jget objectArray] get $index]
                 jpostincr index 1
             }
@@ -128,7 +128,7 @@ oo::define ::VectorExplosionGenerator {
         set firstPointBasicArrayList [::BasicArrayListS new [$points length]]
         set pointFactory [::PointFactory::getInstance]
         for {set index 0} {[expr {$index < [$points length]}]} {jpostincr index 1} {
-            $firstPointBasicArrayList add [$pointFactory createXY [[$points get $index] get 0] [[$points get $index] get 1]]
+            $firstPointBasicArrayList add [$pointFactory createXY [{*}[$points rowCommand $index] get 0] [{*}[$points rowCommand $index] get 1]]
         }
         return $firstPointBasicArrayList
     }

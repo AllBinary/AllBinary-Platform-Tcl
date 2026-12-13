@@ -37,7 +37,7 @@ oo::define ::PtsDamageFloaters {
         my jset basicSetColorUtil [::BasicColorSetUtil::getInstance]
         
         my jset lastDamage [jarray 5 0 {INT}]
-        my jset lastDamageString [jarrayof 5 {jarray 0 0}]
+        my jset lastDamageString [jmatrix 0 {CHAR} 5 0]
         my jset lastDamageStringSizeArray [jarray 5 0 {INT}]
         my jset circularIndexUtil [::CircularIndexUtil::createInstance 5]
         

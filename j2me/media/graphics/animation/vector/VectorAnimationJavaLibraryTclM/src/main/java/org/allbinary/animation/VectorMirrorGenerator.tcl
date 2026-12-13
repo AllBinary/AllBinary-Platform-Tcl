@@ -54,7 +54,7 @@ oo::define ::VectorMirrorGenerator {
                 set size2 [$nextPoints length]
                 set pointBasicArrayList [::BasicArrayListS new $size2]
                 for {set index 0} {[expr {$index < $size2}]} {jpostincr index 1} {
-                    $pointBasicArrayList add [$pointFactory createXY [[$nextPoints get $index] get 0] [[$nextPoints get $index] get 1]]
+                    $pointBasicArrayList add [$pointFactory createXY [{*}[$nextPoints rowCommand $index] get 0] [{*}[$nextPoints rowCommand $index] get 1]]
                 }
                 $pointsBasicArrayList add $pointBasicArrayList
             }

@@ -51,20 +51,20 @@ oo::define ::GameKeyEventFactory {
         set size [[::InputFactory::getInstance] jget MAX]
         for {set index [my jget MAX_SOURCES]} {[expr {[jpreincr index -1] >= 0}]} {} {
             for {set index2 $size} {[expr {[jpreincr index2 -1] >= 0}]} {} {
-                [[my jget ARRAY] get $index] set $index2 [::GameKeyEvent::createEvent [$nullUtil jget NULL_OBJECT] $index $index2]
+                {*}[[my jget ARRAY] rowCommand $index] set $index2 [::GameKeyEvent::createEvent [$nullUtil jget NULL_OBJECT] $index $index2]
             }
         }
     }
     
 
     method getInstanceForKey {anyType key} {
-        set gameKeyEvent [[[my jget ARRAY] get [$anyType getSourceId]] get $key]
+        set gameKeyEvent [{*}[[my jget ARRAY] rowCommand [$anyType getSourceId]] get $key]
         return $gameKeyEvent
     }
     
 
     method getInstanceForInput {anyType input} {
-        set gameKeyEvent [[[my jget ARRAY] get [$anyType getSourceId]] get [$input getId]]
+        set gameKeyEvent [{*}[[my jget ARRAY] rowCommand [$anyType getSourceId]] get [$input getId]]
         return $gameKeyEvent
     }
 }

@@ -186,11 +186,11 @@ jregisterclass {org.allbinary.animation.VectorAnimation} ::VectorAnimation {::Ve
 
 namespace eval ::VectorAnimation {
     proc createVectorAnimation {currentPoints2 basicColor animationBehavior} {
-        set currentPoints [jarrayof 1 {jarrayof [$currentPoints2 length] {jarray 2 0}}]
+        set currentPoints [jmatrix 0 {INT} 1 [$currentPoints2 length] 2]
         set size [$currentPoints2 length]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-            [[$currentPoints get 0] get $index] set 0 [[$currentPoints2 get $index] get 0]
-            [[$currentPoints get 0] get $index] set 1 [[$currentPoints2 get $index] get 1]
+            {*}[[$currentPoints get 0] rowCommand $index] set 0 [{*}[$currentPoints2 rowCommand $index] get 0]
+            {*}[[$currentPoints get 0] rowCommand $index] set 1 [{*}[$currentPoints2 rowCommand $index] get 1]
         }
         return [::VectorAnimation new $currentPoints $basicColor $animationBehavior]
     }

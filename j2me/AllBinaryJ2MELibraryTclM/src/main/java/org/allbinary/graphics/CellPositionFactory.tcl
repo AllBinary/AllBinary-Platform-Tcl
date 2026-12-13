@@ -67,7 +67,7 @@ oo::define ::CellPositionFactory {
 
     method getInstanceColRow {i_column i_row} {
         try {
-            return [[[my jget cellPositionArray] get $i_column] get $i_row]
+            return [{*}[[my jget cellPositionArray] rowCommand $i_column] get $i_row]
         } on error {e jcatchOptions} {
             set e [jcaughtThrowable $e $jcatchOptions]
             set commonStrings [::CommonStrings::getInstance]
@@ -78,10 +78,10 @@ oo::define ::CellPositionFactory {
     
 
     method createInstance {i_column i_row} {
-        set cellPositionCanBeNull [[[my jget cellPositionArray] get $i_column] get $i_row]
+        set cellPositionCanBeNull [{*}[[my jget cellPositionArray] rowCommand $i_column] get $i_row]
         if {[expr {$cellPositionCanBeNull eq {}}]} {
             set cellPositionCanBeNull [::CellPosition new $i_column $i_row [my jget columns] [my jget rows]]
-            [[my jget cellPositionArray] get $i_column] set $i_row $cellPositionCanBeNull
+            {*}[[my jget cellPositionArray] rowCommand $i_column] set $i_row $cellPositionCanBeNull
         }
         return $cellPositionCanBeNull
     }

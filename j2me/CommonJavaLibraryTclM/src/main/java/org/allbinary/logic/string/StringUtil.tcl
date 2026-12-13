@@ -31,7 +31,7 @@ oo::define ::StringUtil {
         my jset stringArray {}
     }
     method initFields_StringUtil {} {
-        my jset INIT_STRING ""
+        my jset INIT_STRING [jstringfrom ""]
         my jset NULL_STRING "null"
         my jset EMPTY_STRING ""
         my jset ONE_EMPTY_STRING_ARRAY [jarrayfrom [list [my jget EMPTY_STRING]] {ClassOrInterfaceType}]

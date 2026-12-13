@@ -29,9 +29,9 @@ oo::define ::LineAnimation {
         my jset line {}
     }
     method initFields_LineAnimation {} {
-        my jset newLine [jarrayof 2 {jarray 2 0}]
+        my jset newLine [jmatrix 0 {INT} 2 2]
         my jset tempLine [[::NullUtil::getInstance] jget NULL_INT_ARRAY_ARRAY]
-        my jset line [jarrayof 2 {jarray 2 0}]
+        my jset line [jmatrix 0 {INT} 2 2]
         return
     }
     
@@ -45,10 +45,10 @@ oo::define ::LineAnimation {
     method init {args} {
         if {[llength $args] == 2} {
             lassign $args x y
-        [[my jget newLine] get 0] set 0 $x
-        [[my jget newLine] get 0] set 1 $y
-        [[my jget newLine] get 1] set 0 $x
-        [[my jget newLine] get 1] set 1 $y
+        {*}[[my jget newLine] rowCommand 0] set 0 $x
+        {*}[[my jget newLine] rowCommand 0] set 1 $y
+        {*}[[my jget newLine] rowCommand 1] set 0 $x
+        {*}[[my jget newLine] rowCommand 1] set 1 $y
         my jset tempLine [my jget line]
         my jset line [my jget newLine]
         my jset newLine [my jget tempLine]
@@ -59,10 +59,10 @@ oo::define ::LineAnimation {
     
 
     method setPosition {x y z} {
-        [[my jget newLine] get 0] set 0 [[[my jget line] get 1] get 0]
-        [[my jget newLine] get 0] set 1 [[[my jget line] get 1] get 1]
-        [[my jget newLine] get 1] set 0 $x
-        [[my jget newLine] get 1] set 1 $y
+        {*}[[my jget newLine] rowCommand 0] set 0 [{*}[[my jget line] rowCommand 1] get 0]
+        {*}[[my jget newLine] rowCommand 0] set 1 [{*}[[my jget line] rowCommand 1] get 1]
+        {*}[[my jget newLine] rowCommand 1] set 0 $x
+        {*}[[my jget newLine] rowCommand 1] set 1 $y
         my jset tempLine [my jget line]
         my jset line [my jget newLine]
         my jset newLine [my jget tempLine]
@@ -72,7 +72,7 @@ oo::define ::LineAnimation {
     method paintXY {graphics x y} {
         set currentLine [my jget line]
         [my jget basicSetColorUtil] setBasicColorP3 $graphics [my getBasicColorP] [my getColor]
-        $graphics drawLine [[$currentLine get 0] get 0] [[$currentLine get 0] get 1] [[$currentLine get 1] get 0] [[$currentLine get 1] get 1]
+        $graphics drawLine [{*}[$currentLine rowCommand 0] get 0] [{*}[$currentLine rowCommand 0] get 1] [{*}[$currentLine rowCommand 1] get 0] [{*}[$currentLine rowCommand 1] get 1]
     }
     
 

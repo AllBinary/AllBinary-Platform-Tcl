@@ -110,29 +110,29 @@ oo::define ::BaseGameStatistics {
         if {[expr {[expr {$totalTime > 0}] && [[my jget updateDelayHelper] isTime [[my jget gameTickTimeDelayHelper] jget startTime]]}]} {
             set framesPerSec [jint [jdiv [my jget totalFrames] $totalTime]]
             if {[expr {$framesPerSec < 10}]} {
-                [[my jget CHAR_ARRAY] get 1] set 0 [my jget SPACE_CHAR]
-                [[my jget CHAR_ARRAY] get 1] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $framesPerSec]
+                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 0 [my jget SPACE_CHAR]
+                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $framesPerSec]
             } elseif {[expr {$framesPerSec < 100}]} {
                 set tens [jdiv $framesPerSec 10]
                 set removeTens [jint [expr {$tens * 10}]]
-                [[my jget CHAR_ARRAY] get 1] set 0 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $tens]
-                [[my jget CHAR_ARRAY] get 1] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get [jint [expr {$framesPerSec - $removeTens}]]]
+                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 0 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $tens]
+                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get [jint [expr {$framesPerSec - $removeTens}]]]
             } else {
-                [[my jget CHAR_ARRAY] get 1] set 0 [my jget PLUS_CHAR]
-                [[my jget CHAR_ARRAY] get 1] set 1 [my jget PLUS_CHAR]
+                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 0 [my jget PLUS_CHAR]
+                {*}[[my jget CHAR_ARRAY] rowCommand 1] set 1 [my jget PLUS_CHAR]
             }
             set refreshesPerSec [jint [jdiv [my jget totalRefreshes] $totalTime]]
             if {[expr {$refreshesPerSec < 10}]} {
-                [[my jget CHAR_ARRAY] get 3] set 0 [my jget X_CHAR]
-                [[my jget CHAR_ARRAY] get 3] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $refreshesPerSec]
+                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 0 [my jget X_CHAR]
+                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get $refreshesPerSec]
             } elseif {[expr {$refreshesPerSec < 100}]} {
                 set tens [jdiv $refreshesPerSec 10]
                 set removeTens [jint [expr {$tens * 10}]]
-                [[my jget CHAR_ARRAY] get 3] set 0 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get [jdiv $refreshesPerSec 10]]
-                [[my jget CHAR_ARRAY] get 3] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get [jint [expr {$refreshesPerSec - $removeTens}]]]
+                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 0 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get [jdiv $refreshesPerSec 10]]
+                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 1 [[[my jget primitiveLongSingleton] jget NUMBER_CHAR_ARRAY] get [jint [expr {$refreshesPerSec - $removeTens}]]]
             } else {
-                [[my jget CHAR_ARRAY] get 3] set 0 [my jget PLUS_CHAR]
-                [[my jget CHAR_ARRAY] get 3] set 1 [my jget PLUS_CHAR]
+                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 0 [my jget PLUS_CHAR]
+                {*}[[my jget CHAR_ARRAY] rowCommand 3] set 1 [my jget PLUS_CHAR]
             }
         }
         return [my jget CHAR_ARRAY]

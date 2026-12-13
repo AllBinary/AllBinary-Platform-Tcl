@@ -56,7 +56,7 @@ oo::define ::VectorRotationGenerator {
             set pointFactory [::PointFactory::getInstance]
             set size [$points length]
             for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
-                $pointBasicArrayList add [$pointFactory createXY [[$points get $index] get 0] [[$points get $index] get 1]]
+                $pointBasicArrayList add [$pointFactory createXY [{*}[$points rowCommand $index] get 0] [{*}[$points rowCommand $index] get 1]]
             }
             set index 0
             while {[expr {$index < [jint $totalAngle]}]} {

@@ -79,9 +79,9 @@ oo::define ::InputMappingHelpPaintable {
         $updateMyFontProperties jset actionStringArray [jarray $size {} {ClassOrInterfaceType}]
         $updateMyFontProperties jset keymappingBeginWidthArray [jarray $size 0 {INT}]
         $updateMyFontProperties jset actionStringDeltaXArray [jarray $size 0 {INT}]
-        $updateMyFontProperties jset inputDeltaXArray [jarrayof $size {jarray 0 0}]
+        $updateMyFontProperties jset inputDeltaXArray [jmatrix 0 {INT} $size 0]
         $updateMyFontProperties jset sepArray [jarrayof $size {jarray 0 {}}]
-        $updateMyFontProperties jset sepWidthArray [jarrayof $size {jarray 0 0}]
+        $updateMyFontProperties jset sepWidthArray [jmatrix 0 {INT} $size 0]
         set list {}
         set keyMappings {}
         set actionString {}
@@ -102,21 +102,21 @@ oo::define ::InputMappingHelpPaintable {
             [$updateMyFontProperties jget sepWidthArray] set $index [jarray $size2 0 {INT}]
             for {set index2 0} {[expr {$index2 < $size2}]} {jpostincr index2 1} {
                 set input [[$list jget objectArray] get $index2]
-                [[$updateMyFontProperties jget inputDeltaXArray] get $index] set $index2 [$font stringWidth [$input getName]]
-                [[$updateMyFontProperties jget sepArray] get $index] set $index2 [my jget EMPTY_STRING]
+                {*}[[$updateMyFontProperties jget inputDeltaXArray] rowCommand $index] set $index2 [$font stringWidth [$input getName]]
+                {*}[[$updateMyFontProperties jget sepArray] rowCommand $index] set $index2 [my jget EMPTY_STRING]
                 if {[expr {[jint [expr {$index2 + 1}]] < [$list size]}]} {
                     if {[expr {[$list size] == 2}]} {
-                        [[$updateMyFontProperties jget sepArray] get $index] set $index2 [::InputMappingHelpPaintable::staticGet_AND]
+                        {*}[[$updateMyFontProperties jget sepArray] rowCommand $index] set $index2 [::InputMappingHelpPaintable::staticGet_AND]
                     } else {
                         if {[expr {[jint [expr {$index2 + 2}]] == [$list size]}]} {
-                            [[$updateMyFontProperties jget sepArray] get $index] set $index2 [::InputMappingHelpPaintable::staticGet_MORE_THAN_TWO_IN_LIST_AND]
+                            {*}[[$updateMyFontProperties jget sepArray] rowCommand $index] set $index2 [::InputMappingHelpPaintable::staticGet_MORE_THAN_TWO_IN_LIST_AND]
                         } else {
-                            [[$updateMyFontProperties jget sepArray] get $index] set $index2 [::InputMappingHelpPaintable::staticGet_SEP]
+                            {*}[[$updateMyFontProperties jget sepArray] rowCommand $index] set $index2 [::InputMappingHelpPaintable::staticGet_SEP]
                         }
                     }
                 }
-                if {[expr {[[[$updateMyFontProperties jget sepArray] get $index] get $index2] ne [my jget EMPTY_STRING]}]} {
-                    [[$updateMyFontProperties jget sepWidthArray] get $index] set $index2 [$font stringWidth [[[$updateMyFontProperties jget sepArray] get $index] get $index2]]
+                if {[expr {[{*}[[$updateMyFontProperties jget sepArray] rowCommand $index] get $index2] ne [my jget EMPTY_STRING]}]} {
+                    {*}[[$updateMyFontProperties jget sepWidthArray] rowCommand $index] set $index2 [$font stringWidth [{*}[[$updateMyFontProperties jget sepArray] rowCommand $index] get $index2]]
                 }
             }
         }
@@ -145,7 +145,7 @@ oo::define ::InputMappingHelpPaintable {
             set size2 [$list size]
             $inputBasicColorArray set $index [jarray $size2 {} {ClassOrInterfaceType}]
             for {set index2 0} {[expr {$index2 < $size2}]} {jpostincr index2 1} {
-                [$inputBasicColorArray get $index] set $index2 [my jget basicColor]
+                {*}[$inputBasicColorArray rowCommand $index] set $index2 [my jget basicColor]
             }
             if {[expr {$gameKey eq $selectedGameKey}]} {
                 $stringMaker delete 0 [$stringMaker length]
@@ -155,7 +155,7 @@ oo::define ::InputMappingHelpPaintable {
                 if {[expr {$indexOfSelectedInput >= 0}]} {
                     $stringMaker delete 0 [$stringMaker length]
                     [my jget logUtil] putF [jstr [[$stringMaker append "Found: selected Input: "] append [[my jget stringUtil] toString1 $selectedInput]]] [self] [[my jget commonStrings] jget UPDATE]
-                    [$inputBasicColorArray get $index] set $indexOfSelectedInput [my jget selectedBasicColor]
+                    {*}[$inputBasicColorArray rowCommand $index] set $indexOfSelectedInput [my jget selectedBasicColor]
                 }
             } else {
                 $actionBasicColor set $index [my jget basicColor]
@@ -228,13 +228,13 @@ oo::define ::InputMappingHelpPaintable {
             set deltaX [jint [expr {$deltaX + [[[my jget updateMyFontProperties] jget actionStringDeltaXArray] get $index]}]]
             for {set index2 0} {[expr {$index2 < $size2}]} {jpostincr index2 1} {
                 set input [[$list jget objectArray] get $index2]
-                $graphics setColor [junbox [[[my jget inputBasicColorArray] get $index] get $index2] intValue]
+                $graphics setColor [junbox [{*}[[my jget inputBasicColorArray] rowCommand $index] get $index2] intValue]
                 $graphics drawString [$input getName] [jint [expr {[jint [expr {$halfWidth - $beginWidth}]] + $deltaX}]] $y [my jget anchor]
-                set deltaX [jint [expr {$deltaX + [[[[my jget updateMyFontProperties] jget inputDeltaXArray] get $index] get $index2]}]]
-                set sep [[[[my jget updateMyFontProperties] jget sepArray] get $index] get $index2]
+                set deltaX [jint [expr {$deltaX + [{*}[[[my jget updateMyFontProperties] jget inputDeltaXArray] rowCommand $index] get $index2]}]]
+                set sep [{*}[[[my jget updateMyFontProperties] jget sepArray] rowCommand $index] get $index2]
                 $graphics setColor [junbox [my jget basicColor] intValue]
                 $graphics drawString $sep [jint [expr {[jint [expr {$halfWidth - $beginWidth}]] + $deltaX}]] $y [my jget anchor]
-                set deltaX [jint [expr {$deltaX + [[[[my jget updateMyFontProperties] jget sepWidthArray] get $index] get $index2]}]]
+                set deltaX [jint [expr {$deltaX + [{*}[[[my jget updateMyFontProperties] jget sepWidthArray] rowCommand $index] get $index2]}]]
             }
         }
     }

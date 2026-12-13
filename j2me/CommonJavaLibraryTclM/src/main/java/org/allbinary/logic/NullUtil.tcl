@@ -41,10 +41,10 @@ oo::define ::NullUtil {
         my jset NULL_OBJECT_ARRAY [jarray 0 {} {ClassOrInterfaceType}]
         my jset NULL_CHAR_ARRAY [jarray 0 0 {CHAR}]
         my jset NULL_BYTE_ARRAY [jarray 0 0 {BYTE}]
-        my jset NULL_SHORT_ARRAY_ARRAY [jarrayof 0 {jarray 0 0}]
+        my jset NULL_SHORT_ARRAY_ARRAY [jmatrix 0 {SHORT} 0 0]
         my jset NULL_INT_ARRAY [jarray 0 0 {INT}]
-        my jset NULL_INT_ARRAY_ARRAY [jarrayof 0 {jarray 0 0}]
-        my jset NULL_INT_ARRAY_ARRAY_ARRAY [jarrayof 0 {jarrayof 0 {jarray 0 0}}]
+        my jset NULL_INT_ARRAY_ARRAY [jmatrix 0 {INT} 0 0]
+        my jset NULL_INT_ARRAY_ARRAY_ARRAY [jmatrix 0 {INT} 0 0 0]
         my jset NULL_FLOAT_ARRAY [jarray 0 0.0 {FLOAT}]
         return
     }

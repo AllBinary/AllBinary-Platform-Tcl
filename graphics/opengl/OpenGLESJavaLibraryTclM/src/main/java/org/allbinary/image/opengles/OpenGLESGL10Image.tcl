@@ -79,13 +79,9 @@ oo::define ::OpenGLESGL10Image {
         return [next {*}$args]
     }
     
-    method draw {args} {
-        if {[llength $args] == 4} {
-            lassign $args gl x y z
+
+    method draw {gl x y z} {
         [my jget openGLESImageDraw] draw $gl $x $y $z
-            return
-        }
-        return [next {*}$args]
     }
 }
 jregisterclass {org.allbinary.image.opengles.OpenGLESGL10Image} ::OpenGLESGL10Image
@@ -189,9 +185,8 @@ oo::define ::OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1 {
         return [next {*}$args]
     }
         
-        method draw {args} {
-        if {[llength $args] == 4} {
-            lassign $args gl x y z
+
+        method draw {gl x y z} {
             set width [[my jget jouter] getWidth]
             set height [[my jget jouter] getHeight]
             [my jget regionRectangleFloatArray] set 7 [expr {double([[my jget displayInfoSingleton] getLastHeight])}]
@@ -231,10 +226,7 @@ oo::define ::OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1 {
             $gl glDisableClientState [::GL10::staticGet_GL_TEXTURE_COORD_ARRAY]
             $gl glDisable [::GL10::staticGet_GL_TEXTURE_2D]
             $gl glPopMatrix
-            return
         }
-        return [next {*}$args]
-    }
 }
 jregisterclass {org.allbinary.image.opengles.OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1} ::OpenGLESGL10Image_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1
 

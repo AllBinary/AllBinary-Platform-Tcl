@@ -38,15 +38,15 @@ oo::define ::VectorAnimationUtil {
 
     method toAnimationArrayFromListOfPointListWithPointsPerFrame {vector pointsPerFrame} {
         set size [$vector size]
-        set points [jarrayof $size {jarrayof $pointsPerFrame {jarray 2 0}}]
+        set points [jmatrix 0 {INT} $size $pointsPerFrame 2]
         set nextBasicArrayList {}
         set framePoints {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set nextBasicArrayList [[$vector jget objectArray] get $index]
-            set framePoints [my toFrameArrayFromPointBasicArrayList $nextBasicArrayList]
+            set framePoints [jmethodlocal [my toFrameArrayFromPointBasicArrayList $nextBasicArrayList] ::jreleaseMatrixLocal]
             for {set pointIndex 0} {[expr {$pointIndex < [$framePoints length]}]} {jpostincr pointIndex 1} {
-                [[$points get $index] get $pointIndex] set 0 [[$framePoints get $pointIndex] get 0]
-                [[$points get $index] get $pointIndex] set 1 [[$framePoints get $pointIndex] get 1]
+                {*}[[$points get $index] rowCommand $pointIndex] set 0 [{*}[$framePoints rowCommand $pointIndex] get 0]
+                {*}[[$points get $index] rowCommand $pointIndex] set 1 [{*}[$framePoints rowCommand $pointIndex] get 1]
             }
         }
         return $points
@@ -55,16 +55,16 @@ oo::define ::VectorAnimationUtil {
 
     method toAnimationArrayFromListOfPointList {vector} {
         set size [$vector size]
-        set points [jarrayof $size {jarrayof 0 {jarray 0 0}}]
+        set points [jmatrix 0 {INT} $size 0 0]
         set nextBasicArrayList {}
         set framePoints {}
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set nextBasicArrayList [[$vector jget objectArray] get $index]
-            set framePoints [my toFrameArrayFromPointBasicArrayList $nextBasicArrayList]
-            $points set $index [jarrayof [$framePoints length] {jarray 2 0}]
+            set framePoints [jmethodlocal [my toFrameArrayFromPointBasicArrayList $nextBasicArrayList] ::jreleaseMatrixLocal]
+            $points set $index [jmatrix 0 {INT} [$framePoints length] 2]
             for {set pointIndex 0} {[expr {$pointIndex < [$framePoints length]}]} {jpostincr pointIndex 1} {
-                [[$points get $index] get $pointIndex] set 0 [[$framePoints get $pointIndex] get 0]
-                [[$points get $index] get $pointIndex] set 1 [[$framePoints get $pointIndex] get 1]
+                {*}[[$points get $index] rowCommand $pointIndex] set 0 [{*}[$framePoints rowCommand $pointIndex] get 0]
+                {*}[[$points get $index] rowCommand $pointIndex] set 1 [{*}[$framePoints rowCommand $pointIndex] get 1]
             }
         }
         return $points
@@ -72,12 +72,12 @@ oo::define ::VectorAnimationUtil {
     
 
     method toFrameArrayFromPointBasicArrayList {list} {
-        set points [jarrayof [$list size] {jarray 2 0}]
+        set points [jmatrix 0 {INT} [$list size] 2]
         set size [$list size]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set nextPoint [[$list jget objectArray] get $index]
-            [$points get $index] set 0 [$nextPoint getX]
-            [$points get $index] set 1 [$nextPoint getY]
+            {*}[$points rowCommand $index] set 0 [$nextPoint getX]
+            {*}[$points rowCommand $index] set 1 [$nextPoint getY]
         }
         return $points
     }

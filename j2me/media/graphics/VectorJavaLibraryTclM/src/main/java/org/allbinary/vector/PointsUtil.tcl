@@ -38,17 +38,17 @@ oo::define ::PointsUtil {
 
     method adjustXY {points x y} {
         set size [$points length]
-        set newPoints [jarrayof $size {jarrayof 0 {jarray 0 0}}]
+        set newPoints [jmatrix 0 {INT} $size 0 0]
         for {set index 0} {[expr {$index < $size}]} {jpostincr index 1} {
             set size2 [[$points get $index] length]
-            $newPoints set $index [jarrayof $size2 {jarray 2 0}]
+            $newPoints set $index [jmatrix 0 {INT} $size2 2]
             for {set index2 0} {[expr {$index2 < $size2}]} {jpostincr index2 1} {
-                if {[expr {[[[$points get $index] get $index2] get 0] != 1000}]} {
-                    [[$newPoints get $index] get $index2] set 0 [expr {[[[$points get $index] get $index2] get 0] + $x}]
-                    [[$newPoints get $index] get $index2] set 1 [expr {[[[$points get $index] get $index2] get 1] + $y}]
+                if {[expr {[{*}[[$points get $index] rowCommand $index2] get 0] != 1000}]} {
+                    {*}[[$newPoints get $index] rowCommand $index2] set 0 [expr {[{*}[[$points get $index] rowCommand $index2] get 0] + $x}]
+                    {*}[[$newPoints get $index] rowCommand $index2] set 1 [expr {[{*}[[$points get $index] rowCommand $index2] get 1] + $y}]
                 } else {
-                    [[$newPoints get $index] get $index2] set 0 1000
-                    [[$newPoints get $index] get $index2] set 1 1000
+                    {*}[[$newPoints get $index] rowCommand $index2] set 0 1000
+                    {*}[[$newPoints get $index] rowCommand $index2] set 1 1000
                 }
             }
         }
@@ -63,14 +63,14 @@ oo::define ::PointsUtil {
         }
         if {[llength $args] == 3} {
             lassign $args points x y
-        set newPoints [jarrayof [$points length] {jarray 2 0}]
+        set newPoints [jmatrix 0 {INT} [$points length] 2]
         for {set index2 0} {[expr {$index2 < [$points length]}]} {jpostincr index2 1} {
-            if {[expr {[[$points get $index2] get 0] != 1000}]} {
-                [$newPoints get $index2] set 0 [expr {[[$points get $index2] get 0] + $x}]
-                [$newPoints get $index2] set 1 [expr {[[$points get $index2] get 1] + $y}]
+            if {[expr {[{*}[$points rowCommand $index2] get 0] != 1000}]} {
+                {*}[$newPoints rowCommand $index2] set 0 [expr {[{*}[$points rowCommand $index2] get 0] + $x}]
+                {*}[$newPoints rowCommand $index2] set 1 [expr {[{*}[$points rowCommand $index2] get 1] + $y}]
             } else {
-                [$newPoints get $index2] set 0 1000
-                [$newPoints get $index2] set 1 1000
+                {*}[$newPoints rowCommand $index2] set 0 1000
+                {*}[$newPoints rowCommand $index2] set 1 1000
             }
         }
         return $newPoints

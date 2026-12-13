@@ -43,14 +43,10 @@ oo::define ::CollidableWeaponBehavior {
         my jset collisionHelper [::CollidableHelperFactory::getInstance]
     }
     
-    method init {args} {
-        if {[llength $args] == 1} {
-            lassign $args sourceLayerInterface
+
+    method init {sourceLayerInterface} {
         my setCollided false
         [my jget collisionHelper] setOwnerLayerInterface $sourceLayerInterface
-            return
-        }
-        return [next {*}$args]
     }
     
 

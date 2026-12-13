@@ -35,7 +35,7 @@ oo::define ::GamePerformanceInitUpdatePaintable {
         my jset halfHeight [[::DisplayInfoSingleton::getInstance] getLastHalfHeight]
         my jset yArray [jarrayfrom [list [jint [expr {[my jget halfHeight] + 30}]] [jint [expr {[my jget halfHeight] + 30}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 15}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 15}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 30}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 30}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 45}]] [jint [expr {[jint [expr {[my jget halfHeight] + 30}]] + 45}]]] {INT}]
         my jset myFontProcessor [::UpdateMyFontProcessor new [self]]
-        my jset baseRefreshHelperCharArray [jarrayof 0 {jarray 0 0}]
+        my jset baseRefreshHelperCharArray [jmatrix 0 {CHAR} 0 0]
         
         my jset RED [junbox [[::BasicColorFactory::getInstance] jget RED] intValue]
         return
@@ -54,11 +54,8 @@ oo::define ::GamePerformanceInitUpdatePaintable {
         my jset myFontProcessor [::MyFontProcessor::getInstance]
     }
     
-    method init {args} {
-        if {[llength $args] == 0} {
-            return
-        }
-        return [next {*}$args]
+
+    method init {} {
     }
     
     method update {args} {
